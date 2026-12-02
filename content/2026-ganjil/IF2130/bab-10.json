@@ -1,0 +1,560 @@
+{
+ "id": "bab-10",
+ "nomor": 10,
+ "judul": "Mass-Storage Structure",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-09"
+ ],
+ "sumber": "10 - Mass Storage System (deck 2025) · Silberschatz 10e bab 11",
+ "satuKalimat": "Disk menyimpan semua data secara permanen tetapi lambat karena ada bagian mekanis, jadi OS mengurutkan permintaan baca/tulis (disk scheduling) agar head bergerak sesedikit mungkin, dan memakai banyak disk sekaligus (RAID) agar lebih cepat dan tahan rusak.",
+ "jembatan": "Di [[bab-09]], page yang dikeluarkan dari RAM disimpan di **backing store** dan page fault berarti membaca disk, sekitar 8 ms, 40.000 kali lebih lambat dari RAM. Bab ini membuka backing store itu: dari apa disk tersusun, kenapa lambat, dan bagaimana OS mengurangi waktunya.",
+ "bagian": [
+  {
+   "judul": "Struktur HDD dan SSD",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Hard disk (HDD) adalah piringan magnetik yang berputar 60–250 kali per detik (3.600–15.000 RPM). Data dibaca oleh **head** di ujung lengan (arm) yang melayang sangat dekat dengan permukaan. Semua head bergerak bersama, jadi pada satu waktu mereka berada di **cylinder** yang sama."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 260\"><title>Anatomi HDD: platter, track, cylinder (track sejajar di semua platter), head pada arm</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><ellipse class=\"kotak\" cx=\"170\" cy=\"60\" rx=\"130\" ry=\"26\"/><ellipse class=\"garis-kuning\" cx=\"170\" cy=\"60\" rx=\"80\" ry=\"16\"/><ellipse class=\"garis-putus\" cx=\"170\" cy=\"60\" rx=\"110\" ry=\"22\"/><ellipse class=\"kotak\" cx=\"170\" cy=\"130\" rx=\"130\" ry=\"26\"/><ellipse class=\"garis-kuning\" cx=\"170\" cy=\"130\" rx=\"80\" ry=\"16\"/><ellipse class=\"garis-putus\" cx=\"170\" cy=\"130\" rx=\"110\" ry=\"22\"/><ellipse class=\"kotak\" cx=\"170\" cy=\"200\" rx=\"130\" ry=\"26\"/><ellipse class=\"garis-kuning\" cx=\"170\" cy=\"200\" rx=\"80\" ry=\"16\"/><ellipse class=\"garis-putus\" cx=\"170\" cy=\"200\" rx=\"110\" ry=\"22\"/><rect class=\"isi-ungu\" x=\"162\" y=\"30\" width=\"16\" height=\"200\" rx=\"3\"/><text class=\"teks-redup teks-kecil\" x=\"170\" y=\"250\" text-anchor=\"middle\">spindle</text><line class=\"garis-oranye\" x1=\"330\" y1=\"48\" x2=\"246\" y2=\"48\"/><rect class=\"blok-oranye\" x=\"238\" y=\"44\" width=\"10\" height=\"8\" rx=\"2\"/><line class=\"garis-oranye\" x1=\"330\" y1=\"118\" x2=\"246\" y2=\"118\"/><rect class=\"blok-oranye\" x=\"238\" y=\"114\" width=\"10\" height=\"8\" rx=\"2\"/><line class=\"garis-oranye\" x1=\"330\" y1=\"188\" x2=\"246\" y2=\"188\"/><rect class=\"blok-oranye\" x=\"238\" y=\"184\" width=\"10\" height=\"8\" rx=\"2\"/><rect class=\"isi-oranye\" x=\"330\" y=\"40\" width=\"14\" height=\"170\" rx=\"3\"/><text class=\"teks-oranye teks-kecil\" x=\"337\" y=\"228\" text-anchor=\"middle\">arm assembly</text><text class=\"teks-redup teks-kecil\" x=\"40\" y=\"30\" text-anchor=\"start\">platter</text><line class=\"garis\" x1=\"70\" y1=\"36\" x2=\"90\" y2=\"52\" marker-end=\"url(#pn)\"/><text class=\"teks\" x=\"400\" y=\"60\" text-anchor=\"start\">Track: satu lingkaran di satu permukaan</text><text class=\"teks-kuning\" x=\"400\" y=\"84\" text-anchor=\"start\">Cylinder: track sejajar di semua platter</text><text class=\"teks\" x=\"400\" y=\"108\" text-anchor=\"start\">Sector: potongan track (mis. 512 B)</text><text class=\"teks-oranye\" x=\"400\" y=\"132\" text-anchor=\"start\">Head: baca/tulis, digerakkan arm</text><text class=\"teks-redup teks-kecil\" x=\"400\" y=\"170\" text-anchor=\"start\">Pindah cylinder = seek (lambat, ms)</text><text class=\"teks-redup teks-kecil\" x=\"400\" y=\"192\" text-anchor=\"start\">Tunggu sektor lewat = rotational latency</text></svg>",
+     "caption": "Satu cylinder = kumpulan track di posisi yang sama pada semua permukaan. Karena semua head bergerak bersama, membaca satu cylinder penuh tidak butuh seek."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Seek time",
+       "en": "seek time",
+       "arti": "Waktu menggerakkan arm ke cylinder tujuan (3–12 ms, umumnya 9 ms). Sebanding dengan jarak seek."
+      },
+      {
+       "term": "Rotational latency",
+       "en": "rotational latency",
+       "arti": "Waktu menunggu sektor tujuan berputar ke bawah head. Rata-rata = setengah putaran."
+      },
+      {
+       "term": "Transfer rate",
+       "en": "transfer rate",
+       "arti": "Laju data antara drive dan komputer (teoretis 6 Gb/s, efektif sekitar 1 Gb/s)."
+      },
+      {
+       "term": "Positioning time",
+       "en": "random-access time",
+       "arti": "Seek time + rotational latency."
+      },
+      {
+       "term": "Head crash",
+       "en": "head crash",
+       "arti": "Head menyentuh permukaan piringan dan merusaknya; biasanya tidak bisa diperbaiki."
+      },
+      {
+       "term": "Logical block / LBA",
+       "en": "logical block addressing",
+       "arti": "Disk dilihat OS sebagai array 1 dimensi blok logis. Sektor 0 = sektor pertama track pertama cylinder terluar, lalu berurutan per track, per cylinder, dari luar ke dalam."
+      }
+     ]
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "HDD",
+      "poin": [
+       "Ada bagian bergerak: seek + latency",
+       "Murah per GB, kapasitas besar",
+       "Unggul di akses sekuensial",
+       "Perlu disk scheduling"
+      ]
+     },
+     "kanan": {
+      "judul": "NVM / SSD",
+      "poin": [
+       "Tanpa bagian bergerak: tanpa seek, tanpa latency",
+       "Lebih mahal per MB, umur tulis terbatas",
+       "IOPS jauh lebih tinggi, unggul di akses acak",
+       "Bisa langsung ke bus PCIe lewat NVMe"
+      ]
+     }
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 160\"><title>SSD/NAND: page tidak bisa ditimpa; penghapusan per block</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"150\" y=\"24\" text-anchor=\"middle\">1 block NAND (dihapus sekaligus)</text><rect class=\"isi-hijau\" x=\"30\" y=\"34\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"58\" y=\"56\" text-anchor=\"middle\">valid</text><rect class=\"isi-merah\" x=\"92\" y=\"34\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"120\" y=\"56\" text-anchor=\"middle\">invalid</text><rect class=\"isi-hijau\" x=\"154\" y=\"34\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"182\" y=\"56\" text-anchor=\"middle\">valid</text><rect class=\"kotak\" x=\"216\" y=\"34\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"244\" y=\"56\" text-anchor=\"middle\">kosong</text><rect class=\"isi-merah\" x=\"30\" y=\"74\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"58\" y=\"96\" text-anchor=\"middle\">invalid</text><rect class=\"isi-hijau\" x=\"92\" y=\"74\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"120\" y=\"96\" text-anchor=\"middle\">valid</text><rect class=\"kotak\" x=\"154\" y=\"74\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"182\" y=\"96\" text-anchor=\"middle\">kosong</text><rect class=\"kotak\" x=\"216\" y=\"74\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"244\" y=\"96\" text-anchor=\"middle\">kosong</text><text class=\"teks\" x=\"300\" y=\"50\" text-anchor=\"start\">Page ditulis satu per satu, tetapi tidak bisa ditimpa.</text><text class=\"teks\" x=\"300\" y=\"74\" text-anchor=\"start\">Update = tulis ke page kosong, page lama jadi invalid.</text><text class=\"teks-redup\" x=\"300\" y=\"98\" text-anchor=\"start\">Garbage collection memindah page valid lalu</text><text class=\"teks-redup\" x=\"300\" y=\"120\" text-anchor=\"start\">menghapus satu block utuh. Wear leveling meratakan</text><text class=\"teks-redup\" x=\"300\" y=\"142\" text-anchor=\"start\">jumlah hapus antarblock agar umur SSD awet.</text></svg>",
+     "caption": "Karena tidak bisa menimpa di tempat, kontroler SSD menyimpan tabel **FTL** (flash translation layer) untuk mencatat blok logis mana yang valid, melakukan garbage collection, dan menyisakan ruang cadangan (*overprovisioning*). Umur ditulis dalam DWPD: drive 1 TB dengan 5 DWPD tahan ditulis 5 TB per hari selama masa garansi."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "**RAM drive** (misalnya `/dev/ram`, `tmpfs` di Linux) memakai DRAM sebagai storage yang sangat cepat tetapi volatile. Bukan secondary storage, tetapi berguna untuk file sementara yang perlu dibagi antarprogram dengan cepat."
+    }
+   ]
+  },
+  {
+   "judul": "Menghitung waktu akses dan kapasitas disk",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Waktu I/O rata-rata (slide)",
+     "tex": "T_{I/O} = \\underbrace{\\bar t_{seek} + \\tfrac12\\cdot\\tfrac{60}{\\text{RPM}}}_{\\text{access time}} + \\frac{\\text{ukuran}}{\\text{transfer rate}} + \\text{overhead kontroler}",
+     "simbol": [
+      [
+       "\\bar t_{seek}",
+       "rata-rata seek time (diukur dari sepertiga jumlah track)"
+      ],
+      [
+       "\\tfrac{60}{\\text{RPM}}",
+       "waktu satu putaran (detik)"
+      ],
+      [
+       "\\tfrac12",
+       "rata-rata latency = setengah putaran"
+      ]
+     ],
+     "kapan": "Soal \"berapa lama membaca blok X KB\". Ingat 60/RPM dalam detik; kalikan 1.000 untuk ms."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 140\"><title>Hampir seluruh waktu akses HDD habis untuk menggerakkan head dan menunggu putaran, bukan untuk transfer data</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"blok-merah\" x=\"60.0\" y=\"40\" width=\"322.5\" height=\"40\" rx=\"3\"/><text class=\"teks tebal teks-kecil\" x=\"221.27298139984947\" y=\"100\" text-anchor=\"middle\">seek 5 ms</text><rect class=\"blok-kuning\" x=\"382.5\" y=\"40\" width=\"269.0\" height=\"40\" rx=\"3\"/><text class=\"teks tebal teks-kecil\" x=\"517.0476292871734\" y=\"100\" text-anchor=\"middle\">rotational latency 4,17 ms</text><rect class=\"blok-ungu\" x=\"651.5\" y=\"40\" width=\"6.5\" height=\"40\" rx=\"3\"/><rect class=\"blok-hijau\" x=\"658.0\" y=\"40\" width=\"4.0\" height=\"40\" rx=\"3\"/><text class=\"teks-redup teks-kecil\" x=\"658.0002150306418\" y=\"124\" text-anchor=\"end\">kontroler 0,1 ms + transfer 0,031 ms</text><text class=\"teks-redup teks-kecil\" x=\"60\" y=\"28\" text-anchor=\"start\">membaca blok 4 KB, disk 7200 RPM</text><text class=\"teks tebal\" x=\"660\" y=\"28\" text-anchor=\"end\">total ≈ 9,3 ms</text></svg>",
+     "caption": "Proporsi waktu pada contoh slide. Transfer 4 KB hanya sekitar 0,03 ms; sisanya hilang untuk seek dan menunggu putaran. Inilah alasan disk scheduling penting."
+    },
+    {
+     "t": "contoh",
+     "judul": "Contoh slide: blok 4 KB di disk 7200 RPM",
+     "soal": "Rata-rata seek 5 ms, transfer rate 1 Gb/s, overhead kontroler 0,1 ms. Berapa waktu I/O rata-rata untuk 4 KB?",
+     "langkah": [
+      "Satu putaran: $60/7200 = 8{,}33$ ms, rata-rata latency $= 4{,}17$ ms.",
+      "Access time $= 5 + 4{,}17 = 9{,}17$ ms; tambah overhead: $9{,}27$ ms.",
+      "Transfer: $4 \\text{ KB} / 1 \\text{ Gb/s} = 32.768 \\text{ bit} / 10^9 \\approx 0{,}031$ ms (slide memakai 1 GB = 1024² KB).",
+      "Total $9{,}27 + 0{,}031 = 9{,}301$ ms."
+     ],
+     "jawaban": "≈ 9,301 ms; transfer hanya 0,3% dari total."
+    },
+    {
+     "t": "contoh",
+     "judul": "UAS 2013/14: kapasitas dan transfer rate",
+     "soal": "Disk 7200 RPM, sektor 512 B, 160 sektor per track, 7000 cylinder, 20 track per cylinder. Hitung kapasitas (MB) dan transfer rate (KB/s).",
+     "langkah": [
+      "Kapasitas $= 512 \\times 160 \\times 20 \\times 7000 = 11.468.800.000$ B.",
+      "Dalam MB (1 MB = $2^{20}$ B): $11.468.800.000 / 1.048.576 = 10.937{,}5$ MB (atau 11.468,8 MB jika 1 MB = $10^6$ B; tulis asumsinya).",
+      "Satu putaran membaca satu track: $160 \\times 512 = 81.920$ B.",
+      "$7200$ RPM $= 120$ putaran/s, jadi transfer rate $= 81.920 \\times 120 = 9.830.400$ B/s $= 9.600$ KB/s."
+     ],
+     "jawaban": "≈ 10.937,5 MB; 9.600 KB/s."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Kapasitas dihitung dengan **track per cylinder**, bukan jumlah platter. 20 track per cylinder berarti 20 permukaan (10 platter dua sisi). Jangan dikali 2 lagi."
+    }
+   ]
+  },
+  {
+   "judul": "Disk scheduling: mengurutkan antrean permintaan",
+   "blok": [
+    {
+     "t": "p",
+     "x": "OS menyimpan antrean permintaan I/O untuk setiap disk. Kalau disk sedang sibuk, permintaan menumpuk, dan urutan melayaninya menentukan total jarak gerakan head. Tujuannya: **meminimalkan total seek** (memaksimalkan bandwidth) tanpa membuat permintaan tertentu menunggu selamanya."
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Bayangkan lift gedung 200 lantai. Penumpang menekan tombol di lantai 98, 183, 37, 122, 14, 124, 65, 67, dan lift sedang di lantai 53. Melayani sesuai urutan tekan (FCFS) membuat lift naik-turun bolak-balik. Melayani yang terdekat dulu (SSTF) hemat, tetapi lantai jauh bisa terlantar. Naik sampai atas lalu turun (SCAN) adil dan cukup hemat."
+    },
+    {
+     "t": "p",
+     "x": "Semua contoh di bawah memakai soal slide (juga UAS 2013/14): cylinder 0–199, head di **53**, antrean **98, 183, 37, 122, 14, 124, 65, 67**. Sumbu mendatar = nomor cylinder, ke bawah = urutan waktu."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 272\"><title>FCFS: 640 cylinder</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"40\" y1=\"30\" x2=\"690\" y2=\"30\"/><line class=\"garis\" x1=\"40.0\" y1=\"26\" x2=\"40.0\" y2=\"34\"/><line class=\"garis\" x1=\"85.7286432160804\" y1=\"26\" x2=\"85.7286432160804\" y2=\"34\"/><line class=\"garis\" x1=\"160.85427135678393\" y1=\"26\" x2=\"160.85427135678393\" y2=\"34\"/><line class=\"garis\" x1=\"213.11557788944722\" y1=\"26\" x2=\"213.11557788944722\" y2=\"34\"/><line class=\"garis\" x1=\"252.31155778894475\" y1=\"26\" x2=\"252.31155778894475\" y2=\"34\"/><line class=\"garis\" x1=\"258.84422110552765\" y1=\"26\" x2=\"258.84422110552765\" y2=\"34\"/><line class=\"garis\" x1=\"360.10050251256285\" y1=\"26\" x2=\"360.10050251256285\" y2=\"34\"/><line class=\"garis\" x1=\"438.4924623115578\" y1=\"26\" x2=\"438.4924623115578\" y2=\"34\"/><line class=\"garis\" x1=\"445.0251256281407\" y1=\"26\" x2=\"445.0251256281407\" y2=\"34\"/><line class=\"garis\" x1=\"637.7386934673367\" y1=\"26\" x2=\"637.7386934673367\" y2=\"34\"/><line class=\"garis\" x1=\"690.0\" y1=\"26\" x2=\"690.0\" y2=\"34\"/><text class=\"teks-redup teks-kecil\" x=\"40.0\" y=\"20\" text-anchor=\"middle\">0</text><text class=\"teks-redup teks-kecil\" x=\"690.0\" y=\"20\" text-anchor=\"middle\">199</text><text class=\"teks-biru teks-kecil\" x=\"213.11557788944722\" y=\"20\" text-anchor=\"middle\">head 53</text><line class=\"garis-biru\" x1=\"213.1\" y1=\"50\" x2=\"353.2\" y2=\"72.9\" marker-end=\"url(#pn)\"/><line class=\"garis-biru\" x1=\"360.1\" y1=\"74\" x2=\"630.8\" y2=\"97.4\" marker-end=\"url(#pn)\"/><line class=\"garis-biru\" x1=\"637.7\" y1=\"98\" x2=\"167.8\" y2=\"121.6\" marker-end=\"url(#pn)\"/><line class=\"garis-biru\" x1=\"160.9\" y1=\"122\" x2=\"431.5\" y2=\"145.4\" marker-end=\"url(#pn)\"/><line class=\"garis-biru\" x1=\"438.5\" y1=\"146\" x2=\"92.7\" y2=\"169.5\" marker-end=\"url(#pn)\"/><line class=\"garis-biru\" x1=\"85.7\" y1=\"170\" x2=\"438.0\" y2=\"193.5\" marker-end=\"url(#pn)\"/><line class=\"garis-biru\" x1=\"445.0\" y1=\"194\" x2=\"259.3\" y2=\"217.1\" marker-end=\"url(#pn)\"/><line class=\"garis-biru\" x1=\"252.3\" y1=\"218\" x2=\"257.0\" y2=\"235.2\" marker-end=\"url(#pn)\"/><circle class=\"blok-biru\" cx=\"213.1\" cy=\"50\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"223.11557788944722\" y=\"54\" text-anchor=\"start\">53</text><circle class=\"blok-kuning\" cx=\"360.1\" cy=\"74\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"370.10050251256285\" y=\"78\" text-anchor=\"start\">98</text><circle class=\"blok-kuning\" cx=\"637.7\" cy=\"98\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"627.7386934673367\" y=\"102\" text-anchor=\"end\">183</text><circle class=\"blok-kuning\" cx=\"160.9\" cy=\"122\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"170.85427135678393\" y=\"126\" text-anchor=\"start\">37</text><circle class=\"blok-kuning\" cx=\"438.5\" cy=\"146\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"448.4924623115578\" y=\"150\" text-anchor=\"start\">122</text><circle class=\"blok-kuning\" cx=\"85.7\" cy=\"170\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"95.7286432160804\" y=\"174\" text-anchor=\"start\">14</text><circle class=\"blok-kuning\" cx=\"445.0\" cy=\"194\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"455.0251256281407\" y=\"198\" text-anchor=\"start\">124</text><circle class=\"blok-kuning\" cx=\"252.3\" cy=\"218\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"262.31155778894475\" y=\"222\" text-anchor=\"start\">65</text><circle class=\"blok-kuning\" cx=\"258.8\" cy=\"242\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"268.84422110552765\" y=\"246\" text-anchor=\"start\">67</text></svg>",
+     "caption": "**FCFS** (first come first served): layani sesuai urutan datang. 53 → 98 → 183 → 37 → 122 → 14 → 124 → 65 → 67. Total **640** cylinder. Adil tetapi boros: perhatikan lompatan 122 → 14 → 124."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 272\"><title>SSTF: 236 cylinder</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"40\" y1=\"30\" x2=\"690\" y2=\"30\"/><line class=\"garis\" x1=\"40.0\" y1=\"26\" x2=\"40.0\" y2=\"34\"/><line class=\"garis\" x1=\"85.7286432160804\" y1=\"26\" x2=\"85.7286432160804\" y2=\"34\"/><line class=\"garis\" x1=\"160.85427135678393\" y1=\"26\" x2=\"160.85427135678393\" y2=\"34\"/><line class=\"garis\" x1=\"213.11557788944722\" y1=\"26\" x2=\"213.11557788944722\" y2=\"34\"/><line class=\"garis\" x1=\"252.31155778894475\" y1=\"26\" x2=\"252.31155778894475\" y2=\"34\"/><line class=\"garis\" x1=\"258.84422110552765\" y1=\"26\" x2=\"258.84422110552765\" y2=\"34\"/><line class=\"garis\" x1=\"360.10050251256285\" y1=\"26\" x2=\"360.10050251256285\" y2=\"34\"/><line class=\"garis\" x1=\"438.4924623115578\" y1=\"26\" x2=\"438.4924623115578\" y2=\"34\"/><line class=\"garis\" x1=\"445.0251256281407\" y1=\"26\" x2=\"445.0251256281407\" y2=\"34\"/><line class=\"garis\" x1=\"637.7386934673367\" y1=\"26\" x2=\"637.7386934673367\" y2=\"34\"/><line class=\"garis\" x1=\"690.0\" y1=\"26\" x2=\"690.0\" y2=\"34\"/><text class=\"teks-redup teks-kecil\" x=\"40.0\" y=\"20\" text-anchor=\"middle\">0</text><text class=\"teks-redup teks-kecil\" x=\"690.0\" y=\"20\" text-anchor=\"middle\">199</text><text class=\"teks-biru teks-kecil\" x=\"213.11557788944722\" y=\"20\" text-anchor=\"middle\">head 53</text><line class=\"garis-hijau\" x1=\"213.1\" y1=\"50\" x2=\"246.3\" y2=\"70.3\" marker-end=\"url(#pn)\"/><line class=\"garis-hijau\" x1=\"252.3\" y1=\"74\" x2=\"257.0\" y2=\"91.2\" marker-end=\"url(#pn)\"/><line class=\"garis-hijau\" x1=\"258.8\" y1=\"98\" x2=\"167.7\" y2=\"120.3\" marker-end=\"url(#pn)\"/><line class=\"garis-hijau\" x1=\"160.9\" y1=\"122\" x2=\"92.4\" y2=\"143.9\" marker-end=\"url(#pn)\"/><line class=\"garis-hijau\" x1=\"85.7\" y1=\"146\" x2=\"353.1\" y2=\"169.4\" marker-end=\"url(#pn)\"/><line class=\"garis-hijau\" x1=\"360.1\" y1=\"170\" x2=\"431.8\" y2=\"192.0\" marker-end=\"url(#pn)\"/><line class=\"garis-hijau\" x1=\"438.5\" y1=\"194\" x2=\"443.2\" y2=\"211.2\" marker-end=\"url(#pn)\"/><line class=\"garis-hijau\" x1=\"445.0\" y1=\"218\" x2=\"630.8\" y2=\"241.1\" marker-end=\"url(#pn)\"/><circle class=\"blok-biru\" cx=\"213.1\" cy=\"50\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"223.11557788944722\" y=\"54\" text-anchor=\"start\">53</text><circle class=\"blok-kuning\" cx=\"252.3\" cy=\"74\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"262.31155778894475\" y=\"78\" text-anchor=\"start\">65</text><circle class=\"blok-kuning\" cx=\"258.8\" cy=\"98\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"268.84422110552765\" y=\"102\" text-anchor=\"start\">67</text><circle class=\"blok-kuning\" cx=\"160.9\" cy=\"122\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"170.85427135678393\" y=\"126\" text-anchor=\"start\">37</text><circle class=\"blok-kuning\" cx=\"85.7\" cy=\"146\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"95.7286432160804\" y=\"150\" text-anchor=\"start\">14</text><circle class=\"blok-kuning\" cx=\"360.1\" cy=\"170\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"370.10050251256285\" y=\"174\" text-anchor=\"start\">98</text><circle class=\"blok-kuning\" cx=\"438.5\" cy=\"194\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"448.4924623115578\" y=\"198\" text-anchor=\"start\">122</text><circle class=\"blok-kuning\" cx=\"445.0\" cy=\"218\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"455.0251256281407\" y=\"222\" text-anchor=\"start\">124</text><circle class=\"blok-kuning\" cx=\"637.7\" cy=\"242\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"627.7386934673367\" y=\"246\" text-anchor=\"end\">183</text></svg>",
+     "caption": "**SSTF** (shortest seek time first): selalu pilih permintaan terdekat dari posisi head sekarang. 53 → 65 → 67 → 37 → 14 → 98 → 122 → 124 → 183. Total **236**. Mirip SJF: bisa membuat permintaan jauh **kelaparan** (starvation)."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 296\"><title>SCAN ke arah 0: 236 cylinder</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"40\" y1=\"30\" x2=\"690\" y2=\"30\"/><line class=\"garis\" x1=\"40.0\" y1=\"26\" x2=\"40.0\" y2=\"34\"/><line class=\"garis\" x1=\"85.7286432160804\" y1=\"26\" x2=\"85.7286432160804\" y2=\"34\"/><line class=\"garis\" x1=\"160.85427135678393\" y1=\"26\" x2=\"160.85427135678393\" y2=\"34\"/><line class=\"garis\" x1=\"213.11557788944722\" y1=\"26\" x2=\"213.11557788944722\" y2=\"34\"/><line class=\"garis\" x1=\"252.31155778894475\" y1=\"26\" x2=\"252.31155778894475\" y2=\"34\"/><line class=\"garis\" x1=\"258.84422110552765\" y1=\"26\" x2=\"258.84422110552765\" y2=\"34\"/><line class=\"garis\" x1=\"360.10050251256285\" y1=\"26\" x2=\"360.10050251256285\" y2=\"34\"/><line class=\"garis\" x1=\"438.4924623115578\" y1=\"26\" x2=\"438.4924623115578\" y2=\"34\"/><line class=\"garis\" x1=\"445.0251256281407\" y1=\"26\" x2=\"445.0251256281407\" y2=\"34\"/><line class=\"garis\" x1=\"637.7386934673367\" y1=\"26\" x2=\"637.7386934673367\" y2=\"34\"/><line class=\"garis\" x1=\"690.0\" y1=\"26\" x2=\"690.0\" y2=\"34\"/><text class=\"teks-redup teks-kecil\" x=\"40.0\" y=\"20\" text-anchor=\"middle\">0</text><text class=\"teks-redup teks-kecil\" x=\"690.0\" y=\"20\" text-anchor=\"middle\">199</text><text class=\"teks-biru teks-kecil\" x=\"213.11557788944722\" y=\"20\" text-anchor=\"middle\">head 53</text><line class=\"garis-oranye\" x1=\"213.1\" y1=\"50\" x2=\"167.2\" y2=\"71.1\" marker-end=\"url(#pn)\"/><line class=\"garis-oranye\" x1=\"160.9\" y1=\"74\" x2=\"92.4\" y2=\"95.9\" marker-end=\"url(#pn)\"/><line class=\"garis-oranye\" x1=\"85.7\" y1=\"98\" x2=\"46.2\" y2=\"118.7\" marker-end=\"url(#pn)\"/><line class=\"garis-oranye\" x1=\"40.0\" y1=\"122\" x2=\"245.4\" y2=\"145.2\" marker-end=\"url(#pn)\"/><line class=\"garis-oranye\" x1=\"252.3\" y1=\"146\" x2=\"257.0\" y2=\"163.2\" marker-end=\"url(#pn)\"/><line class=\"garis-oranye\" x1=\"258.8\" y1=\"170\" x2=\"353.3\" y2=\"192.4\" marker-end=\"url(#pn)\"/><line class=\"garis-oranye\" x1=\"360.1\" y1=\"194\" x2=\"431.8\" y2=\"216.0\" marker-end=\"url(#pn)\"/><line class=\"garis-oranye\" x1=\"438.5\" y1=\"218\" x2=\"443.2\" y2=\"235.2\" marker-end=\"url(#pn)\"/><line class=\"garis-oranye\" x1=\"445.0\" y1=\"242\" x2=\"630.8\" y2=\"265.1\" marker-end=\"url(#pn)\"/><circle class=\"blok-biru\" cx=\"213.1\" cy=\"50\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"223.11557788944722\" y=\"54\" text-anchor=\"start\">53</text><circle class=\"blok-kuning\" cx=\"160.9\" cy=\"74\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"170.85427135678393\" y=\"78\" text-anchor=\"start\">37</text><circle class=\"blok-kuning\" cx=\"85.7\" cy=\"98\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"95.7286432160804\" y=\"102\" text-anchor=\"start\">14</text><circle class=\"kotak\" cx=\"40.0\" cy=\"122\" r=\"5\"/><text class=\"teks-redup teks-kecil\" x=\"50.0\" y=\"126\" text-anchor=\"start\">0</text><circle class=\"blok-kuning\" cx=\"252.3\" cy=\"146\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"262.31155778894475\" y=\"150\" text-anchor=\"start\">65</text><circle class=\"blok-kuning\" cx=\"258.8\" cy=\"170\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"268.84422110552765\" y=\"174\" text-anchor=\"start\">67</text><circle class=\"blok-kuning\" cx=\"360.1\" cy=\"194\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"370.10050251256285\" y=\"198\" text-anchor=\"start\">98</text><circle class=\"blok-kuning\" cx=\"438.5\" cy=\"218\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"448.4924623115578\" y=\"222\" text-anchor=\"start\">122</text><circle class=\"blok-kuning\" cx=\"445.0\" cy=\"242\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"455.0251256281407\" y=\"246\" text-anchor=\"start\">124</text><circle class=\"blok-kuning\" cx=\"637.7\" cy=\"266\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"627.7386934673367\" y=\"270\" text-anchor=\"end\">183</text></svg>",
+     "caption": "**SCAN** (elevator), bergerak ke arah 0: layani sambil jalan sampai **ujung disk (0)**, lalu berbalik. 53 → 37 → 14 → 0 → 65 → 67 → 98 → 122 → 124 → 183. Total $53 + 183 = $ **236**."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 320\"><title>C-SCAN naik: 382 cylinder dengan lompatan balik</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"40\" y1=\"30\" x2=\"690\" y2=\"30\"/><line class=\"garis\" x1=\"40.0\" y1=\"26\" x2=\"40.0\" y2=\"34\"/><line class=\"garis\" x1=\"85.7286432160804\" y1=\"26\" x2=\"85.7286432160804\" y2=\"34\"/><line class=\"garis\" x1=\"160.85427135678393\" y1=\"26\" x2=\"160.85427135678393\" y2=\"34\"/><line class=\"garis\" x1=\"213.11557788944722\" y1=\"26\" x2=\"213.11557788944722\" y2=\"34\"/><line class=\"garis\" x1=\"252.31155778894475\" y1=\"26\" x2=\"252.31155778894475\" y2=\"34\"/><line class=\"garis\" x1=\"258.84422110552765\" y1=\"26\" x2=\"258.84422110552765\" y2=\"34\"/><line class=\"garis\" x1=\"360.10050251256285\" y1=\"26\" x2=\"360.10050251256285\" y2=\"34\"/><line class=\"garis\" x1=\"438.4924623115578\" y1=\"26\" x2=\"438.4924623115578\" y2=\"34\"/><line class=\"garis\" x1=\"445.0251256281407\" y1=\"26\" x2=\"445.0251256281407\" y2=\"34\"/><line class=\"garis\" x1=\"637.7386934673367\" y1=\"26\" x2=\"637.7386934673367\" y2=\"34\"/><line class=\"garis\" x1=\"690.0\" y1=\"26\" x2=\"690.0\" y2=\"34\"/><text class=\"teks-redup teks-kecil\" x=\"40.0\" y=\"20\" text-anchor=\"middle\">0</text><text class=\"teks-redup teks-kecil\" x=\"690.0\" y=\"20\" text-anchor=\"middle\">199</text><text class=\"teks-biru teks-kecil\" x=\"213.11557788944722\" y=\"20\" text-anchor=\"middle\">head 53</text><line class=\"garis-ungu\" x1=\"213.1\" y1=\"50\" x2=\"246.3\" y2=\"70.3\" marker-end=\"url(#pn)\"/><line class=\"garis-ungu\" x1=\"252.3\" y1=\"74\" x2=\"257.0\" y2=\"91.2\" marker-end=\"url(#pn)\"/><line class=\"garis-ungu\" x1=\"258.8\" y1=\"98\" x2=\"353.3\" y2=\"120.4\" marker-end=\"url(#pn)\"/><line class=\"garis-ungu\" x1=\"360.1\" y1=\"122\" x2=\"431.8\" y2=\"144.0\" marker-end=\"url(#pn)\"/><line class=\"garis-ungu\" x1=\"438.5\" y1=\"146\" x2=\"443.2\" y2=\"163.2\" marker-end=\"url(#pn)\"/><line class=\"garis-ungu\" x1=\"445.0\" y1=\"170\" x2=\"630.8\" y2=\"193.1\" marker-end=\"url(#pn)\"/><line class=\"garis-ungu\" x1=\"637.7\" y1=\"194\" x2=\"683.6\" y2=\"215.1\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"690.0\" y1=\"218\" x2=\"47.0\" y2=\"241.7\"/><line class=\"garis-ungu\" x1=\"40.0\" y1=\"242\" x2=\"79.5\" y2=\"262.7\" marker-end=\"url(#pn)\"/><line class=\"garis-ungu\" x1=\"85.7\" y1=\"266\" x2=\"154.2\" y2=\"287.9\" marker-end=\"url(#pn)\"/><circle class=\"blok-biru\" cx=\"213.1\" cy=\"50\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"223.11557788944722\" y=\"54\" text-anchor=\"start\">53</text><circle class=\"blok-kuning\" cx=\"252.3\" cy=\"74\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"262.31155778894475\" y=\"78\" text-anchor=\"start\">65</text><circle class=\"blok-kuning\" cx=\"258.8\" cy=\"98\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"268.84422110552765\" y=\"102\" text-anchor=\"start\">67</text><circle class=\"blok-kuning\" cx=\"360.1\" cy=\"122\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"370.10050251256285\" y=\"126\" text-anchor=\"start\">98</text><circle class=\"blok-kuning\" cx=\"438.5\" cy=\"146\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"448.4924623115578\" y=\"150\" text-anchor=\"start\">122</text><circle class=\"blok-kuning\" cx=\"445.0\" cy=\"170\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"455.0251256281407\" y=\"174\" text-anchor=\"start\">124</text><circle class=\"blok-kuning\" cx=\"637.7\" cy=\"194\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"627.7386934673367\" y=\"198\" text-anchor=\"end\">183</text><circle class=\"kotak\" cx=\"690.0\" cy=\"218\" r=\"5\"/><text class=\"teks-redup teks-kecil\" x=\"680.0\" y=\"222\" text-anchor=\"end\">199</text><circle class=\"kotak\" cx=\"40.0\" cy=\"242\" r=\"5\"/><text class=\"teks-redup teks-kecil\" x=\"50.0\" y=\"246\" text-anchor=\"start\">0</text><circle class=\"blok-kuning\" cx=\"85.7\" cy=\"266\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"95.7286432160804\" y=\"270\" text-anchor=\"start\">14</text><circle class=\"blok-kuning\" cx=\"160.9\" cy=\"290\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"170.85427135678393\" y=\"294\" text-anchor=\"start\">37</text></svg>",
+     "caption": "**C-SCAN** naik: layani sampai ujung (199), **lompat balik** ke 0 tanpa melayani apa pun (garis putus), lalu lanjut naik. 53 → 65 → 67 → 98 → 122 → 124 → 183 → 199 → 0 → 14 → 37. Total **382** jika lompatan 199 → 0 dihitung, 183 jika tidak. Waktu tunggu lebih merata daripada SCAN."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 272\"><title>C-LOOK naik: 322 cylinder</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"40\" y1=\"30\" x2=\"690\" y2=\"30\"/><line class=\"garis\" x1=\"40.0\" y1=\"26\" x2=\"40.0\" y2=\"34\"/><line class=\"garis\" x1=\"85.7286432160804\" y1=\"26\" x2=\"85.7286432160804\" y2=\"34\"/><line class=\"garis\" x1=\"160.85427135678393\" y1=\"26\" x2=\"160.85427135678393\" y2=\"34\"/><line class=\"garis\" x1=\"213.11557788944722\" y1=\"26\" x2=\"213.11557788944722\" y2=\"34\"/><line class=\"garis\" x1=\"252.31155778894475\" y1=\"26\" x2=\"252.31155778894475\" y2=\"34\"/><line class=\"garis\" x1=\"258.84422110552765\" y1=\"26\" x2=\"258.84422110552765\" y2=\"34\"/><line class=\"garis\" x1=\"360.10050251256285\" y1=\"26\" x2=\"360.10050251256285\" y2=\"34\"/><line class=\"garis\" x1=\"438.4924623115578\" y1=\"26\" x2=\"438.4924623115578\" y2=\"34\"/><line class=\"garis\" x1=\"445.0251256281407\" y1=\"26\" x2=\"445.0251256281407\" y2=\"34\"/><line class=\"garis\" x1=\"637.7386934673367\" y1=\"26\" x2=\"637.7386934673367\" y2=\"34\"/><line class=\"garis\" x1=\"690.0\" y1=\"26\" x2=\"690.0\" y2=\"34\"/><text class=\"teks-redup teks-kecil\" x=\"40.0\" y=\"20\" text-anchor=\"middle\">0</text><text class=\"teks-redup teks-kecil\" x=\"690.0\" y=\"20\" text-anchor=\"middle\">199</text><text class=\"teks-biru teks-kecil\" x=\"213.11557788944722\" y=\"20\" text-anchor=\"middle\">head 53</text><line class=\"garis-ungu\" x1=\"213.1\" y1=\"50\" x2=\"246.3\" y2=\"70.3\" marker-end=\"url(#pn)\"/><line class=\"garis-ungu\" x1=\"252.3\" y1=\"74\" x2=\"257.0\" y2=\"91.2\" marker-end=\"url(#pn)\"/><line class=\"garis-ungu\" x1=\"258.8\" y1=\"98\" x2=\"353.3\" y2=\"120.4\" marker-end=\"url(#pn)\"/><line class=\"garis-ungu\" x1=\"360.1\" y1=\"122\" x2=\"431.8\" y2=\"144.0\" marker-end=\"url(#pn)\"/><line class=\"garis-ungu\" x1=\"438.5\" y1=\"146\" x2=\"443.2\" y2=\"163.2\" marker-end=\"url(#pn)\"/><line class=\"garis-ungu\" x1=\"445.0\" y1=\"170\" x2=\"630.8\" y2=\"193.1\" marker-end=\"url(#pn)\"/><line class=\"garis-ungu\" x1=\"637.7\" y1=\"194\" x2=\"92.7\" y2=\"217.7\" marker-end=\"url(#pn)\"/><line class=\"garis-ungu\" x1=\"85.7\" y1=\"218\" x2=\"154.2\" y2=\"239.9\" marker-end=\"url(#pn)\"/><circle class=\"blok-biru\" cx=\"213.1\" cy=\"50\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"223.11557788944722\" y=\"54\" text-anchor=\"start\">53</text><circle class=\"blok-kuning\" cx=\"252.3\" cy=\"74\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"262.31155778894475\" y=\"78\" text-anchor=\"start\">65</text><circle class=\"blok-kuning\" cx=\"258.8\" cy=\"98\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"268.84422110552765\" y=\"102\" text-anchor=\"start\">67</text><circle class=\"blok-kuning\" cx=\"360.1\" cy=\"122\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"370.10050251256285\" y=\"126\" text-anchor=\"start\">98</text><circle class=\"blok-kuning\" cx=\"438.5\" cy=\"146\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"448.4924623115578\" y=\"150\" text-anchor=\"start\">122</text><circle class=\"blok-kuning\" cx=\"445.0\" cy=\"170\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"455.0251256281407\" y=\"174\" text-anchor=\"start\">124</text><circle class=\"blok-kuning\" cx=\"637.7\" cy=\"194\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"627.7386934673367\" y=\"198\" text-anchor=\"end\">183</text><circle class=\"blok-kuning\" cx=\"85.7\" cy=\"218\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"95.7286432160804\" y=\"222\" text-anchor=\"start\">14</text><circle class=\"blok-kuning\" cx=\"160.9\" cy=\"242\" r=\"5\"/><text class=\"teks teks-kecil\" x=\"170.85427135678393\" y=\"246\" text-anchor=\"start\">37</text></svg>",
+     "caption": "**LOOK / C-LOOK**: sama seperti SCAN / C-SCAN tetapi head hanya pergi sampai **permintaan terjauh**, tidak sampai ujung disk. C-LOOK naik: 53 → 65 → 67 → 98 → 122 → 124 → 183 → 14 → 37 = **322** (lompatan 183 → 14 dihitung). LOOK ke arah 0: 53 → 37 → 14 → 65 → … → 183 = **208**."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Algoritma",
+      "Aturan",
+      "Total (contoh slide)",
+      "Kelebihan",
+      "Kekurangan"
+     ],
+     "baris": [
+      [
+       "FCFS",
+       "Urutan datang",
+       "640",
+       "Adil, sederhana, tanpa starvation",
+       "Gerakan head paling banyak"
+      ],
+      [
+       "SSTF",
+       "Terdekat dulu",
+       "236",
+       "Total seek kecil, intuitif",
+       "Starvation permintaan jauh; tidak selalu optimal"
+      ],
+      [
+       "SCAN",
+       "Sapu sampai ujung, balik",
+       "236 (ke 0) / 331 (ke 199)",
+       "Tanpa starvation, cocok beban berat",
+       "Ujung yang baru dilewati menunggu lama"
+      ],
+      [
+       "C-SCAN",
+       "Sapu satu arah, lompat balik",
+       "382 (lompatan dihitung)",
+       "Waktu tunggu paling merata",
+       "Ada gerakan balik tanpa melayani"
+      ],
+      [
+       "LOOK / C-LOOK",
+       "Seperti SCAN/C-SCAN, berhenti di permintaan terjauh",
+       "299 (LOOK naik) / 322",
+       "Tidak membuang gerakan ke ujung",
+       "Sama seperti versi SCAN-nya"
+      ]
+     ],
+     "caption": "Arah awal SCAN/LOOK menentukan jawaban. Kalau soal tidak menyebutkan arah, tulis asumsi arah yang kamu pakai."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Tiga sumber salah: (1) **arah awal** SCAN/C-SCAN; (2) apakah lompatan balik C-SCAN/C-LOOK ikut dihitung. Di UAS 2020/21, pilihan jawabannya (196 untuk C-SCAN, 162 untuk C-LOOK) hanya cocok jika **lompatan dihitung**; (3) SCAN pergi sampai **ujung disk** (0 atau 199), bukan sampai permintaan terakhir. Slide menulis 208 untuk SCAN, padahal 208 adalah hasil LOOK; dengan definisi SCAN ke arah 0, totalnya 236."
+    },
+    {
+     "t": "contoh",
+     "judul": "UAS 2025/26: cylinder 0–99, head 40, antrean 10, 15, 20, 55, 75, 90",
+     "soal": "Tentukan urutan layanan SSTF, SCAN, dan C-SCAN (asumsikan head bergerak naik), beserta total gerakan head.",
+     "langkah": [
+      "**SSTF**: dari 40, terdekat 55 (15) vs 20 (20) → 55, lalu 75, 90, kemudian 20, 15, 10. Total $15+20+15+70+5+5 = 130$.",
+      "**SCAN naik**: 55, 75, 90, ke ujung 99, balik 20, 15, 10. Total $(99-40) + (99-10) = 59 + 89 = 148$.",
+      "**C-SCAN naik**: 55, 75, 90, ke 99, lompat ke 0, lalu 10, 15, 20. Total $59 + 99 + 20 = 178$ (atau 79 jika lompatan tidak dihitung).",
+      "Jika head diasumsikan turun: SCAN 20, 15, 10, 0, 55, 75, 90 = 130; C-SCAN 20, 15, 10, 0, 99, 90, 75, 55 = 183."
+     ],
+     "jawaban": "SSTF 55-75-90-20-15-10 (130); SCAN naik 55-75-90-(99)-20-15-10 (148); C-SCAN naik 55-75-90-(99→0)-10-15-20 (178)."
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "x": "Disk scheduling muncul di hampir setiap UAS: 2011/12 (elevator + seek time), 2013/14 (FCFS, SSTF, SCAN, C-SCAN dari head 53), 2020/21 (FCFS 317, C-SCAN 196, C-LOOK 162), 2025/26 (SSTF, SCAN, C-SCAN). Pertanyaan pendampingnya: \"kelebihan dan kekurangan\" dan \"mana yang lebih baik secara real-time, SCAN atau SSTF\". Jawaban: SCAN, karena waktu tunggu maksimum terbatas (tidak ada starvation), meskipun total seek SSTF bisa lebih kecil."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Di sistem modern, penjadwalan banyak dilakukan di kontroler drive. Linux memakai **deadline scheduler**: antrean baca dan tulis terpisah (baca diprioritaskan karena proses biasanya menunggu hasil baca), masing-masing dalam urutan LBA (pada dasarnya C-SCAN) dan FCFS; permintaan yang lebih tua dari 500 ms didahulukan. Untuk SSD dipakai **NOOP** (tanpa pengurutan, hanya menggabungkan LBA yang berdekatan) karena tidak ada seek."
+    }
+   ]
+  },
+  {
+   "judul": "Manajemen perangkat, swap space, dan cara akses storage",
+   "blok": [
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Low-level formatting",
+       "x": "Membagi disk menjadi sektor yang bisa dibaca kontroler; tiap sektor berisi header, data (biasanya 512 B), dan ECC."
+      },
+      {
+       "judul": "Partisi",
+       "x": "Membagi disk menjadi satu atau lebih kelompok cylinder, masing-masing diperlakukan sebagai disk logis."
+      },
+      {
+       "judul": "Logical formatting",
+       "x": "\"Membuat file system\": menulis struktur data file system. Blok dikelompokkan menjadi *cluster*: I/O disk per blok, I/O file per cluster."
+      },
+      {
+       "judul": "Mount dan boot",
+       "x": "Saat mount, konsistensi metadata dicek. Boot block berisi bootstrap loader yang tahu cara memuat kernel dari partisi boot (root partition)."
+      }
+     ]
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Raw disk",
+       "en": "raw disk access",
+       "arti": "Partisi tanpa file system; aplikasi seperti database mengelola bloknya sendiri."
+      },
+      {
+       "term": "Bad block",
+       "en": "bad block",
+       "arti": "Sektor rusak. Ditangani dengan *sector sparing* (dipetakan ke sektor cadangan) atau *sector slipping*."
+      },
+      {
+       "term": "Swap space",
+       "en": "swap space",
+       "arti": "Area disk untuk page/proses yang dikeluarkan dari RAM. Bisa di partisi raw (cepat) atau file di dalam file system (praktis)."
+      },
+      {
+       "term": "ECC",
+       "en": "error-correcting code",
+       "arti": "Kode yang bukan hanya mendeteksi tetapi juga memperbaiki error (soft error). Parity dan CRC hanya mendeteksi."
+      }
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 260\"><title>Empat cara komputer mengakses storage</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"40\" width=\"130\" height=\"56\" rx=\"10\"/><text class=\"teks tebal\" x=\"85.0\" y=\"65.0\" text-anchor=\"middle\">Host</text><text class=\"teks-redup teks-kecil\" x=\"85.0\" y=\"83.0\" text-anchor=\"middle\">komputer</text><rect class=\"kotak\" x=\"250\" y=\"10\" width=\"170\" height=\"48\" rx=\"10\"/><text class=\"teks tebal\" x=\"335.0\" y=\"31.0\" text-anchor=\"middle\">Host-attached</text><text class=\"teks-redup teks-kecil\" x=\"335.0\" y=\"49.0\" text-anchor=\"middle\">SATA, NVMe, USB</text><line class=\"garis\" x1=\"150\" y1=\"60\" x2=\"248\" y2=\"36\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"250\" y=\"74\" width=\"170\" height=\"48\" rx=\"10\"/><text class=\"teks tebal\" x=\"335.0\" y=\"95.0\" text-anchor=\"middle\">NAS</text><text class=\"teks-redup teks-kecil\" x=\"335.0\" y=\"113.0\" text-anchor=\"middle\">via LAN: NFS, CIFS</text><line class=\"garis\" x1=\"150\" y1=\"70\" x2=\"248\" y2=\"96\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"250\" y=\"138\" width=\"170\" height=\"48\" rx=\"10\"/><text class=\"teks tebal\" x=\"335.0\" y=\"159.0\" text-anchor=\"middle\">SAN</text><text class=\"teks-redup teks-kecil\" x=\"335.0\" y=\"177.0\" text-anchor=\"middle\">jaringan storage khusus (FC)</text><line class=\"garis\" x1=\"150\" y1=\"84\" x2=\"248\" y2=\"160\" marker-end=\"url(#pn)\"/><rect class=\"isi-oranye\" x=\"250\" y=\"202\" width=\"170\" height=\"48\" rx=\"10\"/><text class=\"teks tebal\" x=\"335.0\" y=\"223.0\" text-anchor=\"middle\">Cloud storage</text><text class=\"teks-redup teks-kecil\" x=\"335.0\" y=\"241.0\" text-anchor=\"middle\">via internet, berbasis API</text><line class=\"garis\" x1=\"120\" y1=\"96\" x2=\"248\" y2=\"224\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"450\" y=\"38\" text-anchor=\"start\">disk menempel langsung lewat bus I/O</text><text class=\"teks-redup teks-kecil\" x=\"450\" y=\"102\" text-anchor=\"start\">tampil sebagai file system jarak jauh</text><text class=\"teks-redup teks-kecil\" x=\"450\" y=\"166\" text-anchor=\"start\">tampil sebagai block device (LUN)</text><text class=\"teks-redup teks-kecil\" x=\"450\" y=\"230\" text-anchor=\"start\">Dropbox, S3, OneDrive, iCloud</text></svg>",
+     "caption": "NAS memakai jaringan biasa dan tampil sebagai file system; SAN memakai jaringan khusus dan tampil sebagai disk (block device); cloud storage diakses lewat API karena latensi dan kemungkinan gagal di internet terlalu besar untuk protokol NAS."
+    }
+   ]
+  },
+  {
+   "judul": "RAID: banyak disk untuk kecepatan dan keandalan",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Satu disk bisa rusak kapan saja. RAID (*redundant array of inexpensive/independent disks*) memakai beberapa disk sekaligus: **striping** membagi data ke beberapa disk agar bisa dibaca paralel (lebih cepat), dan **redundansi** (mirror atau parity) membuat data selamat saat satu disk rusak."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 150\"><title>Tata letak blok pada RAID 0, 1, 4, dan 5</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"76.0\" y=\"24\" text-anchor=\"middle\">RAID 0</text><text class=\"teks-redup teks-kecil\" x=\"76.0\" y=\"40\" text-anchor=\"middle\">striping, 0 cadangan</text><rect class=\"kotak\" x=\"20\" y=\"50\" width=\"50\" height=\"90\" rx=\"8\"/><rect class=\"isi-biru\" x=\"25\" y=\"56\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"45\" y=\"72\" text-anchor=\"middle\">A1</text><rect class=\"isi-biru\" x=\"25\" y=\"82\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"45\" y=\"98\" text-anchor=\"middle\">A3</text><rect class=\"isi-biru\" x=\"25\" y=\"108\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"45\" y=\"124\" text-anchor=\"middle\">A5</text><rect class=\"kotak\" x=\"76\" y=\"50\" width=\"50\" height=\"90\" rx=\"8\"/><rect class=\"isi-biru\" x=\"81\" y=\"56\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"101\" y=\"72\" text-anchor=\"middle\">A2</text><rect class=\"isi-biru\" x=\"81\" y=\"82\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"101\" y=\"98\" text-anchor=\"middle\">A4</text><rect class=\"isi-biru\" x=\"81\" y=\"108\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"101\" y=\"124\" text-anchor=\"middle\">A6</text><text class=\"teks tebal\" x=\"226.0\" y=\"24\" text-anchor=\"middle\">RAID 1</text><text class=\"teks-redup teks-kecil\" x=\"226.0\" y=\"40\" text-anchor=\"middle\">mirroring</text><rect class=\"kotak\" x=\"170\" y=\"50\" width=\"50\" height=\"90\" rx=\"8\"/><rect class=\"isi-biru\" x=\"175\" y=\"56\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"195\" y=\"72\" text-anchor=\"middle\">A1</text><rect class=\"isi-biru\" x=\"175\" y=\"82\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"195\" y=\"98\" text-anchor=\"middle\">A2</text><rect class=\"isi-biru\" x=\"175\" y=\"108\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"195\" y=\"124\" text-anchor=\"middle\">A3</text><rect class=\"kotak\" x=\"226\" y=\"50\" width=\"50\" height=\"90\" rx=\"8\"/><rect class=\"isi-hijau\" x=\"231\" y=\"56\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"251\" y=\"72\" text-anchor=\"middle\">A1'</text><rect class=\"isi-hijau\" x=\"231\" y=\"82\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"251\" y=\"98\" text-anchor=\"middle\">A2'</text><rect class=\"isi-hijau\" x=\"231\" y=\"108\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"251\" y=\"124\" text-anchor=\"middle\">A3'</text><text class=\"teks tebal\" x=\"432.0\" y=\"24\" text-anchor=\"middle\">RAID 4</text><text class=\"teks-redup teks-kecil\" x=\"432.0\" y=\"40\" text-anchor=\"middle\">parity di 1 disk khusus</text><rect class=\"kotak\" x=\"320\" y=\"50\" width=\"50\" height=\"90\" rx=\"8\"/><rect class=\"isi-biru\" x=\"325\" y=\"56\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"345\" y=\"72\" text-anchor=\"middle\">A1</text><rect class=\"isi-biru\" x=\"325\" y=\"82\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"345\" y=\"98\" text-anchor=\"middle\">B1</text><rect class=\"isi-biru\" x=\"325\" y=\"108\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"345\" y=\"124\" text-anchor=\"middle\">C1</text><rect class=\"kotak\" x=\"376\" y=\"50\" width=\"50\" height=\"90\" rx=\"8\"/><rect class=\"isi-biru\" x=\"381\" y=\"56\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"401\" y=\"72\" text-anchor=\"middle\">A2</text><rect class=\"isi-biru\" x=\"381\" y=\"82\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"401\" y=\"98\" text-anchor=\"middle\">B2</text><rect class=\"isi-biru\" x=\"381\" y=\"108\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"401\" y=\"124\" text-anchor=\"middle\">C2</text><rect class=\"kotak\" x=\"432\" y=\"50\" width=\"50\" height=\"90\" rx=\"8\"/><rect class=\"isi-biru\" x=\"437\" y=\"56\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"457\" y=\"72\" text-anchor=\"middle\">A3</text><rect class=\"isi-biru\" x=\"437\" y=\"82\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"457\" y=\"98\" text-anchor=\"middle\">B3</text><rect class=\"isi-biru\" x=\"437\" y=\"108\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"457\" y=\"124\" text-anchor=\"middle\">C3</text><rect class=\"kotak\" x=\"488\" y=\"50\" width=\"50\" height=\"90\" rx=\"8\"/><rect class=\"isi-oranye\" x=\"493\" y=\"56\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"513\" y=\"72\" text-anchor=\"middle\">Pa</text><rect class=\"isi-oranye\" x=\"493\" y=\"82\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"513\" y=\"98\" text-anchor=\"middle\">Pb</text><rect class=\"isi-oranye\" x=\"493\" y=\"108\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"513\" y=\"124\" text-anchor=\"middle\">Pc</text><text class=\"teks tebal\" x=\"672.0\" y=\"24\" text-anchor=\"middle\">RAID 5</text><text class=\"teks-redup teks-kecil\" x=\"672.0\" y=\"40\" text-anchor=\"middle\">parity disebar</text><rect class=\"kotak\" x=\"560\" y=\"50\" width=\"50\" height=\"90\" rx=\"8\"/><rect class=\"isi-biru\" x=\"565\" y=\"56\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"585\" y=\"72\" text-anchor=\"middle\">A1</text><rect class=\"isi-biru\" x=\"565\" y=\"82\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"585\" y=\"98\" text-anchor=\"middle\">B1</text><rect class=\"isi-biru\" x=\"565\" y=\"108\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"585\" y=\"124\" text-anchor=\"middle\">C1</text><rect class=\"kotak\" x=\"616\" y=\"50\" width=\"50\" height=\"90\" rx=\"8\"/><rect class=\"isi-biru\" x=\"621\" y=\"56\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"641\" y=\"72\" text-anchor=\"middle\">A2</text><rect class=\"isi-biru\" x=\"621\" y=\"82\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"641\" y=\"98\" text-anchor=\"middle\">B2</text><rect class=\"isi-oranye\" x=\"621\" y=\"108\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"641\" y=\"124\" text-anchor=\"middle\">Pc</text><rect class=\"kotak\" x=\"672\" y=\"50\" width=\"50\" height=\"90\" rx=\"8\"/><rect class=\"isi-biru\" x=\"677\" y=\"56\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"697\" y=\"72\" text-anchor=\"middle\">A3</text><rect class=\"isi-oranye\" x=\"677\" y=\"82\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"697\" y=\"98\" text-anchor=\"middle\">Pb</text><rect class=\"isi-biru\" x=\"677\" y=\"108\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"697\" y=\"124\" text-anchor=\"middle\">C2</text><rect class=\"kotak\" x=\"728\" y=\"50\" width=\"50\" height=\"90\" rx=\"8\"/><rect class=\"isi-oranye\" x=\"733\" y=\"56\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"753\" y=\"72\" text-anchor=\"middle\">Pa</text><rect class=\"isi-biru\" x=\"733\" y=\"82\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"753\" y=\"98\" text-anchor=\"middle\">B3</text><rect class=\"isi-biru\" x=\"733\" y=\"108\" width=\"40\" height=\"22\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"753\" y=\"124\" text-anchor=\"middle\">C3</text></svg>",
+     "caption": "Biru = data, oranye = parity, hijau = salinan mirror. RAID 4 menaruh semua parity di satu disk (menjadi bottleneck saat menulis); RAID 5 menyebar parity ke semua disk."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Level",
+      "Cara",
+      "Kapasitas berguna (n disk)",
+      "Tahan rusak",
+      "Catatan"
+     ],
+     "baris": [
+      [
+       "RAID 0",
+       "Striping blok, tanpa redundansi",
+       "n",
+       "0 disk",
+       "Paling cepat, tidak aman"
+      ],
+      [
+       "RAID 1",
+       "Mirroring",
+       "n/2",
+       "1 disk per pasangan",
+       "Baca cepat, boros tempat"
+      ],
+      [
+       "RAID 2",
+       "Memory-style ECC (Hamming)",
+       "< n",
+       "1 disk",
+       "Jarang dipakai"
+      ],
+      [
+       "RAID 3",
+       "Bit-interleaved parity",
+       "n − 1",
+       "1 disk",
+       "Satu disk parity"
+      ],
+      [
+       "RAID 4",
+       "Block-interleaved parity",
+       "n − 1",
+       "1 disk",
+       "Disk parity jadi bottleneck tulis"
+      ],
+      [
+       "RAID 5",
+       "Block-interleaved distributed parity",
+       "n − 1",
+       "1 disk",
+       "Paling umum; parity disebar"
+      ],
+      [
+       "RAID 6",
+       "P + Q redundancy (dua parity)",
+       "n − 2",
+       "2 disk",
+       "Untuk array besar"
+      ],
+      [
+       "RAID 0+1 / 1+0",
+       "Stripe lalu mirror / mirror lalu stripe",
+       "n/2",
+       "≥ 1 disk",
+       "Cepat dan andal; 1+0 lebih tahan"
+      ]
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 175\"><title>Parity XOR memungkinkan satu disk yang rusak dibangun ulang dari disk lain</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"40\" y=\"30\" width=\"120\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"100.0\" y=\"57.0\" text-anchor=\"middle\">D0</text><text class=\"teks tebal\" x=\"100.0\" y=\"75.0\" text-anchor=\"middle\">1011</text><rect class=\"isi-merah\" x=\"190\" y=\"30\" width=\"120\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"250.0\" y=\"57.0\" text-anchor=\"middle\">D1</text><text class=\"teks-merah tebal\" x=\"250.0\" y=\"75.0\" text-anchor=\"middle\">rusak!</text><rect class=\"isi-biru\" x=\"340\" y=\"30\" width=\"120\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"400.0\" y=\"57.0\" text-anchor=\"middle\">D2</text><text class=\"teks tebal\" x=\"400.0\" y=\"75.0\" text-anchor=\"middle\">1100</text><rect class=\"isi-oranye\" x=\"490\" y=\"30\" width=\"120\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"550.0\" y=\"57.0\" text-anchor=\"middle\">P</text><text class=\"teks tebal\" x=\"550.0\" y=\"75.0\" text-anchor=\"middle\">0001</text><text class=\"teks-oranye tebal\" x=\"350\" y=\"125\" text-anchor=\"middle\">P = D0 XOR D1 XOR D2 = 1011 XOR 0110 XOR 1100 = 0001</text><text class=\"teks-hijau tebal\" x=\"350\" y=\"155\" text-anchor=\"middle\">D1 hilang: D1 = D0 XOR D2 XOR P = 1011 XOR 1100 XOR 0001 = 0110</text></svg>",
+     "caption": "Parity adalah XOR semua blok data. Karena $a \\oplus a = 0$, blok yang hilang = XOR semua blok lain termasuk parity."
+    },
+    {
+     "t": "rumus",
+     "nama": "Mean time to data loss pada mirroring",
+     "tex": "\\text{MTTDL} = \\frac{\\text{MTTF}^2}{2 \\cdot \\text{MTTR}}",
+     "simbol": [
+      [
+       "\\text{MTTF}",
+       "mean time to failure satu disk"
+      ],
+      [
+       "\\text{MTTR}",
+       "mean time to repair (mengganti dan menyalin ulang)"
+      ]
+     ],
+     "kapan": "Contoh slide: MTTF 100.000 jam, MTTR 10 jam → $100.000^2 / 20 = 5 \\times 10^8$ jam ≈ 57.000 tahun. Data hilang hanya jika disk kedua rusak saat disk pertama sedang diperbaiki."
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "RAID melindungi dari **disk rusak**, bukan dari data korup, file terhapus, atau array yang rusak total. Karena itu ada **hot spare** (disk cadangan yang otomatis menggantikan disk rusak sehingga MTTR turun), **snapshot**, **replication** antar-array, dan checksum di file system seperti ZFS."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "HDD: platter, track, sector, cylinder; waktu akses = seek + rotational latency (½ × 60/RPM) + transfer + overhead.",
+  "SSD tanpa seek/latency, tidak bisa menimpa di tempat (FTL, garbage collection, wear leveling).",
+  "Disk scheduling (head 53, slide): FCFS 640, SSTF 236, SCAN ke 0 236, C-SCAN naik 382, C-LOOK naik 322. Tulis arah dan apakah lompatan balik dihitung.",
+  "Formatting low-level → partisi → logical formatting; boot block; swap space; host-attached, NAS, SAN, cloud.",
+  "RAID 0 striping, 1 mirror, 4 parity khusus, 5 parity tersebar, 6 dua parity; parity = XOR."
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Seek time",
+   "belakang": "Waktu menggerakkan arm ke cylinder tujuan."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Rotational latency",
+   "belakang": "Waktu menunggu sektor berputar ke bawah head; rata-rata ½ × 60/RPM."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Cylinder",
+   "belakang": "Kumpulan track di posisi yang sama pada semua permukaan platter."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Waktu I/O rata-rata",
+   "belakang": "seek + ½·60/RPM + ukuran/transfer rate + overhead kontroler"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "SSTF",
+   "belakang": "Layani permintaan terdekat dari head; total kecil tetapi bisa starvation."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "SCAN vs LOOK",
+   "belakang": "SCAN berjalan sampai ujung disk lalu balik; LOOK hanya sampai permintaan terjauh."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "C-SCAN",
+   "belakang": "Layani satu arah sampai ujung, lompat balik ke awal tanpa melayani; waktu tunggu lebih merata."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "SCAN atau SSTF untuk real-time?",
+   "belakang": "SCAN: waktu tunggu maksimum terbatas, tanpa starvation."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "FTL",
+   "belakang": "Flash translation layer: tabel di kontroler SSD yang memetakan blok logis ke page fisik yang valid."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "NAS vs SAN",
+   "belakang": "NAS: storage via jaringan biasa, tampil sebagai file system. SAN: jaringan storage khusus, tampil sebagai block device."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "RAID 0, 1, 5",
+   "belakang": "0: striping tanpa redundansi. 1: mirroring. 5: striping blok + parity tersebar, tahan 1 disk rusak."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kenapa RAID 5 lebih baik dari RAID 4?",
+   "belakang": "Parity disebar, jadi tidak ada satu disk parity yang menjadi bottleneck saat menulis."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "MTTDL mirroring",
+   "belakang": "$\\text{MTTF}^2 / (2\\cdot\\text{MTTR})$"
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Hot spare",
+   "belakang": "Disk cadangan yang otomatis menggantikan disk rusak pada RAID, sehingga waktu perbaikan turun."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b10-1",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Cylinder 0–99, head di 48 dan bergerak naik. Antrean: 40, 68, 98, 75, 74, 17, 79, 46, 99, 77. Hitung total gerakan head untuk FCFS, C-SCAN, dan C-LOOK (lompatan balik dihitung). (UAS 2020/21)",
+   "petunjuk": "Urutkan dulu antrean: 17, 40, 46, 68, 74, 75, 77, 79, 98, 99.",
+   "jawaban": "FCFS 317, C-SCAN 196, C-LOOK 162",
+   "pembahasan": [
+    {
+     "t": "list",
+     "items": [
+      "**FCFS**: $8 + 28 + 30 + 23 + 1 + 57 + 62 + 33 + 53 + 22 = 317$.",
+      "**C-SCAN naik**: 48 → 68 → … → 99 (51), sudah di ujung 99, lompat ke 0 (99), lalu 17, 40, 46 (46). Total $51 + 99 + 46 = 196$.",
+      "**C-LOOK naik**: 48 → … → 99 (51), lompat ke 17 (82), lalu 40, 46 (29). Total $51 + 82 + 29 = 162$."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b10-2",
+   "level": 1,
+   "tipe": "hitungan",
+   "soal": "Permintaan cylinder 10, 22, 20, 2, 40, 6, 38; head di 20 dan bergerak naik; seek 6 ms per cylinder. Berapa seek time dengan algoritma elevator (versi LOOK, berbalik di permintaan terakhir)? (UAS 2011/12)",
+   "jawaban": "58 cylinder × 6 ms = 348 ms",
+   "pembahasan": "Urutan: 20 (sudah di posisi, 0), 22, 38, 40, lalu berbalik 10, 6, 2. Jarak $2 + 16 + 2 + 30 + 4 + 4 = 58$ cylinder, jadi $58 \\times 6 = 348$ ms. Jika head mula-mula turun: 20, 10, 6, 2, 22, 38, 40 = 56 cylinder = 336 ms."
+  },
+  {
+   "id": "b10-3",
+   "level": 1,
+   "tipe": "hitungan",
+   "soal": "Disk 6000 RPM, rata-rata seek 4 ms. Berapa access time rata-rata (seek + rotational latency)?",
+   "jawaban": "9 ms",
+   "pembahasan": "Satu putaran $60/6000 = 0{,}01$ s $= 10$ ms; rata-rata latency $= 5$ ms. Access time $= 4 + 5 = 9$ ms."
+  },
+  {
+   "id": "b10-4",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "RAID 5 dengan 4 disk. Pada satu stripe, D0 = 0101, D1 = 1110, dan parity P = 0011. Disk D2 rusak. Berapa isi D2 di stripe itu?",
+   "jawaban": "1000",
+   "pembahasan": "$D2 = D0 \\oplus D1 \\oplus P = 0101 \\oplus 1110 \\oplus 0011$. $0101 \\oplus 1110 = 1011$, lalu $1011 \\oplus 0011 = 1000$. Cek: $0101 \\oplus 1110 \\oplus 1000 = 0011 = P$ ✓."
+  }
+ ]
+}

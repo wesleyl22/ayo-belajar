@@ -1,0 +1,685 @@
+{
+ "id": "bab-08",
+ "nomor": 8,
+ "judul": "Manajemen Memori",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [],
+ "sumber": "Deck Memory Management 2026 (K2) · 8 - Memory Management.pdf 2025 · Silberschatz 10e bab 9",
+ "satuKalimat": "OS membagi memori fisik ke banyak proses dengan aman: awalnya dengan memberi tiap proses satu blok berurutan (base/limit), lalu dengan memotong memori menjadi page berukuran sama yang dipetakan lewat page table.",
+ "jembatan": "Di bab Process (materi UTS) kamu sudah tahu bahwa banyak proses berjalan bergantian di satu CPU. Semua proses itu juga harus **ada di memori** sekaligus, karena CPU hanya bisa membaca instruksi dan data dari register dan memori utama. Bab ini menjawab dua pertanyaan: bagaimana proses yang satu tidak bisa merusak memori proses lain, dan bagaimana memori dibagi supaya tidak banyak terbuang.",
+ "bagian": [
+  {
+   "judul": "Memori harus dipagari: base, limit, dan mode kernel",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Bayangkan 20 proses ada di memori bersamaan. Kalau proses A bisa menulis ke alamat mana saja, satu bug di A bisa menimpa kode OS atau data proses B. Jadi setiap akses memori harus **dicek oleh hardware**, bukan dipercayakan ke program."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Base register",
+       "en": "base register",
+       "arti": "Register berisi alamat fisik **terkecil** milik proses yang sedang jalan."
+      },
+      {
+       "term": "Limit register",
+       "en": "limit register",
+       "arti": "Register berisi **ukuran** wilayah memori proses. Alamat sah: base ≤ alamat < base + limit."
+      },
+      {
+       "term": "Instruksi privileged",
+       "en": "privileged instruction",
+       "arti": "Instruksi yang hanya boleh dijalankan di **kernel mode**, misalnya memuat base/limit dan instruksi I/O."
+      },
+      {
+       "term": "Trap",
+       "en": "trap",
+       "arti": "Interupsi yang dibuat oleh software/kesalahan program, yang memaksa CPU pindah ke OS."
+      }
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 260\"><title>Setiap alamat dari CPU dicek terhadap base dan base+limit sebelum boleh menyentuh memori</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"100\" width=\"90\" height=\"50\" rx=\"10\"/><text class=\"teks tebal\" x=\"65.0\" y=\"130.0\" text-anchor=\"middle\">CPU</text><line class=\"garis\" x1=\"110\" y1=\"125\" x2=\"160\" y2=\"125\" marker-end=\"url(#pn)\"/><polygon class=\"isi-biru\" points=\"230,80 300,125 230,170 160,125\"/><text class=\"teks tebal\" x=\"230\" y=\"120\" text-anchor=\"middle\">alamat</text><text class=\"teks tebal\" x=\"230\" y=\"138\" text-anchor=\"middle\">≥ base?</text><line class=\"garis\" x1=\"300\" y1=\"125\" x2=\"360\" y2=\"125\" marker-end=\"url(#pn)\"/><text class=\"teks-hijau teks-kecil\" x=\"330\" y=\"115\" text-anchor=\"middle\">ya</text><polygon class=\"isi-biru\" points=\"440,80 520,125 440,170 360,125\"/><text class=\"teks tebal\" x=\"440\" y=\"120\" text-anchor=\"middle\">alamat &lt;</text><text class=\"teks tebal\" x=\"440\" y=\"138\" text-anchor=\"middle\">base+limit?</text><line class=\"garis\" x1=\"520\" y1=\"125\" x2=\"580\" y2=\"125\" marker-end=\"url(#pn)\"/><text class=\"teks-hijau teks-kecil\" x=\"550\" y=\"115\" text-anchor=\"middle\">ya</text><rect class=\"isi-hijau\" x=\"580\" y=\"100\" width=\"120\" height=\"50\" rx=\"10\"/><text class=\"teks tebal\" x=\"640.0\" y=\"130.0\" text-anchor=\"middle\">Memori</text><line class=\"garis\" x1=\"230\" y1=\"170\" x2=\"230\" y2=\"210\" marker-end=\"url(#pn)\"/><text class=\"teks-merah teks-kecil\" x=\"242\" y=\"195\" text-anchor=\"start\">tidak</text><line class=\"garis\" x1=\"440\" y1=\"170\" x2=\"440\" y2=\"210\" marker-end=\"url(#pn)\"/><text class=\"teks-merah teks-kecil\" x=\"452\" y=\"195\" text-anchor=\"start\">tidak</text><rect class=\"isi-merah\" x=\"160\" y=\"210\" width=\"360\" height=\"36\" rx=\"10\"/><text class=\"teks tebal\" x=\"340\" y=\"233\" text-anchor=\"middle\">trap ke OS: addressing error</text><text class=\"teks-redup\" x=\"360\" y=\"40\" text-anchor=\"middle\">base = 300040, limit = 120900 → alamat sah 300040 … 420939</text></svg>",
+     "caption": "Setiap akses memori dari **user mode** melewati dua pengecekan ini di hardware. Gagal di salah satunya → trap *addressing error* ke OS. Kernel mode tidak dicek, sehingga OS bisa membaca memori semua proses (misalnya parameter system call)."
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Base dan limit itu seperti pagar di sekeliling satu petak tanah. Proses bebas bergerak di dalam petaknya, tetapi begitu melangkah keluar pagar, alarm (trap) berbunyi."
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Kenapa memuat base/limit harus privileged?",
+     "x": "Kalau proses boleh mengubah base dan limit miliknya, ia tinggal memperlebar pagar sampai menutupi OS atau proses lain, dan proteksi jadi tidak berarti. Karena itu hanya OS (kernel mode) yang boleh memuatnya."
+    },
+    {
+     "t": "h",
+     "x": "Address binding: kapan alamat final ditentukan?"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Waktu binding",
+      "Apa yang terjadi",
+      "Butuh",
+      "Alamat logis = fisik?"
+     ],
+     "baris": [
+      [
+       "Compile time",
+       "Compiler langsung menulis alamat final (kode absolut)",
+       "Tidak ada; harus compile ulang kalau lokasi berubah",
+       "Ya"
+      ],
+      [
+       "Load time",
+       "Compiler membuat kode *relocatable*, loader menyesuaikan alamat sekali saat dimuat",
+       "Relocating loader",
+       "Ya"
+      ],
+      [
+       "Execution time",
+       "Alamat diterjemahkan setiap kali dipakai, proses boleh dipindah saat jalan",
+       "Hardware MMU",
+       "**Tidak**"
+      ]
+     ],
+     "caption": "Sistem modern memakai execution-time binding."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 200\"><title>MMU menambahkan relocation register ke setiap alamat logis</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"70\" width=\"110\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"75.0\" y=\"97.0\" text-anchor=\"middle\">CPU</text><text class=\"teks-redup teks-kecil\" x=\"75.0\" y=\"115.0\" text-anchor=\"middle\">alamat logis</text><line class=\"garis\" x1=\"130\" y1=\"100\" x2=\"230\" y2=\"100\" marker-end=\"url(#pn)\"/><text class=\"teks-biru tebal\" x=\"150\" y=\"88\" text-anchor=\"middle\">346</text><circle class=\"isi-kuning\" cx=\"270\" cy=\"100\" r=\"36\"/><text class=\"teks tebal\" x=\"270\" y=\"106\" text-anchor=\"middle\">+</text><rect class=\"isi-ungu\" x=\"215\" y=\"150\" width=\"110\" height=\"36\" rx=\"10\"/><text class=\"teks tebal\" x=\"270.0\" y=\"173.0\" text-anchor=\"middle\">reloc 14000</text><line class=\"garis\" x1=\"270\" y1=\"150\" x2=\"270\" y2=\"138\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"306\" y1=\"100\" x2=\"458\" y2=\"100\" marker-end=\"url(#pn)\"/><text class=\"teks-hijau tebal\" x=\"424\" y=\"88\" text-anchor=\"middle\">14346</text><rect class=\"isi-hijau\" x=\"460\" y=\"70\" width=\"130\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"525.0\" y=\"97.0\" text-anchor=\"middle\">Memori</text><text class=\"teks-redup teks-kecil\" x=\"525.0\" y=\"115.0\" text-anchor=\"middle\">alamat fisik</text><rect class=\"garis-putus\" x=\"170\" y=\"20\" width=\"220\" height=\"160\" rx=\"14\"/><text class=\"teks-redup teks-kecil\" x=\"280\" y=\"14\" text-anchor=\"middle\">MMU (hardware)</text></svg>",
+     "caption": "**MMU** (Memory Management Unit) adalah hardware yang menerjemahkan alamat saat runtime. Versi paling sederhana menambahkan *relocation register* (nama lain base register) ke setiap alamat logis: $346 + 14000 = 14346$. Program tidak pernah melihat alamat fisik."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Alamat logis (virtual)",
+      "poin": [
+       "Dihasilkan CPU/program",
+       "Dimulai dari 0 untuk setiap proses",
+       "Yang dilihat programmer"
+      ]
+     },
+     "kanan": {
+      "judul": "Alamat fisik",
+      "poin": [
+       "Dilihat oleh unit memori",
+       "Lokasi byte sebenarnya di RAM",
+       "Hasil terjemahan MMU"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Slide juga membahas **dynamic loading** (rutin baru dimuat saat dipanggil, tidak butuh dukungan khusus OS; contoh `dlopen`) dan **dynamic linking** (shared library dihubungkan saat eksekusi lewat *stub*, butuh bantuan OS)."
+    },
+    {
+     "t": "inti",
+     "x": "Hardware mengecek setiap akses memori; hanya OS yang boleh mengatur pagar itu."
+    }
+   ]
+  },
+  {
+   "judul": "Alokasi kontigu: memilih hole untuk setiap proses",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Dengan satu base dan satu limit, setiap proses harus menempati **satu blok berurutan**. Proses datang dan pergi dengan ukuran berbeda, sehingga memori lama-lama berisi blok terpakai yang diselingi ruang kosong."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Partisi variabel",
+       "en": "variable partition",
+       "arti": "Setiap proses mendapat satu blok seukuran kebutuhannya."
+      },
+      {
+       "term": "Hole",
+       "en": "hole",
+       "arti": "Blok memori kosong. Hole bersebelahan digabung saat proses keluar."
+      },
+      {
+       "term": "Bitmap",
+       "en": "bitmap",
+       "arti": "Satu bit per unit alokasi (1 terpakai, 0 kosong). Kecil, tetapi mencari k bit 0 berurutan itu lambat."
+      },
+      {
+       "term": "Linked list",
+       "en": "linked list",
+       "arti": "Daftar segmen (proses atau hole, awal, panjang), diurutkan menurut alamat sehingga mudah digabung."
+      }
+     ]
+    },
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "First fit",
+       "x": "Telusuri dari awal daftar; ambil hole **pertama** yang cukup. Paling cepat."
+      },
+      {
+       "judul": "Best fit",
+       "x": "Telusuri **semua** hole; ambil yang cukup dan **paling kecil**. Sisa hole jadi serpihan kecil."
+      },
+      {
+       "judul": "Worst fit",
+       "x": "Telusuri semua; ambil hole **paling besar**. Dalam simulasi paling buruk dari sisi waktu dan utilisasi."
+      },
+      {
+       "judul": "Next fit",
+       "x": "Seperti first fit, tetapi mulai dari hole **setelah** alokasi terakhir. Sedikit lebih buruk dari first fit."
+      }
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 220\"><title>Untuk proses 200 MB, first dan best fit memilih hole 205, worst fit memilih hole 300</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup\" x=\"20\" y=\"40\" text-anchor=\"start\">Memori: P = terpakai, H = hole (MB). Request pertama: 200 MB</text><rect class=\"kotak\" x=\"20\" y=\"60\" width=\"34\" height=\"70\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"37\" y=\"100\" text-anchor=\"middle\">P</text><rect class=\"kotak\" x=\"54\" y=\"60\" width=\"55.00000000000001\" height=\"70\" rx=\"4\"/><text class=\"teks tebal\" x=\"81.5\" y=\"92\" text-anchor=\"middle\">H1</text><text class=\"teks-redup\" x=\"81.5\" y=\"110\" text-anchor=\"middle\">100</text><rect class=\"kotak\" x=\"109.0\" y=\"60\" width=\"34\" height=\"70\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"126.0\" y=\"100\" text-anchor=\"middle\">P</text><rect class=\"kotak\" x=\"143.0\" y=\"60\" width=\"22.0\" height=\"70\" rx=\"4\"/><text class=\"teks tebal\" x=\"154.0\" y=\"92\" text-anchor=\"middle\">H2</text><text class=\"teks-redup\" x=\"154.0\" y=\"110\" text-anchor=\"middle\">40</text><rect class=\"kotak\" x=\"165.0\" y=\"60\" width=\"34\" height=\"70\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"182.0\" y=\"100\" text-anchor=\"middle\">P</text><rect class=\"kotak\" x=\"199.0\" y=\"60\" width=\"93.50000000000001\" height=\"70\" rx=\"4\"/><text class=\"teks tebal\" x=\"245.75\" y=\"92\" text-anchor=\"middle\">H3</text><text class=\"teks-redup\" x=\"245.75\" y=\"110\" text-anchor=\"middle\">170</text><rect class=\"kotak\" x=\"292.5\" y=\"60\" width=\"34\" height=\"70\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"309.5\" y=\"100\" text-anchor=\"middle\">P</text><rect class=\"kotak\" x=\"326.5\" y=\"60\" width=\"112.75000000000001\" height=\"70\" rx=\"4\"/><text class=\"teks tebal\" x=\"382.875\" y=\"92\" text-anchor=\"middle\">H4</text><text class=\"teks-redup\" x=\"382.875\" y=\"110\" text-anchor=\"middle\">205</text><rect class=\"kotak\" x=\"439.25\" y=\"60\" width=\"34\" height=\"70\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"456.25\" y=\"100\" text-anchor=\"middle\">P</text><rect class=\"kotak\" x=\"473.25\" y=\"60\" width=\"165.0\" height=\"70\" rx=\"4\"/><text class=\"teks tebal\" x=\"555.75\" y=\"92\" text-anchor=\"middle\">H5</text><text class=\"teks-redup\" x=\"555.75\" y=\"110\" text-anchor=\"middle\">300</text><rect class=\"kotak\" x=\"638.25\" y=\"60\" width=\"34\" height=\"70\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"655.25\" y=\"100\" text-anchor=\"middle\">P</text><rect class=\"kotak\" x=\"672.25\" y=\"60\" width=\"101.75000000000001\" height=\"70\" rx=\"4\"/><text class=\"teks tebal\" x=\"723.125\" y=\"92\" text-anchor=\"middle\">H6</text><text class=\"teks-redup\" x=\"723.125\" y=\"110\" text-anchor=\"middle\">185</text><line class=\"garis-hijau\" x1=\"382.875\" y1=\"175\" x2=\"382.875\" y2=\"134\" marker-end=\"url(#pn)\"/><text class=\"teks-hijau tebal\" x=\"382.875\" y=\"192\" text-anchor=\"middle\">first &amp; best fit</text><line class=\"garis-oranye\" x1=\"555.75\" y1=\"175\" x2=\"555.75\" y2=\"134\" marker-end=\"url(#pn)\"/><text class=\"teks-oranye tebal\" x=\"555.75\" y=\"192\" text-anchor=\"middle\">worst fit</text></svg>",
+     "caption": "Data UAS 2025/26. Untuk request pertama (200 MB), hole yang cukup hanya H4 (205) dan H5 (300). First fit dan best fit sama-sama memilih H4; worst fit memilih H5 yang terbesar."
+    },
+    {
+     "t": "contoh",
+     "judul": "UAS 2025/26 no. 1: tiga strategi",
+     "soal": "Hole (MB): 100, 40, 170, 205, 300, 185. Proses berurutan: 200, 15, 185, 75, 175, 80. Petakan dengan first, best, dan worst fit. Adakah proses yang gagal?",
+     "langkah": [
+      {
+       "judul": "First fit",
+       "x": "200→H4 (sisa 5) · 15→H1 (85) · 185→H5 (115) · 75→H1 (10) · 175→H6 (10) · 80→H3 (90). Semua berhasil."
+      },
+      {
+       "judul": "Best fit",
+       "x": "200→H4 (5) · 15→H2 (25) · 185→H6 (0, pas) · 75→H1 (25) · 175→H5 (125) · 80→H5 (45). Semua berhasil, dan hole 170 masih utuh."
+      },
+      {
+       "judul": "Worst fit",
+       "x": "200→H5 (100) · 15→H4 (190) · 185→H4 (5) · 75→H6 (110) · **175 gagal**: hole terbesar tinggal 170 · 80→H3 (90)."
+      },
+      {
+       "judul": "Kenapa 175 gagal?",
+       "x": "Saat itu total ruang kosong 100+40+170+5+100+110 = 525 MB, jauh di atas 175. Tetapi tidak ada **satu** hole pun ≥ 175, karena worst fit sudah memecah hole-hole besar (300 dan 205) untuk proses kecil. Inilah fragmentasi eksternal."
+      }
+     ],
+     "jawaban": "Hanya worst fit yang gagal (proses 175 MB). First fit paling cepat; best fit menyisakan hole besar (170) tetapi menghasilkan serpihan; worst fit menghancurkan hole besar."
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "x": "Soal fit muncul di UAS 2020/21 (hole 10, 4, 20, 18, 7, 9, 12, 15 dengan request 12, 10, 8 → first 20/10/18, best 12/10/9, worst 20/18/15, next 20/18/9) dan UAS 2025/26. Selalu tulis tabel penempatan per proses beserta sisa hole."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Kalau satu proses gagal, **jangan berhenti**: proses berikutnya tetap dicoba. Di worst fit di atas, 80 MB masih berhasil masuk ke H3."
+    }
+   ]
+  },
+  {
+   "judul": "Fragmentasi: ruang yang ada tetapi tidak terpakai",
+   "blok": [
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Fragmentasi eksternal",
+      "poin": [
+       "Total ruang kosong **cukup**, tetapi terpecah dan tidak berurutan",
+       "Terjadi di **luar** blok yang dialokasikan",
+       "Masalah utama alokasi kontigu"
+      ]
+     },
+     "kanan": {
+      "judul": "Fragmentasi internal",
+      "poin": [
+       "Blok yang diberikan sedikit **lebih besar** dari permintaan",
+       "Sisa terbuang **di dalam** blok",
+       "Terjadi karena alokasi dibulatkan ke unit tetap (misalnya page)"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Eksternal: parkiran punya 3 slot kosong, tetapi terpisah-pisah, sehingga bus yang butuh 3 slot berurutan tidak bisa parkir. Internal: motor diparkir di slot mobil; slotnya terpakai, tetapi sebagian besar ruangnya kosong."
+    },
+    {
+     "t": "rumus",
+     "nama": "50-percent rule (first fit)",
+     "tex": "\\text{N blok teralokasi} \\Rightarrow \\approx 0{,}5N \\text{ blok hilang} \\Rightarrow \\frac{0{,}5N}{1{,}5N} = \\frac13 \\text{ memori tak terpakai}",
+     "simbol": [
+      [
+       "N",
+       "jumlah blok yang sedang dialokasikan"
+      ]
+     ],
+     "kapan": "Untuk menjelaskan seberapa parah fragmentasi eksternal (hasil analisis statistik first fit)."
+    },
+    {
+     "t": "p",
+     "x": "Kenapa OS sengaja memberi lebih dari yang diminta? Slide memberi contoh: hole 18.464 B dan request 18.462 B akan menyisakan hole 2 byte. Mencatat hole sekecil itu lebih mahal daripada ukurannya, jadi memori dibagi dalam blok berukuran tetap dan request dibulatkan ke atas. Sisa yang tidak terpakai di blok terakhir itulah fragmentasi internal."
+    },
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Compaction",
+       "x": "Geser semua proses ke satu ujung supaya semua hole bergabung. Hanya mungkin dengan relokasi dinamis (execution time). Mahal: proses dihentikan selama dipindah, dan proses yang sedang I/O ke buffernya tidak bisa dipindah (solusi: kunci proses di memori atau I/O hanya lewat buffer OS)."
+      },
+      {
+       "judul": "Izinkan alamat proses tidak kontigu",
+       "x": "Solusi yang lebih elegan: paging (bagian berikutnya)."
+      }
+     ]
+    },
+    {
+     "t": "rumus",
+     "nama": "Biaya compaction (slide)",
+     "tex": "T = \\frac{M}{B},\\qquad B = \\frac{w}{2t}",
+     "simbol": [
+      [
+       "M",
+       "jumlah byte yang dipindah (ukuran proses yang direlokasi)"
+      ],
+      [
+       "B",
+       "laju salin; satu word = satu baca + satu tulis"
+      ],
+      [
+       "w",
+       "ukuran word"
+      ],
+      [
+       "t",
+       "waktu satu akses memori"
+      ]
+     ],
+     "kapan": "Soal \"berapa lama compaction\". Contoh slide: 16 GB, 8 B per 8 ns = 1 GB/s → sekitar 16 s. Latihan slide: 4 GB, word 32 bit, 4 ns per akses → B = 4 B / 8 ns = 0,5 GB/s → sekitar 8 s.",
+     "catatan": "Karena proses berhenti selama dipindah dan proses dengan I/O pending tidak bisa dipindah, compaction biasanya tidak dilakukan."
+    }
+   ]
+  },
+  {
+   "judul": "Paging: memotong memori menjadi potongan berukuran sama",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Fragmentasi eksternal muncul karena proses harus berurutan. Paging menghapus syarat itu: proses dipotong menjadi potongan kecil berukuran sama, dan setiap potongan boleh ditaruh di slot kosong mana pun."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Frame",
+       "en": "frame",
+       "arti": "Potongan memori **fisik** berukuran tetap (pangkat 2, 512 B sampai 16 MB; umumnya 4 KB)."
+      },
+      {
+       "term": "Page",
+       "en": "page",
+       "arti": "Potongan memori **logis** proses, ukurannya sama dengan frame."
+      },
+      {
+       "term": "Page table",
+       "en": "page table",
+       "arti": "Tabel per proses: entri ke-p berisi nomor frame tempat page p disimpan."
+      },
+      {
+       "term": "Page number p, offset d",
+       "en": "page number, page offset",
+       "arti": "Alamat logis dipotong menjadi p (bagian atas, indeks page table) dan d (bagian bawah, posisi di dalam page)."
+      },
+      {
+       "term": "Frame table",
+       "en": "frame table",
+       "arti": "Tabel milik OS dengan satu entri per frame fisik: kosong atau dipakai page mana dari proses mana."
+      }
+     ]
+    },
+    {
+     "t": "rumus",
+     "nama": "Translasi alamat paging",
+     "tex": "p = \\left\\lfloor \\frac{A}{2^n} \\right\\rfloor,\\quad d = A \\bmod 2^n,\\quad \\text{fisik} = f \\cdot 2^n + d",
+     "simbol": [
+      [
+       "A",
+       "alamat logis (m bit)"
+      ],
+      [
+       "2^n",
+       "ukuran page; d memakai n bit bawah"
+      ],
+      [
+       "p",
+       "page number, memakai m − n bit atas"
+      ],
+      [
+       "f",
+       "nomor frame dari page table[p]"
+      ]
+     ],
+     "kapan": "Semua soal \"terjemahkan alamat\" dan \"berapa bit untuk p dan d\". Karena ukuran page pangkat 2, hardware cukup memotong bit, tanpa pembagian."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 350\"><title>Alamat logis 3322 dipotong menjadi p=3 dan d=250, page table memberi frame 7, alamat fisik 7418</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"24\" text-anchor=\"start\">alamat logis 3322 (page 1 KB = 2¹⁰)</text><rect class=\"isi-biru\" x=\"30\" y=\"50\" width=\"18\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"39.0\" y=\"70\" text-anchor=\"middle\">0</text><rect class=\"isi-biru\" x=\"48\" y=\"50\" width=\"18\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"57.0\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-biru\" x=\"66\" y=\"50\" width=\"18\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"75.0\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"84\" y=\"50\" width=\"18\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"93.0\" y=\"70\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"102\" y=\"50\" width=\"18\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"111.0\" y=\"70\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"120\" y=\"50\" width=\"18\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"129.0\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"138\" y=\"50\" width=\"18\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"147.0\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"156\" y=\"50\" width=\"18\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"165.0\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"174\" y=\"50\" width=\"18\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"183.0\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"192\" y=\"50\" width=\"18\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"201.0\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"210\" y=\"50\" width=\"18\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"219.0\" y=\"70\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"228\" y=\"50\" width=\"18\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"237.0\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"246\" y=\"50\" width=\"18\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"255.0\" y=\"70\" text-anchor=\"middle\">0</text><text class=\"teks-biru tebal\" x=\"57.0\" y=\"100\" text-anchor=\"middle\">p = 3</text><text class=\"teks-kuning tebal\" x=\"174\" y=\"100\" text-anchor=\"middle\">d = 250</text><text class=\"teks-redup teks-kecil\" x=\"250\" y=\"112\" text-anchor=\"start\">page table</text><rect class=\"kotak\" x=\"250\" y=\"120\" width=\"40\" height=\"24\" rx=\"2\"/><text class=\"teks-redup teks-kecil\" x=\"270\" y=\"137\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"292\" y=\"120\" width=\"60\" height=\"24\" rx=\"2\"/><text class=\"teks\" x=\"322\" y=\"137\" text-anchor=\"middle\">5</text><rect class=\"kotak\" x=\"250\" y=\"146\" width=\"40\" height=\"24\" rx=\"2\"/><text class=\"teks-redup teks-kecil\" x=\"270\" y=\"163\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"292\" y=\"146\" width=\"60\" height=\"24\" rx=\"2\"/><text class=\"teks\" x=\"322\" y=\"163\" text-anchor=\"middle\">9</text><rect class=\"kotak\" x=\"250\" y=\"172\" width=\"40\" height=\"24\" rx=\"2\"/><text class=\"teks-redup teks-kecil\" x=\"270\" y=\"189\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"292\" y=\"172\" width=\"60\" height=\"24\" rx=\"2\"/><text class=\"teks\" x=\"322\" y=\"189\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"250\" y=\"198\" width=\"40\" height=\"24\" rx=\"2\"/><text class=\"teks-redup teks-kecil\" x=\"270\" y=\"215\" text-anchor=\"middle\">3</text><rect class=\"isi-biru\" x=\"292\" y=\"198\" width=\"60\" height=\"24\" rx=\"2\"/><text class=\"teks\" x=\"322\" y=\"215\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"250\" y=\"224\" width=\"40\" height=\"24\" rx=\"2\"/><text class=\"teks-redup teks-kecil\" x=\"270\" y=\"241\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"292\" y=\"224\" width=\"60\" height=\"24\" rx=\"2\"/><text class=\"teks\" x=\"322\" y=\"241\" text-anchor=\"middle\">–</text><rect class=\"kotak\" x=\"250\" y=\"250\" width=\"40\" height=\"24\" rx=\"2\"/><text class=\"teks-redup teks-kecil\" x=\"270\" y=\"267\" text-anchor=\"middle\">5</text><rect class=\"kotak\" x=\"292\" y=\"250\" width=\"60\" height=\"24\" rx=\"2\"/><text class=\"teks\" x=\"322\" y=\"267\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"250\" y=\"276\" width=\"40\" height=\"24\" rx=\"2\"/><text class=\"teks-redup teks-kecil\" x=\"270\" y=\"293\" text-anchor=\"middle\">6</text><rect class=\"kotak\" x=\"292\" y=\"276\" width=\"60\" height=\"24\" rx=\"2\"/><text class=\"teks\" x=\"322\" y=\"293\" text-anchor=\"middle\">11</text><rect class=\"kotak\" x=\"250\" y=\"302\" width=\"40\" height=\"24\" rx=\"2\"/><text class=\"teks-redup teks-kecil\" x=\"270\" y=\"319\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"292\" y=\"302\" width=\"60\" height=\"24\" rx=\"2\"/><text class=\"teks\" x=\"322\" y=\"319\" text-anchor=\"middle\">1</text><path class=\"garis\" d=\"M57.0,106 C 57.0,210 200,210 248,210\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis-hijau\" d=\"M354,210 C 420,210 430,65 456,65\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-hijau tebal\" x=\"430\" y=\"160\" text-anchor=\"start\">frame 7</text><path class=\"garis-putus\" d=\"M174,48 V38 H604 V46\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"30\" text-anchor=\"middle\">offset disalin apa adanya</text><text class=\"teks-redup teks-kecil\" x=\"470\" y=\"24\" text-anchor=\"start\">alamat fisik</text><rect class=\"isi-hijau\" x=\"460\" y=\"50\" width=\"16\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"468\" y=\"70\" text-anchor=\"middle\">0</text><rect class=\"isi-hijau\" x=\"476\" y=\"50\" width=\"16\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"484\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-hijau\" x=\"492\" y=\"50\" width=\"16\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"500\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-hijau\" x=\"508\" y=\"50\" width=\"16\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"516\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"524\" y=\"50\" width=\"16\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"532\" y=\"70\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"540\" y=\"50\" width=\"16\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"548\" y=\"70\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"556\" y=\"50\" width=\"16\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"564\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"572\" y=\"50\" width=\"16\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"580\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"588\" y=\"50\" width=\"16\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"596\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"604\" y=\"50\" width=\"16\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"612\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"620\" y=\"50\" width=\"16\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"628\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"636\" y=\"50\" width=\"16\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"644\" y=\"70\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"652\" y=\"50\" width=\"16\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"660\" y=\"70\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"668\" y=\"50\" width=\"16\" height=\"30\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"676\" y=\"70\" text-anchor=\"middle\">0</text><text class=\"teks-hijau tebal\" x=\"492\" y=\"100\" text-anchor=\"middle\">f = 7</text><text class=\"teks-kuning tebal\" x=\"604\" y=\"100\" text-anchor=\"middle\">d = 250</text><rect class=\"isi-hijau\" x=\"440\" y=\"260\" width=\"260\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"570\" y=\"285\" text-anchor=\"middle\">7 × 1024 + 250</text><text class=\"teks-hijau tebal\" x=\"570\" y=\"307\" text-anchor=\"middle\">= 7418</text></svg>",
+     "caption": "Contoh: page 1 KB ($n=10$), ruang alamat 8 page (3 bit p). Alamat 3322 = $3 \\times 1024 + 250$. Page table[3] = 7, jadi alamat fisik $7 \\times 1024 + 250 = 7418$. Offset tidak berubah; hanya nomor page yang diganti nomor frame."
+    },
+    {
+     "t": "contoh",
+     "judul": "Menghitung fragmentasi internal",
+     "soal": "Proses berukuran 72.766 B, page 2.048 B. Berapa frame yang dibutuhkan, dan berapa byte fragmentasi internalnya?",
+     "langkah": [
+      "$72.766 / 2.048 = 35$ page penuh, sisa $72.766 - 35 \\times 2.048 = 1.086$ B.",
+      "Sisa 1.086 B tetap butuh satu frame utuh, jadi total **36 frame**.",
+      "Fragmentasi internal $= 2.048 - 1.086 = 962$ B."
+     ],
+     "jawaban": "36 frame, fragmentasi internal 962 B. Kasus terburuk: hampir satu frame penuh (proses 1 B lebih dari kelipatan page). Rata-rata setengah page."
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Paging **menghapus fragmentasi eksternal** (frame mana pun cocok untuk page mana pun), tetapi **masih punya fragmentasi internal** di page terakhir. Page kecil berarti fragmentasi kecil, tetapi page table lebih besar, I/O disk kurang efisien, dan butuh lebih banyak entri TLB."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Paging bukan berarti tanpa fragmentasi sama sekali. Jawaban \"paging tidak punya fragmentasi\" salah; yang hilang hanya fragmentasi **eksternal**."
+    }
+   ]
+  },
+  {
+   "judul": "TLB: menutupi biaya akses page table",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Page table terlalu besar untuk disimpan di register, jadi disimpan di **memori**. Register **PTBR** menunjuk awal tabel, dan **PTLR** menyimpan panjangnya. Akibatnya setiap akses data butuh **dua** akses memori: satu ke page table, satu ke datanya. Kalau dibiarkan, program jadi dua kali lebih lambat."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "TLB",
+       "en": "translation look-aside buffer",
+       "arti": "Cache kecil (32–1.024 entri) di dalam MMU berisi pasangan (page → frame) yang baru dipakai. Dicari **paralel** (associative memory)."
+      },
+      {
+       "term": "Hit ratio",
+       "en": "hit ratio",
+       "arti": "Persentase referensi yang page-nya ditemukan di TLB."
+      },
+      {
+       "term": "ASID",
+       "en": "address-space identifier",
+       "arti": "Penanda proses pemilik setiap entri TLB, sehingga TLB tidak perlu dikosongkan setiap context switch."
+      },
+      {
+       "term": "Valid-invalid bit",
+       "en": "valid-invalid bit",
+       "arti": "Bit di setiap entri page table: v = page sah milik proses, i = bukan bagian ruang alamat proses (akses → trap)."
+      }
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 280\"><title>TLB hit langsung memberi frame; TLB miss harus membaca page table di memori lebih dulu</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"110\" width=\"90\" height=\"50\" rx=\"10\"/><text class=\"teks tebal\" x=\"65.0\" y=\"132.0\" text-anchor=\"middle\">CPU</text><text class=\"teks-redup teks-kecil\" x=\"65.0\" y=\"150.0\" text-anchor=\"middle\">(p, d)</text><line class=\"garis\" x1=\"110\" y1=\"135\" x2=\"180\" y2=\"135\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"180\" y=\"100\" width=\"130\" height=\"70\" rx=\"10\"/><text class=\"teks tebal\" x=\"245.0\" y=\"132.0\" text-anchor=\"middle\">TLB</text><text class=\"teks-redup teks-kecil\" x=\"245.0\" y=\"150.0\" text-anchor=\"middle\">dicari paralel</text><line class=\"garis-hijau\" x1=\"310\" y1=\"120\" x2=\"470\" y2=\"60\" marker-end=\"url(#pn)\"/><text class=\"teks-hijau teks-kecil\" x=\"390\" y=\"75\" text-anchor=\"middle\">hit: frame langsung</text><line class=\"garis-merah\" x1=\"310\" y1=\"150\" x2=\"400\" y2=\"210\" marker-end=\"url(#pn)\"/><text class=\"teks-merah teks-kecil\" x=\"330\" y=\"200\" text-anchor=\"start\">miss</text><rect class=\"isi-biru\" x=\"400\" y=\"190\" width=\"150\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"475.0\" y=\"217.0\" text-anchor=\"middle\">Page table</text><text class=\"teks-redup teks-kecil\" x=\"475.0\" y=\"235.0\" text-anchor=\"middle\">di memori (PTBR)</text><line class=\"garis\" x1=\"550\" y1=\"215\" x2=\"600\" y2=\"95\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"160\" text-anchor=\"start\">+1 akses</text><rect class=\"isi-hijau\" x=\"470\" y=\"30\" width=\"230\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"585.0\" y=\"65.0\" text-anchor=\"middle\">Alamat fisik (f, d)</text><path class=\"garis-putus\" d=\"M475,250 C 380,275 260,250 245,172\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"330\" y=\"270\" text-anchor=\"middle\">isi TLB untuk berikutnya</text></svg>",
+     "caption": "Hit: frame langsung didapat (1 akses memori untuk data). Miss: MMU membaca page table di memori (+1 akses), lalu entrinya disimpan di TLB. Kalau TLB penuh, entri lama diganti (misalnya LRU); entri *wired down* untuk kode kernel tidak pernah diganti."
+    },
+    {
+     "t": "rumus",
+     "nama": "Effective access time dengan TLB (versi slide)",
+     "tex": "\\text{EAT} = h \\cdot m + (1-h) \\cdot 2m",
+     "simbol": [
+      [
+       "h",
+       "hit ratio TLB (0–1)"
+      ],
+      [
+       "m",
+       "waktu satu akses memori"
+      ],
+      [
+       "2m",
+       "saat miss: page table + data"
+      ]
+     ],
+     "kapan": "Soal \"berapa waktu akses rata-rata\". Slide mengabaikan waktu lookup TLB. Kalau soal memberi waktu TLB $\\varepsilon$, tambahkan ke kedua suku: $h(\\varepsilon+m)+(1-h)(\\varepsilon+2m)$."
+    },
+    {
+     "t": "contoh",
+     "judul": "EAT (contoh slide)",
+     "soal": "Akses memori $m = 10$ ns. Hitung EAT untuk hit ratio 80% dan 99%.",
+     "langkah": [
+      "$h = 0{,}8$: $0{,}8 \\times 10 + 0{,}2 \\times 20 = 8 + 4 = 12$ ns (20% lebih lambat dari ideal).",
+      "$h = 0{,}99$: $0{,}99 \\times 10 + 0{,}01 \\times 20 = 9{,}9 + 0{,}2 = 10{,}1$ ns (hanya 1% lebih lambat)."
+     ],
+     "jawaban": "12 ns dan 10,1 ns. Hit ratio yang tinggi hampir sepenuhnya menyembunyikan akses kedua."
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "x": "UAS 2020/21: pernyataan yang benar tentang TLB adalah *\"TLB mempercepat pembacaan data dengan mengurangi akses ke page table, jika page tersebut baru saja diakses\"*. TLB **tidak** disimpan di memori utama, dan page table **tidak** disimpan di hardware khusus."
+    },
+    {
+     "t": "h",
+     "x": "Proteksi dan berbagi di paging"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Valid-invalid bit**: page di luar ruang alamat proses ditandai i. Contoh slide: program berakhir di 10468 dengan page 2 KB, sehingga page 5 (10240–12287) valid. Akses ke 12000 **tidak** trap, padahal di luar program; itu fragmentasi internal yang tidak bisa ditangkap bit valid.",
+      "**Bit proteksi** per entri: read-only, read-write, atau execute-only.",
+      "**Shared pages**: kode *reentrant* (tidak pernah mengubah dirinya sendiri, misalnya libc) cukup dimuat sekali dan dipetakan ke banyak proses. libc 2 MB × 40 proses = 80 MB tanpa sharing, hanya 2 MB dengan sharing."
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Struktur page table dan swapping",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Ruang alamat 32 bit dengan page 4 KB berarti $2^{32}/2^{12} = 2^{20}$ entri. Dengan 4 B per entri, page table **4 MB per proses**, dan harus berurutan. Ada tiga cara mengecilkannya."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 270\"><title>Paging dua level: p1 mengindeks outer table, p2 mengindeks inner table, d adalah offset</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"30\" width=\"200\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"120\" y=\"52\" text-anchor=\"middle\">p1 · 10 bit</text><rect class=\"isi-hijau\" x=\"220\" y=\"30\" width=\"200\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"320\" y=\"52\" text-anchor=\"middle\">p2 · 10 bit</text><rect class=\"isi-kuning\" x=\"420\" y=\"30\" width=\"240\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"540\" y=\"52\" text-anchor=\"middle\">d · 12 bit</text><rect class=\"isi-biru\" x=\"20\" y=\"120\" width=\"150\" height=\"120\" rx=\"10\"/><text class=\"teks tebal\" x=\"95.0\" y=\"177.0\" text-anchor=\"middle\">Outer table</text><text class=\"teks-redup teks-kecil\" x=\"95.0\" y=\"195.0\" text-anchor=\"middle\">1024 entri = 4 KB</text><rect class=\"isi-hijau\" x=\"260\" y=\"120\" width=\"150\" height=\"120\" rx=\"10\"/><text class=\"teks tebal\" x=\"335.0\" y=\"177.0\" text-anchor=\"middle\">Inner table</text><text class=\"teks-redup teks-kecil\" x=\"335.0\" y=\"195.0\" text-anchor=\"middle\">1024 entri = 4 KB</text><rect class=\"isi-kuning\" x=\"500\" y=\"120\" width=\"180\" height=\"120\" rx=\"10\"/><text class=\"teks tebal\" x=\"590.0\" y=\"177.0\" text-anchor=\"middle\">Frame</text><text class=\"teks-redup teks-kecil\" x=\"590.0\" y=\"195.0\" text-anchor=\"middle\">+ offset d</text><line class=\"garis\" x1=\"120\" y1=\"64\" x2=\"95\" y2=\"118\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"320\" y1=\"64\" x2=\"335\" y2=\"118\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"540\" y1=\"64\" x2=\"590\" y2=\"118\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"170\" y1=\"180\" x2=\"258\" y2=\"180\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"214\" y=\"170\" text-anchor=\"middle\">alamat tabel</text><line class=\"garis\" x1=\"410\" y1=\"180\" x2=\"498\" y2=\"180\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"454\" y=\"170\" text-anchor=\"middle\">frame f</text><text class=\"teks-redup\" x=\"360\" y=\"262\" text-anchor=\"middle\">tanpa TLB: 3 akses memori (outer, inner, data)</text></svg>",
+     "caption": "**Hierarchical paging**: page table-nya di-page lagi. Alamat 32 bit dipotong 10 | 10 | 12. Tabel dalam yang tidak dipakai tidak perlu dibuat (proses 12 MB cukup 1 outer + 3 inner table). Biayanya akses memori bertambah, sehingga TLB makin penting. x86-64 memakai 4 level (9|9|9|9|12, 48 bit dipakai)."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Struktur",
+      "Ide",
+      "Kelebihan",
+      "Kekurangan"
+     ],
+     "baris": [
+      [
+       "Hierarchical",
+       "Page table di-page lagi (2, 3, 4 level)",
+       "Hanya bagian yang dipakai yang ada",
+       "Satu referensi butuh banyak akses memori"
+      ],
+      [
+       "Hashed",
+       "hash(p) → rantai elemen (VPN, frame, next)",
+       "Cocok untuk ruang alamat > 32 bit",
+       "Harus menelusuri rantai"
+      ],
+      [
+       "Inverted",
+       "Satu entri per **frame fisik**: (pid, p)",
+       "Ukuran mengikuti RAM, bukan ruang virtual (4 GB / 4 KB = 1.048.576 entri)",
+       "Pencarian lambat (pakai hash + TLB); berbagi memori sulit"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Swapping",
+     "x": "Proses bisa dikeluarkan sementara ke *backing store* lalu dimasukkan lagi. Mahal: 100 MB dengan disk 50 MB/s = 2 s keluar + 2 s masuk. Sistem modern melakukan swap per page dan hanya saat memori menipis (bab berikutnya). Ponsel tidak melakukan swap ke flash; iOS meminta aplikasi melepas memori, Android mematikan aplikasi."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Base/limit dicek hardware di setiap akses user mode; memuatnya privileged.",
+  "Alokasi kontigu: first fit (cepat), best fit (serpihan kecil), worst fit (terburuk); gagal walau total cukup = fragmentasi eksternal.",
+  "Paging: $p = \\lfloor A/2^n \\rfloor$, $d = A \\bmod 2^n$, fisik $= f \\cdot 2^n + d$. Tanpa fragmentasi eksternal, masih ada internal.",
+  "Page table di memori → 2 akses; TLB menutupinya: EAT $= h m + (1-h) 2m$.",
+  "Page table besar → hierarchical (10|10|12), hashed, atau inverted."
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Base dan limit register",
+   "belakang": "Base = alamat fisik terkecil proses; limit = ukurannya. Sah jika base ≤ alamat < base + limit."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kenapa memuat base/limit itu privileged?",
+   "belakang": "Kalau proses bisa mengubahnya, ia bisa memperlebar wilayahnya sampai menutupi OS atau proses lain."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "MMU",
+   "belakang": "Hardware yang menerjemahkan alamat logis ke fisik saat runtime (versi sederhana: + relocation register)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kapan alamat logis ≠ alamat fisik?",
+   "belakang": "Hanya pada execution-time binding. Pada compile/load time keduanya sama."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "First vs best vs worst fit",
+   "belakang": "First: hole pertama yang cukup (tercepat). Best: hole cukup terkecil (serpihan). Worst: hole terbesar (terburuk dalam simulasi)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Fragmentasi eksternal vs internal",
+   "belakang": "Eksternal: total kosong cukup tapi tidak berurutan. Internal: sisa terbuang di dalam blok yang dialokasikan."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "50-percent rule",
+   "belakang": "N blok teralokasi → 0,5N hilang → 1/3 memori tidak terpakai (first fit)."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Compaction",
+   "belakang": "Menggeser proses agar hole bergabung. Butuh relokasi dinamis; mahal; proses dengan I/O pending tidak bisa dipindah."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Translasi paging",
+   "belakang": "$p=\\lfloor A/2^n\\rfloor$, $d=A \\bmod 2^n$, fisik $=f\\cdot 2^n+d$"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kenapa ukuran page pangkat 2?",
+   "belakang": "Supaya p dan d didapat dengan memotong bit, tanpa pembagian."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "PTBR dan PTLR",
+   "belakang": "PTBR: alamat awal page table. PTLR: panjang page table. Saat context switch cukup ganti PTBR."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "TLB",
+   "belakang": "Cache asosiatif (page → frame) di MMU, dicari paralel, 32–1.024 entri. ASID menghindari flush tiap context switch."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "EAT dengan TLB (slide)",
+   "belakang": "$h\\cdot m + (1-h)\\cdot 2m$; m = 10 ns, h = 80% → 12 ns"
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Kode reentrant",
+   "belakang": "Kode yang tidak mengubah dirinya sendiri, sehingga aman dipakai bersama (shared pages)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Hierarchical vs inverted page table",
+   "belakang": "Hierarchical: page table di-page (10|10|12). Inverted: satu entri per frame fisik (pid, p), ukuran mengikuti RAM."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b8-1",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Hole (MB) berurutan: 120, 60, 300, 90. Proses datang: 80, 100, 50. Tentukan hole untuk setiap proses dengan first fit, best fit, dan worst fit.",
+   "petunjuk": "Kerjakan satu proses dalam satu waktu, dan perbarui ukuran hole setelah setiap alokasi.",
+   "jawaban": "First: 120, 300, 60 · Best: 90, 120, 60 · Worst: 300, 220 (sisa hole 300), 120",
+   "pembahasan": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Proses",
+      "First fit",
+      "Best fit",
+      "Worst fit"
+     ],
+     "baris": [
+      [
+       "80",
+       "H1 (120 → 40)",
+       "H4 (90 → 10)",
+       "H3 (300 → 220)"
+      ],
+      [
+       "100",
+       "H3 (300 → 200)",
+       "H1 (120 → 20)",
+       "H3 (220 → 120)"
+      ],
+      [
+       "50",
+       "H2 (60 → 10)",
+       "H2 (60 → 10)",
+       "H1 (120 → 70)"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Pada worst fit, hole terbesar setelah alokasi pertama masih H3 (220), jadi 100 MB masuk ke H3 lagi. Lalu hole terbesar H1 (120) = H3 (120); pilih yang lebih dulu, H1."
+    }
+   ]
+  },
+  {
+   "id": "b8-2",
+   "level": 1,
+   "tipe": "hitungan",
+   "soal": "Page 2 KB. Alamat logis 10000. Page table[4] = 9. Tentukan p, d, dan alamat fisiknya.",
+   "jawaban": "p = 4, d = 1808, alamat fisik 20240",
+   "pembahasan": "$p = \\lfloor 10000/2048 \\rfloor = 4$, $d = 10000 - 4 \\times 2048 = 1808$. Frame 9, jadi alamat fisik $= 9 \\times 2048 + 1808 = 20240$."
+  },
+  {
+   "id": "b8-3",
+   "level": 1,
+   "tipe": "hitungan",
+   "soal": "Akses memori 20 ns, hit ratio TLB 95%, waktu lookup TLB diabaikan. Berapa EAT?",
+   "jawaban": "21 ns",
+   "pembahasan": "$0{,}95 \\times 20 + 0{,}05 \\times 40 = 19 + 2 = 21$ ns."
+  },
+  {
+   "id": "b8-4",
+   "level": 1,
+   "tipe": "benar-salah",
+   "soal": "Benar atau salah: paging menghilangkan semua jenis fragmentasi.",
+   "jawaban": "Salah",
+   "pembahasan": "Paging menghilangkan fragmentasi **eksternal**, tetapi fragmentasi **internal** masih ada di page terakhir setiap proses (rata-rata setengah page)."
+  }
+ ]
+}

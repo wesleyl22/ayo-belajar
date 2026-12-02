@@ -1,0 +1,639 @@
+{
+ "id": "bab-09",
+ "nomor": 9,
+ "judul": "Virtual Memory",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-08"
+ ],
+ "sumber": "Deck Virtual Memory 2026 (K2) · 9 - Virtual Memory.pdf 2025 · Silberschatz 10e bab 10",
+ "satuKalimat": "Proses tidak perlu dimuat seluruhnya ke RAM: page hanya dibawa dari disk saat benar-benar dipakai (demand paging), dan kalau RAM penuh, OS mengeluarkan page yang paling tidak berguna (page replacement).",
+ "jembatan": "Di [[bab-08]] setiap page proses harus ada di frame RAM, dan setiap entri page table punya bit valid-invalid. Masalahnya, sebagian besar kode (penanganan error, fitur yang jarang dipakai) mungkin tidak pernah dijalankan, tetapi tetap memakan RAM. Bab ini memperluas makna bit invalid menjadi \"page sah, tetapi **belum ada di RAM**\", sehingga program boleh lebih besar dari memori fisik.",
+ "bagian": [
+  {
+   "judul": "Ide virtual memory: memori yang terlihat lebih besar dari RAM",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Program 2 GB di laptop dengan RAM 8 GB, dijalankan bersama puluhan program lain. Kalau semua harus utuh di RAM, RAM cepat habis. Padahal dalam satu waktu, program hanya memakai sebagian kecil kodenya."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Virtual memory",
+       "en": "virtual memory",
+       "arti": "Pemisahan memori logis (yang dilihat program) dari memori fisik, sehingga ruang alamat logis bisa jauh lebih besar dari RAM."
+      },
+      {
+       "term": "Backing store / swap space",
+       "en": "backing store, swap space",
+       "arti": "Area di disk tempat page yang tidak ada di RAM disimpan."
+      },
+      {
+       "term": "Demand paging",
+       "en": "demand paging",
+       "arti": "Page dimuat ke RAM **hanya saat direferensikan**. Pager yang malas (*lazy swapper*)."
+      },
+      {
+       "term": "Page fault",
+       "en": "page fault",
+       "arti": "Trap yang terjadi saat proses mengakses page yang bit-nya i (belum ada di RAM)."
+      },
+      {
+       "term": "Locality",
+       "en": "locality of reference",
+       "arti": "Program cenderung memakai ulang alamat yang berdekatan dan data yang baru dipakai. Inilah alasan demand paging bisa efisien."
+      }
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 300\"><title>Page yang valid ada di frame RAM; page invalid ada di backing store dan dimuat saat dibutuhkan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"90\" y=\"24\" text-anchor=\"middle\">memori logis proses</text><rect class=\"isi-biru\" x=\"40\" y=\"36\" width=\"100\" height=\"34\" rx=\"10\"/><text class=\"teks\" x=\"90.0\" y=\"58.0\" text-anchor=\"middle\">page 0 · A</text><rect class=\"kotak\" x=\"40\" y=\"76\" width=\"100\" height=\"34\" rx=\"10\"/><text class=\"teks\" x=\"90.0\" y=\"98.0\" text-anchor=\"middle\">page 1 · B</text><rect class=\"isi-biru\" x=\"40\" y=\"116\" width=\"100\" height=\"34\" rx=\"10\"/><text class=\"teks\" x=\"90.0\" y=\"138.0\" text-anchor=\"middle\">page 2 · C</text><rect class=\"kotak\" x=\"40\" y=\"156\" width=\"100\" height=\"34\" rx=\"10\"/><text class=\"teks\" x=\"90.0\" y=\"178.0\" text-anchor=\"middle\">page 3 · D</text><rect class=\"kotak\" x=\"40\" y=\"196\" width=\"100\" height=\"34\" rx=\"10\"/><text class=\"teks\" x=\"90.0\" y=\"218.0\" text-anchor=\"middle\">page 4 · E</text><rect class=\"isi-biru\" x=\"40\" y=\"236\" width=\"100\" height=\"34\" rx=\"10\"/><text class=\"teks\" x=\"90.0\" y=\"258.0\" text-anchor=\"middle\">page 5 · F</text><text class=\"teks-redup teks-kecil\" x=\"270\" y=\"24\" text-anchor=\"middle\">page table</text><rect class=\"kotak\" x=\"220\" y=\"36\" width=\"50\" height=\"34\" rx=\"4\"/><text class=\"teks\" x=\"245\" y=\"58\" text-anchor=\"middle\">4</text><rect class=\"isi-hijau\" x=\"272\" y=\"36\" width=\"40\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"292\" y=\"58\" text-anchor=\"middle\">v</text><line class=\"garis\" x1=\"140\" y1=\"53\" x2=\"218\" y2=\"53\"/><rect class=\"kotak\" x=\"220\" y=\"76\" width=\"50\" height=\"34\" rx=\"4\"/><text class=\"teks\" x=\"245\" y=\"98\" text-anchor=\"middle\">–</text><rect class=\"isi-merah\" x=\"272\" y=\"76\" width=\"40\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"292\" y=\"98\" text-anchor=\"middle\">i</text><line class=\"garis\" x1=\"140\" y1=\"93\" x2=\"218\" y2=\"93\"/><rect class=\"kotak\" x=\"220\" y=\"116\" width=\"50\" height=\"34\" rx=\"4\"/><text class=\"teks\" x=\"245\" y=\"138\" text-anchor=\"middle\">1</text><rect class=\"isi-hijau\" x=\"272\" y=\"116\" width=\"40\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"292\" y=\"138\" text-anchor=\"middle\">v</text><line class=\"garis\" x1=\"140\" y1=\"133\" x2=\"218\" y2=\"133\"/><rect class=\"kotak\" x=\"220\" y=\"156\" width=\"50\" height=\"34\" rx=\"4\"/><text class=\"teks\" x=\"245\" y=\"178\" text-anchor=\"middle\">–</text><rect class=\"isi-merah\" x=\"272\" y=\"156\" width=\"40\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"292\" y=\"178\" text-anchor=\"middle\">i</text><line class=\"garis\" x1=\"140\" y1=\"173\" x2=\"218\" y2=\"173\"/><rect class=\"kotak\" x=\"220\" y=\"196\" width=\"50\" height=\"34\" rx=\"4\"/><text class=\"teks\" x=\"245\" y=\"218\" text-anchor=\"middle\">–</text><rect class=\"isi-merah\" x=\"272\" y=\"196\" width=\"40\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"292\" y=\"218\" text-anchor=\"middle\">i</text><line class=\"garis\" x1=\"140\" y1=\"213\" x2=\"218\" y2=\"213\"/><rect class=\"kotak\" x=\"220\" y=\"236\" width=\"50\" height=\"34\" rx=\"4\"/><text class=\"teks\" x=\"245\" y=\"258\" text-anchor=\"middle\">6</text><rect class=\"isi-hijau\" x=\"272\" y=\"236\" width=\"40\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"292\" y=\"258\" text-anchor=\"middle\">v</text><line class=\"garis\" x1=\"140\" y1=\"253\" x2=\"218\" y2=\"253\"/><text class=\"teks-redup teks-kecil\" x=\"470\" y=\"24\" text-anchor=\"middle\">memori fisik (RAM)</text><rect class=\"kotak\" x=\"420\" y=\"36\" width=\"100\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"54\" text-anchor=\"middle\">0  </text><rect class=\"isi-biru\" x=\"420\" y=\"66\" width=\"100\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"84\" text-anchor=\"middle\">1  C</text><rect class=\"kotak\" x=\"420\" y=\"96\" width=\"100\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"114\" text-anchor=\"middle\">2  </text><rect class=\"kotak\" x=\"420\" y=\"126\" width=\"100\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"144\" text-anchor=\"middle\">3  </text><rect class=\"isi-biru\" x=\"420\" y=\"156\" width=\"100\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"174\" text-anchor=\"middle\">4  A</text><rect class=\"kotak\" x=\"420\" y=\"186\" width=\"100\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"204\" text-anchor=\"middle\">5  </text><rect class=\"isi-biru\" x=\"420\" y=\"216\" width=\"100\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"234\" text-anchor=\"middle\">6  F</text><rect class=\"kotak\" x=\"420\" y=\"246\" width=\"100\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"264\" text-anchor=\"middle\">7  </text><path class=\"garis-hijau\" d=\"M312,53 C 360,53 370,169 418,169\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis-hijau\" d=\"M312,133 C 360,133 370,79 418,79\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis-hijau\" d=\"M312,253 C 360,253 370,229 418,229\" fill=\"none\" marker-end=\"url(#pn)\"/><ellipse class=\"isi-ungu\" cx=\"640\" cy=\"150\" rx=\"70\" ry=\"18\"/><path class=\"isi-ungu\" d=\"M570,150 v120 a70,18 0 0 0 140,0 v-120\"/><text class=\"teks tebal\" x=\"640\" y=\"210\" text-anchor=\"middle\">backing store</text><text class=\"teks-redup\" x=\"640\" y=\"232\" text-anchor=\"middle\">B · D · E</text><path class=\"garis-putus\" d=\"M312,93 C 360,93 380,6 540,6 C 610,6 625,90 634,128\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M312,173 C 360,173 380,290 520,290 C 560,290 570,250 572,220\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M312,213 C 350,213 370,296 500,296 C 560,296 590,286 600,282\" fill=\"none\" marker-end=\"url(#pn)\"/></svg>",
+     "caption": "Page 0, 2, dan 5 ada di RAM (bit **v**). Page 1, 3, dan 4 masih di backing store (bit **i**). Proses tidak tahu bedanya; ia hanya melihat 6 page yang berurutan."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Program boleh lebih besar dari RAM**, karena hanya bagian yang aktif yang dimuat.",
+      "**Lebih banyak proses** bisa jalan bersamaan, jadi utilisasi CPU naik.",
+      "**Memuat program lebih cepat** dan I/O lebih sedikit, karena page yang tidak pernah dipakai tidak pernah dibaca.",
+      "Ruang alamat bisa **dibagi**: library sistem dan shared memory cukup dipetakan ke banyak proses."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Seperti meja belajar dan rak buku. Meja (RAM) kecil, rak (disk) besar. Kamu hanya menaruh buku yang sedang dibaca di meja; kalau butuh buku lain, ambil dari rak, dan kalau meja penuh, kembalikan satu buku ke rak."
+    }
+   ]
+  },
+  {
+   "judul": "Demand paging dan menangani page fault",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Saat MMU menerjemahkan alamat dan menemukan bit **i**, hardware membuat trap ke OS. OS lalu membedakan dua kasus: referensinya memang ilegal, atau page-nya sah tetapi belum dimuat."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 330\"><title>Enam langkah menangani page fault</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"40\" width=\"130\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"85.0\" y=\"67.0\" text-anchor=\"middle\">Proses</text><text class=\"teks-redup teks-kecil\" x=\"85.0\" y=\"85.0\" text-anchor=\"middle\">load M</text><text class=\"teks-redup teks-kecil\" x=\"290\" y=\"26\" text-anchor=\"middle\">page table</text><rect class=\"kotak\" x=\"240\" y=\"34\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"270\" y=\"53\" text-anchor=\"middle\">4  v</text><rect class=\"isi-merah\" x=\"240\" y=\"64\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"270\" y=\"83\" text-anchor=\"middle\">M  i</text><rect class=\"kotak\" x=\"240\" y=\"94\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"270\" y=\"113\" text-anchor=\"middle\">6  v</text><rect class=\"isi-ungu\" x=\"460\" y=\"30\" width=\"170\" height=\"56\" rx=\"10\"/><text class=\"teks tebal\" x=\"545.0\" y=\"63.0\" text-anchor=\"middle\">Sistem operasi</text><rect class=\"isi-ungu\" x=\"470\" y=\"230\" width=\"200\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"570.0\" y=\"257.0\" text-anchor=\"middle\">Backing store</text><text class=\"teks-redup teks-kecil\" x=\"570.0\" y=\"275.0\" text-anchor=\"middle\">page M ada di sini</text><text class=\"teks-redup teks-kecil\" x=\"170\" y=\"182\" text-anchor=\"middle\">memori fisik</text><rect class=\"kotak\" x=\"110\" y=\"190\" width=\"140\" height=\"26\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"180\" y=\"208\" text-anchor=\"middle\">P0</text><rect class=\"isi-hijau\" x=\"110\" y=\"220\" width=\"140\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"180\" y=\"238\" text-anchor=\"middle\">frame kosong → M</text><rect class=\"kotak\" x=\"110\" y=\"250\" width=\"140\" height=\"26\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"180\" y=\"268\" text-anchor=\"middle\">P5</text><line class=\"garis-biru\" x1=\"150\" y1=\"70\" x2=\"236\" y2=\"78\" marker-end=\"url(#pn)\"/><text class=\"teks-biru teks-kecil\" x=\"190\" y=\"62\" text-anchor=\"middle\">① referensi</text><line class=\"garis-merah\" x1=\"300\" y1=\"78\" x2=\"456\" y2=\"58\" marker-end=\"url(#pn)\"/><text class=\"teks-merah teks-kecil\" x=\"380\" y=\"56\" text-anchor=\"middle\">② trap</text><line class=\"garis-biru\" x1=\"560\" y1=\"86\" x2=\"570\" y2=\"226\" marker-end=\"url(#pn)\"/><text class=\"teks-biru teks-kecil\" x=\"574\" y=\"150\" text-anchor=\"start\">③ cari di disk</text><line class=\"garis-hijau\" x1=\"468\" y1=\"260\" x2=\"254\" y2=\"234\" marker-end=\"url(#pn)\"/><text class=\"teks-hijau teks-kecil\" x=\"370\" y=\"268\" text-anchor=\"middle\">④ bawa page ke frame</text><path class=\"garis-oranye\" d=\"M110,232 C 60,232 60,90 236,90\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-oranye teks-kecil\" x=\"50\" y=\"160\" text-anchor=\"start\">⑤ set frame + v</text><path class=\"garis-hijau\" d=\"M240,48 C 200,30 170,30 150,48\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-hijau teks-kecil\" x=\"196\" y=\"22\" text-anchor=\"middle\">⑥ restart</text></svg>",
+     "caption": "Enam langkah dari slide. Langkah ③–④ melibatkan disk, sehingga selama menunggu, CPU diberikan ke proses lain dan proses ini berstatus *waiting*."
+    },
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Referensi",
+       "x": "Proses mengakses M; MMU membaca entri page table."
+      },
+      {
+       "judul": "Trap",
+       "x": "Bit i → page fault, CPU masuk ke OS. OS mengecek tabel internal di PCB: referensi ilegal → **abort** proses (misalnya segmentation fault)."
+      },
+      {
+       "judul": "Cari page di disk",
+       "x": "Referensi sah → OS menemukan lokasi page di backing store."
+      },
+      {
+       "judul": "Bawa ke frame kosong",
+       "x": "Ambil frame dari daftar frame kosong, jadwalkan pembacaan disk. CPU dipakai proses lain selama menunggu."
+      },
+      {
+       "judul": "Perbarui tabel",
+       "x": "Isi nomor frame di page table, set bit menjadi **v**."
+      },
+      {
+       "judul": "Restart instruksi",
+       "x": "Instruksi yang tadi gagal dijalankan ulang, dan kali ini berhasil."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "**Pure demand paging**: proses dimulai tanpa satu page pun di RAM; instruksi pertama langsung page fault. Satu instruksi juga bisa menyebabkan beberapa page fault (misalnya instruksi yang menjumlahkan dua angka dari memori lalu menyimpan hasilnya). Kebutuhan hardware: page table dengan valid bit, swap space, dan kemampuan **restart instruksi**."
+    },
+    {
+     "t": "rumus",
+     "nama": "Effective access time dengan page fault",
+     "tex": "\\text{EAT} = (1-p)\\cdot m + p \\cdot (\\text{overhead} + [\\text{swap out}] + \\text{swap in})",
+     "simbol": [
+      [
+       "p",
+       "page-fault rate (0 = tidak pernah fault, 1 = setiap akses fault)"
+      ],
+      [
+       "m",
+       "waktu akses memori biasa"
+      ],
+      [
+       "[\\text{swap out}]",
+       "hanya kalau korban dirty (diubah)"
+      ],
+      [
+       "\\text{swap in}",
+       "membaca page dari disk"
+      ]
+     ],
+     "kapan": "Soal \"berapa EAT jika page fault rate p\". Perhatikan satuan: ms = 1.000.000 ns."
+    },
+    {
+     "t": "contoh",
+     "judul": "Contoh slide: satu fault per 1.000 akses",
+     "soal": "Akses memori 200 ns, rata-rata layanan page fault 8 ms. Hitung EAT jika $p = 1/1000$, lalu cari $p$ maksimum agar perlambatan < 10%.",
+     "langkah": [
+      "Ubah satuan: 8 ms = 8.000.000 ns.",
+      "$\\text{EAT} = (1-0{,}001)\\cdot 200 + 0{,}001 \\cdot 8.000.000 = 199{,}8 + 8.000 \\approx 8.200$ ns $= 8{,}2$ µs.",
+      "Perlambatan $8.200 / 200 = 41 \\approx$ **40×**.",
+      "Syarat < 10%: $220 > 200 + 7.999.800\\,p \\Rightarrow p < 2{,}5 \\times 10^{-6}$, yaitu kurang dari 1 fault per 400.000 akses."
+     ],
+     "jawaban": "EAT ≈ 8,2 µs (sekitar 40× lebih lambat). Agar perlambatan < 10%, fault harus < 1 per 400.000 akses."
+    },
+    {
+     "t": "h",
+     "x": "Copy-on-write"
+    },
+    {
+     "t": "p",
+     "x": "Setelah `fork()`, parent dan child **berbagi** semua page. Page baru disalin saat salah satu menulis ke page itu. Pembuatan proses jadi cepat karena hanya page yang diubah yang disalin."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "fork() + copy-on-write",
+      "poin": [
+       "Page dibagi, disalin saat ditulis",
+       "Frame baru dari pool *zero-fill-on-demand*",
+       "Aman: parent dan child tetap terpisah"
+      ]
+     },
+     "kanan": {
+      "judul": "vfork()",
+      "poin": [
+       "Parent disuspend",
+       "Child memakai ruang alamat parent langsung (tanpa copy-on-write)",
+       "Untuk child yang langsung memanggil `exec()`"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Kenapa frame di-nol-kan dulu (*zero-fill*)? Frame itu mungkin masih berisi data proses lain. Tanpa dinolkan, proses baru bisa membaca data rahasia proses sebelumnya."
+    }
+   ]
+  },
+  {
+   "judul": "Page replacement: FIFO, OPT, LRU",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kalau tidak ada frame kosong, OS harus mengeluarkan satu page (**korban**) untuk diganti page baru. Tujuannya meminimalkan jumlah page fault. Algoritma dinilai dengan menjalankannya pada sebuah **reference string** lalu menghitung fault."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Korban",
+       "en": "victim",
+       "arti": "Page yang dipilih untuk dikeluarkan dari frame."
+      },
+      {
+       "term": "Dirty bit (modify bit)",
+       "en": "dirty bit",
+       "arti": "Diset hardware saat page ditulis. Hanya page dirty yang perlu ditulis ulang ke disk saat dikeluarkan."
+      },
+      {
+       "term": "Reference string",
+       "en": "reference string",
+       "arti": "Urutan nomor page yang diakses proses."
+      },
+      {
+       "term": "Belady's anomaly",
+       "en": "Belady's anomaly",
+       "arti": "Pada FIFO, menambah frame bisa **menambah** jumlah page fault."
+      }
+     ]
+    },
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Cari lokasi page di disk",
+       "x": "Sama seperti page fault biasa."
+      },
+      {
+       "judul": "Cari frame kosong",
+       "x": "Kalau tidak ada, jalankan algoritma replacement untuk memilih korban. Tulis korban ke disk **hanya jika dirty**."
+      },
+      {
+       "judul": "Baca page baru",
+       "x": "Masukkan ke frame yang sudah kosong, perbarui page table dan frame table."
+      },
+      {
+       "judul": "Lanjutkan proses",
+       "x": "Restart instruksi. Kalau korban dirty, satu fault = dua transfer disk."
+      }
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Algoritma",
+      "Korban",
+      "Fault (contoh slide)",
+      "Catatan"
+     ],
+     "baris": [
+      [
+       "FIFO",
+       "Page yang **paling lama masuk**",
+       "15",
+       "Sederhana (antrean); terkena Belady's anomaly"
+      ],
+      [
+       "OPT / MIN",
+       "Page yang **paling lama tidak akan dipakai lagi**",
+       "9",
+       "Minimum; butuh tahu masa depan → hanya patokan"
+      ],
+      [
+       "LRU",
+       "Page yang **paling lama tidak dipakai**",
+       "12",
+       "Mendekati OPT dengan melihat masa lalu; butuh hardware"
+      ]
+     ],
+     "caption": "Reference string slide: 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1, 3 frame, semua frame awalnya kosong."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 170\"><title>Jejak FIFO dengan 3 frame: 15 page fault</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"34\" text-anchor=\"middle\">ref</text><text class=\"teks tebal\" x=\"76.0\" y=\"34\" text-anchor=\"middle\">7</text><rect class=\"isi-kuning\" x=\"62\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"76.0\" y=\"62\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"62\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"76.0\" y=\"92\" text-anchor=\"middle\"></text><rect class=\"kotak\" x=\"62\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"76.0\" y=\"122\" text-anchor=\"middle\"></text><text class=\"teks-merah tebal\" x=\"76.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"108.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"94\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"108.0\" y=\"62\" text-anchor=\"middle\">7</text><rect class=\"isi-kuning\" x=\"94\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"108.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"94\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"108.0\" y=\"122\" text-anchor=\"middle\"></text><text class=\"teks-merah tebal\" x=\"108.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"140.0\" y=\"34\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"126\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"140.0\" y=\"62\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"126\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"140.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"126\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"140.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-merah tebal\" x=\"140.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"172.0\" y=\"34\" text-anchor=\"middle\">2</text><rect class=\"isi-kuning\" x=\"158\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"172.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"158\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"172.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"158\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"172.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-merah tebal\" x=\"172.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"204.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"190\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"204.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"190\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"204.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"190\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"204.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-redup\" x=\"204.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"236.0\" y=\"34\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"222\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"236.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"isi-kuning\" x=\"222\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"236.0\" y=\"92\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"222\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"236.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-merah tebal\" x=\"236.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"268.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"254\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"268.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"254\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"268.0\" y=\"92\" text-anchor=\"middle\">3</text><rect class=\"isi-kuning\" x=\"254\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"268.0\" y=\"122\" text-anchor=\"middle\">0</text><text class=\"teks-merah tebal\" x=\"268.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"300.0\" y=\"34\" text-anchor=\"middle\">4</text><rect class=\"isi-kuning\" x=\"286\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"300.0\" y=\"62\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"286\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"300.0\" y=\"92\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"286\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"300.0\" y=\"122\" text-anchor=\"middle\">0</text><text class=\"teks-merah tebal\" x=\"300.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"332.0\" y=\"34\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"318\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"332.0\" y=\"62\" text-anchor=\"middle\">4</text><rect class=\"isi-kuning\" x=\"318\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"332.0\" y=\"92\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"318\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"332.0\" y=\"122\" text-anchor=\"middle\">0</text><text class=\"teks-merah tebal\" x=\"332.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"364.0\" y=\"34\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"350\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"364.0\" y=\"62\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"350\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"364.0\" y=\"92\" text-anchor=\"middle\">2</text><rect class=\"isi-kuning\" x=\"350\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"364.0\" y=\"122\" text-anchor=\"middle\">3</text><text class=\"teks-merah tebal\" x=\"364.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"396.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"382\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"396.0\" y=\"62\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"382\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"396.0\" y=\"92\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"382\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"396.0\" y=\"122\" text-anchor=\"middle\">3</text><text class=\"teks-merah tebal\" x=\"396.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"428.0\" y=\"34\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"414\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"428.0\" y=\"62\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"414\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"428.0\" y=\"92\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"414\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"428.0\" y=\"122\" text-anchor=\"middle\">3</text><text class=\"teks-redup\" x=\"428.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"460.0\" y=\"34\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"446\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"460.0\" y=\"62\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"446\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"460.0\" y=\"92\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"446\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"460.0\" y=\"122\" text-anchor=\"middle\">3</text><text class=\"teks-redup\" x=\"460.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"492.0\" y=\"34\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"478\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"492.0\" y=\"62\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"478\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"492.0\" y=\"92\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"478\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"492.0\" y=\"122\" text-anchor=\"middle\">3</text><text class=\"teks-merah tebal\" x=\"492.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"524.0\" y=\"34\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"510\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"524.0\" y=\"62\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"510\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"524.0\" y=\"92\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"510\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"524.0\" y=\"122\" text-anchor=\"middle\">2</text><text class=\"teks-merah tebal\" x=\"524.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"556.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"542\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"556.0\" y=\"62\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"542\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"556.0\" y=\"92\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"542\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"556.0\" y=\"122\" text-anchor=\"middle\">2</text><text class=\"teks-redup\" x=\"556.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"588.0\" y=\"34\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"574\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"588.0\" y=\"62\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"574\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"588.0\" y=\"92\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"574\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"588.0\" y=\"122\" text-anchor=\"middle\">2</text><text class=\"teks-redup\" x=\"588.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"620.0\" y=\"34\" text-anchor=\"middle\">7</text><rect class=\"isi-kuning\" x=\"606\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"620.0\" y=\"62\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"606\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"620.0\" y=\"92\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"606\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"620.0\" y=\"122\" text-anchor=\"middle\">2</text><text class=\"teks-merah tebal\" x=\"620.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"652.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"638\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"652.0\" y=\"62\" text-anchor=\"middle\">7</text><rect class=\"isi-kuning\" x=\"638\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"652.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"638\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"652.0\" y=\"122\" text-anchor=\"middle\">2</text><text class=\"teks-merah tebal\" x=\"652.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"684.0\" y=\"34\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"670\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"684.0\" y=\"62\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"670\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"684.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"670\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"684.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-merah tebal\" x=\"684.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"62\" text-anchor=\"middle\">F1</text><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"92\" text-anchor=\"middle\">F2</text><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"122\" text-anchor=\"middle\">F3</text><text class=\"teks-merah tebal\" x=\"714\" y=\"100\" text-anchor=\"start\">15 fault</text></svg>",
+     "caption": "FIFO. Kuning = page yang baru masuk ke frame itu. Contoh langkah 4: page 2 masuk, korbannya 7 karena 7 paling lama di memori."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 170\"><title>Jejak OPT dengan 3 frame: 9 page fault</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"34\" text-anchor=\"middle\">ref</text><text class=\"teks tebal\" x=\"76.0\" y=\"34\" text-anchor=\"middle\">7</text><rect class=\"isi-kuning\" x=\"62\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"76.0\" y=\"62\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"62\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"76.0\" y=\"92\" text-anchor=\"middle\"></text><rect class=\"kotak\" x=\"62\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"76.0\" y=\"122\" text-anchor=\"middle\"></text><text class=\"teks-merah tebal\" x=\"76.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"108.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"94\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"108.0\" y=\"62\" text-anchor=\"middle\">7</text><rect class=\"isi-kuning\" x=\"94\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"108.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"94\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"108.0\" y=\"122\" text-anchor=\"middle\"></text><text class=\"teks-merah tebal\" x=\"108.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"140.0\" y=\"34\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"126\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"140.0\" y=\"62\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"126\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"140.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"126\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"140.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-merah tebal\" x=\"140.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"172.0\" y=\"34\" text-anchor=\"middle\">2</text><rect class=\"isi-kuning\" x=\"158\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"172.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"158\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"172.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"158\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"172.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-merah tebal\" x=\"172.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"204.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"190\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"204.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"190\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"204.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"190\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"204.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-redup\" x=\"204.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"236.0\" y=\"34\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"222\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"236.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"222\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"236.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"222\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"236.0\" y=\"122\" text-anchor=\"middle\">3</text><text class=\"teks-merah tebal\" x=\"236.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"268.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"254\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"268.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"254\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"268.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"254\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"268.0\" y=\"122\" text-anchor=\"middle\">3</text><text class=\"teks-redup\" x=\"268.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"300.0\" y=\"34\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"286\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"300.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"isi-kuning\" x=\"286\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"300.0\" y=\"92\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"286\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"300.0\" y=\"122\" text-anchor=\"middle\">3</text><text class=\"teks-merah tebal\" x=\"300.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"332.0\" y=\"34\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"318\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"332.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"318\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"332.0\" y=\"92\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"318\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"332.0\" y=\"122\" text-anchor=\"middle\">3</text><text class=\"teks-redup\" x=\"332.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"364.0\" y=\"34\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"350\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"364.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"350\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"364.0\" y=\"92\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"350\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"364.0\" y=\"122\" text-anchor=\"middle\">3</text><text class=\"teks-redup\" x=\"364.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"396.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"382\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"396.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"isi-kuning\" x=\"382\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"396.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"382\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"396.0\" y=\"122\" text-anchor=\"middle\">3</text><text class=\"teks-merah tebal\" x=\"396.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"428.0\" y=\"34\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"414\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"428.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"414\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"428.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"414\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"428.0\" y=\"122\" text-anchor=\"middle\">3</text><text class=\"teks-redup\" x=\"428.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"460.0\" y=\"34\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"446\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"460.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"446\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"460.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"446\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"460.0\" y=\"122\" text-anchor=\"middle\">3</text><text class=\"teks-redup\" x=\"460.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"492.0\" y=\"34\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"478\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"492.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"478\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"492.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"478\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"492.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-merah tebal\" x=\"492.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"524.0\" y=\"34\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"510\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"524.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"510\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"524.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"510\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"524.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-redup\" x=\"524.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"556.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"542\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"556.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"542\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"556.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"542\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"556.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-redup\" x=\"556.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"588.0\" y=\"34\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"574\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"588.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"574\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"588.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"574\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"588.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-redup\" x=\"588.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"620.0\" y=\"34\" text-anchor=\"middle\">7</text><rect class=\"isi-kuning\" x=\"606\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"620.0\" y=\"62\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"606\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"620.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"606\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"620.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-merah tebal\" x=\"620.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"652.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"638\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"652.0\" y=\"62\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"638\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"652.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"638\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"652.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-redup\" x=\"652.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"684.0\" y=\"34\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"670\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"684.0\" y=\"62\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"670\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"684.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"670\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"684.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-redup\" x=\"684.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"62\" text-anchor=\"middle\">F1</text><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"92\" text-anchor=\"middle\">F2</text><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"122\" text-anchor=\"middle\">F3</text><text class=\"teks-merah tebal\" x=\"714\" y=\"100\" text-anchor=\"start\">9 fault</text></svg>",
+     "caption": "OPT. Di langkah 4, korbannya 7 karena 7 baru dipakai lagi di referensi ke-18, paling jauh di antara 7, 0, 1."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 170\"><title>Jejak LRU dengan 3 frame: 12 page fault</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"34\" text-anchor=\"middle\">ref</text><text class=\"teks tebal\" x=\"76.0\" y=\"34\" text-anchor=\"middle\">7</text><rect class=\"isi-kuning\" x=\"62\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"76.0\" y=\"62\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"62\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"76.0\" y=\"92\" text-anchor=\"middle\"></text><rect class=\"kotak\" x=\"62\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"76.0\" y=\"122\" text-anchor=\"middle\"></text><text class=\"teks-merah tebal\" x=\"76.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"108.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"94\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"108.0\" y=\"62\" text-anchor=\"middle\">7</text><rect class=\"isi-kuning\" x=\"94\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"108.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"94\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"108.0\" y=\"122\" text-anchor=\"middle\"></text><text class=\"teks-merah tebal\" x=\"108.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"140.0\" y=\"34\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"126\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"140.0\" y=\"62\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"126\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"140.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"126\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"140.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-merah tebal\" x=\"140.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"172.0\" y=\"34\" text-anchor=\"middle\">2</text><rect class=\"isi-kuning\" x=\"158\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"172.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"158\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"172.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"158\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"172.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-merah tebal\" x=\"172.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"204.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"190\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"204.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"190\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"204.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"190\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"204.0\" y=\"122\" text-anchor=\"middle\">1</text><text class=\"teks-redup\" x=\"204.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"236.0\" y=\"34\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"222\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"236.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"222\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"236.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"222\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"236.0\" y=\"122\" text-anchor=\"middle\">3</text><text class=\"teks-merah tebal\" x=\"236.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"268.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"254\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"268.0\" y=\"62\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"254\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"268.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"254\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"268.0\" y=\"122\" text-anchor=\"middle\">3</text><text class=\"teks-redup\" x=\"268.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"300.0\" y=\"34\" text-anchor=\"middle\">4</text><rect class=\"isi-kuning\" x=\"286\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"300.0\" y=\"62\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"286\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"300.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"286\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"300.0\" y=\"122\" text-anchor=\"middle\">3</text><text class=\"teks-merah tebal\" x=\"300.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"332.0\" y=\"34\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"318\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"332.0\" y=\"62\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"318\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"332.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"318\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"332.0\" y=\"122\" text-anchor=\"middle\">2</text><text class=\"teks-merah tebal\" x=\"332.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"364.0\" y=\"34\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"350\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"364.0\" y=\"62\" text-anchor=\"middle\">4</text><rect class=\"isi-kuning\" x=\"350\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"364.0\" y=\"92\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"350\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"364.0\" y=\"122\" text-anchor=\"middle\">2</text><text class=\"teks-merah tebal\" x=\"364.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"396.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"382\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"396.0\" y=\"62\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"382\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"396.0\" y=\"92\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"382\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"396.0\" y=\"122\" text-anchor=\"middle\">2</text><text class=\"teks-merah tebal\" x=\"396.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"428.0\" y=\"34\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"414\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"428.0\" y=\"62\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"414\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"428.0\" y=\"92\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"414\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"428.0\" y=\"122\" text-anchor=\"middle\">2</text><text class=\"teks-redup\" x=\"428.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"460.0\" y=\"34\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"446\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"460.0\" y=\"62\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"446\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"460.0\" y=\"92\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"446\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"460.0\" y=\"122\" text-anchor=\"middle\">2</text><text class=\"teks-redup\" x=\"460.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"492.0\" y=\"34\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"478\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"492.0\" y=\"62\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"478\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"492.0\" y=\"92\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"478\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"492.0\" y=\"122\" text-anchor=\"middle\">2</text><text class=\"teks-merah tebal\" x=\"492.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"524.0\" y=\"34\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"510\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"524.0\" y=\"62\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"510\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"524.0\" y=\"92\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"510\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"524.0\" y=\"122\" text-anchor=\"middle\">2</text><text class=\"teks-redup\" x=\"524.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"556.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"542\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"556.0\" y=\"62\" text-anchor=\"middle\">1</text><rect class=\"isi-kuning\" x=\"542\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"556.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"542\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"556.0\" y=\"122\" text-anchor=\"middle\">2</text><text class=\"teks-merah tebal\" x=\"556.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"588.0\" y=\"34\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"574\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"588.0\" y=\"62\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"574\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"588.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"574\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"588.0\" y=\"122\" text-anchor=\"middle\">2</text><text class=\"teks-redup\" x=\"588.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"620.0\" y=\"34\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"606\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"620.0\" y=\"62\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"606\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"620.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"606\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"620.0\" y=\"122\" text-anchor=\"middle\">7</text><text class=\"teks-merah tebal\" x=\"620.0\" y=\"152\" text-anchor=\"middle\">F</text><text class=\"teks tebal\" x=\"652.0\" y=\"34\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"638\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"652.0\" y=\"62\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"638\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"652.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"638\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"652.0\" y=\"122\" text-anchor=\"middle\">7</text><text class=\"teks-redup\" x=\"652.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks tebal\" x=\"684.0\" y=\"34\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"670\" y=\"44\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"684.0\" y=\"62\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"670\" y=\"74\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"684.0\" y=\"92\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"670\" y=\"104\" width=\"28\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"684.0\" y=\"122\" text-anchor=\"middle\">7</text><text class=\"teks-redup\" x=\"684.0\" y=\"152\" text-anchor=\"middle\">·</text><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"62\" text-anchor=\"middle\">F1</text><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"92\" text-anchor=\"middle\">F2</text><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"122\" text-anchor=\"middle\">F3</text><text class=\"teks-merah tebal\" x=\"714\" y=\"100\" text-anchor=\"start\">12 fault</text></svg>",
+     "caption": "LRU. Di langkah 6 (page 3), korbannya 1: terakhir dipakai di langkah 3, lebih lama dari 0 (langkah 5) dan 2 (langkah 4)."
+    },
+    {
+     "t": "contoh",
+     "judul": "Cara menelusuri LRU tanpa salah",
+     "soal": "Lanjutkan LRU dari keadaan frame {2, 0, 3} saat referensi berikutnya adalah 4 (referensi ke-8 dari string di atas).",
+     "langkah": [
+      "Tulis kapan terakhir setiap page di frame dipakai: 2 → ref ke-4, 0 → ref ke-7, 3 → ref ke-6.",
+      "Page 4 tidak ada → fault.",
+      "Yang terakhir dipakai paling lama adalah 2 (ref ke-4), jadi 2 menjadi korban.",
+      "Frame menjadi {4, 0, 3}."
+     ],
+     "jawaban": "Fault; korban 2; frame {4, 0, 3}."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 265\"><title>FIFO: 4 frame justru memberi 10 fault, lebih banyak dari 9 fault dengan 3 frame</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"60\" y1=\"230\" x2=\"660\" y2=\"230\"/><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"140\" text-anchor=\"middle\">fault</text><rect class=\"blok-biru\" x=\"90\" y=\"50\" width=\"36\" height=\"180\" rx=\"3\"/><text class=\"teks tebal\" x=\"108\" y=\"44\" text-anchor=\"middle\">12</text><rect class=\"blok-hijau\" x=\"130\" y=\"50\" width=\"36\" height=\"180\" rx=\"3\"/><text class=\"teks tebal\" x=\"148\" y=\"44\" text-anchor=\"middle\">12</text><text class=\"teks-redup teks-kecil\" x=\"128\" y=\"250\" text-anchor=\"middle\">1 frame</text><rect class=\"blok-biru\" x=\"205\" y=\"50\" width=\"36\" height=\"180\" rx=\"3\"/><text class=\"teks tebal\" x=\"223\" y=\"44\" text-anchor=\"middle\">12</text><rect class=\"blok-hijau\" x=\"245\" y=\"50\" width=\"36\" height=\"180\" rx=\"3\"/><text class=\"teks tebal\" x=\"263\" y=\"44\" text-anchor=\"middle\">12</text><text class=\"teks-redup teks-kecil\" x=\"243\" y=\"250\" text-anchor=\"middle\">2 frame</text><rect class=\"blok-biru\" x=\"320\" y=\"95\" width=\"36\" height=\"135\" rx=\"3\"/><text class=\"teks tebal\" x=\"338\" y=\"89\" text-anchor=\"middle\">9</text><rect class=\"blok-hijau\" x=\"360\" y=\"80\" width=\"36\" height=\"150\" rx=\"3\"/><text class=\"teks tebal\" x=\"378\" y=\"74\" text-anchor=\"middle\">10</text><text class=\"teks-redup teks-kecil\" x=\"358\" y=\"250\" text-anchor=\"middle\">3 frame</text><rect class=\"blok-merah\" x=\"435\" y=\"80\" width=\"36\" height=\"150\" rx=\"3\"/><text class=\"teks tebal\" x=\"453\" y=\"74\" text-anchor=\"middle\">10</text><rect class=\"blok-hijau\" x=\"475\" y=\"110\" width=\"36\" height=\"120\" rx=\"3\"/><text class=\"teks tebal\" x=\"493\" y=\"104\" text-anchor=\"middle\">8</text><text class=\"teks-redup teks-kecil\" x=\"473\" y=\"250\" text-anchor=\"middle\">4 frame</text><rect class=\"blok-biru\" x=\"550\" y=\"155\" width=\"36\" height=\"75\" rx=\"3\"/><text class=\"teks tebal\" x=\"568\" y=\"149\" text-anchor=\"middle\">5</text><rect class=\"blok-hijau\" x=\"590\" y=\"155\" width=\"36\" height=\"75\" rx=\"3\"/><text class=\"teks tebal\" x=\"608\" y=\"149\" text-anchor=\"middle\">5</text><text class=\"teks-redup teks-kecil\" x=\"588\" y=\"250\" text-anchor=\"middle\">5 frame</text><rect class=\"blok-biru\" x=\"470\" y=\"20\" width=\"14\" height=\"14\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"490\" y=\"32\" text-anchor=\"start\">FIFO</text><rect class=\"blok-hijau\" x=\"540\" y=\"20\" width=\"14\" height=\"14\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"560\" y=\"32\" text-anchor=\"start\">LRU</text></svg>",
+     "caption": "Reference string 1 2 3 4 1 2 5 1 2 3 4 5. FIFO: 3 frame → 9 fault, tetapi 4 frame → **10 fault** (merah). LRU tidak pernah mengalaminya karena termasuk *stack algorithm*: isi memori dengan n frame selalu himpunan bagian dari isi dengan n+1 frame."
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "x": "UAS 2013/14: hitung fault OPT, FIFO, LRU untuk 1–7 frame (jawaban: OPT 20/15/11/8/7/7/7, FIFO 20/18/16/14/10/10/7, LRU 20/18/15/10/8/7/7) dan jelaskan Belady's anomaly. UAS 2020/21: LRU 3 frame untuk 7, 2, 3, 1, 2, 5, 3, 1 → 7 fault."
+    },
+    {
+     "t": "h",
+     "x": "Implementasi LRU dan aproksimasinya"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Counter**: setiap entri menyimpan \"jam\" (counter logis) saat terakhir dipakai. Korban = counter terkecil, tetapi harus mencari.",
+      "**Stack**: doubly linked list nomor page; page yang dipakai dipindah ke atas (6 pointer berubah). Korban selalu di bawah, tanpa mencari.",
+      "**Reference bit**: hardware menyetel bit = 1 saat page dipakai. Korban = page dengan bit 0, tetapi urutannya tidak diketahui.",
+      "**LFU / MFU**: hitung jumlah referensi; LFU mengeluarkan yang paling jarang, MFU yang paling sering (alasannya: yang jarang mungkin baru masuk). Jarang dipakai."
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 300\"><title>Algoritma clock: halaman dengan bit referensi 1 dilewati sekali, yang bit 0 menjadi korban</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><circle class=\"garis\" cx=\"200\" cy=\"150\" r=\"100\" fill=\"none\"/><circle class=\"isi-kuning\" cx=\"200.0\" cy=\"50.0\" r=\"26\"/><text class=\"teks tebal\" x=\"200.0\" y=\"48.0\" text-anchor=\"middle\">P2</text><text class=\"teks-kecil teks\" x=\"200.0\" y=\"63.0\" text-anchor=\"middle\">bit 1</text><circle class=\"isi-merah\" cx=\"286.6\" cy=\"100.0\" r=\"26\"/><text class=\"teks tebal\" x=\"286.60254037844385\" y=\"98.0\" text-anchor=\"middle\">P5</text><text class=\"teks-kecil teks\" x=\"286.60254037844385\" y=\"113.0\" text-anchor=\"middle\">bit 0</text><circle class=\"isi-kuning\" cx=\"286.6\" cy=\"200.0\" r=\"26\"/><text class=\"teks tebal\" x=\"286.6025403784439\" y=\"198.0\" text-anchor=\"middle\">P1</text><text class=\"teks-kecil teks\" x=\"286.6025403784439\" y=\"213.0\" text-anchor=\"middle\">bit 1</text><circle class=\"isi-kuning\" cx=\"200.0\" cy=\"250.0\" r=\"26\"/><text class=\"teks tebal\" x=\"200.0\" y=\"248.0\" text-anchor=\"middle\">P7</text><text class=\"teks-kecil teks\" x=\"200.0\" y=\"263.0\" text-anchor=\"middle\">bit 1</text><circle class=\"kotak\" cx=\"113.4\" cy=\"200.0\" r=\"26\"/><text class=\"teks tebal\" x=\"113.39745962155615\" y=\"198.00000000000003\" text-anchor=\"middle\">P3</text><text class=\"teks-kecil teks\" x=\"113.39745962155615\" y=\"213.00000000000003\" text-anchor=\"middle\">bit 0</text><circle class=\"isi-kuning\" cx=\"113.4\" cy=\"100.0\" r=\"26\"/><text class=\"teks tebal\" x=\"113.39745962155614\" y=\"97.99999999999999\" text-anchor=\"middle\">P4</text><text class=\"teks-kecil teks\" x=\"113.39745962155614\" y=\"112.99999999999999\" text-anchor=\"middle\">bit 1</text><line class=\"garis-biru\" x1=\"200\" y1=\"150\" x2=\"214.84423755527138\" y2=\"91.86525469736131\" marker-end=\"url(#pn)\"/><text class=\"teks-biru teks-kecil\" x=\"200\" y=\"170\" text-anchor=\"middle\">jarum</text><text class=\"teks tebal\" x=\"330\" y=\"60\" text-anchor=\"start\">Jarum mulai di P2:</text><text class=\"teks\" x=\"330\" y=\"90\" text-anchor=\"start\">P2 bit 1 → set 0, lewati</text><text class=\"teks-merah tebal\" x=\"330\" y=\"120\" text-anchor=\"start\">P5 bit 0 → KORBAN</text><text class=\"teks-redup\" x=\"330\" y=\"160\" text-anchor=\"start\">Bit 1 = \"baru dipakai\": dapat</text><text class=\"teks-redup\" x=\"330\" y=\"182\" text-anchor=\"start\">kesempatan kedua.</text><text class=\"teks-redup\" x=\"330\" y=\"222\" text-anchor=\"start\">Kalau semua bit 1, jarum memutar</text><text class=\"teks-redup\" x=\"330\" y=\"244\" text-anchor=\"start\">penuh dan menjadi FIFO.</text></svg>",
+     "caption": "**Second chance (clock)**: frame tersusun melingkar, jarum menyapu. Bit 1 → set menjadi 0 dan lewati (kesempatan kedua). Bit 0 → korban."
+    }
+   ]
+  },
+  {
+   "judul": "Alokasi frame dan thrashing",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Ada m frame yang dibagi ke banyak proses. Berapa jatah tiap proses? Setiap proses punya **jumlah minimum** yang ditentukan arsitektur. Contoh slide: instruksi SS MOVE di IBM 370 sepanjang 6 byte bisa melintasi 2 page, dan dua operannya juga masing-masing bisa melintasi 2 page, sehingga butuh minimal 6 frame."
+    },
+    {
+     "t": "rumus",
+     "nama": "Alokasi proporsional",
+     "tex": "a_i = \\frac{s_i}{S}\\times m,\\qquad S = \\sum s_i",
+     "simbol": [
+      [
+       "a_i",
+       "jumlah frame untuk proses i"
+      ],
+      [
+       "s_i",
+       "ukuran proses i (page)"
+      ],
+      [
+       "m",
+       "jumlah frame tersedia"
+      ]
+     ],
+     "kapan": "Membagi frame menurut ukuran proses. Alternatif: equal allocation (100 frame / 5 proses = 20) atau berbasis prioritas."
+    },
+    {
+     "t": "contoh",
+     "judul": "Contoh slide",
+     "soal": "m = 64 frame, dua proses berukuran 10 dan 127 page. Berapa jatah masing-masing?",
+     "langkah": [
+      "$S = 10 + 127 = 137$.",
+      "$a_1 = 10/137 \\times 64 \\approx 4{,}67 \\to$ sekitar **5** frame.",
+      "$a_2 = 127/137 \\times 64 \\approx 59{,}33 \\to$ sekitar **59** frame."
+     ],
+     "jawaban": "Sekitar 5 dan 59 frame (total 64)."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Global replacement",
+      "poin": [
+       "Korban dipilih dari **semua** frame",
+       "Proses bisa mengambil frame proses lain",
+       "Throughput lebih tinggi, tetapi kinerja proses tergantung proses lain"
+      ]
+     },
+     "kanan": {
+      "judul": "Local replacement",
+      "poin": [
+       "Korban hanya dari frame **milik sendiri**",
+       "Kinerja tiap proses lebih konsisten",
+       "Frame bisa kurang dimanfaatkan"
+      ]
+     }
+    },
+    {
+     "t": "h",
+     "x": "Thrashing"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 275\"><title>Utilisasi CPU naik dengan jumlah proses, lalu anjlok saat thrashing</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"60\" y1=\"230\" x2=\"640\" y2=\"230\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"60\" y1=\"230\" x2=\"60\" y2=\"30\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"260\" text-anchor=\"middle\">derajat multiprogramming (jumlah proses)</text><text class=\"teks-redup teks-kecil\" x=\"72\" y=\"34\" text-anchor=\"start\">utilisasi CPU</text><polyline class=\"garis-biru\" points=\"60.0,230.0 65.6,220.2 71.2,213.0 76.8,206.5 82.4,200.4 88.0,194.7 93.6,189.2 99.2,183.9 104.8,178.8 110.4,173.8 116.0,169.0 121.6,164.2 127.2,159.7 132.8,155.2 138.4,150.8 144.0,146.5 149.6,142.4 155.2,138.3 160.8,134.3 166.4,130.4 172.0,126.6 177.6,122.9 183.2,119.3 188.8,115.8 194.4,112.3 200.0,109.0 205.6,105.7 211.2,102.6 216.8,99.5 222.4,96.5 228.0,93.6 233.6,90.8 239.2,88.1 244.8,85.4 250.4,82.9 256.0,80.4 261.6,78.1 267.2,75.8 272.8,73.6 278.4,71.6 284.0,69.6 289.6,67.7 295.2,65.9 300.8,64.2 306.4,62.6 312.0,61.0 317.6,59.6 323.2,58.3 328.8,57.1 334.4,56.0 340.0,54.9 345.6,54.0 351.2,53.2 356.8,52.4 362.4,51.8 368.0,51.2 373.6,50.8 379.2,50.4 384.8,50.2 390.4,50.0 396.0,50.0 401.6,50.4 407.2,51.3 412.8,52.4 418.4,53.8 424.0,55.5 429.6,57.4 435.2,59.4 440.8,61.7 446.4,64.1 452.0,66.6 457.6,69.4 463.2,72.3 468.8,75.3 474.4,78.5 480.0,81.9 485.6,85.3 491.2,88.9 496.8,92.6 502.4,96.5 508.0,100.5 513.6,104.6 519.2,108.8 524.8,113.1 530.4,117.6 536.0,122.1 541.6,126.8 547.2,131.6 552.8,136.5 558.4,141.5 564.0,146.6 569.6,151.8 575.2,157.1 580.8,162.5 586.4,168.0 592.0,173.6 597.6,179.3 603.2,185.1 608.8,190.9 614.4,196.9 620.0,203.0\" fill=\"none\"/><rect class=\"isi-merah\" x=\"463.2\" y=\"40\" width=\"156.8\" height=\"188\" rx=\"6\" fill-opacity=\".35\"/><text class=\"teks-merah tebal\" x=\"541.5999999999999\" y=\"70\" text-anchor=\"middle\">thrashing</text><text class=\"teks-redup teks-kecil\" x=\"295.2\" y=\"48\" text-anchor=\"middle\">OS menambah proses → frame per proses berkurang</text></svg>",
+     "caption": "Ilustrasi bentuk kurva dari slide. Saat proses terlalu banyak, setiap proses kekurangan frame, page fault melonjak, dan CPU menganggur menunggu disk."
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "**Thrashing** terjadi saat proses lebih sibuk memindah page daripada bekerja. Lingkarannya: fault tinggi → CPU menganggur → OS mengira butuh lebih banyak proses → frame per proses makin sedikit → fault makin tinggi. Penyebab dasarnya: total ukuran **locality** semua proses > memori yang tersedia."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 160\"><title>Working set adalah himpunan page yang direferensikan dalam Δ referensi terakhir</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"28.0\" y=\"79\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"38\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"46.0\" y=\"79\" text-anchor=\"middle\">6</text><rect class=\"kotak\" x=\"56\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"64.0\" y=\"79\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"74\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"82.0\" y=\"79\" text-anchor=\"middle\">5</text><rect class=\"kotak\" x=\"92\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"100.0\" y=\"79\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"110\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"118.0\" y=\"79\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"128\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"136.0\" y=\"79\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"146\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"154.0\" y=\"79\" text-anchor=\"middle\">7</text><rect class=\"kotak\" x=\"164\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"172.0\" y=\"79\" text-anchor=\"middle\">5</text><rect class=\"kotak\" x=\"182\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"190.0\" y=\"79\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"200\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"208.0\" y=\"79\" text-anchor=\"middle\">6</text><rect class=\"kotak\" x=\"218\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"226.0\" y=\"79\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"236\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"244.0\" y=\"79\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"254\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"262.0\" y=\"79\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"272\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"280.0\" y=\"79\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"290\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"298.0\" y=\"79\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"308\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"316.0\" y=\"79\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"326\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"334.0\" y=\"79\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"344\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"352.0\" y=\"79\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"362\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"370.0\" y=\"79\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"380\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"388.0\" y=\"79\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"398\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"406.0\" y=\"79\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"416\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"424.0\" y=\"79\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"434\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"442.0\" y=\"79\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"452\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"460.0\" y=\"79\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"470\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"478.0\" y=\"79\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"488\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"496.0\" y=\"79\" text-anchor=\"middle\">1</text><rect class=\"kotak\" x=\"506\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"514.0\" y=\"79\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"524\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"532.0\" y=\"79\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"542\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"550.0\" y=\"79\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"560\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"568.0\" y=\"79\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"578\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"586.0\" y=\"79\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"596\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"604.0\" y=\"79\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"614\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"622.0\" y=\"79\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"632\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"640.0\" y=\"79\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"650\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"658.0\" y=\"79\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"668\" y=\"60\" width=\"16\" height=\"28\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"676.0\" y=\"79\" text-anchor=\"middle\">4</text><rect class=\"garis-oranye\" x=\"18\" y=\"54\" width=\"182\" height=\"40\" rx=\"6\"/><text class=\"teks-oranye tebal\" x=\"20\" y=\"116\" text-anchor=\"start\">Δ = 10 → WS(t₁) = {1,2,5,6,7}</text><rect class=\"garis-hijau\" x=\"306\" y=\"54\" width=\"182\" height=\"40\" rx=\"6\"/><text class=\"teks-hijau tebal\" x=\"398\" y=\"140\" text-anchor=\"middle\">WS(t₂) = {3,4}</text><line class=\"garis-oranye\" x1=\"200\" y1=\"30\" x2=\"200\" y2=\"52\" marker-end=\"url(#pn)\"/><text class=\"teks-oranye\" x=\"200\" y=\"24\" text-anchor=\"middle\">t₁</text><line class=\"garis-hijau\" x1=\"488\" y1=\"30\" x2=\"488\" y2=\"52\" marker-end=\"url(#pn)\"/><text class=\"teks-hijau\" x=\"488\" y=\"24\" text-anchor=\"middle\">t₂</text></svg>",
+     "caption": "**Working set model**: WS = himpunan page yang direferensikan dalam Δ referensi terakhir. Contoh slide Δ = 10: di $t_1$ WS = {1,2,5,6,7} (5 page), di $t_2$ WS = {3,4} (2 page). Proses berpindah dari satu locality ke locality lain."
+    },
+    {
+     "t": "rumus",
+     "nama": "Kebijakan working set",
+     "tex": "D = \\sum_i \\text{WSS}_i;\\qquad D > m \\Rightarrow \\text{suspend satu proses}",
+     "simbol": [
+      [
+       "\\text{WSS}_i",
+       "ukuran working set proses i"
+      ],
+      [
+       "D",
+       "total kebutuhan frame"
+      ],
+      [
+       "m",
+       "jumlah frame tersedia"
+      ]
+     ],
+     "kapan": "Mencegah thrashing. Δ terlalu kecil tidak mencakup locality; terlalu besar mencakup beberapa locality. Diaproksimasi dengan timer + reference bit (misalnya interrupt setiap 5.000 unit waktu dan 2 bit per page)."
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "**Page-fault frequency (PFF)**: tetapkan batas atas dan bawah fault rate. Fault rate terlalu tinggi → proses diberi frame tambahan; terlalu rendah → frame diambil darinya."
+    }
+   ]
+  },
+  {
+   "judul": "Isu lain: memory-mapped file, prepaging, ukuran page, struktur program",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Isu",
+      "Inti",
+      "Contoh/angka"
+     ],
+     "baris": [
+      [
+       "Memory-mapped file",
+       "Blok file dipetakan ke page; baca/tulis file menjadi akses memori biasa (`mmap`). Beberapa proses bisa memetakan file yang sama.",
+       "Pertama kali dibaca lewat demand paging"
+      ],
+      [
+       "Prepaging",
+       "Muat page sebelum diminta untuk mengurangi fault saat proses mulai",
+       "Untung jika $s\\alpha$ fault yang dihemat > $s(1-\\alpha)$ page yang terbuang"
+      ],
+      [
+       "TLB reach",
+       "Jumlah memori yang bisa diakses lewat TLB = entri × ukuran page",
+       "64 entri × 4 KB = 256 KB"
+      ],
+      [
+       "Struktur program",
+       "Urutan loop menentukan jumlah fault (array disimpan per baris)",
+       "`int data[128][128]`, satu baris per page: loop kolom-dulu 128 × 128 = 16.384 fault, loop baris-dulu 128 fault"
+      ],
+      [
+       "I/O interlock",
+       "Page yang sedang dipakai I/O dikunci (*lock bit*) agar tidak dipilih sebagai korban",
+       "Buffer untuk salin file dari perangkat"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Contoh OS dari slide. **Windows**: demand paging dengan *clustering* (ikut membawa page di sekitar page yang fault), setiap proses punya working set minimum dan maksimum, dan *automatic working set trimming* saat memori bebas di bawah batas. **Solaris**: daftar page bebas, parameter *lotsfree* (batas mulai paging), dan proses *pageout* yang memakai clock termodifikasi, makin cepat saat memori makin sedikit."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Virtual memory: page hanya dimuat saat direferensikan (demand paging); bit i → page fault → OS memuat dari disk → restart instruksi.",
+  "EAT $= (1-p)m + p \\cdot$ waktu fault; p = 1/1000 dengan 8 ms → sekitar 40× lebih lambat.",
+  "FIFO (terlama masuk, ada Belady), OPT (terlama tidak dipakai lagi, minimum), LRU (terlama tidak dipakai); contoh slide 15/9/12.",
+  "Alokasi frame: minimum arsitektur, equal, proporsional; replacement global vs lokal.",
+  "Thrashing saat Σ locality > RAM; cegah dengan working set (D > m → suspend) atau PFF."
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Demand paging",
+   "belakang": "Page dimuat ke RAM hanya saat direferensikan."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Page fault",
+   "belakang": "Trap saat mengakses page dengan bit i (belum di RAM)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "6 langkah page fault",
+   "belakang": "Referensi → trap → cari di disk → bawa ke frame kosong → set frame + v → restart instruksi."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "EAT dengan page fault",
+   "belakang": "$(1-p)\\,m + p\\,(\\text{overhead} + [\\text{swap out}] + \\text{swap in})$"
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Copy-on-write",
+   "belakang": "Parent dan child berbagi page setelah fork(); page disalin saat ditulis."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Dirty bit",
+   "belakang": "Diset saat page ditulis; hanya page dirty yang perlu ditulis ke disk saat dikeluarkan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "FIFO vs OPT vs LRU",
+   "belakang": "FIFO: terlama masuk. OPT: terlama tidak dipakai lagi (masa depan). LRU: terlama tidak dipakai (masa lalu)."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Belady's anomaly",
+   "belakang": "FIFO: menambah frame bisa menambah page fault (1 2 3 4 1 2 5 1 2 3 4 5: 3 frame 9, 4 frame 10)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kenapa LRU dan OPT tidak kena Belady?",
+   "belakang": "Keduanya stack algorithm: isi n frame selalu himpunan bagian isi n+1 frame."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Second chance (clock)",
+   "belakang": "Jarum menyapu melingkar; bit 1 → set 0 dan lewati; bit 0 → korban."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Alokasi proporsional",
+   "belakang": "$a_i = s_i/S \\times m$"
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Thrashing",
+   "belakang": "Proses lebih sibuk swap daripada bekerja; total locality > memori."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Working set policy",
+   "belakang": "$D=\\sum \\text{WSS}_i$; jika $D>m$ suspend satu proses."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "TLB reach",
+   "belakang": "Jumlah entri TLB × ukuran page (64 × 4 KB = 256 KB)."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b9-1",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Dengan 3 frame (awal kosong) dan LRU, berapa page fault untuk reference string 7, 2, 3, 1, 2, 5, 3, 1? (UAS 2020/21)",
+   "pilihan": [],
+   "jawaban": "7 page fault",
+   "pembahasan": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Ref",
+      "Frame setelahnya",
+      "Keterangan"
+     ],
+     "baris": [
+      [
+       "7",
+       "7",
+       "fault"
+      ],
+      [
+       "2",
+       "7 2",
+       "fault"
+      ],
+      [
+       "3",
+       "7 2 3",
+       "fault"
+      ],
+      [
+       "1",
+       "1 2 3",
+       "fault, korban 7 (terakhir dipakai paling lama)"
+      ],
+      [
+       "2",
+       "1 2 3",
+       "hit"
+      ],
+      [
+       "5",
+       "1 2 5",
+       "fault, korban 3 (dipakai ref ke-3)"
+      ],
+      [
+       "3",
+       "3 2 5",
+       "fault, korban 1 (dipakai ref ke-4)"
+      ],
+      [
+       "1",
+       "3 1 5",
+       "fault, korban 2 (dipakai ref ke-5)"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Kuncinya: setiap kali fault, lihat **kapan terakhir** setiap page di frame dipakai, lalu buang yang paling lama. Hanya ref ke-5 (page 2) yang hit, jadi fault = 8 − 1 = **7**."
+    }
+   ]
+  },
+  {
+   "id": "b9-2",
+   "level": 1,
+   "tipe": "hitungan",
+   "soal": "Akses memori 100 ns, layanan page fault 10 ms, page-fault rate 1 per 10.000 akses. Berapa EAT?",
+   "jawaban": "≈ 1.100 ns (1,1 µs)",
+   "pembahasan": "$\\text{EAT} = 0{,}9999 \\times 100 + 0{,}0001 \\times 10.000.000 = 99{,}99 + 1.000 = 1.099{,}99 \\approx 1.100$ ns, sekitar 11× lebih lambat."
+  },
+  {
+   "id": "b9-3",
+   "level": 1,
+   "tipe": "benar-salah",
+   "soal": "Benar atau salah: dengan LRU, menambah jumlah frame tidak pernah menambah jumlah page fault.",
+   "jawaban": "Benar",
+   "pembahasan": "LRU adalah stack algorithm, jadi tidak mengalami Belady's anomaly. Yang bisa mengalaminya adalah FIFO."
+  }
+ ]
+}

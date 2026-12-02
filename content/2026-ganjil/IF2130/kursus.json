@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "kode": "IF2130",
+ "nama": "Sistem Operasi",
+ "ringkas": "Sistem operasi adalah program yang membagi sumber daya satu komputer (CPU, memori, disk, perangkat I/O, file) ke banyak proses secara efisien, adil, dan aman. Materi UAS mengikuti perjalanan data: mula-mula di RAM (manajemen memori dan virtual memory), lalu disimpan di disk dan dipindahkan lewat I/O, diberi nama dan struktur oleh file system, dan akhirnya dijaga oleh proteksi dan keamanan. Hampir setiap bab menjawab pertanyaan yang sama dengan sumber daya berbeda: bagaimana membagi sesuatu yang terbatas tanpa saling mengganggu.",
+ "ujian": [
+  {
+   "id": "uas",
+   "nama": "UAS"
+  }
+ ],
+ "bab": [
+  "bab-08",
+  "bab-09",
+  "bab-10",
+  "bab-11",
+  "bab-12",
+  "bab-13",
+  "bab-14",
+  "bab-15"
+ ],
+ "gambaranBesar": [
+  {
+   "t": "p",
+   "x": "Bayangkan komputer sebagai gedung kos dengan satu dapur, satu gudang, dan satu pintu depan, tetapi dihuni puluhan penghuni (proses). OS adalah pengelola gedung. Setiap bab UAS adalah satu fasilitas yang harus ia kelola."
+  },
+  {
+   "t": "diagram",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 740 200\"><title>Alur materi UAS: memori, penyimpanan dan I/O, file system, lalu proteksi dan keamanan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"10\" y=\"50\" width=\"96\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"58.0\" y=\"82.0\" text-anchor=\"middle\">Memori</text><text class=\"teks-redup teks-kecil\" x=\"58.0\" y=\"100.0\" text-anchor=\"middle\">bab 8</text><line class=\"garis\" x1=\"106\" y1=\"85\" x2=\"114\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"114\" y=\"50\" width=\"96\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"162.0\" y=\"82.0\" text-anchor=\"middle\">Virtual memory</text><text class=\"teks-redup teks-kecil\" x=\"162.0\" y=\"100.0\" text-anchor=\"middle\">bab 9</text><line class=\"garis\" x1=\"210\" y1=\"85\" x2=\"218\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"218\" y=\"50\" width=\"96\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"266.0\" y=\"82.0\" text-anchor=\"middle\">Mass storage</text><text class=\"teks-redup teks-kecil\" x=\"266.0\" y=\"100.0\" text-anchor=\"middle\">bab 10</text><line class=\"garis\" x1=\"314\" y1=\"85\" x2=\"322\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"322\" y=\"50\" width=\"96\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"370.0\" y=\"82.0\" text-anchor=\"middle\">I/O</text><text class=\"teks-redup teks-kecil\" x=\"370.0\" y=\"100.0\" text-anchor=\"middle\">bab 11</text><line class=\"garis\" x1=\"418\" y1=\"85\" x2=\"426\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"426\" y=\"50\" width=\"96\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"474.0\" y=\"82.0\" text-anchor=\"middle\">File system</text><text class=\"teks-redup teks-kecil\" x=\"474.0\" y=\"100.0\" text-anchor=\"middle\">bab 12–13</text><line class=\"garis\" x1=\"522\" y1=\"85\" x2=\"530\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-oranye\" x=\"530\" y=\"50\" width=\"96\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"578.0\" y=\"82.0\" text-anchor=\"middle\">Proteksi</text><text class=\"teks-redup teks-kecil\" x=\"578.0\" y=\"100.0\" text-anchor=\"middle\">bab 14</text><line class=\"garis\" x1=\"626\" y1=\"85\" x2=\"634\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"634\" y=\"50\" width=\"96\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"682.0\" y=\"82.0\" text-anchor=\"middle\">Keamanan</text><text class=\"teks-redup teks-kecil\" x=\"682.0\" y=\"100.0\" text-anchor=\"middle\">bab 15</text><rect class=\"garis-biru\" x=\"10\" y=\"150\" width=\"200\" height=\"34\" rx=\"8\"/><text class=\"teks-biru teks-kecil\" x=\"110\" y=\"172\" text-anchor=\"middle\">di mana data hidup saat jalan</text><rect class=\"garis-ungu\" x=\"218\" y=\"150\" width=\"200\" height=\"34\" rx=\"8\"/><text class=\"teks-ungu teks-kecil\" x=\"318\" y=\"172\" text-anchor=\"middle\">bagaimana data keluar-masuk</text><rect class=\"garis-hijau\" x=\"426\" y=\"150\" width=\"96\" height=\"34\" rx=\"8\"/><text class=\"teks-hijau teks-kecil\" x=\"474\" y=\"172\" text-anchor=\"middle\">diberi nama</text><rect class=\"garis-merah\" x=\"530\" y=\"150\" width=\"200\" height=\"34\" rx=\"8\"/><text class=\"teks-merah teks-kecil\" x=\"630\" y=\"172\" text-anchor=\"middle\">dijaga dari yang tak berhak</text><text class=\"teks tebal\" x=\"370\" y=\"26\" text-anchor=\"middle\">satu benang: OS = pengelola sumber daya yang dipakai bersama</text></svg>",
+   "caption": "Urutan bab mengikuti perjalanan data. Setiap panah berarti: bab berikutnya menyelesaikan masalah yang ditinggalkan bab sebelumnya."
+  },
+  {
+   "t": "list",
+   "items": [
+    "**Memori (bab 8–9)**: proses harus ada di RAM agar bisa dijalankan. Bagaimana memberi setiap proses ruang yang terpisah (base/limit, paging), dan apa yang terjadi saat RAM tidak cukup (virtual memory, page replacement).",
+    "**Penyimpanan dan I/O (bab 10–11)**: page yang dikeluarkan dari RAM pergi ke disk. Disk lambat, jadi permintaan dijadwalkan (FCFS, SSTF, SCAN, C-SCAN) dan dilindungi dari kerusakan (RAID). Data berpindah lewat I/O: polling, interrupt, DMA.",
+    "**File system (bab 12–13)**: disk hanya mengenal blok bernomor. File system memberi nama, folder, dan izin, lalu memutuskan blok mana menyimpan file (contiguous, linked, indexed/inode).",
+    "**Proteksi dan keamanan (bab 14–15)**: setelah semua dibagi, siapa boleh mengakses apa? Proteksi mengatur proses yang sah (access matrix, ACL, rwx UNIX); keamanan melawan penyerang dari luar (CIA, kriptografi, RSA)."
+   ]
+  },
+  {
+   "t": "box",
+   "jenis": "intuisi",
+   "x": "Tiga ide yang muncul berulang: (1) **lapisan penerjemahan**: alamat logis → fisik, nama file → blok disk, nama pengguna → hak akses; (2) **cache dan locality**: TLB, page di RAM, buffer cache disk semuanya bertaruh bahwa yang baru dipakai akan dipakai lagi; (3) **tukar-menukar**: setiap algoritma (best fit, LRU, SSTF, ACL) menukar kecepatan, keadilan, dan kerumitan."
+  },
+  {
+   "t": "box",
+   "jenis": "catatan",
+   "x": "UAS juga kadang memuat Deadlock / Banker's algorithm (materi UTS). Bagian itu tidak dibahas di halaman ini; ulangi dari catatan UTS."
+  }
+ ],
+ "bobot": [
+  {
+   "topik": "Disk scheduling, struktur disk, RAID",
+   "bab": [
+    "bab-10"
+   ],
+   "frekuensi": 13,
+   "catatan": "Hampir pasti keluar: hitung urutan dan total pergerakan head (SSTF, SCAN, C-SCAN, LOOK)"
+  },
+  {
+   "topik": "Keamanan: ancaman, CIA, kriptografi",
+   "bab": [
+    "bab-15"
+   ],
+   "frekuensi": 10
+  },
+  {
+   "topik": "Proteksi: access matrix, ACL vs capability, UNIX rwx, revocation",
+   "bab": [
+    "bab-14"
+   ],
+   "frekuensi": 8
+  },
+  {
+   "topik": "Manajemen memori: first/best/worst/next fit, paging, TLB",
+   "bab": [
+    "bab-08"
+   ],
+   "frekuensi": 6
+  },
+  {
+   "topik": "Deadlock dan Banker's algorithm (materi UTS)",
+   "bab": [],
+   "frekuensi": 6,
+   "catatan": "Belum ada babnya di halaman ini"
+  },
+  {
+   "topik": "Implementasi file system: alokasi blok, inode",
+   "bab": [
+    "bab-13"
+   ],
+   "frekuensi": 4
+  },
+  {
+   "topik": "Virtual memory: page replacement, Belady",
+   "bab": [
+    "bab-09"
+   ],
+   "frekuensi": 3
+  },
+  {
+   "topik": "Sistem I/O: interrupt, DMA",
+   "bab": [
+    "bab-11"
+   ],
+   "frekuensi": 3
+  },
+  {
+   "topik": "Interface file system",
+   "bab": [
+    "bab-12"
+   ],
+   "frekuensi": 1
+  },
+  {
+   "topik": "Studi kasus OS",
+   "bab": [],
+   "frekuensi": 1
+  }
+ ],
+ "bobotSumber": "55 butir soal dari UAS 2011/12, 2013/14, 2020/21, 2024/25, 2025/26 (bundel soal Sistem Operasi); tiap sub-soal dihitung satu",
+ "polaSoal": [
+  {
+   "ujian": "uas",
+   "format": "Uraian (2024/25–2025/26); pilihan ganda per modul (2020/21)",
+   "ringkas": "Dua tahun terakhir berbentuk uraian 4 soal besar dengan sub-soal: satu hitungan alokasi memori, satu hitungan disk scheduling, satu kasus izin file UNIX, satu soal konsep proteksi/keamanan.",
+   "tipe": [
+    {
+     "nama": "Hitungan alokasi hole (first/best/worst/next fit)",
+     "porsi": "1 soal besar",
+     "contoh": "Hole 100, 40, 170, 205, 300, 185; proses 200, 15, 185, 75, 175, 80 (UAS 2025/26)"
+    },
+    {
+     "nama": "Urutan layanan disk scheduling + total gerakan head",
+     "porsi": "1 soal besar",
+     "contoh": "Silinder 0–99, head 40, antrean 10, 15, 20, 55, 75, 90 (UAS 2025/26)"
+    },
+    {
+     "nama": "Kasus izin file UNIX (owner/group/other)",
+     "porsi": "1 soal",
+     "contoh": "Tiga grup, tiga file, tentukan siapa bisa baca/tulis (UAS 2025/26)"
+    },
+    {
+     "nama": "Konsep: ACL vs capability, revocation, syarat OS aman, otorisasi",
+     "porsi": "1 soal"
+    }
+   ],
+   "ciri": [
+    "Hitungan selalu diikuti \"sebutkan kelebihan dan kekurangan\" atau \"komentari hasilnya\"",
+    "Soal konsep meminta contoh konkret, bukan definisi saja",
+    "Soal hafalan keamanan (2020/21): jenis ancaman → aspek CIA mana yang dilanggar"
+   ]
+  }
+ ],
+ "jenis": "wajib-prodi"
+}

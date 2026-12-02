@@ -1,0 +1,473 @@
+{
+ "id": "bab-11",
+ "nomor": 11,
+ "judul": "I/O Systems",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-10"
+ ],
+ "sumber": "11 - I/O Systems (deck 2025) · Silberschatz 10e bab 12",
+ "satuKalimat": "OS berbicara dengan ribuan jenis perangkat lewat pola yang sama, yaitu kontroler dengan register, dan memilih cara menunggu perangkat yang paling hemat CPU: polling, interrupt, atau DMA.",
+ "jembatan": "Di [[bab-10]] kita menghitung berapa lama disk bekerja. Pertanyaan berikutnya: selama 9 ms itu, CPU sedang apa? Bagaimana CPU memberi perintah ke disk, tahu kapan disk selesai, dan memindahkan datanya ke memori? Bab ini menjawabnya untuk semua perangkat I/O, bukan hanya disk.",
+ "bagian": [
+  {
+   "judul": "Hardware I/O: port, bus, kontroler",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Perangkat I/O sangat beragam (keyboard 10 byte/detik, SSD NVMe gigabyte/detik), tetapi semuanya tersambung dengan pola yang sama: perangkat → **kontroler** → **bus** → CPU dan memori. CPU tidak menyentuh perangkat langsung; ia membaca dan menulis **register** di kontroler."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 210\"><title>Struktur bus PC: perangkat terhubung ke CPU dan memori melalui kontroler di bus</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"20\" width=\"120\" height=\"50\" rx=\"10\"/><text class=\"teks tebal\" x=\"80.0\" y=\"50.0\" text-anchor=\"middle\">CPU</text><rect class=\"isi-hijau\" x=\"200\" y=\"20\" width=\"140\" height=\"50\" rx=\"10\"/><text class=\"teks tebal\" x=\"270.0\" y=\"42.0\" text-anchor=\"middle\">Memori</text><text class=\"teks-redup teks-kecil\" x=\"270.0\" y=\"60.0\" text-anchor=\"middle\">+ cache</text><rect class=\"kotak\" x=\"400\" y=\"20\" width=\"160\" height=\"50\" rx=\"10\"/><text class=\"teks tebal\" x=\"480.0\" y=\"42.0\" text-anchor=\"middle\">Kontroler grafis</text><text class=\"teks-redup teks-kecil\" x=\"480.0\" y=\"60.0\" text-anchor=\"middle\">monitor</text><line class=\"garis-ungu\" x1=\"20\" y1=\"110\" x2=\"700\" y2=\"110\"/><text class=\"teks-ungu teks-kecil\" x=\"700\" y=\"102\" text-anchor=\"end\">PCIe bus</text><line class=\"garis\" x1=\"80\" y1=\"70\" x2=\"80\" y2=\"108\"/><line class=\"garis\" x1=\"270\" y1=\"70\" x2=\"270\" y2=\"108\"/><line class=\"garis\" x1=\"480\" y1=\"70\" x2=\"480\" y2=\"108\"/><line class=\"garis\" x1=\"95\" y1=\"110\" x2=\"95\" y2=\"140\"/><rect class=\"isi-ungu\" x=\"20\" y=\"140\" width=\"160\" height=\"56\" rx=\"10\"/><text class=\"teks tebal\" x=\"100.0\" y=\"165.0\" text-anchor=\"middle\">Kontroler disk</text><text class=\"teks-redup teks-kecil\" x=\"100.0\" y=\"183.0\" text-anchor=\"middle\">SATA/SAS → HDD, SSD</text><line class=\"garis\" x1=\"267\" y1=\"110\" x2=\"267\" y2=\"140\"/><rect class=\"isi-ungu\" x=\"192\" y=\"140\" width=\"160\" height=\"56\" rx=\"10\"/><text class=\"teks tebal\" x=\"272.0\" y=\"165.0\" text-anchor=\"middle\">Kontroler USB</text><text class=\"teks-redup teks-kecil\" x=\"272.0\" y=\"183.0\" text-anchor=\"middle\">flash drive, mouse</text><line class=\"garis\" x1=\"439\" y1=\"110\" x2=\"439\" y2=\"140\"/><rect class=\"isi-ungu\" x=\"364\" y=\"140\" width=\"160\" height=\"56\" rx=\"10\"/><text class=\"teks tebal\" x=\"444.0\" y=\"165.0\" text-anchor=\"middle\">Adapter jaringan</text><text class=\"teks-redup teks-kecil\" x=\"444.0\" y=\"183.0\" text-anchor=\"middle\">Ethernet, Wi-Fi</text><line class=\"garis\" x1=\"611\" y1=\"110\" x2=\"611\" y2=\"140\"/><rect class=\"kotak\" x=\"536\" y=\"140\" width=\"160\" height=\"56\" rx=\"10\"/><text class=\"teks tebal\" x=\"616.0\" y=\"165.0\" text-anchor=\"middle\">Expansion bus</text><text class=\"teks-redup teks-kecil\" x=\"616.0\" y=\"183.0\" text-anchor=\"middle\">keyboard, port serial</text></svg>",
+     "caption": "Struktur bus PC yang khas. Kontroler (host adapter) menerjemahkan perintah dari bus ke sinyal untuk perangkatnya."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Port",
+       "en": "port",
+       "arti": "Titik sambung perangkat ke komputer."
+      },
+      {
+       "term": "Bus",
+       "en": "bus",
+       "arti": "Kabel bersama dengan protokol pesan. PCIe untuk perangkat cepat; expansion bus untuk perangkat lambat."
+      },
+      {
+       "term": "Kontroler",
+       "en": "controller, host adapter",
+       "arti": "Elektronik yang mengoperasikan port, bus, atau perangkat; punya register dan kadang prosesor sendiri."
+      },
+      {
+       "term": "Device driver",
+       "en": "device driver",
+       "arti": "Modul kernel yang mengenal detail satu jenis kontroler dan menyajikan antarmuka seragam ke kernel."
+      },
+      {
+       "term": "Memory-mapped I/O",
+       "en": "memory-mapped I/O",
+       "arti": "Register perangkat dipetakan ke alamat memori, jadi CPU memakai instruksi load/store biasa. Alternatifnya: instruksi I/O khusus (direct I/O instructions) ke alamat port."
+      }
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Register kontroler",
+      "Isi"
+     ],
+     "baris": [
+      [
+       "data-in",
+       "Dibaca host untuk mendapatkan input"
+      ],
+      [
+       "data-out",
+       "Ditulis host untuk mengirim output"
+      ],
+      [
+       "status",
+       "Bit yang dibaca host: busy, error, data siap"
+      ],
+      [
+       "control",
+       "Ditulis host untuk memulai perintah atau mengganti mode"
+      ]
+     ],
+     "caption": "Ukuran register biasanya 1–4 byte; beberapa kontroler punya FIFO untuk beberapa byte sekaligus."
+    }
+   ]
+  },
+  {
+   "judul": "Tiga cara menunggu perangkat: polling, interrupt, DMA",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Memesan makanan di restoran. **Polling**: kamu bolak-balik ke dapur bertanya \"sudah jadi?\". **Interrupt**: kamu duduk mengerjakan tugas, pelayan memanggil saat makanan siap. **DMA**: pelayan langsung mengantar semua makanan ke mejamu tanpa kamu angkat sendiri satu per satu, lalu memanggil sekali saat selesai."
+    },
+    {
+     "t": "h",
+     "x": "Polling (busy-waiting)"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 710 260\"><title>Polling: CPU terus membaca register status kontroler sampai perangkat siap</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"40\" width=\"150\" height=\"200\" rx=\"10\"/><text class=\"teks tebal\" x=\"95.0\" y=\"145.0\" text-anchor=\"middle\">Host (CPU)</text><rect class=\"isi-ungu\" x=\"470\" y=\"40\" width=\"220\" height=\"200\" rx=\"10\"/><text class=\"teks tebal\" x=\"580\" y=\"62\" text-anchor=\"middle\">Kontroler perangkat</text><rect class=\"kotak\" x=\"490\" y=\"76\" width=\"180\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"580.0\" y=\"98.0\" text-anchor=\"middle\">status</text><rect class=\"kotak\" x=\"490\" y=\"116\" width=\"180\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"580.0\" y=\"138.0\" text-anchor=\"middle\">control</text><rect class=\"kotak\" x=\"490\" y=\"156\" width=\"180\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"580.0\" y=\"178.0\" text-anchor=\"middle\">data-in</text><rect class=\"kotak\" x=\"490\" y=\"196\" width=\"180\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"580.0\" y=\"218.0\" text-anchor=\"middle\">data-out</text><text class=\"teks teks-kecil\" x=\"320\" y=\"62\" text-anchor=\"middle\">① baca busy sampai 0 (busy-wait)</text><line class=\"garis-biru\" x1=\"176\" y1=\"70\" x2=\"466\" y2=\"70\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"320\" y=\"100\" text-anchor=\"middle\">② set write, isi data-out</text><line class=\"garis-biru\" x1=\"176\" y1=\"108\" x2=\"466\" y2=\"108\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"320\" y=\"138\" text-anchor=\"middle\">③ set command-ready</text><line class=\"garis-biru\" x1=\"176\" y1=\"146\" x2=\"466\" y2=\"146\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"320\" y=\"176\" text-anchor=\"middle\">④ kontroler: busy = 1, kerjakan</text><line class=\"garis-ungu\" x1=\"466\" y1=\"184\" x2=\"176\" y2=\"184\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"320\" y=\"214\" text-anchor=\"middle\">⑤ selesai: clear busy, error, cmd-ready</text><line class=\"garis-ungu\" x1=\"466\" y1=\"222\" x2=\"176\" y2=\"222\" marker-end=\"url(#pn)\"/></svg>",
+     "caption": "Handshake polling untuk setiap byte. Langkah ① adalah busy-wait. Satu putaran polling hanya 3 instruksi (baca status, AND untuk ambil bit, branch), tetapi kalau perangkat lambat, CPU membuang waktu terus-menerus."
+    },
+    {
+     "t": "h",
+     "x": "Interrupt"
+    },
+    {
+     "t": "p",
+     "x": "CPU punya **interrupt-request line** yang dicek setelah setiap instruksi. Saat perangkat selesai, kontroler mengaktifkan line itu; CPU menyimpan state dan melompat ke **interrupt handler** yang dicari lewat **interrupt vector** (tabel alamat handler)."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 535\"><title>Siklus I/O berbasis interrupt (bentuk flowchart yang diminta UAS 2024/25)</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-biru tebal\" x=\"170\" y=\"24\" text-anchor=\"middle\">CPU</text><text class=\"teks-ungu tebal\" x=\"540\" y=\"24\" text-anchor=\"middle\">Perangkat I/O / kontroler</text><line class=\"garis-putus\" x1=\"355\" y1=\"34\" x2=\"355\" y2=\"520\"/><rect class=\"isi-biru\" x=\"60\" y=\"40\" width=\"220\" height=\"46\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"170.0\" y=\"60.0\" text-anchor=\"middle\">1. Driver memulai I/O</text><text class=\"teks-redup teks-kecil\" x=\"170.0\" y=\"78.0\" text-anchor=\"middle\">tulis perintah ke kontroler</text><rect class=\"isi-ungu\" x=\"430\" y=\"100\" width=\"220\" height=\"46\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"540.0\" y=\"120.0\" text-anchor=\"middle\">2. Kontroler memulai I/O</text><text class=\"teks-redup teks-kecil\" x=\"540.0\" y=\"138.0\" text-anchor=\"middle\">CPU bebas mengerjakan proses lain</text><rect class=\"kotak\" x=\"60\" y=\"160\" width=\"220\" height=\"46\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"170.0\" y=\"180.0\" text-anchor=\"middle\">CPU menjalankan proses lain</text><text class=\"teks-redup teks-kecil\" x=\"170.0\" y=\"198.0\" text-anchor=\"middle\">cek interrupt line tiap instruksi</text><rect class=\"isi-ungu\" x=\"430\" y=\"220\" width=\"220\" height=\"46\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"540.0\" y=\"240.0\" text-anchor=\"middle\">3. I/O selesai / error</text><text class=\"teks-redup teks-kecil\" x=\"540.0\" y=\"258.0\" text-anchor=\"middle\">kontroler aktifkan interrupt line</text><rect class=\"isi-merah\" x=\"60\" y=\"280\" width=\"220\" height=\"46\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"170.0\" y=\"300.0\" text-anchor=\"middle\">4. CPU menerima interrupt</text><text class=\"teks-redup teks-kecil\" x=\"170.0\" y=\"318.0\" text-anchor=\"middle\">simpan state, pindah ke handler</text><rect class=\"isi-oranye\" x=\"60\" y=\"350\" width=\"220\" height=\"46\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"170.0\" y=\"370.0\" text-anchor=\"middle\">5. Interrupt handler</text><text class=\"teks-redup teks-kecil\" x=\"170.0\" y=\"388.0\" text-anchor=\"middle\">lihat interrupt vector, proses data</text><rect class=\"isi-hijau\" x=\"60\" y=\"420\" width=\"220\" height=\"46\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"170.0\" y=\"440.0\" text-anchor=\"middle\">6. Kembali dari interrupt</text><text class=\"teks-redup teks-kecil\" x=\"170.0\" y=\"458.0\" text-anchor=\"middle\">pulihkan state</text><rect class=\"kotak\" x=\"60\" y=\"480\" width=\"220\" height=\"46\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"170.0\" y=\"508.0\" text-anchor=\"middle\">CPU lanjut tugas yang tadi</text><line class=\"garis\" x1=\"280\" y1=\"63\" x2=\"428\" y2=\"115\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"170\" y1=\"86\" x2=\"170\" y2=\"158\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"540\" y1=\"146\" x2=\"540\" y2=\"218\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"428\" y1=\"243\" x2=\"282\" y2=\"296\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"170\" y1=\"326\" x2=\"170\" y2=\"348\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"170\" y1=\"396\" x2=\"170\" y2=\"418\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"170\" y1=\"466\" x2=\"170\" y2=\"478\" marker-end=\"url(#pn)\"/></svg>",
+     "caption": "Inilah alur yang diminta UAS 2024/25 (\"buat flowchart mekanisme interrupt pada proses I/O\"). Kuncinya ada di langkah 2: selama perangkat bekerja, CPU bebas menjalankan proses lain."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Interrupt vector",
+       "en": "interrupt vector",
+       "arti": "Tabel nomor interrupt → alamat handler. Di Intel, 0–31 untuk exception (nonmaskable), 32–255 untuk interrupt perangkat (maskable)."
+      },
+      {
+       "term": "Maskable / nonmaskable",
+       "en": "maskable interrupt",
+       "arti": "Maskable bisa ditunda/diabaikan sementara (misalnya saat bagian kritis). Nonmaskable untuk error parah seperti memory error."
+      },
+      {
+       "term": "Interrupt chaining",
+       "en": "interrupt chaining",
+       "arti": "Beberapa perangkat berbagi satu nomor vector; handler dicoba satu per satu."
+      },
+      {
+       "term": "Trap / exception",
+       "en": "trap",
+       "arti": "Interrupt yang dipicu software atau error: system call, page fault, pembagian dengan nol."
+      }
+     ]
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Interrupt (hardware)",
+      "poin": [
+       "Dipicu perangkat di luar CPU",
+       "Asinkron: bisa datang kapan saja",
+       "Contoh: disk selesai, tombol ditekan, timer"
+      ]
+     },
+     "kanan": {
+      "judul": "Trap (software)",
+      "poin": [
+       "Dipicu instruksi yang sedang jalan",
+       "Sinkron: terjadi di instruksi tertentu",
+       "Contoh: system call, page fault, divide by zero"
+      ]
+     }
+    },
+    {
+     "t": "h",
+     "x": "Direct Memory Access (DMA)"
+    },
+    {
+     "t": "p",
+     "x": "Interrupt per byte masih berat untuk transfer besar (*programmed I/O*). DMA menyerahkan seluruh blok ke **DMA controller**: CPU hanya menulis *command block* (alamat sumber, alamat tujuan, mode baca/tulis, jumlah byte), lalu bebas sampai satu interrupt di akhir."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 710 330\"><title>DMA: kontroler DMA memindahkan blok data ke memori tanpa CPU, lalu memberi satu interrupt</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"20\" width=\"130\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"85.0\" y=\"47.0\" text-anchor=\"middle\">CPU</text><text class=\"teks-redup teks-kecil\" x=\"85.0\" y=\"65.0\" text-anchor=\"middle\">driver</text><rect class=\"isi-hijau\" x=\"20\" y=\"170\" width=\"130\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"85.0\" y=\"197.0\" text-anchor=\"middle\">Memori</text><text class=\"teks-redup teks-kecil\" x=\"85.0\" y=\"215.0\" text-anchor=\"middle\">buffer X</text><rect class=\"isi-ungu\" x=\"280\" y=\"95\" width=\"160\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"360.0\" y=\"130.0\" text-anchor=\"middle\">DMA controller</text><rect class=\"isi-ungu\" x=\"550\" y=\"95\" width=\"140\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"620.0\" y=\"122.0\" text-anchor=\"middle\">Disk controller</text><text class=\"teks-redup teks-kecil\" x=\"620.0\" y=\"140.0\" text-anchor=\"middle\">+ disk</text><line class=\"garis-biru\" x1=\"150\" y1=\"60\" x2=\"278\" y2=\"112\" marker-end=\"url(#pn)\"/><text class=\"teks-biru tebal\" x=\"205\" y=\"74\" text-anchor=\"middle\">①②</text><line class=\"garis\" x1=\"548\" y1=\"125\" x2=\"442\" y2=\"125\" marker-end=\"url(#pn)\"/><text class=\"teks-ungu tebal\" x=\"495\" y=\"116\" text-anchor=\"middle\">③④</text><line class=\"garis-hijau\" x1=\"280\" y1=\"140\" x2=\"152\" y2=\"196\" marker-end=\"url(#pn)\"/><text class=\"teks-hijau tebal\" x=\"222\" y=\"188\" text-anchor=\"middle\">⑤</text><path class=\"garis-merah\" d=\"M360,95 C 360,30 230,20 152,36\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-merah tebal\" x=\"300\" y=\"36\" text-anchor=\"middle\">⑥</text><text class=\"teks teks-kecil\" x=\"20\" y=\"262\" text-anchor=\"start\">① driver diminta membaca data disk ke buffer X</text><text class=\"teks teks-kecil\" x=\"20\" y=\"284\" text-anchor=\"start\">② driver memberi DMA: alamat X, jumlah byte C</text><text class=\"teks teks-kecil\" x=\"20\" y=\"306\" text-anchor=\"start\">③ DMA meminta kontroler disk mulai transfer</text><text class=\"teks teks-kecil\" x=\"370\" y=\"262\" text-anchor=\"start\">④ kontroler disk mengirim byte ke DMA</text><text class=\"teks teks-kecil\" x=\"370\" y=\"284\" text-anchor=\"start\">⑤ DMA menulis ke memori X, kurangi C</text><text class=\"teks teks-kecil\" x=\"370\" y=\"306\" text-anchor=\"start\">⑥ C = 0 → satu interrupt ke CPU</text></svg>",
+     "caption": "Enam langkah transfer DMA dari slide. Selama transfer, DMA controller menguasai bus (*bus mastering*) dan sesekali \"mencuri\" siklus bus dari CPU (*cycle stealing*), tetapi tetap jauh lebih efisien."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Cara",
+      "CPU sibuk saat",
+      "Cocok untuk",
+      "Kelemahan"
+     ],
+     "baris": [
+      [
+       "Polling",
+       "Terus menunggu bit status",
+       "Perangkat sangat cepat, data jarang ditunggu",
+       "Membuang siklus CPU jika perangkat lambat"
+      ],
+      [
+       "Interrupt",
+       "Hanya saat interrupt datang (per unit data)",
+       "Perangkat lambat, data kecil (keyboard, mouse)",
+       "Overhead context switch per interrupt"
+      ],
+      [
+       "DMA",
+       "Hanya saat setup dan satu interrupt akhir",
+       "Transfer besar (disk, jaringan)",
+       "Butuh DMA controller; berebut bus"
+      ]
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "UAS 2011/12: tujuan DMA dan mekanismenya",
+     "soal": "Apa tujuan penggunaan DMA? Uraikan mekanisme penanganan I/O menggunakan DMA.",
+     "langkah": [
+      "**Tujuan**: menghindari programmed I/O (CPU memindah data byte per byte) untuk transfer besar, sehingga CPU bisa mengerjakan hal lain.",
+      "OS menulis command block di memori: sumber, tujuan, mode, jumlah byte; lalu memberi tahu DMA controller lokasinya.",
+      "DMA controller menguasai bus dan memindahkan data langsung antara kontroler perangkat dan memori, mengurangi counter setiap byte.",
+      "Saat counter = 0, DMA controller mengirim **satu** interrupt ke CPU."
+     ],
+     "jawaban": "Tujuan: membebaskan CPU dari memindah data besar; CPU hanya setup command block dan menerima satu interrupt di akhir."
+    }
+   ]
+  },
+  {
+   "judul": "Antarmuka I/O untuk aplikasi",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 310\"><title>Struktur I/O kernel: driver menyembunyikan perbedaan perangkat dari kernel</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"120\" y=\"20\" width=\"460\" height=\"46\" rx=\"10\"/><text class=\"teks tebal\" x=\"350.0\" y=\"40.0\" text-anchor=\"middle\">Aplikasi</text><text class=\"teks-redup teks-kecil\" x=\"350.0\" y=\"58.0\" text-anchor=\"middle\">read(), write(), ioctl()</text><line class=\"garis\" x1=\"350\" y1=\"66\" x2=\"350\" y2=\"76\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"120\" y=\"78\" width=\"460\" height=\"46\" rx=\"10\"/><text class=\"teks tebal\" x=\"350.0\" y=\"98.0\" text-anchor=\"middle\">Kernel I/O subsystem</text><text class=\"teks-redup teks-kecil\" x=\"350.0\" y=\"116.0\" text-anchor=\"middle\">scheduling, buffer, cache, spooling, error</text><line class=\"garis\" x1=\"350\" y1=\"124\" x2=\"350\" y2=\"134\" marker-end=\"url(#pn)\"/><rect class=\"isi-oranye\" x=\"120\" y=\"136\" width=\"460\" height=\"46\" rx=\"10\"/><text class=\"teks tebal\" x=\"350.0\" y=\"156.0\" text-anchor=\"middle\">Device driver</text><text class=\"teks-redup teks-kecil\" x=\"350.0\" y=\"174.0\" text-anchor=\"middle\">SCSI · keyboard · mouse · PCIe · USB</text><line class=\"garis\" x1=\"350\" y1=\"182\" x2=\"350\" y2=\"192\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"120\" y=\"194\" width=\"460\" height=\"46\" rx=\"10\"/><text class=\"teks tebal\" x=\"350.0\" y=\"214.0\" text-anchor=\"middle\">Device controller</text><text class=\"teks-redup teks-kecil\" x=\"350.0\" y=\"232.0\" text-anchor=\"middle\">register status/control/data</text><line class=\"garis\" x1=\"350\" y1=\"240\" x2=\"350\" y2=\"250\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"120\" y=\"252\" width=\"460\" height=\"46\" rx=\"10\"/><text class=\"teks tebal\" x=\"350.0\" y=\"272.0\" text-anchor=\"middle\">Perangkat</text><text class=\"teks-redup teks-kecil\" x=\"350.0\" y=\"290.0\" text-anchor=\"middle\">disk, keyboard, NIC, …</text><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"70\" text-anchor=\"start\">software</text><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"240\" text-anchor=\"start\">hardware</text><line class=\"garis-putus\" x1=\"110\" y1=\"190\" x2=\"610\" y2=\"190\"/></svg>",
+     "caption": "Lapisan driver membuat kernel tidak perlu tahu merek kontroler. Perangkat baru cukup membawa driver baru."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Dimensi",
+      "Variasi",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "Mode transfer",
+       "Character vs block",
+       "Terminal vs disk"
+      ],
+      [
+       "Akses",
+       "Sequential vs random",
+       "Modem vs CD-ROM"
+      ],
+      [
+       "Sinkronisasi",
+       "Synchronous vs asynchronous",
+       "Tape vs keyboard"
+      ],
+      [
+       "Berbagi",
+       "Sharable vs dedicated",
+       "Keyboard vs tape"
+      ],
+      [
+       "Arah",
+       "Read-only, write-only, read-write",
+       "CD-ROM, kontroler grafis, disk"
+      ]
+     ]
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Block device",
+       "en": "block device",
+       "arti": "Akses per blok: read, write, seek. Contoh disk. Bisa diakses raw, lewat file system, atau memory-mapped."
+      },
+      {
+       "term": "Character device",
+       "en": "character device",
+       "arti": "Aliran byte: get(), put(). Contoh keyboard, mouse, port serial."
+      },
+      {
+       "term": "Network socket",
+       "en": "socket",
+       "arti": "Antarmuka khusus jaringan, dengan select() untuk menunggu banyak socket."
+      },
+      {
+       "term": "ioctl()",
+       "en": "ioctl",
+       "arti": "\"Pintu belakang\" UNIX untuk mengirim perintah khusus ke driver. Perangkat dikenali dengan pasangan nomor major (jenis driver) dan minor (instance)."
+      }
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 210\"><title>Blocking, nonblocking, dan asynchronous I/O dari sudut pandang proses</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"20\" y=\"52\" text-anchor=\"start\">Blocking</text><rect class=\"isi-biru\" x=\"150\" y=\"30\" width=\"118\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"210.0\" y=\"52\" text-anchor=\"middle\">jalan</text><rect class=\"isi-merah\" x=\"270\" y=\"30\" width=\"238\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"390.0\" y=\"52\" text-anchor=\"middle\">tunggu I/O (suspended)</text><rect class=\"isi-biru\" x=\"510\" y=\"30\" width=\"158\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"590.0\" y=\"52\" text-anchor=\"middle\">jalan</text><text class=\"teks tebal\" x=\"20\" y=\"102\" text-anchor=\"start\">Nonblocking</text><rect class=\"isi-biru\" x=\"150\" y=\"80\" width=\"118\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"210.0\" y=\"102\" text-anchor=\"middle\">jalan</text><rect class=\"isi-hijau\" x=\"270\" y=\"80\" width=\"398\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"470.0\" y=\"102\" text-anchor=\"middle\">panggil kembali segera dengan data yang ada</text><text class=\"teks tebal\" x=\"20\" y=\"152\" text-anchor=\"start\">Asynchronous</text><rect class=\"isi-biru\" x=\"150\" y=\"130\" width=\"118\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"210.0\" y=\"152\" text-anchor=\"middle\">jalan</text><rect class=\"isi-ungu\" x=\"270\" y=\"130\" width=\"398\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"470.0\" y=\"152\" text-anchor=\"middle\">tetap jalan; kernel memberi sinyal saat I/O selesai</text><line class=\"garis-putus\" x1=\"270\" y1=\"20\" x2=\"270\" y2=\"186\"/><text class=\"teks-redup teks-kecil\" x=\"270\" y=\"200\" text-anchor=\"middle\">panggil I/O</text></svg>",
+     "caption": "**Blocking**: proses disuspend sampai I/O selesai (paling mudah dipakai). **Nonblocking**: panggilan langsung kembali dengan data yang tersedia (misalnya jumlah byte yang terbaca). **Asynchronous**: proses terus jalan, kernel memberi sinyal saat seluruh I/O selesai."
+    }
+   ]
+  },
+  {
+   "judul": "Kernel I/O subsystem",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Layanan",
+      "Apa yang dilakukan",
+      "Kenapa perlu"
+     ],
+     "baris": [
+      [
+       "Scheduling",
+       "Mengurutkan antrean permintaan per perangkat",
+       "Efisiensi (lihat disk scheduling) dan keadilan"
+      ],
+      [
+       "Buffering",
+       "Menyimpan data di memori selama transfer",
+       "Beda kecepatan, beda ukuran transfer, copy semantics"
+      ],
+      [
+       "Caching",
+       "Menyimpan salinan data di memori cepat",
+       "Kinerja; cache selalu hanya salinan"
+      ],
+      [
+       "Spooling",
+       "Menampung output untuk perangkat yang hanya bisa melayani satu permintaan",
+       "Printer: banyak proses mencetak bersamaan"
+      ],
+      [
+       "Device reservation",
+       "Akses eksklusif lewat system call alokasi/dealokasi",
+       "Perangkat dedicated; waspada deadlock"
+      ],
+      [
+       "Error handling",
+       "Retry, kode error, log sistem",
+       "Pulih dari kegagalan sementara"
+      ],
+      [
+       "Proteksi I/O",
+       "Semua instruksi I/O privileged; lewat system call",
+       "Mencegah proses mengacaukan perangkat"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "x": "**Buffer** adalah area memori yang menampung data saat dipindah antara dua perangkat atau antara perangkat dan aplikasi. Tiga kegunaannya (UAS 2013/14): (1) menutupi **beda kecepatan** produsen dan konsumen, misalnya modem lambat ke disk cepat dengan *double buffering*; (2) menyesuaikan **beda ukuran** transfer, misalnya paket jaringan yang dipecah dan disusun ulang; (3) menjaga **copy semantics**: data yang ditulis aplikasi adalah versi saat write() dipanggil, walaupun buffer aplikasi diubah setelahnya."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Buffer",
+      "poin": [
+       "Bisa satu-satunya tempat data saat itu",
+       "Tujuan: menampung transfer"
+      ]
+     },
+     "kanan": {
+      "judul": "Cache",
+      "poin": [
+       "Selalu hanya salinan data yang ada di tempat lain",
+       "Tujuan: mempercepat akses berikutnya"
+      ]
+     }
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 270\"><title>Siklus hidup permintaan I/O baca</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"20\" width=\"300\" height=\"46\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"170.0\" y=\"48.0\" text-anchor=\"middle\">read() dari proses</text><line class=\"garis\" x1=\"170\" y1=\"66\" x2=\"170\" y2=\"80\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"20\" y=\"82\" width=\"300\" height=\"46\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"170.0\" y=\"110.0\" text-anchor=\"middle\">bisa dilayani dari cache?</text><line class=\"garis\" x1=\"170\" y1=\"128\" x2=\"170\" y2=\"142\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"20\" y=\"144\" width=\"300\" height=\"46\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"170.0\" y=\"172.0\" text-anchor=\"middle\">kirim ke driver, proses diblok</text><line class=\"garis\" x1=\"170\" y1=\"190\" x2=\"170\" y2=\"204\" marker-end=\"url(#pn)\"/><rect class=\"isi-oranye\" x=\"20\" y=\"206\" width=\"300\" height=\"46\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"170.0\" y=\"234.0\" text-anchor=\"middle\">driver beri perintah ke kontroler</text><rect class=\"isi-ungu\" x=\"380\" y=\"20\" width=\"300\" height=\"46\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"530.0\" y=\"48.0\" text-anchor=\"middle\">perangkat kerja → interrupt</text><line class=\"garis\" x1=\"530\" y1=\"66\" x2=\"530\" y2=\"80\" marker-end=\"url(#pn)\"/><rect class=\"isi-oranye\" x=\"380\" y=\"82\" width=\"300\" height=\"46\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"530.0\" y=\"110.0\" text-anchor=\"middle\">handler simpan data, beri sinyal</text><line class=\"garis\" x1=\"530\" y1=\"128\" x2=\"530\" y2=\"142\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"380\" y=\"144\" width=\"300\" height=\"46\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"530.0\" y=\"172.0\" text-anchor=\"middle\">kernel salin data ke proses</text><line class=\"garis\" x1=\"530\" y1=\"190\" x2=\"530\" y2=\"204\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"380\" y=\"206\" width=\"300\" height=\"46\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"530.0\" y=\"234.0\" text-anchor=\"middle\">read() kembali, proses lanjut</text><path class=\"garis\" d=\"M320,227 C 345,227 345,43 378,43\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis-hijau\" d=\"M320,104 C 350,104 360,190 378,215\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-hijau teks-kecil\" x=\"352\" y=\"170\" text-anchor=\"middle\">ya</text></svg>",
+     "caption": "Siklus hidup read(): kalau data sudah ada di buffer cache, permintaan langsung selesai tanpa menyentuh perangkat."
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Cara meningkatkan kinerja I/O dari slide: kurangi **context switch**, kurangi **penyalinan data**, kurangi **interrupt** (transfer besar, kontroler pintar, polling bila perlu), pakai DMA, dan seimbangkan kinerja CPU, memori, bus, dan I/O."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "**STREAMS** (UNIX System V): kanal full-duplex antara proses dan driver, terdiri dari *stream head*, nol atau lebih modul (masing-masing punya antrean baca dan tulis), dan *driver end*. Modul berkomunikasi dengan message passing."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Perangkat → kontroler (register data-in, data-out, status, control) → bus → CPU/memori; driver menyembunyikan detail.",
+  "Polling: CPU busy-wait. Interrupt: perangkat memberi sinyal, CPU bebas. DMA: blok besar dipindah tanpa CPU, satu interrupt di akhir.",
+  "Interrupt = asinkron dari hardware; trap = sinkron dari software (system call, page fault).",
+  "Perangkat block vs character vs network; I/O blocking, nonblocking, asynchronous.",
+  "Kernel I/O subsystem: scheduling, buffering, caching, spooling, reservation, error handling, proteksi."
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Device driver",
+   "belakang": "Modul kernel yang mengenal satu jenis kontroler dan menyajikan antarmuka seragam."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat register kontroler",
+   "belakang": "data-in, data-out, status, control."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Polling",
+   "belakang": "CPU berulang membaca bit busy di register status sampai perangkat siap (busy-wait)."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Interrupt vector",
+   "belakang": "Tabel yang memetakan nomor interrupt ke alamat handler."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Interrupt vs trap",
+   "belakang": "Interrupt: dari hardware, asinkron. Trap: dari software/error, sinkron (system call, page fault)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tujuan DMA",
+   "belakang": "Memindah blok besar antara perangkat dan memori tanpa CPU; CPU hanya setup dan menerima satu interrupt."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Cycle stealing",
+   "belakang": "DMA controller memakai bus memori sesaat sehingga CPU tertunda sebentar."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Blocking vs nonblocking vs async",
+   "belakang": "Blocking: proses suspended. Nonblocking: kembali segera dengan data yang ada. Async: proses lanjut, diberi sinyal saat selesai."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "3 kegunaan buffering",
+   "belakang": "Beda kecepatan, beda ukuran transfer, copy semantics."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Spooling",
+   "belakang": "Menampung output untuk perangkat yang hanya bisa melayani satu permintaan (printer)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Buffer vs cache",
+   "belakang": "Buffer bisa satu-satunya salinan data; cache selalu salinan dari data di tempat lain."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Memory-mapped I/O",
+   "belakang": "Register perangkat dipetakan ke alamat memori; diakses dengan load/store biasa."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b11-1",
+   "level": 1,
+   "tipe": "uraian",
+   "soal": "Apa tujuan adanya interrupt? Jelaskan perbedaan antara trap dan interrupt.",
+   "jawaban": "Interrupt membebaskan CPU dari menunggu perangkat; trap dipicu software secara sinkron, interrupt dipicu hardware secara asinkron.",
+   "pembahasan": "Tanpa interrupt, CPU harus polling. Dengan interrupt, perangkat memberi tahu CPU saat butuh perhatian, sehingga CPU bisa menjalankan proses lain. **Interrupt** datang dari perangkat di luar CPU kapan saja (asinkron), misalnya disk selesai membaca. **Trap** dipicu oleh instruksi yang sedang dijalankan (sinkron): system call, page fault, pembagian dengan nol. Keduanya ditangani lewat interrupt vector."
+  },
+  {
+   "id": "b11-2",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Memindahkan 1 MB (1.048.576 byte) dari perangkat. Dengan programmed I/O, CPU butuh 100 ns per byte. Dengan DMA, CPU butuh 5 µs untuk setup dan 5 µs untuk menangani interrupt akhir. Berapa waktu CPU pada masing-masing cara?",
+   "jawaban": "PIO ≈ 104,9 ms; DMA = 10 µs (sekitar 10.000× lebih hemat)",
+   "pembahasan": "PIO: $1.048.576 \\times 100 \\text{ ns} = 104.857.600 \\text{ ns} \\approx 104{,}9$ ms CPU. DMA: $5 + 5 = 10$ µs. Rasionya $104{,}9 \\text{ ms} / 10 \\text{ µs} \\approx 10.486$ kali."
+  },
+  {
+   "id": "b11-3",
+   "level": 1,
+   "tipe": "uraian",
+   "soal": "Apa yang dimaksud dengan buffer? Apa saja kegunaan buffering dalam subsistem I/O? (UAS 2013/14)",
+   "jawaban": "Area memori penampung data saat transfer; untuk beda kecepatan, beda ukuran transfer, dan copy semantics.",
+   "pembahasan": "Contoh beda kecepatan: data dari modem ditampung di buffer pertama, saat penuh ditulis ke disk sementara modem mengisi buffer kedua (double buffering). Beda ukuran: pesan jaringan besar dipecah jadi paket kecil lalu disusun ulang di buffer penerima. Copy semantics: write() menyalin data aplikasi ke buffer kernel, jadi yang ditulis ke disk adalah isi saat write() dipanggil."
+  }
+ ]
+}
