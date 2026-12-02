@@ -214,6 +214,9 @@ def soal(where, q, r, ids, bab_ids):
             r.e(where, f"{k} kosong")
     if not q.get("pembahasan"):
         r.w(where, "tanpa pembahasan")
+    stem = q.get("soal") if isinstance(q.get("soal"), str) else json.dumps(q.get("soal"), ensure_ascii=False)
+    if re.search(r"\b(UAS|UTS|Kuis)\s*\d{4}", stem or ""):
+        r.w(where, "soal menyebut ujian asli; untuk situs publik buat soal baru dan sebut sumbernya di polaDari")
     for k in ("soal", "jawaban", "pembahasan", "petunjuk"):
         mixed(f"{where}.{k}", q.get(k), r)
     for j, p in enumerate(q.get("pilihan") or []):
