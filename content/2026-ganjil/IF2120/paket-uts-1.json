@@ -1,0 +1,69 @@
+{
+ "id": "paket-uts-1",
+ "judul": "Latihan campuran Bab 1–2",
+ "ujian": "uts",
+ "sumberPola": "Tanpa soal lama: disusun dari contoh materi",
+ "pengantar": "Coba kerjakan tanpa melihat catatan, lalu cocokkan dengan pembahasannya.",
+ "soal": [
+  {
+   "id": "uts1-1",
+   "bab": "bab-01",
+   "level": 2,
+   "tipe": "hitungan",
+   "poin": 30,
+   "soal": "Dari 10 mahasiswa (6 laki-laki, 4 perempuan) dipilih 3 orang secara acak untuk menjadi panitia. Berapa peluang terpilih tepat 2 perempuan?",
+   "petunjuk": "Gunakan kombinasi, karena urutan pemilihan tidak penting.",
+   "jawaban": "$\\tfrac{3}{10}$",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$n(S)=\\binom{10}{3}=120$."
+    },
+    {
+     "t": "p",
+     "x": "$n(A)=\\binom{4}{2}\\binom{6}{1}=6\\cdot6=36$."
+    },
+    {
+     "t": "p",
+     "x": "$P=\\tfrac{36}{120}=\\tfrac{3}{10}$."
+    }
+   ]
+  },
+  {
+   "id": "uts1-2",
+   "bab": "bab-02",
+   "level": 3,
+   "tipe": "hitungan",
+   "poin": 40,
+   "soal": "Pabrik memiliki tiga mesin. Mesin I, II, dan III menghasilkan berturut-turut 50%, 30%, dan 20% produk, dengan tingkat cacat 2%, 3%, dan 5%. Sebuah produk diambil acak dan ternyata cacat. Berapa peluang produk itu berasal dari mesin III?",
+   "petunjuk": "Gambar pohon dengan tiga cabang mesin, lalu dua cabang cacat atau tidak cacat.",
+   "jawaban": "$\\tfrac{0{,}010}{0{,}029}\\approx 0{,}345$",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$P(C)=0{,}5(0{,}02)+0{,}3(0{,}03)+0{,}2(0{,}05)=0{,}010+0{,}009+0{,}010=0{,}029$."
+    },
+    {
+     "t": "p",
+     "x": "$P(\\text{III}\\mid C)=\\tfrac{0{,}010}{0{,}029}\\approx0{,}345$."
+    }
+   ]
+  },
+  {
+   "id": "uts1-3",
+   "bab": "bab-02",
+   "level": 1,
+   "tipe": "pg",
+   "poin": 10,
+   "soal": "Jika $P(A)=0{,}3$, $P(B)=0{,}5$, dan A, B saling bebas, maka $P(A\\cap B)=\\dots$",
+   "pilihan": [
+    "$0{,}8$",
+    "$0{,}15$",
+    "$0$",
+    "$0{,}2$"
+   ],
+   "jawaban": "B. $0{,}15$",
+   "pembahasan": "Karena saling bebas, $P(A\\cap B)=P(A)P(B)=0{,}3\\times0{,}5=0{,}15$."
+  }
+ ]
+}

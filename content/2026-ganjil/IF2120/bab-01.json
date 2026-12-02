@@ -1,0 +1,235 @@
+{
+ "id": "bab-01",
+ "nomor": 1,
+ "judul": "Ruang Sampel dan Peluang Dasar",
+ "ujian": [
+  "uts"
+ ],
+ "prasyarat": [],
+ "satuKalimat": "Peluang = banyaknya hasil yang kita inginkan dibagi banyaknya semua hasil yang mungkin, **asalkan semua hasil sama mungkinnya**.",
+ "jembatan": "Ini bab pertama. Bekal yang dibutuhkan hanya operasi himpunan dari Matematika Diskrit: gabungan ($\\cup$), irisan ($\\cap$), dan komplemen ($A'$).",
+ "bagian": [
+  {
+   "judul": "Eksperimen, ruang sampel, dan kejadian",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Semua soal peluang dimulai dari pertanyaan yang sama: *apa saja hasil yang mungkin?* Kumpulan semua hasil itu adalah panggung tempat semua perhitungan terjadi."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Eksperimen acak",
+       "en": "random experiment",
+       "arti": "Kegiatan yang hasilnya tidak bisa dipastikan sebelumnya, misalnya melempar dadu."
+      },
+      {
+       "term": "Ruang sampel $S$",
+       "en": "sample space",
+       "arti": "Himpunan **semua** hasil yang mungkin. Contoh: lempar satu dadu → $S=\\{1,2,3,4,5,6\\}$."
+      },
+      {
+       "term": "Titik sampel",
+       "en": "sample point",
+       "arti": "Satu anggota ruang sampel, misalnya angka 4."
+      },
+      {
+       "term": "Kejadian",
+       "en": "event",
+       "arti": "Himpunan bagian dari $S$ yang kita pedulikan, misalnya \"muncul angka genap\" $=\\{2,4,6\\}$."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "x": "**Kejadian** adalah *himpunan bagian* dari ruang sampel. Karena itu, semua operasi himpunan (gabungan, irisan, komplemen) berlaku untuk kejadian."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Ruang sampel seperti menu lengkap sebuah warung. Kejadian adalah pesananmu, yaitu sebagian item dari menu itu. Kamu tidak bisa memesan sesuatu yang tidak ada di menu."
+    }
+   ]
+  },
+  {
+   "judul": "Peluang klasik: membagi dan menghitung",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Peluang klasik",
+     "tex": "P(A) = \\frac{n(A)}{n(S)}",
+     "simbol": [
+      [
+       "P(A)",
+       "peluang kejadian $A$, selalu di antara 0 dan 1"
+      ],
+      [
+       "n(A)",
+       "banyaknya titik sampel di $A$"
+      ],
+      [
+       "n(S)",
+       "banyaknya semua titik sampel"
+      ]
+     ],
+     "kapan": "Hanya jika semua titik sampel **sama mungkin** (dadu adil, kartu dikocok, pemilihan acak)."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 380\"><title>36 hasil lempar dua dadu, 6 di antaranya berjumlah 7</title><text class=\"teks-redup teks-kecil\" x=\"226\" y=\"16\" text-anchor=\"middle\">Dadu kedua</text><text class=\"teks-redup teks-kecil\" x=\"18\" y=\"210\" text-anchor=\"middle\" transform=\"rotate(-90 18 210)\">Dadu pertama</text><text class=\"teks-redup\" x=\"93\" y=\"38\" text-anchor=\"middle\">1</text><text class=\"teks-redup\" x=\"145\" y=\"38\" text-anchor=\"middle\">2</text><text class=\"teks-redup\" x=\"197\" y=\"38\" text-anchor=\"middle\">3</text><text class=\"teks-redup\" x=\"249\" y=\"38\" text-anchor=\"middle\">4</text><text class=\"teks-redup\" x=\"301\" y=\"38\" text-anchor=\"middle\">5</text><text class=\"teks-redup\" x=\"353\" y=\"38\" text-anchor=\"middle\">6</text><text class=\"teks-redup\" x=\"52\" y=\"78\" text-anchor=\"middle\">1</text><text class=\"teks-redup\" x=\"52\" y=\"130\" text-anchor=\"middle\">2</text><text class=\"teks-redup\" x=\"52\" y=\"182\" text-anchor=\"middle\">3</text><text class=\"teks-redup\" x=\"52\" y=\"234\" text-anchor=\"middle\">4</text><text class=\"teks-redup\" x=\"52\" y=\"286\" text-anchor=\"middle\">5</text><text class=\"teks-redup\" x=\"52\" y=\"338\" text-anchor=\"middle\">6</text><rect class=\"kotak\" x=\"70\" y=\"50\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"93\" y=\"78\" text-anchor=\"middle\">1,1</text><rect class=\"kotak\" x=\"122\" y=\"50\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"145\" y=\"78\" text-anchor=\"middle\">1,2</text><rect class=\"kotak\" x=\"174\" y=\"50\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"197\" y=\"78\" text-anchor=\"middle\">1,3</text><rect class=\"kotak\" x=\"226\" y=\"50\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"249\" y=\"78\" text-anchor=\"middle\">1,4</text><rect class=\"kotak\" x=\"278\" y=\"50\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"301\" y=\"78\" text-anchor=\"middle\">1,5</text><rect class=\"isi-oranye\" x=\"330\" y=\"50\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks tebal\" x=\"353\" y=\"78\" text-anchor=\"middle\">1,6</text><rect class=\"kotak\" x=\"70\" y=\"102\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"93\" y=\"130\" text-anchor=\"middle\">2,1</text><rect class=\"kotak\" x=\"122\" y=\"102\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"145\" y=\"130\" text-anchor=\"middle\">2,2</text><rect class=\"kotak\" x=\"174\" y=\"102\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"197\" y=\"130\" text-anchor=\"middle\">2,3</text><rect class=\"kotak\" x=\"226\" y=\"102\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"249\" y=\"130\" text-anchor=\"middle\">2,4</text><rect class=\"isi-oranye\" x=\"278\" y=\"102\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks tebal\" x=\"301\" y=\"130\" text-anchor=\"middle\">2,5</text><rect class=\"kotak\" x=\"330\" y=\"102\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"353\" y=\"130\" text-anchor=\"middle\">2,6</text><rect class=\"kotak\" x=\"70\" y=\"154\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"93\" y=\"182\" text-anchor=\"middle\">3,1</text><rect class=\"kotak\" x=\"122\" y=\"154\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"145\" y=\"182\" text-anchor=\"middle\">3,2</text><rect class=\"kotak\" x=\"174\" y=\"154\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"197\" y=\"182\" text-anchor=\"middle\">3,3</text><rect class=\"isi-oranye\" x=\"226\" y=\"154\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks tebal\" x=\"249\" y=\"182\" text-anchor=\"middle\">3,4</text><rect class=\"kotak\" x=\"278\" y=\"154\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"301\" y=\"182\" text-anchor=\"middle\">3,5</text><rect class=\"kotak\" x=\"330\" y=\"154\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"353\" y=\"182\" text-anchor=\"middle\">3,6</text><rect class=\"kotak\" x=\"70\" y=\"206\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"93\" y=\"234\" text-anchor=\"middle\">4,1</text><rect class=\"kotak\" x=\"122\" y=\"206\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"145\" y=\"234\" text-anchor=\"middle\">4,2</text><rect class=\"isi-oranye\" x=\"174\" y=\"206\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks tebal\" x=\"197\" y=\"234\" text-anchor=\"middle\">4,3</text><rect class=\"kotak\" x=\"226\" y=\"206\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"249\" y=\"234\" text-anchor=\"middle\">4,4</text><rect class=\"kotak\" x=\"278\" y=\"206\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"301\" y=\"234\" text-anchor=\"middle\">4,5</text><rect class=\"kotak\" x=\"330\" y=\"206\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"353\" y=\"234\" text-anchor=\"middle\">4,6</text><rect class=\"kotak\" x=\"70\" y=\"258\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"93\" y=\"286\" text-anchor=\"middle\">5,1</text><rect class=\"isi-oranye\" x=\"122\" y=\"258\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks tebal\" x=\"145\" y=\"286\" text-anchor=\"middle\">5,2</text><rect class=\"kotak\" x=\"174\" y=\"258\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"197\" y=\"286\" text-anchor=\"middle\">5,3</text><rect class=\"kotak\" x=\"226\" y=\"258\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"249\" y=\"286\" text-anchor=\"middle\">5,4</text><rect class=\"kotak\" x=\"278\" y=\"258\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"301\" y=\"286\" text-anchor=\"middle\">5,5</text><rect class=\"kotak\" x=\"330\" y=\"258\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"353\" y=\"286\" text-anchor=\"middle\">5,6</text><rect class=\"isi-oranye\" x=\"70\" y=\"310\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks tebal\" x=\"93\" y=\"338\" text-anchor=\"middle\">6,1</text><rect class=\"kotak\" x=\"122\" y=\"310\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"145\" y=\"338\" text-anchor=\"middle\">6,2</text><rect class=\"kotak\" x=\"174\" y=\"310\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"197\" y=\"338\" text-anchor=\"middle\">6,3</text><rect class=\"kotak\" x=\"226\" y=\"310\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"249\" y=\"338\" text-anchor=\"middle\">6,4</text><rect class=\"kotak\" x=\"278\" y=\"310\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"301\" y=\"338\" text-anchor=\"middle\">6,5</text><rect class=\"kotak\" x=\"330\" y=\"310\" width=\"46\" height=\"46\" rx=\"8\"/><text class=\"teks-redup\" x=\"353\" y=\"338\" text-anchor=\"middle\">6,6</text><rect class=\"isi-oranye\" x=\"420\" y=\"120\" width=\"200\" height=\"120\" rx=\"16\"/><text class=\"teks tebal\" x=\"520\" y=\"160\" text-anchor=\"middle\">n(A) = 6</text><text class=\"teks\" x=\"520\" y=\"188\" text-anchor=\"middle\">n(S) = 36</text><text class=\"teks-oranye tebal\" x=\"520\" y=\"220\" text-anchor=\"middle\">P(A) = 6/36 = 1/6</text></svg>",
+     "caption": "Lempar dua dadu menghasilkan 36 pasangan yang sama mungkin. Enam di antaranya (oranye) berjumlah 7, sehingga $P(\\text{jumlah }7)=\\tfrac{6}{36}=\\tfrac16$."
+    },
+    {
+     "t": "contoh",
+     "judul": "Dua dadu",
+     "soal": "Dua dadu adil dilempar. Berapa peluang jumlah mata dadunya 7?",
+     "langkah": [
+      {
+       "judul": "Tentukan ruang sampel",
+       "x": "Setiap dadu punya 6 hasil, jadi $n(S)=6\\times 6=36$ pasangan $(a,b)$."
+      },
+      {
+       "judul": "Daftar kejadian",
+       "x": "$A=\\{(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)\\}$, jadi $n(A)=6$."
+      },
+      {
+       "judul": "Bagi",
+       "x": "$P(A)=\\tfrac{6}{36}=\\tfrac16$."
+      }
+     ],
+     "jawaban": "$\\tfrac16 \\approx 0{,}167$"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Jangan menganggap ruang sampelnya $\\{2,3,\\dots,12\\}$ (11 jumlah) lalu menjawab $\\tfrac1{11}$. Jumlah-jumlah itu **tidak sama mungkin**: jumlah 7 punya 6 cara, sedangkan jumlah 2 hanya punya 1 cara."
+    }
+   ]
+  },
+  {
+   "judul": "Sifat-sifat peluang yang selalu dipakai",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Aturan komplemen",
+     "tex": "P(A') = 1 - P(A)",
+     "simbol": [
+      [
+       "A'",
+       "kejadian \"bukan A\""
+      ]
+     ],
+     "kapan": "Saat menghitung \"bukan A\" lebih mudah, terutama untuk soal yang mengandung kata **minimal satu**."
+    },
+    {
+     "t": "rumus",
+     "nama": "Aturan penjumlahan",
+     "tex": "P(A \\cup B) = P(A) + P(B) - P(A \\cap B)",
+     "simbol": [
+      [
+       "A \\cup B",
+       "A atau B (atau keduanya)"
+      ],
+      [
+       "A \\cap B",
+       "A dan B terjadi bersamaan"
+      ]
+     ],
+     "kapan": "Untuk mencari peluang \"A atau B\". Irisannya dikurangi supaya tidak terhitung dua kali."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\"><title>Irisan A dan B terhitung dua kali kalau P(A) dan P(B) langsung dijumlah</title><rect class=\"kotak\" x=\"20\" y=\"20\" width=\"600\" height=\"260\" rx=\"18\"/><text class=\"teks-redup\" x=\"40\" y=\"50\">S</text><circle class=\"isi-biru\" cx=\"250\" cy=\"155\" r=\"100\" fill-opacity=\".9\"/><circle class=\"isi-ungu\" cx=\"390\" cy=\"155\" r=\"100\" fill-opacity=\".7\"/><text class=\"teks tebal\" x=\"200\" y=\"160\" text-anchor=\"middle\">A saja</text><text class=\"teks tebal\" x=\"440\" y=\"160\" text-anchor=\"middle\">B saja</text><text class=\"teks-kuning tebal\" x=\"320\" y=\"160\" text-anchor=\"middle\">A ∩ B</text><line class=\"garis-putus\" x1=\"320\" y1=\"172\" x2=\"320\" y2=\"262\"/><text class=\"teks-kuning teks-kecil\" x=\"330\" y=\"272\">dihitung 2×</text></svg>",
+     "caption": "Kalau $P(A)$ dan $P(B)$ langsung dijumlahkan, bagian kuning terhitung dua kali. Karena itu, irisannya dikurangkan satu kali."
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "blok": [
+      {
+       "t": "p",
+       "x": "Soal **\"minimal satu\"** hampir selalu lebih cepat dikerjakan lewat komplemen: $P(\\text{minimal satu}) = 1 - P(\\text{tidak ada sama sekali})$."
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "soal": "Sebuah dadu dilempar 3 kali. Berapa peluang muncul angka 6 minimal sekali?",
+     "langkah": [
+      "Kebalikan dari \"minimal sekali 6\" adalah \"tidak pernah 6\".",
+      "Peluang tidak muncul 6 pada satu lemparan adalah $\\tfrac56$. Tiga lemparan saling bebas, jadi $\\left(\\tfrac56\\right)^3=\\tfrac{125}{216}$.",
+      "$P = 1-\\tfrac{125}{216} = \\tfrac{91}{216}$."
+     ],
+     "jawaban": "$\\tfrac{91}{216}\\approx 0{,}421$"
+    },
+    {
+     "t": "inti",
+     "x": "Kalau soal terasa ribet dihitung langsung, coba hitung kebalikannya."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Ruang sampel $S$ berisi semua hasil yang mungkin, sedangkan kejadian adalah himpunan bagiannya.",
+  "$P(A)=n(A)/n(S)$ hanya berlaku kalau semua hasil sama mungkin.",
+  "Komplemen: $P(A')=1-P(A)$. Ini senjata utama untuk soal \"minimal satu\".",
+  "Gabungan: $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$."
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Ruang sampel",
+   "belakang": "Himpunan semua hasil yang mungkin dari sebuah eksperimen acak."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Kejadian (event)",
+   "belakang": "Himpunan bagian dari ruang sampel."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Peluang klasik",
+   "belakang": "$P(A)=\\dfrac{n(A)}{n(S)}$, berlaku jika semua hasil sama mungkin"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Aturan penjumlahan",
+   "belakang": "$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Trik soal \"minimal satu\"?",
+   "belakang": "Pakai komplemen: $1-P(\\text{tidak ada sama sekali})$"
+  }
+ ],
+ "soal": [
+  {
+   "id": "b1-1",
+   "level": 1,
+   "tipe": "isian",
+   "soal": "Dari huruf-huruf kata **DATA**, satu huruf diambil secara acak. Berapa peluang yang terambil huruf A?",
+   "jawaban": "$\\tfrac24=\\tfrac12$",
+   "pembahasan": "Ada 4 huruf (D, A, T, A), dan 2 di antaranya huruf A. Setiap huruf sama mungkin terambil, jadi $\\tfrac24$."
+  },
+  {
+   "id": "b1-2",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Diketahui $P(A)=0{,}5$, $P(B)=0{,}4$, dan $P(A\\cap B)=0{,}2$. Hitung $P(A'\\cap B')$.",
+   "petunjuk": "$A'\\cap B'$ adalah komplemen dari $A\\cup B$ (hukum De Morgan).",
+   "jawaban": "$0{,}3$",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$P(A\\cup B)=0{,}5+0{,}4-0{,}2=0{,}7$."
+    },
+    {
+     "t": "p",
+     "x": "$P(A'\\cap B')=1-P(A\\cup B)=0{,}3$."
+    }
+   ]
+  }
+ ]
+}

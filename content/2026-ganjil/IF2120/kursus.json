@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "kode": "IF2120",
+ "nama": "Probabilitas dan Statistika",
+ "semester": "Ganjil 2026/2027",
+ "ringkas": "Mata kuliah ini mengajarkan cara **berhitung dengan ketidakpastian**: seberapa mungkin sesuatu terjadi (probabilitas), lalu bagaimana menarik kesimpulan dari data yang terbatas (statistika). Hampir semua bab dibangun dari satu ide sederhana, yaitu peluang sebagai ukuran seberapa besar sebuah kejadian dibandingkan semua kemungkinan.",
+ "ujian": [
+  {
+   "id": "uts",
+   "nama": "UTS"
+  },
+  {
+   "id": "uas",
+   "nama": "UAS"
+  }
+ ],
+ "bab": [
+  "bab-01",
+  "bab-02"
+ ],
+ "paket": [
+  "paket-uts-1"
+ ],
+ "rencana": false,
+ "gambaranBesar": [
+  {
+   "t": "p",
+   "x": "Bayangkan mata kuliah ini sebagai dua lantai. **Lantai 1 (probabilitas)**: kita tahu aturan mainnya (misalnya dadu yang adil), lalu kita bertanya seberapa mungkin suatu hasil muncul. **Lantai 2 (statistika)**: kebalikannya, kita hanya punya data, lalu menebak aturan mainnya."
+  },
+  {
+   "t": "box",
+   "jenis": "intuisi",
+   "x": "Probabilitas: dari *aturan* ke *data*. Statistika: dari *data* ke *aturan*. Semua bab ada di salah satu arah ini."
+  }
+ ],
+ "jenis": "wajib-prodi"
+}
