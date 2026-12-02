@@ -1,0 +1,389 @@
+{
+ "id": "bab-12",
+ "nomor": 12,
+ "judul": "File-System Interface",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-10"
+ ],
+ "sumber": "File-System Interface (deck IF2230, 2026) · Silberschatz 10e bab 13",
+ "satuKalimat": "File system menyembunyikan sektor dan blok di balik abstraksi yang mudah dipakai: file bernama berisi deretan byte, disusun dalam direktori, dipasang (mount) ke satu pohon, dan dijaga izin aksesnya.",
+ "jembatan": "Di [[bab-10]] disk hanyalah array blok logis bernomor. Manusia tidak mau berpikir \"simpan tugas di blok 18.442\". Bab ini membahas apa yang dilihat **pengguna dan program**: file, atribut, operasi, cara akses, direktori, dan izin. Bab berikutnya membahas bagaimana semua itu diwujudkan di blok disk.",
+ "bagian": [
+  {
+   "judul": "Konsep file",
+   "blok": [
+    {
+     "t": "p",
+     "x": "File adalah **ruang alamat logis yang kontigu**: dari sisi program, file berisi byte 0, 1, 2, … berurutan, di mana pun bloknya disimpan. Satu abstraksi yang sama dipakai untuk data, program, bahkan perangkat."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 150\"><title>File adalah ruang alamat logis yang kontigu, walaupun bloknya di disk tersebar</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"170\" y=\"22\" text-anchor=\"middle\">yang dilihat program: satu file</text><rect class=\"isi-biru\" x=\"20\" y=\"32\" width=\"48\" height=\"36\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"44\" y=\"55\" text-anchor=\"middle\">0K</text><rect class=\"isi-biru\" x=\"72\" y=\"32\" width=\"48\" height=\"36\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"96\" y=\"55\" text-anchor=\"middle\">4K</text><rect class=\"isi-biru\" x=\"124\" y=\"32\" width=\"48\" height=\"36\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"148\" y=\"55\" text-anchor=\"middle\">8K</text><rect class=\"isi-biru\" x=\"176\" y=\"32\" width=\"48\" height=\"36\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"200\" y=\"55\" text-anchor=\"middle\">12K</text><rect class=\"isi-biru\" x=\"228\" y=\"32\" width=\"48\" height=\"36\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"252\" y=\"55\" text-anchor=\"middle\">16K</text><rect class=\"isi-biru\" x=\"280\" y=\"32\" width=\"48\" height=\"36\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"304\" y=\"55\" text-anchor=\"middle\">20K</text><text class=\"teks-biru teks-kecil\" x=\"170\" y=\"92\" text-anchor=\"middle\">byte 0 … byte 24K−1, berurutan</text><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"22\" text-anchor=\"middle\">yang ada di disk: blok tersebar</text><rect class=\"kotak\" x=\"390\" y=\"32\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"420\" y=\"32\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"450\" y=\"32\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"isi-biru\" x=\"480\" y=\"32\" width=\"26\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"493\" y=\"50\" text-anchor=\"middle\">0</text><rect class=\"kotak\" x=\"510\" y=\"32\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"540\" y=\"32\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"570\" y=\"32\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"600\" y=\"32\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"630\" y=\"32\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"isi-biru\" x=\"660\" y=\"32\" width=\"26\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"673\" y=\"50\" text-anchor=\"middle\">1</text><rect class=\"isi-biru\" x=\"390\" y=\"62\" width=\"26\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"403\" y=\"80\" text-anchor=\"middle\">2</text><rect class=\"kotak\" x=\"420\" y=\"62\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"450\" y=\"62\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"480\" y=\"62\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"510\" y=\"62\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"540\" y=\"62\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"570\" y=\"62\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"isi-biru\" x=\"600\" y=\"62\" width=\"26\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"613\" y=\"80\" text-anchor=\"middle\">3</text><rect class=\"kotak\" x=\"630\" y=\"62\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"660\" y=\"62\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"390\" y=\"92\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"420\" y=\"92\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"isi-biru\" x=\"450\" y=\"92\" width=\"26\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"463\" y=\"110\" text-anchor=\"middle\">4</text><rect class=\"kotak\" x=\"480\" y=\"92\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"510\" y=\"92\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"540\" y=\"92\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"570\" y=\"92\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"kotak\" x=\"600\" y=\"92\" width=\"26\" height=\"26\" rx=\"3\"/><rect class=\"isi-biru\" x=\"630\" y=\"92\" width=\"26\" height=\"26\" rx=\"3\"/><text class=\"teks teks-kecil\" x=\"643\" y=\"110\" text-anchor=\"middle\">5</text><rect class=\"kotak\" x=\"660\" y=\"92\" width=\"26\" height=\"26\" rx=\"3\"/><path class=\"garis-biru\" d=\"M330,50 C 360,50 360,60 386,60\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"140\" text-anchor=\"middle\">OS (file system) yang menyimpan peta ini</text></svg>",
+     "caption": "Program membaca offset 9000 tanpa peduli blok fisiknya. File system yang menerjemahkan offset ke blok disk, mirip page table menerjemahkan alamat logis ke frame."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Atribut",
+      "Isi"
+     ],
+     "baris": [
+      [
+       "Name",
+       "Satu-satunya informasi dalam bentuk yang dibaca manusia"
+      ],
+      [
+       "Identifier",
+       "Nomor unik di dalam file system"
+      ],
+      [
+       "Type",
+       "Untuk sistem yang mendukung beberapa tipe"
+      ],
+      [
+       "Location",
+       "Pointer ke lokasi file di perangkat"
+      ],
+      [
+       "Size",
+       "Ukuran sekarang (dan mungkin maksimum)"
+      ],
+      [
+       "Protection",
+       "Siapa boleh read, write, execute"
+      ],
+      [
+       "Time, date, user ID",
+       "Untuk proteksi, keamanan, dan pemantauan"
+      ]
+     ],
+     "caption": "Semua atribut ini disimpan di struktur direktori (di disk)."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Open",
+       "en": "open(Fi)",
+       "arti": "Mencari entri Fi di struktur direktori di disk dan memindahkan isinya ke memori; mengembalikan handle (file descriptor)."
+      },
+      {
+       "term": "Close",
+       "en": "close(Fi)",
+       "arti": "Memindahkan isi entri Fi di memori kembali ke struktur direktori di disk."
+      },
+      {
+       "term": "File pointer",
+       "en": "file pointer",
+       "arti": "Posisi baca/tulis terakhir, satu per proses yang membuka file."
+      },
+      {
+       "term": "Open count",
+       "en": "file-open count",
+       "arti": "Berapa kali file sedang dibuka; entri dihapus dari tabel saat proses terakhir menutupnya."
+      },
+      {
+       "term": "File lock",
+       "en": "shared / exclusive lock",
+       "arti": "Shared lock seperti reader lock, exclusive seperti writer lock. **Mandatory**: akses ditolak berdasarkan lock. **Advisory**: proses sendiri yang mengecek status lock."
+      }
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 290\"><title>Tabel open-file: pointer posisi per proses, informasi file bersama di tabel sistem</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-biru tebal\" x=\"110\" y=\"20\" text-anchor=\"middle\">Proses A</text><text class=\"teks-hijau tebal\" x=\"110\" y=\"200\" text-anchor=\"middle\">Proses B</text><rect class=\"isi-biru\" x=\"30\" y=\"30\" width=\"160\" height=\"110\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"110\" y=\"52\" text-anchor=\"middle\">per-process open-file table</text><rect class=\"kotak\" x=\"45\" y=\"64\" width=\"130\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"110\" y=\"84\" text-anchor=\"middle\">fd 3 · pos 120 · r</text><rect class=\"kotak\" x=\"45\" y=\"100\" width=\"130\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"110\" y=\"120\" text-anchor=\"middle\">fd 4 · pos 0 · rw</text><rect class=\"isi-hijau\" x=\"30\" y=\"210\" width=\"160\" height=\"70\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"110\" y=\"232\" text-anchor=\"middle\">per-process open-file table</text><rect class=\"kotak\" x=\"45\" y=\"242\" width=\"130\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"110\" y=\"262\" text-anchor=\"middle\">fd 3 · pos 900 · r</text><rect class=\"isi-oranye\" x=\"290\" y=\"60\" width=\"200\" height=\"150\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"390\" y=\"82\" text-anchor=\"middle\">system-wide open-file table</text><rect class=\"kotak\" x=\"305\" y=\"96\" width=\"170\" height=\"44\" rx=\"4\"/><text class=\"teks teks-kecil tebal\" x=\"390\" y=\"114\" text-anchor=\"middle\">laporan.txt</text><text class=\"teks-oranye teks-kecil\" x=\"390\" y=\"131\" text-anchor=\"middle\">open count = 2</text><rect class=\"kotak\" x=\"305\" y=\"150\" width=\"170\" height=\"44\" rx=\"4\"/><text class=\"teks teks-kecil tebal\" x=\"390\" y=\"168\" text-anchor=\"middle\">data.bin</text><text class=\"teks-oranye teks-kecil\" x=\"390\" y=\"185\" text-anchor=\"middle\">open count = 1</text><rect class=\"isi-ungu\" x=\"570\" y=\"96\" width=\"130\" height=\"50\" rx=\"10\"/><text class=\"teks tebal\" x=\"635.0\" y=\"118.0\" text-anchor=\"middle\">FCB / inode</text><text class=\"teks-redup teks-kecil\" x=\"635.0\" y=\"136.0\" text-anchor=\"middle\">lokasi blok di disk</text><line class=\"garis-biru\" x1=\"175\" y1=\"79\" x2=\"302\" y2=\"115\" marker-end=\"url(#pn)\"/><line class=\"garis-biru\" x1=\"175\" y1=\"115\" x2=\"302\" y2=\"170\" marker-end=\"url(#pn)\"/><line class=\"garis-hijau\" x1=\"175\" y1=\"257\" x2=\"302\" y2=\"125\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"475\" y1=\"118\" x2=\"568\" y2=\"120\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"390\" y=\"240\" text-anchor=\"middle\">file pointer disimpan per proses;</text><text class=\"teks-redup teks-kecil\" x=\"390\" y=\"258\" text-anchor=\"middle\">open count dan lokasi disimpan sekali</text></svg>",
+     "caption": "Dua proses membuka laporan.txt. Masing-masing punya posisi sendiri (120 dan 900), tetapi berbagi satu entri sistem dengan open count 2."
+    },
+    {
+     "t": "contoh",
+     "judul": "Menelusuri tabel open-file",
+     "soal": "Proses A membuka laporan.txt, lalu proses B membukanya juga. A membaca 120 byte, B membaca 900 byte. Kemudian A menutup file. Apa isi tabel setelah setiap langkah?",
+     "langkah": [
+      "A open: file belum ada di tabel sistem → OS mencari entri direktori di disk, menyalin FCB ke memori, membuat entri sistem dengan open count 1, dan entri di tabel A (pos 0).",
+      "B open: entri sistem sudah ada → open count menjadi 2; tabel B mendapat entri baru (pos 0) yang menunjuk entri sistem yang sama.",
+      "A membaca 120 byte → pos di tabel A = 120; B membaca 900 byte → pos di tabel B = 900. Posisi tidak saling mengganggu.",
+      "A close: entri di tabel A dihapus, open count turun ke 1. Entri sistem tetap ada karena B masih membuka file."
+     ],
+     "jawaban": "Setelah A close: tabel sistem masih memuat laporan.txt dengan open count 1; hanya tabel B yang punya entri (pos 900)."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "**Delete** membebaskan ruang, bukan menghapus isi byte. Isi file biasanya masih bisa dipulihkan sampai bloknya dipakai file lain. Itu sebabnya ada alat pemulihan file dan alat penghapus aman (*secure erase*)."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Struktur isi file bisa: tanpa struktur (deretan byte), record sederhana (baris, panjang tetap, panjang variabel), atau kompleks (dokumen terformat, relocatable load file). Tipe sering ditandai ekstensi: exe/com/bin (siap jalan), obj/o (dikompilasi, belum di-link), c/java (source), sh/bat (batch), lib/a/so/dll (library), zip/tar (arsip)."
+    }
+   ]
+  },
+  {
+   "judul": "Metode akses",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 225\"><title>Sequential access seperti pita (maju atau rewind); direct access bisa lompat ke record mana pun</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"20\" y=\"30\" text-anchor=\"start\">Sequential</text><rect class=\"isi-biru\" x=\"140\" y=\"12\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"164\" y=\"32\" text-anchor=\"middle\">r0</text><rect class=\"isi-biru\" x=\"192\" y=\"12\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"216\" y=\"32\" text-anchor=\"middle\">r1</text><rect class=\"isi-biru\" x=\"244\" y=\"12\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"268\" y=\"32\" text-anchor=\"middle\">r2</text><rect class=\"isi-biru\" x=\"296\" y=\"12\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"320\" y=\"32\" text-anchor=\"middle\">r3</text><rect class=\"kotak\" x=\"348\" y=\"12\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"372\" y=\"32\" text-anchor=\"middle\">r4</text><rect class=\"kotak\" x=\"400\" y=\"12\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"424\" y=\"32\" text-anchor=\"middle\">r5</text><rect class=\"kotak\" x=\"452\" y=\"12\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"476\" y=\"32\" text-anchor=\"middle\">r6</text><rect class=\"kotak\" x=\"504\" y=\"12\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"528\" y=\"32\" text-anchor=\"middle\">r7</text><rect class=\"kotak\" x=\"556\" y=\"12\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"580\" y=\"32\" text-anchor=\"middle\">r8</text><rect class=\"kotak\" x=\"608\" y=\"12\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"632\" y=\"32\" text-anchor=\"middle\">r9</text><line class=\"garis-oranye\" x1=\"372\" y1=\"62\" x2=\"372\" y2=\"46\" marker-end=\"url(#pn)\"/><text class=\"teks-oranye teks-kecil\" x=\"372\" y=\"76\" text-anchor=\"middle\">cp: read next → maju 1</text><path class=\"garis-putus\" d=\"M 330,46 C 300,90 160,90 150,46\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"240\" y=\"100\" text-anchor=\"middle\">reset (rewind) ke awal</text><text class=\"teks tebal\" x=\"20\" y=\"150\" text-anchor=\"start\">Direct</text><rect class=\"kotak\" x=\"140\" y=\"132\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"164\" y=\"152\" text-anchor=\"middle\">r0</text><rect class=\"kotak\" x=\"192\" y=\"132\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"216\" y=\"152\" text-anchor=\"middle\">r1</text><rect class=\"isi-hijau\" x=\"244\" y=\"132\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"268\" y=\"152\" text-anchor=\"middle\">r2</text><rect class=\"kotak\" x=\"296\" y=\"132\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"320\" y=\"152\" text-anchor=\"middle\">r3</text><rect class=\"kotak\" x=\"348\" y=\"132\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"372\" y=\"152\" text-anchor=\"middle\">r4</text><rect class=\"isi-hijau\" x=\"400\" y=\"132\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"424\" y=\"152\" text-anchor=\"middle\">r5</text><rect class=\"kotak\" x=\"452\" y=\"132\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"476\" y=\"152\" text-anchor=\"middle\">r6</text><rect class=\"isi-hijau\" x=\"504\" y=\"132\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"528\" y=\"152\" text-anchor=\"middle\">r7</text><rect class=\"kotak\" x=\"556\" y=\"132\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"580\" y=\"152\" text-anchor=\"middle\">r8</text><rect class=\"kotak\" x=\"608\" y=\"132\" width=\"48\" height=\"30\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"632\" y=\"152\" text-anchor=\"middle\">r9</text><path class=\"garis-hijau\" d=\"M 268,166 C 300,200 480,200 504,166\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis-hijau\" d=\"M 504,166 C 480,190 430,190 400,166\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-hijau teks-kecil\" x=\"390\" y=\"212\" text-anchor=\"middle\">read n: lompat langsung ke record 2, 7, lalu 5</text></svg>",
+     "caption": "**Sequential**: read next / write next memajukan pointer; satu-satunya cara mundur adalah reset ke awal (model pita). **Direct (relative)**: read n / write n atau seek ke record n, urutan bebas (model disk)."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Operasi sequential",
+      "Disimulasikan dengan direct access"
+     ],
+     "baris": [
+      [
+       "reset",
+       "cp = 0"
+      ],
+      [
+       "read next",
+       "read cp; cp = cp + 1"
+      ],
+      [
+       "write next",
+       "write cp; cp = cp + 1"
+      ]
+     ],
+     "caption": "Sequential access mudah disimulasikan di atas direct access dengan satu counter cp (current position). Kebalikannya tidak efisien."
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "**Indexed access**: buat file indeks (seperti indeks buku) berisi kunci dan pointer ke record. Untuk mencari, cek indeks dulu, lalu lompat langsung. Kalau indeks terlalu besar, buat indeks dari indeks. Contoh: ISAM IBM (indeks master kecil di memori → indeks sekunder di disk → blok data terurut)."
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "x": "UAS 2020/21 memberi empat pernyataan. (1) Sequential hanya dibaca berurutan dari awal atau dari posisi terakhir: **benar**. (2) Direct access mengakses record secara kontigu: **salah**, direct justru bebas urutan. (3) Direct access memakai indeks/nomor record sebagai parameter: **benar**. (4) Sequential bisa disimulasikan dengan direct: **benar** menurut slide. Pilihan ganda soal itu tidak memuat kombinasi 1, 3, dan 4. Jawaban terdekat adalah \"1 dan 3 saja\". Kalau soal sejenis keluar dalam bentuk uraian, tulis alasan untuk setiap pernyataan."
+    }
+   ]
+  },
+  {
+   "judul": "Struktur direktori",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Direktori adalah kumpulan entri yang mendeskripsikan semua file. Operasinya: search, create, delete, list, rename, traverse. Tujuannya tiga: **efisien** (cepat mencari file), **penamaan** yang nyaman (dua user boleh memakai nama sama, satu file boleh punya beberapa nama), dan **pengelompokan** (semua program Java, semua game)."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 165\"><title>Direktori single-level dan two-level</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"150\" y=\"20\" text-anchor=\"middle\">Single-level</text><rect class=\"kotak\" x=\"20\" y=\"30\" width=\"260\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"150.0\" y=\"48\" text-anchor=\"middle\">direktori: cat · bo · a · test · data · mail</text><line class=\"garis\" x1=\"40\" y1=\"56\" x2=\"40\" y2=\"78\"/><circle class=\"isi-kuning\" cx=\"40\" cy=\"92\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"40\" y=\"96\" text-anchor=\"middle\">cat</text><line class=\"garis\" x1=\"84\" y1=\"56\" x2=\"84\" y2=\"78\"/><circle class=\"isi-kuning\" cx=\"84\" cy=\"92\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"84\" y=\"96\" text-anchor=\"middle\">bo</text><line class=\"garis\" x1=\"128\" y1=\"56\" x2=\"128\" y2=\"78\"/><circle class=\"isi-kuning\" cx=\"128\" cy=\"92\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"128\" y=\"96\" text-anchor=\"middle\">a</text><line class=\"garis\" x1=\"172\" y1=\"56\" x2=\"172\" y2=\"78\"/><circle class=\"isi-kuning\" cx=\"172\" cy=\"92\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"172\" y=\"96\" text-anchor=\"middle\">test</text><line class=\"garis\" x1=\"216\" y1=\"56\" x2=\"216\" y2=\"78\"/><circle class=\"isi-kuning\" cx=\"216\" cy=\"92\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"216\" y=\"96\" text-anchor=\"middle\">data</text><line class=\"garis\" x1=\"260\" y1=\"56\" x2=\"260\" y2=\"78\"/><circle class=\"isi-kuning\" cx=\"260\" cy=\"92\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"260\" y=\"96\" text-anchor=\"middle\">mail</text><text class=\"teks-merah teks-kecil\" x=\"150\" y=\"132\" text-anchor=\"middle\">nama harus unik untuk semua user</text><text class=\"teks tebal\" x=\"520\" y=\"20\" text-anchor=\"middle\">Two-level</text><rect class=\"isi-ungu\" x=\"390\" y=\"30\" width=\"260\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"520.0\" y=\"48\" text-anchor=\"middle\">master file directory: user1 · user2 · user3</text><line class=\"garis\" x1=\"433\" y1=\"56\" x2=\"433\" y2=\"70\"/><rect class=\"kotak\" x=\"395\" y=\"70\" width=\"76\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"433.0\" y=\"88\" text-anchor=\"middle\">user1</text><line class=\"garis\" x1=\"413\" y1=\"96\" x2=\"413\" y2=\"104\"/><circle class=\"isi-kuning\" cx=\"413\" cy=\"118\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"413\" y=\"122\" text-anchor=\"middle\">cat</text><line class=\"garis\" x1=\"453\" y1=\"96\" x2=\"453\" y2=\"104\"/><circle class=\"isi-kuning\" cx=\"453\" cy=\"118\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"453\" y=\"122\" text-anchor=\"middle\">a</text><line class=\"garis\" x1=\"521\" y1=\"56\" x2=\"521\" y2=\"70\"/><rect class=\"kotak\" x=\"483\" y=\"70\" width=\"76\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"521.0\" y=\"88\" text-anchor=\"middle\">user2</text><line class=\"garis\" x1=\"501\" y1=\"96\" x2=\"501\" y2=\"104\"/><circle class=\"isi-kuning\" cx=\"501\" cy=\"118\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"501\" y=\"122\" text-anchor=\"middle\">a</text><line class=\"garis\" x1=\"541\" y1=\"96\" x2=\"541\" y2=\"104\"/><circle class=\"isi-kuning\" cx=\"541\" cy=\"118\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"541\" y=\"122\" text-anchor=\"middle\">data</text><line class=\"garis\" x1=\"609\" y1=\"56\" x2=\"609\" y2=\"70\"/><rect class=\"kotak\" x=\"571\" y=\"70\" width=\"76\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"609.0\" y=\"88\" text-anchor=\"middle\">user3</text><line class=\"garis\" x1=\"589\" y1=\"96\" x2=\"589\" y2=\"104\"/><circle class=\"isi-kuning\" cx=\"589\" cy=\"118\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"589\" y=\"122\" text-anchor=\"middle\">a</text><line class=\"garis\" x1=\"629\" y1=\"96\" x2=\"629\" y2=\"104\"/><circle class=\"isi-kuning\" cx=\"629\" cy=\"118\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"629\" y=\"122\" text-anchor=\"middle\">x</text><text class=\"teks-redup teks-kecil\" x=\"520\" y=\"150\" text-anchor=\"middle\">nama sama boleh beda user; sulit berbagi</text></svg>",
+     "caption": "Single-level: semua file di satu direktori. Two-level: satu direktori per user di bawah master file directory."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 240\"><title>Direktori tree-structured dan acyclic graph (berbagi file lewat link)</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"170\" y=\"20\" text-anchor=\"middle\">Tree-structured</text><rect class=\"isi-ungu\" x=\"130\" y=\"30\" width=\"80\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"170.0\" y=\"48\" text-anchor=\"middle\">/ (root)</text><line class=\"garis\" x1=\"170\" y1=\"56\" x2=\"70\" y2=\"76\"/><rect class=\"kotak\" x=\"30\" y=\"76\" width=\"80\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"70.0\" y=\"94\" text-anchor=\"middle\">spell</text><line class=\"garis\" x1=\"170\" y1=\"56\" x2=\"180\" y2=\"76\"/><rect class=\"kotak\" x=\"140\" y=\"76\" width=\"80\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"180.0\" y=\"94\" text-anchor=\"middle\">bin</text><line class=\"garis\" x1=\"170\" y1=\"56\" x2=\"290\" y2=\"76\"/><rect class=\"kotak\" x=\"250\" y=\"76\" width=\"80\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"290.0\" y=\"94\" text-anchor=\"middle\">mail</text><line class=\"garis\" x1=\"70\" y1=\"102\" x2=\"70\" y2=\"122\"/><rect class=\"kotak\" x=\"30\" y=\"122\" width=\"80\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"70.0\" y=\"140\" text-anchor=\"middle\">prog</text><line class=\"garis\" x1=\"70\" y1=\"148\" x2=\"50\" y2=\"168\"/><circle class=\"isi-kuning\" cx=\"50\" cy=\"182\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"50\" y=\"186\" text-anchor=\"middle\">list</text><line class=\"garis\" x1=\"70\" y1=\"148\" x2=\"96\" y2=\"168\"/><circle class=\"isi-kuning\" cx=\"96\" cy=\"182\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"96\" y=\"186\" text-anchor=\"middle\">ex</text><line class=\"garis\" x1=\"290\" y1=\"102\" x2=\"270\" y2=\"166\"/><circle class=\"isi-kuning\" cx=\"270\" cy=\"182\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"270\" y=\"186\" text-anchor=\"middle\">hex</text><line class=\"garis\" x1=\"290\" y1=\"102\" x2=\"320\" y2=\"166\"/><circle class=\"isi-kuning\" cx=\"320\" cy=\"182\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"320\" y=\"186\" text-anchor=\"middle\">count</text><text class=\"teks-biru teks-kecil\" x=\"170\" y=\"224\" text-anchor=\"middle\">path absolut: /spell/prog/list</text><text class=\"teks tebal\" x=\"530\" y=\"20\" text-anchor=\"middle\">Acyclic graph</text><rect class=\"isi-ungu\" x=\"490\" y=\"30\" width=\"80\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"530.0\" y=\"48\" text-anchor=\"middle\">/</text><line class=\"garis\" x1=\"530\" y1=\"56\" x2=\"450\" y2=\"76\"/><rect class=\"kotak\" x=\"410\" y=\"76\" width=\"80\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"450.0\" y=\"94\" text-anchor=\"middle\">dict</text><line class=\"garis\" x1=\"530\" y1=\"56\" x2=\"610\" y2=\"76\"/><rect class=\"kotak\" x=\"570\" y=\"76\" width=\"80\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"610.0\" y=\"94\" text-anchor=\"middle\">spell</text><line class=\"garis\" x1=\"450\" y1=\"102\" x2=\"450\" y2=\"166\"/><circle class=\"isi-kuning\" cx=\"450\" cy=\"182\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"450\" y=\"186\" text-anchor=\"middle\">list</text><line class=\"garis-oranye\" x1=\"610\" y1=\"102\" x2=\"466\" y2=\"172\" marker-end=\"url(#pn)\"/><text class=\"teks-oranye teks-kecil\" x=\"600\" y=\"140\" text-anchor=\"middle\">link</text><line class=\"garis\" x1=\"450\" y1=\"102\" x2=\"400\" y2=\"166\"/><circle class=\"isi-kuning\" cx=\"400\" cy=\"182\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"400\" y=\"186\" text-anchor=\"middle\">w</text><text class=\"teks-oranye teks-kecil\" x=\"530\" y=\"224\" text-anchor=\"middle\">satu file, dua nama: /dict/list = /spell/list</text></svg>",
+     "caption": "Tree: pencarian efisien dan bisa mengelompokkan; path absolut dimulai dari root, path relatif dari current directory. Acyclic graph: subdirektori atau file bisa dibagi lewat **link**."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Struktur",
+      "Kelebihan",
+      "Masalah"
+     ],
+     "baris": [
+      [
+       "Single-level",
+       "Paling sederhana",
+       "Nama harus unik untuk semua user; tidak ada pengelompokan"
+      ],
+      [
+       "Two-level",
+       "Nama sama boleh di user berbeda; pencarian efisien",
+       "Tidak bisa mengelompokkan; sulit berbagi"
+      ],
+      [
+       "Tree",
+       "Pengelompokan, path absolut/relatif",
+       "Menghapus direktori menghapus seluruh subtree"
+      ],
+      [
+       "Acyclic graph",
+       "Berbagi file/subdirektori (link)",
+       "Aliasing; dangling pointer saat file dihapus → backpointer atau reference count"
+      ],
+      [
+       "General graph",
+       "Link bebas",
+       "Bisa ada siklus → traversal tak berujung; perlu garbage collection atau deteksi siklus"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Cara menjamin tidak ada siklus: hanya izinkan link ke **file**, bukan ke subdirektori; atau jalankan algoritma deteksi siklus setiap kali link baru dibuat."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 275\"><title>Mount menempelkan root sebuah volume ke mount point di pohon direktori</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"160\" y=\"20\" text-anchor=\"middle\">sebelum mount</text><rect class=\"isi-ungu\" x=\"120\" y=\"30\" width=\"80\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"160.0\" y=\"48\" text-anchor=\"middle\">/</text><line class=\"garis\" x1=\"160\" y1=\"56\" x2=\"90\" y2=\"76\"/><rect class=\"kotak\" x=\"50\" y=\"76\" width=\"80\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"90.0\" y=\"94\" text-anchor=\"middle\">users</text><line class=\"garis\" x1=\"160\" y1=\"56\" x2=\"230\" y2=\"76\"/><rect class=\"kotak\" x=\"190\" y=\"76\" width=\"80\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"230.0\" y=\"94\" text-anchor=\"middle\">bin</text><line class=\"garis\" x1=\"90\" y1=\"102\" x2=\"70\" y2=\"122\"/><circle class=\"isi-kuning\" cx=\"70\" cy=\"136\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"70\" y=\"140\" text-anchor=\"middle\">bill</text><line class=\"garis\" x1=\"90\" y1=\"102\" x2=\"115\" y2=\"122\"/><circle class=\"isi-kuning\" cx=\"115\" cy=\"136\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"115\" y=\"140\" text-anchor=\"middle\">fred</text><text class=\"teks-redup teks-kecil\" x=\"160\" y=\"180\" text-anchor=\"middle\">volume belum terpasang:</text><rect class=\"isi-hijau\" x=\"120\" y=\"190\" width=\"80\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"160.0\" y=\"208\" text-anchor=\"middle\">root vol</text><line class=\"garis\" x1=\"160\" y1=\"216\" x2=\"130\" y2=\"236\"/><circle class=\"isi-kuning\" cx=\"130\" cy=\"250\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"130\" y=\"254\" text-anchor=\"middle\">sue</text><line class=\"garis\" x1=\"160\" y1=\"216\" x2=\"190\" y2=\"236\"/><circle class=\"isi-kuning\" cx=\"190\" cy=\"250\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"190\" y=\"254\" text-anchor=\"middle\">jane</text><line class=\"garis\" x1=\"320\" y1=\"140\" x2=\"380\" y2=\"140\" marker-end=\"url(#pn)\"/><text class=\"teks-oranye teks-kecil\" x=\"350\" y=\"130\" text-anchor=\"middle\">mount</text><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"20\" text-anchor=\"middle\">sesudah mount di /users</text><rect class=\"isi-ungu\" x=\"500\" y=\"30\" width=\"80\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"540.0\" y=\"48\" text-anchor=\"middle\">/</text><line class=\"garis\" x1=\"540\" y1=\"56\" x2=\"470\" y2=\"76\"/><rect class=\"isi-hijau\" x=\"430\" y=\"76\" width=\"80\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"470.0\" y=\"94\" text-anchor=\"middle\">users</text><line class=\"garis\" x1=\"540\" y1=\"56\" x2=\"610\" y2=\"76\"/><rect class=\"kotak\" x=\"570\" y=\"76\" width=\"80\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"610.0\" y=\"94\" text-anchor=\"middle\">bin</text><line class=\"garis\" x1=\"470\" y1=\"102\" x2=\"450\" y2=\"122\"/><circle class=\"isi-kuning\" cx=\"450\" cy=\"136\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"450\" y=\"140\" text-anchor=\"middle\">sue</text><line class=\"garis\" x1=\"470\" y1=\"102\" x2=\"495\" y2=\"122\"/><circle class=\"isi-kuning\" cx=\"495\" cy=\"136\" r=\"18\"/><text class=\"teks teks-kecil\" x=\"495\" y=\"140\" text-anchor=\"middle\">jane</text><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"180\" text-anchor=\"middle\">bill dan fred tersembunyi sampai</text><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"198\" text-anchor=\"middle\">volume di-unmount</text></svg>",
+     "caption": "File system harus di-**mount** sebelum dipakai. Mount point biasanya direktori kosong; isinya yang lama tersembunyi selama volume terpasang."
+    }
+   ]
+  },
+  {
+   "judul": "Berbagi file dan proteksi dasar",
+   "blok": [
+    {
+     "t": "list",
+     "items": [
+      "**User ID dan group ID** menentukan izin per user dan per kelompok.",
+      "**Remote file system**: FTP (salin manual), distributed file system seperti NFS (UNIX) dan CIFS (Windows) yang tampil seperti file lokal, dan web. Client me-mount file system dari server.",
+      "**Mode gagal**: jaringan atau server bisa mati. Protokol *stateful* menyimpan status tiap client (harus dibangun ulang setelah crash); *stateless* membawa semua info di setiap permintaan (NFS v3)."
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Consistency semantics",
+      "Kapan tulisan terlihat user lain"
+     ],
+     "baris": [
+      [
+       "UNIX semantics",
+       "Langsung, bagi semua yang membuka file yang sama; bahkan bisa berbagi file pointer"
+      ],
+      [
+       "Session semantics (AFS)",
+       "Hanya oleh sesi yang dibuka **setelah** file ditutup"
+      ],
+      [
+       "Immutable shared files",
+       "File yang dibagi tidak bisa diubah sama sekali"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Jenis akses yang dikontrol: **read, write, execute, append, delete, list**. Pemilik file menentukan siapa boleh melakukan apa."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 130\"><title>Mode UNIX -rwxr-x--x dibaca per tiga bit: owner, group, other</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"40\" y=\"30\" width=\"48\" height=\"44\" rx=\"4\"/><text class=\"teks tebal\" x=\"64\" y=\"59\" text-anchor=\"middle\">-</text><rect class=\"isi-biru\" x=\"94\" y=\"30\" width=\"48\" height=\"44\" rx=\"4\"/><text class=\"teks tebal\" x=\"118\" y=\"59\" text-anchor=\"middle\">r</text><rect class=\"isi-biru\" x=\"148\" y=\"30\" width=\"48\" height=\"44\" rx=\"4\"/><text class=\"teks tebal\" x=\"172\" y=\"59\" text-anchor=\"middle\">w</text><rect class=\"isi-biru\" x=\"202\" y=\"30\" width=\"48\" height=\"44\" rx=\"4\"/><text class=\"teks tebal\" x=\"226\" y=\"59\" text-anchor=\"middle\">x</text><rect class=\"isi-hijau\" x=\"256\" y=\"30\" width=\"48\" height=\"44\" rx=\"4\"/><text class=\"teks tebal\" x=\"280\" y=\"59\" text-anchor=\"middle\">r</text><rect class=\"isi-hijau\" x=\"310\" y=\"30\" width=\"48\" height=\"44\" rx=\"4\"/><text class=\"teks tebal\" x=\"334\" y=\"59\" text-anchor=\"middle\">-</text><rect class=\"isi-hijau\" x=\"364\" y=\"30\" width=\"48\" height=\"44\" rx=\"4\"/><text class=\"teks tebal\" x=\"388\" y=\"59\" text-anchor=\"middle\">x</text><rect class=\"isi-oranye\" x=\"418\" y=\"30\" width=\"48\" height=\"44\" rx=\"4\"/><text class=\"teks tebal\" x=\"442\" y=\"59\" text-anchor=\"middle\">-</text><rect class=\"isi-oranye\" x=\"472\" y=\"30\" width=\"48\" height=\"44\" rx=\"4\"/><text class=\"teks tebal\" x=\"496\" y=\"59\" text-anchor=\"middle\">-</text><rect class=\"isi-oranye\" x=\"526\" y=\"30\" width=\"48\" height=\"44\" rx=\"4\"/><text class=\"teks tebal\" x=\"550\" y=\"59\" text-anchor=\"middle\">x</text><text class=\"teks-biru tebal\" x=\"172\" y=\"96\" text-anchor=\"middle\">owner</text><text class=\"teks-biru teks-kecil\" x=\"172\" y=\"116\" text-anchor=\"middle\">rwx = 4+2+1 = 7</text><text class=\"teks-hijau tebal\" x=\"334\" y=\"96\" text-anchor=\"middle\">group</text><text class=\"teks-hijau teks-kecil\" x=\"334\" y=\"116\" text-anchor=\"middle\">r-x = 4+0+1 = 5</text><text class=\"teks-oranye tebal\" x=\"496\" y=\"96\" text-anchor=\"middle\">other</text><text class=\"teks-oranye teks-kecil\" x=\"496\" y=\"116\" text-anchor=\"middle\">--x = 0+0+1 = 1</text><text class=\"teks-redup teks-kecil\" x=\"64\" y=\"96\" text-anchor=\"middle\">-: file</text><text class=\"teks-redup teks-kecil\" x=\"64\" y=\"112\" text-anchor=\"middle\">d: dir</text><text class=\"teks tebal\" x=\"600\" y=\"52\" text-anchor=\"start\">chmod 751 game</text><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"74\" text-anchor=\"start\">r = 4, w = 2, x = 1</text></svg>",
+     "caption": "UNIX memakai tiga kelas (owner, group, other) × tiga bit (r, w, x). Cara membaca dan kasus soal lengkapnya ada di [[bab-14]]."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "UNIX rwx",
+      "poin": [
+       "3 kelas × 3 bit, ringkas",
+       "Hanya satu group per file",
+       "Mudah diperiksa"
+      ]
+     },
+     "kanan": {
+      "judul": "ACL (Windows NTFS)",
+      "poin": [
+       "Daftar entri: user/group + allow/deny per operasi",
+       "Berapa pun user dan group",
+       "Deny eksplisit menang; dicek berurutan"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "File = ruang alamat logis kontigu dengan atribut (name, id, type, location, size, protection, time).",
+  "open/close memindah entri direktori ke/dari memori; tabel per-proses (file pointer) + tabel sistem (open count, lokasi).",
+  "Sequential (maju/rewind), direct (lompat ke record n), indexed (indeks → record). Sequential bisa disimulasikan dengan direct.",
+  "Direktori: single-level → two-level → tree → acyclic graph (link) → general graph (siklus). Volume dipasang lewat mount.",
+  "Proteksi: read, write, execute, append, delete, list; UNIX rwx 3 kelas, atau ACL."
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "File",
+   "belakang": "Ruang alamat logis yang kontigu; satuan penyimpanan logis yang diberi nama."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Isi open-file table",
+   "belakang": "File pointer (per proses), open count, lokasi file di disk, hak akses."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Mandatory vs advisory lock",
+   "belakang": "Mandatory: OS menolak akses. Advisory: proses mengecek sendiri status lock."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Sequential vs direct access",
+   "belakang": "Sequential: read/write next, reset. Direct: read n/write n, urutan bebas."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "ISAM",
+   "belakang": "Indexed sequential-access method: indeks master di memori → indeks sekunder → blok data terurut kunci."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Masalah two-level directory",
+   "belakang": "Tidak bisa mengelompokkan file dan sulit berbagi antaruser."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Masalah acyclic graph",
+   "belakang": "Satu file banyak nama; hapus file → dangling pointer. Solusi: backpointer, reference count."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Mencegah siklus di general graph",
+   "belakang": "Link hanya ke file, atau deteksi siklus setiap link baru; garbage collection."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Mount point",
+   "belakang": "Direktori tempat root sebuah volume ditempelkan ke pohon direktori."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "UNIX vs session semantics",
+   "belakang": "UNIX: tulisan langsung terlihat. Session (AFS): terlihat oleh sesi yang dibuka setelah file ditutup."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "rwx ke oktal",
+   "belakang": "r = 4, w = 2, x = 1; rwxr-x--x = 751."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b12-1",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Manakah pernyataan yang benar tentang metode akses file?",
+   "pilihan": [
+    "Direct access hanya bisa membaca record secara berurutan",
+    "Sequential access bisa disimulasikan di atas direct access dengan satu counter posisi",
+    "Sequential access bisa lompat ke record n tanpa membaca record sebelumnya",
+    "Indexed access tidak memerlukan file indeks"
+   ],
+   "jawaban": "Sequential access bisa disimulasikan di atas direct access dengan satu counter posisi",
+   "pembahasan": "Dengan counter cp: reset = (cp = 0), read next = (read cp; cp++). A salah karena direct bebas urutan; C mendeskripsikan direct access; D jelas salah."
+  },
+  {
+   "id": "b12-2",
+   "level": 2,
+   "tipe": "uraian",
+   "soal": "Pada direktori acyclic graph, file /dict/list dan /spell/list adalah file yang sama. Apa masalah yang muncul jika /dict/list dihapus, dan bagaimana mengatasinya?",
+   "jawaban": "Dangling pointer; atasi dengan reference count (hapus file saat hitungan 0) atau backpointer.",
+   "pembahasan": "Jika file benar-benar dihapus saat satu namanya dihapus, /spell/list menunjuk ke blok yang sudah kosong atau dipakai file lain (dangling pointer). Solusi: simpan **reference count** (UNIX hard link: file baru dihapus ketika jumlah link 0), atau **backpointer** dari file ke semua entri yang menunjuknya agar semuanya ikut dihapus. Untuk symbolic link, link yang tersisa dibiarkan dan akan gagal saat diakses."
+  },
+  {
+   "id": "b12-3",
+   "level": 1,
+   "tipe": "isian",
+   "soal": "File bermode `rw-r-----`. Tuliskan bentuk oktalnya dan siapa yang bisa membaca file itu.",
+   "jawaban": "640; owner dan anggota group file",
+   "pembahasan": "owner rw- = 4+2 = 6, group r-- = 4, other --- = 0 → 640. Yang bisa membaca: owner dan anggota group (other tidak punya izin apa pun)."
+  }
+ ]
+}
