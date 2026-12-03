@@ -2,6 +2,7 @@
  "schema": 1,
  "kode": "IF2130",
  "nama": "Sistem Operasi",
+ "jenis": "wajib-prodi",
  "ringkas": "Sistem operasi adalah program yang membagi sumber daya satu komputer (CPU, memori, disk, perangkat I/O, file) ke banyak proses secara efisien, adil, dan aman. Materi UAS mengikuti perjalanan data: mula-mula di RAM (manajemen memori dan virtual memory), lalu disimpan di disk dan dipindahkan lewat I/O, diberi nama dan struktur oleh file system, dan akhirnya dijaga oleh proteksi dan keamanan. Hampir setiap bab menjawab pertanyaan yang sama dengan sumber daya berbeda: bagaimana membagi sesuatu yang terbatas tanpa saling mengganggu.",
  "ujian": [
   {
@@ -27,7 +28,7 @@
   {
    "t": "diagram",
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 740 200\"><title>Alur materi UAS: memori, penyimpanan dan I/O, file system, lalu proteksi dan keamanan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"10\" y=\"50\" width=\"96\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"58.0\" y=\"82.0\" text-anchor=\"middle\">Memori</text><text class=\"teks-redup teks-kecil\" x=\"58.0\" y=\"100.0\" text-anchor=\"middle\">bab 8</text><line class=\"garis\" x1=\"106\" y1=\"85\" x2=\"114\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"114\" y=\"50\" width=\"96\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"162.0\" y=\"82.0\" text-anchor=\"middle\">Virtual memory</text><text class=\"teks-redup teks-kecil\" x=\"162.0\" y=\"100.0\" text-anchor=\"middle\">bab 9</text><line class=\"garis\" x1=\"210\" y1=\"85\" x2=\"218\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"218\" y=\"50\" width=\"96\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"266.0\" y=\"82.0\" text-anchor=\"middle\">Mass storage</text><text class=\"teks-redup teks-kecil\" x=\"266.0\" y=\"100.0\" text-anchor=\"middle\">bab 10</text><line class=\"garis\" x1=\"314\" y1=\"85\" x2=\"322\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"322\" y=\"50\" width=\"96\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"370.0\" y=\"82.0\" text-anchor=\"middle\">I/O</text><text class=\"teks-redup teks-kecil\" x=\"370.0\" y=\"100.0\" text-anchor=\"middle\">bab 11</text><line class=\"garis\" x1=\"418\" y1=\"85\" x2=\"426\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"426\" y=\"50\" width=\"96\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"474.0\" y=\"82.0\" text-anchor=\"middle\">File system</text><text class=\"teks-redup teks-kecil\" x=\"474.0\" y=\"100.0\" text-anchor=\"middle\">bab 12–13</text><line class=\"garis\" x1=\"522\" y1=\"85\" x2=\"530\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-oranye\" x=\"530\" y=\"50\" width=\"96\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"578.0\" y=\"82.0\" text-anchor=\"middle\">Proteksi</text><text class=\"teks-redup teks-kecil\" x=\"578.0\" y=\"100.0\" text-anchor=\"middle\">bab 14</text><line class=\"garis\" x1=\"626\" y1=\"85\" x2=\"634\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"634\" y=\"50\" width=\"96\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"682.0\" y=\"82.0\" text-anchor=\"middle\">Keamanan</text><text class=\"teks-redup teks-kecil\" x=\"682.0\" y=\"100.0\" text-anchor=\"middle\">bab 15</text><rect class=\"garis-biru\" x=\"10\" y=\"150\" width=\"200\" height=\"34\" rx=\"8\"/><text class=\"teks-biru teks-kecil\" x=\"110\" y=\"172\" text-anchor=\"middle\">di mana data hidup saat jalan</text><rect class=\"garis-ungu\" x=\"218\" y=\"150\" width=\"200\" height=\"34\" rx=\"8\"/><text class=\"teks-ungu teks-kecil\" x=\"318\" y=\"172\" text-anchor=\"middle\">bagaimana data keluar-masuk</text><rect class=\"garis-hijau\" x=\"426\" y=\"150\" width=\"96\" height=\"34\" rx=\"8\"/><text class=\"teks-hijau teks-kecil\" x=\"474\" y=\"172\" text-anchor=\"middle\">diberi nama</text><rect class=\"garis-merah\" x=\"530\" y=\"150\" width=\"200\" height=\"34\" rx=\"8\"/><text class=\"teks-merah teks-kecil\" x=\"630\" y=\"172\" text-anchor=\"middle\">dijaga dari yang tak berhak</text><text class=\"teks tebal\" x=\"370\" y=\"26\" text-anchor=\"middle\">satu benang: OS = pengelola sumber daya yang dipakai bersama</text></svg>",
-   "caption": "Urutan bab mengikuti perjalanan data. Setiap panah berarti: bab berikutnya menyelesaikan masalah yang ditinggalkan bab sebelumnya."
+   "caption": "Urutan bab mengikuti perjalanan data. Setiap panah berarti: bab berikutnya menyelesaikan masalah yang ditinggalkan bab sebelumnya"
   },
   {
    "t": "list",
@@ -129,17 +130,17 @@
     {
      "nama": "Hitungan alokasi hole (first/best/worst/next fit)",
      "porsi": "1 soal besar",
-     "contoh": "Hole 100, 40, 170, 205, 300, 185; proses 200, 15, 185, 75, 175, 80 (UAS 2025/26)"
+     "contoh": "Enam hole dan enam proses, petakan dengan tiga strategi lalu bandingkan (UAS 2025/26)"
     },
     {
      "nama": "Urutan layanan disk scheduling + total gerakan head",
      "porsi": "1 soal besar",
-     "contoh": "Silinder 0–99, head 40, antrean 10, 15, 20, 55, 75, 90 (UAS 2025/26)"
+     "contoh": "Satu antrean silinder, tiga algoritma (SSTF, SCAN, C-SCAN), lalu kelebihan dan kekurangannya (UAS 2025/26)"
     },
     {
      "nama": "Kasus izin file UNIX (owner/group/other)",
      "porsi": "1 soal",
-     "contoh": "Tiga grup, tiga file, tentukan siapa bisa baca/tulis (UAS 2025/26)"
+     "contoh": "Beberapa grup dan file dengan mode rwx; tentukan siapa bisa membaca atau menulis, lalu efek mengganti group (UAS 2025/26)"
     },
     {
      "nama": "Konsep: ACL vs capability, revocation, syarat OS aman, otorisasi",
@@ -152,6 +153,5 @@
     "Soal hafalan keamanan (2020/21): jenis ancaman → aspek CIA mana yang dilanggar"
    ]
   }
- ],
- "jenis": "wajib-prodi"
+ ]
 }
