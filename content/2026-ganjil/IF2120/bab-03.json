@@ -53,7 +53,7 @@
     {
      "t": "box",
      "jenis": "catatan",
-     "x": "Slide juga mengulang distribusi **uniform kontinu** di selang $[A,B]$: $f(x)=\\frac{1}{B-A}$, rataan $\\frac{A+B}{2}$, variansi $\\frac{(B-A)^2}{12}$. Contoh slide: lama rapat seragam di 0–4 jam, maka $P(X\\ge 3)=\\frac{1}{4}$. Bagian lain Bab 6 (gamma, eksponensial, lognormal, Weibull) adalah materi UTS dan tidak dipakai di UAS, kecuali **χ²** yang muncul lagi di [[bab-04]]."
+     "x": "Slide juga mengulang distribusi **uniform kontinu** di selang $[A,B]$: $f(x)=\\frac{1}{B-A}$, rataan $\\frac{A+B}{2}$, variansi $\\frac{(B-A)^2}{12}$. Contoh slide: lama rapat seragam di 0–4 jam, maka $P(X\\ge 3)=\\frac{1}{4}$. Bagian lain Bab 6 (gamma, eksponensial, lognormal, Weibull) adalah materi UTS dan tidak dipakai di UAS, kecuali **χ²** yang muncul lagi di [[bab-04]]: distribusi χ² dengan derajat kebebasan v punya rataan $\\mu=v$ dan variansi $\\sigma^2=2v$."
     }
    ]
   },

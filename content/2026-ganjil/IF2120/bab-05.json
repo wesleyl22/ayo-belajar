@@ -397,7 +397,7 @@
      "langkah": [
       "$\\alpha=0{,}02$: $f_{0{,}01}(14,11)\\approx4{,}30$ dan $f_{0{,}01}(11,14)\\approx3{,}87$.",
       "$s_1^2/s_2^2=3{,}07^2/0{,}80^2=14{,}73$.",
-      "Batas: $14{,}73/4{,}30=3{,}425$ dan $14{,}73\\cdot3{,}87=56{,}99$.",
+      "Batas: $14{,}73/4{,}30=3{,}425$ dan $14{,}726\\cdot3{,}87=56{,}99$.",
       "Akarkan: $1{,}851<\\sigma_1/\\sigma_2<7{,}549$."
      ],
      "jawaban": "3,425 < σ₁²/σ₂² < 56,99; nilai 1 tidak termasuk, jadi asumsi variansi berbeda dibenarkan"

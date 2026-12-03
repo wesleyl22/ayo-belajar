@@ -47,7 +47,7 @@
   {
    "t": "box",
    "jenis": "penting",
-   "x": "Kunci UAS: kenali **statistik apa** yang dipakai (z, t, χ², atau F). Pilihannya bergantung pada apa yang ditanya (rataan, proporsi, variansi), apakah σ populasi diketahui, dan berapa besar sampelnya. Tabel ringkasnya ada di akhir [[bab-07]]."
+   "x": "Kunci UAS: kenali **statistik apa** yang dipakai (z, t, χ², atau F). Pilihannya bergantung pada apa yang ditanya (rataan, proporsi, variansi), apakah σ populasi diketahui, dan berapa besar sampelnya. Tabel ringkasnya ada di awal [[bab-07]]."
   }
  ],
  "jenis": "wajib-prodi",
@@ -94,7 +94,7 @@
  "polaSoal": [
   {
    "ujian": "uas",
-   "format": "Uraian hitungan · 4–5 soal bertingkat (a, b, c) · 120 menit · boleh kalkulator dan 1 lembar cheat sheet",
+   "format": "Uraian hitungan · 4–5 soal bertingkat (a, b, c) · 120 menit (UAS 2024/25) · boleh kalkulator dan 1 lembar cheat sheet",
    "ringkas": "Setiap soal adalah cerita singkat dengan angka (sampel, rataan, simpangan baku) lalu meminta peluang, selang, atau keputusan uji. Nilai diberikan per langkah, jadi tulis hipotesis, statistik uji, daerah kritis, dan kesimpulan.",
    "tipe": [
     {

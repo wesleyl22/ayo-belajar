@@ -290,7 +290,7 @@
        "$(2-1)(k-1)=k-1$"
       ]
      ],
-     "caption": "Empat uji χ² dari slide 35–36"
+     "caption": "Empat uji χ² dari slide 35–36; slide menulis syarat k ≥ 5, maksudnya setiap frekuensi harapan minimal 5"
     },
     {
      "t": "rumus",
@@ -339,7 +339,7 @@
      "langkah": [
       "$H_0:p_1=p_2=p_3$; $v=k-1=2$; daerah kritis $\\chi^2>7{,}378$.",
       "Harapan cacat: $170(950)/2835=57{,}0$; 56,7; 56,4. Harapan tidak cacat: 893,0; 888,3; 883,6.",
-      "$\\chi^2\\approx6{,}23$ (slide memakai pembulatan sehingga mendapat 6,29); nilai-P ≈ 0,04.",
+      "$\\chi^2\\approx6{,}23$ (slide membulatkan harapan 56,37 menjadi 56,3 sehingga mendapat 6,29); nilai-P ≈ 0,04.",
       "6,23 < 7,378 dan nilai-P > 0,025: jangan tolak H₀."
      ],
      "jawaban": "Tidak cukup bukti bahwa proporsi cacat berbeda antar shift"
