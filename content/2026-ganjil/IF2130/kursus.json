@@ -7,7 +7,9 @@
  "ujian": [
   {
    "id": "uas",
-   "nama": "UAS"
+   "nama": "UAS",
+   "tanggal": "2026-12-10",
+   "jam": "12.30–15.30"
   }
  ],
  "bab": [
@@ -153,5 +155,6 @@
     "Soal hafalan keamanan (2020/21): jenis ancaman → aspek CIA mana yang dilanggar"
    ]
   }
- ]
+ ],
+ "rencana": true
 }
