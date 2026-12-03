@@ -1,0 +1,385 @@
+{
+ "id": "bab-17",
+ "nomor": 17,
+ "judul": "Multilist dan relasi M-N",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-11",
+  "bab-16"
+ ],
+ "sumber": "Slide 2025 14_1 Studi Kasus Multi List (23 slide) dan 14_2 Representasi Relasi M-N (9 slide); slide 2026 belum tersedia",
+ "satuKalimat": "Multilist adalah beberapa list yang elemennya saling menunjuk; pilihan siapa menunjuk siapa menentukan operasi mana yang murah, dan relasi M-N paling rapi disimpan sebagai list relasi terpisah yang menunjuk kedua pihak.",
+ "jembatan": "Graf di [[bab-16]] sudah memakai dua jenis list yang saling menunjuk (leader dan trailer). Bab ini memakai ide yang sama untuk data sehari-hari: pegawai dan anaknya, dosen dan mata kuliah. Soal keempat UAS tahun lalu adalah studi kasus seperti ini: dua list data plus satu list relasi, lalu diminta menampilkan, mencari minimum, dan menambah elemen beserta relasinya.",
+ "bagian": [
+  {
+   "judul": "Pegawai dan anak bisa disimpan dengan dua rancangan multilist",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Mengikuti slide 2025",
+     "x": "Slide 2026 untuk multilist dan relasi M-N belum keluar. Bab ini ditulis dari slide 2025 (Studi Kasus Multi List dan Representasi Relasi M-N) dan akan diperbarui begitu slide 2026-nya tersedia."
+    },
+    {
+     "t": "p",
+     "x": "Persoalannya: kelola sekumpulan pegawai (nopeg, nama, jabatan, gaji) dan, untuk setiap pegawai, anak-anaknya (nama, tanggal lahir) bila ada. Ada list pegawai dan ada data anak. Pertanyaannya: di mana list anak disimpan, dan bagaimana anak terhubung dengan orang tuanya?"
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Multilist",
+       "arti": "Beberapa list yang elemennya saling menunjuk, misalnya list pegawai yang tiap elemennya membawa list anak."
+      },
+      {
+       "term": "Relasi 1-N",
+       "arti": "Satu elemen di satu pihak berhubungan dengan banyak elemen di pihak lain: satu pegawai, banyak anak."
+      },
+      {
+       "term": "Relasi M-N",
+       "arti": "Banyak ke banyak: seorang dosen mengajar beberapa mata kuliah dan sebuah mata kuliah diajar beberapa dosen."
+      },
+      {
+       "term": "father",
+       "arti": "Penunjuk dari elemen anak ke elemen pegawai orang tuanya (alternatif 2)."
+      }
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 236\"><title>Setiap elemen pegawai membawa first list anaknya sendiri</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"14\" y=\"24\" text-anchor=\"start\">Alternatif 1: list anak per pegawai</text><rect class=\"isi-kuning\" x=\"20\" y=\"44\" width=\"80\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"50.0\" y=\"66.0\" text-anchor=\"middle\">A</text><line class=\"garis\" x1=\"80\" y1=\"44\" x2=\"80\" y2=\"78\"/><line class=\"garis\" x1=\"50\" y1=\"78\" x2=\"50\" y2=\"100\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"92\" y1=\"61\" x2=\"138\" y2=\"61\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"140\" y=\"44\" width=\"60\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"160.0\" y=\"66.0\" text-anchor=\"middle\">X</text><line class=\"garis\" x1=\"180\" y1=\"44\" x2=\"180\" y2=\"78\"/><line class=\"garis\" x1=\"190\" y1=\"61\" x2=\"218\" y2=\"61\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"220\" y=\"44\" width=\"60\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"240.0\" y=\"66.0\" text-anchor=\"middle\">Y</text><line class=\"garis\" x1=\"260\" y1=\"44\" x2=\"260\" y2=\"78\"/><rect class=\"isi-kuning\" x=\"20\" y=\"102\" width=\"80\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"50.0\" y=\"124.0\" text-anchor=\"middle\">B</text><line class=\"garis\" x1=\"80\" y1=\"102\" x2=\"80\" y2=\"136\"/><line class=\"garis\" x1=\"50\" y1=\"136\" x2=\"50\" y2=\"158\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"92\" y1=\"119\" x2=\"138\" y2=\"119\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"144\" y=\"124\" text-anchor=\"start\">NIL (tidak punya anak)</text><rect class=\"isi-kuning\" x=\"20\" y=\"160\" width=\"80\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"50.0\" y=\"182.0\" text-anchor=\"middle\">C</text><line class=\"garis\" x1=\"80\" y1=\"160\" x2=\"80\" y2=\"194\"/><line class=\"garis\" x1=\"92\" y1=\"177\" x2=\"138\" y2=\"177\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"140\" y=\"160\" width=\"60\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"160.0\" y=\"182.0\" text-anchor=\"middle\">U</text><line class=\"garis\" x1=\"180\" y1=\"160\" x2=\"180\" y2=\"194\"/><line class=\"garis\" x1=\"190\" y1=\"177\" x2=\"218\" y2=\"177\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"220\" y=\"160\" width=\"60\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"240.0\" y=\"182.0\" text-anchor=\"middle\">W</text><line class=\"garis\" x1=\"260\" y1=\"160\" x2=\"260\" y2=\"194\"/><line class=\"garis\" x1=\"270\" y1=\"177\" x2=\"298\" y2=\"177\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"300\" y=\"160\" width=\"60\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"320.0\" y=\"182.0\" text-anchor=\"middle\">Z</text><line class=\"garis\" x1=\"340\" y1=\"160\" x2=\"340\" y2=\"194\"/><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"222\" text-anchor=\"start\">firstAnak di setiap pegawai</text></svg>",
+     "caption": "Pegawai A punya anak X dan Y, B tidak punya anak, C punya U, W, Z"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "KAMUS   { Alternatif 1 }\ntype AdrPeg: ...      { alamat elemen list pegawai }\ntype AdrAnak: ...     { alamat elemen list anak }\ntype Pegawai: < nip: integer, nama: string, jabatan: string,\n                gajiPokok: real, firstAnak: AdrAnak, nextPeg: AdrPeg >\ntype Anak: < nama: string, tglLahir: integer, nextAnak: AdrAnak >\ntype ListPeg: AdrPeg\nFirstPeg: ListPeg",
+     "caption": "Alternatif 1: setiap pegawai menyimpan firstAnak"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 246\"><title>Semua anak dalam satu list; hubungan ke orang tua lewat penunjuk father</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"14\" y=\"24\" text-anchor=\"start\">Alternatif 2: satu list anak, setiap anak tahu father</text><rect class=\"isi-kuning\" x=\"60\" y=\"44\" width=\"80\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"90.0\" y=\"66.0\" text-anchor=\"middle\">A</text><line class=\"garis\" x1=\"120\" y1=\"44\" x2=\"120\" y2=\"78\"/><rect class=\"isi-kuning\" x=\"200\" y=\"44\" width=\"80\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"230.0\" y=\"66.0\" text-anchor=\"middle\">B</text><line class=\"garis\" x1=\"260\" y1=\"44\" x2=\"260\" y2=\"78\"/><rect class=\"isi-kuning\" x=\"340\" y=\"44\" width=\"80\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"370.0\" y=\"66.0\" text-anchor=\"middle\">C</text><line class=\"garis\" x1=\"400\" y1=\"44\" x2=\"400\" y2=\"78\"/><line class=\"garis\" x1=\"132\" y1=\"61\" x2=\"198\" y2=\"61\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"272\" y1=\"61\" x2=\"338\" y2=\"61\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"20\" y=\"170\" width=\"66\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"43.0\" y=\"192.0\" text-anchor=\"middle\">X</text><line class=\"garis\" x1=\"66\" y1=\"170\" x2=\"66\" y2=\"204\"/><line class=\"garis\" x1=\"76\" y1=\"187\" x2=\"104\" y2=\"187\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M40,168 L90,80\" fill=\"none\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"106\" y=\"170\" width=\"66\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"129.0\" y=\"192.0\" text-anchor=\"middle\">Y</text><line class=\"garis\" x1=\"152\" y1=\"170\" x2=\"152\" y2=\"204\"/><line class=\"garis\" x1=\"162\" y1=\"187\" x2=\"190\" y2=\"187\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M126,168 L90,80\" fill=\"none\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"192\" y=\"170\" width=\"66\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"215.0\" y=\"192.0\" text-anchor=\"middle\">U</text><line class=\"garis\" x1=\"238\" y1=\"170\" x2=\"238\" y2=\"204\"/><line class=\"garis\" x1=\"248\" y1=\"187\" x2=\"276\" y2=\"187\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M212,168 L370,80\" fill=\"none\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"278\" y=\"170\" width=\"66\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"301.0\" y=\"192.0\" text-anchor=\"middle\">W</text><line class=\"garis\" x1=\"324\" y1=\"170\" x2=\"324\" y2=\"204\"/><line class=\"garis\" x1=\"334\" y1=\"187\" x2=\"362\" y2=\"187\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M298,168 L370,80\" fill=\"none\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"364\" y=\"170\" width=\"66\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"387.0\" y=\"192.0\" text-anchor=\"middle\">Z</text><line class=\"garis\" x1=\"410\" y1=\"170\" x2=\"410\" y2=\"204\"/><path class=\"garis-putus\" d=\"M384,168 L370,80\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"220\" y=\"230\" text-anchor=\"middle\">father menunjuk elemen pegawai; pegawai tidak tahu anaknya</text></svg>",
+     "caption": "Data yang sama dengan alternatif 2"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "KAMUS   { Alternatif 2 }\ntype Pegawai: < nip: integer, nama: string, jabatan: string,\n                gajiPokok: real, nextPeg: AdrPeg >\ntype Anak: < nama: string, tglLahir: integer, nextAnak: AdrAnak,\n             father: AdrPeg >\ntype ListPeg: AdrPeg\ntype ListAnak: AdrAnak\nFirstPeg: ListPeg\nFirstAnak: ListAnak",
+     "caption": "Alternatif 2: satu list anak untuk semua pegawai, setiap anak menyimpan father"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Mana yang lebih baik tidak bisa dijawab tanpa melihat operasinya. Alternatif 1 cepat untuk \"anak-anak pegawai X\" karena list-nya sudah terpisah. Alternatif 2 cepat untuk \"semua anak\" dan \"siapa orang tua anak ini\" karena satu traversal list anak sudah cukup dan father langsung menunjuk orang tua."
+    }
+   ]
+  },
+  {
+   "judul": "Setiap fitur dipilih berdasarkan list mana yang ditelusuri",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Fitur",
+      "Alternatif 1",
+      "Alternatif 2"
+     ],
+     "baris": [
+      [
+       "1. Daftar pegawai beserta anaknya",
+       "loop pegawai, di dalamnya loop list anak milik pegawai",
+       "loop pegawai, di dalamnya loop seluruh list anak dan cek father = pegawai"
+      ],
+      [
+       "2. Anak berumur < 18 (tunjangan)",
+       "loop pegawai, loop anaknya, cek umur",
+       "cukup loop list anak, cetak juga nama father; list pegawai tidak perlu ditelusuri"
+      ],
+      [
+       "3. Pegawai dengan anak > 3 (KB)",
+       "loop pegawai, hitung panjang list anaknya",
+       "loop pegawai, hitung anak di seluruh list anak dengan father = pegawai"
+      ],
+      [
+       "4. Nama orang tua dari nama anak",
+       "search bersarang: pegawai lalu anaknya, berhenti di kedua loop bila ketemu",
+       "search di list anak, lalu baca father"
+      ],
+      [
+       "5. Daftarkan anak baru lahir (NIP orang tua)",
+       "search NIP, insertFirst ke list anak pegawai itu",
+       "search NIP, insertFirst ke list anak, isi father"
+      ]
+     ],
+     "caption": "Kedua alternatif tetap perlu menangani list kosong: tidak ada pegawai, atau pegawai belum punya anak"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure ListPegLengkap(input FirstPeg: ListPeg)     { Alternatif 1 }\nKAMUS LOKAL\n  PtrPeg: AdrPeg; PtrAnak: AdrAnak\nALGORITMA\n  if (FirstPeg = NIL) then\n    output(\"List kosong, tidak ada pegawai\")\n  else\n    PtrPeg ← FirstPeg\n    repeat\n      output(PtrPeg↑.nama)\n      PtrAnak ← PtrPeg↑.firstAnak\n      if (PtrAnak = NIL) then\n        output(\"Pegawai ybs. tidak mempunyai anak\")\n      else\n        repeat\n          output(PtrAnak↑.nama)\n          PtrAnak ← PtrAnak↑.nextAnak\n        until (PtrAnak = NIL)\n      PtrPeg ← PtrPeg↑.nextPeg\n    until (PtrPeg = NIL)",
+     "caption": "Dua traversal bersarang, keduanya skema dengan penanganan list kosong (traversal 2 dari bab 11)"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure ListPegLengkap(input FirstPeg: ListPeg, input FirstAnak: ListAnak)  { Alt 2 }\nKAMUS LOKAL\n  PtrPeg: AdrPeg; PtrAnak: AdrAnak; JmlAnak: integer\nALGORITMA\n  if (FirstPeg = NIL) then output(\"List kosong, tidak ada pegawai\")\n  else\n    PtrPeg ← FirstPeg\n    repeat\n      output(PtrPeg↑.nama)\n      PtrAnak ← FirstAnak\n      JmlAnak ← 0\n      while (PtrAnak ≠ NIL) do\n        if (PtrAnak↑.father = PtrPeg) then\n          output(PtrAnak↑.nama)\n          JmlAnak ← JmlAnak + 1\n        PtrAnak ← PtrAnak↑.nextAnak\n      if (JmlAnak = 0) then output(\"Pegawai tidak/belum mempunyai anak\")\n      PtrPeg ← PtrPeg↑.nextPeg\n    until (PtrPeg = NIL)",
+     "caption": "Alternatif 2 menelusuri seluruh list anak untuk setiap pegawai; kasus tidak punya anak diketahui dari penghitung"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure ListTunjAnak(input FirstAnak: ListAnak)      { Alternatif 2 }\nKAMUS LOKAL\n  PtrAnak: AdrAnak; UmurAnak: integer\n  function Umur(TglLahir: integer) → integer   { tanggal hari ini - TglLahir }\nALGORITMA\n  if (FirstAnak = NIL) then output(\"List Anak kosong, tidak ada anak\")\n  else\n    PtrAnak ← FirstAnak\n    repeat\n      UmurAnak ← Umur(PtrAnak↑.tglLahir)\n      if (UmurAnak < 18) then\n        output(PtrAnak↑.father↑.nama)\n        output(PtrAnak↑.nama, UmurAnak)\n      PtrAnak ← PtrAnak↑.nextAnak\n    until (PtrAnak = NIL)\n\nprocedure ListPegNonKB(input FirstPeg: ListPeg)         { Alternatif 1 }\nKAMUS LOKAL\n  PtrPeg: AdrPeg; PtrAnak: AdrAnak; JumlahAnak: integer\nALGORITMA\n  if (FirstPeg = NIL) then output(\"List kosong, tidak ada pegawai\")\n  else\n    PtrPeg ← FirstPeg\n    repeat\n      JumlahAnak ← 0\n      PtrAnak ← PtrPeg↑.firstAnak\n      while (PtrAnak ≠ NIL) do\n        JumlahAnak ← JumlahAnak + 1\n        PtrAnak ← PtrAnak↑.nextAnak\n      if (JumlahAnak > 3) then output(PtrPeg↑.nama, \" mempunyai anak > 3\")\n      PtrPeg ← PtrPeg↑.nextPeg\n    until (PtrPeg = NIL)",
+     "caption": "Fitur 2 dan 3, masing-masing pada alternatif yang paling cocok"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure OrTuAnak(input FirstPeg: ListPeg, input NamaAnak: string)   { Alt 1 }\nKAMUS LOKAL\n  PtrPeg: AdrPeg; PtrAnak: AdrAnak; Found: boolean\nALGORITMA\n  Found ← false\n  PtrPeg ← FirstPeg\n  while (PtrPeg ≠ NIL) and (not Found) do\n    PtrAnak ← PtrPeg↑.firstAnak\n    while (PtrAnak ≠ NIL) and (not Found) do\n      if (PtrAnak↑.nama = NamaAnak) then Found ← true\n      else PtrAnak ← PtrAnak↑.nextAnak\n    if (not Found) then PtrPeg ← PtrPeg↑.nextPeg\n  if (Found) then output(PtrPeg↑.nama)\n\nprocedure OrTuAnak(input FirstAnak: ListAnak, input NamaAnak: string) { Alt 2 }\n  PtrAnak ← FirstAnak; Found ← false\n  while (PtrAnak ≠ NIL) and (not Found) do\n    if (PtrAnak↑.nama = NamaAnak) then Found ← true\n    else PtrAnak ← PtrAnak↑.nextAnak\n  if (Found) then output(PtrAnak↑.father↑.nama)",
+     "caption": "Search bersarang dengan satu boolean yang menghentikan kedua loop, dibanding satu search lalu baca father"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Pada search bersarang alternatif 1, PtrPeg hanya boleh maju bila anak belum ketemu (`if (not Found)`). Kalau PtrPeg selalu dimajukan, sesudah loop selesai PtrPeg sudah menunjuk pegawai berikutnya (atau NIL), dan nama yang dicetak salah."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure AddAnak(input/output FirstPeg: ListPeg, input NIPPeg: integer,\n                 input/output FirstAnak: ListAnak,\n                 input NamaAnak: string, input TglLahirAnak: integer)  { Alt 2 }\nKAMUS LOKAL\n  PtrPeg: AdrPeg; PtrAnak: AdrAnak; FoundNIP: boolean\nALGORITMA\n  FoundNIP ← false\n  PtrPeg ← FirstPeg\n  while (PtrPeg ≠ NIL) and (not FoundNIP) do\n    if (PtrPeg↑.nip = NIPPeg) then FoundNIP ← true\n    else PtrPeg ← PtrPeg↑.nextPeg\n  if (FoundNIP) then\n    PtrAnak ← Alokasi(NamaAnak, TglLahirAnak)\n    if (PtrAnak ≠ NIL) then\n      PtrAnak↑.father ← PtrPeg            { tentukan orang tuanya }\n      PtrAnak↑.nextAnak ← FirstAnak       { insertFirst; list kosong juga benar }\n      FirstAnak ← PtrAnak\n    else\n      output(\"Alokasi gagal\")\n  else\n    output(\"Pegawai tidak ada dalam list\")",
+     "caption": "Fitur 5: search NIP lalu insertFirst. Pada alternatif 1, dua baris terakhir menjadi PtrAnak↑.nextAnak ← PtrPeg↑.firstAnak; PtrPeg↑.firstAnak ← PtrAnak"
+    }
+   ]
+  },
+  {
+   "judul": "Relasi M-N bisa disimpan dari sisi dosen, sisi mata kuliah, atau sebagai list terpisah",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Persoalan kedua: sekumpulan dosen, sekumpulan mata kuliah, dan data pengajaran. Seorang dosen boleh mengajar beberapa mata kuliah, dan sebuah mata kuliah boleh diajar beberapa dosen, jadi relasinya M-N. Ada list dosen dan list mata kuliah; masalahnya bagaimana menyimpan daftar pengajarannya."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Alternatif",
+      "Bentuk",
+      "Sudut pandang"
+     ],
+     "baris": [
+      [
+       "1. Relasi \"Mengajar\"",
+       "setiap elemen dosen membawa list mata kuliah yang diajarnya",
+       "1-N dari list dosen"
+      ],
+      [
+       "2. Relasi \"Diajar oleh\"",
+       "setiap elemen mata kuliah membawa list dosen pengajarnya",
+       "1-N dari list mata kuliah; mirip alternatif 1 dengan parent terbalik"
+      ],
+      [
+       "3. Relasi \"Dosen_MataKuliah\"",
+       "list terpisah; setiap elemen ⟨dosen, mata kuliah⟩ menunjuk satu dosen dan satu mata kuliah, dan unik",
+       "tidak memihak"
+      ]
+     ],
+     "caption": "Tiga alternatif representasi relasi M-N"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 286\"><title>Relasi M-N sebagai list terpisah: pola yang sama dengan soal studi kasus multilist</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"40\" y=\"24\" text-anchor=\"start\">dosen</text><text class=\"teks-redup teks-kecil\" x=\"40\" y=\"236\" text-anchor=\"start\">mata kuliah</text><rect class=\"kotak\" x=\"80\" y=\"34\" width=\"80\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"110.0\" y=\"56.0\" text-anchor=\"middle\">D1</text><line class=\"garis\" x1=\"140\" y1=\"34\" x2=\"140\" y2=\"68\"/><rect class=\"kotak\" x=\"300\" y=\"34\" width=\"80\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"330.0\" y=\"56.0\" text-anchor=\"middle\">D2</text><line class=\"garis\" x1=\"360\" y1=\"34\" x2=\"360\" y2=\"68\"/><rect class=\"kotak\" x=\"520\" y=\"34\" width=\"80\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"550.0\" y=\"56.0\" text-anchor=\"middle\">D3</text><line class=\"garis\" x1=\"580\" y1=\"34\" x2=\"580\" y2=\"68\"/><rect class=\"kotak\" x=\"140\" y=\"192\" width=\"80\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"170.0\" y=\"214.0\" text-anchor=\"middle\">M1</text><line class=\"garis\" x1=\"200\" y1=\"192\" x2=\"200\" y2=\"226\"/><rect class=\"kotak\" x=\"360\" y=\"192\" width=\"80\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"390.0\" y=\"214.0\" text-anchor=\"middle\">M2</text><line class=\"garis\" x1=\"420\" y1=\"192\" x2=\"420\" y2=\"226\"/><rect class=\"kotak\" x=\"580\" y=\"192\" width=\"80\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"610.0\" y=\"214.0\" text-anchor=\"middle\">M3</text><line class=\"garis\" x1=\"640\" y1=\"192\" x2=\"640\" y2=\"226\"/><line class=\"garis\" x1=\"152\" y1=\"51\" x2=\"298\" y2=\"51\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"372\" y1=\"51\" x2=\"518\" y2=\"51\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"212\" y1=\"209\" x2=\"358\" y2=\"209\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"432\" y1=\"209\" x2=\"578\" y2=\"209\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"40\" y=\"112\" width=\"100\" height=\"34\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"68\" y=\"134\" text-anchor=\"middle\">D1</text><text class=\"teks teks-kecil\" x=\"104\" y=\"134\" text-anchor=\"middle\">M1</text><path class=\"garis-putus\" d=\"M68,110 L110,70\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M104,148 L170,190\" fill=\"none\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"140\" y1=\"129\" x2=\"170\" y2=\"129\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"172\" y=\"112\" width=\"100\" height=\"34\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"200\" y=\"134\" text-anchor=\"middle\">D1</text><text class=\"teks teks-kecil\" x=\"236\" y=\"134\" text-anchor=\"middle\">M2</text><path class=\"garis-putus\" d=\"M200,110 L110,70\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M236,148 L390,190\" fill=\"none\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"272\" y1=\"129\" x2=\"302\" y2=\"129\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"304\" y=\"112\" width=\"100\" height=\"34\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"332\" y=\"134\" text-anchor=\"middle\">D2</text><text class=\"teks teks-kecil\" x=\"368\" y=\"134\" text-anchor=\"middle\">M2</text><path class=\"garis-putus\" d=\"M332,110 L330,70\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M368,148 L390,190\" fill=\"none\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"404\" y1=\"129\" x2=\"434\" y2=\"129\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"436\" y=\"112\" width=\"100\" height=\"34\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"464\" y=\"134\" text-anchor=\"middle\">D3</text><text class=\"teks teks-kecil\" x=\"500\" y=\"134\" text-anchor=\"middle\">M3</text><path class=\"garis-putus\" d=\"M464,110 L550,70\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M500,148 L610,190\" fill=\"none\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"536\" y1=\"129\" x2=\"566\" y2=\"129\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"568\" y=\"112\" width=\"100\" height=\"34\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"596\" y=\"134\" text-anchor=\"middle\">D3</text><text class=\"teks teks-kecil\" x=\"632\" y=\"134\" text-anchor=\"middle\">M1</text><path class=\"garis-putus\" d=\"M596,110 L550,70\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M632,148 L170,190\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"270\" text-anchor=\"middle\">list relasi: setiap elemen menunjuk satu dosen dan satu mata kuliah, pasangan unik</text></svg>",
+     "caption": "Alternatif 3: D1 mengajar M1 dan M2, M1 diajar D1 dan D3"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type AdrDosen: pointer to Dosen\ntype AdrMK: pointer to MataKuliah\ntype AdrRel: pointer to Relasi\ntype Dosen: < kode: string, nama: string, nextDosen: AdrDosen >\ntype MataKuliah: < kodeMK: string, nama: string, nextMK: AdrMK >\ntype Relasi: < dosen: AdrDosen, mk: AdrMK, nextRel: AdrRel >\nFirstDosen: AdrDosen\nFirstMK: AdrMK\nFirstRel: AdrRel",
+     "caption": "Contoh type untuk alternatif 3 (rancangan sendiri, mengikuti gambar slide)"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kebutuhan",
+      "Alt 1 (Mengajar)",
+      "Alt 2 (Diajar oleh)",
+      "Alt 3 (list relasi)"
+     ],
+     "baris": [
+      [
+       "Mata kuliah yang diajar dosen X",
+       "search X, telusuri list-nya: murah",
+       "telusuri semua mata kuliah dan list dosennya",
+       "search X, telusuri seluruh list relasi"
+      ],
+      [
+       "Dosen yang mengajar mata kuliah Y",
+       "telusuri semua dosen dan list-nya",
+       "search Y, telusuri list-nya: murah",
+       "search Y, telusuri seluruh list relasi"
+      ],
+      [
+       "Jumlah mata kuliah setiap dosen",
+       "panjang list setiap dosen",
+       "untuk setiap dosen, telusuri semua list",
+       "untuk setiap dosen, telusuri list relasi"
+      ]
+     ],
+     "caption": "Perbandingan efisiensi untuk tiga pertanyaan dari slide (diskusi; slide memintanya sebagai latihan)"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Alternatif 1 dan 2 cepat untuk satu arah pertanyaan dan lambat untuk arah sebaliknya. Alternatif 3 sama lambatnya ke dua arah, tetapi simetris, setiap pasangan disimpan sekali, dan relasi bisa diberi data sendiri (misalnya kelas atau semester). Itulah bentuk yang dipakai soal studi kasus UAS."
+    },
+    {
+     "t": "contoh",
+     "judul": "AddRel: menambah relasi ⟨D, MK⟩ pada alternatif 3",
+     "soal": "Aturannya: bila dosen D belum ada, tambahkan dulu ke list dosen; bila MK belum ada, tambahkan dulu ke list mata kuliah; bila keduanya sudah ada, pasangan ⟨D, MK⟩ harus belum ada di list relasi. Susun algoritmanya.",
+     "langkah": [
+      {
+       "judul": "Pastikan kedua pihak ada",
+       "x": "pd ← searchDosen(D); bila NIL, sisipkan dosen baru dan ambil address-nya. Sama untuk pm ← searchMK(MK)."
+      },
+      {
+       "judul": "Cek keunikan",
+       "x": "Telusuri list relasi: ada r dengan r↑.dosen = pd dan r↑.mk = pm? Bandingkan address, bukan nama, karena address sudah unik."
+      },
+      {
+       "judul": "Sisipkan relasi",
+       "x": "Bila belum ada: r ← alokasi; r↑.dosen ← pd; r↑.mk ← pm; r↑.nextRel ← FirstRel; FirstRel ← r."
+      },
+      {
+       "judul": "Penghapusan nanti",
+       "x": "Menghapus dosen berarti juga menghapus semua relasi yang menunjuknya, persis seperti deleteNode pada graf di bab 16."
+      }
+     ],
+     "jawaban": "Search atau insert dosen, search atau insert mata kuliah, cek pasangan unik, lalu insertFirst relasi"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Relasi antar elemen list yang sama**: mata kuliah berelasi dengan mata kuliah lain sebagai prasyarat. Pada alternatif 3, elemen relasi cukup punya dua penunjuk ke list mata kuliah. Struktur ini sebenarnya graf berarah, yang dipakai di [[bab-18]].",
+      "**Satu himpunan dalam lebih dari satu relasi**: mata kuliah terlibat dalam relasi pengajaran dan relasi prasyarat sekaligus. Dengan alternatif 3, cukup tambah satu list relasi lagi tanpa mengubah type mata kuliah."
+     ]
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Multilist: beberapa list yang elemennya saling menunjuk; rancangan dipilih berdasarkan operasi yang paling sering",
+  "Pegawai–anak: alternatif 1 (firstAnak per pegawai) cepat per pegawai; alternatif 2 (satu list anak dengan father) cepat untuk semua anak dan pencarian orang tua",
+  "Semua fitur memakai skema traversal dan search dari bab 11, termasuk penanganan list kosong",
+  "Relasi M-N: dari sisi dosen, dari sisi mata kuliah, atau list relasi terpisah yang menunjuk kedua pihak dan unik",
+  "AddRel: pastikan kedua pihak ada, cek pasangan belum ada, lalu sisipkan relasi"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Multilist",
+   "belakang": "Beberapa list yang elemennya saling menunjuk."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Pegawai–anak alternatif 1",
+   "belakang": "Pegawai < …, firstAnak, nextPeg >; setiap pegawai membawa list anaknya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Pegawai–anak alternatif 2",
+   "belakang": "Satu list anak; Anak < …, nextAnak, father > dengan father menunjuk pegawai."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Fitur yang tidak perlu menelusuri list pegawai pada alternatif 2",
+   "belakang": "Daftar anak berumur < 18 dan mencari orang tua dari nama anak."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kenapa PtrPeg hanya maju bila not Found pada OrTuAnak alt 1?",
+   "belakang": "Agar sesudah loop PtrPeg tetap menunjuk pegawai yang anaknya ditemukan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Langkah AddAnak",
+   "belakang": "Search pegawai dengan NIP; bila ada, alokasi anak, isi father (alt 2), insertFirst; bila tidak ada, tulis pesan."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Relasi M-N",
+   "belakang": "Banyak ke banyak: satu dosen banyak mata kuliah, satu mata kuliah banyak dosen."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga alternatif relasi M-N",
+   "belakang": "Mengajar (list MK per dosen), Diajar oleh (list dosen per MK), list relasi Dosen_MataKuliah terpisah."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Syarat AddRel",
+   "belakang": "Tambahkan dosen/MK yang belum ada lebih dulu; pasangan ⟨D, MK⟩ harus unik di list relasi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kelebihan list relasi terpisah",
+   "belakang": "Simetris, setiap pasangan disimpan sekali, relasi bisa membawa data sendiri, mudah menambah jenis relasi baru."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b17-1",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Pada rancangan pegawai–anak alternatif 2, operasi mana yang biayanya sebanding dengan banyaknya pegawai × banyaknya anak?",
+   "pilihan": [
+    "Daftar anak berumur < 18",
+    "Mencari orang tua dari nama anak",
+    "Daftar pegawai beserta anaknya",
+    "Mendaftarkan anak baru (insertFirst)"
+   ],
+   "jawaban": "Daftar pegawai beserta anaknya",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Untuk setiap pegawai, seluruh list anak ditelusuri untuk mencari father = pegawai itu. Tiga operasi lain cukup satu traversal list anak atau satu search pegawai."
+    }
+   ]
+  },
+  {
+   "id": "b17-2",
+   "level": 2,
+   "tipe": "kode",
+   "soal": "Dengan type alternatif 3 di bab ini, tulis prosedur ListMKDosen(input FirstRel: AdrRel, input pd: AdrDosen) yang menuliskan nama semua mata kuliah yang diajar dosen pd, atau pesan bila tidak ada.",
+   "jawaban": "Traversal list relasi, cetak r↑.mk↑.nama bila r↑.dosen = pd, hitung untuk pesan",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure ListMKDosen(input FirstRel: AdrRel, input pd: AdrDosen)\nKAMUS LOKAL\n  r: AdrRel; n: integer\nALGORITMA\n  n ← 0\n  r ← FirstRel\n  while (r ≠ NIL) do\n    if (r↑.dosen = pd) then\n      output(r↑.mk↑.nama)\n      n ← n + 1\n    r ← r↑.nextRel\n  if (n = 0) then output(\"Dosen tidak mengajar mata kuliah apa pun\")"
+    },
+    {
+     "t": "p",
+     "x": "Nama mata kuliah dibaca lewat dua tingkat penunjuk: elemen relasi → elemen mata kuliah. Membandingkan address r↑.dosen = pd lebih tepat daripada membandingkan nama."
+    }
+   ]
+  },
+  {
+   "id": "b17-3",
+   "level": 3,
+   "tipe": "kode",
+   "soal": "Tulis fungsi MKTersibuk(FirstMK: AdrMK, FirstRel: AdrRel) → AdrMK yang mengirim mata kuliah dengan dosen pengajar terbanyak (NIL bila list mata kuliah kosong; bila seri, ambil yang pertama).",
+   "petunjuk": "Pola minimum/maksimum di atas traversal bersarang: untuk setiap mata kuliah, hitung relasinya.",
+   "jawaban": "Loop MK, hitung relasi dengan r↑.mk = pm, simpan maksimum dan address-nya",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function MKTersibuk(FirstMK: AdrMK, FirstRel: AdrRel) → AdrMK\nKAMUS LOKAL\n  pm, best: AdrMK; r: AdrRel; n, maks: integer\nALGORITMA\n  best ← NIL ; maks ← -1\n  pm ← FirstMK\n  while (pm ≠ NIL) do\n    n ← 0\n    r ← FirstRel\n    while (r ≠ NIL) do\n      if (r↑.mk = pm) then n ← n + 1\n      r ← r↑.nextRel\n    if (n > maks) then\n      maks ← n ; best ← pm\n    pm ← pm↑.nextMK\n  → best"
+    },
+    {
+     "t": "p",
+     "x": "maks diawali −1 supaya mata kuliah pertama selalu terpilih walau belum punya pengajar; perbandingan > (bukan ≥) menjaga yang pertama saat seri. Bentuk ini mirip sub-soal \"cari minimum/maksimum\" pada studi kasus UAS."
+    }
+   ]
+  }
+ ]
+}

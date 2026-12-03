@@ -17,7 +17,11 @@
   "bab-11",
   "bab-12",
   "bab-13",
-  "bab-14"
+  "bab-14",
+  "bab-15",
+  "bab-16",
+  "bab-17",
+  "bab-18"
  ],
  "gambaranBesar": [
   {
@@ -60,18 +64,24 @@
   },
   {
    "topik": "Binary search tree dengan info berisi kunci dan count",
-   "bab": [],
+   "bab": [
+    "bab-15"
+   ],
    "frekuensi": 3
   },
   {
    "topik": "Graf sebagai list simpul dan list busur",
-   "bab": [],
+   "bab": [
+    "bab-16"
+   ],
    "frekuensi": 3,
    "catatan": "Termasuk menuliskan ADT lengkap: type, konstruktor, alokasi/dealokasi, search, insert, delete"
   },
   {
    "topik": "Studi kasus multilist (tiga list yang saling menunjuk)",
-   "bab": [],
+   "bab": [
+    "bab-17"
+   ],
    "frekuensi": 3
   }
  ],

@@ -1,0 +1,414 @@
+{
+ "id": "bab-18",
+ "nomor": 18,
+ "judul": "Topological sort",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-16",
+  "bab-17"
+ ],
+ "sumber": "Slide 2025 14_3 Studi Kasus Topological Sort (23 slide); slide 2026 belum tersedia",
+ "satuKalimat": "Topological sort mengubah keterurutan parsial (X harus sebelum Y) menjadi satu urutan linier dengan berulang kali mengambil elemen yang tidak punya predesesor, lalu menghapusnya beserta busur keluarnya.",
+ "jembatan": "Bab ini adalah studi kasus yang memakai hampir semua bab sebelumnya: graf berarah sebagai multilist dengan nPred ([[bab-16]]), list sebagai relasi pasangan ([[bab-17]]), search, insertLast, dan delete dengan dealokasi ([[bab-11]]). Kalau kamu bisa mengikuti jejak algoritma di bab ini, kamu siap untuk soal studi kasus multilist.",
+ "bagian": [
+  {
+   "judul": "Keterurutan parsial perlu diubah menjadi urutan linier",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Mengikuti slide 2025",
+     "x": "Slide 2026 untuk topological sort belum keluar. Bab ini ditulis dari slide 2025 (Studi Kasus Topological Sort) dan akan diperbarui begitu slide 2026-nya tersedia. Contoh di sini dibuat sendiri; contoh panjang di slide memakai pola yang sama."
+    },
+    {
+     "t": "p",
+     "x": "Diberikan aturan \"X harus sebelum Y\" untuk sebagian pasangan elemen, cari satu urutan semua elemen yang tidak melanggar aturan mana pun. Contohnya banyak:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Kurikulum**: mata kuliah punya prasyarat; urutan linier adalah urutan mengambil semua mata kuliah.",
+      "**Proyek**: fondasi sebelum dinding, dinding sebelum pintu, tetapi pintu dan jendela boleh bersamaan.",
+      "**Basis data**: tabel yang diacu tabel lain harus dibuat lebih dulu.",
+      "**Program Pascal**: letak prosedur di teks program harus mengikuti urutan (parsial) pemanggilannya."
+     ]
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Keterurutan parsial",
+       "en": "partial order",
+       "arti": "Aturan urutan yang hanya mengikat sebagian pasangan. X < Y dibaca X sebelum Y."
+      },
+      {
+       "term": "Urutan linier",
+       "en": "total order",
+       "arti": "Urutan semua elemen dalam satu barisan yang memenuhi semua aturan."
+      },
+      {
+       "term": "DAG",
+       "en": "directed acyclic graph",
+       "arti": "Graf berarah tanpa siklus; bentuk graf dari keterurutan parsial."
+      },
+      {
+       "term": "predCount",
+       "arti": "Banyaknya predesesor sebuah elemen yang belum dikeluarkan (sama dengan nPred di bab 16)."
+      }
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 220\"><title>DAG dari tujuh pasangan X &lt; Y; panah X → Y berarti X harus sebelum Y</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"101.8301132877007\" y1=\"57.271235839037416\" x2=\"216.185330958872\" y2=\"42.976833630141\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"99.17466181674008\" y1=\"70.78574727191629\" x2=\"219.08218710901082\" y2=\"138.23373024881857\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"260.9985595167707\" y1=\"46.56204984899083\" x2=\"377.0924805271593\" y2=\"82.84140016473728\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"260.59924190651896\" y1=\"142.2752842850554\" x2=\"377.5280997383429\" y2=\"98.4269625981214\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"420.59924190651896\" y1=\"97.72471571494462\" x2=\"537.5280997383429\" y2=\"141.5730374018786\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"101.62318811255508\" y1=\"175.9456522288959\" x2=\"216.41106751357628\" y2=\"154.42292484120446\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"101.95715672662355\" y1=\"178.62767770458603\" x2=\"536.0467381164107\" y2=\"151.49707886772433\" marker-end=\"url(#pn)\"/><circle class=\"isi-kuning\" cx=\"80\" cy=\"60\" r=\"20\"/><text class=\"teks tebal\" x=\"80\" y=\"65\" text-anchor=\"middle\">P</text><circle class=\"isi-kuning\" cx=\"80\" cy=\"180\" r=\"20\"/><text class=\"teks tebal\" x=\"80\" y=\"185\" text-anchor=\"middle\">U</text><circle class=\"kotak\" cx=\"240\" cy=\"40\" r=\"20\"/><text class=\"teks tebal\" x=\"240\" y=\"45\" text-anchor=\"middle\">Q</text><circle class=\"kotak\" cx=\"240\" cy=\"150\" r=\"20\"/><text class=\"teks tebal\" x=\"240\" y=\"155\" text-anchor=\"middle\">R</text><circle class=\"kotak\" cx=\"400\" cy=\"90\" r=\"20\"/><text class=\"teks tebal\" x=\"400\" y=\"95\" text-anchor=\"middle\">S</text><circle class=\"kotak\" cx=\"560\" cy=\"150\" r=\"20\"/><text class=\"teks tebal\" x=\"560\" y=\"155\" text-anchor=\"middle\">T</text><text class=\"teks-kuning teks-kecil\" x=\"640\" y=\"50\" text-anchor=\"start\">P dan U tidak punya</text><text class=\"teks-kuning teks-kecil\" x=\"640\" y=\"68\" text-anchor=\"start\">predesesor: boleh duluan</text></svg>",
+     "caption": "Pasangan: P < Q, P < R, Q < S, R < S, S < T, U < R, U < T"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Jawabannya biasanya tidak tunggal. Untuk graf di atas, P Q U R S T dan U P R Q S T sama-sama benar. Yang penting hanya: setiap panah menunjuk ke elemen yang muncul belakangan."
+    }
+   ]
+  },
+  {
+   "judul": "Idenya: ambil elemen tanpa predesesor, hapus, ulangi",
+   "blok": [
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Pilih",
+       "x": "Ambil satu elemen X dari himpunan S yang tidak punya predesesor. Minimal ada satu; kalau tidak ada, berarti ada siklus dan proses akan berputar tanpa akhir."
+      },
+      {
+       "judul": "Hapus dan catat",
+       "x": "Hapus X dari S beserta keterhubungan dari X ke elemen lain, lalu sisipkan X di akhir list hasil."
+      },
+      {
+       "judul": "Ulangi",
+       "x": "Sisa S masih keterurutan parsial, jadi langkah 1 dan 2 diulang sampai S kosong."
+      }
+     ]
+    },
+    {
+     "t": "inti",
+     "x": "Elemen tanpa predesesor selalu aman dikeluarkan lebih dulu; menghapusnya mungkin membuat elemen lain kehilangan predesesor terakhirnya."
+    }
+   ]
+  },
+  {
+   "judul": "Solusi 1 memakai multilist dengan predCount di setiap leader",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Banyaknya elemen tidak dibatasi, jadi dipakai list berkait dengan pointer. Strukturnya multilist yang sama dengan graf di [[bab-16]]: list leader (setiap elemen berisi id, predCount, trail, next) dan list trailer (successor setiap elemen)."
+    },
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Bentuk multilist",
+       "x": "Untuk setiap pasangan X < Y yang dibaca: cari alamat X dan Y di leader, sisipkan sebagai elemen baru bila belum ada; insertFirst alamat Y ke trailer X; naikkan predCount Y."
+      },
+      {
+       "judul": "Cari predCount = 0",
+       "x": "Telusuri leader sampai ketemu elemen tanpa predesesor."
+      },
+      {
+       "judul": "Keluarkan",
+       "x": "Hapus elemen itu dari leader, kurangi predCount setiap successor-nya, lalu insertLast id-nya ke list hasil. Ulangi sampai leader kosong."
+      }
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Langkah",
+      "Dikeluarkan",
+      "predCount sesudahnya (Q R S T U)"
+     ],
+     "baris": [
+      [
+       "awal",
+       "",
+       "1 2 2 2 0 (P: 0)"
+      ],
+      [
+       "1",
+       "P",
+       "0 1 2 2 0"
+      ],
+      [
+       "2",
+       "Q",
+       "· 1 1 2 0"
+      ],
+      [
+       "3",
+       "U",
+       "· 0 1 1 ·"
+      ],
+      [
+       "4",
+       "R",
+       "· · 0 1 ·"
+      ],
+      [
+       "5",
+       "S",
+       "· · · 0 ·"
+      ],
+      [
+       "6",
+       "T",
+       "selesai"
+      ]
+     ],
+     "caption": "Jejak solusi 1 bila leader terbentuk dengan urutan P, Q, R, S, T, U dan selalu diambil leader pertama ber-predCount 0; hasil P Q U R S T"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure topoSort(input/output g: Graph, output hasil: List)\n{ g: multilist bab 16 (nPred = predCount). F.S. hasil berisi semua id\n  terurut linier dan g kosong; bila ada siklus, ditulis pesan }\nKAMUS LOKAL\n  p, prec: AdrNode; pt, q: AdrSuccNode; siklus: boolean\nALGORITMA\n  CreateList(hasil)\n  siklus ← false\n  while (g.first ≠ NIL) and (not siklus) do\n    prec ← NIL ; p ← g.first\n    while (p ≠ NIL) and then (p↑.nPred ≠ 0) do\n      prec ← p ; p ← p↑.next\n    if (p = NIL) then\n      siklus ← true\n      output(\"Ada siklus, tidak bisa diurutkan\")\n    else\n      if (prec = NIL) then g.first ← p↑.next     { lepas p dari leader }\n      else prec↑.next ← p↑.next\n      pt ← p↑.trail\n      while (pt ≠ NIL) do\n        pt↑.succ↑.nPred ← pt↑.succ↑.nPred - 1\n        q ← pt ; pt ← pt↑.next\n        deallocSuccNode(q)\n      insertLast(hasil, p↑.id)\n      deallocGraphNode(p)",
+     "caption": "Realisasi solusi 1 dengan type graf dari bab 16"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Leader harus dilepas dari list sebelum didealokasi, dan predCount successor dikurangi lewat pt↑.succ sebelum trailer-nya didealokasi. Urutan ini sama dengan deleteNode di bab 16, hanya tanpa busur masuk (karena nPred = 0, tidak ada)."
+    }
+   ]
+  },
+  {
+   "judul": "Solusi 2 memakai satu list pasangan ⟨prec, succ⟩ yang diputar",
+   "blok": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type Node: < prec: char, succ: char, next: Address >\ntype ListTopo: < first: Address, last: Address >   { first-last dengan dummy }\n\nfunction searchTopo(l: ListTopo, x: char) → < boolean, boolean >\n{ pada sisa list (tanpa elemen pertama): boolean pertama true jika x\n  muncul sebagai prec, boolean kedua true jika x muncul sebagai succ }\n\nprocedure TopoSort(input/output L1: ListTopo, output L2: List)\n{ F.S. L2 berisi elemen L1 terurut linier; L1 menjadi kosong }",
+     "caption": "Struktur dan spesifikasi; elemen ⟨1, 2⟩ berarti 1 predesesor 2"
+    },
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Ambil elemen pertama",
+       "x": "P = first(L) berisi ⟨X, Y⟩."
+      },
+      {
+       "judul": "X masih punya predesesor?",
+       "x": "Cari X sebagai succ di sisa list. Bila ada, X belum boleh keluar: delete P (tanpa dealokasi) dan insert sebagai last yang baru."
+      },
+      {
+       "judul": "X bebas",
+       "x": "insertLast X ke hasil bila belum ada. Lalu cari Y di sisa list sebagai prec atau succ. Bila masih muncul, Y dikeluarkan nanti; hapus P. Bila tidak muncul sama sekali, Y juga sudah bebas: insertLast Y, lalu hapus P."
+      },
+      {
+       "judul": "Ulangi",
+       "x": "Sampai list input kosong."
+      }
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "P",
+      "Keputusan",
+      "Hasil"
+     ],
+     "baris": [
+      [
+       "⟨P,Q⟩",
+       "P bebas; Q masih muncul",
+       "P"
+      ],
+      [
+       "⟨P,R⟩",
+       "P bebas (sudah ada); R masih muncul",
+       "P"
+      ],
+      [
+       "⟨Q,S⟩",
+       "Q bebas; S masih muncul",
+       "P Q"
+      ],
+      [
+       "⟨R,S⟩",
+       "R masih punya predesesor (U); pindah ke belakang",
+       "P Q"
+      ],
+      [
+       "⟨S,T⟩",
+       "S masih punya predesesor; pindah ke belakang",
+       "P Q"
+      ],
+      [
+       "⟨U,R⟩",
+       "U bebas; R masih muncul",
+       "P Q U"
+      ],
+      [
+       "⟨U,T⟩",
+       "U bebas (sudah ada); T masih muncul",
+       "P Q U"
+      ],
+      [
+       "⟨R,S⟩",
+       "R bebas; S masih muncul",
+       "P Q U R"
+      ],
+      [
+       "⟨S,T⟩",
+       "S bebas; T tidak muncul lagi, ikut keluar",
+       "P Q U R S T"
+      ]
+     ],
+     "caption": "Jejak solusi 2 pada tujuh pasangan contoh"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Solusi 1 (multilist)",
+      "poin": [
+       "Butuh pembentukan leader dan trailer lebih dulu",
+       "predCount membuat cek \"punya predesesor?\" langsung terbaca",
+       "Satu elemen dikeluarkan per putaran"
+      ]
+     },
+     "kanan": {
+      "judul": "Solusi 2 (list pasangan)",
+      "poin": [
+       "Cukup satu list linier biasa",
+       "Cek predesesor butuh search sisa list setiap putaran (searchTopo)",
+       "Elemen yang belum siap diputar ke belakang tanpa dealokasi"
+      ]
+     }
+    },
+    {
+     "t": "contoh",
+     "judul": "Mendeteksi siklus",
+     "soal": "Pasangan A < B, B < C, C < A ditambah D < A. Apa yang terjadi pada solusi 1?",
+     "langkah": [
+      "predCount: A = 2 (dari C dan D), B = 1, C = 1, D = 0.",
+      "Putaran 1: D dikeluarkan, predCount A turun menjadi 1.",
+      "Putaran 2: A, B, C semuanya predCount 1. Tidak ada yang 0, jadi pencarian sampai NIL dan siklus terdeteksi.",
+      "Tanpa pemeriksaan p = NIL, algoritma akan berputar terus atau mengakses NIL."
+     ],
+     "jawaban": "Hanya D yang keluar; sisanya membentuk siklus A → B → C → A"
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Topological sort: dari keterurutan parsial X < Y (sebuah DAG) ke satu urutan linier; jawabannya bisa lebih dari satu",
+  "Ide: ambil elemen tanpa predesesor, hapus beserta busur keluarnya, ulangi; bila tidak ada, ada siklus",
+  "Solusi 1: multilist leader < id, predCount, trail, next > dan trailer; keluarkan predCount = 0, kurangi predCount successor, insertLast",
+  "Solusi 2: list pasangan ⟨prec, succ⟩ first-last; elemen yang X-nya masih punya predesesor diputar ke belakang; searchTopo mengirim dua boolean"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Topological sort",
+   "belakang": "Mengubah keterurutan parsial menjadi urutan linier yang memenuhi semua aturan X sebelum Y."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "DAG",
+   "belakang": "Directed acyclic graph: graf berarah tanpa siklus."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kenapa harus selalu ada elemen tanpa predesesor?",
+   "belakang": "Kalau tidak ada, graf punya siklus dan tidak bisa diurutkan linier."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Pembentukan multilist dari X < Y",
+   "belakang": "Pastikan X dan Y ada di leader, insertFirst Y ke trailer X, predCount(Y) + 1."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Satu putaran solusi 1",
+   "belakang": "Cari leader predCount = 0, lepas, kurangi predCount successor-nya, insertLast ke hasil."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Struktur solusi 2",
+   "belakang": "List linier first-last dengan dummy berisi Node < prec, succ, next >."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Bila X pada ⟨X, Y⟩ masih punya predesesor (solusi 2)",
+   "belakang": "Delete elemen itu tanpa dealokasi dan insert sebagai last."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kapan Y ikut dikeluarkan (solusi 2)?",
+   "belakang": "Bila Y tidak muncul lagi di sisa list, baik sebagai prec maupun succ."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Nilai searchTopo(l, x)",
+   "belakang": "< x muncul sebagai prec di sisa list?, x muncul sebagai succ di sisa list? >"
+  }
+ ],
+ "soal": [
+  {
+   "id": "b18-1",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Untuk pasangan P < Q, P < R, Q < S, R < S, S < T, U < R, U < T, urutan mana yang TIDAK valid?",
+   "pilihan": [
+    "P U Q R S T",
+    "U P R Q S T",
+    "P Q R U S T",
+    "U P Q R S T"
+   ],
+   "jawaban": "P Q R U S T",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Aturan U < R dilanggar karena R muncul sebelum U. Tiga urutan lain memenuhi semua tujuh aturan."
+    }
+   ]
+  },
+  {
+   "id": "b18-2",
+   "level": 2,
+   "tipe": "tracing",
+   "soal": "Pasangan: M < N, K < M, K < L, L < N. Leader terbentuk dengan urutan kemunculan pertama (M, N, K, L). Dengan solusi 1 yang selalu mengambil leader pertama ber-predCount 0, tuliskan predCount awal dan hasil urutannya.",
+   "jawaban": "predCount awal M 1, N 2, K 0, L 1; hasil K M L N",
+   "pembahasan": [
+    {
+     "t": "list",
+     "items": [
+      "Awal: M = 1 (K), N = 2 (M, L), K = 0, L = 1 (K).",
+      "Putaran 1: hanya K yang 0 → keluarkan K; M dan L turun ke 0.",
+      "Putaran 2: leader pertama ber-0 adalah M → keluarkan M; N turun ke 1.",
+      "Putaran 3: L → keluarkan; N turun ke 0.",
+      "Putaran 4: N. Hasil K M L N."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b18-3",
+   "level": 2,
+   "tipe": "kode",
+   "soal": "Dengan type graf bab 16, tulis fungsi adaSumber(g: Graph) → boolean yang bernilai true bila ada simpul dengan nPred = 0. Jelaskan perannya dalam topological sort.",
+   "jawaban": "Search leader dengan nPred = 0; bila false padahal g tidak kosong, ada siklus",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function adaSumber(g: Graph) → boolean\nKAMUS LOKAL\n  p: AdrNode\nALGORITMA\n  p ← g.first\n  while (p ≠ NIL) and then (p↑.nPred ≠ 0) do\n    p ← p↑.next\n  → (p ≠ NIL)"
+    },
+    {
+     "t": "p",
+     "x": "Setiap putaran topological sort membutuhkan satu simpul sumber. Bila graf belum kosong tetapi adaSumber bernilai false, sisa simpul membentuk siklus."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,488 @@
+{
+ "id": "bab-16",
+ "nomor": 16,
+ "judul": "Graf",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-11",
+  "bab-15"
+ ],
+ "sumber": "Slide 2025 13_1 Graph (18 slide); slide 2026 belum tersedia",
+ "satuKalimat": "Graf adalah simpul yang dihubungkan busur tanpa aturan hierarki; di kuliah ini graf berarah direalisasikan sebagai multilist: list simpul yang masing-masing membawa list busur keluarnya.",
+ "jembatan": "Pohon di [[bab-15]] punya satu akar dan setiap simpul hanya punya satu ayah. Graf melepas aturan itu: simpul mana pun boleh terhubung ke mana pun, termasuk membentuk siklus. Representasinya dibangun dari list berkait [[bab-11]], dan multilist di sini adalah pemanasan untuk studi kasus multilist di [[bab-17]] dan topological sort di [[bab-18]]. Soal UAS tahun lalu meminta menulis ADT graf lengkap lalu merealisasikan pencarian busur dan penghapusan simpul.",
+ "bagian": [
+  {
+   "judul": "Graf adalah himpunan simpul tak kosong dan himpunan busur yang boleh kosong",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Mengikuti slide 2025",
+     "x": "Slide 2026 untuk graf belum keluar. Bab ini ditulis dari slide 2025 (Graph) dan akan diperbarui begitu slide 2026-nya tersedia. Contoh graf di sini dibuat sendiri, bukan dari slide."
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Graf",
+     "x": "Graf $G = (V, E)$ terdiri atas himpunan simpul (vertices atau nodes) V yang **tidak boleh kosong** dan himpunan busur (edges) E yang menghubungkan simpul-simpul, yang **boleh kosong**. Graf biasa digambar sebagai titik-titik (simpul) yang dihubungkan garis (busur)."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 210\"><title>Graf tak berarah dengan 5 simpul dan 5 busur yang dipakai sepanjang bab</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"90\" y1=\"50\" x2=\"90\" y2=\"170\"/><text class=\"teks-redup teks-kecil\" x=\"102.0\" y=\"102.0\" text-anchor=\"middle\">e1</text><line class=\"garis\" x1=\"90\" y1=\"50\" x2=\"230\" y2=\"110\"/><text class=\"teks-redup teks-kecil\" x=\"160.0\" y=\"72.0\" text-anchor=\"middle\">e2</text><line class=\"garis\" x1=\"90\" y1=\"170\" x2=\"230\" y2=\"110\"/><text class=\"teks-redup teks-kecil\" x=\"160.0\" y=\"132.0\" text-anchor=\"middle\">e3</text><line class=\"garis-kuning\" x1=\"230\" y1=\"110\" x2=\"380\" y2=\"110\"/><text class=\"teks-redup teks-kecil\" x=\"305.0\" y=\"102.0\" text-anchor=\"middle\">e4</text><line class=\"garis\" x1=\"380\" y1=\"110\" x2=\"520\" y2=\"110\"/><text class=\"teks-redup teks-kecil\" x=\"450.0\" y=\"102.0\" text-anchor=\"middle\">e5</text><circle class=\"kotak\" cx=\"90\" cy=\"50\" r=\"20\"/><text class=\"teks tebal\" x=\"90\" y=\"55\" text-anchor=\"middle\">1</text><circle class=\"kotak\" cx=\"90\" cy=\"170\" r=\"20\"/><text class=\"teks tebal\" x=\"90\" y=\"175\" text-anchor=\"middle\">2</text><circle class=\"isi-kuning\" cx=\"230\" cy=\"110\" r=\"20\"/><text class=\"teks tebal\" x=\"230\" y=\"115\" text-anchor=\"middle\">3</text><circle class=\"kotak\" cx=\"380\" cy=\"110\" r=\"20\"/><text class=\"teks tebal\" x=\"380\" y=\"115\" text-anchor=\"middle\">4</text><circle class=\"kotak\" cx=\"520\" cy=\"110\" r=\"20\"/><text class=\"teks tebal\" x=\"520\" y=\"115\" text-anchor=\"middle\">5</text><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"60\" text-anchor=\"start\">3 dan 4 bertetangga</text><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"84\" text-anchor=\"start\">3 incident dengan e2, e3, e4</text><text class=\"teks-kuning teks-kecil\" x=\"600\" y=\"108\" text-anchor=\"start\">derajat(3) = 3</text><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"132\" text-anchor=\"start\">derajat(5) = 1</text></svg>",
+     "caption": "Busur e4 menghubungkan simpul 3 dan 4"
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Bertetangga",
+       "en": "adjacent",
+       "arti": "Dua simpul yang dihubungkan busur. Simpul 3 dan 4 bertetangga."
+      },
+      {
+       "term": "Berhubungan",
+       "en": "incident",
+       "arti": "Sebuah simpul incident dengan semua busur yang menyentuhnya. Simpul 3 incident dengan e2, e3, e4."
+      },
+      {
+       "term": "Derajat",
+       "en": "degree",
+       "arti": "Banyaknya busur yang berhubungan dengan simpul. Derajat simpul 3 adalah 3."
+      },
+      {
+       "term": "Predecessor dan successor",
+       "arti": "Pada graf berarah, busur (a, k) berawal di a (predecessor) dan menuju k (successor)."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Graf dipakai untuk memodelkan keterhubungan antarobjek: jaringan komunikasi, organisasi data, dan alur komputasi di ilmu komputer; struktur atom dan molekul di kimia; jaringan pertemanan, pengaruh, dan kolaborasi di sosiologi; jalur migrasi dan penyebaran penyakit di biologi."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Variasi",
+      "Ciri"
+     ],
+     "baris": [
+      [
+       "Weighted graph",
+       "busur punya bobot atau nilai"
+      ],
+      [
+       "Directed graph",
+       "busur punya arah; (a, k) berawal di a menuju k (lawannya undirected)"
+      ],
+      [
+       "Simple graph",
+       "tak berarah, tanpa loop (busur yang kedua ujungnya simpul sama), paling banyak satu busur antara dua simpul"
+      ],
+      [
+       "Regular graph",
+       "semua simpul berderajat sama"
+      ],
+      [
+       "Complete graph",
+       "setiap pasang simpul dihubungkan busur"
+      ],
+      [
+       "Empty graph",
+       "tidak punya busur"
+      ]
+     ],
+     "caption": "Variasi graf"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi fungsional",
+     "x": "CreateGraph: V, E → G        { V tidak kosong, E boleh kosong }\nIsEmpty: G → boolean\nAdjacent: G, v1, v2 → boolean { v1 dan v2 bertetangga? }\nIncident: G, v, e → boolean   { v berhubungan dengan e? }\nNeighbors: G, v → list of nodes\nAddV: G, v → G\nDeleteV: G, v → G             { hapus v berikut semua busur incident v }\nAddE: G, v1, v2 → G\nDeleteE: G, v1, v2 → G",
+     "caption": "Definisi fungsional operasi graf"
+    }
+   ]
+  },
+  {
+   "judul": "Lima cara merepresentasikan graf, dengan biaya yang berbeda",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "baris": [
+      [
+       "1",
+       "0",
+       "1",
+       "1",
+       "0",
+       "0"
+      ],
+      [
+       "2",
+       "1",
+       "0",
+       "1",
+       "0",
+       "0"
+      ],
+      [
+       "3",
+       "1",
+       "1",
+       "0",
+       "1",
+       "0"
+      ],
+      [
+       "4",
+       "0",
+       "0",
+       "1",
+       "0",
+       "1"
+      ],
+      [
+       "5",
+       "0",
+       "0",
+       "0",
+       "1",
+       "0"
+      ]
+     ],
+     "caption": "Adjacency matrix: matriks n × n, Mᵢⱼ = banyak busur antara simpul i dan j; simetris untuk graf tak berarah"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Simpul",
+      "Adjacency list"
+     ],
+     "baris": [
+      [
+       "1",
+       "2 → 3"
+      ],
+      [
+       "2",
+       "1 → 3"
+      ],
+      [
+       "3",
+       "1 → 2 → 4"
+      ],
+      [
+       "4",
+       "3 → 5"
+      ],
+      [
+       "5",
+       "4"
+      ]
+     ],
+     "caption": "Adjacency list: setiap simpul berupa record yang membawa list semua tetangganya"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "",
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+     ],
+     "baris": [
+      [
+       "1",
+       "1",
+       "1",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "2",
+       "1",
+       "0",
+       "1",
+       "0",
+       "0"
+      ],
+      [
+       "3",
+       "0",
+       "1",
+       "1",
+       "1",
+       "0"
+      ],
+      [
+       "4",
+       "0",
+       "0",
+       "0",
+       "1",
+       "1"
+      ],
+      [
+       "5",
+       "0",
+       "0",
+       "0",
+       "0",
+       "1"
+      ]
+     ],
+     "caption": "Incidence matrix: baris simpul, kolom busur; Mᵢⱼ true bila simpul i berhubungan dengan busur j"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Incidence list",
+      "poin": [
+       "Simpul dan busur sama-sama record",
+       "Setiap simpul menyimpan list busur yang terhubung dengannya: 3 → e2, e3, e4"
+      ]
+     },
+     "kanan": {
+      "judul": "Edge list",
+      "poin": [
+       "Tabel pasangan simpul pembentuk setiap busur",
+       "e1 = (1, 2), e2 = (1, 3), e3 = (2, 3), e4 = (3, 4), e5 = (4, 5)"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Matriks menjawab \"apakah i dan j bertetangga?\" dalam satu akses, tetapi memakai n² sel walau busurnya sedikit. List hanya menyimpan busur yang ada, tetapi untuk tahu apakah i dan j bertetangga harus menelusuri list milik i. Pertimbangannya sama dengan tabel kontigu vs list berkait di [[bab-12]]."
+    }
+   ]
+  },
+  {
+   "judul": "Graf berarah direalisasikan sebagai multilist: leader list dan trailer list",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kuliah ini memakai variasi adjacency list dalam bentuk **multilist**. Ada dua jenis list yang saling menunjuk:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**List simpul (leader list)**: satu elemen untuk setiap simpul, berisi id, nPred (banyak busur yang masuk), trail (penunjuk ke list successor-nya), dan next. List dicatat dengan first.",
+      "**List successor (trailer list)**: milik setiap simpul; setiap elemennya menunjuk **elemen leader** simpul tujuan (succ), bukan sekadar menyimpan id-nya."
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 344\"><title>Graf berarah 1→2, 1→3, 2→4, 3→4, 5→4 sebagai multilist; →k berarti succ menunjuk elemen leader k</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"40\" y=\"30\" text-anchor=\"middle\">first</text><line class=\"garis\" x1=\"40\" y1=\"36\" x2=\"40\" y2=\"52\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"10\" y=\"54\" width=\"130\" height=\"40\" rx=\"6\"/><text class=\"teks tebal\" x=\"34\" y=\"79\" text-anchor=\"middle\">1</text><line class=\"garis\" x1=\"58\" y1=\"54\" x2=\"58\" y2=\"94\"/><text class=\"teks teks-kecil\" x=\"80\" y=\"79\" text-anchor=\"middle\">0</text><line class=\"garis\" x1=\"102\" y1=\"54\" x2=\"102\" y2=\"94\"/><circle class=\"panah\" cx=\"121\" cy=\"74\" r=\"3\"/><line class=\"garis\" x1=\"34\" y1=\"94\" x2=\"34\" y2=\"110\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"10\" y=\"112\" width=\"130\" height=\"40\" rx=\"6\"/><text class=\"teks tebal\" x=\"34\" y=\"137\" text-anchor=\"middle\">2</text><line class=\"garis\" x1=\"58\" y1=\"112\" x2=\"58\" y2=\"152\"/><text class=\"teks teks-kecil\" x=\"80\" y=\"137\" text-anchor=\"middle\">1</text><line class=\"garis\" x1=\"102\" y1=\"112\" x2=\"102\" y2=\"152\"/><circle class=\"panah\" cx=\"121\" cy=\"132\" r=\"3\"/><line class=\"garis\" x1=\"34\" y1=\"152\" x2=\"34\" y2=\"168\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"10\" y=\"170\" width=\"130\" height=\"40\" rx=\"6\"/><text class=\"teks tebal\" x=\"34\" y=\"195\" text-anchor=\"middle\">3</text><line class=\"garis\" x1=\"58\" y1=\"170\" x2=\"58\" y2=\"210\"/><text class=\"teks teks-kecil\" x=\"80\" y=\"195\" text-anchor=\"middle\">1</text><line class=\"garis\" x1=\"102\" y1=\"170\" x2=\"102\" y2=\"210\"/><circle class=\"panah\" cx=\"121\" cy=\"190\" r=\"3\"/><line class=\"garis\" x1=\"34\" y1=\"210\" x2=\"34\" y2=\"226\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"10\" y=\"228\" width=\"130\" height=\"40\" rx=\"6\"/><text class=\"teks tebal\" x=\"34\" y=\"253\" text-anchor=\"middle\">4</text><line class=\"garis\" x1=\"58\" y1=\"228\" x2=\"58\" y2=\"268\"/><text class=\"teks teks-kecil\" x=\"80\" y=\"253\" text-anchor=\"middle\">3</text><line class=\"garis\" x1=\"102\" y1=\"228\" x2=\"102\" y2=\"268\"/><circle class=\"panah\" cx=\"121\" cy=\"248\" r=\"3\"/><line class=\"garis\" x1=\"34\" y1=\"268\" x2=\"34\" y2=\"284\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"10\" y=\"286\" width=\"130\" height=\"40\" rx=\"6\"/><text class=\"teks tebal\" x=\"34\" y=\"311\" text-anchor=\"middle\">5</text><line class=\"garis\" x1=\"58\" y1=\"286\" x2=\"58\" y2=\"326\"/><text class=\"teks teks-kecil\" x=\"80\" y=\"311\" text-anchor=\"middle\">0</text><line class=\"garis\" x1=\"102\" y1=\"286\" x2=\"102\" y2=\"326\"/><circle class=\"panah\" cx=\"121\" cy=\"306\" r=\"3\"/><text class=\"teks-redup teks-kecil\" x=\"80\" y=\"46\" text-anchor=\"middle\">nPred</text><line class=\"garis\" x1=\"124\" y1=\"74\" x2=\"178\" y2=\"74\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"180\" y=\"58\" width=\"70\" height=\"32\" rx=\"5\"/><line class=\"garis\" x1=\"226\" y1=\"58\" x2=\"226\" y2=\"90\"/><text class=\"teks teks-kecil\" x=\"203\" y=\"79\" text-anchor=\"middle\">→2</text><circle class=\"panah\" cx=\"238\" cy=\"74\" r=\"3\"/><line class=\"garis\" x1=\"238\" y1=\"74\" x2=\"278\" y2=\"74\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"280\" y=\"58\" width=\"70\" height=\"32\" rx=\"5\"/><line class=\"garis\" x1=\"326\" y1=\"58\" x2=\"326\" y2=\"90\"/><text class=\"teks teks-kecil\" x=\"303\" y=\"79\" text-anchor=\"middle\">→3</text><circle class=\"panah\" cx=\"338\" cy=\"74\" r=\"3\"/><text class=\"teks-redup teks-kecil\" x=\"362\" y=\"79\" text-anchor=\"start\">NIL</text><line class=\"garis\" x1=\"124\" y1=\"132\" x2=\"178\" y2=\"132\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"180\" y=\"116\" width=\"70\" height=\"32\" rx=\"5\"/><line class=\"garis\" x1=\"226\" y1=\"116\" x2=\"226\" y2=\"148\"/><text class=\"teks teks-kecil\" x=\"203\" y=\"137\" text-anchor=\"middle\">→4</text><circle class=\"panah\" cx=\"238\" cy=\"132\" r=\"3\"/><text class=\"teks-redup teks-kecil\" x=\"262\" y=\"137\" text-anchor=\"start\">NIL</text><line class=\"garis\" x1=\"124\" y1=\"190\" x2=\"178\" y2=\"190\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"180\" y=\"174\" width=\"70\" height=\"32\" rx=\"5\"/><line class=\"garis\" x1=\"226\" y1=\"174\" x2=\"226\" y2=\"206\"/><text class=\"teks teks-kecil\" x=\"203\" y=\"195\" text-anchor=\"middle\">→4</text><circle class=\"panah\" cx=\"238\" cy=\"190\" r=\"3\"/><text class=\"teks-redup teks-kecil\" x=\"262\" y=\"195\" text-anchor=\"start\">NIL</text><line class=\"garis\" x1=\"124\" y1=\"306\" x2=\"178\" y2=\"306\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"180\" y=\"290\" width=\"70\" height=\"32\" rx=\"5\"/><line class=\"garis\" x1=\"226\" y1=\"290\" x2=\"226\" y2=\"322\"/><text class=\"teks teks-kecil\" x=\"203\" y=\"311\" text-anchor=\"middle\">→4</text><circle class=\"panah\" cx=\"238\" cy=\"306\" r=\"3\"/><text class=\"teks-redup teks-kecil\" x=\"262\" y=\"311\" text-anchor=\"start\">NIL</text><line class=\"garis\" x1=\"124\" y1=\"248\" x2=\"176\" y2=\"248\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"196\" y=\"253\" text-anchor=\"start\">NIL (tidak punya successor)</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"70\" text-anchor=\"middle\">leader list: satu elemen per simpul</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"92\" text-anchor=\"middle\">trailer list: satu elemen per busur keluar</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"114\" text-anchor=\"middle\">succ menunjuk elemen leader tujuan</text><text class=\"teks-kuning teks-kecil\" x=\"560\" y=\"240\" text-anchor=\"middle\">simpul 4 ditunjuk oleh tiga trailer:</text><text class=\"teks-kuning teks-kecil\" x=\"560\" y=\"260\" text-anchor=\"middle\">nPred(4) = 3</text></svg>",
+     "caption": "Trailer simpul 1 berisi dua elemen yang menunjuk leader 2 dan 3; simpul 4 tidak punya busur keluar"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "{ Graf berarah diimplementasi sebagai multilist }\nconstant NIL: ...\ntype AdrNode: pointer to Node\ntype AdrSuccNode: pointer to SuccNode\ntype Node: < id: integer,           { identitas simpul }\n             nPred: integer,        { banyak busur masuk }\n             trail: AdrSuccNode,    { list successor }\n             next: AdrNode >\ntype SuccNode: < succ: AdrNode,     { address simpul successor }\n                 next: AdrSuccNode >\ntype Graph: < first: AdrNode >\n\nprocedure CreateGraph(input x: integer, output g: Graph)\n{ F.S. terbentuk graf dengan satu simpul id = x }\nfunction newGraphNode(x: integer) → AdrNode\n{ p↑.id = x, p↑.nPred = 0, p↑.trail = NIL, p↑.next = NIL; NIL jika gagal }\nprocedure deallocGraphNode(input p: AdrNode)\nfunction newSuccNode(pn: AdrNode) → AdrSuccNode\n{ pt↑.succ = pn, pt↑.next = NIL; NIL jika gagal }\nprocedure deallocSuccNode(input p: AdrSuccNode)",
+     "caption": "Type, konstruktor, dan manajemen memori untuk dua jenis node"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Ada **dua** pasang alokasi/dealokasi karena ada dua type node. Node leader dikembalikan dengan deallocGraphNode, node trailer dengan deallocSuccNode. Menghapus simpul tanpa mendealokasi trailer-nya membuat memori bocor."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function searchNode(g: Graph, x: integer) → AdrNode\n{ address simpul id = x, NIL jika belum ada }\nfunction searchEdge(g: Graph, prec: integer, succ: integer) → AdrSuccNode\n{ address trailer yang menyimpan busur <prec, succ>, NIL jika belum ada }\nprocedure insertNode(input/output g: Graph, input x: integer, output pn: AdrNode)\n{ I.S. x belum ada pada g. F.S. jika alokasi berhasil, x menjadi elemen\n  terakhir g dan pn address-nya; jika gagal g tetap dan pn = NIL }\nprocedure insertEdge(input/output g: Graph, input prec, succ: integer)\n{ F.S. jika busur belum ada, tambahkan; simpul prec/succ yang belum ada\n  ditambahkan dulu; jika busur sudah ada, g tetap }\nprocedure deleteNode(input/output g: Graph, input x: integer)\n{ I.S. x ada pada g, banyak simpul > 1\n  F.S. simpul x dan semua busur yang terhubung ke x dihapus }",
+     "caption": "Spesifikasi primitif yang harus direalisasikan"
+    }
+   ]
+  },
+  {
+   "judul": "Merealisasikan primitif graf: cari dulu, lalu sambung atau putus",
+   "blok": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function searchNode(g: Graph, x: integer) → AdrNode\nKAMUS LOKAL\n  p: AdrNode\nALGORITMA\n  p ← g.first\n  while (p ≠ NIL) and then (p↑.id ≠ x) do\n    p ← p↑.next\n  → p\n\nfunction searchEdge(g: Graph, prec: integer, succ: integer) → AdrSuccNode\nKAMUS LOKAL\n  pn: AdrNode; pt: AdrSuccNode\nALGORITMA\n  pn ← searchNode(g, prec)\n  if (pn = NIL) then\n    → NIL\n  else\n    pt ← pn↑.trail\n    while (pt ≠ NIL) and then (pt↑.succ↑.id ≠ succ) do\n      pt ← pt↑.next\n    → pt",
+     "caption": "searchEdge mencari leader prec, lalu menelusuri trailer-nya; id tujuan dibaca lewat pt↑.succ↑.id"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure insertNode(input/output g: Graph, input x: integer, output pn: AdrNode)\nKAMUS LOKAL\n  p: AdrNode\nALGORITMA\n  pn ← newGraphNode(x)\n  if (pn ≠ NIL) then\n    if (g.first = NIL) then\n      g.first ← pn\n    else\n      p ← g.first\n      while (p↑.next ≠ NIL) do\n        p ← p↑.next\n      p↑.next ← pn                 { x menjadi elemen terakhir }\n\nprocedure insertEdge(input/output g: Graph, input prec, succ: integer)\nKAMUS LOKAL\n  pp, ps: AdrNode; pt: AdrSuccNode\nALGORITMA\n  if (searchEdge(g, prec, succ) = NIL) then\n    pp ← searchNode(g, prec)\n    if (pp = NIL) then insertNode(g, prec, pp)\n    ps ← searchNode(g, succ)\n    if (ps = NIL) then insertNode(g, succ, ps)\n    if (pp ≠ NIL) and (ps ≠ NIL) then\n      pt ← newSuccNode(ps)\n      if (pt ≠ NIL) then\n        pt↑.next ← pp↑.trail       { insertFirst pada trailer prec }\n        pp↑.trail ← pt\n        ps↑.nPred ← ps↑.nPred + 1  { satu busur masuk ke succ }",
+     "caption": "insertEdge memakai searchEdge, searchNode, dan insertNode; jangan lupa nPred"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Slide juga menyebut leader list terurut membesar menurut id, sementara spesifikasi insertNode menaruh x di akhir. Kalau soal meminta urutan id, ganti bagian `else` insertNode dengan sisip terurut seperti sortedInsert di [[bab-11]]. Ikuti spesifikasi yang diberikan soal."
+    },
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Cari leader x",
+       "x": "pn ← searchNode(g, x). Prekondisi menjamin x ada."
+      },
+      {
+       "judul": "Putus busur yang masuk ke x",
+       "x": "Telusuri setiap leader p ≠ pn. Di trailer p, cari elemen dengan succ = pn; bila ada, lepaskan dari trailer (perlu prec, seperti deleteP) dan deallocSuccNode."
+      },
+      {
+       "judul": "Putus busur yang keluar dari x",
+       "x": "Untuk setiap elemen pt di pn↑.trail: kurangi pt↑.succ↑.nPred, lalu deallocSuccNode(pt)."
+      },
+      {
+       "judul": "Lepas leader x",
+       "x": "Hapus pn dari leader list (kasus pn = g.first atau cari predesesornya), lalu deallocGraphNode(pn)."
+      }
+     ]
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure deleteNode(input/output g: Graph, input x: integer)\nKAMUS LOKAL\n  pn, p, precN: AdrNode\n  pt, precT, q: AdrSuccNode\nALGORITMA\n  pn ← searchNode(g, x)\n  { 1. busur masuk ke x }\n  p ← g.first\n  while (p ≠ NIL) do\n    if (p ≠ pn) then\n      precT ← NIL ; pt ← p↑.trail\n      while (pt ≠ NIL) and then (pt↑.succ ≠ pn) do\n        precT ← pt ; pt ← pt↑.next\n      if (pt ≠ NIL) then\n        if (precT = NIL) then p↑.trail ← pt↑.next\n        else precT↑.next ← pt↑.next\n        deallocSuccNode(pt)\n    p ← p↑.next\n  { 2. busur keluar dari x }\n  pt ← pn↑.trail\n  while (pt ≠ NIL) do\n    pt↑.succ↑.nPred ← pt↑.succ↑.nPred - 1\n    q ← pt ; pt ← pt↑.next\n    deallocSuccNode(q)\n  { 3. lepas leader x }\n  if (pn = g.first) then\n    g.first ← pn↑.next\n  else\n    precN ← g.first\n    while (precN↑.next ≠ pn) do\n      precN ← precN↑.next\n    precN↑.next ← pn↑.next\n  deallocGraphNode(pn)",
+     "caption": "Setiap leader paling banyak punya satu busur ke x, karena insertEdge menolak busur kembar"
+    },
+    {
+     "t": "contoh",
+     "judul": "Menghapus simpul 4 dari graf multilist di atas",
+     "soal": "Pada graf 1→2, 1→3, 2→4, 3→4, 5→4, jalankan deleteNode(g, 4). Busur dan nPred apa yang tersisa?",
+     "langkah": [
+      "Busur masuk ke 4 berasal dari 2, 3, dan 5. Elemen trailer itu dilepas dan didealokasi; trailer 2, 3, 5 menjadi kosong.",
+      "Simpul 4 tidak punya busur keluar, jadi tidak ada nPred lain yang berkurang.",
+      "Leader 4 dilepas dari antara 3 dan 5, lalu didealokasi.",
+      "Sisa busur: 1→2 dan 1→3. nPred: 1 = 0, 2 = 1, 3 = 1, 5 = 0."
+     ],
+     "jawaban": "Tersisa 1→2 dan 1→3; nPred 0, 1, 1, 0 untuk simpul 1, 2, 3, 5"
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Graf G = (V, E): V tidak kosong, E boleh kosong; istilah bertetangga, incident, derajat",
+  "Variasi: weighted, directed, simple, regular, complete, empty",
+  "Representasi: adjacency matrix, adjacency list, incidence matrix, incidence list, edge list",
+  "Multilist graf berarah: leader < id, nPred, trail, next > dan trailer < succ, next >; Graph < first >",
+  "insertEdge menambah simpul yang belum ada, menyisip trailer, dan menaikkan nPred succ",
+  "deleteNode memutus busur masuk dan keluar (dengan nPred dan dealokasi), lalu melepas leader"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Graf",
+   "belakang": "G = (V, E): himpunan simpul tidak kosong dan himpunan busur yang boleh kosong."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Adjacent vs incident",
+   "belakang": "Adjacent: dua simpul dihubungkan busur. Incident: simpul dengan busur yang menyentuhnya."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Simple graph",
+   "belakang": "Tak berarah, tanpa loop, paling banyak satu busur antara dua simpul."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Complete graph vs empty graph",
+   "belakang": "Complete: setiap pasang simpul terhubung. Empty: tidak punya busur."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Adjacency matrix",
+   "belakang": "Matriks n × n, Mᵢⱼ = banyak busur antara i dan j."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Incidence matrix",
+   "belakang": "Baris simpul, kolom busur; true bila simpul berhubungan dengan busur."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Isi elemen leader list",
+   "belakang": "id, nPred (banyak busur masuk), trail (list successor), next."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Isi elemen trailer list",
+   "belakang": "succ (address leader tujuan) dan next."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Membaca id tujuan dari trailer pt",
+   "belakang": "pt↑.succ↑.id"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Yang dilakukan insertEdge(g, a, b)",
+   "belakang": "Bila busur belum ada: pastikan simpul a dan b ada, sisipkan trailer menuju b di trail a, nPred(b) + 1."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga tahap deleteNode",
+   "belakang": "Hapus busur masuk ke x, hapus busur keluar dari x (kurangi nPred tujuan), lepas dan dealokasi leader x."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b16-1",
+   "level": 1,
+   "tipe": "isian",
+   "soal": "Untuk graf tak berarah dengan busur (1,2), (1,3), (2,3), (3,4), (4,5), berapa jumlah semua derajat simpul, dan apa hubungannya dengan banyak busur?",
+   "jawaban": "10, yaitu dua kali banyak busur",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Derajat: 2, 2, 3, 2, 1, totalnya 10. Setiap busur menyumbang 1 ke derajat kedua ujungnya, jadi jumlah derajat selalu dua kali banyak busur (5)."
+    }
+   ]
+  },
+  {
+   "id": "b16-2",
+   "level": 2,
+   "tipe": "kode",
+   "soal": "Dengan type multilist di bab ini, tulis fungsi nbSucc(g: Graph, x: integer) → integer yang menghitung banyak busur keluar dari simpul x (0 bila x tidak ada).",
+   "jawaban": "searchNode, lalu hitung panjang trailer",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function nbSucc(g: Graph, x: integer) → integer\nKAMUS LOKAL\n  pn: AdrNode; pt: AdrSuccNode; n: integer\nALGORITMA\n  n ← 0\n  pn ← searchNode(g, x)\n  if (pn ≠ NIL) then\n    pt ← pn↑.trail\n    while (pt ≠ NIL) do\n      n ← n + 1\n      pt ← pt↑.next\n  → n"
+    },
+    {
+     "t": "p",
+     "x": "Banyak busur masuk sudah tersimpan di nPred, tetapi busur keluar harus dihitung dari panjang trailer."
+    }
+   ]
+  },
+  {
+   "id": "b16-3",
+   "level": 2,
+   "tipe": "kode",
+   "soal": "Tulis prosedur deleteEdge(input/output g: Graph, input prec, succ: integer) yang menghapus busur <prec, succ> bila ada, termasuk memperbarui nPred dan dealokasi.",
+   "petunjuk": "Seperti searchEdge, tetapi simpan predesesor elemen trailer.",
+   "jawaban": "Cari leader prec, telusuri trailer dengan precT, lepas elemen, nPred succ − 1, deallocSuccNode",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure deleteEdge(input/output g: Graph, input prec, succ: integer)\nKAMUS LOKAL\n  pp: AdrNode; pt, precT: AdrSuccNode\nALGORITMA\n  pp ← searchNode(g, prec)\n  if (pp ≠ NIL) then\n    precT ← NIL ; pt ← pp↑.trail\n    while (pt ≠ NIL) and then (pt↑.succ↑.id ≠ succ) do\n      precT ← pt ; pt ← pt↑.next\n    if (pt ≠ NIL) then\n      if (precT = NIL) then pp↑.trail ← pt↑.next\n      else precT↑.next ← pt↑.next\n      pt↑.succ↑.nPred ← pt↑.succ↑.nPred - 1\n      deallocSuccNode(pt)"
+    },
+    {
+     "t": "p",
+     "x": "nPred harus dikurangi sebelum dealokasi, karena sesudah deallocSuccNode(pt), pt↑.succ tidak boleh dibaca lagi."
+    }
+   ]
+  }
+ ]
+}
