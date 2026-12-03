@@ -60,7 +60,7 @@ export function Cari({ index }: { index: Entry[] }) {
   }, [q, index]);
   return (
     <div>
-      <input className="search" type="search" placeholder="Cari bab, topik, atau istilah di semua matkul…" aria-label="Cari" value={q} onChange={(e) => setQ(e.target.value)} />
+      <input className="search" type="search" placeholder="Cari bab, topik, atau istilah" aria-label="Cari" value={q} onChange={(e) => setQ(e.target.value)} />
       {q.trim().length >= 2 &&
         (res.length ? (
           <ul className="res">
@@ -72,7 +72,7 @@ export function Cari({ index }: { index: Entry[] }) {
                   {r.x ? (
                     <>
                       <br />
-                      <em>{r.x}</em>
+                      <i>{r.x}</i>
                     </>
                   ) : null}
                 </a>
@@ -80,7 +80,7 @@ export function Cari({ index }: { index: Entry[] }) {
             ))}
           </ul>
         ) : (
-          <div className="empty">Tidak ada yang cocok dengan “{q}”.</div>
+          <div className="empty">Tidak ada yang cocok dengan “{q}”</div>
         ))}
     </div>
   );

@@ -30,3 +30,7 @@ npm run build        # hasil statis di out/
 ```
 
 Setiap push ke `main` di-deploy otomatis oleh Vercel. GitHub Actions menjalankan validasi dan build di setiap push.
+
+## Kredit
+
+Arah visual dan aturan UI situs ini diadaptasi dari [unslop](https://github.com/heydamir/unslop) karya Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), berlisensi CC BY 4.0.

@@ -12,3 +12,8 @@ Public study site (Next.js static export on Vercel) built from JSON content writ
 - `bash scripts/validate-all.sh` must report 0 errors, and `npm run build` must pass.
 - Commit messages: short, Indonesian or English, no Co-Authored-By or Claude-Session lines.
 - Content updates go to a branch (`konten/<kode>-<ringkas>`) so Vercel builds a preview; merge to `main` only after the user approves. Changes to the site code follow the same flow unless the user says otherwise.
+
+## UI
+- The visual direction is written at the top of `app/globals.css` (adapted from unslop by Damir Sokolovsky, @heydamir, CC BY 4.0; keep the credit). Warm dark neutral ramp, one accent (highlighter yellow `--acc`), semantic `--pos`/`--neg` only for meaning.
+- Chrome stays quiet: hairline borders, weights 400–600, sentence case, spacing on a 4px grid, one easing curve (`--ease`), line icons at stroke 1.5. Rich color belongs only in diagrams and the chapter map.
+- No gradients between hues, glows, emoji, uppercase tracked labels, italic emphasis, or trailing periods on headings and labels.

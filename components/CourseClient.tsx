@@ -46,7 +46,9 @@ export default function CourseClient({ prefix, babIds, ujianIds }: { prefix: str
         $$(`[data-id="${id}"]`).forEach((e) => e.classList.toggle("ok", ok));
         $$(`[data-paham="${id}"]`).forEach((b) => {
           b.classList.toggle("done", ok);
-          b.textContent = ok ? "Sudah paham ✓" : "Tandai sudah paham";
+          b.innerHTML = ok
+            ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sudah dipahami'
+            : "Tandai sudah dipahami";
         });
       }
       const pr = document.getElementById("prog");
