@@ -57,6 +57,9 @@ def text(where, s, r):
     t2 = re.sub(r"\$\$[\s\S]+?\$\$", "", t)
     for m in re.finditer(r"\$([^$\n]+?)\$", t2):
         r.tex.append((where, m.group(1), False))
+    plain = re.sub(r"\$([^$\n]+?)\$", "", t2)
+    if re.search(r"(?<![=<>!])!(?!=)", plain):
+        r.w(where, "ada tanda seru; tulis sebagai pernyataan biasa")
     if re.sub(r"\$([^$\n]+?)\$", "", t2).count("$"):
         r.w(where, "ada tanda $ tanpa pasangan (tulis \\\\$ untuk dolar biasa)")
     if re.search(r"<(script|iframe|img|div|span|br|b|i)\b", s, re.I):
@@ -277,6 +280,8 @@ def validate(d, use_katex=False, quiet=False):
         for i, s in enumerate(b.get("bagian") or []):
             if not s.get("judul"):
                 r.e(f"{w}.bagian[{i}]", "judul kosong")
+            elif str(s["judul"]).rstrip().endswith("."):
+                r.w(f"{w}.bagian[{i}]", "judul bagian diakhiri titik")
             blocks(f"{w}.bagian[{i}]", s.get("blok") or [], r)
             for x in s.get("blok") or []:
                 n_dg += x.get("t") == "diagram"

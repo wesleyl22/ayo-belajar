@@ -1,5 +1,5 @@
 import { JENIS_LABEL } from "./content";
-import { eachBlock, esc, icon, levels, LVL, makeRenderer, menit } from "./render";
+import { ARROW_L, ARROW_R, eachBlock, esc, icon, levels, LVL, makeRenderer, menit } from "./render";
 import type { Bab, Course } from "./types";
 
 const NAVI: Record<string, string> = {
@@ -27,7 +27,7 @@ export function fmtD(s: string) {
 
 export function nav(c: Course, active: string) {
   const href = (v: string) => (v === "peta" ? `${c.base}/` : `${c.base}/${v}/`);
-  return `<a class="back" href="/">← Semua matkul</a>
+  return `<a class="back" href="/">${icon(ARROW_L, 16)}Semua matkul</a>
 <a class="brand" href="${c.base}/"><span>${esc(c.k.kode)}</span><b>${esc(c.k.nama)}</b></a>
 <div class="nv-main">${Object.keys(NAVL)
     .map((v) => `<a href="${href(v)}"${v === active ? ' class="on" aria-current="page"' : ""}>${icon(NAVI[v])}<span>${NAVL[v]}</span></a>`)
@@ -75,7 +75,7 @@ ${(k.gambaranBesar || []).length ? `<h2>Gambaran besar</h2><div class="wrap">${r
       ? `<div class="grid">${c.bab
           .map(
             (b) =>
-              `<a class="card fd" data-id="${esc(b.id)}"${du(b.ujian)} href="${r.url(b.id)}"><span class="eyebrow">Bab ${esc(b.nomor)}<span class="okt"> · sudah paham</span></span><span class="t">${esc(b.judul)}</span>${
+              `<a class="card fd" data-id="${esc(b.id)}"${du(b.ujian)} href="${r.url(b.id)}"><span class="eyebrow">Bab ${esc(b.nomor)}<span class="okt"> · sudah dipahami</span></span><span class="t">${esc(b.judul)}</span>${
                 b.satuKalimat ? `<p>${r.md(b.satuKalimat)}</p>` : ""
               }<span class="meta"><span>${(b.ujian || []).map((u) => esc(ujianNama(c, u))).join(", ")}</span><span>±${menit(b)} menit</span></span></a>`,
           )
@@ -132,10 +132,12 @@ ${(b.bagian || []).length > 1 ? `<div class="toc">${b.bagian.map((s, j) => `<but
 ${(b.bagian || []).map((s, j) => `<section class="sec" id="s${j}"><h2>${r.md(s.judul)}</h2>${r.blocks(s.blok)}</section>`).join("")}
 ${(b.ringkasan || []).length ? `<div class="rk"><h3>Ringkasan bab ${esc(b.nomor)}</h3><ul>${b.ringkasan.map((x) => `<li>${r.md(x)}</li>`).join("")}</ul></div>` : ""}
 ${qs.length ? `<h2>Latihan cepat bab ini</h2>${qs.map((q, j) => r.soalCard({ ...q, bab: b.id }, j + 1, [])).join("")}` : ""}
-<div class="babend"><button type="button" class="btn" data-paham="${esc(b.id)}">Tandai sudah paham</button>
+<div class="babend"><button type="button" class="btn" data-paham="${esc(b.id)}">Tandai sudah dipahami</button>
 ${(b.flashcard || []).length ? `<a class="btn" href="${c.base}/flashcard/?bab=${esc(b.id)}">${b.flashcard!.length} flashcard bab ini</a>` : ""}</div>
-<div class="babend">${prev ? `<a class="btn" href="${r.url(prev.id)}">← Bab ${esc(prev.nomor)}</a>` : "<span></span>"}${
-    next ? `<a class="btn pri" href="${r.url(next.id)}">Bab ${esc(next.nomor)}: ${esc(next.judul)} →</a>` : `<a class="btn pri" href="${c.base}/latihan/">Ke latihan soal →</a>`
+<div class="babend">${prev ? `<a class="btn" href="${r.url(prev.id)}">${icon(ARROW_L, 16)}Bab ${esc(prev.nomor)}</a>` : "<span></span>"}${
+    next
+      ? `<a class="btn pri" href="${r.url(next.id)}">Bab ${esc(next.nomor)}: ${esc(next.judul)}${icon(ARROW_R, 16)}</a>`
+      : `<a class="btn pri" href="${c.base}/latihan/">Latihan soal${icon(ARROW_R, 16)}</a>`
   }</div>
 </article>`;
 }
@@ -208,7 +210,7 @@ ${p.strategi ? r.mob(p.strategi) : ""}
         .join("")}</ul></div></li>`;
     })
     .join("")}</ol>
-<p class="src">Contoh rencana. Sesuaikan dengan jadwalmu sendiri, dan centang tugas yang sudah selesai.</p></div>`;
+<p class="src">Contoh rencana. Sesuaikan dengan jadwalmu sendiri dan centang tugas yang sudah selesai.</p></div>`;
 }
 
 export function glosarium(c: Course) {
@@ -241,4 +243,29 @@ export function searchIndex(cs: Course[]) {
   }
   const plain = (s: string) => s.replace(/\$[^$]*\$/g, "").replace(/[*=`[\]]/g, "").slice(0, 160);
   return out.map((o) => ({ ...o, t: plain(o.t), x: plain(o.x) }));
+}
+
+export function cuplikan(cs: Course[]) {
+  for (const c of [...cs].reverse()) {
+    const r = makeRenderer(c);
+    for (const b of c.bab) {
+      let inti: any = null;
+      let rumus: any = null;
+      for (const s of b.bagian || [])
+        eachBlock(s.blok, (x) => {
+          if (x.t === "inti" && !inti) inti = x;
+          if (x.t === "rumus" && !rumus && String(x.tex || "").length < 90) rumus = x;
+        });
+      if (inti && rumus)
+        return {
+          href: r.url(b.id),
+          html: `<span class="eyebrow"><span>${esc(c.k.kode)} · Bab ${esc(b.nomor)}</span><span>±${menit(b)} menit</span></span><h3>${esc(b.judul)}</h3>${r.blocks([inti, { ...rumus, kapan: undefined, catatan: undefined, simbol: (rumus.simbol || []).slice(0, 3) }])}`,
+        };
+    }
+  }
+  const c = cs[cs.length - 1];
+  if (!c || !c.bab.length) return null;
+  const b = c.bab[0];
+  const r = makeRenderer(c);
+  return { href: r.url(b.id), html: `<span class="eyebrow"><span>${esc(c.k.kode)} · Bab ${esc(b.nomor)}</span></span><h3>${esc(b.judul)}</h3><p class="lead">${r.md(b.satuKalimat)}</p>` };
 }

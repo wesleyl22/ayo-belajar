@@ -27,8 +27,11 @@ const TIPE: Record<string, string> = {
   pg: "Pilihan ganda", uraian: "Uraian", isian: "Isian singkat", hitungan: "Hitungan", kode: "Menulis kode",
   bukti: "Pembuktian", "benar-salah": "Benar/salah", tracing: "Tracing",
 };
+export const ARROW_L = '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>';
+export const ARROW_R = '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>';
+export const CHECK = '<path d="M20 6 9 17l-5-5"/>';
 export const icon = (p: string, w = 18) =>
-  `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 
 export function math(tex: string, display: boolean) {
   const html = katex.renderToString(String(tex), { displayMode: display, throwOnError: false, strict: false });
@@ -98,7 +101,7 @@ export function makeRenderer(c: Course) {
     },
     inti: (b) => `<p class="inti"><span>${md(b.x)}</span></p>`,
     rumus: (b) =>
-      `<div class="rm"><div class="rm-h"><span class="rm-tag">RUMUS</span>${b.nama ? `<b>${md(b.nama)}</b>` : ""}</div><div class="rm-f">${math(b.tex || "", true)}</div>${
+      `<div class="rm"><div class="rm-h"><span class="rm-tag">Rumus</span>${b.nama ? `<b>${md(b.nama)}</b>` : ""}</div><div class="rm-f">${math(b.tex || "", true)}</div>${
         (b.simbol || []).length ? `<dl class="rm-s">${b.simbol.map((s: string[]) => `<dt>${math(s[0], false)}</dt><dd>${md(s[1])}</dd>`).join("")}</dl>` : ""
       }${b.kapan ? `<p class="rm-k"><span>Kapan dipakai</span>${md(b.kapan)}</p>` : ""}${b.catatan ? `<p class="rm-n">${md(b.catatan)}</p>` : ""}</div>`,
     istilah: (b) =>
@@ -123,7 +126,7 @@ export function makeRenderer(c: Course) {
     banding: (b) => {
       const side = (s: any) =>
         `<div class="bd-c"><h4>${md(s && s.judul)}</h4>${s && s.blok ? blocks(s.blok) : `<ul>${((s && s.poin) || []).map((p: string) => `<li>${md(p)}</li>`).join("")}</ul>`}</div>`;
-      return `<div class="bd">${side(b.kiri)}<div class="bd-vs">VS</div>${side(b.kanan)}</div>`;
+      return `<div class="bd">${side(b.kiri)}<div class="bd-vs">vs</div>${side(b.kanan)}</div>`;
     },
     langkah: (b) => `<ol class="lk">${(b.items || []).map((i: any) => `<li><b>${md(i.judul)}</b>${i.x ? `<div>${md(i.x)}</div>` : ""}</li>`).join("")}</ol>`,
   };
@@ -137,7 +140,7 @@ export function makeRenderer(c: Course) {
 
   function soalCard(q: Soal, n: number, ujian: string[]) {
     const bab = q.bab ? babById(q.bab) : undefined;
-    return `<article class="sq fx"${ujian.length ? ` data-u="${esc(ujian.join(" "))}"` : ""} data-bab="${esc(q.bab || "")}" data-lvl="${esc(q.level)}"><header class="sq-h"><span class="sq-n">${n}</span>${
+    return `<article class="sq fx"${ujian.length ? ` data-u="${esc(ujian.join(" "))}"` : ""} data-bab="${esc(q.bab || "")}" data-lvl="${esc(q.level)}"><header class="sq-h"><span class="sq-n">${String(n).padStart(2, "0")}</span>${
       q.level ? `<span class="tag lvl-${+q.level}">${LVL[q.level] || esc(q.level)}</span>` : ""
     }${q.tipe ? `<span class="tag">${esc(TIPE[q.tipe] || q.tipe)}</span>` : ""}${bab ? `<a class="tag" href="${url(bab.id)}">Bab ${esc(bab.nomor)}</a>` : ""}${
       q.poin ? `<span class="tag">${esc(q.poin)} poin</span>` : ""

@@ -2,7 +2,7 @@ import { Cari, JenisFilter, UjianTerdekat } from "@/components/HomeClient";
 import { Footer } from "@/components/Shell";
 import { allCourses, JENIS_LABEL, semesters } from "@/lib/content";
 import type { Course } from "@/lib/types";
-import { searchIndex } from "@/lib/views";
+import { cuplikan, searchIndex } from "@/lib/views";
 
 const nq = (c: Course) => c.paket.reduce((n, p) => n + p.soal.length, 0) + c.bab.reduce((n, b) => n + (b.soal || []).length, 0);
 
@@ -16,13 +16,13 @@ export default function Home() {
   );
   const jenis = Object.entries(JENIS_LABEL).filter(([id]) => cs.some((c) => c.k.jenis === id));
   const nb = cs.reduce((n, c) => n + c.bab.length, 0);
-  const latest = cs[cs.length - 1];
+  const pv = cuplikan(cs);
 
   return (
     <div className="home">
       <header className="top">
         <a className="logo" href="/">
-          <i>AB</i>Ayo Belajar
+          Ayo <span>Belajar</span>
         </a>
         <span className="src">
           {cs.length} matkul · {nb} bab
@@ -31,21 +31,10 @@ export default function Home() {
 
       <section className="intro">
         <div>
-          <h1>Belajar dari nol, satu bab satu waktu.</h1>
-          <p>
-            Catatan mata kuliah Teknik Informatika ITB yang menjelaskan dari dasar: peta materi, penjelasan per bab dengan diagram, rumus yang
-            diterangkan simbolnya, latihan soal berpola ujian lama, dan flashcard.
-          </p>
+          <h1>Catatan kuliah Informatika ITB yang dijelaskan dari nol</h1>
+          <p>Setiap bab dimulai dari intuisi, lalu istilah, rumus beserta arti simbolnya, contoh soal langkah demi langkah, dan latihan berpola ujian lama</p>
         </div>
-        <div className="stack3" aria-hidden="true">
-          <div className="sc" />
-          <div className="sc" />
-          <div className="sc">
-            <small>{latest ? latest.k.kode : "IF"}</small>
-            <b>{latest ? latest.k.nama : "Mata kuliah"}</b>
-            <span>{latest ? `${latest.bab.length} bab · peta materi · latihan · flashcard` : "Segera hadir"}</span>
-          </div>
-        </div>
+        {pv ? <a className="pv" href={pv.href} aria-label="Buka bab ini" dangerouslySetInnerHTML={{ __html: pv.html }} /> : null}
       </section>
 
       <Cari index={searchIndex(cs)} />

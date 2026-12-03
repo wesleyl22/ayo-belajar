@@ -2,6 +2,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { store } from "./CourseClient";
 
+const Arrow = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+
 type Card = { id: string; bab: string; nomor: number; u: string[]; jenis: string; depan: string; belakang: string };
 
 export default function Flashcards({ cards, prefix, babs }: { cards: Card[]; prefix: string; babs: { id: string; nomor: number; judul: string }[] }) {
@@ -150,13 +156,13 @@ export default function Flashcards({ cards, prefix, babs }: { cards: Card[]; pre
           </div>
           <div className="fc-ctl">
             <button type="button" className="btn" aria-label="Kartu sebelumnya" onClick={() => go(idx - 1)}>
-              ←
+              <Arrow d="m12 19-7-7 7-7M19 12H5" />
             </button>
             <span className="ct">
               {Math.min(idx + 1, list.length)} / {list.length}
             </span>
             <button type="button" className="btn" aria-label="Kartu berikutnya" onClick={() => go(idx + 1)}>
-              →
+              <Arrow d="M5 12h14m-7-7 7 7-7 7" />
             </button>
           </div>
           <div className="fc-ctl" style={{ marginTop: 12 }}>
