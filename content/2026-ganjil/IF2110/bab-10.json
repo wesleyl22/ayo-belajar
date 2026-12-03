@@ -1,0 +1,410 @@
+{
+ "id": "bab-10",
+ "nomor": 10,
+ "judul": "Mesin abstrak dan kontrak",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-09"
+ ],
+ "sumber": "Slide 2026 09x02 Mesin Abstrak dan Kontrak (17 slide); pelengkap: slide 2025 10_1 dan 10_2",
+ "satuKalimat": "Mesin abstrak adalah sesuatu yang kita anggap ada dan bisa melakukan sekumpulan aksi primitif; kita memakainya hanya lewat kontraknya (state yang boleh dibaca, aksi yang boleh dipanggil, I.S. dan F.S.), tanpa peduli bagaimana ia dibuat.",
+ "jembatan": "Di [[bab-09]] kamu menulis prosedur dengan spesifikasi I.S. dan F.S. Bab ini memakai spesifikasi itu sebagai **kontrak** antara dua pihak: yang memakai sebuah modul dan yang membuatnya. Contoh utamanya mesin karakter, alat untuk membaca teks satu huruf demi satu huruf. Mesin ini akan dipakai lagi untuk membangun mesin kata di [[bab-14]], dan cara berpikir \"pakai lewat kontrak\" adalah inti ADT List di [[bab-11]].",
+ "bagian": [
+  {
+   "judul": "Kontrak memberi tahu cara memakai tanpa membuka isinya",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kamu sudah memakai qsort di bab sebelumnya tanpa pernah melihat isinya. Yang kamu baca hanya **deklarasinya**: nama, type parameter, dan apa yang dilakukannya (mengurutkan n elemen). Algoritma di dalamnya dan variabel yang dipakainya tidak perlu kamu ketahui."
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "void qsort(void *base, size_t n, size_t size,\n           int (*cmp)(const void *, const void *));",
+     "caption": "Deklarasi qsort sudah cukup untuk memakainya"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Yang dibaca pemakai",
+      "poin": [
+       "nama dan type parameter",
+       "apa yang dilakukannya: mengurutkan n elemen"
+      ]
+     },
+     "kanan": {
+      "judul": "Yang tidak dibaca pemakai",
+      "poin": [
+       "algoritma yang digunakan",
+       "variabel di dalamnya"
+      ]
+     }
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Mesin",
+       "arti": "Mekanisme yang terdefinisi dan mampu mengeksekusi aksi-aksi primitif yang terdefinisi untuknya."
+      },
+      {
+       "term": "Mesin abstrak",
+       "en": "abstract machine",
+       "arti": "Mesin yang dianggap ada dan diasumsikan mampu melakukan mekanisme yang didefinisikan untuknya. Ia memodelkan suatu semesta tertentu."
+      },
+      {
+       "term": "State",
+       "arti": "Sekumpulan keadaan yang mungkin dimiliki mesin."
+      },
+      {
+       "term": "Aksi primitif",
+       "arti": "Aksi dasar yang diasumsikan dimengerti dan bisa dieksekusi mesin itu."
+      },
+      {
+       "term": "Kontrak",
+       "en": "interface, contract",
+       "arti": "Kesepakatan antara pemakai dan pembuat: state apa yang boleh dibaca, aksi apa yang boleh dipanggil, I.S. sebelum dan F.S. sesudahnya."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Mesin abstrak",
+     "x": "Mesin abstrak didefinisikan oleh dua hal: **state** (sekumpulan keadaan yang mungkin) dan **aksi primitif** (sekumpulan aksi yang dapat dieksekusinya). Contohnya mesin gambar, mesin integer, mesin rekam, dan mesin karakter."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Mesin minuman otomatis. State-nya: saldo dan stok. Aksi primitifnya: masukkan koin, tekan tombol. Kamu tidak perlu tahu cara kerja pendinginnya untuk membeli minuman; cukup patuhi aturan di stikernya (kontrak)."
+    }
+   ]
+  },
+  {
+   "judul": "Mesin karakter membaca pita satu karakter setiap kali adv",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Mesin karakter adalah mesin abstrak untuk membaca teks. Bayangkan pita kertas berisi huruf yang digeser lewat jendela kecil selebar satu karakter. Kamu hanya bisa melihat huruf di jendela, lalu menggeser ke huruf berikutnya."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 236\"><title>Mesin karakter: pita, jendela satu karakter, tombol start dan adv, lampu EOP</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"26\" text-anchor=\"start\">pita</text><rect class=\"kotak\" x=\"20\" y=\"36\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"35.0\" y=\"59\" text-anchor=\"middle\">I</text><rect class=\"kotak\" x=\"54\" y=\"36\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"69.0\" y=\"59\" text-anchor=\"middle\">T</text><rect class=\"kotak\" x=\"88\" y=\"36\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"103.0\" y=\"59\" text-anchor=\"middle\">B</text><rect class=\"kotak\" x=\"122\" y=\"36\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"137.0\" y=\"59\" text-anchor=\"middle\">_</text><rect class=\"isi-kuning\" x=\"156\" y=\"36\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"171.0\" y=\"59\" text-anchor=\"middle\">A</text><rect class=\"kotak\" x=\"190\" y=\"36\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks\" x=\"205.0\" y=\"59\" text-anchor=\"middle\">D</text><rect class=\"kotak\" x=\"224\" y=\"36\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks\" x=\"239.0\" y=\"59\" text-anchor=\"middle\">A</text><rect class=\"kotak\" x=\"258\" y=\"36\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks\" x=\"273.0\" y=\"59\" text-anchor=\"middle\">_</text><rect class=\"kotak\" x=\"292\" y=\"36\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks\" x=\"307.0\" y=\"59\" text-anchor=\"middle\">D</text><rect class=\"kotak\" x=\"326\" y=\"36\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks\" x=\"341.0\" y=\"59\" text-anchor=\"middle\">I</text><rect class=\"kotak\" x=\"360\" y=\"36\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks\" x=\"375.0\" y=\"59\" text-anchor=\"middle\">.</text><text class=\"teks-kuning teks-kecil\" x=\"171\" y=\"96\" text-anchor=\"middle\">▲ jendela: cc = 'A'</text><rect class=\"kotak\" x=\"440\" y=\"36\" width=\"120\" height=\"34\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"500\" y=\"58\" text-anchor=\"middle\">lampu EOP: padam</text><rect class=\"kotak\" x=\"440\" y=\"92\" width=\"56\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"468.0\" y=\"114.0\" text-anchor=\"middle\">start</text><rect class=\"kotak\" x=\"504\" y=\"92\" width=\"56\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"532.0\" y=\"114.0\" text-anchor=\"middle\">adv</text><text class=\"teks-redup teks-kecil\" x=\"500\" y=\"146\" text-anchor=\"middle\">dua tombol = aksi primitif</text><rect class=\"kotak\" x=\"20\" y=\"120\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"35.0\" y=\"143\" text-anchor=\"middle\">I</text><rect class=\"kotak\" x=\"54\" y=\"120\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"69.0\" y=\"143\" text-anchor=\"middle\">T</text><rect class=\"kotak\" x=\"88\" y=\"120\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"103.0\" y=\"143\" text-anchor=\"middle\">B</text><rect class=\"kotak\" x=\"122\" y=\"120\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"137.0\" y=\"143\" text-anchor=\"middle\">_</text><rect class=\"kotak\" x=\"156\" y=\"120\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"171.0\" y=\"143\" text-anchor=\"middle\">A</text><rect class=\"kotak\" x=\"190\" y=\"120\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"205.0\" y=\"143\" text-anchor=\"middle\">D</text><rect class=\"kotak\" x=\"224\" y=\"120\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"239.0\" y=\"143\" text-anchor=\"middle\">A</text><rect class=\"kotak\" x=\"258\" y=\"120\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"273.0\" y=\"143\" text-anchor=\"middle\">_</text><rect class=\"kotak\" x=\"292\" y=\"120\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"307.0\" y=\"143\" text-anchor=\"middle\">D</text><rect class=\"kotak\" x=\"326\" y=\"120\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"341.0\" y=\"143\" text-anchor=\"middle\">I</text><rect class=\"isi-kuning\" x=\"360\" y=\"120\" width=\"30\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"375.0\" y=\"143\" text-anchor=\"middle\">.</text><text class=\"teks-kuning teks-kecil\" x=\"375\" y=\"180\" text-anchor=\"middle\">▲ cc = MARK</text><rect class=\"isi-kuning\" x=\"440\" y=\"166\" width=\"120\" height=\"34\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"500\" y=\"188\" text-anchor=\"middle\">lampu EOP: menyala</text><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"222\" text-anchor=\"start\">abu-abu = sudah dibaca, garis bawah = blank; state mesin = (cc, eop)</text></svg>",
+     "caption": "Atas: sesudah beberapa adv, cc = 'A' dan EOP padam. Bawah: jendela sampai di titik, cc = MARK dan EOP menyala"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Pita**: deret karakter yang diakhiri MARK berupa titik ('.'). Pita yang hanya berisi MARK disebut pita kosong.",
+      "**cc** (current character): karakter yang sedang tampak di jendela.",
+      "**EOP** (end of pita): lampu yang menyala ketika cc = MARK.",
+      "**Tombol start dan adv**: dua aksi primitif. State mesin karakter ditentukan oleh cc dan EOP."
+     ]
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure start\n{ I.S.: sembarang\n  F.S.: cc adalah karakter pertama pada pita\n        Jika cc ≠ MARK maka eop padam (false)\n        Jika cc = MARK maka eop menyala (true) }\n\nprocedure adv\n{ I.S.: cc ≠ MARK\n  F.S.: cc adalah karakter berikutnya dari cc yang lama,\n        cc mungkin = MARK\n        Jika cc = MARK maka eop menyala (true) }",
+     "caption": "Kontrak dua primitif mesin karakter"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "I.S. adv adalah cc ≠ MARK. Begitu EOP menyala, mesin tidak boleh dioperasikan lagi. Karena itu setiap loop pembacaan berbentuk `while (cc ≠ MARK) do … adv`."
+    },
+    {
+     "t": "h",
+     "x": "Skema pemrosesan dengan MARK"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "Program CountCharacters\n{ SKEMA PEMROSESAN DENGAN MARK }\nKAMUS\n  ctr: integer\nALGORITMA\n  ctr ← 0              { Inisialisasi }\n  start                { First Elmt }\n  while (cc ≠ MARK) do { not EOP }\n    ctr ← ctr + 1      { Proses }\n    adv                { Next Elmt }\n  { cc = MARK }\n  output(ctr)          { Terminasi }",
+     "caption": "Menghitung banyaknya karakter; pita kosong menghasilkan 0"
+    },
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Inisialisasi",
+       "x": "Siapkan variabel hasil (ctr ← 0)."
+      },
+      {
+       "judul": "First Elmt",
+       "x": "start: cc berisi karakter pertama, mungkin langsung MARK."
+      },
+      {
+       "judul": "Proses selama bukan MARK",
+       "x": "Olah cc, lalu adv. Pemeriksaan di awal loop menjamin pita kosong tidak diproses sama sekali."
+      },
+      {
+       "judul": "Terminasi",
+       "x": "Sesudah loop, cc = MARK; tuliskan hasil."
+      }
+     ]
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "Program CountA\nKAMUS\n  ctr: integer\nALGORITMA\n  ctr ← 0\n  start\n  while (cc ≠ MARK) do\n    if (cc = 'A') then   { Proses }\n      ctr ← ctr + 1\n    adv\n  { cc = MARK }\n  output(ctr)",
+     "caption": "Hitung-A: skema yang sama, hanya bagian Proses yang berbeda"
+    },
+    {
+     "t": "contoh",
+     "judul": "Hitung-LE: pasangan 'L' yang langsung diikuti 'E'",
+     "soal": "Dengan hanya memakai start, adv, cc, dan MARK, hitung banyaknya pasangan \"LE\" pada pita. Pita \".\" menghasilkan 0, \"LE.\" menghasilkan 1, \"ELLE.\" menghasilkan 1, \"LLE LE EL.\" menghasilkan 2.",
+     "langkah": [
+      {
+       "judul": "Masalahnya",
+       "x": "Jendela hanya memperlihatkan satu karakter. Untuk tahu apakah 'E' didahului 'L', kita perlu mengingat karakter sebelumnya di variabel lokal."
+      },
+      {
+       "judul": "Simpan karakter sebelumnya",
+       "x": "Pakai variabel prev, diawali blank supaya karakter pertama tidak pernah dianggap didahului 'L'."
+      },
+      {
+       "judul": "Algoritma",
+       "x": "ctr ← 0; prev ← ' '; start; while (cc ≠ MARK) do { if (prev = 'L') and (cc = 'E') then ctr ← ctr + 1; prev ← cc; adv }; output(ctr)."
+      },
+      {
+       "judul": "Cek \"LLE LE EL.\"",
+       "x": "Pasangan (prev, cc) yang cocok muncul di posisi ke-3 (L,E) dan ke-6 (L,E). Pasangan \"EL\" di akhir tidak dihitung karena urutannya terbalik. Hasil 2."
+      }
+     ],
+     "jawaban": "Simpan karakter sebelumnya; hitung saat prev = 'L' dan cc = 'E'"
+    }
+   ]
+  },
+  {
+   "judul": "Di bahasa C, kontrak adalah berkas .h dan realisasinya berkas .c",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Di C, kontrak dituliskan pada berkas header (.h). Pemakai cukup meng-include berkas itu. Isi algoritmanya ada di berkas .c yang dikompilasi terpisah."
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "#ifndef __MESIN_KAR__\n#define __MESIN_KAR__\n#include \"boolean.h\"\n\n#define MARK '.'\n/* State mesin */\nextern char cc;\nextern boolean eop;\n\nvoid start(); /* I.S.: sembarang; F.S.: cc = karakter pertama */\nvoid adv();   /* I.S.: cc != MARK; F.S.: cc = berikutnya */\n#endif",
+     "caption": "mesinkar.h: `extern` menyatakan state, prototipe menyatakan aksi primitif"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Pertanyaan pemakai",
+      "Dijawab oleh",
+      "Pada mesinkar.h"
+     ],
+     "baris": [
+      [
+       "Apa yang boleh dibaca?",
+       "extern",
+       "cc dan eop"
+      ],
+      [
+       "Apa yang boleh dipanggil?",
+       "prototipe",
+       "start dan adv"
+      ],
+      [
+       "Apa yang harus benar sebelum pemanggilan?",
+       "I.S.",
+       "adv: cc ≠ MARK"
+      ],
+      [
+       "Apa yang dijamin sesudah pemanggilan?",
+       "F.S.",
+       "cc = karakter berikutnya; eop true jika cc = MARK"
+      ]
+     ],
+     "caption": "Cara membaca kontrak sebuah modul dari berkas .h"
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "#include \"mesinkar.h\"\n#include <stdio.h>\n\nchar cc;\nboolean eop;\nstatic FILE *pita;\n\nvoid start() {\n    pita = fopen(\"pitakar.txt\", \"r\");\n    adv();\n}\n\nvoid adv() {\n    fscanf(pita, \"%c\", &cc);\n    eop = (cc == MARK);\n    if (eop) { fclose(pita); }\n}",
+     "caption": "mesinkar.c: satu realisasi yang membaca dari berkas"
+    },
+    {
+     "t": "list",
+     "items": [
+      "`char cc; boolean eop;`: di sinilah variabel state benar-benar dibuat; `extern` di .h hanya mengumumkannya.",
+      "`static FILE *pita`: static berarti hanya dikenal di berkas ini. Pemakai tidak bisa menyentuhnya, jadi ini bukan bagian kontrak.",
+      "start membuka berkas lalu memanggil adv untuk membaca karakter pertama.",
+      "adv membaca satu karakter, menyalakan eop bila karakter itu MARK, lalu menutup berkas."
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 270\"><title>Program pemakai hanya bergantung pada .h; implementasi di bawahnya boleh diganti</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"250\" y=\"16\" width=\"220\" height=\"50\" rx=\"10\"/><text class=\"teks tebal\" x=\"360.0\" y=\"38.0\" text-anchor=\"middle\">hitungA.c</text><text class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"56.0\" text-anchor=\"middle\">program pemakai</text><rect class=\"isi-kuning\" x=\"230\" y=\"108\" width=\"260\" height=\"54\" rx=\"10\"/><text class=\"teks tebal\" x=\"360.0\" y=\"132.0\" text-anchor=\"middle\">mesinkar.h</text><text class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"150.0\" text-anchor=\"middle\">kontrak: extern cc, eop; start, adv</text><rect class=\"kotak\" x=\"70\" y=\"204\" width=\"230\" height=\"54\" rx=\"10\"/><text class=\"teks tebal\" x=\"185.0\" y=\"228.0\" text-anchor=\"middle\">mesinkar.c</text><text class=\"teks-redup teks-kecil\" x=\"185.0\" y=\"246.0\" text-anchor=\"middle\">baca dari berkas pitakar.txt</text><rect class=\"kotak\" x=\"420\" y=\"204\" width=\"230\" height=\"54\" rx=\"10\"/><text class=\"teks tebal\" x=\"535.0\" y=\"228.0\" text-anchor=\"middle\">mesinkar_str.c</text><text class=\"teks-redup teks-kecil\" x=\"535.0\" y=\"246.0\" text-anchor=\"middle\">baca dari string \"ITB.\"</text><line class=\"garis\" x1=\"360\" y1=\"66\" x2=\"360\" y2=\"106\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"376\" y=\"90\" text-anchor=\"start\">#include</text><line class=\"garis\" x1=\"185\" y1=\"202\" x2=\"300\" y2=\"164\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"535\" y1=\"202\" x2=\"420\" y2=\"164\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"150\" y=\"186\" text-anchor=\"middle\">memenuhi</text><text class=\"teks-redup teks-kecil\" x=\"580\" y=\"186\" text-anchor=\"middle\">memenuhi</text></svg>",
+     "caption": "Pemakai bergantung pada kontrak; dua realisasi berbeda sama-sama memenuhinya"
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "/* hitungA.c (program pemakai) */\nint main() {\n    int ctr = 0;\n    start();\n    while (cc != MARK) {\n        if (cc == 'A') { ctr++; }\n        adv();\n    }\n    printf(\"%d\", ctr);\n}\n\n/* mesinkar_str.c (implementasi lain) */\nstatic char *pita = \"ITB.\";\nstatic int pos;\nvoid start() { pos = 0; cc = pita[pos]; eop = (cc == MARK); }\nvoid adv()   { pos++;   cc = pita[pos]; eop = (cc == MARK); }",
+     "caption": "Program pemakai tidak berubah sedikit pun saat implementasinya diganti"
+    },
+    {
+     "t": "inti",
+     "x": "Program pemakai bergantung pada kontrak (.h), bukan pada isi .c; selama kontrak dipenuhi, realisasi boleh diganti."
+    }
+   ]
+  },
+  {
+   "judul": "I.S. adalah janji pemanggil, F.S. adalah janji pemasok",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kontrak membagi tanggung jawab. Kalau program salah, kontrak menentukan siapa yang salah."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Pemanggil (pemakai)",
+      "poin": [
+       "Menjamin I.S. sebelum memanggil",
+       "Contoh: tidak memanggil adv saat cc = MARK"
+      ]
+     },
+     "kanan": {
+      "judul": "Pemasok (implementasi)",
+      "poin": [
+       "Menjamin F.S. jika I.S. terpenuhi",
+       "Jika I.S. dilanggar, perilaku tidak dijamin"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Memanggil adv saat EOP menyala melanggar I.S. Hasilnya tidak terdefinisi (misalnya fscanf pada berkas yang sudah ditutup), dan kesalahannya ada di **pemanggil**, bukan di mesinkar.c. Kesalahan klasik: menulis `adv` sekali lagi sesudah loop selesai."
+    },
+    {
+     "t": "contoh",
+     "judul": "Menentukan siapa yang salah",
+     "soal": "Sebuah program memanggil start, lalu langsung adv, pada pita \".\" (pita kosong). Program berhenti dengan galat. Siapa yang melanggar kontrak?",
+     "langkah": [
+      "Sesudah start pada pita kosong, F.S. start menjamin cc = MARK dan eop menyala.",
+      "I.S. adv meminta cc ≠ MARK. Syarat ini tidak terpenuhi.",
+      "Pemanggil memanggil adv tanpa memeriksa cc dulu, jadi pemanggil yang melanggar. Perbaikannya: bungkus dengan `while (cc ≠ MARK)`."
+     ],
+     "jawaban": "Pemanggil, karena I.S. adv (cc ≠ MARK) tidak dijamin"
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Mesin abstrak = state + aksi primitif; keduanya dinyatakan dalam kontrak",
+  "Mesin karakter: pita diakhiri MARK '.', state (cc, eop), primitif start dan adv",
+  "Skema pemrosesan dengan MARK: inisialisasi, start, while (cc ≠ MARK) proses lalu adv, terminasi",
+  "Di C, kontrak ada di berkas .h (extern untuk state, prototipe untuk aksi); realisasi di .c dan boleh diganti",
+  "I.S. adalah janji pemanggil, F.S. janji pemasok; adv saat EOP menyala adalah kesalahan pemanggil"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Mesin abstrak",
+   "belakang": "Mesin yang dianggap ada dan mampu melakukan mekanisme yang didefinisikan untuknya; terdiri atas state dan aksi primitif."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Aksi primitif",
+   "belakang": "Aksi dasar yang diasumsikan dapat dimengerti dan dieksekusi mesin."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "cc",
+   "belakang": "Current character: karakter yang sedang tampak di jendela mesin karakter."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "EOP",
+   "belakang": "End of pita: lampu yang menyala (eop = true) ketika cc = MARK."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "MARK",
+   "belakang": "Karakter penanda akhir pita, yaitu titik '.'. Pita yang hanya berisi MARK adalah pita kosong."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "I.S. dan F.S. adv",
+   "belakang": "I.S.: cc ≠ MARK. F.S.: cc karakter berikutnya, mungkin MARK; eop menyala jika cc = MARK."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Bentuk skema pemrosesan dengan MARK",
+   "belakang": "Inisialisasi; start; while (cc ≠ MARK) do { proses; adv }; terminasi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Apa arti extern di mesinkar.h?",
+   "belakang": "Mengumumkan variabel state (cc, eop) yang dibuat di .c, sehingga pemakai boleh membacanya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kenapa hitungA.c tidak berubah saat mesinkar.c diganti mesinkar_str.c?",
+   "belakang": "Karena ia hanya bergantung pada kontrak di mesinkar.h, dan kedua realisasi memenuhi kontrak itu."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Siapa yang salah jika adv dipanggil saat EOP menyala?",
+   "belakang": "Pemanggil, karena ia melanggar I.S. adv."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b10-1",
+   "level": 1,
+   "tipe": "isian",
+   "soal": "Pita berisi \"ALGORITMA DUA.\". Program memakai skema pemrosesan dengan MARK untuk menghitung huruf vokal (A, I, U, E, O). Berapa hasilnya?",
+   "jawaban": "6",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Vokal pada ALGORITMA: A, O, I, A (4). Pada DUA: U, A (2). Blank dan MARK tidak dihitung. Totalnya 6."
+    }
+   ]
+  },
+  {
+   "id": "b10-2",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Sesudah start dijalankan pada pita \".\", apa state mesin karakter?",
+   "pilihan": [
+    "cc = '.', eop = true",
+    "cc = '.', eop = false",
+    "cc tidak terdefinisi, eop = true",
+    "cc = ' ', eop = false"
+   ],
+   "jawaban": "cc = '.', eop = true",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "F.S. start: cc adalah karakter pertama pita. Pada pita kosong, karakter pertamanya MARK, sehingga eop menyala."
+    }
+   ]
+  },
+  {
+   "id": "b10-3",
+   "level": 2,
+   "tipe": "uraian",
+   "soal": "Program berikut dimaksudkan menghitung karakter selain blank. Apa yang salah menurut kontrak mesin karakter?\n`ctr ← 0; start; while (cc ≠ MARK) do { adv; if (cc ≠ ' ') then ctr ← ctr + 1 }; output(ctr)`",
+   "petunjuk": "Perhatikan urutan adv dan proses di dalam loop.",
+   "jawaban": "Karakter pertama tidak pernah diproses dan MARK ikut dihitung; adv harus di akhir badan loop",
+   "pembahasan": [
+    {
+     "t": "list",
+     "items": [
+      "Karena adv dijalankan sebelum proses, karakter pertama dilewati.",
+      "Pada putaran terakhir, adv membuat cc = MARK, lalu MARK (bukan blank) ikut dihitung.",
+      "Skema yang benar: proses dulu, lalu adv, supaya pemeriksaan `cc ≠ MARK` terjadi tepat sebelum setiap proses."
+     ]
+    }
+   ]
+  }
+ ]
+}
