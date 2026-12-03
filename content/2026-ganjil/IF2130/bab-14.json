@@ -13,23 +13,23 @@
  "jembatan": "Di [[bab-12]] kita melihat izin rwx pada file. Itu hanya satu contoh. Bab ini membuat gambaran umumnya: objek apa pun (file, printer, semaphore, proses), siapa saja yang boleh mengaksesnya, cara menyimpan aturan itu, dan cara mencabutnya kembali.",
  "bagian": [
   {
-   "judul": "Tujuan dan prinsip proteksi",
+   "judul": "Proteksi menegakkan kebijakan dengan hak secukupnya",
    "blok": [
     {
      "t": "banding",
      "kiri": {
-      "judul": "Policy (kebijakan)",
+      "judul": "Security",
       "poin": [
-       "**Apa** yang boleh dilakukan",
-       "Diputuskan oleh manusia",
+       "Jaminan bahwa integritas dan keselamatan sistem tidak dilanggar",
+       "Menjawab: apa yang boleh terjadi (**policy**)",
        "Contoh: \"hanya mahasiswa IF boleh masuk lab\""
       ]
      },
      "kanan": {
-      "judul": "Mechanism (mekanisme)",
+      "judul": "Protection",
       "poin": [
-       "**Bagaimana** sistem menegakkannya",
-       "Disediakan OS",
+       "Mekanisme yang mengontrol akses ke objek",
+       "Menjawab: bagaimana aturan ditegakkan (**mechanism**)",
        "Contoh: pembaca kartu di pintu lab"
       ]
      }
@@ -46,25 +46,71 @@
     {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 228\"><title>Least privilege membatasi kerusakan (blast radius) saat satu komponen dibobol</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"170\" y=\"22\" text-anchor=\"middle\">tanpa least privilege</text><rect class=\"isi-merah\" x=\"20\" y=\"34\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"48\" y=\"56\" text-anchor=\"middle\">web</text><rect class=\"isi-merah\" x=\"82\" y=\"34\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"110\" y=\"56\" text-anchor=\"middle\">log</text><rect class=\"isi-merah\" x=\"144\" y=\"34\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"172\" y=\"56\" text-anchor=\"middle\">db</text><rect class=\"isi-merah\" x=\"206\" y=\"34\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"234\" y=\"56\" text-anchor=\"middle\">/etc</text><rect class=\"isi-merah\" x=\"268\" y=\"34\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"296\" y=\"56\" text-anchor=\"middle\">ssh</text><rect class=\"isi-merah\" x=\"20\" y=\"74\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"48\" y=\"96\" text-anchor=\"middle\">html</text><rect class=\"isi-merah\" x=\"82\" y=\"74\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"110\" y=\"96\" text-anchor=\"middle\">mail</text><rect class=\"isi-merah\" x=\"144\" y=\"74\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"172\" y=\"96\" text-anchor=\"middle\">user</text><rect class=\"isi-merah\" x=\"206\" y=\"74\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"234\" y=\"96\" text-anchor=\"middle\">bin</text><rect class=\"isi-merah\" x=\"268\" y=\"74\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"296\" y=\"96\" text-anchor=\"middle\">kern</text><rect class=\"isi-merah\" x=\"20\" y=\"114\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"48\" y=\"136\" text-anchor=\"middle\">tmp</text><rect class=\"isi-merah\" x=\"82\" y=\"114\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"110\" y=\"136\" text-anchor=\"middle\">cron</text><rect class=\"isi-merah\" x=\"144\" y=\"114\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"172\" y=\"136\" text-anchor=\"middle\">home</text><rect class=\"isi-merah\" x=\"206\" y=\"114\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"234\" y=\"136\" text-anchor=\"middle\">key</text><rect class=\"isi-merah\" x=\"268\" y=\"114\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"296\" y=\"136\" text-anchor=\"middle\">net</text><rect class=\"isi-merah\" x=\"20\" y=\"154\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"48\" y=\"176\" text-anchor=\"middle\">dev</text><rect class=\"isi-merah\" x=\"82\" y=\"154\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"110\" y=\"176\" text-anchor=\"middle\">boot</text><rect class=\"isi-merah\" x=\"144\" y=\"154\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"172\" y=\"176\" text-anchor=\"middle\">lib</text><rect class=\"isi-merah\" x=\"206\" y=\"154\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"234\" y=\"176\" text-anchor=\"middle\">var</text><rect class=\"isi-merah\" x=\"268\" y=\"154\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"296\" y=\"176\" text-anchor=\"middle\">opt</text><text class=\"teks tebal\" x=\"530\" y=\"22\" text-anchor=\"middle\">dengan least privilege</text><rect class=\"isi-merah\" x=\"380\" y=\"34\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"408\" y=\"56\" text-anchor=\"middle\">web</text><rect class=\"isi-merah\" x=\"442\" y=\"34\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"56\" text-anchor=\"middle\">log</text><rect class=\"kotak\" x=\"504\" y=\"34\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"532\" y=\"56\" text-anchor=\"middle\">db</text><rect class=\"kotak\" x=\"566\" y=\"34\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"594\" y=\"56\" text-anchor=\"middle\">/etc</text><rect class=\"kotak\" x=\"628\" y=\"34\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"656\" y=\"56\" text-anchor=\"middle\">ssh</text><rect class=\"isi-merah\" x=\"380\" y=\"74\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"408\" y=\"96\" text-anchor=\"middle\">html</text><rect class=\"kotak\" x=\"442\" y=\"74\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"96\" text-anchor=\"middle\">mail</text><rect class=\"kotak\" x=\"504\" y=\"74\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"532\" y=\"96\" text-anchor=\"middle\">user</text><rect class=\"kotak\" x=\"566\" y=\"74\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"594\" y=\"96\" text-anchor=\"middle\">bin</text><rect class=\"kotak\" x=\"628\" y=\"74\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"656\" y=\"96\" text-anchor=\"middle\">kern</text><rect class=\"kotak\" x=\"380\" y=\"114\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"408\" y=\"136\" text-anchor=\"middle\">tmp</text><rect class=\"kotak\" x=\"442\" y=\"114\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"136\" text-anchor=\"middle\">cron</text><rect class=\"kotak\" x=\"504\" y=\"114\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"532\" y=\"136\" text-anchor=\"middle\">home</text><rect class=\"kotak\" x=\"566\" y=\"114\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"594\" y=\"136\" text-anchor=\"middle\">key</text><rect class=\"kotak\" x=\"628\" y=\"114\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"656\" y=\"136\" text-anchor=\"middle\">net</text><rect class=\"kotak\" x=\"380\" y=\"154\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"408\" y=\"176\" text-anchor=\"middle\">dev</text><rect class=\"kotak\" x=\"442\" y=\"154\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"176\" text-anchor=\"middle\">boot</text><rect class=\"kotak\" x=\"504\" y=\"154\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"532\" y=\"176\" text-anchor=\"middle\">lib</text><rect class=\"kotak\" x=\"566\" y=\"154\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"594\" y=\"176\" text-anchor=\"middle\">var</text><rect class=\"kotak\" x=\"628\" y=\"154\" width=\"56\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"656\" y=\"176\" text-anchor=\"middle\">opt</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"214\" text-anchor=\"middle\">merah = yang bisa dirusak penyerang setelah mengeksploitasi bug yang sama di web server</text></svg>",
-     "caption": "Bug yang sama di web server. Tanpa least privilege penyerang menguasai semuanya; dengan least privilege hanya file web dan log. Sulitnya: kebutuhan hak program berubah tergantung input, jadi harus dianalisis per program."
+     "caption": "Bug yang sama di web server. Tanpa least privilege penyerang menguasai semuanya; dengan least privilege hanya file web dan log. Sulitnya: kebutuhan hak program berubah tergantung input, jadi harus dianalisis per program"
+    },
+    {
+     "t": "kode",
+     "bahasa": "shell",
+     "x": "$ whoami\nalice\n$ kill 4120          # proses milik bob\nkill: (4120) - Operation not permitted\n$ echo \"x\" >> /etc/hosts\nbash: /etc/hosts: Permission denied",
+     "caption": "Least privilege yang ditegakkan: user biasa tidak bisa mematikan proses user lain dan tidak bisa menulis /etc/hosts"
     },
     {
      "t": "list",
      "items": [
-      "**Privilege separation**: pecah program menjadi bagian berhak tinggi (kecil) dan berhak rendah (sebagian besar). Contoh: server SSH login.",
+      "**Pelanggaran 1**: print daemon yang bisa menambah user. Ia hanya butuh printer, tetapi satu bug bisa membuat akun baru.",
+      "**Pelanggaran 2**: proses yang bisa menulis file yang tidak ia butuhkan. Satu bug bisa merusak file itu.",
+      "**Pelanggaran 3**: akun user biasa yang mendapat hak admin. Satu password yang dicuri menyerahkan seluruh mesin.",
+      "**Kenapa least privilege sulit didefinisikan**: kebutuhan program bergantung pada inputnya dan berubah dari waktu ke waktu."
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Privilege separation**: pecah program menjadi bagian berhak tinggi (kecil) dan berhak rendah (sebagian besar), sehingga hanya bagian kecil yang memegang hak berbahaya. Contoh: server login SSH punya *monitor* (uid root) dan *worker* yang menangani jaringan (uid nobody). Di UNIX setiap proses punya real user ID (uid) dan effective user ID (euid); hak dicek berdasarkan euid, dan biasanya uid = euid.",
       "**Tujuan proteksi**: mencegah pelanggaran yang disengaja, memastikan setiap komponen memakai sumber daya sesuai kebijakan, membedakan pemakaian sah dan tidak sah, dan mendeteksi error laten di antarmuka antarkomponen.",
       "**Otorisasi**: semua akses ke sumber daya lewat OS (system call), sehingga kernel bisa memutuskan setiap akses diizinkan atau tidak."
      ]
     },
     {
+     "t": "tabel",
+     "kepala": [
+      "Tujuan keamanan",
+      "Arti",
+      "Contoh mekanisme proteksi"
+     ],
+     "baris": [
+      [
+       "Authentication",
+       "User, program, mesin, dan sumber daya dikenali dengan benar",
+       "Login, kunci, sertifikat"
+      ],
+      [
+       "Confidentiality",
+       "Akses tanpa izin dicegah",
+       "Izin baca, enkripsi"
+      ],
+      [
+       "Integrity",
+       "Data tidak dihapus, diubah, atau ditambah tanpa izin",
+       "Izin tulis, checksum"
+      ],
+      [
+       "Availability",
+       "Sistem bisa dipakai",
+       "Kuota, penjadwalan, redundansi"
+      ]
+     ],
+     "caption": "Empat tujuan yang dilayani proteksi: authentication ditambah CIA (dibahas lagi di bab Security)"
+    },
+    {
      "t": "box",
      "jenis": "sering-keluar",
-     "x": "UAS 2024/25: \"Apa yang dimaksud dengan otorisasi OS? Apa tujuannya? Berikan dua contoh implementasinya.\" Jawaban: **otorisasi** = memutuskan apakah subjek yang sudah terautentikasi boleh melakukan operasi tertentu pada objek. Tujuannya menegakkan kebijakan keamanan dan least privilege. Contoh implementasi: izin file UNIX rwx/ACL, capability (file descriptor), RBAC Solaris, setuid, mode kernel/user."
+     "x": "UAS 2024/25 meminta definisi **otorisasi** pada OS, tujuannya, dan contoh implementasinya. Otorisasi = memutuskan apakah subjek yang sudah terautentikasi boleh melakukan operasi tertentu pada objek. Tujuannya menegakkan kebijakan keamanan dan least privilege. Contoh implementasi: izin file UNIX rwx atau ACL, capability (file descriptor), RBAC Solaris, setuid, pemisahan mode kernel/user."
     }
    ]
   },
   {
-   "judul": "Domain proteksi",
+   "judul": "Proses bekerja di dalam domain yang menentukan hak aksesnya",
    "blok": [
     {
      "t": "istilah",
@@ -98,8 +144,8 @@
     },
     {
      "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 230\"><title>Domain adalah himpunan pasangan (objek, hak); domain boleh beririsan (D2 dan D3 sama-sama bisa print ke O4)</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><ellipse class=\"isi-biru\" cx=\"170\" cy=\"120\" rx=\"150\" ry=\"95\" fill-opacity=\".5\"/><ellipse class=\"isi-hijau\" cx=\"420\" cy=\"120\" rx=\"130\" ry=\"85\" fill-opacity=\".5\"/><ellipse class=\"isi-ungu\" cx=\"600\" cy=\"120\" rx=\"110\" ry=\"80\" fill-opacity=\".5\"/><text class=\"teks-biru tebal\" x=\"90\" y=\"40\" text-anchor=\"middle\">D1</text><text class=\"teks-hijau tebal\" x=\"420\" y=\"30\" text-anchor=\"middle\">D2</text><text class=\"teks-ungu tebal\" x=\"650\" y=\"40\" text-anchor=\"middle\">D3</text><text class=\"teks teks-kecil\" x=\"140\" y=\"96\" text-anchor=\"middle\">&lt;O3, {read, write}&gt;</text><text class=\"teks teks-kecil\" x=\"140\" y=\"122\" text-anchor=\"middle\">&lt;O1, {read, write}&gt;</text><text class=\"teks teks-kecil\" x=\"140\" y=\"148\" text-anchor=\"middle\">&lt;O2, {execute}&gt;</text><text class=\"teks teks-kecil\" x=\"370\" y=\"110\" text-anchor=\"middle\">&lt;O2, {write}&gt;</text><text class=\"teks-kuning tebal\" x=\"520\" y=\"130\" text-anchor=\"middle\">&lt;O4, {print}&gt;</text><text class=\"teks teks-kecil\" x=\"640\" y=\"104\" text-anchor=\"middle\">&lt;O1, {execute}&gt;</text></svg>",
-     "caption": "Contoh slide. Bisakah proses di D1 mencetak ke O4? **Tidak**: <O4, {print}> hanya ada di D2 dan D3."
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 230\"><title>Domain adalah himpunan pasangan (objek, hak); domain boleh beririsan (D2 dan D3 sama-sama bisa print ke O4)</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><ellipse class=\"isi-biru\" cx=\"170\" cy=\"120\" rx=\"150\" ry=\"95\" fill-opacity=\".5\"/><ellipse class=\"isi-hijau\" cx=\"420\" cy=\"120\" rx=\"130\" ry=\"85\" fill-opacity=\".5\"/><ellipse class=\"isi-ungu\" cx=\"600\" cy=\"120\" rx=\"110\" ry=\"80\" fill-opacity=\".5\"/><text class=\"teks-biru tebal\" x=\"90\" y=\"40\" text-anchor=\"middle\">D1</text><text class=\"teks-hijau tebal\" x=\"420\" y=\"30\" text-anchor=\"middle\">D2</text><text class=\"teks-ungu tebal\" x=\"650\" y=\"40\" text-anchor=\"middle\">D3</text><text class=\"teks teks-kecil\" x=\"140\" y=\"96\" text-anchor=\"middle\">&lt;O3, {read, write}&gt;</text><text class=\"teks teks-kecil\" x=\"140\" y=\"122\" text-anchor=\"middle\">&lt;O1, {read, write}&gt;</text><text class=\"teks teks-kecil\" x=\"140\" y=\"148\" text-anchor=\"middle\">&lt;O2, {execute}&gt;</text><text class=\"teks teks-kecil\" x=\"370\" y=\"110\" text-anchor=\"middle\">&lt;O2, {write}&gt;</text><text class=\"teks-kuning tebal\" x=\"520\" y=\"130\" text-anchor=\"middle\">&lt;O4, {print}&gt;</text><text class=\"teks teks-kecil\" x=\"640\" y=\"100\" text-anchor=\"middle\">&lt;O1, {execute}&gt;</text><text class=\"teks teks-kecil\" x=\"640\" y=\"126\" text-anchor=\"middle\">&lt;O3, {read}&gt;</text></svg>",
+     "caption": "Contoh slide. Bisakah proses di D1 mencetak ke O4? **Tidak**: <O4, {print}> hanya ada di D2 dan D3"
     },
     {
      "t": "box",
@@ -109,17 +155,17 @@
     {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 200\"><title>Setuid: program berjalan dengan effective user ID pemilik file</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"40\" width=\"150\" height=\"56\" rx=\"10\"/><text class=\"teks tebal\" x=\"95.0\" y=\"65.0\" text-anchor=\"middle\">alice</text><text class=\"teks-redup teks-kecil\" x=\"95.0\" y=\"83.0\" text-anchor=\"middle\">uid = alice</text><rect class=\"isi-oranye\" x=\"240\" y=\"40\" width=\"210\" height=\"56\" rx=\"10\"/><text class=\"teks tebal\" x=\"345.0\" y=\"65.0\" text-anchor=\"middle\">exec /usr/bin/passwd</text><text class=\"teks-redup teks-kecil\" x=\"345.0\" y=\"83.0\" text-anchor=\"middle\">-rwsr-xr-x root</text><rect class=\"isi-merah\" x=\"520\" y=\"40\" width=\"180\" height=\"56\" rx=\"10\"/><text class=\"teks tebal\" x=\"610.0\" y=\"65.0\" text-anchor=\"middle\">proses passwd</text><text class=\"teks-redup teks-kecil\" x=\"610.0\" y=\"83.0\" text-anchor=\"middle\">uid alice · euid root</text><line class=\"garis\" x1=\"170\" y1=\"68\" x2=\"238\" y2=\"68\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"450\" y1=\"68\" x2=\"518\" y2=\"68\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"520\" y=\"140\" width=\"180\" height=\"50\" rx=\"10\"/><text class=\"teks tebal\" x=\"610.0\" y=\"162.0\" text-anchor=\"middle\">/etc/shadow</text><text class=\"teks-redup teks-kecil\" x=\"610.0\" y=\"180.0\" text-anchor=\"middle\">hanya root boleh tulis</text><line class=\"garis-hijau\" x1=\"610\" y1=\"96\" x2=\"610\" y2=\"138\" marker-end=\"url(#pn)\"/><text class=\"teks-oranye teks-kecil\" x=\"345\" y=\"126\" text-anchor=\"middle\">bit s (setuid) menggantikan x di kelas owner</text><text class=\"teks-redup teks-kecil\" x=\"345\" y=\"148\" text-anchor=\"middle\">hak dicek dengan euid; selesai exec → kembali</text></svg>",
-     "caption": "Di UNIX, domain = user ID. alice tidak boleh menulis /etc/shadow, tetapi `passwd` milik root dengan bit setuid, sehingga saat dijalankan euid menjadi root dan passwd bisa menyimpan password baru."
+     "caption": "Di UNIX ada dua domain besar, user dan **supervisor** (root), dan secara umum domain = user ID. Perpindahan domain terjadi lewat file system: setiap file punya bit domain, yaitu **setuid**. alice tidak boleh menulis /etc/shadow, tetapi `passwd` milik root dengan bit setuid, sehingga saat dijalankan euid menjadi root dan passwd bisa menyimpan password baru. Setelah selesai, user ID kembali"
     },
     {
      "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 310\"><title>Struktur ring Multics</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><circle class=\"isi-biru\" cx=\"170\" cy=\"160\" r=\"140\"/><circle class=\"isi-hijau\" cx=\"170\" cy=\"160\" r=\"110\"/><circle class=\"isi-kuning\" cx=\"170\" cy=\"160\" r=\"80\"/><circle class=\"isi-oranye\" cx=\"170\" cy=\"160\" r=\"50\"/><circle class=\"isi-merah\" cx=\"170\" cy=\"160\" r=\"22\"/><text class=\"teks teks-kecil tebal\" x=\"170\" y=\"164\" text-anchor=\"middle\">ring 0</text><text class=\"teks teks-kecil tebal\" x=\"170\" y=\"126\" text-anchor=\"middle\">ring 1</text><text class=\"teks teks-kecil tebal\" x=\"170\" y=\"96\" text-anchor=\"middle\">ring 2</text><text class=\"teks teks-kecil tebal\" x=\"170\" y=\"66\" text-anchor=\"middle\">ring 3</text><text class=\"teks teks-kecil tebal\" x=\"170\" y=\"36\" text-anchor=\"middle\">…</text><text class=\"teks tebal\" x=\"340\" y=\"80\" text-anchor=\"start\">Ring bersarang: Dᵢ ⊆ Dⱼ jika i &lt; j</text><text class=\"teks\" x=\"340\" y=\"108\" text-anchor=\"start\">Nomor ring lebih kecil = hak lebih besar.</text><text class=\"teks-redup\" x=\"340\" y=\"132\" text-anchor=\"start\">Apa pun yang boleh dilakukan ring 5, boleh juga</text><text class=\"teks-redup\" x=\"340\" y=\"154\" text-anchor=\"start\">dilakukan ring 2.</text><text class=\"teks-redup teks-kecil\" x=\"340\" y=\"190\" text-anchor=\"start\">x86: 4 ring; kebanyakan OS hanya memakai ring 0</text><text class=\"teks-redup teks-kecil\" x=\"340\" y=\"210\" text-anchor=\"start\">(kernel) dan ring 3 (user). Pindah ke ring lebih dalam</text><text class=\"teks-redup teks-kecil\" x=\"340\" y=\"230\" text-anchor=\"start\">hanya lewat gate (titik masuk terkontrol).</text></svg>",
-     "caption": "Multics: domain disusun sebagai ring bersarang."
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 310\"><title>Struktur ring Multics</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><circle class=\"kotak\" cx=\"170\" cy=\"160\" r=\"140\"/><circle class=\"kotak\" cx=\"170\" cy=\"160\" r=\"110\"/><circle class=\"kotak\" cx=\"170\" cy=\"160\" r=\"80\"/><circle class=\"kotak\" cx=\"170\" cy=\"160\" r=\"50\"/><circle class=\"isi-kuning\" cx=\"170\" cy=\"160\" r=\"22\"/><text class=\"teks teks-kecil tebal\" x=\"170\" y=\"164\" text-anchor=\"middle\">ring 0</text><text class=\"teks teks-kecil tebal\" x=\"170\" y=\"126\" text-anchor=\"middle\">ring 1</text><text class=\"teks teks-kecil tebal\" x=\"170\" y=\"96\" text-anchor=\"middle\">ring 2</text><text class=\"teks teks-kecil tebal\" x=\"170\" y=\"66\" text-anchor=\"middle\">ring 3</text><text class=\"teks teks-kecil tebal\" x=\"170\" y=\"36\" text-anchor=\"middle\">…</text><text class=\"teks tebal\" x=\"340\" y=\"80\" text-anchor=\"start\">Ring bersarang: Dᵢ ⊆ Dⱼ jika j &lt; i</text><text class=\"teks\" x=\"340\" y=\"108\" text-anchor=\"start\">Nomor ring lebih kecil = hak lebih besar.</text><text class=\"teks-redup\" x=\"340\" y=\"132\" text-anchor=\"start\">Apa pun yang boleh dilakukan ring 5, boleh juga</text><text class=\"teks-redup\" x=\"340\" y=\"154\" text-anchor=\"start\">dilakukan ring 2.</text><text class=\"teks-redup teks-kecil\" x=\"340\" y=\"190\" text-anchor=\"start\">x86: 4 ring; kebanyakan OS hanya memakai ring 0</text><text class=\"teks-redup teks-kecil\" x=\"340\" y=\"210\" text-anchor=\"start\">(kernel) dan ring 3 (user). Pindah ke ring lebih dalam</text><text class=\"teks-redup teks-kecil\" x=\"340\" y=\"230\" text-anchor=\"start\">hanya lewat gate (titik masuk terkontrol).</text></svg>",
+     "caption": "Multics: domain disusun sebagai ring bersarang"
     }
    ]
   },
   {
-   "judul": "Access matrix",
+   "judul": "Access matrix mencatat hak setiap domain atas setiap objek",
    "blok": [
     {
      "t": "p",
@@ -128,7 +174,68 @@
     {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 225\"><title>Access matrix (Figure A slide): kolom disimpan sebagai ACL, baris sebagai capability list</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"110\" y=\"20\" width=\"480\" height=\"30\" rx=\"4\"/><text class=\"teks tebal\" x=\"170\" y=\"40\" text-anchor=\"middle\">F1</text><text class=\"teks tebal\" x=\"290\" y=\"40\" text-anchor=\"middle\">F2</text><text class=\"teks tebal\" x=\"410\" y=\"40\" text-anchor=\"middle\">F3</text><text class=\"teks tebal\" x=\"530\" y=\"40\" text-anchor=\"middle\">printer</text><rect class=\"kotak\" x=\"20\" y=\"56\" width=\"80\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"60\" y=\"78\" text-anchor=\"middle\">D1</text><rect class=\"kotak\" x=\"110\" y=\"56\" width=\"116\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"168\" y=\"78\" text-anchor=\"middle\">read</text><rect class=\"kotak\" x=\"230\" y=\"56\" width=\"116\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"288\" y=\"78\" text-anchor=\"middle\"></text><rect class=\"isi-oranye\" x=\"350\" y=\"56\" width=\"116\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"408\" y=\"78\" text-anchor=\"middle\">read</text><rect class=\"kotak\" x=\"470\" y=\"56\" width=\"116\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"528\" y=\"78\" text-anchor=\"middle\"></text><rect class=\"kotak\" x=\"20\" y=\"96\" width=\"80\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"60\" y=\"118\" text-anchor=\"middle\">D2</text><rect class=\"kotak\" x=\"110\" y=\"96\" width=\"116\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"168\" y=\"118\" text-anchor=\"middle\"></text><rect class=\"kotak\" x=\"230\" y=\"96\" width=\"116\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"288\" y=\"118\" text-anchor=\"middle\"></text><rect class=\"isi-oranye\" x=\"350\" y=\"96\" width=\"116\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"408\" y=\"118\" text-anchor=\"middle\"></text><rect class=\"kotak\" x=\"470\" y=\"96\" width=\"116\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"528\" y=\"118\" text-anchor=\"middle\">print</text><rect class=\"isi-biru\" x=\"20\" y=\"136\" width=\"80\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"60\" y=\"158\" text-anchor=\"middle\">D3</text><rect class=\"isi-biru\" x=\"110\" y=\"136\" width=\"116\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"168\" y=\"158\" text-anchor=\"middle\"></text><rect class=\"isi-biru\" x=\"230\" y=\"136\" width=\"116\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"288\" y=\"158\" text-anchor=\"middle\">read</text><rect class=\"isi-kuning\" x=\"350\" y=\"136\" width=\"116\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"408\" y=\"158\" text-anchor=\"middle\">execute</text><rect class=\"isi-biru\" x=\"470\" y=\"136\" width=\"116\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"528\" y=\"158\" text-anchor=\"middle\"></text><rect class=\"kotak\" x=\"20\" y=\"176\" width=\"80\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"60\" y=\"198\" text-anchor=\"middle\">D4</text><rect class=\"kotak\" x=\"110\" y=\"176\" width=\"116\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"168\" y=\"198\" text-anchor=\"middle\">read, write</text><rect class=\"kotak\" x=\"230\" y=\"176\" width=\"116\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"288\" y=\"198\" text-anchor=\"middle\"></text><rect class=\"isi-oranye\" x=\"350\" y=\"176\" width=\"116\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"408\" y=\"198\" text-anchor=\"middle\">read, write</text><rect class=\"kotak\" x=\"470\" y=\"176\" width=\"116\" height=\"34\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"528\" y=\"198\" text-anchor=\"middle\"></text><text class=\"teks-oranye tebal\" x=\"640\" y=\"80\" text-anchor=\"start\">kolom F3 = ACL F3</text><text class=\"teks-oranye teks-kecil\" x=\"640\" y=\"100\" text-anchor=\"start\">D1: read; D3: execute;</text><text class=\"teks-oranye teks-kecil\" x=\"640\" y=\"118\" text-anchor=\"start\">D4: read, write</text><text class=\"teks-biru tebal\" x=\"640\" y=\"160\" text-anchor=\"start\">baris D3 = capability</text><text class=\"teks-biru teks-kecil\" x=\"640\" y=\"180\" text-anchor=\"start\">list D3: F2 read,</text><text class=\"teks-biru teks-kecil\" x=\"640\" y=\"198\" text-anchor=\"start\">F3 execute</text></svg>",
-     "caption": "Access matrix Figure A dari slide. Proses di D3 boleh membaca F2 dan mengeksekusi F3, tetapi tidak boleh mencetak."
+     "caption": "Access matrix Figure A dari slide. Proses di D3 boleh membaca F2 dan mengeksekusi F3, tetapi tidak boleh mencetak"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "",
+      "F1",
+      "F2",
+      "F3",
+      "printer",
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+     ],
+     "baris": [
+      [
+       "D1",
+       "read",
+       "",
+       "read",
+       "",
+       "",
+       "switch",
+       "",
+       ""
+      ],
+      [
+       "D2",
+       "",
+       "",
+       "",
+       "print",
+       "",
+       "",
+       "switch",
+       "switch"
+      ],
+      [
+       "D3",
+       "",
+       "read",
+       "execute",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "D4",
+       "read, write",
+       "",
+       "read, write",
+       "",
+       "switch",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "caption": "Figure B: domain juga diperlakukan sebagai objek (kolom D1–D4). switch di sel (Di, Dj) berarti proses di Di boleh pindah ke Dj; misalnya proses di D2 boleh pindah ke D3 atau D4"
     },
     {
      "t": "tabel",
@@ -159,7 +266,67 @@
        "D_i boleh mengubah hak di baris D_j"
       ]
      ],
-     "caption": "copy dan owner mengubah isi **kolom** (siapa yang boleh memakai objek); control mengubah isi **baris** (apa yang boleh dilakukan domain lain)."
+     "caption": "copy dan owner mengubah isi **kolom** (siapa yang boleh memakai objek); control mengubah isi **baris** (apa yang boleh dilakukan domain lain).. Slide menyebut hak switch juga sebagai *transfer* (pindah dari Di ke Dj)"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Copy",
+      "F1",
+      "F2",
+      "F3"
+     ],
+     "baris": [
+      [
+       "D1",
+       "execute",
+       "",
+       "write*"
+      ],
+      [
+       "D2",
+       "execute",
+       "read*",
+       "execute"
+      ],
+      [
+       "D3",
+       "execute",
+       "**read** (baru)",
+       ""
+      ]
+     ],
+     "caption": "Contoh slide (b) setelah copy: D2 memegang read* pada F2, jadi proses di D2 boleh menyalin read ke kolom F2 untuk D3. D3 mendapat read tanpa bintang, sehingga tidak bisa menyalinnya lagi"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Owner, sebelum (a)",
+      "poin": [
+       "D1: F1 owner execute · F3 write",
+       "D2: F2 read* owner · F3 read* owner write",
+       "D3: F1 execute"
+      ]
+     },
+     "kanan": {
+      "judul": "Owner, sesudah (b)",
+      "poin": [
+       "D2 (pemilik F2) menambah write* di selnya sendiri: F2 owner read* write*",
+       "D2 memberi D3 write pada F2, dan sebagai pemilik F3 memberi D3 write pada F3",
+       "D1 (pemilik F1) menghapus execute milik D3 pada F1"
+      ]
+     }
+    },
+    {
+     "t": "contoh",
+     "judul": "Control right mengubah satu baris",
+     "soal": "Figure B diubah sedikit: sel (D2, D4) kini berisi switch dan control. Apa yang bisa dilakukan proses di D2 terhadap D4?",
+     "langkah": [
+      "control di (D2, D4) berarti proses di D2 boleh mengubah hak apa pun di **baris** D4.",
+      "Misalnya D2 menghapus read dari sel (D4, F1) dan (D4, F3).",
+      "Hasilnya D4 masih bisa menulis F1 dan F3, tetapi tidak bisa lagi membacanya."
+     ],
+     "jawaban": "D2 boleh mengedit baris D4; copy dan owner mengubah kolom, control mengubah baris"
     },
     {
      "t": "box",
@@ -169,11 +336,49 @@
    ]
   },
   {
-   "judul": "Implementasi: ACL vs capability list",
+   "judul": "Matriks disimpan per kolom (ACL) atau per baris (capability)",
    "blok": [
     {
      "t": "p",
      "x": "Matriks sungguhan sangat **sparse** (kebanyakan sel kosong), jadi tidak disimpan sebagai tabel utuh. Ada dua cara memotongnya."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "",
+      "Obj 1",
+      "Obj 2",
+      "Obj 3",
+      "Obj 4",
+      "Obj 5"
+     ],
+     "baris": [
+      [
+       "D1",
+       "RW",
+       "",
+       "R",
+       "",
+       ""
+      ],
+      [
+       "D2",
+       "R",
+       "",
+       "",
+       "RWX",
+       "RWDC"
+      ],
+      [
+       "D3",
+       "R",
+       "W",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "caption": "Contoh slide (R = read, W = write, X = execute, D = delete, C = copy). Kolom Obj 1 menjadi ACL: D1 → RW, D2 → R, D3 → R. Baris D2 menjadi C-list: Obj 1 → R, Obj 4 → RWX, Obj 5 → RWDC"
     },
     {
      "t": "banding",
@@ -200,13 +405,19 @@
     },
     {
      "t": "box",
+     "jenis": "intuisi",
+     "judul": "File descriptor adalah capability",
+     "x": "Dalam praktik, ya. Izin diperiksa **sekali** saat `open()`; setelah itu proses hanya menunjukkan nomor file descriptor, dan kernel langsung mengizinkan operasi yang sesuai mode bukanya tanpa memeriksa ACL lagi. Proses tidak bisa memalsukan nomor itu menjadi akses ke file lain, karena tabelnya ada di kernel."
+    },
+    {
+     "t": "box",
      "jenis": "analogi",
      "x": "ACL adalah **daftar tamu** yang dipegang penjaga pintu. Capability adalah **tiket** di sakumu: siapa pun yang memegang tiket boleh masuk, jadi tiket tidak boleh bisa dipalsukan."
     },
     {
      "t": "box",
      "jenis": "sering-keluar",
-     "x": "UAS 2025/26: \"Sebutkan dua mekanisme agar proses jahat tidak bisa mengubah capability list miliknya sendiri.\" (1) Capability list disimpan di **memori kernel** (tidak bisa diakses langsung); proses hanya memegang indeks seperti nomor file descriptor. (2) **Tagged architecture**: setiap word memori punya bit tag penanda capability yang hanya bisa diubah instruksi privileged. Alternatif: capability dilindungi kriptografi (tidak bisa dipalsukan tanpa kunci)."
+     "x": "UAS 2025/26 menanyakan cara mencegah proses jahat mengubah capability list miliknya sendiri. (1) Capability list disimpan di **memori kernel** sehingga tidak bisa diakses langsung; proses hanya memegang indeks seperti nomor file descriptor. (2) **Tagged architecture**: setiap word memori punya bit tag penanda capability yang hanya bisa diubah instruksi privileged. Alternatif: capability dilindungi kriptografi sehingga tidak bisa dipalsukan tanpa kunci."
     },
     {
      "t": "h",
@@ -214,35 +425,41 @@
     },
     {
      "t": "p",
-     "x": "ACL penuh panjangnya tidak tetap, jadi tidak muat di inode. UNIX berkompromi: setiap file hanya mendefinisikan hak untuk **tiga** domain: owner, group, dan other (universe), masing-masing rwx. Ditambah bit setuid dan setgid. Untuk kebutuhan lebih halus, POSIX ACL (`getfacl`, `setfacl`) disimpan di extended attribute."
+     "x": "ACL penuh panjangnya tidak tetap, jadi tidak muat di inode. UNIX berkompromi: setiap file hanya mendefinisikan hak untuk **tiga** domain: owner, group, dan other (universe), masing-masing rwx. Ditambah bit setuid dan setgid. Untuk kebutuhan lebih halus, POSIX ACL (`getfacl`, `setfacl`) disimpan di extended attribute. Izinnya: read, write, execute (untuk direktori berarti boleh mencari/masuk), setuid, dan setgid. Alatnya: system call `umask` untuk izin bawaan file baru, `chown` mengganti pemilik, `chgrp` mengganti group, dan `chmod` mengganti izin. Oktal r = 4, w = 2, x = 1, jadi rwxr-x--- adalah `chmod 750`."
     },
     {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 290\"><title>Cara UNIX memeriksa izin: kelas pertama yang cocok yang dipakai</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"250\" y=\"10\" width=\"220\" height=\"44\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"360.0\" y=\"37.0\" text-anchor=\"middle\">user u mengakses file f</text><rect class=\"isi-kuning\" x=\"250\" y=\"84\" width=\"220\" height=\"44\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"360.0\" y=\"111.0\" text-anchor=\"middle\">u = owner f?</text><line class=\"garis\" x1=\"360\" y1=\"54\" x2=\"360\" y2=\"82\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"520\" y=\"84\" width=\"180\" height=\"44\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"610.0\" y=\"111.0\" text-anchor=\"middle\">pakai bit owner SAJA</text><line class=\"garis\" x1=\"470\" y1=\"106\" x2=\"518\" y2=\"106\" marker-end=\"url(#pn)\"/><text class=\"teks-hijau teks-kecil\" x=\"494\" y=\"98\" text-anchor=\"middle\">ya</text><rect class=\"isi-kuning\" x=\"250\" y=\"158\" width=\"220\" height=\"44\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"360.0\" y=\"185.0\" text-anchor=\"middle\">u anggota group f?</text><line class=\"garis\" x1=\"360\" y1=\"128\" x2=\"360\" y2=\"156\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"374\" y=\"146\" text-anchor=\"start\">tidak</text><rect class=\"isi-hijau\" x=\"520\" y=\"158\" width=\"180\" height=\"44\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"610.0\" y=\"185.0\" text-anchor=\"middle\">pakai bit group SAJA</text><line class=\"garis\" x1=\"470\" y1=\"180\" x2=\"518\" y2=\"180\" marker-end=\"url(#pn)\"/><text class=\"teks-hijau teks-kecil\" x=\"494\" y=\"172\" text-anchor=\"middle\">ya</text><rect class=\"isi-hijau\" x=\"250\" y=\"232\" width=\"220\" height=\"44\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"360.0\" y=\"259.0\" text-anchor=\"middle\">pakai bit other</text><line class=\"garis\" x1=\"360\" y1=\"202\" x2=\"360\" y2=\"230\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"374\" y=\"220\" text-anchor=\"start\">tidak</text><text class=\"teks-merah tebal\" x=\"20\" y=\"120\" text-anchor=\"start\">Hanya SATU kelas</text><text class=\"teks-merah teks-kecil\" x=\"20\" y=\"140\" text-anchor=\"start\">yang dicek; tidak</text><text class=\"teks-merah teks-kecil\" x=\"20\" y=\"158\" text-anchor=\"start\">digabung (OR).</text></svg>",
-     "caption": "Inilah sumber jebakan terbesar: jika kamu pemilik file, **hanya** bit owner yang dipakai, walaupun bit group atau other lebih longgar."
+     "caption": "Inilah sumber jebakan terbesar: jika kamu pemilik file, **hanya** bit owner yang dipakai, walaupun bit group atau other lebih longgar"
     },
     {
      "t": "contoh",
-     "judul": "UAS 2025/26: tiga grup, tiga file",
-     "soal": "Ga = {u1, u3}, Gb = {u2, u4}, Gc = {u1, u2, u3}. fileA: owner u1, group Ga, rw-r-----. fileB: owner u2, group Gc, -wxr-xr--. fileC: owner u3, group Gb, rwxr-x---. (a) File apa yang bisa ditulis u1, dan siapa yang bisa membaca fileB? (b) Jika group fileB diubah ke Gb, siapa yang haknya berubah? (c) Bagaimana menghapus semua izin execute pada fileC?",
+     "judul": "Tiga grup, tiga file, empat pengguna",
+     "soal": "Gx = {ana, citra}, Gy = {budi, dodi}, Gz = {ana, budi, citra}. jadwal.txt: owner ana, group Gx, rw-r-----. build.sh: owner budi, group Gz, --xrwxr--. kunci.pem: owner citra, group Gy, rw-r-----. (a) File apa saja yang bisa ditulis ana, dan siapa yang bisa membaca build.sh? (b) Jika group build.sh diganti menjadi Gy, hak siapa yang berubah? (c) Bagaimana mencabut izin tulis group pada build.sh?",
      "langkah": [
       "Untuk setiap pasangan (user, file), tentukan dulu kelasnya: owner? anggota group file? selain itu other. Lihat tabel di bawah.",
-      "(a) u1 menulis: fileA (owner, rw-) **ya**; fileB (u1 di Gc → group r-x) tidak; fileC (u1 bukan di Gb → other ---) tidak. Jadi **hanya fileA**.",
-      "(a) Membaca fileB: u1 dan u3 (group r-x) ya; u4 (other r--) ya; **u2 pemilik dengan -wx justru tidak bisa membaca**. Jadi u1, u3, u4.",
-      "(b) Group menjadi Gb = {u2, u4}. u2 tetap owner (tidak berubah). u4 pindah dari other (r--) ke group (r-x): **mendapat execute**. u1 dan u3 pindah dari group (r-x) ke other (r--): **kehilangan execute**, masih bisa membaca.",
-      "(c) Owner (u3) atau root menjalankan `chmod a-x fileC` atau `chmod 640 fileC`: rwxr-x--- menjadi rw-r-----."
+      "(a) ana menulis: jadwal.txt (owner, rw-) **ya**; build.sh (ana di Gz → group rwx) **ya**; kunci.pem (ana bukan di Gy → other ---) tidak. Jadi jadwal.txt dan build.sh.",
+      "(a) Membaca build.sh: ana dan citra (group rwx) ya; dodi (other r--) ya; **budi, pemilik dengan --x, justru tidak bisa membaca**. Jadi ana, citra, dodi.",
+      "(b) Group menjadi Gy = {budi, dodi}. budi tetap owner (tidak berubah). dodi pindah dari other (r--) ke group (rwx): **mendapat w dan x**. ana dan citra pindah dari group (rwx) ke other (r--): **kehilangan w dan x**, masih bisa membaca.",
+      "(c) Owner (budi) atau root menjalankan `chmod g-w build.sh`: --xrwxr-- menjadi --xr-xr-- (oktal 154)."
      ],
-     "jawaban": "(a) u1 hanya bisa menulis fileA; pembaca fileB: u1, u3, u4 (bukan u2). (b) u1, u3 kehilangan x; u4 mendapat x; u2 tetap. (c) chmod a-x fileC (= chmod 640)."
+     "jawaban": "(a) ana: jadwal.txt dan build.sh; pembaca build.sh: ana, citra, dodi (bukan budi). (b) ana dan citra kehilangan w dan x; dodi mendapat w dan x; budi tetap. (c) chmod g-w build.sh (= chmod 154)"
     },
     {
      "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 215\"><title>Izin efektif setiap user pada setiap file (UAS 2025/26), dengan kelas yang dipakai</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks\" x=\"70\" y=\"30\" text-anchor=\"middle\"></text><text class=\"teks tebal\" x=\"190\" y=\"30\" text-anchor=\"middle\">u1</text><text class=\"teks tebal\" x=\"310\" y=\"30\" text-anchor=\"middle\">u2</text><text class=\"teks tebal\" x=\"430\" y=\"30\" text-anchor=\"middle\">u3</text><text class=\"teks tebal\" x=\"550\" y=\"30\" text-anchor=\"middle\">u4</text><text class=\"teks tebal\" x=\"20\" y=\"62\" text-anchor=\"start\">fileA</text><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"80\" text-anchor=\"start\">u1 · Ga · rw-r-----</text><rect class=\"isi-biru\" x=\"140\" y=\"44\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"190\" y=\"62\" text-anchor=\"middle\">rw-</text><text class=\"teks-redup teks-kecil\" x=\"190\" y=\"78\" text-anchor=\"middle\">owner</text><rect class=\"isi-oranye\" x=\"260\" y=\"44\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"310\" y=\"62\" text-anchor=\"middle\">---</text><text class=\"teks-redup teks-kecil\" x=\"310\" y=\"78\" text-anchor=\"middle\">other</text><rect class=\"isi-hijau\" x=\"380\" y=\"44\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"430\" y=\"62\" text-anchor=\"middle\">r--</text><text class=\"teks-redup teks-kecil\" x=\"430\" y=\"78\" text-anchor=\"middle\">group</text><rect class=\"isi-oranye\" x=\"500\" y=\"44\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"550\" y=\"62\" text-anchor=\"middle\">---</text><text class=\"teks-redup teks-kecil\" x=\"550\" y=\"78\" text-anchor=\"middle\">other</text><text class=\"teks tebal\" x=\"20\" y=\"108\" text-anchor=\"start\">fileB</text><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"126\" text-anchor=\"start\">u2 · Gc · -wxr-xr--</text><rect class=\"isi-hijau\" x=\"140\" y=\"90\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"190\" y=\"108\" text-anchor=\"middle\">r-x</text><text class=\"teks-redup teks-kecil\" x=\"190\" y=\"124\" text-anchor=\"middle\">group</text><rect class=\"isi-biru\" x=\"260\" y=\"90\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"310\" y=\"108\" text-anchor=\"middle\">-wx</text><text class=\"teks-redup teks-kecil\" x=\"310\" y=\"124\" text-anchor=\"middle\">owner</text><rect class=\"isi-hijau\" x=\"380\" y=\"90\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"430\" y=\"108\" text-anchor=\"middle\">r-x</text><text class=\"teks-redup teks-kecil\" x=\"430\" y=\"124\" text-anchor=\"middle\">group</text><rect class=\"isi-oranye\" x=\"500\" y=\"90\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"550\" y=\"108\" text-anchor=\"middle\">r--</text><text class=\"teks-redup teks-kecil\" x=\"550\" y=\"124\" text-anchor=\"middle\">other</text><text class=\"teks tebal\" x=\"20\" y=\"154\" text-anchor=\"start\">fileC</text><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"172\" text-anchor=\"start\">u3 · Gb · rwxr-x---</text><rect class=\"isi-oranye\" x=\"140\" y=\"136\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"190\" y=\"154\" text-anchor=\"middle\">---</text><text class=\"teks-redup teks-kecil\" x=\"190\" y=\"170\" text-anchor=\"middle\">other</text><rect class=\"isi-hijau\" x=\"260\" y=\"136\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"310\" y=\"154\" text-anchor=\"middle\">r-x</text><text class=\"teks-redup teks-kecil\" x=\"310\" y=\"170\" text-anchor=\"middle\">group</text><rect class=\"isi-biru\" x=\"380\" y=\"136\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"430\" y=\"154\" text-anchor=\"middle\">rwx</text><text class=\"teks-redup teks-kecil\" x=\"430\" y=\"170\" text-anchor=\"middle\">owner</text><rect class=\"isi-hijau\" x=\"500\" y=\"136\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"550\" y=\"154\" text-anchor=\"middle\">r-x</text><text class=\"teks-redup teks-kecil\" x=\"550\" y=\"170\" text-anchor=\"middle\">group</text><rect class=\"isi-biru\" x=\"140\" y=\"192\" width=\"14\" height=\"14\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"160\" y=\"204\" text-anchor=\"start\">owner</text><rect class=\"isi-hijau\" x=\"240\" y=\"192\" width=\"14\" height=\"14\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"260\" y=\"204\" text-anchor=\"start\">group</text><rect class=\"isi-oranye\" x=\"340\" y=\"192\" width=\"14\" height=\"14\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"360\" y=\"204\" text-anchor=\"start\">other</text></svg>",
-     "caption": "Izin efektif setiap user, sebelum group fileB diubah. Warna = kelas yang dipakai untuk user itu."
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 215\"><title>Izin efektif setiap user pada setiap file, dengan kelas yang dipakai</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks\" x=\"70\" y=\"30\" text-anchor=\"middle\"></text><text class=\"teks tebal\" x=\"190\" y=\"30\" text-anchor=\"middle\">ana</text><text class=\"teks tebal\" x=\"310\" y=\"30\" text-anchor=\"middle\">budi</text><text class=\"teks tebal\" x=\"430\" y=\"30\" text-anchor=\"middle\">citra</text><text class=\"teks tebal\" x=\"550\" y=\"30\" text-anchor=\"middle\">dodi</text><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"62\" text-anchor=\"start\">jadwal.txt</text><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"80\" text-anchor=\"start\">ana · Gx · rw-r-----</text><rect class=\"isi-biru\" x=\"140\" y=\"44\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"190\" y=\"62\" text-anchor=\"middle\">rw-</text><text class=\"teks-redup teks-kecil\" x=\"190\" y=\"78\" text-anchor=\"middle\">owner</text><rect class=\"isi-oranye\" x=\"260\" y=\"44\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"310\" y=\"62\" text-anchor=\"middle\">---</text><text class=\"teks-redup teks-kecil\" x=\"310\" y=\"78\" text-anchor=\"middle\">other</text><rect class=\"isi-hijau\" x=\"380\" y=\"44\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"430\" y=\"62\" text-anchor=\"middle\">r--</text><text class=\"teks-redup teks-kecil\" x=\"430\" y=\"78\" text-anchor=\"middle\">group</text><rect class=\"isi-oranye\" x=\"500\" y=\"44\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"550\" y=\"62\" text-anchor=\"middle\">---</text><text class=\"teks-redup teks-kecil\" x=\"550\" y=\"78\" text-anchor=\"middle\">other</text><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"108\" text-anchor=\"start\">build.sh</text><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"126\" text-anchor=\"start\">budi · Gz · --xrwxr--</text><rect class=\"isi-hijau\" x=\"140\" y=\"90\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"190\" y=\"108\" text-anchor=\"middle\">rwx</text><text class=\"teks-redup teks-kecil\" x=\"190\" y=\"124\" text-anchor=\"middle\">group</text><rect class=\"isi-biru\" x=\"260\" y=\"90\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"310\" y=\"108\" text-anchor=\"middle\">--x</text><text class=\"teks-redup teks-kecil\" x=\"310\" y=\"124\" text-anchor=\"middle\">owner</text><rect class=\"isi-hijau\" x=\"380\" y=\"90\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"430\" y=\"108\" text-anchor=\"middle\">rwx</text><text class=\"teks-redup teks-kecil\" x=\"430\" y=\"124\" text-anchor=\"middle\">group</text><rect class=\"isi-oranye\" x=\"500\" y=\"90\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"550\" y=\"108\" text-anchor=\"middle\">r--</text><text class=\"teks-redup teks-kecil\" x=\"550\" y=\"124\" text-anchor=\"middle\">other</text><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"154\" text-anchor=\"start\">kunci.pem</text><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"172\" text-anchor=\"start\">citra · Gy · rw-r-----</text><rect class=\"isi-oranye\" x=\"140\" y=\"136\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"190\" y=\"154\" text-anchor=\"middle\">---</text><text class=\"teks-redup teks-kecil\" x=\"190\" y=\"170\" text-anchor=\"middle\">other</text><rect class=\"isi-hijau\" x=\"260\" y=\"136\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"310\" y=\"154\" text-anchor=\"middle\">r--</text><text class=\"teks-redup teks-kecil\" x=\"310\" y=\"170\" text-anchor=\"middle\">group</text><rect class=\"isi-biru\" x=\"380\" y=\"136\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"430\" y=\"154\" text-anchor=\"middle\">rw-</text><text class=\"teks-redup teks-kecil\" x=\"430\" y=\"170\" text-anchor=\"middle\">owner</text><rect class=\"isi-hijau\" x=\"500\" y=\"136\" width=\"100\" height=\"40\" rx=\"4\"/><text class=\"teks tebal\" x=\"550\" y=\"154\" text-anchor=\"middle\">r--</text><text class=\"teks-redup teks-kecil\" x=\"550\" y=\"170\" text-anchor=\"middle\">group</text><rect class=\"isi-biru\" x=\"140\" y=\"192\" width=\"14\" height=\"14\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"160\" y=\"204\" text-anchor=\"start\">owner</text><rect class=\"isi-hijau\" x=\"240\" y=\"192\" width=\"14\" height=\"14\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"260\" y=\"204\" text-anchor=\"start\">group</text><rect class=\"isi-oranye\" x=\"340\" y=\"192\" width=\"14\" height=\"14\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"360\" y=\"204\" text-anchor=\"start\">other</text></svg>",
+     "caption": "Izin efektif setiap user sebelum group build.sh diubah. Warna menunjukkan kelas yang dipakai untuk user itu"
     },
     {
      "t": "box",
      "jenis": "jebakan",
      "x": "(1) Pemilik **tidak** otomatis punya semua hak; ia dibatasi bit owner. (2) Kelas tidak digabung: anggota group tidak ikut mendapat hak other. (3) `umask 022` menghapus w untuk group dan other, sehingga file baru 666 menjadi 644."
+    },
+    {
+     "t": "kode",
+     "bahasa": "shell",
+     "x": "$ setfacl -m u:bob:rw report.txt\n$ setfacl -m g:ta:r report.txt\n$ getfacl report.txt\n# file: report.txt\n# owner: alice\nuser::rw-\nuser:bob:rw-\ngroup::r--\ngroup:ta:r--\nmask::rw-\nother::---",
+     "caption": "POSIX ACL penuh disimpan di extended attribute di luar inode, untuk kasus seperti \"bob boleh mengedit dan group ta boleh membaca\" tanpa membuat group baru. **mask** adalah batas atas untuk semua entri user bernama dan group. Hak yang bisa diatur: untuk semua objek (delete, readattr, writeattr, readsecurity, writesecurity, chown), direktori (list, search, add_file, add_subdirectory, delete_child), dan file (read, write, append, execute)"
     },
     {
      "t": "box",
@@ -252,7 +469,7 @@
    ]
   },
   {
-   "judul": "Pencabutan hak akses (revocation)",
+   "judul": "Mencabut hak mudah di ACL dan sulit di capability",
    "blok": [
     {
      "t": "tabel",
@@ -285,13 +502,13 @@
     },
     {
      "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 225\"><title>Empat skema pencabutan (revocation) capability</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"14\" width=\"160\" height=\"42\" rx=\"6\"/><text class=\"teks tebal\" x=\"100\" y=\"40\" text-anchor=\"middle\">Reacquisition</text><text class=\"teks teks-kecil\" x=\"196\" y=\"40\" text-anchor=\"start\">capability dihapus berkala; proses minta lagi → ditolak jika dicabut</text><rect class=\"isi-hijau\" x=\"20\" y=\"66\" width=\"160\" height=\"42\" rx=\"6\"/><text class=\"teks tebal\" x=\"100\" y=\"92\" text-anchor=\"middle\">Back-pointers</text><text class=\"teks teks-kecil\" x=\"196\" y=\"92\" text-anchor=\"start\">objek menyimpan pointer ke semua capability miliknya; ikuti dan ubah</text><rect class=\"isi-oranye\" x=\"20\" y=\"118\" width=\"160\" height=\"42\" rx=\"6\"/><text class=\"teks tebal\" x=\"100\" y=\"144\" text-anchor=\"middle\">Indirection</text><text class=\"teks teks-kecil\" x=\"196\" y=\"144\" text-anchor=\"start\">capability menunjuk entri tabel global; hapus entri → semua capability mati</text><rect class=\"isi-ungu\" x=\"20\" y=\"170\" width=\"160\" height=\"42\" rx=\"6\"/><text class=\"teks tebal\" x=\"100\" y=\"196\" text-anchor=\"middle\">Keys</text><text class=\"teks teks-kecil\" x=\"196\" y=\"196\" text-anchor=\"start\">capability membawa kunci; ganti master key objek → semua kunci lama gagal</text></svg>",
-     "caption": "Reacquisition sederhana tetapi baru berlaku di putaran berikutnya. Back-pointers selektif tetapi mahal dirawat. Indirection dan keys cepat dan mencabut semua pemegang sekaligus (indirection tidak selektif; keys selektif jika satu objek punya beberapa kunci)."
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 225\"><title>Empat skema pencabutan (revocation) capability</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"14\" width=\"160\" height=\"42\" rx=\"6\"/><text class=\"teks tebal\" x=\"100\" y=\"40\" text-anchor=\"middle\">Reacquisition</text><text class=\"teks teks-kecil\" x=\"196\" y=\"40\" text-anchor=\"start\">capability dihapus berkala; proses minta lagi → ditolak jika dicabut</text><rect class=\"kotak\" x=\"20\" y=\"66\" width=\"160\" height=\"42\" rx=\"6\"/><text class=\"teks tebal\" x=\"100\" y=\"92\" text-anchor=\"middle\">Back-pointers</text><text class=\"teks teks-kecil\" x=\"196\" y=\"92\" text-anchor=\"start\">objek menyimpan pointer ke semua capability miliknya; ikuti dan ubah</text><rect class=\"kotak\" x=\"20\" y=\"118\" width=\"160\" height=\"42\" rx=\"6\"/><text class=\"teks tebal\" x=\"100\" y=\"144\" text-anchor=\"middle\">Indirection</text><text class=\"teks teks-kecil\" x=\"196\" y=\"144\" text-anchor=\"start\">capability menunjuk entri tabel global; hapus entri → semua capability mati</text><rect class=\"kotak\" x=\"20\" y=\"170\" width=\"160\" height=\"42\" rx=\"6\"/><text class=\"teks tebal\" x=\"100\" y=\"196\" text-anchor=\"middle\">Keys</text><text class=\"teks teks-kecil\" x=\"196\" y=\"196\" text-anchor=\"start\">capability membawa kunci; ganti master key objek → semua kunci lama gagal</text></svg>",
+     "caption": "Reacquisition sederhana tetapi baru berlaku di putaran berikutnya. Back-pointers selektif tetapi mahal dirawat. Indirection dan keys cepat dan mencabut semua pemegang sekaligus (indirection tidak selektif; keys selektif jika satu objek punya beberapa kunci)"
     },
     {
      "t": "box",
      "jenis": "sering-keluar",
-     "x": "UAS 2025/26: P1 punya read pada F1 dan write pada F2, lalu membuat anak P2 yang mewarisi hak itu. Dua metode untuk mencabut hak P2: misalnya **back-pointers** (dari F1/F2 telusuri semua capability, hapus milik P2) dan **keys** (ganti master key F1/F2 sehingga capability lama P2 tidak berlaku, lalu berikan kunci baru hanya ke P1). Jika sistem memakai ACL, cukup hapus entri P2 dari ACL F1 dan F2."
+     "x": "UAS 2025/26 memuat kasus proses anak yang mewarisi capability induknya, lalu hak anak harus dicabut. Pilih skema yang selektif: **back-pointers** (dari objek telusuri semua capability, hapus milik anak) atau **keys** (ganti master key objek sehingga capability lama tidak berlaku, lalu beri kunci baru hanya ke induk). Kalau sistemnya memakai ACL, cukup hapus entri anak dari ACL objek."
     }
    ]
   }
@@ -374,7 +591,8 @@
    "id": "b14-2",
    "level": 1,
    "tipe": "uraian",
-   "soal": "Jelaskan perbedaan access control list dan capability list pada proteksi OS. (UAS 2013/14, 2025/26)",
+   "polaDari": "UAS 2013/14 dan UAS 2025/26",
+   "soal": "Sistem A menyimpan hak akses bersama setiap file, sedangkan sistem B memberi setiap proses daftar objek yang boleh diaksesnya. Sebut nama kedua pendekatan itu, lalu bandingkan cara keduanya memeriksa akses dan mencabut hak.",
    "jawaban": "ACL = kolom access matrix yang disimpan di objek; capability list = baris yang dipegang domain.",
    "pembahasan": "**ACL**: untuk setiap objek, daftar <domain, hak>; saat akses, OS mencari domain di daftar. Mudah menjawab \"siapa boleh mengakses objek ini\" dan mudah mencabut hak, tetapi pencarian bisa lambat. **Capability list**: untuk setiap domain, daftar <objek, hak>; proses menunjukkan capability saat meminta operasi dan kernel memvalidasinya. Cepat dicek dan mudah menjawab \"domain ini boleh apa saja\", tetapi pencabutan sulit dan capability harus dilindungi dari pemalsuan."
   },
