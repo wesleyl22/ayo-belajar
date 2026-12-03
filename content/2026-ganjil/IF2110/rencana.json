@@ -1,0 +1,128 @@
+{
+ "ujian": "uas",
+ "judul": "Rencana menuju UAS (6 hari)",
+ "dibuat": "2026-12-03",
+ "strategi": [
+  {
+   "t": "box",
+   "jenis": "penting",
+   "x": "UAS 2025/26 terdiri atas empat soal dengan bobot sama: list rekursif ([[bab-13]]), BST ([[bab-15]]), graf ([[bab-16]]), dan studi kasus multilist ([[bab-17]]). Keempat bab itu mendapat waktu paling banyak."
+  },
+  {
+   "t": "list",
+   "items": [
+    "Bab 9–11 dipelajari dulu karena menjadi prasyarat semua soal: prosedur dengan I.S./F.S., pointer, traversal, dan delete dengan dealokasi.",
+    "Bab 12 (kompleksitas) dan bab 14 (mesin kata) tidak muncul di soal UAS tahun lalu, jadi cukup dibaca ringkasan dan flashcard-nya.",
+    "Setiap bab diulang lewat flashcard 1–2 hari sesudah dipelajari dan sekali lagi pada H-1.",
+    "Plan ini dibuat untuk belajar dari nol dengan sekitar 2–5 jam per hari untuk mata kuliah ini, berbagi waktu dengan UAS lain di minggu yang sama."
+   ]
+  }
+ ],
+ "hari": [
+  {
+   "tanggal": "2026-12-03",
+   "jenis": "belajar",
+   "durasi": "2,5 jam",
+   "fokus": [
+    "bab-09",
+    "bab-10"
+   ],
+   "tugas": [
+    "Baca bab 9 semua bagian; telusuri sendiri factorialP1(3, r) di kertas",
+    "Kerjakan latihan cepat bab 9",
+    "Baca bab 10 dan tulis ulang Hitung-LE tanpa melihat jawaban",
+    "Kerjakan latihan cepat bab 10"
+   ]
+  },
+  {
+   "tanggal": "2026-12-04",
+   "jenis": "belajar",
+   "durasi": "3 jam",
+   "fokus": [
+    "bab-11",
+    "bab-12"
+   ],
+   "tugas": [
+    "Baca bab 11 bagian 1–4; gambar kotak-panah untuk insertAfter dan deleteAfter",
+    "Baca bab 11 bagian 5–6 dan ikuti jejak deleteNeg",
+    "Kerjakan latihan cepat bab 11 (termasuk sortedInsert)",
+    "Bab 12: baca ringkasan, tabel kompleksitas, lalu flashcard"
+   ]
+  },
+  {
+   "tanggal": "2026-12-05",
+   "jenis": "belajar",
+   "durasi": "2 jam",
+   "fokus": [
+    "bab-13"
+   ],
+   "tugas": [
+    "Baca bab 13 bagian 1–4 (length, search, deleteX)",
+    "Baca bab 13 bagian 5–7 (disiplin memori, makeCons vs copy, membaca realisasi)",
+    "Kerjakan latihan cepat bab 13 tanpa melihat pembahasan"
+   ]
+  },
+  {
+   "tanggal": "2026-12-06",
+   "jenis": "review",
+   "durasi": "30 menit",
+   "fokus": [
+    "bab-09",
+    "bab-10",
+    "bab-11"
+   ],
+   "tugas": [
+    "Flashcard bab 9–11: hanya yang belum hafal",
+    "Ulangi latihan cepat bab 11 yang dinilai Ragu atau Belum"
+   ]
+  },
+  {
+   "tanggal": "2026-12-07",
+   "jenis": "belajar",
+   "durasi": "2,5 jam",
+   "fokus": [
+    "bab-15"
+   ],
+   "tugas": [
+    "Baca bab 15 bagian 1–4 (istilah, traversal, nbElmt, nbLeaf, depth)",
+    "Baca bab 15 bagian 6 (BST: insert dengan count, delete) dan gambar ulang contoh hapus 20",
+    "Kerjakan latihan cepat bab 15 (countRange, hapus akar)"
+   ]
+  },
+  {
+   "tanggal": "2026-12-08",
+   "jenis": "latihan",
+   "durasi": "5 jam",
+   "fokus": [
+    "bab-16",
+    "bab-17",
+    "bab-18",
+    "bab-14",
+    "bab-13",
+    "bab-15"
+   ],
+   "tugas": [
+    "Baca bab 16 dan tulis ulang searchEdge, insertEdge, deleteNode dari spesifikasinya",
+    "Baca bab 17 dan tulis ulang AddAnak dan AddRel",
+    "Bab 18 dan bab 14: baca ringkasan dan contoh jejak saja",
+    "Kerjakan ulang latihan cepat bab 13, 15, 16, 17 tanpa catatan (60 menit)",
+    "Flashcard bab 11–17: hanya yang belum hafal"
+   ]
+  },
+  {
+   "tanggal": "2026-12-09",
+   "jenis": "review",
+   "durasi": "30 menit",
+   "fokus": [
+    "bab-13",
+    "bab-15",
+    "bab-16",
+    "bab-17"
+   ],
+   "tugas": [
+    "Sebelum ujian: baca ringkasan bab 13, 15, 16, 17 dan daftar periksa kesalahan memori di bab 13",
+    "Tidak ada materi baru"
+   ]
+  }
+ ]
+}

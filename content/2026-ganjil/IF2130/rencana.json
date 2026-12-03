@@ -1,0 +1,98 @@
+{
+ "ujian": "uas",
+ "judul": "Rencana menuju UAS (5 hari belajar)",
+ "dibuat": "2026-12-03",
+ "strategi": [
+  {
+   "t": "box",
+   "jenis": "penting",
+   "x": "Bobot UAS tahun-tahun lalu paling besar di disk scheduling dan RAID ([[bab-10]]), keamanan ([[bab-15]]), proteksi ([[bab-14]]), dan manajemen memori ([[bab-08]]). Bab-bab ini mendapat waktu terbanyak; file-system interface ([[bab-12]]) dan I/O ([[bab-11]]) jarang keluar, jadi dibaca lebih singkat."
+  },
+  {
+   "t": "list",
+   "items": [
+    "Deadlock dan Banker's algorithm (materi UTS) juga sering muncul di UAS, jadi ada satu jam untuk mengulangnya dari slide UTS pada hari ujian.",
+    "Urutan mengikuti prasyarat: memori → virtual memory → mass storage, lalu file system → proteksi → keamanan.",
+    "Hari sebelum ujian dipakai untuk mata kuliah lain yang diujikan lebih dulu, sehingga bab 12–15 dipelajari sesudahnya dan pagi hari ujian dipakai untuk review saja."
+   ]
+  }
+ ],
+ "hari": [
+  {
+   "tanggal": "2026-12-04",
+   "jenis": "belajar",
+   "durasi": "1,5 jam",
+   "fokus": [
+    "bab-08"
+   ],
+   "tugas": [
+    "Baca bab 8; hitung ulang contoh paging dan EAT dengan TLB",
+    "Kerjakan latihan cepat bab 8"
+   ]
+  },
+  {
+   "tanggal": "2026-12-05",
+   "jenis": "belajar",
+   "durasi": "3 jam",
+   "fokus": [
+    "bab-09",
+    "bab-10"
+   ],
+   "tugas": [
+    "Baca bab 9; kerjakan sendiri FIFO, OPT, LRU untuk string contoh",
+    "Baca bab 10; hitung ulang FCFS, SSTF, SCAN, C-SCAN, C-LOOK dari head 53",
+    "Kerjakan latihan cepat bab 9 dan 10"
+   ]
+  },
+  {
+   "tanggal": "2026-12-06",
+   "jenis": "belajar",
+   "durasi": "1 jam",
+   "fokus": [
+    "bab-11",
+    "bab-08"
+   ],
+   "tugas": [
+    "Baca bab 11: bedakan polling, interrupt, DMA",
+    "Flashcard bab 8: hanya yang belum hafal"
+   ]
+  },
+  {
+   "tanggal": "2026-12-09",
+   "jenis": "belajar",
+   "durasi": "4,5 jam",
+   "fokus": [
+    "bab-12",
+    "bab-13",
+    "bab-14",
+    "bab-15",
+    "bab-09",
+    "bab-10"
+   ],
+   "tugas": [
+    "Bab 12: baca ringkasan dan tabel metode akses saja (30 menit)",
+    "Baca bab 13; hitung ulang ukuran file maksimum inode",
+    "Baca bab 14 dan kerjakan latihan cepatnya (access matrix, ACL vs capability)",
+    "Baca bab 15 dan kerjakan latihan cepatnya",
+    "Flashcard bab 9–10: hanya yang belum hafal"
+   ]
+  },
+  {
+   "tanggal": "2026-12-10",
+   "jenis": "review",
+   "durasi": "3 jam",
+   "fokus": [
+    "bab-10",
+    "bab-14",
+    "bab-15",
+    "bab-08"
+   ],
+   "tugas": [
+    "Ulangi deadlock dan Banker's algorithm dari slide UTS (60 menit)",
+    "Ulangi latihan cepat bab 10, 14, 15 yang dinilai Ragu atau Belum",
+    "Flashcard bab 8–15: hanya yang belum hafal",
+    "Tidak ada materi baru"
+   ]
+  }
+ ]
+}

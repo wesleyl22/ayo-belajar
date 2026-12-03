@@ -8,7 +8,9 @@
  "ujian": [
   {
    "id": "uas",
-   "nama": "UAS"
+   "nama": "UAS",
+   "tanggal": "2026-12-09",
+   "jam": "09.15–12.15"
   }
  ],
  "bab": [
@@ -119,5 +121,6 @@
     "Penghapusan node harus disertai dealokasi"
    ]
   }
- ]
+ ],
+ "rencana": true
 }
