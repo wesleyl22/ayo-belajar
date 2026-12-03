@@ -1,0 +1,458 @@
+{
+ "id": "bab-01",
+ "nomor": 1,
+ "judul": "Hak atas kekayaan intelektual",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [],
+ "sumber": "Slide 2026 IF2180_9 HKI dan Lisensi Software, slide 1–41 dan lampiran 71–77",
+ "satuKalimat": "HKI adalah hak eksklusif yang diberikan negara atas hasil pikiran manusia, dibagi menjadi hak cipta (karya ilmu, seni, sastra, termasuk software) dan hak kekayaan industri (paten, merek, desain, rahasia dagang, dan lain-lain), dan pemiliknya bisa memberi izin pakai lewat lisensi.",
+ "jembatan": "Sebelum UTS kamu belajar etika profesi: apa yang pantas dilakukan seorang insinyur perangkat lunak. HKI adalah sisi hukumnya. Kode yang kamu tulis, nama aplikasimu, dan algoritma barumu semuanya bisa dilindungi, dan sebaliknya kamu bisa melanggar hak orang lain tanpa sadar. Bab ini memberi peta jenis-jenis HKI; [[bab-02]] menerapkannya khusus pada lisensi perangkat lunak.",
+ "bagian": [
+  {
+   "judul": "HKI memberi hak monopoli sementara agar orang mau berinovasi",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Bayangkan kamu menghabiskan setahun membuat aplikasi, lalu orang lain menyalinnya dan menjual lebih murah. Tanpa perlindungan, tidak ada alasan untuk berinovasi. HKI menyelesaikan ini: negara memberi pencipta hak eksklusif untuk sementara, sebagai imbalan karena karyanya akhirnya bermanfaat bagi banyak orang."
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Hak atas Kekayaan Intelektual (HKI)",
+     "x": "Hak monopoli atau hak eksklusif yang diberikan oleh pemerintah kepada seseorang atau sekelompok orang atas hasil penemuan dari pekerjaan penelitian di bidang teknologi, atau hasil ciptaan di bidang ilmu, seni, dan sastra. Termasuk juga pemakaian simbol atau lambang dagang."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Motivasi**: kemajuan manusia bergantung pada kemampuan menciptakan karya baru di bidang teknologi dan budaya; perlindungan hukum mendorong orang terus mencari sumber inovasi. Promosi dan perlindungan HKI memacu pertumbuhan ekonomi, menciptakan lapangan kerja dan industri baru, serta meningkatkan kualitas hidup.",
+      "**Manfaat**: menyeimbangkan kepentingan inovator dan kepentingan umum; memberi lingkungan tempat kreativitas berkembang sehingga bermanfaat bagi banyak orang; menjadi katalisator pengembangan ekonomi serta kesejahteraan sosial dan budaya.",
+      "**Contoh manfaat**: industri film, rekaman, dan software tidak akan berkembang tanpa hak cipta; tanpa royalti paten, peneliti kurang bersemangat menghasilkan produk lebih baik; tanpa perlindungan merek, konsumen tidak percaya diri membeli produk asli."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Sisi negatif: perang ekonomi",
+     "x": "Slide juga menyebut sisi gelapnya. Setelah perang dingin, persaingan bergeser menjadi perang ekonomi yang dimotori negara maju (blok ekonomi Amerika, Eropa, Asia) dan diarahkan ke negara berkembang yang kaya sumber daya alam. Senjatanya: HAM, demokrasi, lingkungan hidup, HAKI, dan standar internasional seperti ISO 9000. Jadi pernyataan \"HKI hanya menguntungkan inovator tanpa memperhatikan kepentingan umum\" salah, tetapi HKI juga bisa dipakai sebagai alat ekonomi antarnegara."
+    }
+   ]
+  },
+  {
+   "judul": "Sejarahnya bermula dari sengketa menyalin buku",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 140\"><title>Tonggak sejarah perlindungan kekayaan intelektual</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"30\" y1=\"70\" x2=\"700\" y2=\"70\"/><circle class=\"kotak\" cx=\"60\" cy=\"70\" r=\"8\"/><text class=\"teks tebal teks-kecil\" x=\"60\" y=\"50\" text-anchor=\"middle\">561</text><text class=\"teks teks-kecil\" x=\"60\" y=\"100\" text-anchor=\"middle\">Battle of the Book</text><text class=\"teks-redup teks-kecil\" x=\"60\" y=\"118\" text-anchor=\"middle\">Irlandia</text><circle class=\"kotak\" cx=\"160\" cy=\"70\" r=\"8\"/><text class=\"teks tebal teks-kecil\" x=\"160\" y=\"50\" text-anchor=\"middle\">1555</text><text class=\"teks teks-kecil\" x=\"160\" y=\"100\" text-anchor=\"middle\">Henry II</text><text class=\"teks-redup teks-kecil\" x=\"160\" y=\"118\" text-anchor=\"middle\">umumkan penemuan</text><circle class=\"kotak\" cx=\"260\" cy=\"70\" r=\"8\"/><text class=\"teks tebal teks-kecil\" x=\"260\" y=\"50\" text-anchor=\"middle\">1709</text><text class=\"teks teks-kecil\" x=\"260\" y=\"100\" text-anchor=\"middle\">Statuta Anne</text><text class=\"teks-redup teks-kecil\" x=\"260\" y=\"118\" text-anchor=\"middle\">cetak 14 th</text><circle class=\"kotak\" cx=\"360\" cy=\"70\" r=\"8\"/><text class=\"teks tebal teks-kecil\" x=\"360\" y=\"50\" text-anchor=\"middle\">1845</text><text class=\"teks teks-kecil\" x=\"360\" y=\"100\" text-anchor=\"middle\">istilah IP</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"118\" text-anchor=\"middle\">pengadilan AS</text><circle class=\"kotak\" cx=\"460\" cy=\"70\" r=\"8\"/><text class=\"teks tebal teks-kecil\" x=\"460\" y=\"50\" text-anchor=\"middle\">1883</text><text class=\"teks teks-kecil\" x=\"460\" y=\"100\" text-anchor=\"middle\">Konvensi Paris</text><text class=\"teks-redup teks-kecil\" x=\"460\" y=\"118\" text-anchor=\"middle\">properti industri</text><circle class=\"kotak\" cx=\"560\" cy=\"70\" r=\"8\"/><text class=\"teks tebal teks-kecil\" x=\"560\" y=\"50\" text-anchor=\"middle\">1886</text><text class=\"teks teks-kecil\" x=\"560\" y=\"100\" text-anchor=\"middle\">Konvensi Berne</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"118\" text-anchor=\"middle\">sastra dan seni</text><circle class=\"isi-kuning\" cx=\"660\" cy=\"70\" r=\"8\"/><text class=\"teks tebal teks-kecil\" x=\"660\" y=\"50\" text-anchor=\"middle\">1989</text><text class=\"teks teks-kecil\" x=\"660\" y=\"100\" text-anchor=\"middle\">UU 6/1989</text><text class=\"teks-redup teks-kecil\" x=\"660\" y=\"118\" text-anchor=\"middle\">paten pertama RI</text></svg>",
+     "caption": "Dari abad ke-6 sampai UU paten pertama Indonesia"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**561, Irlandia (Battle of the Book, Pertempuran Cul Dreimhne)**: Saint Columba menyalin manuskrip kitab suci milik Saint Finnian. Raja Diarmait memutuskan \"setiap sapi memiliki anaknya, maka setiap buku memiliki salinannya\": salinan ikut milik pemilik aslinya.",
+      "**1555, Prancis**: Raja Henry II mewajibkan deskripsi penemuan diumumkan. Yang pertama adalah teropong pengukur jarak karya Abel Foullon.",
+      "**1709, Inggris (Statuta Anne)**: hak eksklusif penulis mencetak dan menerbitkan bukunya selama 14 tahun; diganti Copyright Act 1842.",
+      "**1845**: istilah \"intellectual property\" pertama kali dipakai di pengadilan Amerika.",
+      "**1883 Konvensi Paris** (perlindungan properti industri) dan **1886 Konvensi Berne** (karya sastra dan seni); keduanya kini dikelola WIPO (World Intellectual Property Organization)."
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Tahun",
+      "UU paten Indonesia"
+     ],
+     "baris": [
+      [
+       "1989",
+       "UU No. 6 Tahun 1989 (Presiden Soeharto), UU paten nasional pertama"
+      ],
+      [
+       "1997",
+       "UU No. 13 Tahun 1997"
+      ],
+      [
+       "2001",
+       "UU No. 14 Tahun 2001 tentang Paten"
+      ],
+      [
+       "2016",
+       "UU No. 13 Tahun 2016 tentang Paten (terbaru)"
+      ],
+      [
+       "2020",
+       "RUU Cipta Kerja Pasal 110"
+      ]
+     ],
+     "caption": "Perkembangan UU paten di Indonesia"
+    },
+    {
+     "t": "p",
+     "x": "Indonesia ikut menandatangani GATT (General Agreement on Trade and Tariff). Di dalamnya ada aturan perlindungan HKI bernama **TRIPS** (Trade Related Intellectual Property Rights), dan setiap anggota harus meratifikasi UU HKI yang ditetapkan WIPO. Tiga UU HKI utama di Indonesia: UU Paten, UU Hak Cipta, dan UU Merek Dagang."
+    }
+   ]
+  },
+  {
+   "judul": "HKI dibagi menjadi hak cipta dan hak kekayaan industri",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 384\"><title>Dua kelompok besar HKI; hak kekayaan industri terbagi lagi menjadi tujuh</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"270\" y=\"14\" width=\"180\" height=\"44\" rx=\"10\"/><text class=\"teks tebal\" x=\"360.0\" y=\"41.0\" text-anchor=\"middle\">HKI</text><rect class=\"kotak\" x=\"60\" y=\"96\" width=\"200\" height=\"48\" rx=\"10\"/><text class=\"teks tebal\" x=\"160.0\" y=\"117.0\" text-anchor=\"middle\">Hak cipta</text><text class=\"teks-redup teks-kecil\" x=\"160.0\" y=\"135.0\" text-anchor=\"middle\">copyright</text><rect class=\"kotak\" x=\"420\" y=\"96\" width=\"260\" height=\"48\" rx=\"10\"/><text class=\"teks tebal\" x=\"550.0\" y=\"117.0\" text-anchor=\"middle\">Hak kekayaan industri</text><text class=\"teks-redup teks-kecil\" x=\"550.0\" y=\"135.0\" text-anchor=\"middle\">industrial property rights</text><line class=\"garis\" x1=\"330\" y1=\"58\" x2=\"170\" y2=\"94\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"390\" y1=\"58\" x2=\"540\" y2=\"94\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"440\" y=\"168\" width=\"260\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"570\" y=\"186\" text-anchor=\"middle\">1. Paten</text><rect class=\"kotak\" x=\"440\" y=\"198\" width=\"260\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"570\" y=\"216\" text-anchor=\"middle\">2. Merek</text><rect class=\"kotak\" x=\"440\" y=\"228\" width=\"260\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"570\" y=\"246\" text-anchor=\"middle\">3. Desain industri</text><rect class=\"kotak\" x=\"440\" y=\"258\" width=\"260\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"570\" y=\"276\" text-anchor=\"middle\">4. Desain tata letak sirkuit terpadu</text><rect class=\"kotak\" x=\"440\" y=\"288\" width=\"260\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"570\" y=\"306\" text-anchor=\"middle\">5. Rahasia dagang</text><rect class=\"kotak\" x=\"440\" y=\"318\" width=\"260\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"570\" y=\"336\" text-anchor=\"middle\">6. Praktik persaingan curang</text><rect class=\"kotak\" x=\"440\" y=\"348\" width=\"260\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"570\" y=\"366\" text-anchor=\"middle\">7. Indikasi geografis</text><path class=\"garis\" d=\"M430,144 L430,361\" fill=\"none\"/><line class=\"garis\" x1=\"430\" y1=\"181\" x2=\"438\" y2=\"181\"/><line class=\"garis\" x1=\"430\" y1=\"211\" x2=\"438\" y2=\"211\"/><line class=\"garis\" x1=\"430\" y1=\"241\" x2=\"438\" y2=\"241\"/><line class=\"garis\" x1=\"430\" y1=\"271\" x2=\"438\" y2=\"271\"/><line class=\"garis\" x1=\"430\" y1=\"301\" x2=\"438\" y2=\"301\"/><line class=\"garis\" x1=\"430\" y1=\"331\" x2=\"438\" y2=\"331\"/><line class=\"garis\" x1=\"430\" y1=\"361\" x2=\"438\" y2=\"361\"/><text class=\"teks-redup teks-kecil\" x=\"160\" y=\"170\" text-anchor=\"middle\">karya ilmu, seni, sastra</text><text class=\"teks-redup teks-kecil\" x=\"160\" y=\"190\" text-anchor=\"middle\">termasuk program komputer</text></svg>",
+     "caption": "Program komputer masuk hak cipta; teknologi pembuatan produk masuk paten"
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Hak cipta",
+       "en": "copyright",
+       "arti": "Hak eksklusif pencipta atau penerima hak untuk mengumumkan atau memperbanyak ciptaannya, atau memberi izin untuk itu (UU No. 19 Tahun 2002)."
+      },
+      {
+       "term": "Paten",
+       "en": "patent",
+       "arti": "Hak eksklusif dari negara kepada inventor atas invensinya di bidang teknologi, untuk waktu tertentu melaksanakan sendiri atau mengizinkan pihak lain (UU No. 14 Tahun 2001 Pasal 1 ayat 1)."
+      },
+      {
+       "term": "Merek",
+       "en": "trademark",
+       "arti": "Tanda berupa gambar, nama, kata, huruf, angka, susunan warna, atau kombinasinya yang memiliki daya pembeda dan dipakai dalam perdagangan barang atau jasa (UU No. 15 Tahun 2001)."
+      },
+      {
+       "term": "Desain industri",
+       "arti": "Kreasi bentuk, konfigurasi, atau komposisi garis/warna dua atau tiga dimensi yang memberi kesan estetis dan dapat dipakai menghasilkan produk (UU No. 31 Tahun 2000)."
+      },
+      {
+       "term": "Desain tata letak sirkuit terpadu",
+       "arti": "Produk jadi atau setengah jadi berisi elemen, minimal satu elemen aktif, yang dibentuk terpadu dalam bahan semikonduktor untuk menghasilkan fungsi elektronik (UU No. 32 Tahun 2000)."
+      },
+      {
+       "term": "Rahasia dagang",
+       "arti": "Informasi yang tidak diketahui umum di bidang teknologi/bisnis, bernilai ekonomi, dan dijaga kerahasiaannya oleh pemiliknya (UU No. 30 Tahun 2000)."
+      },
+      {
+       "term": "Monopoli dan persaingan usaha tidak sehat",
+       "arti": "Monopoli: penguasaan produksi/pemasaran oleh satu pelaku atau kelompok. Persaingan tidak sehat: persaingan dengan cara tidak jujur, melawan hukum, atau menghambat persaingan (UU No. 5 Tahun 1999)."
+      },
+      {
+       "term": "Indikasi geografis",
+       "arti": "Perlindungan hukum atas nama asal barang: pihak yang tidak berhak tidak boleh memakai nama daerah bila menipu konsumen soal asal produk (UU No. 15 Tahun 2001, PP No. 51 Tahun 2007)."
+      }
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "",
+      "Hak cipta",
+      "Paten",
+      "Merek"
+     ],
+     "baris": [
+      [
+       "Melindungi",
+       "ciptaan ilmu, seni, sastra: buku cetakan, software, rekaman musik, lukisan, patung, drama, fotografi",
+       "penemuan bidang teknologi: produk dan proses",
+       "logo, lambang, gambar, tulisan untuk perusahaan atau barang/jasa"
+      ],
+      [
+       "Dasar pemberian hak",
+       "pertama mencipta dan mengumumkan (publikasi, pamer, edar)",
+       "kebaruan (novelty): belum diketahui dan belum dipublikasikan; diutamakan pendaftar terdahulu",
+       "pertama mendaftarkan; tidak mirip merek terdaftar"
+      ],
+      [
+       "Sifat",
+       "otomatis; tidak wajib didaftar, tapi tanpa daftar sulit mengusut",
+       "harus didaftarkan",
+       "harus didaftarkan"
+      ],
+      [
+       "Masa perlindungan",
+       "selama hidup pencipta + 50 tahun",
+       "paten sederhana/utility 10 tahun (tidak bisa diperpanjang); paten biasa 20 tahun",
+       "10 tahun, dapat diperpanjang terus setiap 10 tahun"
+      ]
+     ],
+     "caption": "Perbandingan tiga HKI yang paling sering ditanyakan (versi slide)"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Hak cipta melindungi **wujud** karya yang bisa digandakan dan dikomersialkan, bukan idenya. Paten melindungi **penemuan teknologi** yang baru. Contoh paten dari slide: invensi machine learning, yang biasanya terletak pada struktur model, proses pelatihan, persiapan data input, pemetaan input ke model, atau pascapemrosesan output."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Slide mengutip UU lama untuk hak cipta (UU 19/2002, hidup + 50 tahun) dan merek (UU 15/2001). UU yang berlaku sekarang adalah UU No. 28 Tahun 2014 tentang Hak Cipta (umumnya seumur hidup + 70 tahun) dan UU No. 20 Tahun 2016 tentang Merek. Di ujian, ikuti angka di slide kecuali soal menyebut UU yang baru."
+    },
+    {
+     "t": "p",
+     "x": "Indikasi geografis penting untuk Indonesia sebagai negara megadiversity: banyak produk daerah sudah dikenal di pasar internasional dan bernilai ekonomi tinggi, misalnya Java Coffee, Gayo Coffee, Toraja Coffee, Tembakau Deli, dan Muntok White Pepper. Nama daerah itu menjadi nilai tambah komersial."
+    },
+    {
+     "t": "contoh",
+     "judul": "Mengelompokkan contoh ke jenis HKI",
+     "soal": "Masuk jenis HKI apa: (a) aplikasi mobile buatanmu, (b) nama dan logo aplikasinya, (c) metode baru kompresi video yang belum pernah dipublikasikan, (d) bentuk botol minuman yang unik, (e) resep rahasia saus sebuah restoran, (f) \"Kopi Gayo\"?",
+     "langkah": [
+      "(a) Program komputer adalah ciptaan: **hak cipta**.",
+      "(b) Logo dan nama dagang: **merek**.",
+      "(c) Penemuan teknologi yang baru: **paten**.",
+      "(d) Kreasi bentuk dengan kesan estetis untuk produk: **desain industri**.",
+      "(e) Informasi bisnis bernilai ekonomi yang dijaga kerahasiaannya: **rahasia dagang**.",
+      "(f) Nama asal barang: **indikasi geografis**."
+     ],
+     "jawaban": "Hak cipta, merek, paten, desain industri, rahasia dagang, indikasi geografis"
+    }
+   ]
+  },
+  {
+   "judul": "Lisensi adalah izin memakai HKI orang lain, biasanya dengan royalti",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Lisensi",
+     "x": "Pemberian izin atau hak dari satu pihak ke pihak lain untuk memproduksi produk atau jasa tertentu yang dilindungi (barang, karya cipta, atau proses produksi), berdasarkan perjanjian antara pemberi dan penerima lisensi. Biasanya penerima membayar **royalti**."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Jenis lisensi",
+      "Isi",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "1. Atas hak kekayaan intelektual",
+       "hak memakai dan menyalin karya, misalnya software; memuat syarat dan ketentuan (jangka waktu), wilayah, pembaruan, dan syarat lain",
+       "lisensi software yang hanya berlaku 1 tahun dan untuk satu nomor seri"
+      ],
+      [
+       "2. Merek barang/jasa",
+       "izin mendistribusikan atau menjual produk di bawah merek pemilik tanpa takut dituntut",
+       "produk luar negeri dipasarkan dengan nama lain di negara sendiri"
+      ],
+      [
+       "3. Hasil seni dan karakter",
+       "izin menyalin dan mendistribusikan karya seni dan karakter",
+       "karakter Mickey Mouse di merchandise"
+      ],
+      [
+       "4. Bidang pendidikan",
+       "buku; gelar akademis juga lisensi dari universitas",
+       "D1, D3 (Ahli Madya), S1, S2, S3"
+      ],
+      [
+       "5. Massal",
+       "izin perorangan memakai software di satu (atau lebih) komputer, tertuang dalam EULA",
+       "End User License Agreement saat instalasi"
+      ]
+     ],
+     "caption": "Lima jenis lisensi menurut slide"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Pembatasan **wilayah** pada lisensi artinya produk hanya boleh dipakai di region tertentu: lisensi untuk \"Amerika Utara\" (AS dan Kanada) tidak berlaku di Indonesia, dan sebaliknya. Pembatasan **jangka waktu** melindungi pemilik dari perubahan pasar dan dari satu nomor seri dipakai di banyak alamat IP."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Bidang",
+      "UU (urut waktu, menurut lampiran slide)"
+     ],
+     "baris": [
+      [
+       "Hak cipta",
+       "UU 6/1982 → UU 7/1987 (perubahan) → UU 12/1997 (perubahan) → UU 19/2002"
+      ],
+      [
+       "Merek",
+       "UU 19/1992 → UU 14/1997 (perubahan) → UU 15/2001"
+      ],
+      [
+       "Paten",
+       "UU 6/1989 → UU 13/1997 (perubahan) → UU 14/2001"
+      ],
+      [
+       "Rahasia dagang, desain industri, DTLST",
+       "UU 30/2000, UU 31/2000, UU 32/2000"
+      ]
+     ],
+     "caption": "Daftar UU HKI di lampiran slide"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Urutan",
+      "Peraturan"
+     ],
+     "baris": [
+      [
+       "1",
+       "Undang-undang"
+      ],
+      [
+       "2",
+       "Peraturan pemerintah"
+      ],
+      [
+       "3",
+       "Keputusan presiden"
+      ],
+      [
+       "4",
+       "Peraturan menteri"
+      ],
+      [
+       "5",
+       "Keputusan menteri"
+      ],
+      [
+       "6",
+       "Keputusan Dirjen HKI"
+      ]
+     ],
+     "caption": "Urutan peraturan terkait HKI (lampiran slide)"
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "HKI: hak eksklusif dari pemerintah atas hasil penemuan teknologi atau ciptaan ilmu, seni, sastra, termasuk simbol dagang",
+  "Manfaat: seimbangkan inovator dan kepentingan umum, dorong kreativitas, katalisator ekonomi; sisi negatif: alat perang ekonomi",
+  "Sejarah: Battle of the Book 561, Henry II 1555, Statuta Anne 1709, Konvensi Paris 1883 dan Berne 1886 (WIPO); Indonesia: UU Paten 6/1989 sampai 13/2016, TRIPS",
+  "Jenis: hak cipta dan 7 hak kekayaan industri (paten, merek, desain industri, DTLST, rahasia dagang, persaingan curang, indikasi geografis)",
+  "Hak cipta otomatis, hidup + 50 tahun (slide); paten berdasar kebaruan, 10/20 tahun; merek berdasar pendaftaran pertama, 10 tahun dapat diperpanjang",
+  "Lima jenis lisensi: atas HKI, merek, seni dan karakter, pendidikan, massal (EULA)"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "HKI",
+   "belakang": "Hak monopoli/eksklusif dari pemerintah atas hasil penemuan teknologi atau ciptaan ilmu, seni, sastra, termasuk lambang dagang."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga manfaat sistem HKI",
+   "belakang": "Menyeimbangkan kepentingan inovator dan umum; lingkungan agar kreativitas berkembang; katalisator ekonomi, sosial, budaya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Senjata perang ekonomi menurut slide",
+   "belakang": "HAM, demokrasi, lingkungan hidup, HAKI, standar internasional (ISO 9000)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Putusan Battle of the Book (561)",
+   "belakang": "Setiap sapi memiliki anaknya, maka setiap buku memiliki salinannya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Statuta Anne (1709)",
+   "belakang": "Hak eksklusif penulis mencetak dan menerbitkan bukunya selama 14 tahun; diganti Copyright Act 1842."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Konvensi Paris vs Berne",
+   "belakang": "Paris 1883: properti industri. Berne 1886: karya sastra dan seni. Keduanya dikelola WIPO."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "TRIPS",
+   "belakang": "Trade Related Intellectual Property Rights, aturan HKI dalam GATT yang wajib diratifikasi anggota."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tujuh hak kekayaan industri",
+   "belakang": "Paten, merek, desain industri, desain tata letak sirkuit terpadu, rahasia dagang, praktik persaingan curang, indikasi geografis."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Dasar pemberian hak cipta, paten, merek",
+   "belakang": "Cipta: pertama mencipta dan mengumumkan (otomatis). Paten: kebaruan, pendaftar terdahulu. Merek: pertama mendaftarkan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Masa perlindungan (slide)",
+   "belakang": "Hak cipta: hidup + 50 th. Paten sederhana 10 th, paten biasa 20 th. Merek 10 th, dapat diperpanjang tiap 10 th."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Program komputer dilindungi oleh",
+   "belakang": "Hak cipta (bersama buku, musik, lukisan, fotografi)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima jenis lisensi",
+   "belakang": "Atas HKI, merek barang/jasa, hasil seni dan karakter, bidang pendidikan, massal."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "EULA",
+   "belakang": "End User License Agreement: rincian lisensi massal software."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b01-1",
+   "level": 1,
+   "tipe": "benar-salah",
+   "soal": "Seorang mahasiswa membuat game. Mana yang dilindungi **hak cipta**? (A) kode sumber game, (B) mesin fisika baru yang belum pernah dipublikasikan dan ia daftarkan, (C) ilustrasi karakter yang ia gambar, (D) nama studio dan logonya, (E) musik latar ciptaannya.",
+   "jawaban": "A ya, B tidak, C ya, D tidak, E ya",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Kode sumber (program komputer), gambar, dan musik adalah ciptaan di bidang ilmu, seni, dan sastra. Penemuan teknologi yang baru masuk paten; nama dan logo studio masuk merek."
+    }
+   ]
+  },
+  {
+   "id": "b01-2",
+   "level": 1,
+   "tipe": "benar-salah",
+   "soal": "Benar atau salah: (A) hak cipta harus didaftarkan dulu agar berlaku, (B) paten biasa berlaku 20 tahun, (C) merek dilindungi 10 tahun dan bisa diperpanjang, (D) paten sederhana bisa diperpanjang menjadi 20 tahun, (E) dasar pemberian paten adalah kebaruan.",
+   "jawaban": "A salah, B benar, C benar, D salah, E benar",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Hak cipta bersifat otomatis sejak mencipta dan mengumumkan; pendaftaran hanya memudahkan pembuktian. Paten sederhana 10 tahun dan tidak dapat diperpanjang."
+    }
+   ]
+  },
+  {
+   "id": "b01-3",
+   "level": 2,
+   "tipe": "pg",
+   "soal": "Sebuah startup membeli lisensi software yang hanya boleh dipakai di kantor cabang Singapura, bukan di Jakarta. Bagian lisensi atas HKI yang mengatur ini adalah",
+   "pilihan": [
+    "Wilayah (territory)",
+    "Syarat dan ketentuan (jangka waktu)",
+    "Pembaruan (renewal)",
+    "EULA lisensi massal"
+   ],
+   "jawaban": "Wilayah (territory)",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Pembatasan wilayah membatasi pemakaian produk pada region tertentu, seperti contoh lisensi Amerika Utara yang tidak berlaku di Indonesia."
+    }
+   ]
+  },
+  {
+   "id": "b01-4",
+   "level": 2,
+   "tipe": "benar-salah",
+   "soal": "Benar atau salah: (A) tujuan HKI adalah agar karya baru tidak pernah bisa dipakai publik, (B) tanpa royalti paten, peneliti kurang terdorong membuat produk lebih baik, (C) perlindungan merek membuat konsumen yakin membeli barang asli, (D) HKI pernah disebut sebagai salah satu senjata perang ekonomi negara maju, (E) industri software tidak terpengaruh ada atau tidaknya hak cipta.",
+   "jawaban": "A salah, B benar, C benar, D benar, E salah",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "HKI memberi hak eksklusif **sementara** dan menyeimbangkan inovator dengan kepentingan umum, jadi A salah. Slide menyebut industri film, rekaman, dan software tidak akan berkembang tanpa hak cipta, jadi E salah. D adalah sisi negatif yang disebut slide."
+    }
+   ]
+  }
+ ]
+}

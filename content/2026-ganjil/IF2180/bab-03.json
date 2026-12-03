@@ -1,0 +1,336 @@
+{
+ "id": "bab-03",
+ "nomor": 3,
+ "judul": "Sertifikasi profesi TI",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [],
+ "sumber": "Slide 2026 IF2180_10 Sertifikasi IT, slide 1–53",
+ "satuKalimat": "Sertifikasi adalah bukti dari pihak ketiga bahwa seseorang kompeten di suatu bidang, diperoleh lewat proses formal dan berlaku terbatas sehingga harus dirawat; di Indonesia standarnya adalah SKKNI, jenjangnya diatur KKNI, dan pengujinya LSP berlisensi BNSP.",
+ "jembatan": "Semua orang mengaku kompeten, tapi pemberi kerja butuh bukti. Ijazah membuktikan pendidikan formal; sertifikasi membuktikan kemampuan kerja di bidang tertentu, termasuk yang didapat dari pelatihan dan pengalaman. Bab ini menjawab siapa yang memberi sertifikasi, sifatnya, manfaatnya, dan bagaimana pemerintah Indonesia menyusunnya.",
+ "bagian": [
+  {
+   "judul": "Sertifikasi adalah penilaian pihak ketiga atas kompetensi",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Sertifikasi",
+     "x": "Penilaian **pihak ketiga** terhadap tingkat pengetahuan atau keterampilan seseorang dalam suatu industri atau profesi tertentu. Sertifikasi adalah pencapaian yang memastikan kualifikasi seseorang melaksanakan pekerjaan, melalui proses **formal dan terencana** untuk mengakui apakah kemampuannya sesuai standar yang diakui."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Pemberi sertifikasi",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "Organisasi internal",
+       "pelatihan satu hari untuk tenaga pemasaran"
+      ],
+      [
+       "Perusahaan (vendor, produk tertentu)",
+       "Google, Microsoft Certified Professional, Oracle, Red Hat, Juniper, MySQL, Novell, OMG (UML)"
+      ],
+      [
+       "Organisasi profesi",
+       "IEEE Computer Society (CSDP), BCS (CITP), PMI (PMP), The Open Group (TOGAF), ISACA (CISA), ACS"
+      ],
+      [
+       "Universitas",
+       "professional certificate di bidang tertentu (desain grafis, manajemen proyek, CIO)"
+      ],
+      [
+       "Pusat pelatihan",
+       "Udemy, Coursera, OpenLearning, BPPTIK"
+      ],
+      [
+       "Lembaga sertifikasi (negara)",
+       "LSP: LSP Telematika, LSP TIK, LSP BPPTIK"
+      ]
+     ],
+     "caption": "Otoritas pemberi sertifikasi"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Sifat sertifikasi",
+     "x": "1) Menyatakan **penguasaan bidang tertentu**, biasanya mengacu pada book of knowledge (PMP memakai PMBoK). 2) Diperoleh melalui **proses formal**: ujian dan/atau portofolio berisi bukti pengalaman. 3) Diberikan oleh **pihak otoritas**. 4) **Waktu berlakunya terbatas**. 5) **Perlu dirawat (maintain)** dengan bukti continuing education credit (CEC) atau continuing education unit (CEU)."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Sertifikasi tidak bisa diperpanjang sekadar dengan membayar; yang dibutuhkan adalah bukti pendidikan berkelanjutan (CEU/CEC). Sertifikat yang tidak dirawat kedaluwarsa, sehingga tidak bisa lagi dipakai sebagai bukti kompetensi. Sertifikasi juga tidak menjamin gaji lebih tinggi."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Manfaat (IEEE CS, netral vendor)**: bagi lulusan menjembatani kesenjangan pendidikan dan industri; bagi profesional memastikan kecakapan dan menunjukkan komitmen; bagi pemberi kerja menstandarkan praktik dan menciptakan tenaga kerja kompeten.",
+      "**Manfaat sertifikasi personal untuk industri**: meyakinkan klien bahwa produk/jasa dibuat tenaga kompeten, membantu rekrutmen dan pengembangan SDM berbasis kompetensi, membantu sistem karier dan remunerasi.",
+      "**Untuk tenaga kerja**: meyakinkan organisasi bahwa dirinya kompeten, membantu merencanakan karier dan mengukur pencapaian kompetensi, memenuhi persyaratan regulasi, pengakuan kompetensi lintas sektor dan lintas negara, promosi diri di pasar kerja.",
+      "**Untuk lembaga pendidikan dan pelatihan (lemdiklat)**: memastikan link and match dengan kebutuhan industri, efisiensi pengembangan program diklat, memastikan pencapaian hasil diklat."
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Pemerintah memandang kompetensi lewat SKKNI",
+   "blok": [
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Kompeten (BNSP)",
+       "arti": "Memiliki kualifikasi untuk melakukan proses pekerjaan tertentu, yang terdiri atas **pengetahuan, keterampilan, dan sikap kerja** (model KSA: knowledge, skill, attitude/abilities)."
+      },
+      {
+       "term": "SKKNI",
+       "en": "Standar Kompetensi Kerja Nasional Indonesia",
+       "arti": "Standar kompetensi tenaga kerja yang berlaku nasional dan bersifat **lintas perusahaan**; acuan kemampuan kerja meliputi keterampilan, pengetahuan, dan sikap kerja. Alternatif lain: SKKI (internasional) dan SK3 (khusus)."
+      },
+      {
+       "term": "RMCS",
+       "en": "Regional Model Competency Standard",
+       "arti": "Model penyusunan standar kompetensi dari ILO yang memakai **pendekatan fungsi dari proses kerja** suatu kegiatan usaha atau industri sejenis. SKKNI dikembangkan dengan model ini."
+      },
+      {
+       "term": "KKNI",
+       "en": "Kerangka Kualifikasi Nasional Indonesia",
+       "arti": "Kerangka penjenjangan kualifikasi kompetensi yang menyandingkan, menyetarakan, dan mengintegrasikan pendidikan, pelatihan kerja, dan pengalaman kerja untuk pengakuan kompetensi kerja."
+      },
+      {
+       "term": "LSP",
+       "en": "Lembaga Sertifikasi Profesi",
+       "arti": "Lembaga yang menguji dan menerbitkan sertifikat kompetensi, berlisensi dari BNSP (Badan Nasional Sertifikasi Profesi)."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Kompetensi tidak hanya didapat dari pendidikan formal (akademik). Industri, lewat asosiasi profesi dan asosiasi institusi, merumuskan kebutuhan kompetensinya; kementerian teknis menetapkannya sebagai SKKNI. Dasar hukumnya tersebar di UU 13/2003 Ketenagakerjaan, UU 20/2003 Sisdiknas, UU 12/2012 Pendidikan Tinggi, UU 5/2014 ASN, PP 31/2006 Sistem Pelatihan Kerja Nasional, PP 23/2004 BNSP, dan Perpres 8/2012 KKNI."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "UU 12/2012 Pasal 44",
+     "x": "Sertifikat kompetensi adalah pengakuan kompetensi atas prestasi lulusan sesuai keahlian bidangnya atau prestasi di luar program studi. Sertifikat ini diterbitkan perguruan tinggi **bekerja sama** dengan organisasi profesi, lembaga pelatihan, atau lembaga sertifikasi terakreditasi, untuk lulusan yang lulus uji kompetensi, dan dapat dipakai sebagai syarat memperoleh pekerjaan tertentu."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 266\"><title>Tiga pilar SDM berbasis kompetensi (PP 31/2006 Sislatkernas)</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"250\" y=\"14\" width=\"220\" height=\"50\" rx=\"10\"/><text class=\"teks tebal\" x=\"360.0\" y=\"36.0\" text-anchor=\"middle\">SKKNI / SKKI / SKKK</text><text class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"54.0\" text-anchor=\"middle\">1. standar kompetensi</text><rect class=\"kotak\" x=\"20\" y=\"120\" width=\"200\" height=\"50\" rx=\"10\"/><text class=\"teks tebal\" x=\"120.0\" y=\"142.0\" text-anchor=\"middle\">Lembaga pelatihan</text><text class=\"teks-redup teks-kecil\" x=\"120.0\" y=\"160.0\" text-anchor=\"middle\">2. terakreditasi, TVET</text><rect class=\"kotak\" x=\"500\" y=\"120\" width=\"200\" height=\"50\" rx=\"10\"/><text class=\"teks tebal\" x=\"600.0\" y=\"142.0\" text-anchor=\"middle\">LSP</text><text class=\"teks-redup teks-kecil\" x=\"600.0\" y=\"160.0\" text-anchor=\"middle\">3. berlisensi BNSP</text><rect class=\"isi-hijau\" x=\"260\" y=\"200\" width=\"200\" height=\"50\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"360.0\" y=\"230.0\" text-anchor=\"middle\">Tenaga kerja tersertifikasi</text><line class=\"garis\" x1=\"300\" y1=\"64\" x2=\"130\" y2=\"118\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"420\" y1=\"64\" x2=\"590\" y2=\"118\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"220\" y1=\"160\" x2=\"258\" y2=\"210\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"500\" y1=\"160\" x2=\"462\" y2=\"210\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"170\" y=\"200\" text-anchor=\"middle\">program</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"200\" text-anchor=\"middle\">skema sertifikasi</text></svg>",
+     "caption": "Standar menjadi acuan pelatihan dan sertifikasi; hasilnya tenaga kerja tersertifikasi"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Jenis standar kompetensi kerja",
+      "Arti"
+     ],
+     "baris": [
+      [
+       "Standar perusahaan",
+       "ditetapkan satu perusahaan (umumnya MNC), misalnya McDonald's, Pizza Hut, Toyota, BMW"
+      ],
+      [
+       "Standar jabatan",
+       "dikembangkan untuk jabatan-jabatan di suatu institusi sebagai penjabaran struktur organisasi"
+      ],
+      [
+       "Standar kompetensi khusus",
+       "dirumuskan dan ditetapkan institusi atau organisasi nasional/internasional untuk bidang tertentu (misalnya perminyakan, penerbangan, migas)"
+      ],
+      [
+       "Standar model RMCS",
+       "disusun dari fungsi pekerjaan di sektor usaha; inilah yang menjadi **SKKNI**"
+      ]
+     ],
+     "caption": "Jenis standar kompetensi"
+    },
+    {
+     "t": "p",
+     "x": "Pada model MOSS (Model Occupational Skill Standards) pemetaan diawali dari okupasi atau job title yang lalu diidentifikasi kompetensinya; pada RMCS sebaliknya, dari fungsi-fungsi kerja di industri untuk menghasilkan produk/jasa."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Isi satu unit SKKNI**: kode unit, judul unit, deskripsi unit, elemen kompetensi dan kriteria unjuk kerja, batasan variabel (konteks, peralatan, peraturan, norma), dan panduan penilaian (pengetahuan dan keterampilan yang diperlukan, sikap kerja, aspek kritis). Contoh kode unit: J.62DMS00.001.1.",
+      "**Siklus pengembangan**: kebutuhan SKKNI dari industri (DUDI) → perumusan standar → pra-konvensi → konvensi → verifikasi → penetapan SKKNI → kaji ulang, lalu berulang. Validasinya melibatkan praktisi industri.",
+      "**SKKNI bidang TI yang sudah ada**: enterprise architecture, manajemen layanan TIK, IT project management, auditor TI, software development (requirement-analysis-design, pemrograman, software quality assurance), multimedia, cloud computing, mobile computing, data management, AI data science, AI knowledge-based system.",
+      "**SKKNI AI Data Science** ditetapkan lewat KepMenaker No. 299 Tahun 2020, dengan unit mulai dari menentukan objektif bisnis sampai membuat laporan akhir proyek.",
+      "**Sejarah model kompetensi TIK Indonesia**: 1996 bidang TIK dimulai dengan model SRIG-PS (SEARCC); 1999 diadopsi nasional oleh Kemnaker dan IPKIN; 2004 formalisasi model RMCS menjadi SKKNI dan berdirinya BNSP (contoh pertama SKKNI Operator Komputer)."
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "KKNI menyetarakan pendidikan, pelatihan, dan pengalaman dalam sembilan jenjang",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 330\"><title>Sembilan jenjang KKNI dan kesetaraannya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"90\" y=\"22\" text-anchor=\"middle\">jenjang</text><text class=\"teks-redup teks-kecil\" x=\"260\" y=\"22\" text-anchor=\"middle\">sebutan pemerintah</text><text class=\"teks-redup teks-kecil\" x=\"470\" y=\"22\" text-anchor=\"middle\">setara pendidikan</text><text class=\"teks-redup teks-kecil\" x=\"630\" y=\"22\" text-anchor=\"middle\">kategori</text><rect class=\"isi-ungu\" x=\"60\" y=\"32\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"51\" text-anchor=\"middle\">9</text><text class=\"teks teks-kecil\" x=\"260\" y=\"51\" text-anchor=\"middle\">Ahli Utama</text><text class=\"teks teks-kecil\" x=\"470\" y=\"51\" text-anchor=\"middle\">S3, spesialis</text><rect class=\"isi-ungu\" x=\"60\" y=\"64\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"83\" text-anchor=\"middle\">8</text><text class=\"teks teks-kecil\" x=\"260\" y=\"83\" text-anchor=\"middle\">Ahli Senior</text><text class=\"teks tebal teks-kecil\" x=\"470\" y=\"83\" text-anchor=\"middle\">S2</text><rect class=\"isi-ungu\" x=\"60\" y=\"96\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"115\" text-anchor=\"middle\">7</text><text class=\"teks teks-kecil\" x=\"260\" y=\"115\" text-anchor=\"middle\">Ahli Perdana</text><text class=\"teks teks-kecil\" x=\"470\" y=\"115\" text-anchor=\"middle\">profesi</text><rect class=\"isi-biru\" x=\"60\" y=\"128\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"147\" text-anchor=\"middle\">6</text><text class=\"teks teks-kecil\" x=\"260\" y=\"147\" text-anchor=\"middle\">Teknisi/Analis Madya</text><text class=\"teks tebal teks-kecil\" x=\"470\" y=\"147\" text-anchor=\"middle\">S1, D IV</text><rect class=\"isi-biru\" x=\"60\" y=\"160\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"179\" text-anchor=\"middle\">5</text><text class=\"teks teks-kecil\" x=\"260\" y=\"179\" text-anchor=\"middle\">Teknisi/Analis Muda</text><text class=\"teks teks-kecil\" x=\"470\" y=\"179\" text-anchor=\"middle\">D III</text><rect class=\"isi-biru\" x=\"60\" y=\"192\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"211\" text-anchor=\"middle\">4</text><text class=\"teks teks-kecil\" x=\"260\" y=\"211\" text-anchor=\"middle\">Teknisi/Analis Pratama</text><text class=\"teks teks-kecil\" x=\"470\" y=\"211\" text-anchor=\"middle\">D II</text><rect class=\"isi-hijau\" x=\"60\" y=\"224\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"243\" text-anchor=\"middle\">3</text><text class=\"teks teks-kecil\" x=\"260\" y=\"243\" text-anchor=\"middle\">Operator Madya</text><text class=\"teks teks-kecil\" x=\"470\" y=\"243\" text-anchor=\"middle\">D I</text><rect class=\"isi-hijau\" x=\"60\" y=\"256\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"275\" text-anchor=\"middle\">2</text><text class=\"teks teks-kecil\" x=\"260\" y=\"275\" text-anchor=\"middle\">Operator Muda</text><text class=\"teks teks-kecil\" x=\"470\" y=\"275\" text-anchor=\"middle\">SMA/SMK</text><rect class=\"isi-hijau\" x=\"60\" y=\"288\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"307\" text-anchor=\"middle\">1</text><text class=\"teks teks-kecil\" x=\"260\" y=\"307\" text-anchor=\"middle\">Operator Pertama</text><text class=\"teks teks-kecil\" x=\"470\" y=\"307\" text-anchor=\"middle\"></text><rect class=\"isi-ungu\" x=\"580\" y=\"32\" width=\"100\" height=\"92\" rx=\"6\"/><text class=\"teks tebal\" x=\"630\" y=\"82\" text-anchor=\"middle\">Ahli</text><rect class=\"isi-biru\" x=\"580\" y=\"128\" width=\"100\" height=\"92\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"630\" y=\"178\" text-anchor=\"middle\">Teknisi/Analis</text><rect class=\"isi-hijau\" x=\"580\" y=\"224\" width=\"100\" height=\"92\" rx=\"6\"/><text class=\"teks tebal\" x=\"630\" y=\"274\" text-anchor=\"middle\">Operator</text></svg>",
+     "caption": "Lulusan S1 ada di jenjang 6, profesi 7, S2 8, S3 9"
+    },
+    {
+     "t": "p",
+     "x": "**Jenjang kualifikasi** adalah tingkat capaian pembelajaran yang disepakati nasional, disusun dari ukuran hasil pendidikan dan/atau pelatihan yang diperoleh melalui pendidikan formal, nonformal, informal, atau pengalaman kerja. Pertanyaan yang ingin dijawab KKNI: apakah sebuah pekerjaan memang harus bergelar S1, atau cukup lulusan SMK dengan pengalaman dan pelatihan memadai?"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "KKNI adalah tangga, SKKNI adalah isi pekerjaan di setiap anak tangga. Peta okupasi menghubungkan keduanya: setiap okupasi (jabatan) ditempatkan di satu jenjang KKNI dan diisi unit-unit kompetensi dari SKKNI. Contoh: Associate Data Engineer di level 6, Data Engineer di level 7; Junior Data Scientist, Data Analyst, Data Quality Engineer, dan BI Analyst di level 6."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Deskripsi umum KKNI (berlaku untuk semua jenjang)**: A bertakwa kepada Tuhan YME; B bermoral, beretika, berkepribadian baik; C bangga dan cinta tanah air serta mendukung perdamaian dunia; D mampu bekerja sama dan peka sosial; E menghargai keanekaragaman serta pendapat atau temuan orang lain; F menjunjung penegakan hukum dan mendahulukan kepentingan bangsa.",
+      "**Level 6**: memanfaatkan iptek dan seni di bidang keahliannya, menguasai konsep teoritis secara umum dan bagian khusus secara mendalam, mengambil keputusan strategis dari analisis data, bertanggung jawab atas pekerjaan sendiri dan dapat diberi tanggung jawab atas hasil kerja organisasi.",
+      "**Level 7**: merencanakan dan mengelola sumber daya di bawah tanggung jawabnya dan mengevaluasi secara komprehensif untuk menghasilkan langkah pengembangan strategis.",
+      "**Level 8**: mengembangkan iptek atau seni lewat riset hingga menghasilkan karya inovatif dan teruji, memecahkan masalah dengan pendekatan inter atau multidisipliner.",
+      "**Level 9**: mengembangkan iptek atau seni baru lewat riset hingga karya kreatif, original, dan teruji, dengan pendekatan inter, multi, dan transdisipliner."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "**Peta okupasi TIK** disusun bersama industri, akademisi, asosiasi, kementerian, BNSP, dan LSP: 16 elemen kunci, lebih dari 400 okupasi, dan lebih dari 16.000 elemen kompetensi. Elemen kuncinya antara lain data management system, programming and software development, hardware and digital peripherals, network and infrastructure, operation and system maintenance, IT governance and management, IT project management, IT enterprise architecture, IT security, multimedia, IoT, dan IT consultancy. **LSP** (misalnya LSP Telematika, LSP TIK) menguji dengan skema sertifikasi berbasis SKKNI; kandidat bisa datang dari pelatihan berbasis kompetensi atau portofolio pengalaman."
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "ASEAN ICT Skill Standards",
+     "x": "Standar keterampilan TIK regional untuk menghadapi persaingan SDM antarnegara ASEAN. Kelompok keterampilan utamanya: software development, ICT project management, enterprise architecture design, network and system administration, serta information system and network security."
+    },
+    {
+     "t": "contoh",
+     "judul": "Mencocokkan sertifikasi dengan posisi",
+     "soal": "Seorang kandidat memegang sertifikasi CISA dan pengalaman lima tahun audit sistem informasi. Sertifikasi apa yang paling relevan, dan apa yang harus ia lakukan agar sertifikasinya tetap diakui?",
+     "langkah": [
+      "CISA diterbitkan ISACA, organisasi profesi, dan berfokus pada audit sistem informasi.",
+      "Jadi posisi yang cocok adalah auditor TI; HRD sebaiknya menilai relevansi sertifikasi dengan posisi, bukan popularitasnya.",
+      "Karena sertifikasi berlaku terbatas, ia harus mengumpulkan CEU/CEC agar statusnya tetap aktif."
+     ],
+     "jawaban": "Auditor TI; merawat sertifikasi dengan pendidikan berkelanjutan (CEU/CEC)"
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Sertifikasi: penilaian pihak ketiga atas pengetahuan/keterampilan di industri atau profesi tertentu, lewat proses formal",
+  "Pemberi: organisasi internal, vendor, organisasi profesi, universitas, pusat pelatihan, LSP (negara)",
+  "Sifat: bidang tertentu (book of knowledge), proses formal (ujian, portofolio), oleh otoritas, berlaku terbatas, dirawat dengan CEC/CEU",
+  "Kompetensi = pengetahuan + keterampilan + sikap kerja; SKKNI lintas perusahaan, disusun dengan RMCS (pendekatan fungsi kerja); alternatif SKKI dan SK3",
+  "Pilar: standar kompetensi, lembaga pelatihan terakreditasi, LSP berlisensi BNSP",
+  "KKNI 9 jenjang: 1–3 operator, 4–6 teknisi/analis, 7–9 ahli; S1 = 6, profesi = 7, S2 = 8, S3 = 9",
+  "ASEAN ICT Skill Standards untuk bersaing dengan SDM luar"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Sertifikasi",
+   "belakang": "Penilaian pihak ketiga terhadap pengetahuan atau keterampilan seseorang di industri atau profesi tertentu."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima sifat sertifikasi",
+   "belakang": "Bidang tertentu; proses formal; oleh otoritas; berlaku terbatas; perlu dirawat (CEC/CEU)."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "CEU / CEC",
+   "belakang": "Continuing education unit / credit: bukti pendidikan berkelanjutan untuk mempertahankan status sertifikasi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga komponen kompetensi",
+   "belakang": "Pengetahuan, keterampilan, sikap kerja (KSA)."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "SKKNI",
+   "belakang": "Standar kompetensi kerja nasional yang lintas perusahaan; meliputi keterampilan, pengetahuan, sikap kerja."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "RMCS",
+   "belakang": "Model penyusunan standar dari ILO dengan pendekatan fungsi dari proses kerja industri; dasar SKKNI."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "KKNI",
+   "belakang": "Kerangka penjenjangan kualifikasi yang menyetarakan pendidikan, pelatihan kerja, dan pengalaman kerja (9 jenjang)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Jenjang KKNI lulusan S1, profesi, S2, S3",
+   "belakang": "6, 7, 8, 9. D III = 5, D II = 4, D I = 3."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kategori jenjang KKNI",
+   "belakang": "1–3 operator, 4–6 teknisi/analis, 7–9 ahli."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga pilar SDM berbasis kompetensi",
+   "belakang": "Standar kompetensi (SKKNI), lembaga pelatihan terakreditasi, LSP berlisensi BNSP."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "SKKNI AI Data Science",
+   "belakang": "KepMenaker No. 299 Tahun 2020."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Contoh sertifikasi organisasi profesi",
+   "belakang": "PMP (PMI), TOGAF (The Open Group), CISA (ISACA), CSDP (IEEE CS), CITP (BCS)."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b03-1",
+   "level": 1,
+   "tipe": "benar-salah",
+   "soal": "Benar atau salah tentang sertifikasi: (A) diberikan oleh pihak ketiga, (B) berlaku seumur hidup setelah lulus ujian, (C) bisa diperoleh lewat portofolio pengalaman, (D) mengacu pada body of knowledge bidang tertentu, (E) cukup diperpanjang dengan membayar biaya.",
+   "jawaban": "A benar, B salah, C benar, D benar, E salah",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Sertifikasi berlaku terbatas dan dirawat dengan CEU/CEC, bukan sekadar membayar."
+    }
+   ]
+  },
+  {
+   "id": "b03-2",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Lulusan D III dan lulusan S2 berada di jenjang KKNI",
+   "pilihan": [
+    "5 dan 8",
+    "4 dan 7",
+    "5 dan 7",
+    "6 dan 8"
+   ],
+   "jawaban": "5 dan 8",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "D I = 3, D II = 4, D III = 5, S1 = 6, profesi = 7, S2 = 8, S3 = 9."
+    }
+   ]
+  },
+  {
+   "id": "b03-3",
+   "level": 2,
+   "tipe": "benar-salah",
+   "soal": "Benar atau salah: (A) SKKNI hanya berlaku di satu perusahaan, (B) SKKNI disusun dari fungsi-fungsi kerja di industri, (C) LSP memperoleh lisensi dari BNSP, (D) KKNI hanya mengakui pendidikan formal, (E) peta okupasi menempatkan jabatan di jenjang KKNI.",
+   "jawaban": "A salah, B benar, C benar, D salah, E benar",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "SKKNI bersifat lintas perusahaan; KKNI justru menyetarakan pendidikan formal dengan pelatihan kerja dan pengalaman kerja."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,453 @@
+{
+ "id": "bab-06",
+ "nomor": 6,
+ "judul": "UU bidang TIK: ITE, PSE, dan perlindungan data pribadi",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-05"
+ ],
+ "sumber": "Kuliah tamu \"Undang-undang bidang TIK\", 4 Nov 2026, slide 23–28, 32–34, 43–45; ditambah pola soal UAS 2025/26",
+ "satuKalimat": "UU ITE memberi kepastian hukum untuk informasi dan transaksi elektronik, PSE adalah pihak yang menjalankan sistem elektronik dan wajib memenuhi persyaratan minimum, dan UU PDP 27/2022 mengatur bagaimana data pribadi boleh dikumpulkan, diproses, disimpan, dibagikan, dan dimusnahkan.",
+ "jembatan": "[[bab-05]] membahas jaringan dan siaran. Di atas jaringan itu berjalan aplikasi: marketplace, dompet digital, media sosial. Bab ini membahas aturan untuk aplikasi tersebut dan data yang mereka olah. Kalau kamu kelak membuat aplikasi yang menyimpan data pengguna, bab ini adalah kewajibanmu.",
+ "bagian": [
+  {
+   "judul": "UU ITE memberi kepastian hukum di ruang digital",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 130\"><title>Riwayat UU ITE</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"60\" y1=\"60\" x2=\"660\" y2=\"60\"/><circle class=\"isi-biru\" cx=\"120\" cy=\"60\" r=\"9\"/><text class=\"teks-redup teks-kecil\" x=\"120\" y=\"38\" text-anchor=\"middle\">21 Apr 2008</text><text class=\"teks tebal\" x=\"120\" y=\"92\" text-anchor=\"middle\">UU 11/2008</text><text class=\"teks teks-kecil\" x=\"120\" y=\"112\" text-anchor=\"middle\">UU ITE</text><circle class=\"isi-biru\" cx=\"360\" cy=\"60\" r=\"9\"/><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"38\" text-anchor=\"middle\">25 Nov 2016</text><text class=\"teks tebal\" x=\"360\" y=\"92\" text-anchor=\"middle\">UU 19/2016</text><text class=\"teks teks-kecil\" x=\"360\" y=\"112\" text-anchor=\"middle\">perubahan I</text><circle class=\"isi-biru\" cx=\"600\" cy=\"60\" r=\"9\"/><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"38\" text-anchor=\"middle\">2 Jan 2024</text><text class=\"teks tebal\" x=\"600\" y=\"92\" text-anchor=\"middle\">UU 1/2024</text><text class=\"teks teks-kecil\" x=\"600\" y=\"112\" text-anchor=\"middle\">perubahan II</text></svg>",
+     "caption": "UU ITE dan dua perubahannya"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Aspek",
+      "UU 11/2008",
+      "UU 19/2016 (perubahan I)",
+      "UU 1/2024 (perubahan II)"
+     ],
+     "baris": [
+      [
+       "Arah pengaturan",
+       "mengatur pemanfaatan TIK, informasi, dan transaksi elektronik",
+       "menjaga keseimbangan pemanfaatan TIK dan perlindungan hak",
+       "memperkuat kepastian hukum, perlindungan HAM, dan keamanan ruang digital"
+      ],
+      [
+       "Ruang lingkup",
+       "informasi elektronik (IE), transaksi elektronik (TE), sistem elektronik",
+       "tetap, dengan penajaman definisi",
+       "diperluas: tanda tangan elektronik, identitas digital, layanan digital"
+      ],
+      [
+       "Pencemaran nama baik",
+       "Pasal 27 ayat (3), pidana maks. 6 tahun",
+       "menjadi delik aduan",
+       "dipertegas unsur, batasan, proporsionalitas; lindungi kebebasan berekspresi yang bertanggung jawab"
+      ],
+      [
+       "Penyidikan",
+       "melibatkan PPNS dan penyidik Polri",
+       "diperjelas koordinasi dan peran penyidik",
+       "diperkuat koordinasi lintas sektor dan lintas negara"
+      ],
+      [
+       "Perlindungan pengguna",
+       "diatur umum (misalnya Pasal 26)",
+       "dipertegas perlindungan data pribadi dan hak pengguna",
+       "diselaraskan dengan UU PDP 27/2022"
+      ],
+      [
+       "Lainnya",
+       "alat bukti elektronik (Pasal 5), tanda tangan elektronik (Pasal 11)",
+       "penyesuaian sanksi, penguatan peran pemerintah",
+       "penyesuaian dengan platform digital dan AI, kerja sama internasional"
+      ]
+     ],
+     "caption": "Matriks UU ITE menurut slide"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Ruang lingkup UU ITE: informasi elektronik, transaksi elektronik, sistem elektronik, tanda tangan elektronik, serta perlindungan data dan pengguna. Tujuan utamanya: kepastian hukum pemanfaatan TIK, transaksi elektronik yang aman dan andal, serta melindungi hak, keamanan, dan kepentingan masyarakat di ruang digital."
+    }
+   ]
+  },
+  {
+   "judul": "PSE adalah pihak yang menjalankan sistem elektronik",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Penyelenggara Sistem Elektronik (PSE)",
+     "x": "Pihak yang menyediakan, mengelola, dan/atau mengoperasikan sistem elektronik untuk melayani masyarakat dalam aktivitas transaksi elektronik. Dasar utamanya PP 71/2019 tentang Penyelenggaraan Sistem dan Transaksi Elektronik, dan PSE wajib **mendaftar ke Komdigi**."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Perdagangan barang/jasa**: e-commerce dan marketplace.",
+      "**Layanan komunikasi**: pesan singkat, panggilan suara/video, email, percakapan daring dalam platform digital, jejaring, dan media sosial.",
+      "**Transaksi keuangan**: fintech, dompet digital, pembayaran, transfer.",
+      "**Mesin pencari dan penyediaan informasi elektronik**: tulisan, suara, gambar, animasi, musik, video, film, permainan.",
+      "**Pengiriman muatan digital berbayar**: unduhan lewat portal, email, atau aplikasi.",
+      "**Pemrosesan data pribadi** untuk kegiatan operasional yang melayani masyarakat dan terkait transaksi elektronik."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Lingkup publik dan privat (PP 71/2019)",
+     "x": "Bagian ini dari peraturannya, bukan dari slide, tetapi muncul di UAS tahun lalu. **PSE lingkup publik** diselenggarakan instansi penyelenggara negara atau institusi yang ditunjuknya (misalnya e-government, e-procurement pemerintah, layanan pajak kendaraan digital). **PSE lingkup privat** diselenggarakan orang, badan usaha, dan masyarakat (misalnya marketplace, perbankan swasta, platform media sosial). Pengguna biasa yang hanya berbelanja atau membuat status media sosial bukan PSE."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Persyaratan minimum PSE",
+      "Maksudnya"
+     ],
+     "baris": [
+      [
+       "Menampilkan kembali informasi elektronik secara utuh",
+       "sesuai masa retensi yang ditetapkan peraturan"
+      ],
+      [
+       "Melindungi informasi",
+       "ketersediaan, keutuhan, keotentikan, kerahasiaan, keteraksesan"
+      ],
+      [
+       "Beroperasi sesuai prosedur atau petunjuk",
+       "yang sudah ditetapkan"
+      ],
+      [
+       "Prosedur dan petunjuk yang dapat dipahami",
+       "diumumkan dengan bahasa, informasi, atau simbol yang dimengerti pihak terkait"
+      ],
+      [
+       "Mekanisme berkelanjutan",
+       "menjaga kebaruan, kejelasan, dan kebertanggungjawaban prosedur"
+      ]
+     ],
+     "caption": "Berlaku selama tidak ditentukan lain oleh undang-undang tersendiri"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**PSE e-commerce**: registrasi dan verifikasi pembeli/penjual, platform transaksi (etalase, pesanan, pembayaran), pengiriman terintegrasi mitra, layanan purna jual (pengembalian, komplain, sengketa); wajib terdaftar, menjamin keamanan, melindungi data pengguna, mematuhi PP 71/2019, Permen Komdigi tentang PSE, dan UU PDP.",
+      "**Pusat data**: fasilitas yang menampung sumber daya TIK (server, penyimpanan, jaringan) untuk menjalankan sistem elektronik; wajib menjamin keamanan dan ketersediaan, melindungi data pribadi, memberi notifikasi insiden, dan mematuhi standar teknis (Tier, SNI).",
+      "**Pemangku kepentingan PSE**: pemerintah/regulator (kebijakan, registrasi, pengawasan), PSE itu sendiri, pengguna/masyarakat, penyedia pembayaran, mitra pelaku usaha, penyedia keamanan dan sertifikasi (SOC, audit, sertifikat elektronik, SSL), penyedia infrastruktur (data center, cloud, CDN), lembaga perlindungan konsumen, dan otoritas PDP."
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "UU PDP 27/2022 mengatur seluruh siklus data pribadi",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Pokok pengaturan",
+      "Isi",
+      "Pasal"
+     ],
+     "baris": [
+      [
+       "Jenis data pribadi",
+       "data pribadi umum dan data pribadi spesifik (sensitif)",
+       "4"
+      ],
+      [
+       "Hak subjek data",
+       "memperoleh informasi, mengakses, mengoreksi, menghapus, keberatan atas pemrosesan",
+       "5–13"
+      ],
+      [
+       "Prinsip pemrosesan",
+       "sah, transparan, terbatas, aman, akuntabel",
+       "16"
+      ],
+      [
+       "Dasar pemrosesan",
+       "persetujuan subjek data atau dasar hukum lain yang sah",
+       "20"
+      ],
+      [
+       "Kewajiban pengendali",
+       "keamanan, kerahasiaan, akuntabilitas, langkah teknis dan organisasi",
+       "21–50"
+      ],
+      [
+       "Prosesor data",
+       "memproses atas instruksi, untuk, dan atas nama pengendali",
+       "51–52"
+      ],
+      [
+       "Petugas PDP (DPO)",
+       "wajib untuk kondisi tertentu: skala besar, berisiko tinggi, atau diwajibkan ketentuan",
+       "53–54"
+      ],
+      [
+       "Transfer lintas negara",
+       "harus memenuhi persyaratan pelindungan yang ditetapkan",
+       "56"
+      ],
+      [
+       "Sanksi administratif",
+       "peringatan tertulis, penghentian sementara pemrosesan, penghapusan data, denda hingga 2% pendapatan tahunan",
+       "57"
+      ],
+      [
+       "Larangan dan pidana",
+       "memperoleh, mengungkap, menggunakan, atau memalsukan data pribadi secara melawan hukum",
+       "65–70"
+      ]
+     ],
+     "caption": "Matriks UU No. 27 Tahun 2022 menurut slide"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 172\"><title>Enam proses perlindungan data pribadi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"14\" y=\"30\" width=\"124\" height=\"46\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"76\" y=\"58\" text-anchor=\"middle\">Pengumpulan</text><line class=\"garis\" x1=\"138\" y1=\"53\" x2=\"154\" y2=\"53\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"156\" y=\"30\" width=\"124\" height=\"46\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"218\" y=\"58\" text-anchor=\"middle\">Penggunaan</text><line class=\"garis\" x1=\"280\" y1=\"53\" x2=\"296\" y2=\"53\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"298\" y=\"30\" width=\"124\" height=\"46\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"360\" y=\"58\" text-anchor=\"middle\">Penyimpanan</text><line class=\"garis\" x1=\"422\" y1=\"53\" x2=\"438\" y2=\"53\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"440\" y=\"30\" width=\"124\" height=\"46\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"502\" y=\"58\" text-anchor=\"middle\">Pengungkapan</text><line class=\"garis\" x1=\"564\" y1=\"53\" x2=\"580\" y2=\"53\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"582\" y=\"30\" width=\"124\" height=\"46\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"644\" y=\"58\" text-anchor=\"middle\">Pemusnahan</text><rect class=\"isi-kuning\" x=\"160\" y=\"110\" width=\"400\" height=\"46\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"360\" y=\"138\" text-anchor=\"middle\">Pertanggungjawaban (akuntabilitas) di setiap tahap</text><path class=\"garis\" d=\"M76,76 L76,133 L158,133\" fill=\"none\"/><path class=\"garis\" d=\"M646,76 L646,133 L562,133\" fill=\"none\"/></svg>",
+     "caption": "Pengumpulan harus sah, transparan, dan dengan persetujuan; pemusnahan dilakukan setelah masa retensi atau tujuan tercapai"
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Data pribadi spesifik",
+       "arti": "Data yang dampak kebocorannya lebih besar sehingga butuh perlindungan dan dasar pemrosesan lebih ketat. Menurut UU PDP: data kesehatan, biometrik, genetika, catatan kejahatan, data anak, keuangan pribadi, dan data lain sesuai peraturan."
+      },
+      {
+       "term": "Data pribadi umum",
+       "arti": "Nama lengkap, jenis kelamin, kewarganegaraan, agama, status perkawinan, dan data pribadi yang dikombinasikan untuk mengidentifikasi seseorang."
+      },
+      {
+       "term": "Pengendali vs prosesor",
+       "arti": "Pengendali menentukan tujuan dan mengendalikan pemrosesan; prosesor hanya memproses atas instruksi pengendali."
+      },
+      {
+       "term": "Komisi/lembaga PDP",
+       "arti": "Mengawasi kepatuhan, menerima dan menindaklanjuti pengaduan, memberi rekomendasi dan sanksi."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Detail UU PDP yang sering ditanyakan",
+     "x": "Poin berikut dari teks undang-undangnya, melengkapi slide. **Hak atas informasi** (Pasal 5): subjek data berhak tahu identitas pihak yang meminta data, **dasar kepentingan hukum**, tujuan permintaan dan penggunaan, serta akuntabilitas pihak tersebut; bukan hak mengakses data orang lain. **Persetujuan**: harus eksplisit dan sah, bisa untuk satu atau beberapa tujuan, dibuat tertulis atau terekam, boleh elektronik maupun nonelektronik. **Wilayah berlaku** (Pasal 2): untuk perbuatan hukum di Indonesia, dan juga di luar Indonesia bila berakibat hukum di Indonesia atau bagi subjek data WNI di luar negeri. **Kegagalan pelindungan data** wajib diberitahukan paling lambat 3 × 24 jam (Pasal 46)."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Pemerintah dan kementerian/lembaga** (Komdigi, BSSN, Kemenkumham): regulasi, pengawasan, infrastruktur, edukasi.",
+      "**PSE dan pelaku usaha**: memproses sesuai prinsip PDP, transparansi dan persetujuan, melaporkan kebocoran, menunjuk DPO.",
+      "**Subjek data (masyarakat)**: memberi persetujuan, memakai hak (akses, koreksi, hapus), menjaga keamanan datanya.",
+      "**Masyarakat sipil, akademisi, aparat penegak hukum** (Polri, kejaksaan, pengadilan): advokasi, riset, penindakan pelanggaran."
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Menerapkan UU PDP pada kasus",
+     "soal": "Aplikasi kebugaran milik perusahaan luar negeri (server di luar Indonesia) mengumpulkan detak jantung dan sidik jari pengguna Indonesia lewat satu tombol \"Setuju\" untuk semua tujuan, tanpa menyimpan rekaman persetujuan. Apa saja masalahnya?",
+     "langkah": [
+      "Detak jantung adalah data kesehatan dan sidik jari adalah data biometrik: keduanya **data pribadi spesifik** yang butuh dasar pemrosesan dan perlindungan lebih ketat.",
+      "UU PDP tetap berlaku walau server di luar negeri, karena pemrosesannya berakibat hukum bagi subjek data di Indonesia.",
+      "Satu tombol untuk semua tujuan tidak memenuhi persetujuan yang eksplisit per tujuan, dan persetujuan harus tertulis atau terekam."
+     ],
+     "jawaban": "Data spesifik, UU PDP berlaku ekstrateritorial, persetujuan tidak eksplisit dan tidak terekam"
+    }
+   ]
+  },
+  {
+   "judul": "Studi kasus: OTP dan penyadapan",
+   "blok": [
+    {
+     "t": "p",
+     "x": "**OTP lewat SMS** lahir dari perjanjian kerja sama (PKS) antara bank dan perusahaan seluler. Alurnya: nasabah memulai transaksi, bank mengirim permintaan OTP ke operator lewat kanal aman (API), operator mengirim SMS OTP, nasabah memasukkannya untuk verifikasi. PKS mengatur hak dan kewajiban, standar keamanan dan kerahasiaan, perlindungan data, serta SLA (keandalan). Dasar hukumnya UU 36/1999 (layanan telekomunikasi), UU PDP 27/2022 (pemrosesan data pelanggan), dan POJK tentang manajemen risiko TI di perbankan; prinsipnya kerahasiaan, integritas, dan ketersediaan."
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Penyadapan",
+     "x": "Kegiatan memperoleh, mendengarkan, merekam, memantau, atau mengakses komunikasi/informasi seseorang **tanpa izin**, lewat jaringan telekomunikasi, internet, maupun perangkat. Titik rawannya: panggilan suara, SMS, pesan aplikasi, berkas, Wi-Fi publik, perangkat yang diretas, dan akun yang diambil alih."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Dasar hukum",
+      "Ketentuan"
+     ],
+     "baris": [
+      [
+       "UUD 1945 Pasal 28G ayat (1)",
+       "hak atas perlindungan diri pribadi, keluarga, kehormatan, martabat, rasa aman"
+      ],
+      [
+       "UU 36/1999 Pasal 40",
+       "melarang penyadapan informasi yang disalurkan lewat jaringan telekomunikasi dalam bentuk apa pun"
+      ],
+      [
+       "UU 36/1999 Pasal 56",
+       "pidana penjara paling lama 15 tahun untuk pelanggaran Pasal 40"
+      ],
+      [
+       "UU ITE Pasal 31",
+       "melarang intersepsi atau penyadapan secara sengaja dan tanpa hak atas informasi atau dokumen elektronik"
+      ],
+      [
+       "UU ITE Pasal 47",
+       "sanksi pidana atas intersepsi yang melawan hukum"
+      ],
+      [
+       "UU 39/1999 (HAM) Pasal 32",
+       "melindungi kemerdekaan dan rahasia surat-menyurat, termasuk komunikasi elektronik, kecuali menurut hukum"
+      ]
+     ],
+     "caption": "Matriks regulasi penyadapan"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Tidak semua penyadapan dilarang. Penyadapan **sah** bila dilakukan untuk penegakan hukum atas permintaan lembaga berwenang berdasarkan undang-undang (Pasal 31 ayat 3 UU ITE jo. UU 19/2016). Alasan larangannya: melindungi privasi, menjamin kerahasiaan komunikasi, mencegah penyalahgunaan informasi (pemerasan, pencurian data), dan mencegah penyalahgunaan kekuasaan. Cara melindungi diri: kunci layar, perbarui sistem, unduh dari toko resmi, aktifkan 2FA, hindari Wi-Fi publik untuk komunikasi penting, waspadai tautan mencurigakan; pesan WhatsApp sendiri dilindungi enkripsi end-to-end."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "UU ITE: 11/2008 (21 Apr 2008), 19/2016 (pencemaran nama baik jadi delik aduan), 1/2024 (diperkuat HAM, identitas digital, selaras UU PDP)",
+  "UU ITE mengakui alat bukti elektronik (Pasal 5) dan tanda tangan elektronik (Pasal 11)",
+  "PSE: menyediakan/mengelola/mengoperasikan sistem elektronik; wajib daftar Komdigi; PP 71/2019; lingkup publik (negara) dan privat (orang, badan usaha, masyarakat)",
+  "Persyaratan minimum PSE: tampil kembali utuh sesuai retensi, lindungi ketersediaan-keutuhan-keotentikan-kerahasiaan-keteraksesan, prosedur jelas dan diperbarui",
+  "UU PDP 27/2022: data umum dan spesifik, hak subjek data, prinsip sah-transparan-terbatas-aman-akuntabel, DPO, transfer lintas negara, denda hingga 2% pendapatan tahunan",
+  "Enam proses PDP: pengumpulan, penggunaan, penyimpanan, pengungkapan, pemusnahan, pertanggungjawaban",
+  "Penyadapan dilarang (UU 36/1999 Pasal 40, pidana 15 tahun Pasal 56; UU ITE Pasal 31 dan 47) kecuali untuk penegakan hukum"
+ ],
+ "flashcard": [
+  {
+   "jenis": "konsep",
+   "depan": "Tiga UU ITE dan perubahannya",
+   "belakang": "UU 11/2008; UU 19/2016 (perubahan I); UU 1/2024 (perubahan II)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Perubahan pencemaran nama baik di UU 19/2016",
+   "belakang": "Menjadi delik aduan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Pasal 5 dan 11 UU ITE",
+   "belakang": "Pasal 5: alat bukti elektronik. Pasal 11: tanda tangan elektronik."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "PSE",
+   "belakang": "Penyelenggara Sistem Elektronik: menyediakan, mengelola, dan/atau mengoperasikan sistem elektronik; wajib daftar ke Komdigi (PP 71/2019)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "PSE lingkup publik vs privat",
+   "belakang": "Publik: instansi negara atau institusi yang ditunjuk. Privat: orang, badan usaha, masyarakat."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima aspek perlindungan informasi PSE",
+   "belakang": "Ketersediaan, keutuhan, keotentikan, kerahasiaan, keteraksesan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Prinsip pemrosesan data pribadi",
+   "belakang": "Sah, transparan, terbatas, aman, akuntabel."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Contoh data pribadi spesifik",
+   "belakang": "Kesehatan, biometrik, genetika, catatan kejahatan, data anak, keuangan pribadi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Sanksi administratif UU PDP",
+   "belakang": "Peringatan tertulis, penghentian sementara, penghapusan data, denda hingga 2% pendapatan tahunan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Enam proses PDP",
+   "belakang": "Pengumpulan, penggunaan, penyimpanan, pengungkapan, pemusnahan, pertanggungjawaban."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Wilayah berlaku UU PDP",
+   "belakang": "Di Indonesia, dan di luar Indonesia bila berakibat hukum di Indonesia atau bagi subjek data WNI di luar negeri."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Pidana penyadapan UU 36/1999",
+   "belakang": "Pasal 40 melarang; Pasal 56 penjara paling lama 15 tahun."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Penyadapan yang sah",
+   "belakang": "Untuk penegakan hukum atas permintaan lembaga berwenang berdasarkan UU (Pasal 31 ayat 3 UU ITE)."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b06-1",
+   "level": 1,
+   "tipe": "benar-salah",
+   "soal": "Mana yang termasuk PSE? (A) bank swasta yang menyediakan aplikasi mobile banking, (B) mahasiswa yang membeli buku lewat marketplace, (C) pemerintah kota yang mengoperasikan aplikasi pengaduan warga, (D) penyedia dompet digital, (E) pengguna yang mengunggah foto ke media sosial.",
+   "jawaban": "A ya, B tidak, C ya, D ya, E tidak",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "PSE adalah pihak yang menyediakan dan mengoperasikan sistem elektronik. Pemerintah kota termasuk PSE lingkup publik; bank dan dompet digital termasuk lingkup privat. Pembeli dan pengguna media sosial hanya pengguna."
+    }
+   ]
+  },
+  {
+   "id": "b06-2",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Perubahan pertama UU ITE (UU 19/2016) mengubah delik pencemaran nama baik menjadi",
+   "pilihan": [
+    "Delik aduan",
+    "Delik biasa dengan pidana 15 tahun",
+    "Pelanggaran administratif",
+    "Dihapus seluruhnya"
+   ],
+   "jawaban": "Delik aduan",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Delik aduan berarti proses hukum hanya berjalan bila ada pengaduan dari pihak yang dirugikan."
+    }
+   ]
+  },
+  {
+   "id": "b06-3",
+   "level": 2,
+   "tipe": "benar-salah",
+   "soal": "Sebuah klinik menyimpan nama pasien, hasil laboratorium, dan foto wajah untuk login. Benar atau salah: (A) hasil laboratorium adalah data pribadi spesifik, (B) nama pasien adalah data pribadi umum, (C) semua data cukup dilindungi pada tingkat yang sama, (D) data biometrik butuh perlindungan tambahan, (E) data dapat disimpan selamanya walau tujuan sudah tercapai.",
+   "jawaban": "A benar, B benar, C salah, D benar, E salah",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Data spesifik butuh dasar pemrosesan dan perlindungan lebih ketat. Data dimusnahkan setelah masa retensi berakhir atau tujuan pemrosesan tercapai."
+    }
+   ]
+  },
+  {
+   "id": "b06-4",
+   "level": 2,
+   "tipe": "benar-salah",
+   "soal": "Benar atau salah tentang penyadapan: (A) semua penyadapan dilarang tanpa kecuali, (B) UU 36/1999 Pasal 56 mengancam pidana paling lama 15 tahun, (C) UU ITE Pasal 31 melarang intersepsi tanpa hak, (D) dasar konstitusionalnya UUD 1945 Pasal 28G, (E) penyadapan untuk penegakan hukum harus atas permintaan lembaga berwenang.",
+   "jawaban": "A salah, B benar, C benar, D benar, E benar",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Ada pengecualian terbatas untuk penegakan hukum, jadi A salah."
+    }
+   ]
+  }
+ ]
+}

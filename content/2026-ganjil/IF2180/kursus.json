@@ -1,0 +1,107 @@
+{
+ "schema": 1,
+ "kode": "IF2180",
+ "nama": "Sosio-informatika dan Profesionalisme",
+ "jenis": "wajib-prodi",
+ "sks": 2,
+ "ringkas": "Mata kuliah ini membahas hal-hal di luar kode yang tetap harus dikuasai seorang profesional TI. Paruh kedua (UAS, isi halaman ini) menjawab empat pertanyaan: siapa yang memiliki software dan bagaimana boleh dipakai (HKI dan lisensi), bagaimana membuktikan kamu kompeten (sertifikasi), apakah sebuah software layak secara bisnis (economy of software), dan aturan hukum apa yang berlaku di dunia TIK Indonesia (UU telekomunikasi, ITE, penyiaran, PDP).",
+ "ujian": [
+  {
+   "id": "uas",
+   "nama": "UAS",
+   "tanggal": "2026-12-07",
+   "jam": "15.45–17.45"
+  }
+ ],
+ "bab": [
+  "bab-01",
+  "bab-02",
+  "bab-03",
+  "bab-04",
+  "bab-05",
+  "bab-06"
+ ],
+ "gambaranBesar": [
+  {
+   "t": "p",
+   "x": "Bayangkan kamu baru lulus dan membuat aplikasi bersama teman. Sebelum aplikasinya dirilis, muncul empat pertanyaan: kode dan nama aplikasinya milik siapa dan boleh dipakai orang lain dengan syarat apa? Bagaimana calon klien tahu kalian memang kompeten? Apakah aplikasinya menghasilkan nilai lebih besar dari biayanya? Dan aturan apa yang harus dipatuhi saat aplikasinya mengolah data orang Indonesia? Setiap kelompok bab di UAS menjawab satu pertanyaan itu."
+  },
+  {
+   "t": "diagram",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 226\"><title>Empat kelompok materi UAS</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"20\" width=\"160\" height=\"40\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"100\" y=\"45\" text-anchor=\"middle\">Melindungi karya</text><rect class=\"kotak\" x=\"20\" y=\"80\" width=\"160\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"100\" y=\"105\" text-anchor=\"middle\">1 · HKI</text><rect class=\"kotak\" x=\"20\" y=\"130\" width=\"160\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"100\" y=\"155\" text-anchor=\"middle\">2 · Lisensi software</text><rect class=\"isi-hijau\" x=\"195\" y=\"20\" width=\"160\" height=\"40\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"275\" y=\"45\" text-anchor=\"middle\">Membuktikan kompetensi</text><rect class=\"kotak\" x=\"195\" y=\"80\" width=\"160\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"275\" y=\"105\" text-anchor=\"middle\">3 · Sertifikasi TI</text><rect class=\"isi-kuning\" x=\"370\" y=\"20\" width=\"160\" height=\"40\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"450\" y=\"45\" text-anchor=\"middle\">Menghitung nilai</text><rect class=\"kotak\" x=\"370\" y=\"80\" width=\"160\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"450\" y=\"105\" text-anchor=\"middle\">4 · Economy</text><rect class=\"isi-ungu\" x=\"545\" y=\"20\" width=\"160\" height=\"40\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"625\" y=\"45\" text-anchor=\"middle\">Mematuhi aturan</text><rect class=\"kotak\" x=\"545\" y=\"80\" width=\"160\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"625\" y=\"105\" text-anchor=\"middle\">5 · Telekomunikasi</text><rect class=\"kotak\" x=\"545\" y=\"130\" width=\"160\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"625\" y=\"155\" text-anchor=\"middle\">6 · ITE, PSE, PDP</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"210\" text-anchor=\"middle\">Satu pertanyaan besar: apa yang harus diketahui seorang profesional TI di luar kode?</text></svg>",
+   "caption": "Peta materi UAS IF2180"
+  },
+  {
+   "t": "box",
+   "jenis": "intuisi",
+   "x": "Hampir semua soal UAS berbentuk satu pernyataan pokok dengan lima pernyataan turunan yang dinilai benar/salah satu per satu. Yang diuji adalah definisi, ciri, contoh, dan angka (tahun UU, masa berlaku, nomor pasal). Jadi hafalkan perbedaan antar istilah yang mirip: free software vs freeware, OSS vs copyleft, KKNI vs SKKNI, UU ITE vs UU PDP."
+  }
+ ],
+ "bobot": [
+  {
+   "topik": "Komunikasi di dunia kerja",
+   "bab": [],
+   "frekuensi": 15
+  },
+  {
+   "topik": "HKI dan kategori lisensi software",
+   "bab": [
+    "bab-01",
+    "bab-02"
+   ],
+   "frekuensi": 10
+  },
+  {
+   "topik": "UU bidang TI: transaksi elektronik, PSE, PDP",
+   "bab": [
+    "bab-06",
+    "bab-05"
+   ],
+   "frekuensi": 10
+  },
+  {
+   "topik": "Sertifikasi profesi TI",
+   "bab": [
+    "bab-03"
+   ],
+   "frekuensi": 10
+  },
+  {
+   "topik": "Economy of software dan Lean Canvas",
+   "bab": [
+    "bab-04"
+   ],
+   "frekuensi": 10
+  }
+ ],
+ "bobotSumber": "Jumlah soal per topik di UAS 2025/26 (bundel HMIF 2026). Topik komunikasi tidak dirangkum di halaman ini karena slidenya diajarkan sebelum UTS; cek ke dosen apakah tahun ini diujikan lagi",
+ "polaSoal": [
+  {
+   "ujian": "uas",
+   "format": "Benar/salah bertingkat · tiap soal 1 pernyataan pokok + 5 pernyataan · 5 poin per soal",
+   "ringkas": "Setiap topik berisi sekitar 10 soal. Setiap soal memberi satu kalimat pokok (definisi, ciri, contoh, atau kasus singkat) dan lima pilihan yang masing-masing kamu tandai Ya/Bukan atau Benar/Salah.",
+   "tipe": [
+    {
+     "nama": "Definisi dan ciri",
+     "porsi": "sekitar separuh",
+     "contoh": "Ciri-ciri sebuah kategori lisensi, karakteristik jenis HKI, sifat sebuah sertifikasi"
+    },
+    {
+     "nama": "Contoh yang termasuk",
+     "porsi": "sekitar seperempat",
+     "contoh": "Mana yang termasuk ciptaan hak cipta, mana yang termasuk penyelenggara sistem elektronik"
+    },
+    {
+     "nama": "Kasus singkat",
+     "porsi": "sekitar seperempat",
+     "contoh": "Sebuah aplikasi mengumpulkan data pribadi tanpa menjelaskan dasar hukumnya: hak apa yang dilanggar; menghitung ROI dari biaya dan penghematan"
+    }
+   ],
+   "ciri": [
+    "Pernyataan sering diulang dengan satu kata diubah (\"hanya\", \"tidak\", \"selalu\"), jadi baca setiap kata",
+    "Angka dari slide (masa berlaku, nomor UU, level KKNI) sering diuji",
+    "Bukan soal hitungan, kecuali ROI di topik economy of software"
+   ]
+  }
+ ]
+}
