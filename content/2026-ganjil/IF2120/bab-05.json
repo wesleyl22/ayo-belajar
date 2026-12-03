@@ -1,0 +1,549 @@
+{
+ "id": "bab-05",
+ "nomor": 5,
+ "judul": "Estimasi parameter populasi",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-04"
+ ],
+ "sumber": "Slide 2025 Bab 9 Estimasi Parameter Populasi (slide 1–56); slide 2026 untuk bab ini belum diunggah",
+ "satuKalimat": "Parameter populasi ditaksir dari sampel dengan satu angka (taksiran titik yang tak bias dan efisien) atau dengan selang yang memuat parameter dengan tingkat kepercayaan (1 − α), dan bentuk selangnya ditentukan oleh distribusi sampel dari [[bab-04]]: z, t, χ², atau F.",
+ "jembatan": "[[bab-04]] bergerak dari populasi ke sampel: bila μ diketahui, seberapa mungkin rataan sampel sekian? Bab ini membalik arahnya: kita hanya punya sampel, lalu ingin tahu di mana kira-kira μ (atau p, σ², selisih rataan) berada. Rumusnya hampir sama, hanya disusun ulang.",
+ "bagian": [
+  {
+   "judul": "Penaksir yang baik: tak bias dan variansinya kecil",
+   "blok": [
+    {
+     "t": "p",
+     "x": "**Inferensi statistik** adalah proses menyimpulkan sifat populasi dari data sampel, lewat dua cara: menaksir parameter (bab ini) dan menguji hipotesis ([[bab-06]]). Parameter seperti rataan, proporsi, dan variansi ditaksir dari statistik sampel acak dan teori distribusi sampel, dengan dua bentuk: **taksiran titik** dan **taksiran interval**."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Distribusi",
+      "Parameter yang ditaksir"
+     ],
+     "baris": [
+      [
+       "Uniform diskrit/kontinu",
+       "A = nilai terkecil, B = nilai terbesar"
+      ],
+      [
+       "Binomial",
+       "n = banyak item, p = proporsi sukses"
+      ],
+      [
+       "Hipergeometrik",
+       "N = banyak item, n = banyak sampel, k = banyak sukses"
+      ],
+      [
+       "Poisson",
+       "β = λt = rataan = variansi"
+      ],
+      [
+       "Normal, lognormal",
+       "μ = rataan, σ² = variansi"
+      ],
+      [
+       "Gamma, Weibull",
+       "α = banyak kejadian, β = 1/λ"
+      ],
+      [
+       "Eksponensial",
+       "β = rataan"
+      ]
+     ],
+     "caption": "Setiap distribusi punya parameter yang perlu ditaksir"
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Taksiran titik",
+       "en": "point estimate",
+       "arti": "Satu nilai statistik $\\hat\\theta$ yang dipakai sebagai tebakan parameter θ, misalnya $\\bar x$ untuk μ. Tidak diharapkan tepat, tetapi diharapkan tidak jauh."
+      },
+      {
+       "term": "Penaksir tak bias",
+       "en": "unbiased estimator",
+       "arti": "$\\hat\\Theta$ tak bias bila $\\mu_{\\hat\\Theta}=E(\\hat\\Theta)=\\theta$: rata-rata penaksir sama dengan parameter yang ditaksir."
+      },
+      {
+       "term": "Penaksir paling efisien",
+       "arti": "Di antara semua penaksir tak bias untuk θ, yang variansinya terkecil."
+      },
+      {
+       "term": "Selang kepercayaan",
+       "en": "confidence interval",
+       "arti": "Selang $\\hat\\theta_L<\\theta<\\hat\\theta_U$ yang dihitung dari sampel sehingga $P(\\hat\\Theta_L<\\theta<\\hat\\Theta_U)=1-\\alpha$."
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Mengapa S² dibagi n − 1 (bukti di slide)",
+     "soal": "Tunjukkan bahwa $S^2$ penaksir tak bias untuk $\\sigma^2$.",
+     "langkah": [
+      "Pecah jumlah kuadrat: $\\sum(X_i-\\bar X)^2=\\sum(X_i-\\mu)^2-n(\\bar X-\\mu)^2$.",
+      "Ambil ekspektasi: $E\\left[\\sum(X_i-\\mu)^2\\right]=n\\sigma^2$ dan $E\\left[n(\\bar X-\\mu)^2\\right]=n\\cdot\\frac{\\sigma^2}{n}=\\sigma^2$.",
+      "Jadi $E(S^2)=\\frac{1}{n-1}\\left(n\\sigma^2-\\sigma^2\\right)=\\sigma^2$."
+     ],
+     "jawaban": "$E(S^2)=\\sigma^2$; dengan pembagi n hasilnya $\\frac{n-1}{n}\\sigma^2$ yang bias ke bawah"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Slide menggambar tiga penaksir: dua tak bias (berpusat di θ), satu bias (bergeser). Di antara yang tak bias, pilih yang kurvanya paling sempit: itulah yang paling efisien."
+    }
+   ]
+  },
+  {
+   "judul": "Selang kepercayaan untuk μ",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 210\"><title>Selang kepercayaan (1 − α)100% mengambil bagian tengah kurva, menyisakan α/2 di tiap ekor</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><path class=\"isi-kuning\" d=\"M180.8,180.0 L180.8,156.6 L184.0,154.9 L188.0,152.7 L192.0,150.4 L196.0,148.0 L200.0,145.4 L204.0,142.7 L208.0,139.8 L212.0,136.8 L216.0,133.7 L220.0,130.5 L224.0,127.1 L228.0,123.6 L232.0,120.0 L236.0,116.2 L240.0,112.4 L244.0,108.5 L248.0,104.4 L252.0,100.4 L256.0,96.2 L260.0,92.0 L264.0,87.8 L268.0,83.6 L272.0,79.3 L276.0,75.1 L280.0,70.9 L284.0,66.7 L288.0,62.7 L292.0,58.7 L296.0,54.8 L300.0,51.0 L304.0,47.4 L308.0,43.9 L312.0,40.6 L316.0,37.5 L320.0,34.6 L324.0,31.9 L328.0,29.5 L332.0,27.3 L336.0,25.4 L340.0,23.8 L344.0,22.4 L348.0,21.4 L352.0,20.6 L356.0,20.2 L360.0,20.0 L364.0,20.2 L368.0,20.6 L372.0,21.4 L376.0,22.4 L380.0,23.8 L384.0,25.4 L388.0,27.3 L392.0,29.5 L396.0,31.9 L400.0,34.6 L404.0,37.5 L408.0,40.6 L412.0,43.9 L416.0,47.4 L420.0,51.0 L424.0,54.8 L428.0,58.7 L432.0,62.7 L436.0,66.7 L440.0,70.9 L444.0,75.1 L448.0,79.3 L452.0,83.6 L456.0,87.8 L460.0,92.0 L464.0,96.2 L468.0,100.4 L472.0,104.4 L476.0,108.5 L480.0,112.4 L484.0,116.2 L488.0,120.0 L492.0,123.6 L496.0,127.1 L500.0,130.5 L504.0,133.7 L508.0,136.8 L512.0,139.8 L516.0,142.7 L520.0,145.4 L524.0,148.0 L528.0,150.4 L532.0,152.7 L536.0,154.9 L539.2,156.6 L539.2,180.0 Z\"/><line class=\"garis\" x1=\"40\" y1=\"180\" x2=\"680\" y2=\"180\"/><path class=\"garis\" fill=\"none\" d=\"M40.0,179.7 L44.0,179.6 L48.0,179.5 L52.0,179.5 L56.0,179.4 L60.0,179.3 L64.0,179.2 L68.0,179.0 L72.0,178.9 L76.0,178.7 L80.0,178.5 L84.0,178.3 L88.0,178.1 L92.0,177.8 L96.0,177.5 L100.0,177.2 L104.0,176.8 L108.0,176.4 L112.0,176.0 L116.0,175.5 L120.0,174.9 L124.0,174.3 L128.0,173.6 L132.0,172.9 L136.0,172.0 L140.0,171.2 L144.0,170.2 L148.0,169.1 L152.0,168.0 L156.0,166.7 L160.0,165.4 L164.0,163.9 L168.0,162.4 L172.0,160.7 L176.0,158.9 L180.0,157.0 L184.0,154.9 L188.0,152.7 L192.0,150.4 L196.0,148.0 L200.0,145.4 L204.0,142.7 L208.0,139.8 L212.0,136.8 L216.0,133.7 L220.0,130.5 L224.0,127.1 L228.0,123.6 L232.0,120.0 L236.0,116.2 L240.0,112.4 L244.0,108.5 L248.0,104.4 L252.0,100.4 L256.0,96.2 L260.0,92.0 L264.0,87.8 L268.0,83.6 L272.0,79.3 L276.0,75.1 L280.0,70.9 L284.0,66.7 L288.0,62.7 L292.0,58.7 L296.0,54.8 L300.0,51.0 L304.0,47.4 L308.0,43.9 L312.0,40.6 L316.0,37.5 L320.0,34.6 L324.0,31.9 L328.0,29.5 L332.0,27.3 L336.0,25.4 L340.0,23.8 L344.0,22.4 L348.0,21.4 L352.0,20.6 L356.0,20.2 L360.0,20.0 L364.0,20.2 L368.0,20.6 L372.0,21.4 L376.0,22.4 L380.0,23.8 L384.0,25.4 L388.0,27.3 L392.0,29.5 L396.0,31.9 L400.0,34.6 L404.0,37.5 L408.0,40.6 L412.0,43.9 L416.0,47.4 L420.0,51.0 L424.0,54.8 L428.0,58.7 L432.0,62.7 L436.0,66.7 L440.0,70.9 L444.0,75.1 L448.0,79.3 L452.0,83.6 L456.0,87.8 L460.0,92.0 L464.0,96.2 L468.0,100.4 L472.0,104.4 L476.0,108.5 L480.0,112.4 L484.0,116.2 L488.0,120.0 L492.0,123.6 L496.0,127.1 L500.0,130.5 L504.0,133.7 L508.0,136.8 L512.0,139.8 L516.0,142.7 L520.0,145.4 L524.0,148.0 L528.0,150.4 L532.0,152.7 L536.0,154.9 L540.0,157.0 L544.0,158.9 L548.0,160.7 L552.0,162.4 L556.0,163.9 L560.0,165.4 L564.0,166.7 L568.0,168.0 L572.0,169.1 L576.0,170.2 L580.0,171.2 L584.0,172.0 L588.0,172.9 L592.0,173.6 L596.0,174.3 L600.0,174.9 L604.0,175.5 L608.0,176.0 L612.0,176.4 L616.0,176.8 L620.0,177.2 L624.0,177.5 L628.0,177.8 L632.0,178.1 L636.0,178.3 L640.0,178.5 L644.0,178.7 L648.0,178.9 L652.0,179.0 L656.0,179.2 L660.0,179.3 L664.0,179.4 L668.0,179.5 L672.0,179.5 L676.0,179.6 L680.0,179.7\"/><line class=\"garis-putus\" x1=\"180.8\" y1=\"156.6\" x2=\"180.8\" y2=\"184\"/><text class=\"teks teks-kecil\" x=\"180.8\" y=\"200\" text-anchor=\"middle\">−z_α/2</text><line class=\"garis-putus\" x1=\"360.0\" y1=\"20.0\" x2=\"360.0\" y2=\"184\"/><text class=\"teks teks-kecil\" x=\"360.0\" y=\"200\" text-anchor=\"middle\">0</text><line class=\"garis-putus\" x1=\"539.2\" y1=\"156.6\" x2=\"539.2\" y2=\"184\"/><text class=\"teks teks-kecil\" x=\"539.2\" y=\"200\" text-anchor=\"middle\">z_α/2</text><text class=\"teks tebal\" x=\"360\" y=\"140\" text-anchor=\"middle\">1 − α</text><text class=\"teks-redup teks-kecil\" x=\"120\" y=\"160\" text-anchor=\"middle\">α/2</text><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"160\" text-anchor=\"middle\">α/2</text></svg>",
+     "caption": "$P(-z_{\\alpha/2}<Z<z_{\\alpha/2})=1-\\alpha$; untuk 95%, $z_{0{,}025}=1{,}96$"
+    },
+    {
+     "t": "p",
+     "x": "Mulai dari $Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}$ dari [[bab-04]]. Peluang Z berada di antara $\\pm z_{\\alpha/2}$ adalah $1-\\alpha$. Pindahkan μ ke tengah pertidaksamaan, maka diperoleh selang untuk μ. Syaratnya: populasi normal, atau sampel besar (teorema limit pusat)."
+    },
+    {
+     "t": "rumus",
+     "nama": "Selang μ, σ diketahui",
+     "tex": "\\bar x-z_{\\alpha/2}\\frac{\\sigma}{\\sqrt n}<\\mu<\\bar x+z_{\\alpha/2}\\frac{\\sigma}{\\sqrt n}",
+     "simbol": [
+      [
+       "z_{\\alpha/2}",
+       "nilai z dengan luas α/2 di kanannya"
+      ]
+     ],
+     "kapan": "σ diketahui, atau n besar (σ boleh diganti s)"
+    },
+    {
+     "t": "rumus",
+     "nama": "Galat dan ukuran sampel",
+     "tex": "e\\le z_{\\alpha/2}\\frac{\\sigma}{\\sqrt n},\\qquad n=\\left(\\frac{z_{\\alpha/2}\\,\\sigma}{e}\\right)^2",
+     "simbol": [
+      [
+       "e",
+       "galat maksimum yang diizinkan, |x̄ − μ|"
+      ]
+     ],
+     "kapan": "Menentukan banyak sampel agar galat taksiran tidak melebihi e",
+     "catatan": "Selalu bulatkan n ke atas"
+    },
+    {
+     "t": "contoh",
+     "judul": "Kadar seng (contoh slide)",
+     "soal": "Rataan kadar seng dari 36 lokasi adalah 2,6 gram/ml, dengan simpangan baku populasi 0,3. (a) Hitung selang kepercayaan 95% untuk μ. (b) Berapa sampel yang diperlukan agar dengan kepercayaan 95% galatnya kurang dari 0,05?",
+     "langkah": [
+      "(a) $z_{0{,}025}=1{,}96$; galat $=1{,}96\\cdot0{,}3/\\sqrt{36}=0{,}098$.",
+      "Selang: $2{,}6\\pm0{,}098$, yaitu $2{,}50<\\mu<2{,}70$.",
+      "(b) $n=(1{,}96\\cdot0{,}3/0{,}05)^2=138{,}3$, dibulatkan ke atas."
+     ],
+     "jawaban": "(a) 2,50 < μ < 2,70; (b) 139 lokasi"
+    },
+    {
+     "t": "rumus",
+     "nama": "Selang μ, σ tidak diketahui",
+     "tex": "\\bar x-t_{\\alpha/2}\\frac{s}{\\sqrt n}<\\mu<\\bar x+t_{\\alpha/2}\\frac{s}{\\sqrt n},\\qquad v=n-1",
+     "simbol": [
+      [
+       "t_{\\alpha/2}",
+       "nilai t dengan luas α/2 di kanan dan derajat kebebasan n − 1"
+      ]
+     ],
+     "kapan": "σ tidak diketahui dan populasi normal (terutama sampel kecil)"
+    },
+    {
+     "t": "p",
+     "x": "**Batas satu sisi** (one-sided bound) dipakai bila hanya satu arah yang penting: batas atas $\\bar x+z_\\alpha\\sigma/\\sqrt n$ atau batas bawah $\\bar x-z_\\alpha\\sigma/\\sqrt n$. Perhatikan $z_\\alpha$, bukan $z_{\\alpha/2}$, karena seluruh α ada di satu ekor. Bila σ tidak diketahui, ganti dengan $t_\\alpha s/\\sqrt n$."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Slide menulis \"selang 95% artinya 95% dari seluruh data terletak pada selang tersebut\". Tafsiran yang tepat: bila pengambilan sampel diulang berkali-kali, sekitar 95% **selang** yang dihasilkan akan memuat μ. Selang kepercayaan adalah tentang letak parameter, bukan tentang sebaran data individu (untuk itu ada selang toleransi di bawah)."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 280\"><title>Setiap sampel memberi selang berbeda; sekitar 95% dari selang-selang itu memuat μ</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-putus\" x1=\"360\" y1=\"14\" x2=\"360\" y2=\"250\"/><text class=\"teks teks-kecil\" x=\"360\" y=\"268\" text-anchor=\"middle\">μ sebenarnya</text><line class=\"garis\" x1=\"295\" y1=\"30\" x2=\"395\" y2=\"30\"/><circle class=\"blok-kuning\" cx=\"345\" cy=\"30\" r=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"409\" y=\"34\" text-anchor=\"start\">sampel 1</text><line class=\"garis\" x1=\"322\" y1=\"58\" x2=\"422\" y2=\"58\"/><circle class=\"blok-kuning\" cx=\"372\" cy=\"58\" r=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"436\" y=\"62\" text-anchor=\"start\">sampel 2</text><line class=\"garis\" x1=\"302\" y1=\"86\" x2=\"402\" y2=\"86\"/><circle class=\"blok-kuning\" cx=\"352\" cy=\"86\" r=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"416\" y=\"90\" text-anchor=\"start\">sampel 3</text><line class=\"garis\" x1=\"332\" y1=\"114\" x2=\"432\" y2=\"114\"/><circle class=\"blok-kuning\" cx=\"382\" cy=\"114\" r=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"446\" y=\"118\" text-anchor=\"start\">sampel 4</text><line class=\"garis\" x1=\"288\" y1=\"142\" x2=\"388\" y2=\"142\"/><circle class=\"blok-kuning\" cx=\"338\" cy=\"142\" r=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"402\" y=\"146\" text-anchor=\"start\">sampel 5</text><line class=\"garis-merah\" x1=\"250\" y1=\"170\" x2=\"350\" y2=\"170\"/><circle class=\"blok-merah\" cx=\"300\" cy=\"170\" r=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"364\" y=\"174\" text-anchor=\"start\">sampel 6</text><line class=\"garis\" x1=\"316\" y1=\"198\" x2=\"416\" y2=\"198\"/><circle class=\"blok-kuning\" cx=\"366\" cy=\"198\" r=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"430\" y=\"202\" text-anchor=\"start\">sampel 7</text><line class=\"garis\" x1=\"306\" y1=\"226\" x2=\"406\" y2=\"226\"/><circle class=\"blok-kuning\" cx=\"356\" cy=\"226\" r=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"420\" y=\"230\" text-anchor=\"start\">sampel 8</text></svg>",
+     "caption": "Sampel 6 menghasilkan selang yang tidak memuat μ; itu bagian dari 5% yang meleset"
+    }
+   ]
+  },
+  {
+   "judul": "Selang prediksi dan selang toleransi",
+   "blok": [
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Selang prediksi",
+      "poin": [
+       "Untuk **satu** pengamatan berikutnya $x_0$",
+       "σ diketahui: $\\bar x\\pm z_{\\alpha/2}\\,\\sigma\\sqrt{1+\\frac1n}$",
+       "σ tak diketahui: $\\bar x\\pm t_{\\alpha/2}\\,s\\sqrt{1+\\frac1n}$, $v=n-1$",
+       "Lebih lebar dari selang μ karena ada variasi satu data baru"
+      ]
+     },
+     "kanan": {
+      "judul": "Selang toleransi",
+      "poin": [
+       "Memuat **proporsi** $100(1-\\gamma)\\%$ dari seluruh populasi",
+       "$\\bar x\\pm ks$",
+       "k dari tabel A.7, bergantung pada n, $1-\\alpha$, dan $1-\\gamma$",
+       "Paling lebar: harus menutup sebagian besar populasi"
+      ]
+     }
+    },
+    {
+     "t": "contoh",
+     "judul": "Diameter potongan logam (studi kasus slide)",
+     "soal": "Diameter 9 potongan logam: 1,01; 0,97; 1,03; 1,04; 0,99; 0,98; 0,99; 1,01; 1,03, dengan $\\bar x=1{,}0056$ dan $s=0{,}0246$. Hitung (a) selang kepercayaan 99% untuk rataan, (b) selang prediksi 99% untuk satu potongan, (c) batas toleransi 99% yang memuat 95% potongan.",
+     "langkah": [
+      "$t_{0{,}005;8}=3{,}355$.",
+      "(a) $1{,}0056\\pm3{,}355\\cdot0{,}0246/3=1{,}0056\\pm0{,}0275$, yaitu (0,9781; 1,0331).",
+      "(b) $1{,}0056\\pm3{,}355\\cdot0{,}0246\\sqrt{1+1/9}=1{,}0056\\pm0{,}0870$, yaitu (0,9186; 1,0926).",
+      "(c) Tabel A.7 dengan n = 9, $1-\\gamma=0{,}95$, $1-\\alpha=0{,}99$: $k=4{,}550$. Selang $1{,}0056\\pm4{,}550(0{,}0246)$, yaitu (0,8937; 1,1175)."
+     ],
+     "jawaban": "Selang makin lebar dari (a) ke (c) karena yang ditutup makin banyak: satu parameter, satu data baru, 95% populasi"
+    }
+   ]
+  },
+  {
+   "judul": "Dua rataan: selisih dan pengamatan berpasangan",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kondisi",
+      "Selang untuk $\\mu_1-\\mu_2$",
+      "Derajat kebebasan"
+     ],
+     "baris": [
+      [
+       "$\\sigma_1^2,\\sigma_2^2$ diketahui",
+       "$(\\bar x_1-\\bar x_2)\\pm z_{\\alpha/2}\\sqrt{\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}}$",
+       "pakai z"
+      ],
+      [
+       "tak diketahui, $\\sigma_1^2=\\sigma_2^2$",
+       "$(\\bar x_1-\\bar x_2)\\pm t_{\\alpha/2}\\,s_p\\sqrt{\\frac1{n_1}+\\frac1{n_2}}$",
+       "$v=n_1+n_2-2$"
+      ],
+      [
+       "tak diketahui, $\\sigma_1^2\\ne\\sigma_2^2$",
+       "$(\\bar x_1-\\bar x_2)\\pm t_{\\alpha/2}\\sqrt{\\frac{s_1^2}{n_1}+\\frac{s_2^2}{n_2}}$",
+       "$v=\\frac{(s_1^2/n_1+s_2^2/n_2)^2}{\\frac{(s_1^2/n_1)^2}{n_1-1}+\\frac{(s_2^2/n_2)^2}{n_2-1}}$"
+      ],
+      [
+       "berpasangan",
+       "$\\bar d\\pm t_{\\alpha/2}\\frac{s_d}{\\sqrt n}$",
+       "$v=n-1$, n = banyak pasangan"
+      ]
+     ],
+     "caption": "Empat bentuk selang dua rataan"
+    },
+    {
+     "t": "rumus",
+     "nama": "Variansi gabungan (pooled)",
+     "tex": "s_p^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}",
+     "simbol": [
+      [
+       "s_p",
+       "taksiran σ bersama dari dua sampel"
+      ]
+     ],
+     "kapan": "Dua variansi populasi dianggap sama tetapi tidak diketahui"
+    },
+    {
+     "t": "contoh",
+     "judul": "Membandingkan dua server",
+     "soal": "Waktu respons server A dari 10 pengamatan: rataan 42 ms, simpangan baku 5. Server B dari 12 pengamatan: rataan 37 ms, simpangan baku 4. Anggap kedua populasi normal dengan variansi sama. Hitung selang kepercayaan 95% untuk $\\mu_A-\\mu_B$.",
+     "langkah": [
+      "$s_p^2=\\frac{9(25)+11(16)}{20}=20{,}05$, jadi $s_p=4{,}478$.",
+      "$v=20$, $t_{0{,}025;20}=2{,}086$.",
+      "Galat baku $=4{,}478\\sqrt{\\frac1{10}+\\frac1{12}}=1{,}917$; galat $=2{,}086(1{,}917)=4{,}00$.",
+      "Selang: $5\\pm4{,}00$."
+     ],
+     "jawaban": "1,00 < μ_A − μ_B < 9,00; nol tidak termasuk, jadi server A kemungkinan memang lebih lambat"
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Pengamatan berpasangan",
+     "x": "Dua populasi diamati pada unit yang **sama** (tidak acak antar kelompok): setiap unit memberi sepasang nilai, satu untuk tiap kondisi. Contoh slide: berat badan sebelum dan sesudah diet. Analisisnya memakai selisih per pasangan $d_i$, lalu diperlakukan seperti satu sampel."
+    },
+    {
+     "t": "contoh",
+     "judul": "Sebelum dan sesudah",
+     "soal": "Lima pengguna mengetik lebih cepat setelah pelatihan; selisih kata per menit (sesudah − sebelum): 2, 3, −1, 4, 2. Hitung selang 95% untuk rataan selisih.",
+     "langkah": [
+      "$\\bar d=2$, $s_d=1{,}871$, $v=4$, $t_{0{,}025;4}=2{,}776$.",
+      "Galat $=2{,}776\\cdot1{,}871/\\sqrt5=2{,}32$."
+     ],
+     "jawaban": "−0,32 < μ_D < 4,32; nol masih di dalam, jadi bukti peningkatan belum cukup"
+    }
+   ]
+  },
+  {
+   "judul": "Proporsi, variansi, dan rasio dua variansi",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Selang proporsi (sampel besar)",
+     "tex": "\\hat p-z_{\\alpha/2}\\sqrt{\\frac{\\hat p\\hat q}{n}}<p<\\hat p+z_{\\alpha/2}\\sqrt{\\frac{\\hat p\\hat q}{n}}",
+     "simbol": [
+      [
+       "\\hat p=x/n",
+       "proporsi sukses di sampel (eksperimen binomial)"
+      ],
+      [
+       "\\hat q",
+       "$1-\\hat p$"
+      ]
+     ],
+     "kapan": "Menaksir proporsi populasi dari sampel besar",
+     "catatan": "Slide juga memberi metode 2 yang lebih teliti untuk n kecil (rumus Wilson); di ujian, metode 1 ini yang umum"
+    },
+    {
+     "t": "rumus",
+     "nama": "Ukuran sampel untuk proporsi",
+     "tex": "n=\\frac{z_{\\alpha/2}^2\\,\\hat p\\hat q}{e^2}\\quad\\text{atau, tanpa taksiran awal,}\\quad n=\\frac{z_{\\alpha/2}^2}{4e^2}",
+     "simbol": [
+      [
+       "e",
+       "galat maksimum yang diizinkan"
+      ]
+     ],
+     "kapan": "Merencanakan survei agar galat proporsi tidak melebihi e",
+     "catatan": "Dari buku Walpole (tidak ada di slide), tetapi ditanyakan di UAS 2024/25. Bentuk kedua memakai $\\hat p=\\tfrac12$, kasus terburuk"
+    },
+    {
+     "t": "contoh",
+     "judul": "Survei kebijakan kampus",
+     "soal": "Dari 400 mahasiswa, 260 setuju dengan kebijakan baru. (a) Hitung selang 95% untuk proporsi yang setuju. (b) Berapa responden yang diperlukan agar galat paling besar 3%?",
+     "langkah": [
+      "$\\hat p=0{,}65$; galat baku $=\\sqrt{0{,}65\\cdot0{,}35/400}=0{,}0238$.",
+      "(a) $0{,}65\\pm1{,}96(0{,}0238)=0{,}65\\pm0{,}047$, yaitu $0{,}603<p<0{,}697$.",
+      "(b) $n=1{,}96^2(0{,}65)(0{,}35)/0{,}03^2=971{,}1$, dibulatkan ke atas menjadi 972. Tanpa taksiran awal: $1{,}96^2/(4\\cdot0{,}03^2)=1067{,}1$, jadi 1068."
+     ],
+     "jawaban": "(a) 0,603 < p < 0,697; (b) 972 responden"
+    },
+    {
+     "t": "rumus",
+     "nama": "Selang selisih dua proporsi",
+     "tex": "(\\hat p_1-\\hat p_2)\\pm z_{\\alpha/2}\\sqrt{\\frac{\\hat p_1\\hat q_1}{n_1}+\\frac{\\hat p_2\\hat q_2}{n_2}}",
+     "simbol": [
+      [
+       "\\hat p_1,\\ \\hat p_2",
+       "proporsi sampel kedua kelompok"
+      ]
+     ],
+     "kapan": "Membandingkan dua proporsi dari sampel besar"
+    },
+    {
+     "t": "rumus",
+     "nama": "Selang variansi",
+     "tex": "\\frac{(n-1)s^2}{\\chi^2_{\\alpha/2}}<\\sigma^2<\\frac{(n-1)s^2}{\\chi^2_{1-\\alpha/2}},\\qquad v=n-1",
+     "simbol": [
+      [
+       "\\chi^2_{\\alpha/2},\\ \\chi^2_{1-\\alpha/2}",
+       "nilai χ² dengan luas α/2 dan 1 − α/2 di kanan"
+      ]
+     ],
+     "kapan": "Menaksir variansi populasi normal"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 210\"><title>Batas χ² tidak simetris, jadi selang untuk σ² tidak berbentuk taksiran ± galat</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><path class=\"isi-kuning\" d=\"M106.5,180.0 L106.5,133.7 L108.0,131.3 L112.0,125.2 L116.0,119.0 L120.0,112.7 L124.0,106.3 L128.0,100.1 L132.0,93.9 L136.0,87.9 L140.0,82.0 L144.0,76.4 L148.0,71.0 L152.0,65.9 L156.0,61.0 L160.0,56.5 L164.0,52.3 L168.0,48.4 L172.0,44.9 L176.0,41.7 L180.0,38.9 L184.0,36.4 L188.0,34.3 L192.0,32.5 L196.0,31.1 L200.0,30.0 L204.0,29.2 L208.0,28.7 L212.0,28.6 L216.0,28.7 L220.0,29.1 L224.0,29.7 L228.0,30.6 L232.0,31.7 L236.0,33.1 L240.0,34.6 L244.0,36.3 L248.0,38.2 L252.0,40.3 L256.0,42.5 L260.0,44.8 L264.0,47.2 L268.0,49.8 L272.0,52.4 L276.0,55.1 L280.0,57.9 L284.0,60.7 L288.0,63.6 L292.0,66.5 L296.0,69.4 L300.0,72.4 L304.0,75.3 L308.0,78.3 L312.0,81.2 L316.0,84.1 L320.0,87.1 L324.0,89.9 L328.0,92.8 L332.0,95.6 L336.0,98.4 L340.0,101.2 L344.0,103.9 L348.0,106.5 L352.0,109.1 L356.0,111.7 L360.0,114.2 L364.0,116.6 L368.0,119.0 L372.0,121.3 L376.0,123.6 L380.0,125.8 L384.0,127.9 L388.0,130.0 L392.0,132.0 L396.0,134.0 L400.0,135.9 L404.0,137.7 L408.0,139.5 L412.0,141.2 L416.0,142.9 L420.0,144.5 L424.0,146.0 L428.0,147.5 L432.0,149.0 L436.0,150.4 L440.0,151.7 L444.0,153.0 L448.0,154.2 L452.0,155.4 L456.0,156.5 L460.0,157.6 L464.0,158.7 L468.0,159.7 L472.0,160.7 L476.0,161.6 L480.0,162.5 L484.0,163.3 L488.0,164.1 L492.0,164.9 L496.0,165.6 L500.0,166.4 L504.0,167.0 L508.0,167.7 L508.3,167.7 L508.3,180.0 Z\"/><line class=\"garis\" x1=\"40\" y1=\"180\" x2=\"680\" y2=\"180\"/><path class=\"garis\" fill=\"none\" d=\"M40.0,180.0 L44.0,180.0 L48.0,179.9 L52.0,179.6 L56.0,179.1 L60.0,178.2 L64.0,176.9 L68.0,175.1 L72.0,172.8 L76.0,169.9 L80.0,166.6 L84.0,162.7 L88.0,158.4 L92.0,153.7 L96.0,148.5 L100.0,143.1 L104.0,137.3 L108.0,131.3 L112.0,125.2 L116.0,119.0 L120.0,112.7 L124.0,106.3 L128.0,100.1 L132.0,93.9 L136.0,87.9 L140.0,82.0 L144.0,76.4 L148.0,71.0 L152.0,65.9 L156.0,61.0 L160.0,56.5 L164.0,52.3 L168.0,48.4 L172.0,44.9 L176.0,41.7 L180.0,38.9 L184.0,36.4 L188.0,34.3 L192.0,32.5 L196.0,31.1 L200.0,30.0 L204.0,29.2 L208.0,28.7 L212.0,28.6 L216.0,28.7 L220.0,29.1 L224.0,29.7 L228.0,30.6 L232.0,31.7 L236.0,33.1 L240.0,34.6 L244.0,36.3 L248.0,38.2 L252.0,40.3 L256.0,42.5 L260.0,44.8 L264.0,47.2 L268.0,49.8 L272.0,52.4 L276.0,55.1 L280.0,57.9 L284.0,60.7 L288.0,63.6 L292.0,66.5 L296.0,69.4 L300.0,72.4 L304.0,75.3 L308.0,78.3 L312.0,81.2 L316.0,84.1 L320.0,87.1 L324.0,89.9 L328.0,92.8 L332.0,95.6 L336.0,98.4 L340.0,101.2 L344.0,103.9 L348.0,106.5 L352.0,109.1 L356.0,111.7 L360.0,114.2 L364.0,116.6 L368.0,119.0 L372.0,121.3 L376.0,123.6 L380.0,125.8 L384.0,127.9 L388.0,130.0 L392.0,132.0 L396.0,134.0 L400.0,135.9 L404.0,137.7 L408.0,139.5 L412.0,141.2 L416.0,142.9 L420.0,144.5 L424.0,146.0 L428.0,147.5 L432.0,149.0 L436.0,150.4 L440.0,151.7 L444.0,153.0 L448.0,154.2 L452.0,155.4 L456.0,156.5 L460.0,157.6 L464.0,158.7 L468.0,159.7 L472.0,160.7 L476.0,161.6 L480.0,162.5 L484.0,163.3 L488.0,164.1 L492.0,164.9 L496.0,165.6 L500.0,166.4 L504.0,167.0 L508.0,167.7 L512.0,168.3 L516.0,168.9 L520.0,169.5 L524.0,170.0 L528.0,170.5 L532.0,171.0 L536.0,171.5 L540.0,171.9 L544.0,172.3 L548.0,172.7 L552.0,173.1 L556.0,173.5 L560.0,173.8 L564.0,174.1 L568.0,174.4 L572.0,174.7 L576.0,175.0 L580.0,175.3 L584.0,175.5 L588.0,175.8 L592.0,176.0 L596.0,176.2 L600.0,176.4 L604.0,176.6 L608.0,176.8 L612.0,177.0 L616.0,177.2 L620.0,177.3 L624.0,177.5 L628.0,177.6 L632.0,177.7 L636.0,177.9 L640.0,178.0 L644.0,178.1 L648.0,178.2 L652.0,178.3 L656.0,178.4 L660.0,178.5 L664.0,178.6 L668.0,178.7 L672.0,178.7 L676.0,178.8 L680.0,178.9\"/><line class=\"garis-putus\" x1=\"106.5\" y1=\"133.7\" x2=\"106.5\" y2=\"184\"/><text class=\"teks teks-kecil\" x=\"106.46153846153847\" y=\"200\" text-anchor=\"middle\">χ²₀,₉₇₅ = 2,700</text><line class=\"garis-putus\" x1=\"508.3\" y1=\"167.7\" x2=\"508.3\" y2=\"184\"/><text class=\"teks teks-kecil\" x=\"508.2584615384615\" y=\"200\" text-anchor=\"middle\">χ²₀,₀₂₅ = 19,023</text><text class=\"teks tebal\" x=\"260\" y=\"120\" text-anchor=\"middle\">95%</text></svg>",
+     "caption": "Nilai χ² yang besar masuk ke batas bawah, yang kecil ke batas atas"
+    },
+    {
+     "t": "contoh",
+     "judul": "Berat paket biji rumput (contoh slide)",
+     "soal": "Berat 10 paket: 46,4; 46,1; 45,8; 47,0; 46,1; 45,9; 45,8; 46,9; 45,2; 46,0. Hitung selang kepercayaan 95% untuk σ².",
+     "langkah": [
+      "$\\sum x=461{,}2$, $\\sum x^2=21273{,}12$, sehingga $s^2=\\frac{10(21273{,}12)-461{,}2^2}{10\\cdot9}=0{,}286$.",
+      "$v=9$: $\\chi^2_{0{,}025}=19{,}023$ dan $\\chi^2_{0{,}975}=2{,}700$.",
+      "$\\frac{9(0{,}286)}{19{,}023}<\\sigma^2<\\frac{9(0{,}286)}{2{,}700}$."
+     ],
+     "jawaban": "0,135 < σ² < 0,953"
+    },
+    {
+     "t": "p",
+     "x": "Contoh slide lain memakai data baterai dari [[bab-04]] ($s^2=0{,}815$, $v=4$): selang 95% adalah $0{,}293<\\sigma^2<6{,}736$. Klaim $\\sigma^2=1$ ada di dalam selang, jadi klaim bisa diterima."
+    },
+    {
+     "t": "rumus",
+     "nama": "Selang rasio dua variansi",
+     "tex": "\\frac{s_1^2}{s_2^2}\\cdot\\frac{1}{f_{\\alpha/2}(v_1,v_2)}<\\frac{\\sigma_1^2}{\\sigma_2^2}<\\frac{s_1^2}{s_2^2}\\cdot f_{\\alpha/2}(v_2,v_1)",
+     "simbol": [
+      [
+       "v_1=n_1-1,\\ v_2=n_2-1",
+       "derajat kebebasan; perhatikan urutannya ditukar di batas atas"
+      ]
+     ],
+     "kapan": "Membandingkan variansi dua populasi normal, misalnya untuk membenarkan asumsi variansi sama atau berbeda",
+     "catatan": "Penaksir titiknya $s_1^2/s_2^2$. Untuk rasio simpangan baku, akarkan kedua batas"
+    },
+    {
+     "t": "contoh",
+     "judul": "Kadar ortofosfat dua stasiun (contoh slide)",
+     "soal": "Stasiun 1: $n_1=15$, $s_1=3{,}07$. Stasiun 2: $n_2=12$, $s_2=0{,}80$. Hitung selang 98% untuk $\\sigma_1^2/\\sigma_2^2$ dan $\\sigma_1/\\sigma_2$.",
+     "langkah": [
+      "$\\alpha=0{,}02$: $f_{0{,}01}(14,11)\\approx4{,}30$ dan $f_{0{,}01}(11,14)\\approx3{,}87$.",
+      "$s_1^2/s_2^2=3{,}07^2/0{,}80^2=14{,}73$.",
+      "Batas: $14{,}73/4{,}30=3{,}425$ dan $14{,}73\\cdot3{,}87=56{,}99$.",
+      "Akarkan: $1{,}851<\\sigma_1/\\sigma_2<7{,}549$."
+     ],
+     "jawaban": "3,425 < σ₁²/σ₂² < 56,99; nilai 1 tidak termasuk, jadi asumsi variansi berbeda dibenarkan"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Cara cepat menarik kesimpulan dari selang: untuk selisih, lihat apakah **0** di dalam selang; untuk rasio, lihat apakah **1** di dalam selang. Bila tidak, ada perbedaan yang berarti pada tingkat kepercayaan itu."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Taksiran titik atau interval; penaksir yang baik tak bias ($E(\\hat\\Theta)=\\theta$) dan paling efisien (variansi terkecil); $S^2$ tak bias",
+  "μ, σ diketahui: $\\bar x\\pm z_{\\alpha/2}\\sigma/\\sqrt n$; ukuran sampel $n=(z_{\\alpha/2}\\sigma/e)^2$ dibulatkan ke atas",
+  "μ, σ tak diketahui: $\\bar x\\pm t_{\\alpha/2}s/\\sqrt n$, $v=n-1$; satu sisi pakai $z_\\alpha$ atau $t_\\alpha$",
+  "Prediksi satu data: kali $\\sqrt{1+1/n}$; toleransi: $\\bar x\\pm ks$ (tabel A.7)",
+  "Dua rataan: z (σ diketahui), pooled $s_p$ dengan $v=n_1+n_2-2$, Welch bila variansi beda, berpasangan pakai $\\bar d$",
+  "Proporsi: $\\hat p\\pm z_{\\alpha/2}\\sqrt{\\hat p\\hat q/n}$; $n=z^2\\hat p\\hat q/e^2$",
+  "Variansi: $\\frac{(n-1)s^2}{\\chi^2_{\\alpha/2}}<\\sigma^2<\\frac{(n-1)s^2}{\\chi^2_{1-\\alpha/2}}$; rasio: pakai f dengan derajat kebebasan ditukar di batas atas"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Penaksir tak bias",
+   "belakang": "$E(\\hat\\Theta)=\\theta$."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Penaksir paling efisien",
+   "belakang": "Penaksir tak bias dengan variansi terkecil."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Selang μ, σ diketahui",
+   "belakang": "$\\bar x\\pm z_{\\alpha/2}\\frac{\\sigma}{\\sqrt n}$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Ukuran sampel untuk μ",
+   "belakang": "$n=\\left(\\frac{z_{\\alpha/2}\\sigma}{e}\\right)^2$, bulatkan ke atas"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Selang μ, σ tak diketahui",
+   "belakang": "$\\bar x\\pm t_{\\alpha/2}\\frac{s}{\\sqrt n}$, $v=n-1$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Selang prediksi (σ tak diketahui)",
+   "belakang": "$\\bar x\\pm t_{\\alpha/2}s\\sqrt{1+\\frac1n}$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Selang toleransi",
+   "belakang": "$\\bar x\\pm ks$, k dari tabel A.7"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Variansi gabungan",
+   "belakang": "$s_p^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Selang proporsi",
+   "belakang": "$\\hat p\\pm z_{\\alpha/2}\\sqrt{\\frac{\\hat p\\hat q}{n}}$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Ukuran sampel proporsi",
+   "belakang": "$n=\\frac{z^2_{\\alpha/2}\\hat p\\hat q}{e^2}$, atau $\\frac{z^2_{\\alpha/2}}{4e^2}$ tanpa taksiran awal"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Selang σ²",
+   "belakang": "$\\frac{(n-1)s^2}{\\chi^2_{\\alpha/2}}<\\sigma^2<\\frac{(n-1)s^2}{\\chi^2_{1-\\alpha/2}}$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Selang σ₁²/σ₂²",
+   "belakang": "$\\frac{s_1^2}{s_2^2}\\frac1{f_{\\alpha/2}(v_1,v_2)}<\\frac{\\sigma_1^2}{\\sigma_2^2}<\\frac{s_1^2}{s_2^2}f_{\\alpha/2}(v_2,v_1)$"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Arti selang kepercayaan 95%",
+   "belakang": "Bila sampling diulang, sekitar 95% selang yang dibuat memuat parameter; bukan 95% data."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b05-1",
+   "level": 1,
+   "tipe": "hitungan",
+   "soal": "Panjang 25 kabel dari populasi normal dengan σ = 0,5 cm memiliki rataan 30,2 cm. Hitung selang kepercayaan 99% untuk μ.",
+   "jawaban": "29,94 < μ < 30,46",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$z_{0{,}005}=2{,}575$; galat $=2{,}575(0{,}5)/5=0{,}2575$; selang $30{,}2\\pm0{,}26$."
+    }
+   ]
+  },
+  {
+   "id": "b05-2",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Dengan σ yang sama (0,5 cm), berapa kabel yang harus diukur agar dengan kepercayaan 95% galatnya paling besar 0,1 cm?",
+   "jawaban": "97 kabel",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$n=(1{,}96\\cdot0{,}5/0{,}1)^2=96{,}04$, dibulatkan ke atas menjadi 97."
+    }
+   ]
+  },
+  {
+   "id": "b05-3",
+   "level": 2,
+   "tipe": "pg",
+   "soal": "Dari data yang sama dihitung selang kepercayaan 95% untuk μ, selang prediksi 95%, dan selang toleransi 95% yang memuat 95% populasi. Urutan dari yang paling sempit:",
+   "pilihan": [
+    "Kepercayaan, prediksi, toleransi",
+    "Prediksi, kepercayaan, toleransi",
+    "Toleransi, prediksi, kepercayaan",
+    "Ketiganya sama lebar"
+   ],
+   "jawaban": "Kepercayaan, prediksi, toleransi",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Selang kepercayaan hanya menutup satu parameter; selang prediksi menambah variasi satu data baru; selang toleransi harus menutup sebagian besar populasi."
+    }
+   ]
+  },
+  {
+   "id": "b05-4",
+   "level": 3,
+   "tipe": "hitungan",
+   "soal": "Dari 300 pengguna aplikasi A, 84 berlangganan premium; dari 250 pengguna aplikasi B, 50 berlangganan. Hitung selang 95% untuk $p_A-p_B$ dan simpulkan.",
+   "jawaban": "0,009 < p_A − p_B < 0,151; nol tidak termasuk, jadi proporsi A lebih tinggi",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$\\hat p_A=0{,}28$, $\\hat p_B=0{,}20$. Galat baku $=\\sqrt{0{,}28(0{,}72)/300+0{,}2(0{,}8)/250}=0{,}0362$; galat $=1{,}96(0{,}0362)=0{,}071$; selang $0{,}08\\pm0{,}071$."
+    }
+   ]
+  }
+ ]
+}
