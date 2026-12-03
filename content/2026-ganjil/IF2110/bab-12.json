@@ -389,7 +389,7 @@
      "langkah": [
       "length: satu traversal penuh, $O(n)$.",
       "insertLast: traversal mencari last, $O(n)$.",
-      "concat: elemen ke-k disisipkan ke l3 yang sudah berisi k elemen, jadi menelusuri sekitar k langkah. Totalnya $0 + 1 + \\dots + (n-1) = \\tfrac{n(n-1)}{2}$; untuk n = 1000 itu 498.501 langkah penelusuran. Jadi $O(n^2)$.",
+      "concat: elemen ke-k disisipkan ke l3 yang sudah berisi k elemen, jadi menelusuri sekitar k langkah. Totalnya sekitar $0 + 1 + \\dots + (n-1) = \\tfrac{n(n-1)}{2}$; untuk n = 1000 itu sekitar 499.500 langkah penelusuran. Jadi $O(n^2)$.",
       "Perbaikan ke $O(n)$: catat alamat elemen terakhir l3 di variabel last, lalu sisipkan dengan insertAfter(p, last) dan majukan last ← p. Setiap sisipan jadi O(1)."
      ],
      "jawaban": "length O(n), insertLast O(n), concat O(n²); dengan mencatat last, concat O(n)"

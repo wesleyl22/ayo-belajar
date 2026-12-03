@@ -233,7 +233,7 @@
       "`char cc; boolean eop;`: di sinilah variabel state benar-benar dibuat; `extern` di .h hanya mengumumkannya.",
       "`static FILE *pita`: static berarti hanya dikenal di berkas ini. Pemakai tidak bisa menyentuhnya, jadi ini bukan bagian kontrak.",
       "start membuka berkas lalu memanggil adv untuk membaca karakter pertama.",
-      "adv membaca satu karakter, menyalakan eop bila karakter itu MARK, lalu menutup berkas."
+      "adv membaca satu karakter, menyalakan eop bila karakter itu MARK, dan menutup berkas bila eop menyala."
      ]
     },
     {

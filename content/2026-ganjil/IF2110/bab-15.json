@@ -215,6 +215,11 @@
      "caption": "Akar menjadi elemen pertama, disusul list subpohon kiri, lalu list subpohon kanan"
     },
     {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Slide hanya menyebut concat \"sudah diberikan\". Kalau yang dipakai concat dari [[bab-13]] yang menyalin kedua list, list e dan list subpohon kanan disalin lalu ditinggalkan tanpa dealokasi, sehingga memori bocor di setiap tingkat. Di sini concat harus **menyambung tanpa menyalin** (seperti concatMove: next simpul terakhir list e diarahkan ke list kanan), atau kedua list asal didealokasi sesudah disalin."
+    },
+    {
      "t": "contoh",
      "judul": "Menghitung sifat pohon BST di bawah",
      "soal": "Untuk pohon dengan akar 50 pada diagram BST di bagian berikutnya (kunci 50, 30, 70, 20, 40, 60, 80, 45), hitung nbElmt, nbLeaf, dan depth.",
@@ -354,7 +359,7 @@
     {
      "t": "kode",
      "bahasa": "c",
-     "x": "void BuildTree(Tree *t) {\n/* I.S. cc berisi '('; F.S. t terdefinisi */\n    adv();\n    if (cc == ')') {            /* Basis: pohon kosong */\n        *t = NIL;\n    } else {                    /* Rekurens */\n        *t = newTreeNode(cc);\n        adv();\n        BuildTree(&LEFT(*t));\n        BuildTree(&RIGHT(*t));\n    }\n    adv();                      /* lewati ')' penutup */\n}\n\nint main() {\n    Tree t;\n    start();\n    BuildTree(&t);\n    displayTree(t);\n    return 0;\n}",
+     "x": "#define LEFT(p)  (p)->left\n#define RIGHT(p) (p)->right\ntypedef Address Tree;     /* dari tree.h di slide */\n\nvoid BuildTree(Tree *t) {\n/* I.S. cc berisi '('; F.S. t terdefinisi */\n    adv();\n    if (cc == ')') {            /* Basis: pohon kosong */\n        *t = NIL;\n    } else {                    /* Rekurens */\n        *t = newTreeNode(cc);\n        adv();\n        BuildTree(&LEFT(*t));\n        BuildTree(&RIGHT(*t));\n    }\n    adv();                      /* lewati ')' penutup */\n}\n\nint main() {\n    Tree t;\n    start();\n    BuildTree(&t);\n    displayTree(t);\n    return 0;\n}",
      "caption": "Versi rekursif dengan mesin karakter; slide menulis `t = newTreeNode(cc)`, yang benar `*t = …` karena t adalah alamat"
     },
     {

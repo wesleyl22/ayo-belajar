@@ -305,7 +305,7 @@
     {
      "t": "box",
      "jenis": "jebakan",
-     "x": "Di search tanpa boolean, kondisi loop memakai `p↑.next ≠ NIL`, bukan `p ≠ NIL`. Kalau ditulis `while (p ≠ NIL) and (p↑.info ≠ x)`, saat p = NIL ekspresi `p↑.info` mengakses NIL. Versi boolean aman karena `not found` dicek bersama `p ≠ NIL`."
+     "x": "Di search tanpa boolean, kondisi loop memakai `p↑.next ≠ NIL`, bukan `p ≠ NIL`. Kalau kondisinya `p ≠ NIL`, sesudah loop p bisa NIL (x tidak ada), sehingga `found ← (p↑.info = x)` mengakses NIL. Versi boolean aman karena p↑.info hanya dibaca di dalam badan loop, saat p pasti bukan NIL."
     }
    ]
   },
