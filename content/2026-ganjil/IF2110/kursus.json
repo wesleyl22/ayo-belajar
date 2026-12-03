@@ -1,0 +1,123 @@
+{
+ "schema": 1,
+ "kode": "IF2110",
+ "nama": "Algoritma dan Pemrograman 2",
+ "jenis": "wajib-prodi",
+ "sks": 3,
+ "ringkas": "AP2 mengajarkan cara menyimpan dan mengolah kumpulan data yang ukurannya berubah-ubah. Paruh pertama (UTS) memakai notasi fungsional; paruh kedua (UAS, isi halaman ini) memakai notasi algoritmik prosedural dan bahasa C: data disimpan di node yang saling menunjuk lewat pointer, lalu diolah dengan skema traversal, pencarian, dan rekursi. Hampir semua soal UAS berbentuk sama: diberikan definisi type dan spesifikasi, lalu kamu diminta merealisasikan fungsi atau prosedurnya dalam notasi algoritmik.",
+ "ujian": [
+  {
+   "id": "uas",
+   "nama": "UAS"
+  }
+ ],
+ "bab": [
+  "bab-09",
+  "bab-10",
+  "bab-11",
+  "bab-12",
+  "bab-13",
+  "bab-14",
+  "bab-15",
+  "bab-16",
+  "bab-17",
+  "bab-18"
+ ],
+ "gambaranBesar": [
+  {
+   "t": "p",
+   "x": "Bayangkan rangkaian gerbong kereta: setiap gerbong (node) membawa muatan (info) dan tahu gerbong mana di belakangnya (next). Seluruh materi UAS adalah variasi dari ide itu. List punya satu sambungan, pohon punya dua (kiri dan kanan), graf dan multilist menyambungkan beberapa list sekaligus."
+  },
+  {
+   "t": "diagram",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 222\"><title>Peta materi UAS IF2110: fondasi prosedural lalu struktur berkait yang makin kaya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"360\" y=\"22\" text-anchor=\"middle\">Fondasi: memori, kontrak, dan struktur berkait</text><rect class=\"kotak\" x=\"8\" y=\"36\" width=\"110\" height=\"62\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"63.0\" y=\"64.0\" text-anchor=\"middle\">Prosedural</text><text class=\"teks-redup teks-kecil\" x=\"63.0\" y=\"82.0\" text-anchor=\"middle\">bab 9</text><line class=\"garis\" x1=\"118\" y1=\"67\" x2=\"124\" y2=\"67\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"126\" y=\"36\" width=\"110\" height=\"62\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"181.0\" y=\"64.0\" text-anchor=\"middle\">Mesin abstrak</text><text class=\"teks-redup teks-kecil\" x=\"181.0\" y=\"82.0\" text-anchor=\"middle\">bab 10</text><line class=\"garis\" x1=\"236\" y1=\"67\" x2=\"242\" y2=\"67\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"244\" y=\"36\" width=\"110\" height=\"62\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"299.0\" y=\"64.0\" text-anchor=\"middle\">List berkait</text><text class=\"teks-redup teks-kecil\" x=\"299.0\" y=\"82.0\" text-anchor=\"middle\">bab 11</text><line class=\"garis\" x1=\"354\" y1=\"67\" x2=\"360\" y2=\"67\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"362\" y=\"36\" width=\"110\" height=\"62\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"417.0\" y=\"64.0\" text-anchor=\"middle\">Kompleksitas</text><text class=\"teks-redup teks-kecil\" x=\"417.0\" y=\"82.0\" text-anchor=\"middle\">bab 12</text><line class=\"garis\" x1=\"472\" y1=\"67\" x2=\"478\" y2=\"67\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"480\" y=\"36\" width=\"110\" height=\"62\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"535.0\" y=\"64.0\" text-anchor=\"middle\">List rekursif</text><text class=\"teks-redup teks-kecil\" x=\"535.0\" y=\"82.0\" text-anchor=\"middle\">bab 13</text><line class=\"garis\" x1=\"590\" y1=\"67\" x2=\"596\" y2=\"67\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"598\" y=\"36\" width=\"110\" height=\"62\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"653.0\" y=\"64.0\" text-anchor=\"middle\">Mesin kata</text><text class=\"teks-redup teks-kecil\" x=\"653.0\" y=\"82.0\" text-anchor=\"middle\">bab 14</text><text class=\"teks tebal\" x=\"360\" y=\"132\" text-anchor=\"middle\">Struktur yang dibangun di atasnya (slide 2025)</text><rect class=\"kotak\" x=\"72\" y=\"146\" width=\"136\" height=\"62\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"140.0\" y=\"174.0\" text-anchor=\"middle\">Pohon biner</text><text class=\"teks-redup teks-kecil\" x=\"140.0\" y=\"192.0\" text-anchor=\"middle\">bab 15</text><rect class=\"kotak\" x=\"222\" y=\"146\" width=\"136\" height=\"62\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"290.0\" y=\"174.0\" text-anchor=\"middle\">Graf</text><text class=\"teks-redup teks-kecil\" x=\"290.0\" y=\"192.0\" text-anchor=\"middle\">bab 16</text><rect class=\"kotak\" x=\"372\" y=\"146\" width=\"136\" height=\"62\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"440.0\" y=\"174.0\" text-anchor=\"middle\">Multilist</text><text class=\"teks-redup teks-kecil\" x=\"440.0\" y=\"192.0\" text-anchor=\"middle\">bab 17</text><rect class=\"isi-kuning\" x=\"522\" y=\"146\" width=\"136\" height=\"62\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"590.0\" y=\"174.0\" text-anchor=\"middle\">Topological sort</text><text class=\"teks-redup teks-kecil\" x=\"590.0\" y=\"192.0\" text-anchor=\"middle\">bab 18</text></svg>",
+   "caption": "Bab 9–14 mengikuti slide 2026; bab 15–18 memakai slide 2025 sampai slide 2026-nya tersedia"
+  },
+  {
+   "t": "list",
+   "items": [
+    "**Fondasi (bab 9–10)**: variabel, penugasan, prosedur dengan I.S./F.S., rekursi yang hasilnya disimpan di parameter, dan mesin abstrak yang dipakai lewat kontraknya.",
+    "**List berkait (bab 11–13)**: node dan pointer, skema traversal dan search, insert/delete, biaya setiap operasi, lalu cara menulis semuanya secara rekursif.",
+    "**Mesin kata (bab 14)**: membaca pita karakter per kata, contoh mesin yang dibangun di atas mesin lain.",
+    "**Struktur lanjutan (bab 15–18)**: pohon biner dan BST, graf, multilist dan relasi M-N, topological sort."
+   ]
+  },
+  {
+   "t": "box",
+   "jenis": "intuisi",
+   "x": "Tiga kebiasaan yang membuat soal UAS terasa mudah: (1) selalu tanyakan kasus kosong dulu (basis atau `if l = NIL`), (2) gambar kotak dan panah sebelum menulis penugasan pointer, (3) baca spesifikasi (I.S./F.S., prekondisi) karena itulah yang dinilai."
+  },
+  {
+   "t": "box",
+   "jenis": "catatan",
+   "x": "Materi fungsional (UTS) tidak dibahas di halaman ini. Bab 15–18 ditulis dari slide 2025 dan akan diperbarui begitu slide 2026-nya keluar."
+  }
+ ],
+ "bobot": [
+  {
+   "topik": "List berkait rekursif (cari, pecah, gabung list)",
+   "bab": [
+    "bab-13",
+    "bab-11"
+   ],
+   "frekuensi": 3
+  },
+  {
+   "topik": "Binary search tree dengan info berisi kunci dan count",
+   "bab": [
+    "bab-15"
+   ],
+   "frekuensi": 3
+  },
+  {
+   "topik": "Graf sebagai list simpul dan list busur",
+   "bab": [
+    "bab-16"
+   ],
+   "frekuensi": 3,
+   "catatan": "Termasuk menuliskan ADT lengkap: type, konstruktor, alokasi/dealokasi, search, insert, delete"
+  },
+  {
+   "topik": "Studi kasus multilist (tiga list yang saling menunjuk)",
+   "bab": [
+    "bab-17"
+   ],
+   "frekuensi": 3
+  }
+ ],
+ "bobotSumber": "12 sub-soal dari UAS 2025/26 (bundel HMIF 2026; 4 soal × 3 sub-soal). Bundel belum memuat UAS tahun lain",
+ "polaSoal": [
+  {
+   "ujian": "uas",
+   "format": "Uraian · 4 soal besar, masing-masing 3 sub-soal · notasi algoritmik",
+   "ringkas": "Setiap soal memberi definisi type dan daftar spesifikasi primitif. Kamu merealisasikan beberapa fungsi atau prosedur di antaranya, boleh memakai primitif lain yang sudah dispesifikasikan.",
+   "tipe": [
+    {
+     "nama": "List berkait rekursif",
+     "porsi": "1 dari 4 soal",
+     "contoh": "Satu predikat pencarian, satu prosedur yang memecah list menjadi dua list baru, satu fungsi yang menggabungkan dua list dengan pola tertentu"
+    },
+    {
+     "nama": "Binary search tree",
+     "porsi": "1 dari 4 soal",
+     "contoh": "Insert yang menaikkan count bila kunci sudah ada, menghitung kunci dalam rentang, posisi sebuah kunci pada urutan inorder"
+    },
+    {
+     "nama": "Graf dengan list simpul dan list busur terpisah",
+     "porsi": "1 dari 4 soal",
+     "contoh": "Menulis ADT lengkap, lalu merealisasikan pencarian busur dan penghapusan simpul beserta busurnya"
+    },
+    {
+     "nama": "Studi kasus multilist",
+     "porsi": "1 dari 4 soal",
+     "contoh": "Tiga list (dua list data dan satu list relasi yang menunjuk keduanya): menampilkan, mencari minimum, menambah elemen baru beserta relasinya"
+    }
+   ],
+   "ciri": [
+    "Spesifikasi primitif sudah diberikan; memakainya membuat jawaban lebih pendek",
+    "Kasus list atau pohon kosong hampir selalu diminta ditangani",
+    "Penghapusan node harus disertai dealokasi"
+   ]
+  }
+ ]
+}

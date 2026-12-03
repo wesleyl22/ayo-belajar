@@ -1,0 +1,633 @@
+{
+ "id": "bab-11",
+ "nomor": 11,
+ "judul": "ADT List dengan struktur berkait",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-09",
+  "bab-10"
+ ],
+ "sumber": "Slide 2026 10x01 Struktur Berkait dan Implementasi ADT List (69 slide); pelengkap: slide 2025 07_2",
+ "satuKalimat": "List berkait menyimpan setiap elemen di node yang berisi nilai dan alamat node berikutnya, sehingga menyisip dan menghapus cukup dengan menyambung ulang pointer, sedangkan mencari elemen harus menelusuri dari depan.",
+ "jembatan": "Di [[bab-10]] kamu memakai mesin karakter hanya lewat kontraknya. Bab ini melakukan hal yang sama untuk **list**: ada kontrak ADT List (apa yang bisa dilakukan pada list), lalu satu cara merealisasikannya dengan node dan pointer. Pointer sendiri sudah kamu temui di [[bab-09]] sebagai parameter output di C. Hampir semua soal UAS (list rekursif, pohon, graf, multilist) dibangun dari skema dan operasi di bab ini.",
+ "bagian": [
+  {
+   "judul": "Node menyimpan nilai dan alamat berikutnya, jadi elemen tidak harus bersebelahan",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Array menaruh elemen di lokasi memori yang bersebelahan: elemen ke-i ada di alamat awal + i. Struktur berkait memakai cara lain. Setiap elemen dibungkus dalam **node** yang ikut menyimpan alamat elemen berikutnya, sehingga elemen boleh tersebar di mana saja."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Node",
+       "en": "simpul",
+       "arti": "Tuple dua bagian: info (nilai elemen) dan next (alamat node lain)."
+      },
+      {
+       "term": "Address",
+       "en": "pointer",
+       "arti": "Alamat sebuah node di memori. Di notasi ditulis `pointer to Node`."
+      },
+      {
+       "term": "NIL",
+       "arti": "Alamat khusus yang berarti tidak menunjuk ke mana pun. Di C ditulis NULL."
+      },
+      {
+       "term": "p↑.info, p↑.next",
+       "arti": "Isi node yang alamatnya p: nilainya, dan alamat node sesudahnya. Di C: `p->info`, `p->next`."
+      },
+      {
+       "term": "Alokasi dan dealokasi",
+       "arti": "Meminta memori untuk node baru (newNode, malloc) dan mengembalikannya ke sistem (dealokasi, free)."
+      }
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 290\"><title>Array menaruh elemen bersebelahan; node menyimpan alamat node berikutnya sehingga boleh berserakan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"150\" y=\"22\" text-anchor=\"middle\">array (kontigu)</text><text class=\"teks tebal\" x=\"520\" y=\"22\" text-anchor=\"middle\">node-based (berkait)</text><text class=\"teks-redup teks-kecil\" x=\"70\" y=\"54\" text-anchor=\"middle\">0x34</text><rect class=\"kotak\" x=\"100\" y=\"34\" width=\"90\" height=\"28\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"145\" y=\"53\" text-anchor=\"middle\"></text><text class=\"teks-redup teks-kecil\" x=\"430\" y=\"54\" text-anchor=\"middle\">0x34</text><rect class=\"kotak\" x=\"460\" y=\"34\" width=\"90\" height=\"28\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"505\" y=\"53\" text-anchor=\"middle\"></text><text class=\"teks-redup teks-kecil\" x=\"70\" y=\"84\" text-anchor=\"middle\">0x35</text><rect class=\"isi-kuning\" x=\"100\" y=\"64\" width=\"90\" height=\"28\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"145\" y=\"83\" text-anchor=\"middle\">9</text><text class=\"teks-redup teks-kecil\" x=\"430\" y=\"84\" text-anchor=\"middle\">0x35</text><rect class=\"isi-kuning\" x=\"460\" y=\"64\" width=\"90\" height=\"28\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"505\" y=\"83\" text-anchor=\"middle\">9</text><text class=\"teks-redup teks-kecil\" x=\"70\" y=\"114\" text-anchor=\"middle\">0x36</text><rect class=\"isi-kuning\" x=\"100\" y=\"94\" width=\"90\" height=\"28\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"145\" y=\"113\" text-anchor=\"middle\">5</text><text class=\"teks-redup teks-kecil\" x=\"430\" y=\"114\" text-anchor=\"middle\">0x36</text><rect class=\"isi-kuning\" x=\"460\" y=\"94\" width=\"90\" height=\"28\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"505\" y=\"113\" text-anchor=\"middle\">0x3a</text><text class=\"teks-redup teks-kecil\" x=\"70\" y=\"144\" text-anchor=\"middle\">0x37</text><rect class=\"isi-kuning\" x=\"100\" y=\"124\" width=\"90\" height=\"28\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"145\" y=\"143\" text-anchor=\"middle\">12</text><text class=\"teks-redup teks-kecil\" x=\"430\" y=\"144\" text-anchor=\"middle\">0x37</text><rect class=\"kotak\" x=\"460\" y=\"124\" width=\"90\" height=\"28\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"505\" y=\"143\" text-anchor=\"middle\"></text><text class=\"teks-redup teks-kecil\" x=\"70\" y=\"174\" text-anchor=\"middle\">0x38</text><rect class=\"isi-kuning\" x=\"100\" y=\"154\" width=\"90\" height=\"28\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"145\" y=\"173\" text-anchor=\"middle\">7</text><text class=\"teks-redup teks-kecil\" x=\"430\" y=\"174\" text-anchor=\"middle\">0x38</text><rect class=\"kotak\" x=\"460\" y=\"154\" width=\"90\" height=\"28\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"505\" y=\"173\" text-anchor=\"middle\">12</text><text class=\"teks-redup teks-kecil\" x=\"70\" y=\"204\" text-anchor=\"middle\">0x39</text><rect class=\"kotak\" x=\"100\" y=\"184\" width=\"90\" height=\"28\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"145\" y=\"203\" text-anchor=\"middle\"></text><text class=\"teks-redup teks-kecil\" x=\"430\" y=\"204\" text-anchor=\"middle\">0x39</text><rect class=\"kotak\" x=\"460\" y=\"184\" width=\"90\" height=\"28\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"505\" y=\"203\" text-anchor=\"middle\">0xc2</text><text class=\"teks-redup teks-kecil\" x=\"70\" y=\"234\" text-anchor=\"middle\">0x3a</text><rect class=\"kotak\" x=\"100\" y=\"214\" width=\"90\" height=\"28\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"145\" y=\"233\" text-anchor=\"middle\"></text><text class=\"teks-redup teks-kecil\" x=\"430\" y=\"234\" text-anchor=\"middle\">0x3a</text><rect class=\"kotak\" x=\"460\" y=\"214\" width=\"90\" height=\"28\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"505\" y=\"233\" text-anchor=\"middle\">5</text><text class=\"teks-redup teks-kecil\" x=\"70\" y=\"264\" text-anchor=\"middle\">0x3b</text><rect class=\"kotak\" x=\"100\" y=\"244\" width=\"90\" height=\"28\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"145\" y=\"263\" text-anchor=\"middle\"></text><text class=\"teks-redup teks-kecil\" x=\"430\" y=\"264\" text-anchor=\"middle\">0x3b</text><rect class=\"kotak\" x=\"460\" y=\"244\" width=\"90\" height=\"28\" rx=\"2\"/><text class=\"teks teks-kecil\" x=\"505\" y=\"263\" text-anchor=\"middle\">0x38</text><text class=\"teks-redup teks-kecil\" x=\"200\" y=\"69\" text-anchor=\"start\">elemen ke-0</text><text class=\"teks-redup teks-kecil\" x=\"200\" y=\"99\" text-anchor=\"start\">elemen ke-1</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"69\" text-anchor=\"start\">info node 1</text><text class=\"teks-kuning teks-kecil\" x=\"560\" y=\"99\" text-anchor=\"start\">next → 0x3a</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"249\" text-anchor=\"start\">node 2: info 5</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"279\" text-anchor=\"start\">next → 0x38 (node 3)</text><path class=\"garis-kuning\" d=\"M552,100 C640,120 640,214 556,228\" fill=\"none\" marker-end=\"url(#pn)\"/></svg>",
+     "caption": "Elemen bertipe byte, satu slot per elemen. Node pertama di 0x35–0x36 menyimpan 9 dan alamat 0x3a, tempat node kedua (berisi 5) berada"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Memori sesuai kebutuhan**: 3 elemen hanya butuh 3 × ukuran node. Array yang dipesan 100 elemen tetap memakai 100 × ukuran elemen walaupun yang efektif hanya 3.",
+      "**Per elemen lebih besar**: ukuran elemen + ukuran pointer.",
+      "**Mengorbankan ruang demi waktu**: menyisip dan menghapus jadi murah, tetapi tidak untuk semua operasi (akses indeks tetap mahal)."
+     ]
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "{ Deklarasi tipe bentukan }\ntype ElType: integer\ntype Address: pointer to Node\ntype Node: < info: ElType,\n             next: Address >\n{ Deklarasi variabel }\np1: Address\np2: Address\n{ Inisialisasi dan penggunaan }\np1 ← newNode(9)    { p1 menunjuk node info=9, next=NIL }\np2 ← newNode(5)    { p2 menunjuk node info=5, next=NIL }\np1↑.next ← p2      { next milik p1 menunjuk node p2 }",
+     "caption": "Node dalam notasi algoritmik"
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "typedef int ElType;\ntypedef struct node* Address;\ntypedef struct node {\n    ElType info;\n    Address next;\n} Node;\n\nAddress newNode(ElType x) {\n/* Jika alokasi berhasil, p != NULL, p->info = x, p->next = NULL */\n/* Jika alokasi gagal, mengirimkan NULL */\n    Address p = malloc(sizeof(Node));\n    if (p != NULL) {\n        p->info = x;\n        p->next = NULL;\n    }\n    return p;\n}\n\nvoid dealokasi(Address p) {\n/* I.S. p terdefinisi; F.S. p dikembalikan ke sistem */\n    free(p);\n}",
+     "caption": "Node, newNode, dan dealokasi dalam C"
+    },
+    {
+     "t": "list",
+     "items": [
+      "`typedef struct node* Address`: Address adalah pointer ke struct node.",
+      "`malloc(sizeof(Node))`: minta memori seukuran satu node; hasilnya NULL bila memori habis.",
+      "`p->info` sama dengan `(*p).info`: ambil field info dari node yang ditunjuk p.",
+      "`free(p)`: kembalikan node ke sistem. Sesudah ini p tidak boleh dipakai lagi."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Setiap newNode harus berpasangan dengan satu dealokasi. Node yang dilepas dari list tanpa dealokasi tetap memakan memori (memory leak)."
+    }
+   ]
+  },
+  {
+   "judul": "ADT List adalah model dan operasi; struktur berkait hanya salah satu realisasinya",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "ADT List",
+     "x": "ADT = model (himpunan nilai) + operasi beserta spesifikasinya. ADT tidak memuat ketentuan tentang memori atau alamat. Model list: $l = \\langle l[0], l[1], \\dots, l[n-1]\\rangle$ dengan $n \\ge 0$. n disebut panjang list, ditulis length(l); list dengan n = 0 adalah list kosong ⟨⟩. Kapasitas bukan bagian dari kontrak."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure CreateList(output l: List)\n{ I.S. sembarang; F.S. l = ⟨⟩ }\nfunction length(l: List) → integer\nfunction isEmpty(l: List) → boolean        { length(l) = 0 }\nfunction get(l: List, i: integer) → ElType\n{ Prasyarat: 0 ≤ i < length(l); Hasil: l[i] }\nprocedure set(input/output l: List, input i: integer, input x: ElType)\n{ I.S. 0 ≤ i < length(l)\n  F.S. length(l) = length(l⁰), l[i] = x, untuk semua k ≠ i: l[k] = l⁰[k] }\nprocedure insertAt(input/output l: List, input x: ElType, input i: integer)\n{ I.S. 0 ≤ i ≤ length(l)\n  F.S. length(l) = length(l⁰) + 1, l[i] = x,\n       l[0..i-1] = l⁰[0..i-1], l[i+1..length(l)-1] = l⁰[i..length(l⁰)-1] }\nprocedure deleteAt(input/output l: List, input i: integer, output x: ElType)\n{ I.S. 0 ≤ i < length(l)\n  F.S. x = l⁰[i], length(l) = length(l⁰) - 1,\n       l[0..i-1] = l⁰[0..i-1], l[i..length(l)-1] = l⁰[i+1..length(l⁰)-1] }",
+     "caption": "Kontrak ADT List; l⁰ adalah nilai l sebelum prosedur dipanggil"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Baca F.S. insertAt seperti ini: panjang bertambah satu, posisi i berisi x, elemen sebelum i tidak bergeser, elemen dari i ke belakang bergeser satu posisi. Perhatikan batasnya: insertAt boleh i = length(l) (menyisip di paling belakang), sedangkan deleteAt hanya i < length(l)."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Singkatan",
+      "Definisi"
+     ],
+     "baris": [
+      [
+       "insertFirst(l, x)",
+       "insertAt(l, x, 0)"
+      ],
+      [
+       "insertLast(l, x)",
+       "insertAt(l, x, length(l))"
+      ],
+      [
+       "deleteFirst(l, x)",
+       "deleteAt(l, 0, x)"
+      ],
+      [
+       "deleteLast(l, x)",
+       "deleteAt(l, length(l) - 1, x)"
+      ]
+     ],
+     "caption": "Operasi turunan; realisasi boleh membuat versi yang lebih murah, tetapi spesifikasinya tetap"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Realisasi",
+      "Representasi"
+     ],
+     "baris": [
+      [
+       "Tabel kontigu",
+       "contents: array of ElType, nEff: integer"
+      ],
+      [
+       "Simpul berkait",
+       "type Node: < info: ElType, next: Address >, type List: Address"
+      ]
+     ],
+     "caption": "Satu ADT, dua realisasi; yang berbeda adalah biaya, bukan kontrak"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Representation exposure",
+     "x": "Klien yang langsung menyentuh nEff atau p↑.next (bukan lewat operasi kontrak) akan rusak bila realisasinya diganti. Ini sama dengan program pemakai mesin karakter yang mengintip variabel static di mesinkar.c."
+    }
+   ]
+  },
+  {
+   "judul": "List linier berkait diacu lewat node pertamanya dan berakhir di NIL",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 156\"><title>List linier berkait diacu lewat alamat elemen pertamanya; elemen terakhir menunjuk NIL</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"36\" y=\"30\" text-anchor=\"middle\">l = first</text><line class=\"garis\" x1=\"36\" y1=\"38\" x2=\"36\" y2=\"62\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"10\" y=\"64\" width=\"80\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"66\" y1=\"64\" x2=\"66\" y2=\"100\"/><text class=\"teks tebal\" x=\"38.0\" y=\"87.0\" text-anchor=\"middle\">9</text><circle class=\"panah\" cx=\"78\" cy=\"82.0\" r=\"3\"/><line class=\"garis\" x1=\"78\" y1=\"82.0\" x2=\"132\" y2=\"82.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"134\" y=\"64\" width=\"80\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"190\" y1=\"64\" x2=\"190\" y2=\"100\"/><text class=\"teks tebal\" x=\"162.0\" y=\"87.0\" text-anchor=\"middle\">5</text><circle class=\"panah\" cx=\"202\" cy=\"82.0\" r=\"3\"/><line class=\"garis\" x1=\"202\" y1=\"82.0\" x2=\"256\" y2=\"82.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"258\" y=\"64\" width=\"80\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"314\" y1=\"64\" x2=\"314\" y2=\"100\"/><text class=\"teks tebal\" x=\"286.0\" y=\"87.0\" text-anchor=\"middle\">12</text><circle class=\"panah\" cx=\"326\" cy=\"82.0\" r=\"3\"/><line class=\"garis\" x1=\"326\" y1=\"82.0\" x2=\"380\" y2=\"82.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"382\" y=\"64\" width=\"80\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"438\" y1=\"64\" x2=\"438\" y2=\"100\"/><text class=\"teks tebal\" x=\"410.0\" y=\"87.0\" text-anchor=\"middle\">7</text><circle class=\"panah\" cx=\"450\" cy=\"82.0\" r=\"3\"/><line class=\"garis\" x1=\"450\" y1=\"82.0\" x2=\"504\" y2=\"82.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"506\" y=\"64\" width=\"80\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"562\" y1=\"64\" x2=\"562\" y2=\"100\"/><text class=\"teks tebal\" x=\"534.0\" y=\"87.0\" text-anchor=\"middle\">1</text><circle class=\"panah\" cx=\"574\" cy=\"82.0\" r=\"3\"/><line class=\"garis\" x1=\"574\" y1=\"82.0\" x2=\"612\" y2=\"82.0\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"632\" y=\"87.0\" text-anchor=\"middle\">NIL</text><text class=\"teks-redup teks-kecil\" x=\"380\" y=\"140\" text-anchor=\"middle\">elemen terakhir: last↑.next = NIL</text></svg>",
+     "caption": "first = l; suksesor diakses lewat next; list kosong berarti l = NIL"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Karena list diacu lewat alamat node pertamanya, **first = l**.",
+      "Elemen yang diacu p: nilainya `p↑.info`, alamat elemen berikutnya `p↑.next`.",
+      "**List kosong**: l = NIL.",
+      "**Elemen terakhir**: last↑.next = NIL.",
+      "Menyisip dan menghapus sangat sederhana, tetapi struktur ini tidak cocok untuk mengakses elemen berindeks tertentu: harus ditelusuri dari node pertama."
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "",
+      "List linier berkait"
+     ],
+     "baris": [
+      [
+       "Representasi",
+       "type Node: < info: ElType, next: Address >; type List: Address"
+      ],
+      [
+       "Invarian",
+       "mulai dari l, menelusuri next berakhir pada NIL (tidak ada siklus)"
+      ],
+      [
+       "Fungsi abstraksi",
+       "l = ⟨info node pertama, info node kedua, …⟩; l = ⟨⟩ bila l = NIL"
+      ],
+      [
+       "Antarmuka tambahan",
+       "insertAfter, deleteAfter, deleteP: menerima Address, di luar kontrak ADT List"
+      ]
+     ],
+     "caption": "Tiga hal yang mendefinisikan sebuah realisasi"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type ElType: integer\ntype Address: pointer to Node\ntype Node: < info: ElType, next: Address >\ntype List: Address\n\nl: List\np1, p2: Address\n\nCreateList(l)\np1 ← l                 { akses elemen pertama }\noutput(p1↑.info)       { cetak isi p1 }\np2 ← p1↑.next          { elemen setelah p1 }",
+     "caption": "Deklarasi list dalam notasi algoritmik"
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "typedef int ElType;\ntypedef struct node* Address;\ntypedef struct node {\n    ElType info;\n    Address next;\n} Node;\ntypedef Address List;      /* list kosong: l = NULL */\n\nList l;\nAddress p1, p2;\nCreateList(&l);\np1 = l;\nprintf(\"%d\\n\", p1->info);\np2 = p1->next;",
+     "caption": "Padanan C: p↑.info → p->info, p↑.next → p->next, NIL → NULL, l ← NIL → l = NULL"
+    }
+   ]
+  },
+  {
+   "judul": "Traversal dan search adalah dua pola yang dipakai di hampir semua soal",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Skema bekerja langsung pada representasi (p ← l, p↑.next). Skema dipakai **di dalam** realisasi, bukan oleh klien ADT List. Ada dua keluarga: traversal (kunjungi semua elemen) dan search (berhenti begitu ketemu)."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure SKEMAlistTraversal1(input l: List)\n{ I.S. l terdefinisi, mungkin kosong }\n{ F.S. semua elemen l dikunjungi dan diproses }\nKAMUS LOKAL\n  p: Address\n  procedure proses(input p: Address)\n  procedure inisialisasi\n  procedure terminasi\nALGORITMA\n  inisialisasi\n  p ← l\n  while (p ≠ NIL) do\n    proses(p)\n    p ← p↑.next\n  terminasi",
+     "caption": "Traversal 1: tanpa perlakuan khusus untuk list kosong"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure SKEMAlistTraversal2(input l: List)\nALGORITMA\n  if l = NIL then\n    output(\"List kosong\")\n  else\n    inisialisasi\n    p ← l\n    repeat\n      proses(p)\n      p ← p↑.next\n    until (p = NIL)\n    terminasi\n\nprocedure SKEMAlistTraversal3(input l: List)\n{ I.S. l tidak kosong }\nALGORITMA\n  inisialisasi\n  p ← l\n  iterate\n    proses(p)\n  stop (p↑.next = NIL)\n    p ← p↑.next\n  terminasi",
+     "caption": "Traversal 2 (kasus kosong ditangani terpisah) dan traversal 3 (list pasti tidak kosong)"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Skema",
+      "Kapan dipakai",
+      "Bentuk loop"
+     ],
+     "baris": [
+      [
+       "Traversal 1",
+       "list mungkin kosong, hasil untuk list kosong wajar (misal jumlah = 0)",
+       "while (p ≠ NIL)"
+      ],
+      [
+       "Traversal 2",
+       "list kosong perlu pesan atau perlakuan lain",
+       "if l = NIL … else repeat … until (p = NIL)"
+      ],
+      [
+       "Traversal 3",
+       "list dijamin tidak kosong (misal mencari maksimum)",
+       "iterate … stop (p↑.next = NIL)"
+      ]
+     ],
+     "caption": "Memilih skema traversal"
+    },
+    {
+     "t": "h",
+     "x": "Pencarian sekuensial"
+    },
+    {
+     "t": "p",
+     "x": "List berkait tidak memungkinkan binary search, karena mengakses elemen ke-i sudah butuh traversal. Pencarian mengunjungi elemen satu per satu sampai ketemu atau semua elemen habis."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure SKEMAlistSearch1(input l: List, input x: ElType,\n                           output p: Address, output found: boolean)\n{ F.S. p = address tempat x ditemukan, p = NIL jika tidak ketemu }\nALGORITMA\n  p ← l\n  found ← false\n  while (p ≠ NIL) and (not found) do\n    if (x = p↑.info) then\n      found ← true\n    else\n      p ← p↑.next\n  { p = NIL or found }",
+     "caption": "Search dengan boolean"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure SKEMAlistSearch2(input l: List, input x: ElType,\n                           output p: Address, output found: boolean)\nALGORITMA\n  p ← l\n  if p = NIL then            { list kosong }\n    found ← false\n  else\n    while (p↑.next ≠ NIL) and (p↑.info ≠ x) do\n      p ← p↑.next\n    { p↑.next = NIL or p↑.info = x }\n    found ← (p↑.info = x)\n    if (not found) then\n      p ← NIL",
+     "caption": "Search tanpa boolean: berhenti di elemen terakhir supaya p↑.info selalu sah dibaca"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure SKEMAlistSearchX(input l: List, input kondisi(p): boolean,\n                           output p: Address, output found: boolean)\nALGORITMA\n  p ← l\n  found ← false\n  while (p ≠ NIL) and (not found) do\n    if kondisi(p) then\n      found ← true\n    else\n      p ← p↑.next\n  { Jika found maka p adalah elemen dengan kondisi(p) true }",
+     "caption": "Search elemen yang memenuhi kondisi apa pun, misalnya elemen positif pertama"
+    },
+    {
+     "t": "contoh",
+     "judul": "Menelusuri SKEMAlistSearch2 mencari 4 pada ⟨9, 5, 12⟩",
+     "soal": "Tuliskan nilai p di setiap langkah dan isi akhir found dan p.",
+     "langkah": [
+      "p ← l, yaitu node 9. List tidak kosong, masuk loop.",
+      "Cek: p↑.next ≠ NIL dan 9 ≠ 4, jadi p ← node 5.",
+      "Cek: p↑.next ≠ NIL dan 5 ≠ 4, jadi p ← node 12.",
+      "Cek: p↑.next = NIL, loop berhenti. p sedang menunjuk node terakhir.",
+      "found ← (12 = 4) = false. Karena tidak ketemu, p ← NIL."
+     ],
+     "jawaban": "found = false, p = NIL"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Di search tanpa boolean, kondisi loop memakai `p↑.next ≠ NIL`, bukan `p ≠ NIL`. Kalau kondisinya `p ≠ NIL`, sesudah loop p bisa NIL (x tidak ada), sehingga `found ← (p↑.info = x)` mengakses NIL. Versi boolean aman karena p↑.info hanya dibaca di dalam badan loop, saat p pasti bukan NIL."
+    }
+   ]
+  },
+  {
+   "judul": "Insert dan delete hanya menyambung ulang pointer, kecuali mencari last",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Operasi ADT List",
+      "Primitif pada realisasi berkait"
+     ],
+     "baris": [
+      [
+       "CreateList(l)",
+       "CreateList: l ← NIL"
+      ],
+      [
+       "isEmpty(l)",
+       "isEmpty: l = NIL"
+      ],
+      [
+       "insertAt(l, x, 0)",
+       "insertFirst"
+      ],
+      [
+       "insertAt(l, x, length(l))",
+       "insertLast"
+      ],
+      [
+       "deleteAt(l, 0, x)",
+       "deleteFirst"
+      ],
+      [
+       "deleteAt(l, length(l)-1, x)",
+       "deleteLast"
+      ],
+      [
+       "length(l)",
+       "length (skema traversal)"
+      ],
+      [
+       "di luar kontrak; menerima Address",
+       "insertAfter, deleteAfter, deleteP"
+      ]
+     ],
+     "caption": "Pemetaan operasi kontrak ke primitif realisasi berkait"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure CreateList(output l: List)\n{ I.S. Sembarang; F.S. l = ⟨⟩ }\nALGORITMA\n  l ← NIL\n\nfunction isEmpty(l: List) → boolean\nALGORITMA\n  → (l = NIL)\n\nprocedure insertFirst(input/output l: List, input val: ElType)\n{ I.S. l mungkin kosong; F.S. val menjadi elemen pertama l.\n  Jika alokasi gagal, F.S. = I.S. }\nKAMUS LOKAL\n  p: Address\nALGORITMA\n  p ← newNode(val)\n  if (p ≠ NIL) then\n    p↑.next ← l\n    l ← p",
+     "caption": "CreateList, isEmpty, insertFirst"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 244\"><title>insertFirst: node baru menunjuk ke node pertama lama, lalu l pindah ke node baru</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"24\" text-anchor=\"start\">sebelum</text><text class=\"teks tebal\" x=\"64\" y=\"52\" text-anchor=\"middle\">p</text><line class=\"garis\" x1=\"64\" y1=\"58\" x2=\"64\" y2=\"72\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"30\" y=\"74\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"82\" y1=\"74\" x2=\"82\" y2=\"110\"/><text class=\"teks tebal\" x=\"56.0\" y=\"97.0\" text-anchor=\"middle\">7</text><circle class=\"panah\" cx=\"94\" cy=\"92.0\" r=\"3\"/><text class=\"teks tebal\" x=\"186\" y=\"52\" text-anchor=\"middle\">l</text><line class=\"garis\" x1=\"186\" y1=\"58\" x2=\"186\" y2=\"72\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"150\" y=\"74\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"202\" y1=\"74\" x2=\"202\" y2=\"110\"/><text class=\"teks tebal\" x=\"176.0\" y=\"97.0\" text-anchor=\"middle\">9</text><circle class=\"panah\" cx=\"214\" cy=\"92.0\" r=\"3\"/><line class=\"garis\" x1=\"214\" y1=\"92.0\" x2=\"260\" y2=\"92.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"262\" y=\"74\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"314\" y1=\"74\" x2=\"314\" y2=\"110\"/><text class=\"teks tebal\" x=\"288.0\" y=\"97.0\" text-anchor=\"middle\">12</text><circle class=\"panah\" cx=\"326\" cy=\"92.0\" r=\"3\"/><line class=\"garis\" x1=\"326\" y1=\"92.0\" x2=\"372\" y2=\"92.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"374\" y=\"74\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"426\" y1=\"74\" x2=\"426\" y2=\"110\"/><text class=\"teks tebal\" x=\"400.0\" y=\"97.0\" text-anchor=\"middle\">5</text><circle class=\"panah\" cx=\"438\" cy=\"92.0\" r=\"3\"/><line class=\"garis\" x1=\"438\" y1=\"92.0\" x2=\"476\" y2=\"92.0\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"496\" y=\"97.0\" text-anchor=\"middle\">NIL</text><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"144\" text-anchor=\"start\">sesudah  ① p↑.next ← l   ② l ← p</text><text class=\"teks tebal\" x=\"64\" y=\"170\" text-anchor=\"middle\">l, p</text><line class=\"garis\" x1=\"64\" y1=\"176\" x2=\"64\" y2=\"190\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"30\" y=\"192\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"82\" y1=\"192\" x2=\"82\" y2=\"228\"/><text class=\"teks tebal\" x=\"56.0\" y=\"215.0\" text-anchor=\"middle\">7</text><circle class=\"panah\" cx=\"94\" cy=\"210.0\" r=\"3\"/><line class=\"garis\" x1=\"94\" y1=\"210.0\" x2=\"140\" y2=\"210.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"142\" y=\"192\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"194\" y1=\"192\" x2=\"194\" y2=\"228\"/><text class=\"teks tebal\" x=\"168.0\" y=\"215.0\" text-anchor=\"middle\">9</text><circle class=\"panah\" cx=\"206\" cy=\"210.0\" r=\"3\"/><line class=\"garis\" x1=\"206\" y1=\"210.0\" x2=\"252\" y2=\"210.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"254\" y=\"192\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"306\" y1=\"192\" x2=\"306\" y2=\"228\"/><text class=\"teks tebal\" x=\"280.0\" y=\"215.0\" text-anchor=\"middle\">12</text><circle class=\"panah\" cx=\"318\" cy=\"210.0\" r=\"3\"/><line class=\"garis\" x1=\"318\" y1=\"210.0\" x2=\"364\" y2=\"210.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"366\" y=\"192\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"418\" y1=\"192\" x2=\"418\" y2=\"228\"/><text class=\"teks tebal\" x=\"392.0\" y=\"215.0\" text-anchor=\"middle\">5</text><circle class=\"panah\" cx=\"430\" cy=\"210.0\" r=\"3\"/><line class=\"garis\" x1=\"430\" y1=\"210.0\" x2=\"468\" y2=\"210.0\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"488\" y=\"215.0\" text-anchor=\"middle\">NIL</text></svg>",
+     "caption": "insertFirst tetap benar untuk list kosong: p↑.next ← NIL, lalu l ← p"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure insertAfter(input p, input prec: Address)\n{ I.S. prec elemen list, prec ≠ NIL, p sudah dialokasi, p ≠ NIL, p↑.next = NIL }\n{ F.S. p menjadi suksesor prec }\nALGORITMA\n  p↑.next ← prec↑.next\n  prec↑.next ← p\n\nprocedure insertLast(input/output l: List, input val: ElType)\n{ I.S. l mungkin kosong; F.S. val elemen terakhir l. Jika alokasi gagal, F.S. = I.S. }\nKAMUS LOKAL\n  p, last: Address\nALGORITMA\n  if isEmpty(l) then\n    insertFirst(l, val)\n  else\n    p ← newNode(val)\n    if (p ≠ NIL) then\n      last ← l\n      while (last↑.next ≠ NIL) do\n        last ← last↑.next\n      { last↑.next = NIL }\n      insertAfter(p, last)",
+     "caption": "insertAfter (dua penugasan) dan insertLast (cari last dulu)"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 270\"><title>insertAfter: sambungkan node baru ke suksesor prec dulu, baru prec ke node baru</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"24\" text-anchor=\"start\">sebelum: prec menunjuk node 9, p sudah dialokasi</text><text class=\"teks tebal\" x=\"56\" y=\"52\" text-anchor=\"middle\">l</text><line class=\"garis\" x1=\"56\" y1=\"58\" x2=\"56\" y2=\"72\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"20\" y=\"74\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"72\" y1=\"74\" x2=\"72\" y2=\"110\"/><text class=\"teks tebal\" x=\"46.0\" y=\"97.0\" text-anchor=\"middle\">9</text><circle class=\"panah\" cx=\"84\" cy=\"92.0\" r=\"3\"/><line class=\"garis\" x1=\"84\" y1=\"92.0\" x2=\"134\" y2=\"92.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"136\" y=\"74\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"188\" y1=\"74\" x2=\"188\" y2=\"110\"/><text class=\"teks tebal\" x=\"162.0\" y=\"97.0\" text-anchor=\"middle\">12</text><circle class=\"panah\" cx=\"200\" cy=\"92.0\" r=\"3\"/><line class=\"garis\" x1=\"200\" y1=\"92.0\" x2=\"250\" y2=\"92.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"252\" y=\"74\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"304\" y1=\"74\" x2=\"304\" y2=\"110\"/><text class=\"teks tebal\" x=\"278.0\" y=\"97.0\" text-anchor=\"middle\">5</text><circle class=\"panah\" cx=\"316\" cy=\"92.0\" r=\"3\"/><line class=\"garis\" x1=\"316\" y1=\"92.0\" x2=\"354\" y2=\"92.0\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"374\" y=\"97.0\" text-anchor=\"middle\">NIL</text><text class=\"teks tebal\" x=\"58\" y=\"134\" text-anchor=\"middle\">prec</text><line class=\"garis\" x1=\"58\" y1=\"122\" x2=\"58\" y2=\"112\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"470\" y=\"52\" text-anchor=\"middle\">p</text><line class=\"garis\" x1=\"470\" y1=\"58\" x2=\"470\" y2=\"72\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"432\" y=\"74\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"484\" y1=\"74\" x2=\"484\" y2=\"110\"/><text class=\"teks tebal\" x=\"458.0\" y=\"97.0\" text-anchor=\"middle\">7</text><circle class=\"panah\" cx=\"496\" cy=\"92.0\" r=\"3\"/><text class=\"teks-redup teks-kecil\" x=\"530\" y=\"98\" text-anchor=\"start\">NIL</text><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"168\" text-anchor=\"start\">sesudah  ① p↑.next ← prec↑.next   ② prec↑.next ← p</text><text class=\"teks tebal\" x=\"56\" y=\"196\" text-anchor=\"middle\">l</text><line class=\"garis\" x1=\"56\" y1=\"202\" x2=\"56\" y2=\"216\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"20\" y=\"218\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"72\" y1=\"218\" x2=\"72\" y2=\"254\"/><text class=\"teks tebal\" x=\"46.0\" y=\"241.0\" text-anchor=\"middle\">9</text><circle class=\"panah\" cx=\"84\" cy=\"236.0\" r=\"3\"/><line class=\"garis\" x1=\"84\" y1=\"236.0\" x2=\"134\" y2=\"236.0\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"136\" y=\"218\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"188\" y1=\"218\" x2=\"188\" y2=\"254\"/><text class=\"teks tebal\" x=\"162.0\" y=\"241.0\" text-anchor=\"middle\">7</text><circle class=\"panah\" cx=\"200\" cy=\"236.0\" r=\"3\"/><line class=\"garis\" x1=\"200\" y1=\"236.0\" x2=\"250\" y2=\"236.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"252\" y=\"218\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"304\" y1=\"218\" x2=\"304\" y2=\"254\"/><text class=\"teks tebal\" x=\"278.0\" y=\"241.0\" text-anchor=\"middle\">12</text><circle class=\"panah\" cx=\"316\" cy=\"236.0\" r=\"3\"/><line class=\"garis\" x1=\"316\" y1=\"236.0\" x2=\"366\" y2=\"236.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"368\" y=\"218\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"420\" y1=\"218\" x2=\"420\" y2=\"254\"/><text class=\"teks tebal\" x=\"394.0\" y=\"241.0\" text-anchor=\"middle\">5</text><circle class=\"panah\" cx=\"432\" cy=\"236.0\" r=\"3\"/><line class=\"garis\" x1=\"432\" y1=\"236.0\" x2=\"470\" y2=\"236.0\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"490\" y=\"241.0\" text-anchor=\"middle\">NIL</text></svg>",
+     "caption": "Urutan dua penugasan insertAfter tidak boleh ditukar"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Kalau `prec↑.next ← p` ditulis lebih dulu, alamat node 12 hilang sebelum sempat disimpan ke p↑.next. Sisa list sesudah prec terputus dan bocor. Aturan praktis: **sambungkan node baru ke belakang dulu, baru sambungkan yang di depan ke node baru**."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure deleteFirst(input/output l: List, output val: ElType)\n{ I.S. l tidak kosong; F.S. val elemen pertama; node pertama dihapus }\nKAMUS LOKAL\n  p: Address\nALGORITMA\n  p ← l\n  l ← p↑.next\n  val ← p↑.info\n  dealokasi(p)          { tetap benar jika list menjadi kosong }\n\nprocedure deleteAfter(input prec: Address, output p: Address)\n{ I.S. list tidak kosong, prec elemen list, prec bukan elemen terakhir }\n{ F.S. node p = suksesor prec lama dihapus dari list, p↑.next = NIL }\nALGORITMA\n  p ← prec↑.next\n  prec↑.next ← p↑.next\n  p↑.next ← NIL",
+     "caption": "deleteFirst dan deleteAfter"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 290\"><title>deleteAfter: suksesor prec dilangkahi, lalu diputus dari list</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"24\" text-anchor=\"start\">sebelum</text><text class=\"teks tebal\" x=\"56\" y=\"52\" text-anchor=\"middle\">l</text><line class=\"garis\" x1=\"56\" y1=\"58\" x2=\"56\" y2=\"72\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"20\" y=\"74\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"72\" y1=\"74\" x2=\"72\" y2=\"110\"/><text class=\"teks tebal\" x=\"46.0\" y=\"97.0\" text-anchor=\"middle\">9</text><circle class=\"panah\" cx=\"84\" cy=\"92.0\" r=\"3\"/><line class=\"garis\" x1=\"84\" y1=\"92.0\" x2=\"134\" y2=\"92.0\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"136\" y=\"74\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"188\" y1=\"74\" x2=\"188\" y2=\"110\"/><text class=\"teks tebal\" x=\"162.0\" y=\"97.0\" text-anchor=\"middle\">12</text><circle class=\"panah\" cx=\"200\" cy=\"92.0\" r=\"3\"/><line class=\"garis\" x1=\"200\" y1=\"92.0\" x2=\"250\" y2=\"92.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"252\" y=\"74\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"304\" y1=\"74\" x2=\"304\" y2=\"110\"/><text class=\"teks tebal\" x=\"278.0\" y=\"97.0\" text-anchor=\"middle\">5</text><circle class=\"panah\" cx=\"316\" cy=\"92.0\" r=\"3\"/><line class=\"garis\" x1=\"316\" y1=\"92.0\" x2=\"366\" y2=\"92.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"368\" y=\"74\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"420\" y1=\"74\" x2=\"420\" y2=\"110\"/><text class=\"teks tebal\" x=\"394.0\" y=\"97.0\" text-anchor=\"middle\">7</text><circle class=\"panah\" cx=\"432\" cy=\"92.0\" r=\"3\"/><line class=\"garis\" x1=\"432\" y1=\"92.0\" x2=\"470\" y2=\"92.0\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"490\" y=\"97.0\" text-anchor=\"middle\">NIL</text><text class=\"teks tebal\" x=\"174\" y=\"134\" text-anchor=\"middle\">prec</text><line class=\"garis\" x1=\"174\" y1=\"122\" x2=\"174\" y2=\"112\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"290\" y=\"134\" text-anchor=\"middle\">p</text><line class=\"garis\" x1=\"290\" y1=\"122\" x2=\"290\" y2=\"112\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"168\" text-anchor=\"start\">sesudah  ① p ← prec↑.next   ② prec↑.next ← p↑.next   ③ p↑.next ← NIL</text><text class=\"teks tebal\" x=\"56\" y=\"196\" text-anchor=\"middle\">l</text><line class=\"garis\" x1=\"56\" y1=\"202\" x2=\"56\" y2=\"216\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"20\" y=\"218\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"72\" y1=\"218\" x2=\"72\" y2=\"254\"/><text class=\"teks tebal\" x=\"46.0\" y=\"241.0\" text-anchor=\"middle\">9</text><circle class=\"panah\" cx=\"84\" cy=\"236.0\" r=\"3\"/><line class=\"garis\" x1=\"84\" y1=\"236.0\" x2=\"134\" y2=\"236.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"136\" y=\"218\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"188\" y1=\"218\" x2=\"188\" y2=\"254\"/><text class=\"teks tebal\" x=\"162.0\" y=\"241.0\" text-anchor=\"middle\">12</text><circle class=\"panah\" cx=\"200\" cy=\"236.0\" r=\"3\"/><line class=\"garis\" x1=\"200\" y1=\"236.0\" x2=\"250\" y2=\"236.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"252\" y=\"218\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"304\" y1=\"218\" x2=\"304\" y2=\"254\"/><text class=\"teks tebal\" x=\"278.0\" y=\"241.0\" text-anchor=\"middle\">7</text><circle class=\"panah\" cx=\"316\" cy=\"236.0\" r=\"3\"/><line class=\"garis\" x1=\"316\" y1=\"236.0\" x2=\"354\" y2=\"236.0\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"374\" y=\"241.0\" text-anchor=\"middle\">NIL</text><text class=\"teks tebal\" x=\"520\" y=\"196\" text-anchor=\"middle\">p</text><line class=\"garis\" x1=\"520\" y1=\"202\" x2=\"520\" y2=\"216\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"482\" y=\"218\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"534\" y1=\"218\" x2=\"534\" y2=\"254\"/><text class=\"teks tebal\" x=\"508.0\" y=\"241.0\" text-anchor=\"middle\">5</text><circle class=\"panah\" cx=\"546\" cy=\"236.0\" r=\"3\"/><text class=\"teks-redup teks-kecil\" x=\"580\" y=\"242\" text-anchor=\"start\">NIL</text><text class=\"teks-redup teks-kecil\" x=\"520\" y=\"274\" text-anchor=\"middle\">lepas dari list; dealokasi bila tak dipakai</text></svg>",
+     "caption": "deleteAfter tidak mendealokasi; pemanggil yang memutuskan apakah p masih dipakai"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure deleteP(input/output l: List, input p: Address)\n{ I.S. l tidak kosong, p elemen l; F.S. p dihapus dari l }\nKAMUS LOKAL\n  prec: Address\nALGORITMA\n  if (p = l) then            { p elemen pertama }\n    l ← p↑.next\n    p↑.next ← NIL\n  else                       { cari predesesor p }\n    prec ← l\n    while (prec↑.next ≠ p) do\n      prec ← prec↑.next\n    deleteAfter(prec, p)\n\nprocedure deleteLast(input/output l: List, output val: ElType)\n{ I.S. l tidak kosong; F.S. val elemen terakhir; node terakhir dihapus }\nKAMUS LOKAL\n  p, prec: Address\nALGORITMA\n  p ← l ; prec ← NIL\n  while (p↑.next ≠ NIL) do\n    prec ← p ; p ← p↑.next\n  { p node terakhir; prec = NIL atau prec↑.next = p }\n  if (prec = NIL) then       { list 1 elemen, jadi kosong }\n    l ← NIL\n  else\n    prec↑.next ← NIL\n  val ← p↑.info\n  dealokasi(p)",
+     "caption": "deleteP dan deleteLast sama-sama perlu predesesor, jadi harus menelusuri"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Node hanya tahu siapa di belakangnya, tidak tahu siapa di depannya. Karena itu setiap penghapusan butuh **predesesor** (prec). Untuk elemen pertama, \"predesesornya\" adalah variabel l sendiri, makanya kasus `p = l` atau `prec = NIL` selalu ditangani terpisah."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function length(l: List) → integer\n{ Prekondisi: l terdefinisi. 0 jika list kosong }\nKAMUS LOKAL\n  p: Address\n  ctr: integer\nALGORITMA\n  p ← l\n  ctr ← 0\n  while (p ≠ NIL) do\n    ctr ← ctr + 1\n    p ← p↑.next\n  → ctr",
+     "caption": "length memakai traversal 1"
+    },
+    {
+     "t": "inti",
+     "x": "Setiap penghapusan butuh alamat predesesor; elemen pertama dan list satu elemen selalu jadi kasus khusus."
+    }
+   ]
+  },
+  {
+   "judul": "Konkatenasi dengan menyambung merusak list asal, concat menyalin semuanya",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Cara tercepat menggabung l1 dan l2 adalah menyambungkan last l1 ke first l2. Namun l1 ikut berubah, dan l3 berbagi node dengan l2: mengubah salah satunya mengubah yang lain. Versi di slide membuat list baru berisi salinan."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 250\"><title>Konkatenasi dengan menyambung memakai node yang sama; concat menyalin setiap elemen ke node baru</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"24\" text-anchor=\"start\">menyambung last l1 ke first l2 (merusak)</text><text class=\"teks tebal\" x=\"56\" y=\"50\" text-anchor=\"middle\">l1, l3</text><line class=\"garis\" x1=\"56\" y1=\"56\" x2=\"56\" y2=\"70\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"20\" y=\"72\" width=\"70\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"66\" y1=\"72\" x2=\"66\" y2=\"108\"/><text class=\"teks tebal\" x=\"43.0\" y=\"95.0\" text-anchor=\"middle\">9</text><circle class=\"panah\" cx=\"78\" cy=\"90.0\" r=\"3\"/><line class=\"garis\" x1=\"78\" y1=\"90.0\" x2=\"122\" y2=\"90.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"124\" y=\"72\" width=\"70\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"170\" y1=\"72\" x2=\"170\" y2=\"108\"/><text class=\"teks tebal\" x=\"147.0\" y=\"95.0\" text-anchor=\"middle\">12</text><circle class=\"panah\" cx=\"182\" cy=\"90.0\" r=\"3\"/><line class=\"garis\" x1=\"182\" y1=\"90.0\" x2=\"226\" y2=\"90.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"228\" y=\"72\" width=\"70\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"274\" y1=\"72\" x2=\"274\" y2=\"108\"/><text class=\"teks tebal\" x=\"251.0\" y=\"95.0\" text-anchor=\"middle\">5</text><circle class=\"panah\" cx=\"286\" cy=\"90.0\" r=\"3\"/><line class=\"garis-kuning\" x1=\"286\" y1=\"90\" x2=\"330\" y2=\"90\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"370\" y=\"50\" text-anchor=\"middle\">l2</text><line class=\"garis\" x1=\"370\" y1=\"56\" x2=\"370\" y2=\"70\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"332\" y=\"72\" width=\"70\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"378\" y1=\"72\" x2=\"378\" y2=\"108\"/><text class=\"teks tebal\" x=\"355.0\" y=\"95.0\" text-anchor=\"middle\">7</text><circle class=\"panah\" cx=\"390\" cy=\"90.0\" r=\"3\"/><line class=\"garis\" x1=\"390\" y1=\"90.0\" x2=\"434\" y2=\"90.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"436\" y=\"72\" width=\"70\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"482\" y1=\"72\" x2=\"482\" y2=\"108\"/><text class=\"teks tebal\" x=\"459.0\" y=\"95.0\" text-anchor=\"middle\">1</text><circle class=\"panah\" cx=\"494\" cy=\"90.0\" r=\"3\"/><line class=\"garis\" x1=\"494\" y1=\"90.0\" x2=\"538\" y2=\"90.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"540\" y=\"72\" width=\"70\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"586\" y1=\"72\" x2=\"586\" y2=\"108\"/><text class=\"teks tebal\" x=\"563.0\" y=\"95.0\" text-anchor=\"middle\">6</text><circle class=\"panah\" cx=\"598\" cy=\"90.0\" r=\"3\"/><line class=\"garis\" x1=\"598\" y1=\"90.0\" x2=\"636\" y2=\"90.0\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"656\" y=\"95.0\" text-anchor=\"middle\">NIL</text><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"146\" text-anchor=\"start\">concat versi slide: l3 berisi salinan, l1 dan l2 utuh</text><text class=\"teks tebal\" x=\"56\" y=\"172\" text-anchor=\"middle\">l3</text><line class=\"garis\" x1=\"56\" y1=\"178\" x2=\"56\" y2=\"192\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"20\" y=\"194\" width=\"66\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"62\" y1=\"194\" x2=\"62\" y2=\"230\"/><text class=\"teks tebal\" x=\"41.0\" y=\"217.0\" text-anchor=\"middle\">9</text><circle class=\"panah\" cx=\"74\" cy=\"212.0\" r=\"3\"/><line class=\"garis\" x1=\"74\" y1=\"212.0\" x2=\"110\" y2=\"212.0\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"112\" y=\"194\" width=\"66\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"154\" y1=\"194\" x2=\"154\" y2=\"230\"/><text class=\"teks tebal\" x=\"133.0\" y=\"217.0\" text-anchor=\"middle\">12</text><circle class=\"panah\" cx=\"166\" cy=\"212.0\" r=\"3\"/><line class=\"garis\" x1=\"166\" y1=\"212.0\" x2=\"202\" y2=\"212.0\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"204\" y=\"194\" width=\"66\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"246\" y1=\"194\" x2=\"246\" y2=\"230\"/><text class=\"teks tebal\" x=\"225.0\" y=\"217.0\" text-anchor=\"middle\">5</text><circle class=\"panah\" cx=\"258\" cy=\"212.0\" r=\"3\"/><line class=\"garis\" x1=\"258\" y1=\"212.0\" x2=\"294\" y2=\"212.0\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"296\" y=\"194\" width=\"66\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"338\" y1=\"194\" x2=\"338\" y2=\"230\"/><text class=\"teks tebal\" x=\"317.0\" y=\"217.0\" text-anchor=\"middle\">7</text><circle class=\"panah\" cx=\"350\" cy=\"212.0\" r=\"3\"/><line class=\"garis\" x1=\"350\" y1=\"212.0\" x2=\"386\" y2=\"212.0\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"388\" y=\"194\" width=\"66\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"430\" y1=\"194\" x2=\"430\" y2=\"230\"/><text class=\"teks tebal\" x=\"409.0\" y=\"217.0\" text-anchor=\"middle\">1</text><circle class=\"panah\" cx=\"442\" cy=\"212.0\" r=\"3\"/><line class=\"garis\" x1=\"442\" y1=\"212.0\" x2=\"478\" y2=\"212.0\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"480\" y=\"194\" width=\"66\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"522\" y1=\"194\" x2=\"522\" y2=\"230\"/><text class=\"teks tebal\" x=\"501.0\" y=\"217.0\" text-anchor=\"middle\">6</text><circle class=\"panah\" cx=\"534\" cy=\"212.0\" r=\"3\"/><line class=\"garis\" x1=\"534\" y1=\"212.0\" x2=\"572\" y2=\"212.0\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"592\" y=\"217.0\" text-anchor=\"middle\">NIL</text></svg>",
+     "caption": "Atas: l1 dan l3 menjadi list yang sama, l2 ikut di dalamnya. Bawah: l3 berisi enam node baru"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function concat(l1: List, l2: List) → List\n{ Prekondisi: l1 dan l2 terdefinisi, mungkin kosong.\n  Mengembalikan l2 yang disambung di belakang l1 }\nKAMUS LOKAL\n  p: Address; l3: List\nALGORITMA\n  CreateList(l3)\n  p ← l1\n  while p ≠ NIL do\n    insertLast(l3, p↑.info)\n    p ← p↑.next\n  p ← l2\n  while p ≠ NIL do\n    insertLast(l3, p↑.info)\n    p ← p↑.next\n  → l3",
+     "caption": "concat dengan dua traversal; biaya insertLast dibahas di bab 12"
+    },
+    {
+     "t": "contoh",
+     "judul": "deleteNeg: menghapus semua elemen negatif",
+     "soal": "Buat prosedur deleteNeg(input/output l: List) yang menghapus semua elemen bernilai negatif dari list integer l (boleh kosong), dengan dealokasi setiap node yang dihapus. Telusuri untuk l = ⟨−3, 4, −1, −2, 6, 0⟩.",
+     "langkah": [
+      {
+       "judul": "Pola",
+       "x": "Traversal dengan dua pointer: p (node yang diperiksa) dan prec (node terakhir yang dipertahankan). Penghapusan menyambung prec ke suksesor p, atau memindahkan l bila prec = NIL."
+      },
+      {
+       "judul": "Algoritma",
+       "x": "p ← l; prec ← NIL; while (p ≠ NIL) do { if (p↑.info < 0) then { q ← p; p ← p↑.next; if (prec = NIL) then l ← p else prec↑.next ← p; dealokasi(q) } else { prec ← p; p ← p↑.next } }"
+      },
+      {
+       "judul": "Kenapa p dimajukan sebelum dealokasi",
+       "x": "Sesudah dealokasi(q), q↑.next tidak boleh dibaca. Jadi alamat suksesor diambil dulu ke p."
+      },
+      {
+       "judul": "Jejak",
+       "x": "−3 dihapus saat prec = NIL, l pindah ke node 4. 4 dipertahankan (prec = node 4). −1 dan −2 dihapus, node 4 disambung ke 6. 6 dan 0 dipertahankan."
+      }
+     ],
+     "jawaban": "l = ⟨4, 6, 0⟩, tiga node didealokasi"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Latihan lain dari slide",
+     "x": "Pola yang sama dipakai di latihan slide: **searchPos** (skema searchX dengan kondisi p↑.info > 0), **copyPos** (traversal l1 + insertLast ke l2), **sortedInsert** (cari prec terakhir yang lebih kecil, lalu insertAfter; dibahas di soal), **updateList** (search x, bila ketemu ganti info dengan y), **isMax** (traversal 3: x maksimum bila tidak ada elemen yang lebih besar dan x muncul di list), dan **deleteUnderX** (persis deleteNeg dengan kondisi p↑.info < x)."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Node = <info, next>; list diacu lewat first = l; list kosong l = NIL; last↑.next = NIL",
+  "ADT List adalah model ⟨l[0..n−1]⟩ + operasi dengan spesifikasi; realisasi berkait dan kontigu beda biaya, bukan kontrak",
+  "Tiga skema traversal (biasa, dengan kasus kosong, list tidak kosong) dan dua skema search (dengan dan tanpa boolean)",
+  "insertFirst/deleteFirst cukup menggeser l; insertLast, deleteLast, deleteP harus menelusuri mencari last atau predesesor",
+  "Urutan penugasan pointer penting: sambungkan node baru ke belakang dulu; ambil next sebelum dealokasi",
+  "Setiap newNode berpasangan dengan satu dealokasi"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Node",
+   "belakang": "Tuple <info, next>: nilai elemen dan alamat node berikutnya."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "NIL",
+   "belakang": "Alamat yang tidak menunjuk ke mana pun; di C NULL. List kosong: l = NIL."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kelebihan dan kekurangan node dibanding array",
+   "belakang": "Memori sesuai kebutuhan, insert/delete murah; tetapi per elemen lebih besar (ada pointer) dan akses indeks harus menelusuri."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "ADT",
+   "belakang": "Model (himpunan nilai) + operasi beserta spesifikasinya, tanpa ketentuan memori atau alamat."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Batas i pada insertAt vs deleteAt",
+   "belakang": "insertAt: 0 ≤ i ≤ length(l). deleteAt: 0 ≤ i < length(l)."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Representation exposure",
+   "belakang": "Klien menyentuh representasi (nEff, p↑.next) langsung, sehingga rusak bila realisasi diganti."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Invarian list linier berkait",
+   "belakang": "Menelusuri next dari l selalu berakhir di NIL (tidak ada siklus)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Traversal 1, 2, 3",
+   "belakang": "1: while p ≠ NIL (boleh kosong). 2: if l = NIL pesan, else repeat-until. 3: list tidak kosong, iterate-stop (p↑.next = NIL)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kenapa search tanpa boolean memakai p↑.next ≠ NIL?",
+   "belakang": "Agar berhenti di node terakhir sehingga p↑.info selalu sah dibaca; tidak pernah mengakses NIL."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Urutan insertAfter",
+   "belakang": "p↑.next ← prec↑.next dulu, baru prec↑.next ← p."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kenapa deleteLast dan deleteP mahal?",
+   "belakang": "Butuh predesesor, dan node tidak tahu siapa di depannya, jadi harus menelusuri dari l."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kasus khusus deleteLast",
+   "belakang": "List satu elemen: prec = NIL, sehingga l ← NIL."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Masalah konkatenasi dengan menyambung last l1 ke l2",
+   "belakang": "l1 berubah dan hasilnya berbagi node dengan l2; concat di slide menyalin semua elemen ke list baru."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b11-1",
+   "level": 1,
+   "tipe": "kode",
+   "soal": "Tulis fungsi countPos(l: List) → integer yang menghitung banyaknya elemen positif (> 0). Skema traversal mana yang paling cocok, dan berapa hasilnya untuk ⟨−3, 4, −1, −2, 6, 0⟩?",
+   "jawaban": "Traversal 1; hasilnya 2",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function countPos(l: List) → integer\nKAMUS LOKAL\n  p: Address; ctr: integer\nALGORITMA\n  ctr ← 0\n  p ← l\n  while (p ≠ NIL) do\n    if (p↑.info > 0) then ctr ← ctr + 1\n    p ← p↑.next\n  → ctr"
+    },
+    {
+     "t": "p",
+     "x": "List kosong wajar menghasilkan 0, jadi traversal 1 cukup. Elemen positifnya 4 dan 6; nol tidak positif."
+    }
+   ]
+  },
+  {
+   "id": "b11-2",
+   "level": 2,
+   "tipe": "uraian",
+   "soal": "Pada insertAfter, apa yang terjadi bila dua penugasan ditukar menjadi `prec↑.next ← p` lalu `p↑.next ← prec↑.next`?",
+   "jawaban": "p menunjuk dirinya sendiri dan sisa list sesudah prec hilang",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Sesudah penugasan pertama, prec↑.next sudah berisi p. Penugasan kedua lalu menyalin p ke p↑.next, sehingga node p menunjuk dirinya sendiri (siklus, melanggar invarian). Alamat suksesor lama prec tidak tersimpan di mana pun, jadi sisa list terputus."
+    }
+   ]
+  },
+  {
+   "id": "b11-3",
+   "level": 2,
+   "tipe": "kode",
+   "soal": "Tulis fungsi max(l: List) → integer untuk list integer yang **tidak kosong**. Skema traversal mana yang dipakai dan kenapa?",
+   "jawaban": "Traversal 3 (list tidak kosong), maksimum diawali info elemen pertama",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function max(l: List) → integer\n{ Prekondisi: l tidak kosong }\nKAMUS LOKAL\n  p: Address; m: integer\nALGORITMA\n  p ← l\n  m ← p↑.info\n  while (p↑.next ≠ NIL) do\n    p ← p↑.next\n    if (p↑.info > m) then m ← p↑.info\n  → m"
+    },
+    {
+     "t": "p",
+     "x": "Maksimum tidak terdefinisi untuk list kosong, jadi prekondisinya tidak kosong. Nilai awal m diambil dari elemen pertama, bukan 0, supaya benar untuk list yang semua elemennya negatif."
+    }
+   ]
+  },
+  {
+   "id": "b11-4",
+   "level": 2,
+   "tipe": "pg",
+   "soal": "Operasi mana yang pada realisasi list linier berkait (hanya mencatat first) TIDAK perlu menelusuri list?",
+   "pilihan": [
+    "insertLast",
+    "deleteLast",
+    "deleteFirst",
+    "deleteP untuk p di tengah"
+   ],
+   "jawaban": "deleteFirst",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "deleteFirst cukup p ← l, l ← p↑.next, lalu dealokasi. insertLast harus mencari last; deleteLast dan deleteP harus mencari predesesor."
+    }
+   ]
+  },
+  {
+   "id": "b11-5",
+   "level": 3,
+   "tipe": "kode",
+   "soal": "Tulis prosedur sortedInsert(input/output l: List, input x: ElType) untuk list integer yang terurut menaik (boleh kosong), sehingga sesudahnya l tetap terurut. Sisipkan 6 ke ⟨2, 5, 9⟩ dan 1 ke list yang sama.",
+   "petunjuk": "Ada dua kasus: x menjadi elemen pertama, atau x disisipkan sesudah node terakhir yang info-nya lebih kecil dari x.",
+   "jawaban": "⟨2, 5, 6, 9⟩; menyisipkan 1 memakai kasus elemen pertama: ⟨1, 2, 5, 9⟩",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure sortedInsert(input/output l: List, input x: ElType)\nKAMUS LOKAL\n  p, prec: Address\nALGORITMA\n  p ← newNode(x)\n  if (p ≠ NIL) then\n    if (l = NIL) then\n      l ← p\n    else if (x ≤ l↑.info) then          { jadi elemen pertama }\n      p↑.next ← l\n      l ← p\n    else\n      prec ← l\n      while (prec↑.next ≠ NIL) and then (prec↑.next↑.info < x) do\n        prec ← prec↑.next\n      insertAfter(p, prec)"
+    },
+    {
+     "t": "p",
+     "x": "prec berhenti di node terakhir yang info-nya kurang dari x. Untuk x = 6 pada ⟨2, 5, 9⟩, prec berhenti di 5 karena suksesornya 9 tidak lebih kecil dari 6. Pemeriksaan `prec↑.next ≠ NIL` harus dievaluasi dulu (and then) agar tidak membaca info dari NIL ketika x lebih besar dari semua elemen."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,656 @@
+{
+ "id": "bab-09",
+ "nomor": 9,
+ "judul": "Peralihan ke prosedural dan rekursi prosedural",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [],
+ "sumber": "Slide 2026 09x01 Peralihan Prosedural & Rekursif Prosedural (29 slide); pelengkap: slide 2025 07_1 dan 09_1",
+ "satuKalimat": "Program prosedural punya variabel yang isinya bisa diganti dan urutan langkah yang menentukan hasil, tetapi rekursi tetap dianalisis dengan basis dan rekurens; yang berubah hanya di mana hasil sementara disimpan.",
+ "jembatan": "Sampai UTS kamu menulis program dalam notasi fungsional: setiap nama terikat pada satu nilai, dan program adalah ekspresi. Mulai sekarang program punya **memori**: kotak bernama yang isinya bisa ditimpa, dan langkah yang dijalankan berurutan. Itu dasar dari semua bab sesudahnya ([[bab-10]] mesin abstrak, [[bab-11]] list berkait, [[bab-13]] list rekursif). Analisis rekurens yang sudah kamu kuasai tetap terpakai; bab ini menunjukkan bagaimana menuliskannya dengan prosedur, dan bagaimana semua itu menjadi pointer di bahasa C.",
+ "bagian": [
+  {
+   "judul": "Prosedural menambahkan tempat di memori dan urutan langkah",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Di notasi fungsional, `x = 2` berarti x **adalah** 2 selamanya. Di prosedural, x adalah **sebuah kotak di memori** yang sekarang berisi 2 dan nanti boleh diisi nilai lain. Dua hal baru muncul sekaligus: nilai bisa berubah, dan urutan perubahan menentukan hasil."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Variabel",
+       "en": "variable",
+       "arti": "Nama untuk sebuah tempat di memori. Isinya boleh diganti."
+      },
+      {
+       "term": "Penugasan",
+       "en": "assignment",
+       "arti": "Aksi `x ← e`: hitung e, lalu simpan hasilnya ke tempat bernama x."
+      },
+      {
+       "term": "State",
+       "arti": "Isi seluruh variabel pada satu saat. Prosedur bekerja dengan mengubah state."
+      },
+      {
+       "term": "Prosedur",
+       "en": "procedure",
+       "arti": "Sekumpulan aksi bernama. Tidak mengirim nilai; hasilnya diletakkan di parameter."
+      },
+      {
+       "term": "I.S. dan F.S.",
+       "en": "initial state, final state",
+       "arti": "Keadaan sebelum dan sesudah prosedur dijalankan. Spesifikasi prosedur ditulis dengan keduanya."
+      },
+      {
+       "term": "Parameter input / output / input-output",
+       "arti": "input hanya dibaca; output diisi oleh prosedur; input/output dibaca lalu diubah, jadi pemanggil wajib mengisinya dulu."
+      }
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "",
+      "Fungsional",
+      "Prosedural"
+     ],
+     "baris": [
+      [
+       "Nama",
+       "terikat pada satu nilai",
+       "menamai sebuah tempat di memori"
+      ],
+      [
+       "Nilai",
+       "tidak pernah berubah",
+       "dapat diganti dengan penugasan ←"
+      ],
+      [
+       "Urutan",
+       "tidak memengaruhi hasil",
+       "memengaruhi hasil"
+      ],
+      [
+       "Hasil",
+       "nilai sebuah ekspresi",
+       "nilai yang dikirimkan, atau perubahan state"
+      ],
+      [
+       "Analisis rekurens",
+       "basis dan rekurens",
+       "basis dan rekurens (tidak berubah)"
+      ]
+     ],
+     "caption": "Apa yang berubah dan apa yang tetap saat pindah paradigma"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 168\"><title>Variabel adalah kotak di memori yang isinya bisa diganti</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"100\" y=\"30\" text-anchor=\"middle\">mula-mula</text><text class=\"teks tebal\" x=\"100\" y=\"56\" text-anchor=\"middle\">x</text><rect class=\"kotak\" x=\"60\" y=\"66\" width=\"80\" height=\"52\" rx=\"8\"/><text class=\"teks tebal\" x=\"100\" y=\"99\" text-anchor=\"middle\">?</text><line class=\"garis\" x1=\"160\" y1=\"92\" x2=\"262\" y2=\"92\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"330\" y=\"30\" text-anchor=\"middle\">sesudah x ← 2</text><text class=\"teks tebal\" x=\"330\" y=\"56\" text-anchor=\"middle\">x</text><rect class=\"kotak\" x=\"290\" y=\"66\" width=\"80\" height=\"52\" rx=\"8\"/><text class=\"teks tebal\" x=\"330\" y=\"99\" text-anchor=\"middle\">2</text><line class=\"garis\" x1=\"390\" y1=\"92\" x2=\"492\" y2=\"92\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"30\" text-anchor=\"middle\">sesudah x ← x*3</text><text class=\"teks tebal\" x=\"560\" y=\"56\" text-anchor=\"middle\">x</text><rect class=\"isi-kuning\" x=\"520\" y=\"66\" width=\"80\" height=\"52\" rx=\"8\"/><text class=\"teks tebal\" x=\"560\" y=\"99\" text-anchor=\"middle\">6</text><text class=\"teks-redup teks-kecil\" x=\"385\" y=\"150\" text-anchor=\"middle\">x di ruas kanan = nilai lama (2), x di ruas kiri = tempat yang diisi ulang</text></svg>",
+     "caption": "Pada `x ← x*3`, x di ruas kanan dibaca dulu (nilai lama 2), baru hasilnya ditulis ke tempat x"
+    },
+    {
+     "t": "contoh",
+     "judul": "Urutan aksi yang sama memberi hasil berbeda",
+     "soal": "Mula-mula x = 5. Program A menjalankan `x ← x+1` lalu `x ← x*2`. Program B menjalankan kedua aksi itu dengan urutan terbalik. Berapa x di akhir masing-masing?",
+     "langkah": [
+      "Program A: x ← 5 + 1 = 6, lalu x ← 6 × 2 = 12.",
+      "Program B: x ← 5 × 2 = 10, lalu x ← 10 + 1 = 11.",
+      "Aksinya sama persis, hanya urutannya ditukar. Di prosedural, urutan adalah bagian dari makna program."
+     ],
+     "jawaban": "A menghasilkan x = 12, B menghasilkan x = 11"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Fungsi",
+      "poin": [
+       "Hasil dikirim sebagai nilai fungsi",
+       "Dipakai di dalam ekspresi: `x ← factorial(5)` atau `n * factorial(n-1)`",
+       "Tidak mengubah state pemanggil"
+      ]
+     },
+     "kanan": {
+      "judul": "Prosedur",
+      "poin": [
+       "Hasil diletakkan di parameter",
+       "Dipanggil sebagai aksi: `factorialP(5, x)`",
+       "Parameter output diisi prosedur; parameter input/output harus sudah diisi pemanggil"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Parameter **input/output** dibaca dulu sebelum diubah. Kalau pemanggil lupa mengisinya, prosedur bekerja dengan sampah memori. Parameter **output** sebaliknya tidak perlu diisi; isinya akan ditimpa."
+    }
+   ]
+  },
+  {
+   "judul": "Rekursi tetap basis dan rekurens, apa pun paradigmanya",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Faktorial adalah contoh berjalan bab ini. Rumusnya bisa dibaca sebagai pengulangan (kalikan 1 sampai n) atau sebagai definisi rekursif ($n!$ adalah n kali $(n-1)!$). Keduanya benar; yang berbeda adalah cara menuliskannya."
+    },
+    {
+     "t": "rumus",
+     "nama": "Faktorial, definisi rekursif",
+     "tex": "n! = \\begin{cases} 1 & n = 0 \\quad\\text{(basis)}\\\\ n \\times (n-1)! & n > 0 \\quad\\text{(rekurens)}\\end{cases}",
+     "simbol": [
+      [
+       "n",
+       "bilangan bulat, domain n ≥ 0"
+      ]
+     ],
+     "kapan": "Domain n ≥ 0 terbagi tepat dua: n = 0 atau n > 0, tidak pernah keduanya. Rekurens memanggil dengan n − 1, jadi parameter mengecil menuju basis."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Basis",
+       "arti": "Kasus yang langsung dijawab tanpa memanggil diri sendiri. Inilah yang membuat rekursi berhenti."
+      },
+      {
+       "term": "Basis-0 dan basis-1",
+       "arti": "Basis-0: kasus kosong/nol. Basis-1: kasus satu elemen, dipakai bila fungsi tidak terdefinisi untuk kasus kosong."
+      },
+      {
+       "term": "Rekurens",
+       "arti": "Kasus yang memanggil dirinya sendiri dengan parameter yang mengecil (menuju basis)."
+      },
+      {
+       "term": "Frame",
+       "en": "stack frame",
+       "arti": "Ruang memori milik satu pemanggilan: parameter, variabel lokal, dan titik kembali. Frame ditumpuk di stack."
+      }
+     ]
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function factorialIter(n: integer) → integer\n{ Prekondisi: n ≥ 0 }\nKAMUS LOKAL\n  i, result: integer\nALGORITMA\n  result ← 1          { inisialisasi }\n  i ← 1               { first element }\n  while (i ≤ n) do\n    result ← result * i   { proses }\n    i ← i + 1             { next element }\n  → result            { terminasi }",
+     "caption": "Versi iteratif: satu frame, dua variabel lokal"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function factorial(n: integer) → integer\n{ Mengirim n! : 0! = 1; n! = n * (n-1)! }\nKAMUS LOKAL\n  { tidak ada }\nALGORITMA\n  if (n = 0) then          { basis }\n    → 1\n  else                     { rekurens }\n    → n * factorial(n-1)",
+     "caption": "Versi rekursif sebagai fungsi: tidak ada variabel lokal"
+    },
+    {
+     "t": "p",
+     "x": "Fungsi rekursif tidak punya variabel untuk hasil sementara. Setiap pemanggilan **menunggu** hasil `factorial(n-1)`, lalu mengalikannya dengan n miliknya sendiri. Tempat menunggunya adalah frame di stack."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 236\"><title>Pemanggilan factorial(3) menumpuk empat frame, lalu hasil dikirim balik dari atas ke bawah</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"40\" y=\"30\" width=\"300\" height=\"40\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"55\" text-anchor=\"middle\">factorial(0)</text><text class=\"teks-redup teks-kecil\" x=\"200\" y=\"55\" text-anchor=\"middle\">n = 0</text><text class=\"teks teks-kecil\" x=\"280\" y=\"55\" text-anchor=\"middle\">basis → 1</text><rect class=\"kotak\" x=\"40\" y=\"76\" width=\"300\" height=\"40\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"101\" text-anchor=\"middle\">factorial(1)</text><text class=\"teks-redup teks-kecil\" x=\"200\" y=\"101\" text-anchor=\"middle\">n = 1</text><text class=\"teks teks-kecil\" x=\"280\" y=\"101\" text-anchor=\"middle\">menunggu 1 × □</text><rect class=\"kotak\" x=\"40\" y=\"122\" width=\"300\" height=\"40\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"147\" text-anchor=\"middle\">factorial(2)</text><text class=\"teks-redup teks-kecil\" x=\"200\" y=\"147\" text-anchor=\"middle\">n = 2</text><text class=\"teks teks-kecil\" x=\"280\" y=\"147\" text-anchor=\"middle\">menunggu 2 × □</text><rect class=\"kotak\" x=\"40\" y=\"168\" width=\"300\" height=\"40\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"193\" text-anchor=\"middle\">factorial(3)</text><text class=\"teks-redup teks-kecil\" x=\"200\" y=\"193\" text-anchor=\"middle\">n = 3</text><text class=\"teks teks-kecil\" x=\"280\" y=\"193\" text-anchor=\"middle\">menunggu 3 × □</text><text class=\"teks-redup teks-kecil\" x=\"190\" y=\"22\" text-anchor=\"middle\">puncak tumpukan</text><path class=\"garis\" d=\"M24,200 L24,40\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"190\" y=\"222\" text-anchor=\"middle\">pemanggilan menumpuk ke atas</text><text class=\"teks teks-kecil\" x=\"470\" y=\"65\" text-anchor=\"start\">1</text><path class=\"garis\" d=\"M440,62 C460,74 460,94 440,106\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"111\" text-anchor=\"start\">1 × 1 = 1</text><path class=\"garis\" d=\"M440,108 C460,120 460,140 440,152\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"157\" text-anchor=\"start\">2 × 1 = 2</text><path class=\"garis\" d=\"M440,154 C460,166 460,186 440,198\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning tebal\" x=\"470\" y=\"203\" text-anchor=\"start\">3 × 2 = 6</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"24\" text-anchor=\"middle\">hasil kembali frame demi frame</text></svg>",
+     "caption": "Menumpuk: pemanggilan berlanjut sampai basis, belum ada perkalian. Menyusut: 1 → 1×1 = 1 → 2×1 = 2 → 3×2 = 6"
+    },
+    {
+     "t": "inti",
+     "x": "Rekursi di prosedural memakai analisis yang sama; yang perlu dipikirkan hanya di mana hasil sementara disimpan."
+    }
+   ]
+  },
+  {
+   "judul": "Tiga bentuk rekursi berbeda di tempat menyimpan hasil sementara",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Rekurens $n!$ = n × $(n-1)!$ bisa ditulis sebagai fungsi (di atas) atau sebagai prosedur. Prosedur tidak bisa \"menunggu nilai\" di dalam ekspresi, jadi hasil `(n-1)!` harus ditaruh di suatu tempat. Ada dua pilihan tempat."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure factorialP1 (input n: integer, output result: integer)\n{ I.S. n ≥ 0 }\n{ F.S. result = n!; hasil sementara disimpan pada variabel lokal }\nKAMUS LOKAL\n  temp: integer\nALGORITMA\n  if (n = 0) then              { basis }\n    result ← 1\n  else                         { rekurens }\n    factorialP1(n - 1, temp)\n    result ← n * temp",
+     "caption": "Alternatif 1: variabel lokal temp menampung (n−1)!"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure factorialP2 (input n: integer, input/output tmpResult: integer)\n{ I.S. n ≥ 0; tmpResult diinisialisasi dengan 1 }\n{ F.S. tmpResult = n!; hasil sementara disimpan pada parameter I/O }\nALGORITMA\n  if (n = 0) then              { basis }\n    { do nothing }\n  else                         { rekurens }\n    factorialP2(n-1, tmpResult)\n    tmpResult ← n * tmpResult",
+     "caption": "Alternatif 2: satu parameter input/output dipakai bersama semua pemanggilan"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 244\"><title>Prosedur alt-1 membuat temp di setiap frame; alt-2 memakai satu parameter input/output milik pemanggil</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"180\" y=\"22\" text-anchor=\"middle\">factorialP1(3, r): temp per frame</text><rect class=\"kotak\" x=\"30\" y=\"36\" width=\"300\" height=\"38\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"80\" y=\"60\" text-anchor=\"middle\">n = 0</text><rect class=\"kotak\" x=\"130\" y=\"42\" width=\"90\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"175\" y=\"60\" text-anchor=\"middle\">temp = —</text><text class=\"teks-redup teks-kecil\" x=\"280\" y=\"60\" text-anchor=\"middle\">result = 1</text><rect class=\"kotak\" x=\"30\" y=\"80\" width=\"300\" height=\"38\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"80\" y=\"104\" text-anchor=\"middle\">n = 1</text><rect class=\"isi-kuning\" x=\"130\" y=\"86\" width=\"90\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"175\" y=\"104\" text-anchor=\"middle\">temp = 1</text><text class=\"teks-redup teks-kecil\" x=\"280\" y=\"104\" text-anchor=\"middle\">result = 1</text><rect class=\"kotak\" x=\"30\" y=\"124\" width=\"300\" height=\"38\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"80\" y=\"148\" text-anchor=\"middle\">n = 2</text><rect class=\"isi-kuning\" x=\"130\" y=\"130\" width=\"90\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"175\" y=\"148\" text-anchor=\"middle\">temp = 1</text><text class=\"teks-redup teks-kecil\" x=\"280\" y=\"148\" text-anchor=\"middle\">result = 2</text><rect class=\"kotak\" x=\"30\" y=\"168\" width=\"300\" height=\"38\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"80\" y=\"192\" text-anchor=\"middle\">n = 3</text><rect class=\"isi-kuning\" x=\"130\" y=\"174\" width=\"90\" height=\"26\" rx=\"4\"/><text class=\"teks teks-kecil\" x=\"175\" y=\"192\" text-anchor=\"middle\">temp = 2</text><text class=\"teks-redup teks-kecil\" x=\"280\" y=\"192\" text-anchor=\"middle\">result = 6</text><text class=\"teks-redup teks-kecil\" x=\"180\" y=\"230\" text-anchor=\"middle\">4 frame → 4 tempat temp (n + 1)</text><text class=\"teks tebal\" x=\"540\" y=\"22\" text-anchor=\"middle\">factorialP2(3, t): satu tmpResult</text><rect class=\"kotak\" x=\"400\" y=\"36\" width=\"160\" height=\"38\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"480\" y=\"60\" text-anchor=\"middle\">n = 0</text><line class=\"garis-putus\" x1=\"560\" y1=\"55\" x2=\"618\" y2=\"140\"/><rect class=\"kotak\" x=\"400\" y=\"80\" width=\"160\" height=\"38\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"480\" y=\"104\" text-anchor=\"middle\">n = 1</text><line class=\"garis-putus\" x1=\"560\" y1=\"99\" x2=\"618\" y2=\"140\"/><rect class=\"kotak\" x=\"400\" y=\"124\" width=\"160\" height=\"38\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"480\" y=\"148\" text-anchor=\"middle\">n = 2</text><line class=\"garis-putus\" x1=\"560\" y1=\"143\" x2=\"618\" y2=\"140\"/><rect class=\"kotak\" x=\"400\" y=\"168\" width=\"160\" height=\"38\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"480\" y=\"192\" text-anchor=\"middle\">n = 3</text><line class=\"garis-putus\" x1=\"560\" y1=\"187\" x2=\"618\" y2=\"140\"/><rect class=\"isi-kuning\" x=\"620\" y=\"112\" width=\"90\" height=\"56\" rx=\"8\"/><text class=\"teks tebal\" x=\"665\" y=\"136\" text-anchor=\"middle\">t</text><text class=\"teks teks-kecil\" x=\"665\" y=\"156\" text-anchor=\"middle\">1 → 6</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"230\" text-anchor=\"middle\">semua frame menulis ke t milik pemanggil</text></svg>",
+     "caption": "Pemanggilan dengan parameter n membuat n + 1 buah temp pada alt-1; alt-2 hanya punya satu tmpResult"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Kenapa basis factorialP2 tidak melakukan apa-apa? Karena $0!$ = 1 dan tmpResult **sudah** diisi 1 oleh pemanggil. Basis cukup membiarkannya. Saat pemanggilan kembali, setiap frame mengalikan tmpResult dengan n-nya: 1 → 1 → 2 → 6."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "",
+      "Fungsi",
+      "Prosedur alt-1",
+      "Prosedur alt-2"
+     ],
+     "baris": [
+      [
+       "Hasil dikirim lewat",
+       "nilai fungsi",
+       "parameter output",
+       "parameter input/output"
+      ],
+      [
+       "Hasil sementara",
+       "ekspresi yang menunggu",
+       "temp, satu per frame",
+       "satu tmpResult bersama"
+      ],
+      [
+       "Disiapkan pemanggil",
+       "tidak ada",
+       "tempat untuk result",
+       "tmpResult ← 1"
+      ]
+     ],
+     "caption": "Rekurensnya sama, $n!$ = n × $(n-1)!$; bedanya hanya tempat hasil sementara"
+    },
+    {
+     "t": "contoh",
+     "judul": "Menelusuri factorialP1(3, r)",
+     "soal": "Gambarkan frame dan isi temp di setiap frame saat factorialP1(3, r) dijalankan.",
+     "langkah": [
+      {
+       "judul": "Menumpuk",
+       "x": "n = 3 memanggil factorialP1(2, temp₃); n = 2 memanggil factorialP1(1, temp₂); n = 1 memanggil factorialP1(0, temp₁). Ada empat frame; frame n = 0 tidak memakai temp-nya."
+      },
+      {
+       "judul": "Basis",
+       "x": "n = 0: result ← 1. Parameter output frame ini adalah temp₁ milik frame n = 1, jadi temp₁ = 1."
+      },
+      {
+       "judul": "Menyusut",
+       "x": "Frame n = 1: result ← 1 × temp₁ = 1, ditulis ke temp₂. Frame n = 2: result ← 2 × 1 = 2, ditulis ke temp₃. Frame n = 3: result ← 3 × 2 = 6, ditulis ke r."
+      }
+     ],
+     "jawaban": "r = 6, dengan temp₁ = 1, temp₂ = 1, temp₃ = 2"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "factorialIter(1000)",
+      "poin": [
+       "1 frame",
+       "dua variabel: i dan result",
+       "memori tetap, berapa pun n"
+      ]
+     },
+     "kanan": {
+      "judul": "factorial(1000)",
+      "poin": [
+       "1001 frame sebelum perkalian pertama",
+       "setiap frame menyimpan n dan titik kembali",
+       "memori sebanding dengan n"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Ukuran stack terbatas. Pemanggilan rekursif yang terlalu dalam membuat program berhenti (**stack overflow**). Pakai rekursi bila definisi persoalannya memang rekursif (list, pohon); untuk pengulangan biasa, versi iteratif lebih hemat memori."
+    }
+   ]
+  },
+  {
+   "judul": "Rekursi bisa meniru loop dengan memindahkan akumulator ke parameter",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Loop punya variabel yang dibawa dari satu putaran ke putaran berikutnya (i dan result). Rekursi bisa melakukan hal yang sama: variabel-variabel itu dijadikan **parameter**, dan pengulangan berhenti karena kondisi basis, bukan kondisi while."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Loop (factorialIter)",
+      "Rekursif"
+     ],
+     "baris": [
+      [
+       "result ← 1, i ← 1",
+       "accumulator dan i diinisialisasi oleh pemanggil"
+      ],
+      [
+       "while (i ≤ n)",
+       "basis: i > n"
+      ],
+      [
+       "result ← result * i",
+       "accumulator ← i * accumulator"
+      ],
+      [
+       "i ← i + 1",
+       "i ← i + 1, lalu call rekursif"
+      ]
+     ],
+     "caption": "Setiap bagian loop punya padanan di prosedur rekursif"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure factorialIterP1 (input n: integer,\n          input/output i, accumulator: integer,\n          output result: integer)\n{ I.S. n ≥ 0; i = 1; accumulator = 1; F.S. result = n! }\n{ Invarian: accumulator = (i-1)! }\nALGORITMA\n  if (i > n) then                  { basis }\n    result ← accumulator\n  else                             { rekurens }\n    accumulator ← i * accumulator\n    i ← i + 1\n    factorialIterP1(n, i, accumulator, result)",
+     "caption": "Alt-1: counter i naik dari 1 sampai n, persis seperti loop"
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Invarian",
+     "x": "Pernyataan yang selalu benar setiap kali prosedur dimasuki. Di sini accumulator = $(i-1)!$. Saat basis i > n, artinya i = n + 1, sehingga accumulator = $n!$, tepat hasil yang dicari."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure factorialIterP2 (input n: integer,\n          input/output accm: integer,\n          output result: integer)\n{ I.S. n ≥ 0; accm diinisialisasi dengan 1 }\n{ F.S. result = n! }\nALGORITMA\n  if (n = 0) then               { basis }\n    result ← accm\n  else                          { rekurens }\n    accm ← accm * n\n    factorialIterP2(n-1, accm, result)",
+     "caption": "Alt-2: n sendiri yang turun ke 0; perkalian dilakukan sebelum call rekursif"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Pemanggilan",
+      "n masuk",
+      "accm sesudah dikalikan"
+     ],
+     "baris": [
+      [
+       "ke-1",
+       "4",
+       "1 × 4 = 4"
+      ],
+      [
+       "ke-2",
+       "3",
+       "4 × 3 = 12"
+      ],
+      [
+       "ke-3",
+       "2",
+       "12 × 2 = 24"
+      ],
+      [
+       "ke-4",
+       "1",
+       "24 × 1 = 24"
+      ],
+      [
+       "ke-5",
+       "0",
+       "basis: result ← 24"
+      ]
+     ],
+     "caption": "Jejak factorialIterP2(4, accm, result) dengan accm = 1: hasil terkumpul selama perjalanan menuju basis"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure factorialP (input n: integer, output result: integer)\n{ I.S. n ≥ 0; F.S. result = n! }\nKAMUS LOKAL\n  i, accm: integer\nALGORITMA-1   { memakai factorialIterP1 }\n  accm ← 1\n  i ← 1\n  factorialIterP1(n, i, accm, result)\nALGORITMA-2   { memakai factorialIterP2 }\n  accm ← 1\n  factorialIterP2(n, accm, result)",
+     "caption": "Prosedur pembungkus menyiapkan nilai awal, lalu memanggil versi rekursif"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Kesalahan inisialisasi berakibat fatal. Kalau accm diawali 0, semua perkalian menghasilkan 0. Versi akumulator juga hanya bisa ditulis sebagai **prosedur**, karena memakai parameter input/output."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "factorialP2 (akumulasi saat kembali)",
+      "poin": [
+       "call rekursif dulu, baru `tmpResult ← n * tmpResult`",
+       "perkalian terjadi saat frame menyusut"
+      ]
+     },
+     "kanan": {
+      "judul": "factorialIterP2 (akumulasi saat turun)",
+      "poin": [
+       "`accm ← accm * n` dulu, baru call rekursif",
+       "hasil sudah lengkap begitu basis tercapai"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "judul": "Di bahasa C, output menjadi pointer dan fungsi parameter menjadi function pointer",
+   "blok": [
+    {
+     "t": "p",
+     "x": "C tidak punya kata kunci output. Parameter output dan input/output ditulis sebagai **pointer**: prosedur menerima alamat variabel milik pemanggil, lalu menulis lewat alamat itu."
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "void factorialP1(int n, int *result) {\n    int temp;\n    if (n == 0) {\n        *result = 1;\n    } else {\n        factorialP1(n - 1, &temp);\n        *result = n * temp;\n    }\n}\n\nint result;\nfactorialP1(5, &result);   /* result = 120 */",
+     "caption": "output result menjadi `int *result`; `&temp` mengirim alamat temp"
+    },
+    {
+     "t": "list",
+     "items": [
+      "`int *result`: parameter berisi alamat sebuah int, bukan int-nya.",
+      "`*result = 1`: tulis 1 ke tempat yang alamatnya ada di result.",
+      "`&temp`: alamat variabel lokal temp, dikirim agar pemanggilan berikutnya bisa mengisinya.",
+      "`factorialP1(5, &result)`: pemanggil memberikan alamat variabelnya sendiri."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Fungsi sebagai parameter"
+    },
+    {
+     "t": "p",
+     "x": "Di notasi fungsional, filter menerima predikat p sebagai parameter: rekurensnya ditulis sekali, lalu dipakai dengan predikat apa pun. C tidak punya lambda, tetapi punya **function pointer**: variabel yang isinya alamat sebuah fungsi."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi fungsional",
+     "x": "filter : (Element → Boolean), List → List\n{ filter (p, L) berisi elemen L yang memenuhi p, urutan tetap }\nfilter (p, L) :\n  depend on L\n    isEmpty (L) : makeNil\n    not (isEmpty (L)) and then (p (head (L))) :\n        makeCons (head (L), filter (p, tail (L)))\n    not (isEmpty (L)) and then not (p (head (L))) :\n        filter (p, tail (L))",
+     "caption": "Pengingat dari paruh fungsional"
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "typedef bool (*Pred)(int);\n\nint filter(const int t[], int n, Pred p, int out[]) {\n    int i, m = 0;\n    for (i = 0; i < n; i++) {\n        if (p(t[i])) {\n            out[m] = t[i];\n            m++;\n        }\n    }\n    return m;\n}\n\nbool isPositive(int x) { return x > 0; }\nbool isEven(int x)     { return x % 2 == 0; }\n\nint t[] = {1, -2, 3, 4};\nint out[4];\nint m;\nm = filter(t, 4, isPositive, out);   /* m = 3: 1 3 4 */\nm = filter(t, 4, isEven, out);       /* m = 2: -2 4 */",
+     "caption": "Pred adalah type pointer ke fungsi int → bool"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 164\"><title>Function pointer: variabel yang menyimpan alamat sebuah fungsi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"30\" y=\"50\" width=\"170\" height=\"56\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"115.0\" y=\"75.0\" text-anchor=\"middle\">filter(t, 4, p, out)</text><text class=\"teks-redup teks-kecil\" x=\"115.0\" y=\"93.0\" text-anchor=\"middle\">p bertype Pred</text><rect class=\"isi-kuning\" x=\"290\" y=\"20\" width=\"170\" height=\"46\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"375.0\" y=\"40.0\" text-anchor=\"middle\">isPositive</text><text class=\"teks-redup teks-kecil\" x=\"375.0\" y=\"58.0\" text-anchor=\"middle\">int → bool</text><rect class=\"kotak\" x=\"290\" y=\"96\" width=\"170\" height=\"46\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"375.0\" y=\"116.0\" text-anchor=\"middle\">isEven</text><text class=\"teks-redup teks-kecil\" x=\"375.0\" y=\"134.0\" text-anchor=\"middle\">int → bool</text><line class=\"garis-kuning\" x1=\"200\" y1=\"70\" x2=\"288\" y2=\"46\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"240\" y=\"44\" text-anchor=\"middle\">alamat</text><path class=\"garis-putus\" d=\"M200,88 L288,118\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"560\" y=\"40\" text-anchor=\"middle\">p(t[i]) memanggil fungsi</text><text class=\"teks teks-kecil\" x=\"560\" y=\"60\" text-anchor=\"middle\">yang alamatnya disimpan di p</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"110\" text-anchor=\"middle\">isPositive tanpa () = alamat</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"130\" text-anchor=\"middle\">isPositive(3) = hasil (true)</text></svg>",
+     "caption": "Yang dikirim ke filter adalah alamat fungsi; `p(t[i])` menjalankan fungsi di alamat itu"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "`isPositive` (tanpa kurung) adalah alamat fungsi. `isPositive(3)` adalah hasil pemanggilan, yaitu true. Menulis `filter(t, 4, isPositive(3), out)` salah type. Kapasitas `out` juga harus cukup untuk kasus terburuk, yaitu n elemen (semua lolos)."
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "int cmpAscending(const void *a, const void *b) {\n    int x = *(const int *)a;\n    int y = *(const int *)b;\n    if (x < y) return -1;\n    if (x > y) return 1;\n    return 0;\n}\n\nqsort(t, n, sizeof(int), cmpAscending);",
+     "caption": "qsort menerima fungsi pembanding sebagai function pointer"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Notasi kuliah memakai `before(a, b)` bernilai Boolean: \"a boleh mendahului b\". C memakai `cmp(a, b)` bernilai negatif, nol, atau positif. Hubungannya: before(a, b) benar jika dan hanya jika cmp(a, b) < 0."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Fungsi orde tinggi (notasi, Haskell)",
+      "C"
+     ],
+     "baris": [
+      [
+       "parameter bertype (Element → Boolean)",
+       "pointer ke fungsi: `bool (*p)(int)`"
+      ],
+      [
+       "fungsi sebagai nilai: filter (isEven, L)",
+       "nama fungsi sebagai alamat: `filter(t, n, isEven, out)`"
+      ],
+      [
+       "lambda: λ x : x > 0",
+       "tidak ada; harus ditulis sebagai fungsi bernama"
+      ],
+      [
+       "makeAdder (n): fungsi yang menyimpan n",
+       "tidak ada closure; fungsi tidak membawa lingkungannya"
+      ]
+     ],
+     "caption": "Function pointer menggantikan fungsi sebagai parameter, tetapi tidak menggantikan lambda dan closure"
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Prosedural menambahkan memori (variabel, penugasan) dan urutan eksekusi; basis dan rekurens tetap berlaku",
+  "Satu rekurens bisa ditulis sebagai fungsi, prosedur dengan temp per frame, atau prosedur dengan parameter input/output",
+  "Setiap pemanggilan memakai satu frame; kedalaman rekursi menentukan biaya memori dan risiko stack overflow",
+  "Rekursi meniru loop dengan menjadikan counter dan akumulator sebagai parameter; inisialisasinya tanggung jawab pemanggil",
+  "Di C, parameter output menjadi pointer (`int *`, `&x`) dan fungsi sebagai parameter menjadi function pointer; lambda dan closure tidak ada"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Variabel (prosedural)",
+   "belakang": "Nama untuk sebuah tempat di memori yang isinya boleh diganti dengan penugasan."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Parameter input/output",
+   "belakang": "Dibaca lalu diubah oleh prosedur; pemanggil wajib mengisi nilai awalnya."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Frame",
+   "belakang": "Ruang milik satu pemanggilan: parameter, variabel lokal, titik kembali. Ditumpuk di stack."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Basis-0 vs basis-1",
+   "belakang": "Basis-0 menangani kasus kosong/nol; basis-1 menangani kasus satu elemen, dipakai bila fungsi tak terdefinisi untuk kosong."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Definisi rekursif $n!$",
+   "belakang": "$0! = 1$; $n! = n \\times (n-1)!$ untuk $n > 0$"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Apa beda factorialP1 dan factorialP2?",
+   "belakang": "P1 menyimpan hasil sementara di temp lokal (n + 1 buah temp); P2 memakai satu parameter input/output yang diawali 1 oleh pemanggil."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kenapa basis factorialP2 tidak melakukan apa-apa?",
+   "belakang": "$0!$ = 1 dan tmpResult sudah diinisialisasi 1 oleh pemanggil."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Invarian factorialIterP1",
+   "belakang": "accumulator = $(i-1)!$. Saat i > n (i = n + 1), accumulator = $n!$."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Biaya memori factorial(1000) rekursif",
+   "belakang": "1001 frame sebelum perkalian pertama; versi iteratif hanya 1 frame."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Parameter output di C",
+   "belakang": "Ditulis sebagai pointer (`int *result`); pemanggil mengirim alamat (`&x`)."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Function pointer",
+   "belakang": "Variabel yang menyimpan alamat fungsi, misalnya `typedef bool (*Pred)(int)`. Padanan fungsi sebagai parameter."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "before(a, b) vs cmp(a, b)",
+   "belakang": "before benar jika dan hanya jika cmp(a, b) < 0."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Yang tidak ada padanannya di C",
+   "belakang": "Lambda dan closure."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b09-1",
+   "level": 1,
+   "tipe": "isian",
+   "soal": "Mula-mula x = 3. Program P menjalankan `x ← x*2` lalu `x ← x-1`. Program Q menjalankan kedua aksi itu dengan urutan terbalik. Berapa x di akhir P dan di akhir Q?",
+   "jawaban": "P: 5, Q: 4",
+   "pembahasan": [
+    {
+     "t": "list",
+     "items": [
+      "P: 3 × 2 = 6, lalu 6 − 1 = 5.",
+      "Q: 3 − 1 = 2, lalu 2 × 2 = 4.",
+      "Urutan aksi memengaruhi hasil; inilah yang membedakan prosedural dari fungsional."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b09-2",
+   "level": 2,
+   "tipe": "tracing",
+   "soal": "Prosedur factorialP2 dipanggil sebagai `t ← 0; factorialP2(4, t)`. Berapa isi t sesudahnya, dan apa kesalahannya?",
+   "petunjuk": "Lihat I.S. factorialP2: tmpResult diinisialisasi dengan berapa?",
+   "jawaban": "t = 0; pemanggil seharusnya mengisi t ← 1",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Basis tidak mengubah t, jadi t tetap 0. Setiap frame lalu menghitung `t ← n * t`, dan semua perkalian dengan 0 menghasilkan 0. I.S. meminta tmpResult = 1, karena $0!$ = 1. Ini contoh kesalahan inisialisasi parameter input/output."
+    }
+   ]
+  },
+  {
+   "id": "b09-3",
+   "level": 2,
+   "tipe": "kode",
+   "soal": "Ubah factorialP2 menjadi prosedur sumP(n, acc) yang menghasilkan 0 + 1 + 2 + … + n di acc. Dengan nilai berapa pemanggil harus mengisi acc, dan apa isi basisnya?",
+   "jawaban": "acc diawali 0; basis n = 0 tidak melakukan apa-apa; rekurens: sumP(n-1, acc) lalu acc ← n + acc",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure sumP (input n: integer, input/output acc: integer)\n{ I.S. n ≥ 0; acc diinisialisasi dengan 0 }\n{ F.S. acc = 0 + 1 + … + n }\nALGORITMA\n  if (n = 0) then\n    { do nothing }\n  else\n    sumP(n-1, acc)\n    acc ← n + acc"
+    },
+    {
+     "t": "p",
+     "x": "Nilai awal acc harus nilai netral untuk operator penjumlahan, yaitu 0 (untuk perkalian netralnya 1). Jumlah untuk n = 0 adalah 0, sehingga basis cukup membiarkan acc."
+    }
+   ]
+  },
+  {
+   "id": "b09-4",
+   "level": 2,
+   "tipe": "kode",
+   "soal": "Tulis fungsi C `int countIf(const int t[], int n, Pred p)` yang menghitung banyaknya elemen t yang memenuhi p. Berapa hasil `countIf(t, 4, isEven)` untuk t = {1, -2, 3, 4}?",
+   "jawaban": "2",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "int countIf(const int t[], int n, Pred p) {\n    int i, c = 0;\n    for (i = 0; i < n; i++) {\n        if (p(t[i])) c++;\n    }\n    return c;\n}"
+    },
+    {
+     "t": "p",
+     "x": "Elemen genap pada t adalah -2 dan 4, jadi hasilnya 2. isEven dikirim tanpa tanda kurung karena yang diberikan adalah alamat fungsinya."
+    }
+   ]
+  }
+ ]
+}
