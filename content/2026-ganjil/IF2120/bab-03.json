@@ -143,6 +143,10 @@
      "jawaban": "(a) 0,1151; (b) 0,6730; (c) sekitar 21,2 jam"
     },
     {
+     "t": "p",
+     "x": "Contoh slide lain memakai pola yang sama: resistor berukuran rata-rata 40 ohm dengan simpangan baku 2 ohm, sehingga peluang ukurannya lebih dari 43 ohm adalah $P(Z>1{,}5)=1-0{,}9332=0{,}0668$. Begitu pula $\\mu=50$, $\\sigma=10$: $P(45<X<62)=P(-0{,}5<Z<1{,}2)=0{,}8849-0{,}3085=0{,}5764$."
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Luas kanan",

@@ -22,7 +22,9 @@
   "bab-03",
   "bab-04",
   "bab-05",
-  "bab-06"
+  "bab-06",
+  "bab-07",
+  "bab-08"
  ],
  "paket": [
   "paket-uts-1"
@@ -54,7 +56,8 @@
   {
    "topik": "Uji hipotesis (termasuk galat tipe I/II dan chi-kuadrat)",
    "bab": [
-    "bab-06"
+    "bab-06",
+    "bab-07"
    ],
    "frekuensi": 21
   },
@@ -74,7 +77,9 @@
   },
   {
    "topik": "Regresi linier dan korelasi",
-   "bab": [],
+   "bab": [
+    "bab-08"
+   ],
    "frekuensi": 6
   },
   {

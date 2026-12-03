@@ -1,0 +1,466 @@
+{
+ "id": "bab-07",
+ "nomor": 7,
+ "judul": "Uji hipotesis: rataan, proporsi, variansi, dan chi-kuadrat",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-06"
+ ],
+ "sumber": "Slide 2025 Bab 10 Tes Hipotesa (slide 33–36, 41–69); slide 2026 untuk bab ini belum diunggah",
+ "satuKalimat": "Langkah ujinya selalu sama seperti di [[bab-06]]; yang berganti hanya statistik ujinya: z atau t untuk rataan, binomial atau z untuk proporsi, χ² untuk satu variansi, F untuk dua variansi, dan χ² = Σ(o − e)²/e untuk data kategori.",
+ "jembatan": "[[bab-06]] memberi kerangka: hipotesis, α, daerah kritis, nilai-P. Bab ini adalah katalog statistik ujinya. Kuncinya bukan menghafal semua rumus satu per satu, tetapi mengenali dari soal apa yang diuji, lalu memilih baris tabel yang tepat.",
+ "bagian": [
+  {
+   "judul": "Memilih uji yang tepat",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 300\"><title>Memilih statistik uji dari parameter yang diuji</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"270\" y=\"10\" width=\"220\" height=\"44\" rx=\"10\"/><text class=\"teks tebal\" x=\"380.0\" y=\"37.0\" text-anchor=\"middle\">Apa yang diuji?</text><rect class=\"kotak\" x=\"10\" y=\"90\" width=\"170\" height=\"40\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"95.0\" y=\"115.0\" text-anchor=\"middle\">Rataan μ</text><line class=\"garis\" x1=\"380\" y1=\"54\" x2=\"95\" y2=\"88\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"10\" y=\"150\" width=\"170\" height=\"30\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"95\" y=\"169\" text-anchor=\"middle\">σ diketahui: z</text><rect class=\"kotak\" x=\"10\" y=\"186\" width=\"170\" height=\"30\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"95\" y=\"205\" text-anchor=\"middle\">σ tak diketahui: t</text><rect class=\"kotak\" x=\"10\" y=\"222\" width=\"170\" height=\"30\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"95\" y=\"241\" text-anchor=\"middle\">dua sampel: z / t</text><rect class=\"kotak\" x=\"10\" y=\"258\" width=\"170\" height=\"30\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"95\" y=\"277\" text-anchor=\"middle\">berpasangan: t pada d</text><line class=\"garis\" x1=\"95\" y1=\"130\" x2=\"95\" y2=\"148\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"200\" y=\"90\" width=\"170\" height=\"40\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"285.0\" y=\"115.0\" text-anchor=\"middle\">Proporsi p</text><line class=\"garis\" x1=\"380\" y1=\"54\" x2=\"285\" y2=\"88\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"200\" y=\"150\" width=\"170\" height=\"30\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"285\" y=\"169\" text-anchor=\"middle\">n kecil: binomial</text><rect class=\"kotak\" x=\"200\" y=\"186\" width=\"170\" height=\"30\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"285\" y=\"205\" text-anchor=\"middle\">n besar: z</text><rect class=\"kotak\" x=\"200\" y=\"222\" width=\"170\" height=\"30\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"285\" y=\"241\" text-anchor=\"middle\">dua proporsi: z</text><line class=\"garis\" x1=\"285\" y1=\"130\" x2=\"285\" y2=\"148\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"390\" y=\"90\" width=\"170\" height=\"40\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"475.0\" y=\"115.0\" text-anchor=\"middle\">Variansi σ²</text><line class=\"garis\" x1=\"380\" y1=\"54\" x2=\"475\" y2=\"88\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"390\" y=\"150\" width=\"170\" height=\"30\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"475\" y=\"169\" text-anchor=\"middle\">satu variansi: χ²</text><rect class=\"kotak\" x=\"390\" y=\"186\" width=\"170\" height=\"30\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"475\" y=\"205\" text-anchor=\"middle\">dua variansi: F</text><line class=\"garis\" x1=\"475\" y1=\"130\" x2=\"475\" y2=\"148\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"580\" y=\"90\" width=\"170\" height=\"40\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"665.0\" y=\"115.0\" text-anchor=\"middle\">Data kategori</text><line class=\"garis\" x1=\"380\" y1=\"54\" x2=\"665\" y2=\"88\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"580\" y=\"150\" width=\"170\" height=\"30\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"665\" y=\"169\" text-anchor=\"middle\">kecocokan: χ² (k − 1)</text><rect class=\"kotak\" x=\"580\" y=\"186\" width=\"170\" height=\"30\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"665\" y=\"205\" text-anchor=\"middle\">tabel r × c: χ²</text><line class=\"garis\" x1=\"665\" y1=\"130\" x2=\"665\" y2=\"148\" marker-end=\"url(#pn)\"/></svg>",
+     "caption": "Mulai dari parameter yang disebut di soal, lalu lihat informasi yang tersedia"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "H₀",
+      "Statistik uji",
+      "Daerah kritis untuk H₁"
+     ],
+     "baris": [
+      [
+       "$\\mu=\\mu_0$ (σ diketahui)",
+       "$z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$",
+       "$<$: $z<-z_\\alpha$; $>$: $z>z_\\alpha$; $\\ne$: $|z|>z_{\\alpha/2}$"
+      ],
+      [
+       "$\\mu=\\mu_0$ (σ tak diketahui)",
+       "$t=\\frac{\\bar x-\\mu_0}{s/\\sqrt n}$, $v=n-1$",
+       "sama, dengan $t_\\alpha$ atau $t_{\\alpha/2}$"
+      ],
+      [
+       "$\\mu_1-\\mu_2=d_0$ (σ diketahui)",
+       "$z=\\frac{(\\bar x_1-\\bar x_2)-d_0}{\\sqrt{\\sigma_1^2/n_1+\\sigma_2^2/n_2}}$",
+       "z"
+      ],
+      [
+       "$\\mu_1-\\mu_2=d_0$ ($\\sigma_1=\\sigma_2$ tak diketahui)",
+       "$t=\\frac{(\\bar x_1-\\bar x_2)-d_0}{s_p\\sqrt{1/n_1+1/n_2}}$",
+       "$v=n_1+n_2-2$"
+      ],
+      [
+       "$\\mu_1-\\mu_2=d_0$ ($\\sigma_1\\ne\\sigma_2$ tak diketahui)",
+       "$t'=\\frac{(\\bar x_1-\\bar x_2)-d_0}{\\sqrt{s_1^2/n_1+s_2^2/n_2}}$",
+       "v rumus Welch (lihat [[bab-05]])"
+      ],
+      [
+       "$\\mu_D=d_0$ (berpasangan)",
+       "$t=\\frac{\\bar d-d_0}{s_d/\\sqrt n}$",
+       "$v=n-1$"
+      ]
+     ],
+     "caption": "Uji tentang rataan (tabel 10.3 di slide)"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Untuk z: $z_{0{,}05}=1{,}645$, $z_{0{,}025}=1{,}96$, $z_{0{,}01}=2{,}33$, $z_{0{,}005}=2{,}575$. Untuk t, χ², dan F, cari di tabel dengan derajat kebebasan yang benar. Tulis selalu: hipotesis, α, daerah kritis, nilai statistik, keputusan, kalimat kesimpulan."
+    }
+   ]
+  },
+  {
+   "judul": "Uji rataan dengan t",
+   "blok": [
+    {
+     "t": "contoh",
+     "judul": "Klaim daya tahan baterai",
+     "soal": "Produsen mengklaim baterai laptop tahan 10 jam. Uji 12 laptop memberi $\\bar x=9{,}4$ jam dan $s=1{,}1$ jam. Dengan α = 0,05, apakah daya tahan sebenarnya kurang dari klaim? Anggap populasi normal.",
+     "langkah": [
+      "$H_0:\\mu=10$; $H_1:\\mu<10$ (satu arah, kiri).",
+      "σ tidak diketahui dan n kecil: uji t dengan $v=11$. Daerah kritis $t<-t_{0{,}05;11}=-1{,}796$.",
+      "$t=\\frac{9{,}4-10}{1{,}1/\\sqrt{12}}=-1{,}89$.",
+      "$-1{,}89<-1{,}796$: tolak H₀. Nilai-P $=P(T<-1{,}89)\\approx0{,}043<0{,}05$."
+     ],
+     "jawaban": "Tolak H₀: daya tahan rata-rata kurang dari 10 jam"
+    },
+    {
+     "t": "contoh",
+     "judul": "Dua metode belajar",
+     "soal": "Kelas A (metode baru, 10 siswa): rataan 78, s = 6. Kelas B (metode lama, 12 siswa): rataan 72, s = 7. Anggap variansi sama. Dengan α = 0,05, apakah metode baru memberi rataan lebih tinggi?",
+     "langkah": [
+      "$H_0:\\mu_A-\\mu_B=0$; $H_1:\\mu_A-\\mu_B>0$.",
+      "$s_p=\\sqrt{\\frac{9(36)+11(49)}{20}}=6{,}569$; $v=20$, daerah kritis $t>1{,}725$.",
+      "$t=\\frac{78-72}{6{,}569\\sqrt{1/10+1/12}}=2{,}13$.",
+      "2,13 > 1,725: tolak H₀ (nilai-P ≈ 0,023)."
+     ],
+     "jawaban": "Metode baru memberi rataan lebih tinggi pada α = 0,05"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Sebelum memakai t pooled, asumsi variansi sama sebaiknya diperiksa dengan uji F (bagian berikut). Slide memberi contoh persis begitu: uji F untuk membenarkan asumsi pada uji dua rataan."
+    }
+   ]
+  },
+  {
+   "judul": "Uji proporsi",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "H₀",
+      "Statistik uji",
+      "Keputusan"
+     ],
+     "baris": [
+      [
+       "$p=p_0$, n kecil",
+       "X binomial dengan $p=p_0$",
+       "nilai-P: $P(X\\le x)$ untuk $p<p_0$; $P(X\\ge x)$ untuk $p>p_0$; dua kali yang lebih kecil untuk $p\\ne p_0$"
+      ],
+      [
+       "$p=p_0$, n besar",
+       "$z=\\frac{x-np_0}{\\sqrt{np_0q_0}}=\\frac{\\hat p-p_0}{\\sqrt{p_0q_0/n}}$",
+       "daerah kritis z"
+      ],
+      [
+       "$p_1=p_2$",
+       "$z=\\frac{\\hat p_1-\\hat p_2}{\\sqrt{\\hat p\\hat q(1/n_1+1/n_2)}}$, $\\hat p=\\frac{x_1+x_2}{n_1+n_2}$",
+       "daerah kritis z"
+      ]
+     ],
+     "caption": "Uji proporsi (slide 34)"
+    },
+    {
+     "t": "contoh",
+     "judul": "Pemanas rumah (contoh slide)",
+     "soal": "Seorang pengembang mengklaim 70% rumah baru memakai pompa pemanas. Survei 15 rumah menemukan 8. Setujukah dengan klaim itu pada α = 0,10?",
+     "langkah": [
+      "$H_0:p=0{,}7$; $H_1:p\\ne0{,}7$ (dua arah).",
+      "n kecil: pakai binomial dengan $p=0{,}7$, n = 15. Karena $x=8<np_0=10{,}5$, ambil ekor kiri.",
+      "Nilai-P $=2P(X\\le8)=2\\sum_{x=0}^{8}b(x;15;0{,}7)=0{,}2622$.",
+      "0,2622 > 0,10: jangan tolak H₀."
+     ],
+     "jawaban": "Tidak ada alasan kuat menolak klaim 70%"
+    },
+    {
+     "t": "contoh",
+     "judul": "Obat baru (contoh slide)",
+     "soal": "Obat lama efektif 60%. Obat baru diberikan ke 100 orang, 70 merasa lebih baik. Dengan α = 0,05, apakah obat baru lebih unggul?",
+     "langkah": [
+      "$H_0:p=0{,}6$; $H_1:p>0{,}6$. Daerah kritis $z>1{,}645$.",
+      "$z=\\frac{70-60}{\\sqrt{100(0{,}6)(0{,}4)}}=2{,}04$.",
+      "Nilai-P $=P(Z>2{,}04)=0{,}0207<0{,}05$: tolak H₀."
+     ],
+     "jawaban": "Obat baru lebih unggul"
+    },
+    {
+     "t": "contoh",
+     "judul": "Warga kota dan kabupaten (contoh slide)",
+     "soal": "Sebanyak 120 dari 200 warga kota dan 240 dari 500 warga kabupaten mendukung pembangunan pabrik. Pada α = 0,05, apakah proporsi pendukung di kota lebih tinggi?",
+     "langkah": [
+      "$H_0:p_k=p_b$; $H_1:p_k>p_b$. Daerah kritis $z>1{,}645$.",
+      "$\\hat p_k=0{,}60$, $\\hat p_b=0{,}48$, gabungan $\\hat p=\\frac{360}{700}=0{,}514$, $\\hat q=0{,}486$.",
+      "$z=\\frac{0{,}60-0{,}48}{\\sqrt{0{,}514(0{,}486)(1/200+1/500)}}=2{,}87$ (slide membulatkan menjadi 2,9).",
+      "Nilai-P ≈ 0,002 < 0,05: tolak H₀."
+     ],
+     "jawaban": "Proporsi pendukung di kota lebih tinggi"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Pada uji dua proporsi, penyebutnya memakai $\\hat p$ **gabungan** (karena H₀ menganggap kedua proporsi sama), berbeda dengan selang kepercayaan di [[bab-05]] yang memakai $\\hat p_1$ dan $\\hat p_2$ terpisah."
+    }
+   ]
+  },
+  {
+   "judul": "Uji variansi dengan χ² dan F",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "H₀",
+      "Statistik uji",
+      "Daerah kritis"
+     ],
+     "baris": [
+      [
+       "$\\sigma^2=\\sigma_0^2$",
+       "$\\chi^2=\\frac{(n-1)s^2}{\\sigma_0^2}$, $v=n-1$",
+       "$<$: $\\chi^2<\\chi^2_{1-\\alpha}$; $>$: $\\chi^2>\\chi^2_\\alpha$; $\\ne$: $\\chi^2<\\chi^2_{1-\\alpha/2}$ atau $\\chi^2>\\chi^2_{\\alpha/2}$"
+      ],
+      [
+       "$\\sigma_1^2=\\sigma_2^2$",
+       "$f=\\frac{s_1^2}{s_2^2}$, $v_1=n_1-1$, $v_2=n_2-1$",
+       "$<$: $f<f_{1-\\alpha}$; $>$: $f>f_\\alpha$; $\\ne$: $f<f_{1-\\alpha/2}$ atau $f>f_{\\alpha/2}$"
+      ]
+     ],
+     "caption": "Uji variansi (slide 35). Slide menulis $f_{1-\\alpha/2}$ dan $f_{\\alpha/2}$ juga untuk uji satu arah; untuk satu arah yang tepat $f_{1-\\alpha}$ dan $f_\\alpha$"
+    },
+    {
+     "t": "contoh",
+     "judul": "Simpangan baku baterai mobil (contoh slide)",
+     "soal": "Produsen mengklaim simpangan baku umur baterai 0,9 tahun. Sampel 10 baterai memberi s = 1,2 tahun. Pada α = 0,05, apakah σ > 0,9?",
+     "langkah": [
+      "$H_0:\\sigma^2=0{,}81$; $H_1:\\sigma^2>0{,}81$. Daerah kritis $\\chi^2>\\chi^2_{0{,}05;9}=16{,}919$.",
+      "$\\chi^2=\\frac{9(1{,}44)}{0{,}81}=16{,}0$.",
+      "16,0 < 16,919: jangan tolak H₀."
+     ],
+     "jawaban": "Tidak cukup bukti bahwa σ > 0,9"
+    },
+    {
+     "t": "contoh",
+     "judul": "Memeriksa asumsi variansi sama (contoh slide)",
+     "soal": "Keausan dua bahan: $n_1=12$, $s_1=4$; $n_2=10$, $s_2=5$. Pada α = 0,10, apakah variansinya sama?",
+     "langkah": [
+      "$H_0:\\sigma_1^2=\\sigma_2^2$; $H_1:\\sigma_1^2\\ne\\sigma_2^2$.",
+      "$f_{0{,}05}(11,9)=3{,}11$ dan $f_{0{,}95}(11,9)=1/f_{0{,}05}(9,11)=0{,}34$.",
+      "$f=16/25=0{,}64$, berada di antara 0,34 dan 3,11."
+     ],
+     "jawaban": "Jangan tolak H₀: asumsi variansi sama dibenarkan"
+    }
+   ]
+  },
+  {
+   "judul": "Data kategori: uji χ²",
+   "blok": [
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Frekuensi teramati",
+       "en": "observed",
+       "arti": "Banyak data yang benar-benar jatuh di sebuah sel, ditulis $o_i$."
+      },
+      {
+       "term": "Frekuensi harapan",
+       "en": "expected",
+       "arti": "Banyak data yang seharusnya jatuh di sel itu bila H₀ benar, ditulis $e_i$."
+      },
+      {
+       "term": "Tabel kontingensi",
+       "en": "contingency table",
+       "arti": "Tabel r × c yang mencacah data menurut dua klasifikasi sekaligus."
+      }
+     ]
+    },
+    {
+     "t": "rumus",
+     "nama": "Statistik χ² untuk frekuensi",
+     "tex": "\\chi^2=\\sum_{i=1}^{k}\\frac{(o_i-e_i)^2}{e_i}",
+     "simbol": [
+      [
+       "o_i",
+       "frekuensi teramati di sel i"
+      ],
+      [
+       "e_i",
+       "frekuensi harapan (teori) di sel i"
+      ]
+     ],
+     "kapan": "Tiga uji: kecocokan distribusi, kebebasan dua klasifikasi, dan homogenitas proporsi",
+     "catatan": "Daerah kritis selalu ekor kanan: tolak H₀ bila $\\chi^2>\\chi^2_\\alpha$"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Uji",
+      "H₀",
+      "Derajat kebebasan"
+     ],
+     "baris": [
+      [
+       "Goodness-of-fit (kecocokan)",
+       "data mengikuti distribusi tertentu (uniform, normal, dan lainnya)",
+       "$k-1$, k = banyak sel (setiap $e_i\\ge5$)"
+      ],
+      [
+       "Kebebasan (independence)",
+       "dua variabel klasifikasi saling bebas",
+       "$(r-1)(c-1)$"
+      ],
+      [
+       "Homogenitas",
+       "proporsi setiap kategori sama di semua kelompok",
+       "$(r-1)(c-1)$"
+      ],
+      [
+       "Beberapa proporsi",
+       "$p_1=p_2=\\cdots=p_k$",
+       "$(2-1)(k-1)=k-1$"
+      ]
+     ],
+     "caption": "Empat uji χ² dari slide 35–36"
+    },
+    {
+     "t": "rumus",
+     "nama": "Frekuensi harapan tabel kontingensi",
+     "tex": "e_{ij}=\\frac{(\\text{total baris } i)\\times(\\text{total kolom } j)}{\\text{total keseluruhan}}",
+     "simbol": [
+      [
+       "e_{ij}",
+       "frekuensi harapan bila H₀ (bebas/homogen) benar"
+      ]
+     ],
+     "kapan": "Uji kebebasan, homogenitas, dan beberapa proporsi"
+    },
+    {
+     "t": "contoh",
+     "judul": "Dadu jujur (contoh slide)",
+     "soal": "Dadu dilempar 120 kali: muka 1–6 muncul 20, 22, 17, 18, 19, 24 kali. Pada α = 0,05, apakah dadu seimbang?",
+     "langkah": [
+      "H₀: frekuensi mengikuti uniform, $e_i=20$ untuk semua muka.",
+      "$\\chi^2=\\frac{0+4+9+4+1+16}{20}=1{,}7$.",
+      "$v=6-1=5$; $\\chi^2_{0{,}05}=11{,}070$. 1,7 < 11,070."
+     ],
+     "jawaban": "Jangan tolak H₀: tidak ada bukti dadu tidak seimbang"
+    },
+    {
+     "t": "contoh",
+     "judul": "Pendapatan dan pendapat (contoh slide)",
+     "soal": "1000 pemilih diklasifikasikan menurut pendapatan dan sikap terhadap reformasi pajak: setuju 182, 213, 203 dan menolak 154, 138, 110 untuk pendapatan rendah, sedang, tinggi. Pada α = 0,05, apakah sikap bebas dari tingkat pendapatan?",
+     "langkah": [
+      "Total baris: 598 dan 402; total kolom: 336, 351, 313.",
+      "Harapan, misalnya sel setuju-rendah: $598(336)/1000=200{,}9$. Semua sel: 200,9; 209,9; 187,2 dan 135,1; 141,1; 125,8.",
+      "$\\chi^2=\\sum(o-e)^2/e=7{,}88$, dengan $v=(2-1)(3-1)=2$.",
+      "$\\chi^2_{0{,}05;2}=5{,}991$; 7,88 > 5,991: tolak H₀."
+     ],
+     "jawaban": "Sikap terhadap reformasi pajak bergantung pada tingkat pendapatan"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 200\"><title>Uji χ² untuk tabel kontingensi selalu memakai ekor kanan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><path class=\"isi-kuning\" d=\"M359.5,170.0 L359.5,162.5 L360.0,162.5 L364.0,162.8 L368.0,163.1 L372.0,163.3 L376.0,163.6 L380.0,163.8 L384.0,164.0 L388.0,164.3 L392.0,164.5 L396.0,164.7 L400.0,164.9 L404.0,165.1 L408.0,165.2 L412.0,165.4 L416.0,165.6 L420.0,165.7 L424.0,165.9 L428.0,166.1 L432.0,166.2 L436.0,166.3 L440.0,166.5 L444.0,166.6 L448.0,166.7 L452.0,166.8 L456.0,167.0 L460.0,167.1 L464.0,167.2 L468.0,167.3 L472.0,167.4 L476.0,167.5 L480.0,167.6 L484.0,167.7 L488.0,167.8 L492.0,167.8 L496.0,167.9 L500.0,168.0 L504.0,168.1 L508.0,168.1 L512.0,168.2 L516.0,168.3 L520.0,168.3 L524.0,168.4 L528.0,168.5 L532.0,168.5 L536.0,168.6 L540.0,168.6 L544.0,168.7 L548.0,168.7 L552.0,168.8 L556.0,168.8 L560.0,168.9 L564.0,168.9 L568.0,168.9 L572.0,169.0 L576.0,169.0 L580.0,169.1 L584.0,169.1 L588.0,169.1 L592.0,169.2 L596.0,169.2 L600.0,169.2 L604.0,169.2 L608.0,169.3 L612.0,169.3 L616.0,169.3 L620.0,169.3 L624.0,169.4 L628.0,169.4 L632.0,169.4 L636.0,169.4 L640.0,169.5 L644.0,169.5 L648.0,169.5 L652.0,169.5 L656.0,169.5 L660.0,169.6 L664.0,169.6 L668.0,169.6 L672.0,169.6 L676.0,169.6 L680.0,169.6 L680.0,169.6 L680.0,170.0 Z\"/><line class=\"garis\" x1=\"40\" y1=\"170\" x2=\"680\" y2=\"170\"/><path class=\"garis\" fill=\"none\" d=\"M40.0,170.0 L44.0,25.5 L48.0,30.8 L52.0,36.0 L56.0,40.9 L60.0,45.6 L64.0,50.2 L68.0,54.6 L72.0,58.9 L76.0,63.0 L80.0,66.9 L84.0,70.7 L88.0,74.4 L92.0,77.9 L96.0,81.3 L100.0,84.5 L104.0,87.7 L108.0,90.7 L112.0,93.6 L116.0,96.4 L120.0,99.1 L124.0,101.8 L128.0,104.3 L132.0,106.7 L136.0,109.0 L140.0,111.3 L144.0,113.4 L148.0,115.5 L152.0,117.5 L156.0,119.4 L160.0,121.3 L164.0,123.1 L168.0,124.8 L172.0,126.5 L176.0,128.1 L180.0,129.6 L184.0,131.1 L188.0,132.5 L192.0,133.9 L196.0,135.3 L200.0,136.5 L204.0,137.8 L208.0,138.9 L212.0,140.1 L216.0,141.2 L220.0,142.3 L224.0,143.3 L228.0,144.3 L232.0,145.2 L236.0,146.1 L240.0,147.0 L244.0,147.8 L248.0,148.7 L252.0,149.4 L256.0,150.2 L260.0,150.9 L264.0,151.6 L268.0,152.3 L272.0,153.0 L276.0,153.6 L280.0,154.2 L284.0,154.8 L288.0,155.3 L292.0,155.9 L296.0,156.4 L300.0,156.9 L304.0,157.4 L308.0,157.8 L312.0,158.3 L316.0,158.7 L320.0,159.1 L324.0,159.5 L328.0,159.9 L332.0,160.3 L336.0,160.6 L340.0,161.0 L344.0,161.3 L348.0,161.6 L352.0,162.0 L356.0,162.2 L360.0,162.5 L364.0,162.8 L368.0,163.1 L372.0,163.3 L376.0,163.6 L380.0,163.8 L384.0,164.0 L388.0,164.3 L392.0,164.5 L396.0,164.7 L400.0,164.9 L404.0,165.1 L408.0,165.2 L412.0,165.4 L416.0,165.6 L420.0,165.7 L424.0,165.9 L428.0,166.1 L432.0,166.2 L436.0,166.3 L440.0,166.5 L444.0,166.6 L448.0,166.7 L452.0,166.8 L456.0,167.0 L460.0,167.1 L464.0,167.2 L468.0,167.3 L472.0,167.4 L476.0,167.5 L480.0,167.6 L484.0,167.7 L488.0,167.8 L492.0,167.8 L496.0,167.9 L500.0,168.0 L504.0,168.1 L508.0,168.1 L512.0,168.2 L516.0,168.3 L520.0,168.3 L524.0,168.4 L528.0,168.5 L532.0,168.5 L536.0,168.6 L540.0,168.6 L544.0,168.7 L548.0,168.7 L552.0,168.8 L556.0,168.8 L560.0,168.9 L564.0,168.9 L568.0,168.9 L572.0,169.0 L576.0,169.0 L580.0,169.1 L584.0,169.1 L588.0,169.1 L592.0,169.2 L596.0,169.2 L600.0,169.2 L604.0,169.2 L608.0,169.3 L612.0,169.3 L616.0,169.3 L620.0,169.3 L624.0,169.4 L628.0,169.4 L632.0,169.4 L636.0,169.4 L640.0,169.5 L644.0,169.5 L648.0,169.5 L652.0,169.5 L656.0,169.5 L660.0,169.6 L664.0,169.6 L668.0,169.6 L672.0,169.6 L676.0,169.6 L680.0,169.6\"/><line class=\"garis-putus\" x1=\"359.5\" y1=\"162.5\" x2=\"359.5\" y2=\"174\"/><text class=\"teks teks-kecil\" x=\"359.52\" y=\"190\" text-anchor=\"middle\">χ²₀,₀₅ = 5,991</text><line class=\"garis-putus\" x1=\"460.2\" y1=\"167.1\" x2=\"460.2\" y2=\"174\"/><text class=\"teks tebal teks-kecil\" x=\"460.15999999999997\" y=\"190\" text-anchor=\"middle\">7,88</text><text class=\"teks teks-kecil\" x=\"600\" y=\"140\" text-anchor=\"middle\">tolak H₀</text></svg>",
+     "caption": "Nilai hitung 7,88 jatuh di daerah kritis"
+    },
+    {
+     "t": "contoh",
+     "judul": "Proporsi cacat tiga shift (contoh slide)",
+     "soal": "Banyak produk cacat: shift pagi 45 dari 950, sore 55 dari 945, malam 70 dari 940. Pada α = 0,025, apakah proporsi cacat sama di tiga shift?",
+     "langkah": [
+      "$H_0:p_1=p_2=p_3$; $v=k-1=2$; daerah kritis $\\chi^2>7{,}378$.",
+      "Harapan cacat: $170(950)/2835=57{,}0$; 56,7; 56,4. Harapan tidak cacat: 893,0; 888,3; 883,6.",
+      "$\\chi^2\\approx6{,}23$ (slide memakai pembulatan sehingga mendapat 6,29); nilai-P ≈ 0,04.",
+      "6,23 < 7,378 dan nilai-P > 0,025: jangan tolak H₀."
+     ],
+     "jawaban": "Tidak cukup bukti bahwa proporsi cacat berbeda antar shift"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "**Kebebasan** dan **homogenitas** dihitung dengan cara yang sama persis. Bedanya di desain sampel: uji kebebasan mengambil satu sampel lalu mengklasifikasikannya dua arah, sedangkan uji homogenitas menetapkan dulu ukuran sampel tiap kelompok (contoh slide: 200, 150, 150 pemilih dari tiga afiliasi politik, lalu dicatat pendapatnya; hasil slide: χ² di bawah 9,488 dengan v = 4, H₀ tidak ditolak)."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Rataan: z bila σ diketahui atau n besar; t dengan $v=n-1$ bila σ tak diketahui; dua rataan: z, t pooled ($v=n_1+n_2-2$), t Welch; berpasangan: t pada selisih",
+  "Proporsi: binomial langsung untuk n kecil, z untuk n besar; dua proporsi pakai $\\hat p$ gabungan",
+  "Satu variansi: $\\chi^2=(n-1)s^2/\\sigma_0^2$; dua variansi: $f=s_1^2/s_2^2$",
+  "Data kategori: $\\chi^2=\\sum(o-e)^2/e$, ekor kanan",
+  "Kecocokan: $v=k-1$; kebebasan dan homogenitas: $v=(r-1)(c-1)$; harapan = total baris × total kolom / total"
+ ],
+ "flashcard": [
+  {
+   "jenis": "rumus",
+   "depan": "Uji t satu sampel",
+   "belakang": "$t=\\frac{\\bar x-\\mu_0}{s/\\sqrt n}$, $v=n-1$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Uji t dua sampel (variansi sama)",
+   "belakang": "$t=\\frac{(\\bar x_1-\\bar x_2)-d_0}{s_p\\sqrt{1/n_1+1/n_2}}$, $v=n_1+n_2-2$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Uji proporsi (n besar)",
+   "belakang": "$z=\\frac{x-np_0}{\\sqrt{np_0q_0}}$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Uji dua proporsi",
+   "belakang": "$z=\\frac{\\hat p_1-\\hat p_2}{\\sqrt{\\hat p\\hat q(1/n_1+1/n_2)}}$, $\\hat p=\\frac{x_1+x_2}{n_1+n_2}$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Uji satu variansi",
+   "belakang": "$\\chi^2=\\frac{(n-1)s^2}{\\sigma_0^2}$, $v=n-1$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Uji dua variansi",
+   "belakang": "$f=s_1^2/s_2^2$ dengan $(n_1-1,n_2-1)$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Statistik χ² frekuensi",
+   "belakang": "$\\sum\\frac{(o_i-e_i)^2}{e_i}$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Frekuensi harapan tabel kontingensi",
+   "belakang": "total baris × total kolom / total keseluruhan"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Derajat kebebasan goodness-of-fit dan kebebasan",
+   "belakang": "$k-1$; $(r-1)(c-1)$"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kebebasan vs homogenitas",
+   "belakang": "Hitungannya sama. Kebebasan: satu sampel diklasifikasi dua arah. Homogenitas: ukuran sampel tiap kelompok ditetapkan dulu."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Uji proporsi n kecil, dua arah",
+   "belakang": "Nilai-P = 2 × P(X ≤ x) bila x < np₀, atau 2 × P(X ≥ x) bila x > np₀."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b07-1",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Sebuah aplikasi diklaim dipakai rata-rata 45 menit per hari. Sampel 16 pengguna: rataan 49 menit, s = 8. Uji pada α = 0,05 apakah rataan berbeda dari klaim.",
+   "jawaban": "t = 2,0; |t| < 2,131: jangan tolak H₀",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$H_1:\\mu\\ne45$, $v=15$, $t_{0{,}025}=2{,}131$. $t=(49-45)/(8/4)=2{,}0$, tidak melewati 2,131."
+    }
+   ]
+  },
+  {
+   "id": "b07-2",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Survei kepuasan aplikasi di tiga jurusan (masing-masing 100 responden): puas 50, 40, 30; netral 30, 40, 30; tidak puas 20, 20, 40. Uji pada α = 0,05 apakah tingkat kepuasan sama di ketiga jurusan.",
+   "jawaban": "χ² = 17,0 > 9,488: tolak H₀; kepuasan berbeda antar jurusan",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Uji homogenitas. Harapan per sel: puas 40, netral 33,3, tidak puas 26,7 (sama untuk ketiga jurusan karena ukuran sampelnya sama). $\\chi^2=17{,}0$ dengan $v=(3-1)(3-1)=4$; $\\chi^2_{0{,}05;4}=9{,}488$."
+    }
+   ]
+  },
+  {
+   "id": "b07-3",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Peneliti ingin menguji apakah variabilitas waktu proses dua mesin sama, dari dua sampel bebas. Statistik uji yang tepat:",
+   "pilihan": [
+    "F = s₁²/s₂²",
+    "χ² = (n − 1)s²/σ₀²",
+    "t dengan s_p",
+    "z dua proporsi"
+   ],
+   "jawaban": "F = s₁²/s₂²",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Membandingkan dua variansi memakai distribusi F dengan derajat kebebasan $(n_1-1,n_2-1)$."
+    }
+   ]
+  }
+ ]
+}
