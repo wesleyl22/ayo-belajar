@@ -2,7 +2,7 @@
    Product: lecture notes for ITB Informatics that teach from zero, read on a phone between classes
    Character: patient, clear, a little warm
    World: lecture notes marked with a highlighter on a desk at night, warm dark neutrals, highlighter yellow
-   Moments: the diagrams inside chapters and the chapter map
+   Moments: the diagrams inside chapters and the chapter map; intuisi (blue) and catatan (orange) boxes are colored by request
    Signature: a highlighter stroke behind the one key sentence of a section */
 :root {
   color-scheme: dark;
@@ -109,10 +109,10 @@ a.tag:hover { color: var(--ink); border-color: var(--line2); }
 .bx-b > :last-child { margin-bottom: 0; }
 .bx-definisi { margin-top: 44px; border-radius: 0 12px 12px 12px; }
 .bx-definisi .bx-h { position: absolute; bottom: 100%; left: -1px; margin: 0; padding: 4px 12px; border: 1px solid var(--line2); border-bottom: 0; border-radius: 8px 8px 0 0; background: var(--raised); color: var(--ink); }
-.bx-intuisi { border-radius: 24px; padding: 16px 24px; }
+.bx-intuisi { --c: var(--biru); border-radius: 24px; padding: 16px 24px; background: color-mix(in srgb, var(--biru) 9%, var(--card)); border-color: color-mix(in srgb, var(--biru) 45%, transparent); }
 .bx-analogi { border-style: dashed; border-radius: 20px 20px 20px 4px; margin-bottom: 32px; }
 .bx-analogi::after { content: ""; position: absolute; left: 20px; top: 100%; width: 16px; height: 12px; background: var(--line2); clip-path: polygon(0 0, 100% 0, 0 100%); }
-.bx-catatan { border-radius: 4px; background: linear-gradient(225deg, var(--bg) 12px, var(--card) 12px); }
+.bx-catatan { --c: var(--oranye); border-radius: 4px; border-color: color-mix(in srgb, var(--oranye) 45%, transparent); background: linear-gradient(225deg, var(--bg) 12px, color-mix(in srgb, var(--oranye) 9%, var(--card)) 12px); }
 .bx-penting { border-color: var(--ink2); outline: 1px solid var(--line2); outline-offset: 4px; margin: 28px 4px; }
 .bx-penting .bx-h { color: var(--ink); }
 .bx-jebakan { --c: var(--neg); padding-top: 24px; overflow: hidden; border-color: rgb(229 72 77 / 0.35); }
