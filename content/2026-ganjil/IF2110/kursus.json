@@ -13,7 +13,11 @@
  ],
  "bab": [
   "bab-09",
-  "bab-10"
+  "bab-10",
+  "bab-11",
+  "bab-12",
+  "bab-13",
+  "bab-14"
  ],
  "gambaranBesar": [
   {
@@ -48,7 +52,10 @@
  "bobot": [
   {
    "topik": "List berkait rekursif (cari, pecah, gabung list)",
-   "bab": [],
+   "bab": [
+    "bab-13",
+    "bab-11"
+   ],
    "frekuensi": 3
   },
   {

@@ -1,0 +1,456 @@
+{
+ "id": "bab-14",
+ "nomor": 14,
+ "judul": "Mesin kata",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-10"
+ ],
+ "sumber": "Slide 2026 12x01 Mesin Kata (41 slide); pelengkap: slide 2025 10_1 (model akuisisi versi 1–3) dan 10_2",
+ "satuKalimat": "Mesin kata adalah mesin abstrak yang membaca pita per kata, dibangun hanya dari kontrak mesin karakter; kontrak setiap primitifnya sekaligus menjadi daftar hal yang harus diuji.",
+ "jembatan": "Mesin karakter di [[bab-10]] memberi satu karakter setiap adv. Banyak persoalan justru bicara tentang kata: menghitung kata, mencari kata tertentu, panjang rata-rata. Bab ini membangun mesin kedua di atas mesin pertama, persis seperti ADT List dibangun di atas node di [[bab-11]]. Bagian akhirnya mengajarkan cara memilih kasus uji dari kontrak, keterampilan yang juga berguna saat memeriksa jawaban soal list dan pohon.",
+ "bagian": [
+  {
+   "judul": "Kata adalah deret karakter bukan blank, ditampung di buffer",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Mesin karakter membaca satu karakter setiap adv. Kalau yang ingin diproses adalah kata, kita butuh mesin baru yang setiap langkahnya menghasilkan satu kata utuh. Mesin itu hanya boleh memakai kontrak mesin karakter: start, adv, cc, dan MARK."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Mesin kata",
+       "arti": "Mesin abstrak yang memproses kata dan dibangun di atas mesin karakter."
+      },
+      {
+       "term": "Kata",
+       "arti": "Sederetan karakter berurutan pada pita yang semuanya bukan blank."
+      },
+      {
+       "term": "Word",
+       "arti": "Type kata: buffer (array karakter berindeks 0..NMAX−1) dan length. Kata kosong: length = 0."
+      },
+      {
+       "term": "currentWord",
+       "arti": "State: kata yang terakhir diakuisisi."
+      },
+      {
+       "term": "endWord",
+       "arti": "State: true bila tidak ada lagi kata yang dapat diakuisisi."
+      },
+      {
+       "term": "Akuisisi",
+       "arti": "Membaca dan menyimpan sebuah kata dari pita."
+      }
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 162\"><title>Pita yang sama dibaca sebagai tiga kata oleh mesin kata</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"18\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"34.0\" y=\"63\" text-anchor=\"middle\">_</text><rect class=\"kotak\" x=\"54\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"70.0\" y=\"63\" text-anchor=\"middle\">_</text><rect class=\"isi-kuning\" x=\"90\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"106.0\" y=\"63\" text-anchor=\"middle\">I</text><rect class=\"isi-kuning\" x=\"126\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"142.0\" y=\"63\" text-anchor=\"middle\">T</text><rect class=\"isi-kuning\" x=\"162\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"178.0\" y=\"63\" text-anchor=\"middle\">B</text><rect class=\"kotak\" x=\"198\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"214.0\" y=\"63\" text-anchor=\"middle\">_</text><rect class=\"kotak\" x=\"234\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"250.0\" y=\"63\" text-anchor=\"middle\">_</text><rect class=\"kotak\" x=\"270\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"286.0\" y=\"63\" text-anchor=\"middle\">_</text><rect class=\"isi-kuning\" x=\"306\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"322.0\" y=\"63\" text-anchor=\"middle\">A</text><rect class=\"isi-kuning\" x=\"342\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"358.0\" y=\"63\" text-anchor=\"middle\">D</text><rect class=\"isi-kuning\" x=\"378\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"394.0\" y=\"63\" text-anchor=\"middle\">A</text><rect class=\"kotak\" x=\"414\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"430.0\" y=\"63\" text-anchor=\"middle\">_</text><rect class=\"isi-kuning\" x=\"450\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"466.0\" y=\"63\" text-anchor=\"middle\">D</text><rect class=\"isi-kuning\" x=\"486\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"502.0\" y=\"63\" text-anchor=\"middle\">I</text><rect class=\"kotak\" x=\"522\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"538.0\" y=\"63\" text-anchor=\"middle\">_</text><rect class=\"kotak\" x=\"558\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"574.0\" y=\"63\" text-anchor=\"middle\">_</text><rect class=\"kotak\" x=\"594\" y=\"40\" width=\"32\" height=\"34\" rx=\"4\"/><text class=\"teks-redup\" x=\"610.0\" y=\"63\" text-anchor=\"middle\">.</text><path class=\"garis\" d=\"M90,86 L90,94 L194,94 L194,86\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"142.0\" y=\"112\" text-anchor=\"middle\">kata 1</text><path class=\"garis\" d=\"M306,86 L306,94 L410,94 L410,86\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"358.0\" y=\"112\" text-anchor=\"middle\">kata 2</text><path class=\"garis\" d=\"M450,86 L450,94 L518,94 L518,86\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"484.0\" y=\"112\" text-anchor=\"middle\">kata 3</text><text class=\"teks-redup teks-kecil\" x=\"610\" y=\"30\" text-anchor=\"middle\">MARK</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"146\" text-anchor=\"middle\">kata = deret karakter bukan blank; blank di awal, tengah, akhir diabaikan</text></svg>",
+     "caption": "Kata diakuisisi mulai dari karakter pertama sesudah akhir kata sebelumnya, atau dari awal pita untuk kata pertama"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "KAMUS UMUM\n{ Mesin lain yang dipakai }\nuse MESINKAR\n{ Konstanta }\nconstant MARK: character = '.'\nconstant BLANK: character = ' '\nconstant NMAX: integer = 50   { jumlah maksimum karakter kata }\n{ Type }\ntype Word: < buffer: array [0..NMAX-1] of character,\n             length: integer >\n{ State mesin kata }\nendWord: boolean        { penanda akhir akuisisi kata }\ncurrentWord: Word       { kata yang sudah diakuisisi }",
+     "caption": "Kamus umum mesin kata"
+    }
+   ]
+  },
+  {
+   "judul": "Empat primitif: ignoreBlanks, startWord, advWord, copyWord",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Primitif",
+      "I.S.",
+      "F.S. (ringkas)"
+     ],
+     "baris": [
+      [
+       "ignoreBlanks",
+       "cc sembarang",
+       "cc ≠ BLANK atau cc = MARK"
+      ],
+      [
+       "startWord",
+       "cc sembarang",
+       "endWord = true; atau currentWord = kata pertama"
+      ],
+      [
+       "advWord",
+       "cc = BLANK atau cc = MARK",
+       "endWord = true; atau currentWord = kata berikutnya"
+      ],
+      [
+       "copyWord",
+       "cc = karakter pertama kata",
+       "currentWord = kata itu; cc = BLANK atau cc = MARK"
+      ]
+     ],
+     "caption": "Program pemakai cukup memakai startWord, advWord, endWord, dan currentWord"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure ignoreBlanks\n{ I.S.: cc sembarang; F.S.: cc ≠ BLANK atau cc = MARK }\nALGORITMA\n  while (cc = BLANK) do\n    adv\n  { cc ≠ BLANK }\n\nprocedure startWord\n{ I.S.: cc sembarang\n  F.S.: endWord = true, dan cc = MARK;\n        atau endWord = false, currentWord kata yang sudah diakuisisi,\n        cc karakter pertama sesudah karakter terakhir kata }\nALGORITMA\n  start\n  ignoreBlanks\n  if (cc = MARK) then\n    endWord ← true\n  else\n    endWord ← false\n    copyWord\n\nprocedure advWord\n{ I.S.: cc = BLANK atau cc = MARK (sesudah kata terakhir yang diakuisisi)\n  F.S.: endWord = true, dan cc = MARK; atau currentWord kata berikutnya }\nALGORITMA\n  ignoreBlanks\n  if (cc = MARK) then\n    endWord ← true\n  else\n    copyWord",
+     "caption": "startWord = start + advWord dengan endWord diinisialisasi"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure copyWord\n{ I.S.: cc adalah karakter pertama dari kata\n  F.S.: currentWord berisi kata yang sudah diakuisisi; jika kata\n        lebih panjang dari NMAX, currentWord berisi NMAX karakter\n        pertamanya dan sisa kata dilewati;\n        cc = BLANK atau cc = MARK, karakter sesudah kata }\nKAMUS LOKAL\n  i: integer\nALGORITMA\n  i ← 0\n  repeat\n    if (i < NMAX) then\n      currentWord.buffer[i] ← cc\n      i ← i + 1\n    adv\n  until (cc = MARK) or (cc = BLANK)\n  currentWord.length ← i",
+     "caption": "Kata yang terlalu panjang tetap dibaca sampai habis, tetapi hanya NMAX karakter pertama yang disimpan"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Kenapa copyWord memakai repeat-until? Karena I.S.-nya menjamin cc adalah karakter pertama sebuah kata, jadi minimal satu karakter pasti disalin. Kenapa `adv` di luar `if (i < NMAX)`? Supaya sisa kata yang kepanjangan tetap dilewati; kalau adv ikut di dalam if, mesin akan berhenti maju dan loop tidak pernah selesai."
+    },
+    {
+     "t": "contoh",
+     "judul": "Menelusuri mesin kata pada pita \"__IF__A.\"",
+     "soal": "Program: `startWord; while not endWord do { output(currentWord.length); advWord }`. Isi cc, endWord, dan currentWord sesudah startWord, advWord ke-1, dan advWord ke-2, lalu tuliskan keluarannya (garis bawah = blank).",
+     "langkah": [
+      {
+       "judul": "Sesudah startWord",
+       "x": "start membaca '_', ignoreBlanks maju ke 'I', copyWord menyalin I dan F lalu berhenti di blank. cc = blank, endWord = false, currentWord = \"IF\". Keluaran: 2."
+      },
+      {
+       "judul": "advWord ke-1",
+       "x": "ignoreBlanks melewati dua blank sampai 'A', copyWord menyalin A lalu berhenti di '.'. cc = '.', endWord = false, currentWord = \"A\". Keluaran: 1."
+      },
+      {
+       "judul": "advWord ke-2",
+       "x": "ignoreBlanks tidak bergerak karena cc = MARK; endWord ← true. currentWord tidak berubah (\"A\"), loop berhenti."
+      }
+     ],
+     "jawaban": "Keluaran 2 lalu 1"
+    }
+   ]
+  },
+  {
+   "judul": "Program pemakai cukup memakai startWord, advWord, endWord, dan currentWord",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Skemanya sama dengan skema pemrosesan dengan MARK di [[bab-10]], hanya satuannya kata: `startWord` sebagai first element, `while not endWord`, proses currentWord, lalu `advWord`."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "Program averageWordLength\nKAMUS\n  use MESINKATA\n  nbWord: integer        { banyaknya kata dalam pita }\n  totalLength: integer   { akumulasi panjang kata }\nALGORITMA\n  totalLength ← 0\n  nbWord ← 0\n  startWord\n  while not endWord do\n    totalLength ← totalLength + currentWord.length\n    nbWord ← nbWord + 1\n    advWord\n  { endWord = true: semua karakter sudah diakuisisi }\n  if (nbWord ≠ 0) then\n    output(totalLength/nbWord)\n  else\n    output(\"Pita tidak mengandung kata\")",
+     "caption": "Panjang rata-rata tidak terdefinisi bila pita kosong atau hanya berisi blank"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "Program countWhile\nKAMUS\n  use MESINKATA\n  whileWord: Word\n  nWhile: integer\n  function isWordEqual(w1, w2: Word) → boolean\nALGORITMA\n  whileWord.buffer[0] ← 'W'; whileWord.buffer[1] ← 'H'\n  whileWord.buffer[2] ← 'I'; whileWord.buffer[3] ← 'L'\n  whileWord.buffer[4] ← 'E'\n  whileWord.length ← 5\n  nWhile ← 0\n  startWord\n  while not endWord do\n    if isWordEqual(whileWord, currentWord) then\n      nWhile ← nWhile + 1\n    advWord\n  output(nWhile)",
+     "caption": "Menghitung kemunculan kata WHILE"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function isWordEqual(w1, w2: Word) → boolean\nKAMUS LOKAL\n  i: integer\nALGORITMA\n  if (w1.length ≠ w2.length) then\n    → false\n  else if (w1.length = 0) then        { dua kata kosong }\n    → true\n  else                                { w1.length = w2.length > 0 }\n    i ← 0\n    while (i < w1.length-1) and (w1.buffer[i] = w2.buffer[i]) do\n      i ← i + 1\n    → w1.buffer[i] = w2.buffer[i]",
+     "caption": "Skema search tanpa boolean: berhenti di karakter terakhir atau di karakter pertama yang berbeda"
+    },
+    {
+     "t": "contoh",
+     "judul": "Banyaknya kemunculan kata ketiga",
+     "soal": "Pita \"A B A C A.\". Hitung kemunculan kata ketiga di seluruh pita; jika kurang dari tiga kata, tulis \"Tidak ada kata ketiga\". Bagaimana caranya dengan satu kali membaca pita?",
+     "langkah": [
+      {
+       "judul": "Masalahnya",
+       "x": "Kata ketiga baru diketahui sesudah dua kata terbaca, padahal dua kata pertama juga bisa sama dengannya. Pita tidak bisa diulang."
+      },
+      {
+       "judul": "Simpan dua kata pertama",
+       "x": "Simpan kata ke-1 dan ke-2 di variabel w1, w2. Saat kata ke-3 terbaca, simpan sebagai w3 dan set hitungan = 1, ditambah 1 bila isWordEqual(w1, w3), ditambah 1 bila isWordEqual(w2, w3)."
+      },
+      {
+       "judul": "Lanjutkan",
+       "x": "Untuk setiap kata sesudahnya, tambah hitungan bila sama dengan w3. Pakai penghitung kata nbWord untuk tahu sedang di kata ke berapa."
+      },
+      {
+       "judul": "Hasil",
+       "x": "Kata ketiga A; w1 = A cocok, w2 = B tidak, lalu kata ke-5 A cocok. Total 3."
+      }
+     ],
+     "jawaban": "Kata ketiga A, muncul 3 kali"
+    }
+   ]
+  },
+  {
+   "judul": "Di bahasa C, mesin kata hanya meng-include mesinkar.h",
+   "blok": [
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "#ifndef __MESINKATA_H__\n#define __MESINKATA_H__\n#include \"mesinkar.h\"\n#define NMAX 50\n#define BLANK ' '\ntypedef struct {\n    char buffer[NMAX];\n    int length;\n} Word;\n/* State Mesin Kata */\nextern boolean endWord;\nextern Word currentWord;\n\nvoid ignoreBlanks();\nvoid startWord();\nvoid advWord();\nvoid copyWord();\n#endif",
+     "caption": "mesinkata.h; setiap prototipe di slide disertai I.S./F.S. yang sama dengan versi notasi"
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "#include \"mesinkata.h\"\nboolean endWord;\nWord currentWord;\n\nvoid ignoreBlanks() {\n    while (cc == BLANK) { adv(); }\n}\nvoid startWord() {\n    start();\n    ignoreBlanks();\n    if (cc == MARK) { endWord = true; }\n    else { endWord = false; copyWord(); }\n}\nvoid advWord() {\n    ignoreBlanks();\n    if (cc == MARK) { endWord = true; }\n    else { copyWord(); }\n}\nvoid copyWord() {\n    int i = 0;\n    while ((cc != MARK) && (cc != BLANK)) {\n        if (i < NMAX) { currentWord.buffer[i] = cc; i++; }\n        adv();\n    }\n    currentWord.length = i;\n}",
+     "caption": "mesinkata.c: realisasi C memakai while; karena I.S. menjamin cc bukan blank/MARK, hasilnya sama dengan repeat-until"
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "/* mainkata.c */\n#include <stdio.h>\n#include \"mesinkata.h\"\nint main() {\n    startWord();\n    while (!endWord) {\n        for (int i = 0; i < currentWord.length; i++) {\n            printf(\"%c\", currentWord.buffer[i]);\n        }\n        printf(\"\\n\");\n        advWord();\n    }\n    return 0;\n}\n\n/* kompilasi */\n$ cc -c mesinkar.c\n$ cc -c mesinkata.c\n$ cc -c mainkata.c\n$ cc -o mainkata mesinkar.o mesinkata.o mainkata.o\n/* atau sekaligus */\n$ cc -o mainkata mesinkar.c mesinkata.c mainkata.c",
+     "caption": "Program pemakai mencetak setiap kata satu baris"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 300\"><title>Mesin di atas mesin: mesin kata hanya mengenal kontrak mesin karakter</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"240\" y=\"14\" width=\"240\" height=\"46\" rx=\"10\"/><text class=\"teks tebal\" x=\"360.0\" y=\"34.0\" text-anchor=\"middle\">mainkata.c</text><text class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"52.0\" text-anchor=\"middle\">program pemakai</text><rect class=\"kotak\" x=\"220\" y=\"88\" width=\"280\" height=\"50\" rx=\"10\"/><text class=\"teks tebal\" x=\"360.0\" y=\"110.0\" text-anchor=\"middle\">mesinkata.h + mesinkata.c</text><text class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"128.0\" text-anchor=\"middle\">pemakai mesin karakter</text><rect class=\"isi-kuning\" x=\"240\" y=\"166\" width=\"240\" height=\"46\" rx=\"10\"/><text class=\"teks tebal\" x=\"360.0\" y=\"186.0\" text-anchor=\"middle\">mesinkar.h</text><text class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"204.0\" text-anchor=\"middle\">kontrak</text><rect class=\"kotak\" x=\"110\" y=\"244\" width=\"200\" height=\"46\" rx=\"10\"/><text class=\"teks tebal\" x=\"210.0\" y=\"264.0\" text-anchor=\"middle\">mesinkar.c</text><text class=\"teks-redup teks-kecil\" x=\"210.0\" y=\"282.0\" text-anchor=\"middle\">dari berkas</text><rect class=\"kotak\" x=\"410\" y=\"244\" width=\"200\" height=\"46\" rx=\"10\"/><text class=\"teks tebal\" x=\"510.0\" y=\"264.0\" text-anchor=\"middle\">mesinkar_str.c</text><text class=\"teks-redup teks-kecil\" x=\"510.0\" y=\"282.0\" text-anchor=\"middle\">dari string</text><line class=\"garis\" x1=\"360\" y1=\"60\" x2=\"360\" y2=\"86\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"360\" y1=\"138\" x2=\"360\" y2=\"164\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"210\" y1=\"242\" x2=\"300\" y2=\"214\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"510\" y1=\"242\" x2=\"420\" y2=\"214\" marker-end=\"url(#pn)\"/></svg>",
+     "caption": "Mengganti mesinkar.c dengan mesinkar_str.c cukup di perintah kompilasi; mesin kata dan program pemakai tidak berubah"
+    },
+    {
+     "t": "inti",
+     "x": "Pemakai mesin karakter kini adalah mesin kata itu sendiri; selama kontrak mesinkar.h dipenuhi, lapisan di atasnya tidak peduli realisasinya."
+    }
+   ]
+  },
+  {
+   "judul": "Kontrak menjadi daftar uji, dan kasus batas memilih cabang realisasi",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Bagaimana memeriksa sebuah realisasi? Bacalah kontraknya: setiap bagian F.S. adalah satu hal yang harus diperiksa. Kasus yang melanggar I.S. bukan tanggung jawab pemasok, jadi tidak perlu diuji."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Primitif",
+      "I.S. (pemanggil)",
+      "F.S. (pemasok)",
+      "Yang diperiksa"
+     ],
+     "baris": [
+      [
+       "startWord",
+       "sembarang",
+       "endWord = true; atau currentWord = kata pertama",
+       "pita tanpa kata; kata pertama"
+      ],
+      [
+       "advWord",
+       "cc = BLANK atau cc = MARK",
+       "endWord = true; atau currentWord = kata berikutnya",
+       "kata berikutnya; kata terakhir; sesudahnya"
+      ],
+      [
+       "isWordEqual",
+       "w1, w2 terdefinisi",
+       "true jika w1 = w2",
+       "panjang beda; isi beda; sama"
+      ]
+     ],
+     "caption": "Kontrak sebagai daftar uji"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Pita (_ = blank)",
+      "Mengapa dipilih",
+      "Hasil yang diharapkan"
+     ],
+     "baris": [
+      [
+       ".",
+       "pita kosong",
+       "tidak ada kata"
+      ],
+      [
+       "____.",
+       "hanya blank",
+       "tidak ada kata"
+      ],
+      [
+       "A.",
+       "satu kata, satu karakter",
+       "satu kata: A"
+      ],
+      [
+       "__ITB___ADA_DI__.",
+       "blank di awal, tengah, dan akhir",
+       "ITB, ADA, DI"
+      ],
+      [
+       "satu kata NMAX karakter",
+       "panjang maksimum",
+       "satu kata, length = NMAX"
+      ],
+      [
+       "satu kata NMAX + 1 karakter",
+       "melewati batas",
+       "satu kata, length = NMAX"
+      ]
+     ],
+     "caption": "Kasus batas mesin kata; untuk isWordEqual tambahkan dua kata kosong"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kasus batas",
+      "Bagian realisasi yang menanganinya"
+     ],
+     "baris": [
+      [
+       "pita kosong; hanya blank",
+       "startWord: if (cc = MARK) then endWord ← true"
+      ],
+      [
+       "kata NMAX + 1 karakter",
+       "copyWord: if (i < NMAX) then …"
+      ],
+      [
+       "dua kata kosong",
+       "isWordEqual: kasus w1.length = 0 → true"
+      ],
+      [
+       "blank sesudah kata terakhir",
+       "advWord: ignoreBlanks sebelum memeriksa MARK"
+      ]
+     ],
+     "caption": "Kasus yang sama muncul sebagai cabang analisis kasus pada realisasi"
+    },
+    {
+     "t": "contoh",
+     "judul": "Kasus uji untuk Hitung-LE",
+     "soal": "Program Hitung-LE dari bab 10 menghitung pasangan 'L' yang langsung diikuti 'E'. Tuliskan minimal lima kasus uji, termasuk kasus batas.",
+     "langkah": [
+      {
+       "judul": "Batas pita",
+       "x": "\".\" (pita kosong) → 0; \"____.\" (hanya blank) → 0."
+      },
+      {
+       "judul": "Batas pola",
+       "x": "\"LE.\" (pasangan tepat di awal dan akhir) → 1; \"L.\" (L di akhir pita, tidak ada karakter sesudahnya) → 0."
+      },
+      {
+       "judul": "Urutan dan jarak",
+       "x": "\"EL.\" (urutan terbalik) → 0; \"L E.\" (dipisah blank) → 0."
+      },
+      {
+       "judul": "Berulang dan tumpang tindih",
+       "x": "\"LLE.\" (L ganda) → 1; \"LELE.\" (dua pasangan berurutan) → 2."
+      }
+     ],
+     "jawaban": "Minimal: pita kosong, hanya blank, LE, L di akhir, EL, LELE"
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Kata = deret karakter bukan blank; type Word < buffer[0..NMAX−1], length >; state endWord dan currentWord",
+  "Primitif: ignoreBlanks, startWord, advWord, copyWord; pemakai cukup startWord, advWord, endWord, currentWord",
+  "copyWord tetap maju sampai akhir kata walau buffer penuh; hanya NMAX karakter pertama disimpan",
+  "Mesin kata hanya meng-include mesinkar.h, sehingga realisasi mesin karakter bisa diganti",
+  "Setiap bagian F.S. adalah hal yang diperiksa; kasus batas (pita kosong, hanya blank, NMAX + 1) memilih cabang realisasi"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Mesin kata",
+   "belakang": "Mesin abstrak pemroses kata yang dibangun di atas kontrak mesin karakter."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Kata (mesin kata)",
+   "belakang": "Deret karakter berurutan pada pita yang semuanya bukan blank."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "State mesin kata",
+   "belakang": "endWord (tidak ada lagi kata) dan currentWord (kata terakhir yang diakuisisi)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "I.S. advWord",
+   "belakang": "cc = BLANK atau cc = MARK, yaitu karakter sesudah kata terakhir yang diakuisisi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Isi startWord",
+   "belakang": "start; ignoreBlanks; jika cc = MARK endWord ← true, selain itu endWord ← false dan copyWord."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kata lebih panjang dari NMAX",
+   "belakang": "Tetap dibaca sampai habis; currentWord hanya menyimpan NMAX karakter pertama, length = NMAX."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kasus khusus isWordEqual",
+   "belakang": "Panjang beda → false; dua kata kosong → true; selain itu bandingkan karakter."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Skema program pemakai mesin kata",
+   "belakang": "startWord; while not endWord do { proses currentWord; advWord }."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kontrak sebagai daftar uji",
+   "belakang": "Setiap bagian F.S. jadi satu hal yang diperiksa; pelanggaran I.S. bukan tanggung jawab pemasok."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kasus batas mesin kata",
+   "belakang": "Pita kosong, hanya blank, satu kata satu karakter, blank di awal/tengah/akhir, NMAX, NMAX + 1."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b14-1",
+   "level": 1,
+   "tipe": "isian",
+   "soal": "Program averageWordLength dijalankan pada pita \"__ITB___ADA_DI__.\" (garis bawah = blank). Berapa nbWord, totalLength, dan keluarannya?",
+   "jawaban": "nbWord = 3, totalLength = 8, keluaran 8/3 ≈ 2,67",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Kata-katanya ITB (3), ADA (3), DI (2). Blank berapa pun jumlahnya hanya pemisah. 8 / 3 ≈ 2,67."
+    }
+   ]
+  },
+  {
+   "id": "b14-2",
+   "level": 2,
+   "tipe": "uraian",
+   "soal": "Seseorang memindahkan `adv` di copyWord ke dalam blok `if (i < NMAX) then`. Kasus uji mana yang akan menangkap kesalahan ini, dan apa gejalanya?",
+   "jawaban": "Kata dengan NMAX + 1 karakter; loop tidak pernah berhenti",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Untuk kata sepanjang paling banyak NMAX, perilakunya tetap benar, jadi kasus biasa tidak menangkapnya. Begitu i mencapai NMAX, adv tidak lagi dipanggil, cc tidak berubah dan bukan blank/MARK, sehingga repeat-until tidak pernah selesai. Kasus batas NMAX + 1 dari tabel uji tepat untuk ini."
+    }
+   ]
+  },
+  {
+   "id": "b14-3",
+   "level": 2,
+   "tipe": "kode",
+   "soal": "Tulis program yang menuliskan panjang kata terpanjang pada pita, atau 0 bila pita tidak mengandung kata.",
+   "jawaban": "Skema startWord–while not endWord–advWord dengan maks diawali 0",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "Program longestWord\nKAMUS\n  use MESINKATA\n  maks: integer\nALGORITMA\n  maks ← 0\n  startWord\n  while not endWord do\n    if (currentWord.length > maks) then\n      maks ← currentWord.length\n    advWord\n  output(maks)"
+    },
+    {
+     "t": "p",
+     "x": "Nilai awal 0 aman karena setiap kata minimal satu karakter, dan sekaligus menjadi jawaban untuk pita tanpa kata. Ingat bahwa kata lebih panjang dari NMAX tercatat dengan length = NMAX."
+    }
+   ]
+  }
+ ]
+}

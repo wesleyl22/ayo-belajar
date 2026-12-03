@@ -1,0 +1,676 @@
+{
+ "id": "bab-13",
+ "nomor": 13,
+ "judul": "List rekursif prosedural",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-09",
+  "bab-11"
+ ],
+ "sumber": "Slide 2026 11x01 List Rekursif (40 slide) dan 11x02 List Rekursif Bagian 2 (25 slide); pelengkap: slide 2025 11_1 dan 11_2",
+ "satuKalimat": "Pada representasi implisit, sisa list (l↑.next) bertype List, sehingga setiap operasi list bisa ditulis dengan pola fungsional yang sudah kamu kenal: basis list kosong, rekurens atas l↑.next; yang perlu dijaga hanya siapa memiliki node mana.",
+ "jembatan": "[[bab-11]] memproses list dengan loop (p ← p↑.next). Bab ini memprosesnya dengan rekursi, memakai tiga bentuk rekursi dari [[bab-09]] (fungsi, prosedur dengan variabel lokal, prosedur dengan akumulator). Ini juga **soal UAS nomor satu**: realisasi rekursif atas list berkait (mencari, memecah, menggabungkan). Pohon di [[bab-15]] memakai pola yang sama dengan dua sisa: kiri dan kanan.",
+ "bagian": [
+  {
+   "judul": "Representasi implisit membuat sisa list bertype List",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Ingat definisi list dari paruh fungsional: **list kosong adalah list**, dan **list tidak kosong adalah sebuah elemen yang diikuti list**. Supaya rekursi berjalan mulus, struktur datanya harus mengikuti definisi itu: \"sisa list\" harus bertype sama dengan list."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 176\"><title>Pada representasi implisit, sisa list bertype sama dengan list-nya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"170\" y=\"24\" text-anchor=\"middle\">implisit: type List: Address</text><text class=\"teks tebal\" x=\"40\" y=\"54\" text-anchor=\"middle\">l</text><line class=\"garis\" x1=\"40\" y1=\"60\" x2=\"40\" y2=\"76\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"10\" y=\"78\" width=\"64\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"50\" y1=\"78\" x2=\"50\" y2=\"114\"/><text class=\"teks tebal\" x=\"30.0\" y=\"101.0\" text-anchor=\"middle\">7</text><circle class=\"panah\" cx=\"62\" cy=\"96.0\" r=\"3\"/><line class=\"garis\" x1=\"62\" y1=\"96.0\" x2=\"102\" y2=\"96.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"104\" y=\"78\" width=\"64\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"144\" y1=\"78\" x2=\"144\" y2=\"114\"/><text class=\"teks tebal\" x=\"124.0\" y=\"101.0\" text-anchor=\"middle\">5</text><circle class=\"panah\" cx=\"156\" cy=\"96.0\" r=\"3\"/><line class=\"garis\" x1=\"156\" y1=\"96.0\" x2=\"196\" y2=\"96.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"198\" y=\"78\" width=\"64\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"238\" y1=\"78\" x2=\"238\" y2=\"114\"/><text class=\"teks tebal\" x=\"218.0\" y=\"101.0\" text-anchor=\"middle\">12</text><circle class=\"panah\" cx=\"250\" cy=\"96.0\" r=\"3\"/><line class=\"garis\" x1=\"250\" y1=\"96.0\" x2=\"288\" y2=\"96.0\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"308\" y=\"101.0\" text-anchor=\"middle\">NIL</text><text class=\"teks-redup teks-kecil\" x=\"170\" y=\"140\" text-anchor=\"middle\">l sendiri sudah alamat node pertama</text><text class=\"teks-kuning teks-kecil\" x=\"170\" y=\"158\" text-anchor=\"middle\">l↑.next juga sebuah List</text><text class=\"teks tebal\" x=\"540\" y=\"24\" text-anchor=\"middle\">eksplisit: type List: &lt; first: Address &gt;</text><rect class=\"isi-kuning\" x=\"390\" y=\"70\" width=\"70\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"425\" y=\"95\" text-anchor=\"middle\">first</text><text class=\"teks tebal\" x=\"425\" y=\"62\" text-anchor=\"middle\">l</text><line class=\"garis\" x1=\"460\" y1=\"90\" x2=\"478\" y2=\"90\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"480\" y=\"72\" width=\"56\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"512\" y1=\"72\" x2=\"512\" y2=\"108\"/><text class=\"teks tebal\" x=\"496.0\" y=\"95.0\" text-anchor=\"middle\">7</text><circle class=\"panah\" cx=\"524\" cy=\"90.0\" r=\"3\"/><line class=\"garis\" x1=\"524\" y1=\"90.0\" x2=\"552\" y2=\"90.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"554\" y=\"72\" width=\"56\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"586\" y1=\"72\" x2=\"586\" y2=\"108\"/><text class=\"teks tebal\" x=\"570.0\" y=\"95.0\" text-anchor=\"middle\">5</text><circle class=\"panah\" cx=\"598\" cy=\"90.0\" r=\"3\"/><line class=\"garis\" x1=\"598\" y1=\"90.0\" x2=\"626\" y2=\"90.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"628\" y=\"72\" width=\"56\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"660\" y1=\"72\" x2=\"660\" y2=\"108\"/><text class=\"teks tebal\" x=\"644.0\" y=\"95.0\" text-anchor=\"middle\">12</text><circle class=\"panah\" cx=\"672\" cy=\"90.0\" r=\"3\"/><line class=\"garis\" x1=\"672\" y1=\"90.0\" x2=\"710\" y2=\"90.0\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"730\" y=\"95.0\" text-anchor=\"middle\">NIL</text><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"140\" text-anchor=\"middle\">akses elemen pertama: l.first</text><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"158\" text-anchor=\"middle\">l.first↑.next bertype Address, bukan List</text></svg>",
+     "caption": "Representasi implisit cocok untuk rekursi; representasi eksplisit menyimpan first di dalam sebuah record"
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Representasi implisit",
+       "arti": "Menunjuk sebuah list sama dengan menunjuk elemen pertamanya: type List: Address."
+      },
+      {
+       "term": "Representasi eksplisit",
+       "arti": "Elemen pertama disimpan sebagai komponen sebuah record: type List: < first: Address >."
+      },
+      {
+       "term": "Berbagi simpul",
+       "en": "sharing",
+       "arti": "Dua list memakai node yang sama di memori, sehingga perubahan pada satu terlihat dari yang lain."
+      },
+      {
+       "term": "Menyalin vs memindahkan",
+       "arti": "Menyalin membuat node baru untuk setiap elemen; memindahkan memakai ulang node lama dan mengosongkan list asal."
+      }
+     ]
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Implisit",
+      "poin": [
+       "`type List: Address`; menunjuk list = menunjuk elemen pertamanya",
+       "first = l, sisa list = l↑.next bertype List",
+       "Rekursi langsung: displayList(l↑.next)"
+      ]
+     },
+     "kanan": {
+      "judul": "Eksplisit",
+      "poin": [
+       "`type List: < first: Address >`; akses elemen pertama l.first",
+       "Berguna misalnya untuk Queue: `type Queue: < head: Address, tail: Address >`",
+       "Rekursi atas list tidak bisa ditulis langsung"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Tiga percobaan menulis displayList rekursif untuk representasi eksplisit, semuanya gagal: (1) `l↑.info` salah karena l bukan pointer, l tidak punya info dan next; (2) `displayList(l.first↑.next)` salah karena l.first↑.next bertype Address, sedangkan displayList menerima List; (3) mengganti parameter menjadi `p: Address` membuat `isEmpty(p)` salah type karena isEmpty menerima List. Karena itu bab ini memakai representasi implisit."
+    }
+   ]
+  },
+  {
+   "judul": "Primitif fungsional punya padanan langsung di simpul berkait",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Notasi fungsional",
+      "Realisasi berkait (implisit)"
+     ],
+     "baris": [
+      [
+       "makeNil",
+       "NIL"
+      ],
+      [
+       "isEmpty(l)",
+       "l = NIL"
+      ],
+      [
+       "isOneElement(l)",
+       "l ≠ NIL and then l↑.next = NIL"
+      ],
+      [
+       "head(l)",
+       "l↑.info"
+      ],
+      [
+       "tail(l)",
+       "l↑.next, bertype List"
+      ],
+      [
+       "makeCons(e, l)",
+       "p ← newNode(e); p↑.next ← l; → p"
+      ]
+     ],
+     "caption": "Definisi rekursif adalah model ADT List; representasi implisit adalah realisasi yang strukturnya mengikutinya"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Struktur data: `type List: [ ] atau [ e ○ List ]`.",
+      "**Selektor**: head, tail. **Konstruktor**: makeCons, satu-satunya. **Predikat**: isEmpty, isOneElement. Primitif lain (addLast, copy, concat) diturunkan dari itu.",
+      "Nama dari bahan lama: FirstElmt menjadi head, Kons○ menjadi makeCons. Kons● bukan lagi konstruktor; ia diturunkan sebagai addLast.",
+      "**Basis-0**: list kosong. **Basis-1**: list satu elemen, dipakai bila fungsi tidak terdefinisi untuk list kosong (misalnya elemen terakhir).",
+      "Mulai bagian ini memori dianggap selalu cukup: newNode tidak pernah mengirim NIL, sehingga klausa \"jika alokasi gagal\" dihapus."
+     ]
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function isEmpty(l: List) → boolean\n  → (l = NIL)\n\nfunction head(l: List) → ElType\n{ elemen pertama list l yang tidak kosong }\n  → l↑.info\n\nfunction tail(l: List) → List\n{ l tanpa elemen pertamanya; l tidak kosong, hasilnya mungkin kosong }\n  → l↑.next\n\nprocedure displayList(input l: List)\n{ I.S. l terdefinisi; F.S. setiap elemen list diprint }\nALGORITMA\n  if (isEmpty(l)) then     { Basis 0 }\n    { tidak melakukan apa-apa }\n  else                     { Rekurens }\n    output(l↑.info)\n    displayList(l↑.next)",
+     "caption": "Primitif dasar dan studi kasus pertama"
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "#define NIL NULL\ntypedef int ElType;\ntypedef struct node* Address;\ntypedef struct node {\n    ElType info;\n    Address next;\n} Node;\ntypedef Address List;        /* l->next bertipe List */\n\nboolean isEmpty(List l) { return (l == NULL); }\n\nvoid displayList(List l) {\n    if (isEmpty(l)) {\n        /* Basis 0: tidak melakukan apa-apa */\n    } else {\n        printf(\"%d\\n\", l->info);\n        displayList(l->next);\n    }\n}",
+     "caption": "Padanan C"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Pemanggilan ke-",
+      "l menunjuk",
+      "Aksi"
+     ],
+     "baris": [
+      [
+       "1",
+       "node 7",
+       "output(7), lalu displayList(l↑.next)"
+      ],
+      [
+       "2",
+       "node 5",
+       "output(5), lalu displayList(l↑.next)"
+      ],
+      [
+       "3",
+       "node 12",
+       "output(12), lalu displayList(l↑.next)"
+      ],
+      [
+       "4",
+       "NIL",
+       "Basis 0: tidak melakukan apa-apa"
+      ]
+     ],
+     "caption": "Jejak displayList pada ⟨7, 5, 12⟩"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Kalau `output(l↑.info)` dan `displayList(l↑.next)` ditukar, setiap frame mencetak elemennya **sesudah** seluruh sisa list selesai dicetak. Hasilnya terbalik: 12, 5, 7. Urutan aksi terhadap call rekursif menentukan apakah pekerjaan dilakukan saat menumpuk atau saat menyusut."
+    }
+   ]
+  },
+  {
+   "judul": "Satu rekurens bisa ditulis sebagai fungsi, prosedur, atau prosedur dengan akumulator",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Panjang list",
+     "tex": "\\text{length}(l) = \\begin{cases} 0 & l = \\text{NIL}\\\\ 1 + \\text{length}(l\\uparrow.\\text{next}) & \\text{lainnya}\\end{cases}",
+     "simbol": [
+      [
+       "l",
+       "list (alamat elemen pertama)"
+      ],
+      [
+       "l↑.next",
+       "sisa list, juga bertype List"
+      ]
+     ],
+     "kapan": "Untuk ⟨7, 5, 12⟩: 1 + 1 + 1 + 0 = 3"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function length(l: List) → integer\n  if (isEmpty(l)) then → 0                 { Basis 0 }\n  else → 1 + length(l↑.next)               { Rekurens }\n\nprocedure length1(input l: List, output n: integer)\nKAMUS LOKAL\n  n1: integer\nALGORITMA\n  if (isEmpty(l)) then n ← 0\n  else\n    length1(l↑.next, n1)\n    n ← 1 + n1\n\nprocedure lengthAcc(input l: List, input acc: integer, output n: integer)\nALGORITMA\n  if (isEmpty(l)) then n ← acc            { Basis 0 }\n  else lengthAcc(l↑.next, acc+1, n)       { Next element, Proses }\n\nprocedure length2(input l: List, output n: integer)\nALGORITMA\n  lengthAcc(l, 0, n)",
+     "caption": "Tiga bentuk length; length2 membungkus lengthAcc dengan acc awal 0"
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "int length(List l) {\n    if (isEmpty(l)) return 0;\n    else return 1 + length(l->next);\n}\n\nvoid length1(List l, int *n) {\n    int n1;\n    if (isEmpty(l)) {\n        *n = 0;\n    } else {\n        length1(l->next, &n1);\n        *n = 1 + n1;\n    }\n}",
+     "caption": "Parameter output menjadi int *n; pemanggilan rekursif mengirim &n1"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Prosedur rekursif yang salah",
+     "x": "factorialSalah1 memanggil `factorialSalah1(n-1, f)` lalu selesai: basis mengisi f ← 1 dan tidak ada frame yang mengalikan, jadi hasilnya selalu 1. factorialSalah2 menampung hasil ke ftemp tetapi menulis `f ← ftemp` tanpa dikalikan n, hasilnya juga selalu 1. Pelajarannya: hasil pemanggilan rekursif harus **ditampung lalu diolah**."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function search(l: List, x: ElType) → boolean\n{ true jika x anggota list }\nALGORITMA\n  if (isEmpty(l)) then         { Basis 0 }\n    → false\n  else                         { Rekurens }\n    if (l↑.info = x) then\n      → true\n    else\n      → search(l↑.next, x)\n\n{ versi 2 }\n  if (isEmpty(l)) then → false\n  else → (l↑.info = x) or search(l↑.next, x)",
+     "caption": "search; versi 2 hanya benar bila or dievaluasi bersyarat"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Pada versi 2, `or` harus dievaluasi secara bersyarat: kalau `l↑.info = x` sudah true, search atas sisa list tidak perlu dipanggil. Di C, `||` memang bersyarat (short-circuit)."
+    }
+   ]
+  },
+  {
+   "judul": "Prosedur yang mengubah list menerima l sebagai input/output",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Menghapus semua elemen bernilai x mengubah struktur list, bahkan bisa mengubah l sendiri (bila elemen pertama dihapus). Kuncinya: l↑.next dikirim ke pemanggilan rekursif sebagai **parameter input/output**, jadi penugasan `l ← l↑.next` di frame dalam sebenarnya menimpa kotak next milik node di frame luar."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure deleteX(input/output l: List, input x: ElType)\n{ I.S. l dan x terdefinisi }\n{ F.S. semua elemen l yang bernilai x dihapus dari l }\nKAMUS LOKAL\n  p: Address\nALGORITMA\n  if (isEmpty(l)) then         { Basis 0 }\n    { do nothing }\n  else                         { Rekurens }\n    deleteX(l↑.next, x)\n    if (l↑.info = x) then\n      p ← l\n      l ← l↑.next\n      dealokasi(p)",
+     "caption": "Rekurens atas sisa list dulu, baru elemen pertama diperiksa"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 240\"><title>Karena l↑.next dikirim sebagai input/output, l ← l↑.next di frame dalam langsung menyambung ulang list</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"24\" text-anchor=\"start\">deleteX(l, 5) pada ⟨5, 3, 5, 7⟩: setiap frame menerima kotak next milik frame sebelumnya</text><rect class=\"isi-kuning\" x=\"20\" y=\"60\" width=\"50\" height=\"36\" rx=\"6\"/><text class=\"teks tebal\" x=\"45\" y=\"84\" text-anchor=\"middle\">l</text><line class=\"garis\" x1=\"70\" y1=\"78\" x2=\"98\" y2=\"78\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"100\" y=\"60\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"152\" y1=\"60\" x2=\"152\" y2=\"96\"/><text class=\"teks tebal\" x=\"126.0\" y=\"83.0\" text-anchor=\"middle\">5</text><circle class=\"panah\" cx=\"164\" cy=\"78.0\" r=\"3\"/><line class=\"garis\" x1=\"164\" y1=\"78.0\" x2=\"210\" y2=\"78.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"212\" y=\"60\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"264\" y1=\"60\" x2=\"264\" y2=\"96\"/><text class=\"teks tebal\" x=\"238.0\" y=\"83.0\" text-anchor=\"middle\">3</text><circle class=\"panah\" cx=\"276\" cy=\"78.0\" r=\"3\"/><line class=\"garis\" x1=\"276\" y1=\"78.0\" x2=\"322\" y2=\"78.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"324\" y=\"60\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"376\" y1=\"60\" x2=\"376\" y2=\"96\"/><text class=\"teks tebal\" x=\"350.0\" y=\"83.0\" text-anchor=\"middle\">5</text><circle class=\"panah\" cx=\"388\" cy=\"78.0\" r=\"3\"/><line class=\"garis\" x1=\"388\" y1=\"78.0\" x2=\"434\" y2=\"78.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"436\" y=\"60\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"488\" y1=\"60\" x2=\"488\" y2=\"96\"/><text class=\"teks tebal\" x=\"462.0\" y=\"83.0\" text-anchor=\"middle\">7</text><circle class=\"panah\" cx=\"500\" cy=\"78.0\" r=\"3\"/><line class=\"garis\" x1=\"500\" y1=\"78.0\" x2=\"538\" y2=\"78.0\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"558\" y=\"83.0\" text-anchor=\"middle\">NIL</text><text class=\"teks-redup teks-kecil\" x=\"45\" y=\"124\" text-anchor=\"middle\">frame 1: l</text><text class=\"teks-redup teks-kecil\" x=\"164\" y=\"124\" text-anchor=\"middle\">frame 2: l↑.next</text><text class=\"teks-redup teks-kecil\" x=\"276\" y=\"124\" text-anchor=\"middle\">frame 3</text><text class=\"teks-redup teks-kecil\" x=\"388\" y=\"124\" text-anchor=\"middle\">frame 4</text><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"166\" text-anchor=\"start\">sesudah: frame 3 menimpa next milik node 3; frame 1 menimpa l</text><rect class=\"isi-kuning\" x=\"20\" y=\"186\" width=\"50\" height=\"36\" rx=\"6\"/><text class=\"teks tebal\" x=\"45\" y=\"210\" text-anchor=\"middle\">l</text><line class=\"garis\" x1=\"70\" y1=\"204\" x2=\"98\" y2=\"204\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"100\" y=\"186\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"152\" y1=\"186\" x2=\"152\" y2=\"222\"/><text class=\"teks tebal\" x=\"126.0\" y=\"209.0\" text-anchor=\"middle\">3</text><circle class=\"panah\" cx=\"164\" cy=\"204.0\" r=\"3\"/><line class=\"garis\" x1=\"164\" y1=\"204.0\" x2=\"210\" y2=\"204.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"212\" y=\"186\" width=\"76\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"264\" y1=\"186\" x2=\"264\" y2=\"222\"/><text class=\"teks tebal\" x=\"238.0\" y=\"209.0\" text-anchor=\"middle\">7</text><circle class=\"panah\" cx=\"276\" cy=\"204.0\" r=\"3\"/><line class=\"garis\" x1=\"276\" y1=\"204.0\" x2=\"314\" y2=\"204.0\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"334\" y=\"209.0\" text-anchor=\"middle\">NIL</text><text class=\"teks-redup teks-kecil\" x=\"440\" y=\"210\" text-anchor=\"start\">dua node 5 didealokasi</text></svg>",
+     "caption": "Jejak deleteX(l, 5): ⟨5, 3, 5, 7⟩ menjadi ⟨3, 7⟩"
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "void deleteX(List *l, ElType x) {\n    Address p;\n    if (!isEmpty(*l)) {\n        deleteX(&((*l)->next), x);\n        if ((*l)->info == x) {\n            p = *l;\n            *l = (*l)->next;\n            dealokasi(p);\n        }\n    }   /* Basis 0: tidak ada aksi */\n}",
+     "caption": "input/output l menjadi List *l; &((*l)->next) adalah alamat komponen next"
+    },
+    {
+     "t": "contoh",
+     "judul": "Urutan tiga penugasan penghapusan",
+     "soal": "Bagian penghapusan deleteX bisa ditulis (a) `dealokasi(l); l ← l↑.next`, (b) `l ← l↑.next; dealokasi(p)` tanpa `p ← l`, atau (c) `p ← l; dealokasi(p); l ← l↑.next`. Apa salahnya masing-masing?",
+     "langkah": [
+      {
+       "judul": "(a)",
+       "x": "Sesudah dealokasi(l), l↑.next dibaca dari node yang sudah dikembalikan: penunjuk menggantung."
+      },
+      {
+       "judul": "(b)",
+       "x": "p tidak pernah diisi dengan alamat node yang dihapus, jadi yang didealokasi bukan node itu. Node lamanya bocor."
+      },
+      {
+       "judul": "(c)",
+       "x": "Sama dengan (a): p dan l menunjuk node yang sama, jadi sesudah dealokasi(p), membaca l↑.next juga akses ke node yang sudah dikembalikan."
+      },
+      {
+       "judul": "Urutan benar",
+       "x": "p ← l (simpan alamat), l ← l↑.next (lewati node), dealokasi(p) (kembalikan)."
+      }
+     ],
+     "jawaban": "Simpan alamat, sambung ulang, baru dealokasi"
+    }
+   ]
+  },
+  {
+   "judul": "Disiplin memori: satu newNode satu dealokasi, dan alias ikut mati",
+   "blok": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function newNode(x: ElType) → Address\n{ Mengirimkan p ≠ NIL dengan p↑.info = x dan p↑.next = NIL.\n  Memori dianggap selalu cukup: hasil tidak pernah NIL. }\n\nprocedure dealokasi(input p: Address)\n{ I.S. p ≠ NIL, p hasil newNode\n  F.S. node yang ditunjuk p dikembalikan ke sistem\n       dan tidak boleh diakses lagi }",
+     "caption": "Akses p↑.info dan p↑.next hanya sah bila p ≠ NIL dan node p belum didealokasi"
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Berbagi (alias)",
+     "x": "Penugasan q ← p menyalin **alamat**, bukan node. p dan q menunjuk node yang sama, jadi perubahan p↑.info terlihat juga sebagai q↑.info. Sesudah dealokasi(p), q juga tidak boleh dipakai: q menjadi **penunjuk menggantung** (dangling pointer)."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kesalahan",
+      "Contoh",
+      "Akibat"
+     ],
+     "baris": [
+      [
+       "Penunjuk menggantung",
+       "dealokasi(p) lalu output(p↑.info)",
+       "membaca memori yang sudah dikembalikan; hasil tak terduga"
+      ],
+      [
+       "Kebocoran memori (memory leak)",
+       "l ← l↑.next tanpa mendealokasi node lama",
+       "node tidak terjangkau dan tidak pernah dikembalikan"
+      ],
+      [
+       "Dealokasi ganda",
+       "q ← p, lalu dealokasi(p) dan dealokasi(q)",
+       "node yang sama dikembalikan dua kali"
+      ],
+      [
+       "Akses NIL",
+       "p↑.next dengan p = NIL",
+       "program berhenti (crash)"
+      ]
+     ],
+     "caption": "Kesalahan memori yang sering terjadi"
+    },
+    {
+     "t": "contoh",
+     "judul": "Menelusuri pointer langkah demi langkah",
+     "soal": "List awal l → [10] → [30] → NIL. Jalankan: (1) q ← newNode(20); (2) q↑.next ← l↑.next; (3) l↑.next ← q; (4) p ← l↑.next; dealokasi(p); (5) output(l↑.next↑.info). Lalu, dari list awal, ulangi 1–3 dengan langkah 2 dan 3 ditukar.",
+     "langkah": [
+      {
+       "judul": "Langkah 1–3",
+       "x": "q menunjuk node 20 yang next-nya NIL; lalu next-nya menunjuk 30; lalu next node 10 menunjuk 20. List dari l: 10, 20, 30. Semuanya sah."
+      },
+      {
+       "judul": "Langkah 4",
+       "x": "p = node 20, lalu dikembalikan. Tetapi next milik node 10 masih berisi alamat itu: list dari l sekarang mengandung penunjuk menggantung, dan node 30 tidak terjangkau dari l."
+      },
+      {
+       "judul": "Langkah 5",
+       "x": "Membaca info dari node yang sudah didealokasi: tidak sah, hasilnya tak terduga."
+      },
+      {
+       "judul": "Langkah 2 dan 3 ditukar",
+       "x": "l↑.next ← q dulu (alamat node 30 hilang), lalu q↑.next ← l↑.next yang sekarang berisi q sendiri. Node 20 menunjuk dirinya (siklus) dan node 30 bocor."
+      }
+     ],
+     "jawaban": "Langkah 4 meninggalkan penunjuk menggantung; langkah 5 tidak sah; penukaran 2–3 membuat siklus dan kebocoran"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kesalahan",
+      "Gejala",
+      "Cara memeriksa"
+     ],
+     "baris": [
+      [
+       "Nilai basis salah",
+       "benar untuk list panjang, salah untuk list kosong",
+       "apakah nilai basis netral terhadap operator rekurens?"
+      ],
+      [
+       "Rekursi pada list yang salah",
+       "tidak pernah berhenti",
+       "apakah call rekursif memakai l↑.next, bukan l?"
+      ],
+      [
+       "Hasil rekursi tidak disimpan",
+       "prosedur hanya menghasilkan nilai basis",
+       "adakah variabel lokal yang menampung hasil call rekursif?"
+      ],
+      [
+       "Akses sesudah dealokasi",
+       "hasil tak terduga",
+       "adakah akses p↑ sesudah dealokasi(p)?"
+      ],
+      [
+       "Node dilepas tanpa dealokasi",
+       "memori bocor",
+       "apakah setiap node yang dilepas didealokasi?"
+      ]
+     ],
+     "caption": "Daftar periksa sebelum mengumpulkan jawaban list rekursif"
+    }
+   ]
+  },
+  {
+   "judul": "makeCons berbagi simpul; addLast, copy, dan concat menyalin",
+   "blok": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function makeCons(e: ElType, l: List) → List\n{ Mengirimkan list l dengan tambahan e sebagai elemen pertamanya }\nKAMUS LOKAL\n  p: Address\nALGORITMA\n  p ← newNode(e)\n  p↑.next ← l       { insertFirst }\n  → p",
+     "caption": "Satu-satunya konstruktor"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 152\"><title>makeCons hanya membuat satu simpul; hasilnya berbagi simpul dengan l</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"240\" y=\"40\" text-anchor=\"middle\">l</text><line class=\"garis\" x1=\"240\" y1=\"46\" x2=\"240\" y2=\"62\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"200\" y=\"64\" width=\"72\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"248\" y1=\"64\" x2=\"248\" y2=\"100\"/><text class=\"teks tebal\" x=\"224.0\" y=\"87.0\" text-anchor=\"middle\">3</text><circle class=\"panah\" cx=\"260\" cy=\"82.0\" r=\"3\"/><line class=\"garis\" x1=\"260\" y1=\"82.0\" x2=\"306\" y2=\"82.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"308\" y=\"64\" width=\"72\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"356\" y1=\"64\" x2=\"356\" y2=\"100\"/><text class=\"teks tebal\" x=\"332.0\" y=\"87.0\" text-anchor=\"middle\">5</text><circle class=\"panah\" cx=\"368\" cy=\"82.0\" r=\"3\"/><line class=\"garis\" x1=\"368\" y1=\"82.0\" x2=\"414\" y2=\"82.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"416\" y=\"64\" width=\"72\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"464\" y1=\"64\" x2=\"464\" y2=\"100\"/><text class=\"teks tebal\" x=\"440.0\" y=\"87.0\" text-anchor=\"middle\">7</text><circle class=\"panah\" cx=\"476\" cy=\"82.0\" r=\"3\"/><line class=\"garis\" x1=\"476\" y1=\"82.0\" x2=\"514\" y2=\"82.0\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"534\" y=\"87.0\" text-anchor=\"middle\">NIL</text><text class=\"teks tebal\" x=\"70\" y=\"40\" text-anchor=\"middle\">l2</text><line class=\"garis\" x1=\"70\" y1=\"46\" x2=\"70\" y2=\"62\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"32\" y=\"64\" width=\"72\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"80\" y1=\"64\" x2=\"80\" y2=\"100\"/><text class=\"teks tebal\" x=\"56.0\" y=\"87.0\" text-anchor=\"middle\">1</text><circle class=\"panah\" cx=\"92\" cy=\"82.0\" r=\"3\"/><line class=\"garis-kuning\" x1=\"92\" y1=\"82\" x2=\"198\" y2=\"82\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"136\" text-anchor=\"middle\">l2 ← makeCons(1, l): satu node baru, sisanya dipakai bersama</text></svg>",
+     "caption": "Sesudah l2 ← makeCons(1, l), node 3, 5, 7 dimiliki bersama oleh l dan l2"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function addLast(l: List, e: ElType) → List\n{ list baru berisi elemen l diikuti e; l tidak berubah }\nALGORITMA\n  if isEmpty(l) then                       { Basis 0 }\n    → makeCons(e, NIL)\n  else                                     { Rekurens }\n    → makeCons(head(l), addLast(tail(l), e))\n\nprocedure insertLast(input/output l: List, input e: ElType)\n{ F.S. e menjadi elemen terakhir l; simpul lama dipakai kembali;\n  hanya satu simpul baru yang dibuat }\nALGORITMA\n  if isEmpty(l) then                       { Basis 0 }\n    l ← newNode(e)\n  else                                     { Rekurens }\n    insertLast(l↑.next, e)",
+     "caption": "Fungsi addLast menyalin; prosedur insertLast mengubah l di tempat"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "addLast (fungsi)",
+      "poin": [
+       "l tidak berubah",
+       "dipanggil n + 1 kali untuk l berisi n elemen",
+       "membuat n + 1 simpul baru"
+      ]
+     },
+     "kanan": {
+      "judul": "insertLast (prosedur)",
+      "poin": [
+       "l berubah",
+       "basis menimpa kotak next terakhir lewat input/output",
+       "hanya satu simpul baru; di C: `insertLast(&(*l)->next, e)`"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "kons● pada bahan lama",
+     "x": "Versi lama berbentuk fungsi tetapi diam-diam mengubah l: `l↑.next ← kons●(l↑.next, e); → l`. Sesudah `l2 ← kons●(l1, 9)`, l1 ikut bertambah 9 dan l1, l2 adalah list yang sama (semua simpul dipakai bersama). Karena perilaku menyalin dan mengubah tercampur, operasi ini dipisah menjadi addLast (fungsi, menyalin) dan insertLast (prosedur, mengubah)."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function copy(l: List) → List\n  if isEmpty(l) then → NIL\n  else → makeCons(head(l), copy(tail(l)))\n\nprocedure copyList(input l: List, output l2: List)\nKAMUS LOKAL\n  lTemp: List\nALGORITMA\n  if isEmpty(l) then l2 ← NIL\n  else\n    copyList(tail(l), lTemp)\n    l2 ← makeCons(head(l), lTemp)\n\nfunction concat(l1, l2: List) → List\n{ salinan hasil konkatenasi l1 dan l2 }\n  if isEmpty(l1) then → copy(l2)                       { Basis 0 }\n  else → makeCons(head(l1), concat(tail(l1), l2))       { Rekurens }\n\nprocedure concatList(input l1, l2: List, output l3: List)\nKAMUS LOKAL\n  lTemp: List\nALGORITMA\n  if isEmpty(l1) then l3 ← copy(l2)\n  else\n    concatList(tail(l1), l2, lTemp)\n    l3 ← makeCons(head(l1), lTemp)",
+     "caption": "copy berbentuk seperti squareAll tanpa mengubah elemen; concat merekursi atas l1, l2 dibawa sampai basis"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 214\"><title>Kalau basis concat tidak menyalin l2, perubahan pada l2 ikut terlihat dari l3</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"56\" y=\"30\" text-anchor=\"middle\">l1</text><line class=\"garis\" x1=\"56\" y1=\"36\" x2=\"56\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"20\" y=\"52\" width=\"70\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"66\" y1=\"52\" x2=\"66\" y2=\"88\"/><text class=\"teks tebal\" x=\"43.0\" y=\"75.0\" text-anchor=\"middle\">1</text><circle class=\"panah\" cx=\"78\" cy=\"70.0\" r=\"3\"/><line class=\"garis\" x1=\"78\" y1=\"70.0\" x2=\"118\" y2=\"70.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"120\" y=\"52\" width=\"70\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"166\" y1=\"52\" x2=\"166\" y2=\"88\"/><text class=\"teks tebal\" x=\"143.0\" y=\"75.0\" text-anchor=\"middle\">2</text><circle class=\"panah\" cx=\"178\" cy=\"70.0\" r=\"3\"/><line class=\"garis\" x1=\"178\" y1=\"70.0\" x2=\"216\" y2=\"70.0\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"236\" y=\"75.0\" text-anchor=\"middle\">NIL</text><text class=\"teks tebal\" x=\"430\" y=\"30\" text-anchor=\"middle\">l2</text><line class=\"garis\" x1=\"430\" y1=\"36\" x2=\"430\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"394\" y=\"52\" width=\"70\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"440\" y1=\"52\" x2=\"440\" y2=\"88\"/><text class=\"teks tebal\" x=\"417.0\" y=\"75.0\" text-anchor=\"middle\">8</text><circle class=\"panah\" cx=\"452\" cy=\"70.0\" r=\"3\"/><line class=\"garis\" x1=\"452\" y1=\"70.0\" x2=\"492\" y2=\"70.0\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"494\" y=\"52\" width=\"70\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"540\" y1=\"52\" x2=\"540\" y2=\"88\"/><text class=\"teks tebal\" x=\"517.0\" y=\"75.0\" text-anchor=\"middle\">9</text><circle class=\"panah\" cx=\"552\" cy=\"70.0\" r=\"3\"/><line class=\"garis\" x1=\"552\" y1=\"70.0\" x2=\"590\" y2=\"70.0\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"610\" y=\"75.0\" text-anchor=\"middle\">NIL</text><text class=\"teks tebal\" x=\"56\" y=\"118\" text-anchor=\"middle\">l3</text><line class=\"garis\" x1=\"56\" y1=\"124\" x2=\"56\" y2=\"138\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"20\" y=\"140\" width=\"70\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"66\" y1=\"140\" x2=\"66\" y2=\"176\"/><text class=\"teks tebal\" x=\"43.0\" y=\"163.0\" text-anchor=\"middle\">1</text><circle class=\"panah\" cx=\"78\" cy=\"158.0\" r=\"3\"/><line class=\"garis\" x1=\"78\" y1=\"158\" x2=\"118\" y2=\"158\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"120\" y=\"140\" width=\"70\" height=\"36\" rx=\"6\"/><line class=\"garis\" x1=\"166\" y1=\"140\" x2=\"166\" y2=\"176\"/><text class=\"teks tebal\" x=\"143.0\" y=\"163.0\" text-anchor=\"middle\">2</text><circle class=\"panah\" cx=\"178\" cy=\"158.0\" r=\"3\"/><path class=\"garis-kuning\" d=\"M178,158 C280,158 330,100 392,76\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"196\" text-anchor=\"middle\">basis mengirim l2 (bukan copy(l2)): l3 berbagi node 8 dan 9 dengan l2</text></svg>",
+     "caption": "Dengan basis copy(l2), concat membuat length(l1) + length(l2) simpul baru dan tidak berbagi apa pun"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Operasi",
+      "Simpul baru",
+      "Berbagi dengan l2"
+     ],
+     "baris": [
+      [
+       "concat",
+       "length(l1) + length(l2)",
+       "tidak"
+      ],
+      [
+       "concatCopy(l1, l2): l1 = l1⁰ ++ l2, l2 tetap",
+       "length(l2)",
+       "tidak"
+      ],
+      [
+       "concatMove(l1, l2): l1 = l1⁰ ++ l2⁰, l2 = ⟨⟩",
+       "0",
+       "tidak teramati, karena l2 dikosongkan"
+      ]
+     ],
+     "caption": "F.S. pada kontrak menyatakan apakah operasi menyalin simpul atau memindahkannya"
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "/* listrec.h (potongan) */\n#define NIL NULL\n/* Memori dianggap selalu cukup */\nAddress newNode(ElType x);\nvoid dealokasi(Address p);\nboolean isEmpty(List l);\nboolean isOneElement(List l);\nElType head(List l);\nList tail(List l);\nList makeCons(ElType e, List l);\nList addLast(List l, ElType e);\nvoid insertLast(List *l, ElType e);\nList copy(List l);\nvoid copyList(List l, List *l2);\nList concat(List l1, List l2);\nvoid concatList(List l1, List l2, List *l3);",
+     "caption": "Header C: tanpa makro selektor; akses langsung l->info dan l->next"
+    }
+   ]
+  },
+  {
+   "judul": "Membaca realisasi: tentukan basis, rekurens, dan apa yang dihasilkan",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Separuh kemampuan menulis rekursi adalah kemampuan membacanya. Untuk setiap realisasi, tanyakan: apa basisnya (basis-0 atau basis-1), apa yang dilakukan rekurensnya, dan apakah pekerjaan dilakukan sebelum atau sesudah call rekursif."
+    },
+    {
+     "t": "contoh",
+     "judul": "Tiga realisasi tanpa nama",
+     "soal": "p: `if isEmpty(l) then → 0 else → head(l) + p(tail(l))`. q: `if isOneElement(l) then → head(l) else → q(tail(l))`. s (prosedur, l input/output): `if not isEmpty(l) then { s(l↑.next); if (l↑.next ≠ NIL) and then (l↑.info = l↑.next↑.info) then { p ← l↑.next; l↑.next ← p↑.next; dealokasi(p) } }`. Apa yang dilakukan masing-masing, dan apa isi l sesudah s atas ⟨1, 1, 2, 2, 2, 1⟩?",
+     "langkah": [
+      {
+       "judul": "p: jumlah elemen",
+       "x": "Basis-0 bernilai 0 (netral untuk +), rekurens menambahkan head. Nama yang cocok: sum."
+      },
+      {
+       "judul": "q: elemen terakhir",
+       "x": "Basis-1, karena elemen terakhir tidak terdefinisi untuk list kosong. Kalau diganti basis-0, list satu elemen akan diteruskan ke tail yang kosong, lalu tidak ada nilai yang bisa dikirim. Nama: last."
+      },
+      {
+       "judul": "s: buang duplikat berurutan",
+       "x": "Sisa list dirapikan dulu, lalu bila elemen pertama sama dengan suksesornya, suksesor dibuang. F.S.: tidak ada dua elemen bersebelahan yang sama. Nama: removeAdjacentDuplicates."
+      },
+      {
+       "judul": "Jejak s",
+       "x": "Dari belakang: ⟨1⟩ tetap; ⟨2, 1⟩ tetap; ⟨2, 2, 1⟩ → ⟨2, 1⟩; ⟨2, 2, 1⟩ → ⟨2, 1⟩; ⟨1, 2, 1⟩ tetap; ⟨1, 1, 2, 1⟩ → ⟨1, 2, 1⟩."
+      },
+      {
+       "judul": "Kalau s(l↑.next) dipanggil sesudah if",
+       "x": "Perbandingan dilakukan sebelum sisa dirapikan, jadi hanya satu duplikat per pasangan awal yang dibuang. Untuk ⟨2, 2, 2⟩ hasilnya ⟨2, 2⟩, salah."
+      }
+     ],
+     "jawaban": "p = sum, q = last (basis-1), s membuang duplikat bersebelahan; s atas ⟨1, 1, 2, 2, 2, 1⟩ menghasilkan ⟨1, 2, 1⟩"
+    },
+    {
+     "t": "contoh",
+     "judul": "Menghitung simpul di memori",
+     "soal": "l1 = ⟨1, 2⟩ dan l2 = ⟨8, 9⟩. Jalankan l3 ← concat(l1, l2), l4 ← makeCons(0, l1), lalu insertLast(l1, 3). Berapa simpul di memori dan apa isi l3 serta l4?",
+     "langkah": [
+      "Awal: 4 simpul (dua milik l1, dua milik l2).",
+      "concat menyalin semuanya: 4 simpul baru, l3 = ⟨1, 2, 8, 9⟩. Total 8.",
+      "makeCons(0, l1): 1 simpul baru yang menunjuk simpul pertama l1. Total 9, l4 = ⟨0, 1, 2⟩.",
+      "insertLast(l1, 3): 1 simpul baru disambung ke simpul terakhir l1. Total 10. Karena l4 berbagi simpul dengan l1, l4 ikut menjadi ⟨0, 1, 2, 3⟩; l3 tidak berubah karena salinan."
+     ],
+     "jawaban": "10 simpul; l3 = ⟨1, 2, 8, 9⟩, l4 = ⟨0, 1, 2, 3⟩"
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Representasi implisit (type List: Address) membuat l↑.next bertype List: basis list kosong, rekurens atas l↑.next",
+  "head = l↑.info, tail = l↑.next, makeCons = newNode + p↑.next ← l; makeCons satu-satunya konstruktor dan berbagi simpul",
+  "Satu rekurens: fungsi, prosedur dengan variabel lokal (length1), atau prosedur dengan akumulator (lengthAcc)",
+  "Prosedur yang mengubah list memakai input/output l; di C List *l dan &((*l)->next)",
+  "Hapus node: simpan alamat, sambung ulang, baru dealokasi; satu newNode satu dealokasi",
+  "addLast, copy, concat menyalin; insertLast dan concatMove mengubah di tempat; F.S. yang menyatakannya"
+ ],
+ "flashcard": [
+  {
+   "jenis": "konsep",
+   "depan": "Representasi implisit vs eksplisit",
+   "belakang": "Implisit: type List: Address, l↑.next bertype List. Eksplisit: type List: < first: Address >, akses l.first."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kenapa rekursi gagal pada representasi eksplisit?",
+   "belakang": "l.first↑.next bertype Address, bukan List, sehingga tidak bisa dikirim ke prosedur yang menerima List."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "isOneElement(l) dalam realisasi berkait",
+   "belakang": "l ≠ NIL and then l↑.next = NIL"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Hasil displayList bila output dan call rekursif ditukar",
+   "belakang": "Elemen tercetak terbalik, karena pencetakan terjadi saat frame menyusut."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kenapa factorialSalah1 selalu menghasilkan 1?",
+   "belakang": "Tidak ada frame yang mengalikan; hanya basis yang menulis f ← 1."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Syarat search versi `(l↑.info = x) or search(…)`",
+   "belakang": "or harus dievaluasi bersyarat (seperti || di C)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kenapa deleteX memakai input/output l?",
+   "belakang": "Penugasan l ← l↑.next di frame dalam harus menimpa next milik node sebelumnya (atau l di frame terluar)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "deleteX dalam C",
+   "belakang": "void deleteX(List *l, ElType x); call rekursif deleteX(&((*l)->next), x)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Urutan aman menghapus node",
+   "belakang": "p ← l; l ← l↑.next; dealokasi(p)."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Dangling pointer",
+   "belakang": "Penunjuk ke node yang sudah didealokasi, misalnya q sesudah q ← p lalu dealokasi(p)."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Memory leak",
+   "belakang": "Node dilepas dari list tanpa didealokasi sehingga tidak terjangkau dan tak pernah dikembalikan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "addLast vs insertLast",
+   "belakang": "addLast (fungsi): l tetap, n + 1 simpul baru. insertLast (prosedur): l berubah, 1 simpul baru."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kenapa basis concat memakai copy(l2)?",
+   "belakang": "Supaya hasilnya tidak berbagi simpul dengan l2; tanpa itu perubahan atau dealokasi l2 merusak l3."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Simpul baru concat, concatCopy, concatMove",
+   "belakang": "length(l1) + length(l2); length(l2); 0."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b13-1",
+   "level": 1,
+   "tipe": "kode",
+   "soal": "Tulis fungsi rekursif sumPos(l: List) → integer yang menjumlahkan semua elemen positif (> 0); list kosong menghasilkan 0. Berapa sumPos(⟨−2, 5, 0, 3⟩)?",
+   "jawaban": "8",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function sumPos(l: List) → integer\nALGORITMA\n  if isEmpty(l) then                 { Basis 0 }\n    → 0\n  else if (l↑.info > 0) then         { Rekurens }\n    → l↑.info + sumPos(l↑.next)\n  else\n    → sumPos(l↑.next)"
+    },
+    {
+     "t": "p",
+     "x": "Basis 0 karena 0 netral untuk penjumlahan. Elemen positifnya 5 dan 3, jadi 8."
+    }
+   ]
+  },
+  {
+   "id": "b13-2",
+   "level": 2,
+   "tipe": "kode",
+   "soal": "Tulis fungsi rekursif isEqual(l1, l2: List) → boolean: true bila banyak elemen dan urutannya sama. Tangani semua kombinasi kosong/tidak kosong.",
+   "jawaban": "Dua basis: keduanya kosong → true; tepat satu kosong → false; rekurens membandingkan head lalu sisa",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function isEqual(l1, l2: List) → boolean\nALGORITMA\n  if isEmpty(l1) and isEmpty(l2) then\n    → true\n  else if isEmpty(l1) or isEmpty(l2) then\n    → false\n  else\n    → (l1↑.info = l2↑.info) and then isEqual(l1↑.next, l2↑.next)"
+    },
+    {
+     "t": "p",
+     "x": "Bila hanya satu list kosong, panjangnya berbeda. `and then` mencegah rekursi yang tidak perlu begitu satu pasangan elemen berbeda."
+    }
+   ]
+  },
+  {
+   "id": "b13-3",
+   "level": 2,
+   "tipe": "kode",
+   "soal": "Tulis prosedur rekursif deleteAll(input/output l: List) yang membuat l menjadi list kosong dan mendealokasi semua simpulnya.",
+   "petunjuk": "Kosongkan sisa list dulu, baru simpul pertama.",
+   "jawaban": "if not isEmpty(l) then { deleteAll(l↑.next); dealokasi(l); l ← NIL }",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure deleteAll(input/output l: List)\n{ I.S. l terdefinisi, mungkin kosong\n  F.S. l = NIL; semua node l sudah didealokasi }\nALGORITMA\n  if not isEmpty(l) then\n    deleteAll(l↑.next)\n    dealokasi(l)\n    l ← NIL"
+    },
+    {
+     "t": "p",
+     "x": "Kalau simpul pertama didealokasi lebih dulu, l↑.next tidak boleh dibaca lagi. Dengan mengosongkan sisa list dulu, saat dealokasi(l) dijalankan, sisa list sudah dikembalikan semua."
+    }
+   ]
+  },
+  {
+   "id": "b13-4",
+   "level": 3,
+   "tipe": "kode",
+   "soal": "Tulis prosedur rekursif listPlus(input l1, l2: List, output l3: List) untuk l1 dan l2 yang panjangnya sama (mungkin kosong): l3 baru berisi jumlah elemen pada posisi yang sama. Hasil untuk ⟨1, 2, 3⟩ dan ⟨10, 20, 30⟩?",
+   "jawaban": "⟨11, 22, 33⟩",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure listPlus(input l1, l2: List, output l3: List)\nKAMUS LOKAL\n  lTemp: List\nALGORITMA\n  if isEmpty(l1) then            { Basis 0: l2 juga kosong }\n    l3 ← NIL\n  else\n    listPlus(l1↑.next, l2↑.next, lTemp)\n    l3 ← makeCons(l1↑.info + l2↑.info, lTemp)"
+    },
+    {
+     "t": "p",
+     "x": "Polanya sama dengan copyList: tampung hasil sisa di lTemp, lalu makeCons satu simpul baru di depannya. Karena panjangnya sama, cukup memeriksa l1."
+    }
+   ]
+  }
+ ]
+}
