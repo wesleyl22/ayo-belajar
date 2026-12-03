@@ -62,7 +62,7 @@
     {
      "t": "box",
      "jenis": "jebakan",
-     "x": "Sertifikasi tidak bisa diperpanjang sekadar dengan membayar; yang dibutuhkan adalah bukti pendidikan berkelanjutan (CEU/CEC). Sertifikat yang tidak dirawat kedaluwarsa, sehingga tidak bisa lagi dipakai sebagai bukti kompetensi. Sertifikasi juga tidak menjamin gaji lebih tinggi."
+     "x": "Sertifikasi tidak bisa diperpanjang sekadar dengan membayar; yang dibutuhkan adalah bukti pendidikan berkelanjutan (CEU/CEC). Sertifikat yang tidak dirawat kedaluwarsa, sehingga tidak bisa lagi dipakai sebagai bukti kompetensi."
     },
     {
      "t": "list",
@@ -109,7 +109,7 @@
     },
     {
      "t": "p",
-     "x": "Kompetensi tidak hanya didapat dari pendidikan formal (akademik). Industri, lewat asosiasi profesi dan asosiasi institusi, merumuskan kebutuhan kompetensinya; kementerian teknis menetapkannya sebagai SKKNI. Dasar hukumnya tersebar di UU 13/2003 Ketenagakerjaan, UU 20/2003 Sisdiknas, UU 12/2012 Pendidikan Tinggi, UU 5/2014 ASN, PP 31/2006 Sistem Pelatihan Kerja Nasional, PP 23/2004 BNSP, dan Perpres 8/2012 KKNI."
+     "x": "Kompetensi tidak hanya didapat dari pendidikan formal (akademik). Industri, lewat asosiasi profesi dan asosiasi institusi, merumuskan kebutuhan kompetensinya; kementerian teknis menetapkannya sebagai SKKNI. Dasar hukumnya tersebar di UU 13/2003 Ketenagakerjaan, UU 20/2003 Sisdiknas, UU 12/2012 Pendidikan Tinggi, UU 5/2014 ASN, PP 31/2006 Sistem Pelatihan Kerja Nasional, PP 23/2004 BNSP, dan Perpres 8/2012 KKNI. Aturan pelaksananya antara lain Permenakertrans 5/2012 (Sistem Standardisasi Kompetensi Kerja Nasional) dan 8/2012, Permenaker 14/2014 (pedoman penerapan KKNI), Peraturan BNSP 1/2014 dan 4/2014, Permenkominfo 24/2015 (pemberlakuan SKKNI bidang komunikasi dan informatika), dan PermenPAN-RB 38/2017 (standar kompetensi jabatan ASN). Slide juga mencatat ratifikasi konvensi UNESCO (16 Desember 1983, diperbarui 30 Januari 2008) tentang pengakuan studi dan ijazah pendidikan tinggi."
     },
     {
      "t": "box",
@@ -156,10 +156,11 @@
      "t": "list",
      "items": [
       "**Isi satu unit SKKNI**: kode unit, judul unit, deskripsi unit, elemen kompetensi dan kriteria unjuk kerja, batasan variabel (konteks, peralatan, peraturan, norma), dan panduan penilaian (pengetahuan dan keterampilan yang diperlukan, sikap kerja, aspek kritis). Contoh kode unit: J.62DMS00.001.1.",
-      "**Siklus pengembangan**: kebutuhan SKKNI dari industri (DUDI) → perumusan standar → pra-konvensi → konvensi → verifikasi → penetapan SKKNI → kaji ulang, lalu berulang. Validasinya melibatkan praktisi industri.",
+      "**Siklus pengembangan**: tuntutan kebutuhan SKKNI dari industri (DUDI) → perumusan standar (FGD, menghasilkan draf RSKKNI) → verifikasi RSKKNI (RSKKNI 1) → pra-konvensi (RSKKNI 2) → verifikasi eksternal → konvensi (RSKKNI 3) → penetapan SKKNI → penerapan SKKNI → kaji ulang, lalu berulang. Proses validasinya melibatkan praktisi industri",
       "**SKKNI bidang TI yang sudah ada**: enterprise architecture, manajemen layanan TIK, IT project management, auditor TI, software development (requirement-analysis-design, pemrograman, software quality assurance), multimedia, cloud computing, mobile computing, data management, AI data science, AI knowledge-based system.",
-      "**SKKNI AI Data Science** ditetapkan lewat KepMenaker No. 299 Tahun 2020, dengan unit mulai dari menentukan objektif bisnis sampai membuat laporan akhir proyek.",
-      "**Sejarah model kompetensi TIK Indonesia**: 1996 bidang TIK dimulai dengan model SRIG-PS (SEARCC); 1999 diadopsi nasional oleh Kemnaker dan IPKIN; 2004 formalisasi model RMCS menjadi SKKNI dan berdirinya BNSP (contoh pertama SKKNI Operator Komputer)."
+      "**SKKNI AI Data Science** ditetapkan lewat KepMenaker No. 299 Tahun 2020: 21 unit kompetensi (kode J.62DMI00.001.1 sampai .021.1) dengan tiga fungsi kunci, yaitu menganalisis kebutuhan, mengembangkan model, dan menggunakan model. Fungsi utamanya mengikuti alur business understanding, data understanding, data preparation, modeling, model evaluation, deployment, evaluation; unitnya dari menentukan objektif bisnis sampai membuat laporan akhir proyek.",
+      "**Pengelompokan SKKNI di slide**: literasi TIK (SKKNI pengoperasian komputer), programmer, rekayasa perangkat lunak, pengembangan dan pengelolaan sistem (cloud, data center, jaringan), keamanan siber (keamanan informasi, SOC), multimedia (komputer grafik).",
+      "**Sejarah TIK Indonesia**: komputer pertama tahun 1962 di PT Stanvac Indonesia, Sungai Gerong (Sumatera Selatan); 1965 terbentuk kelompok pengguna IBM; 20 Mei 1969 pemerintah membentuk BAKOTAN (Badan Koordinasi Otomatisasi Administrasi Negara). Lahir pula Jabatan Fungsional Pranata Komputer (kerja sama Bakotan, IPKIN, BPS, LAN), lalu peta okupasi bidang TIK dan bidang keamanan siber. **Model kompetensi**: 1996 bidang TIK dimulai dengan model SRIG-PS (SEARCC); 1999 diadopsi nasional oleh Kemnaker dan IPKIN; 2004 formalisasi model RMCS menjadi SKKNI dan berdirinya BNSP (contoh pertama SKKNI Operator Komputer)."
      ]
     }
    ]
@@ -169,7 +170,7 @@
    "blok": [
     {
      "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 330\"><title>Sembilan jenjang KKNI dan kesetaraannya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"90\" y=\"22\" text-anchor=\"middle\">jenjang</text><text class=\"teks-redup teks-kecil\" x=\"260\" y=\"22\" text-anchor=\"middle\">sebutan pemerintah</text><text class=\"teks-redup teks-kecil\" x=\"470\" y=\"22\" text-anchor=\"middle\">setara pendidikan</text><text class=\"teks-redup teks-kecil\" x=\"630\" y=\"22\" text-anchor=\"middle\">kategori</text><rect class=\"isi-ungu\" x=\"60\" y=\"32\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"51\" text-anchor=\"middle\">9</text><text class=\"teks teks-kecil\" x=\"260\" y=\"51\" text-anchor=\"middle\">Ahli Utama</text><text class=\"teks teks-kecil\" x=\"470\" y=\"51\" text-anchor=\"middle\">S3, spesialis</text><rect class=\"isi-ungu\" x=\"60\" y=\"64\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"83\" text-anchor=\"middle\">8</text><text class=\"teks teks-kecil\" x=\"260\" y=\"83\" text-anchor=\"middle\">Ahli Senior</text><text class=\"teks tebal teks-kecil\" x=\"470\" y=\"83\" text-anchor=\"middle\">S2</text><rect class=\"isi-ungu\" x=\"60\" y=\"96\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"115\" text-anchor=\"middle\">7</text><text class=\"teks teks-kecil\" x=\"260\" y=\"115\" text-anchor=\"middle\">Ahli Perdana</text><text class=\"teks teks-kecil\" x=\"470\" y=\"115\" text-anchor=\"middle\">profesi</text><rect class=\"isi-biru\" x=\"60\" y=\"128\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"147\" text-anchor=\"middle\">6</text><text class=\"teks teks-kecil\" x=\"260\" y=\"147\" text-anchor=\"middle\">Teknisi/Analis Madya</text><text class=\"teks tebal teks-kecil\" x=\"470\" y=\"147\" text-anchor=\"middle\">S1, D IV</text><rect class=\"isi-biru\" x=\"60\" y=\"160\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"179\" text-anchor=\"middle\">5</text><text class=\"teks teks-kecil\" x=\"260\" y=\"179\" text-anchor=\"middle\">Teknisi/Analis Muda</text><text class=\"teks teks-kecil\" x=\"470\" y=\"179\" text-anchor=\"middle\">D III</text><rect class=\"isi-biru\" x=\"60\" y=\"192\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"211\" text-anchor=\"middle\">4</text><text class=\"teks teks-kecil\" x=\"260\" y=\"211\" text-anchor=\"middle\">Teknisi/Analis Pratama</text><text class=\"teks teks-kecil\" x=\"470\" y=\"211\" text-anchor=\"middle\">D II</text><rect class=\"isi-hijau\" x=\"60\" y=\"224\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"243\" text-anchor=\"middle\">3</text><text class=\"teks teks-kecil\" x=\"260\" y=\"243\" text-anchor=\"middle\">Operator Madya</text><text class=\"teks teks-kecil\" x=\"470\" y=\"243\" text-anchor=\"middle\">D I</text><rect class=\"isi-hijau\" x=\"60\" y=\"256\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"275\" text-anchor=\"middle\">2</text><text class=\"teks teks-kecil\" x=\"260\" y=\"275\" text-anchor=\"middle\">Operator Muda</text><text class=\"teks teks-kecil\" x=\"470\" y=\"275\" text-anchor=\"middle\">SMA/SMK</text><rect class=\"isi-hijau\" x=\"60\" y=\"288\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"307\" text-anchor=\"middle\">1</text><text class=\"teks teks-kecil\" x=\"260\" y=\"307\" text-anchor=\"middle\">Operator Pertama</text><text class=\"teks teks-kecil\" x=\"470\" y=\"307\" text-anchor=\"middle\"></text><rect class=\"isi-ungu\" x=\"580\" y=\"32\" width=\"100\" height=\"92\" rx=\"6\"/><text class=\"teks tebal\" x=\"630\" y=\"82\" text-anchor=\"middle\">Ahli</text><rect class=\"isi-biru\" x=\"580\" y=\"128\" width=\"100\" height=\"92\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"630\" y=\"178\" text-anchor=\"middle\">Teknisi/Analis</text><rect class=\"isi-hijau\" x=\"580\" y=\"224\" width=\"100\" height=\"92\" rx=\"6\"/><text class=\"teks tebal\" x=\"630\" y=\"274\" text-anchor=\"middle\">Operator</text></svg>",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 330\"><title>Sembilan jenjang KKNI dan kesetaraannya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"90\" y=\"22\" text-anchor=\"middle\">jenjang</text><text class=\"teks-redup teks-kecil\" x=\"260\" y=\"22\" text-anchor=\"middle\">sebutan pemerintah</text><text class=\"teks-redup teks-kecil\" x=\"470\" y=\"22\" text-anchor=\"middle\">setara pendidikan</text><text class=\"teks-redup teks-kecil\" x=\"630\" y=\"22\" text-anchor=\"middle\">kategori</text><rect class=\"isi-ungu\" x=\"60\" y=\"32\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"51\" text-anchor=\"middle\">9</text><text class=\"teks teks-kecil\" x=\"260\" y=\"51\" text-anchor=\"middle\">Ahli Utama</text><text class=\"teks teks-kecil\" x=\"470\" y=\"51\" text-anchor=\"middle\">S3, spesialis</text><rect class=\"isi-ungu\" x=\"60\" y=\"64\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"83\" text-anchor=\"middle\">8</text><text class=\"teks teks-kecil\" x=\"260\" y=\"83\" text-anchor=\"middle\">Ahli Senior</text><text class=\"teks tebal teks-kecil\" x=\"470\" y=\"83\" text-anchor=\"middle\">S2</text><rect class=\"isi-ungu\" x=\"60\" y=\"96\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"115\" text-anchor=\"middle\">7</text><text class=\"teks teks-kecil\" x=\"260\" y=\"115\" text-anchor=\"middle\">Ahli Perdana</text><text class=\"teks teks-kecil\" x=\"470\" y=\"115\" text-anchor=\"middle\">profesi</text><rect class=\"isi-biru\" x=\"60\" y=\"128\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"147\" text-anchor=\"middle\">6</text><text class=\"teks teks-kecil\" x=\"260\" y=\"147\" text-anchor=\"middle\">Teknisi/Analis Madya</text><text class=\"teks tebal teks-kecil\" x=\"470\" y=\"147\" text-anchor=\"middle\">S1, D IV</text><rect class=\"isi-biru\" x=\"60\" y=\"160\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"179\" text-anchor=\"middle\">5</text><text class=\"teks teks-kecil\" x=\"260\" y=\"179\" text-anchor=\"middle\">Teknisi/Analis Muda</text><text class=\"teks teks-kecil\" x=\"470\" y=\"179\" text-anchor=\"middle\">D III</text><rect class=\"isi-biru\" x=\"60\" y=\"192\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"211\" text-anchor=\"middle\">4</text><text class=\"teks teks-kecil\" x=\"260\" y=\"211\" text-anchor=\"middle\">Teknisi/Analis Pratama</text><text class=\"teks teks-kecil\" x=\"470\" y=\"211\" text-anchor=\"middle\">D II</text><rect class=\"isi-hijau\" x=\"60\" y=\"224\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"243\" text-anchor=\"middle\">3</text><text class=\"teks teks-kecil\" x=\"260\" y=\"243\" text-anchor=\"middle\">Operator Madya</text><text class=\"teks teks-kecil\" x=\"470\" y=\"243\" text-anchor=\"middle\">D I</text><rect class=\"isi-hijau\" x=\"60\" y=\"256\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"275\" text-anchor=\"middle\">2</text><text class=\"teks teks-kecil\" x=\"260\" y=\"275\" text-anchor=\"middle\">Operator Muda</text><text class=\"teks teks-kecil\" x=\"470\" y=\"275\" text-anchor=\"middle\">SMK</text><rect class=\"isi-hijau\" x=\"60\" y=\"288\" width=\"60\" height=\"28\" rx=\"4\"/><text class=\"teks tebal\" x=\"90\" y=\"307\" text-anchor=\"middle\">1</text><text class=\"teks teks-kecil\" x=\"260\" y=\"307\" text-anchor=\"middle\">Operator Pertama</text><text class=\"teks teks-kecil\" x=\"470\" y=\"307\" text-anchor=\"middle\"></text><rect class=\"isi-ungu\" x=\"580\" y=\"32\" width=\"100\" height=\"92\" rx=\"6\"/><text class=\"teks tebal\" x=\"630\" y=\"82\" text-anchor=\"middle\">Ahli</text><rect class=\"isi-biru\" x=\"580\" y=\"128\" width=\"100\" height=\"92\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"630\" y=\"178\" text-anchor=\"middle\">Teknisi/Analis</text><rect class=\"isi-hijau\" x=\"580\" y=\"224\" width=\"100\" height=\"92\" rx=\"6\"/><text class=\"teks tebal\" x=\"630\" y=\"274\" text-anchor=\"middle\">Operator</text></svg>",
      "caption": "Lulusan S1 ada di jenjang 6, profesi 7, S2 8, S3 9"
     },
     {
@@ -180,6 +181,62 @@
      "t": "box",
      "jenis": "intuisi",
      "x": "KKNI adalah tangga, SKKNI adalah isi pekerjaan di setiap anak tangga. Peta okupasi menghubungkan keduanya: setiap okupasi (jabatan) ditempatkan di satu jenjang KKNI dan diisi unit-unit kompetensi dari SKKNI. Contoh: Associate Data Engineer di level 6, Data Engineer di level 7; Junior Data Scientist, Data Analyst, Data Quality Engineer, dan BI Analyst di level 6."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Jenjang",
+      "Jabatan di industri",
+      "Tingkat"
+     ],
+     "baris": [
+      [
+       "9",
+       "Direktur Utama, President Director, CxO, Managing Director",
+       "strategikal"
+      ],
+      [
+       "8",
+       "Direktur, Vice President, General Manager, Scientist",
+       "strategikal/manajerial"
+      ],
+      [
+       "7",
+       "Manager, Expert",
+       "manajerial"
+      ],
+      [
+       "6",
+       "Asisten Manager, Deputy Manager, Advisor",
+       "manajerial/supervisional"
+      ],
+      [
+       "5",
+       "Supervisor, Penyelia",
+       "supervisional"
+      ],
+      [
+       "4",
+       "Koordinator, Spesialis",
+       "supervisional"
+      ],
+      [
+       "3",
+       "Staff",
+       "teknikal"
+      ],
+      [
+       "2",
+       "Petugas",
+       "teknikal"
+      ],
+      [
+       "1",
+       "Pelaksana, Clerk",
+       "teknikal"
+      ]
+     ],
+     "caption": "Padanan jenjang KKNI di industri (slide 39); semakin tinggi jenjang, semakin besar porsi kerja strategis dibanding teknis"
     },
     {
      "t": "list",
@@ -193,7 +250,37 @@
     },
     {
      "t": "p",
-     "x": "**Peta okupasi TIK** disusun bersama industri, akademisi, asosiasi, kementerian, BNSP, dan LSP: 16 elemen kunci, lebih dari 400 okupasi, dan lebih dari 16.000 elemen kompetensi. Elemen kuncinya antara lain data management system, programming and software development, hardware and digital peripherals, network and infrastructure, operation and system maintenance, IT governance and management, IT project management, IT enterprise architecture, IT security, multimedia, IoT, dan IT consultancy. **LSP** (misalnya LSP Telematika, LSP TIK) menguji dengan skema sertifikasi berbasis SKKNI; kandidat bisa datang dari pelatihan berbasis kompetensi atau portofolio pengalaman."
+     "x": "**Peta okupasi TIK** disusun bersama industri, akademisi, asosiasi, kementerian, BNSP, dan LSP: 16 elemen kunci, lebih dari 400 okupasi, dan lebih dari 16.000 elemen kompetensi. Ke-16 elemen kuncinya: data management system; programming and software development; hardware and digital peripherals; network and infrastructure; operation and system tools; information system and technology development; IT governance and management; IT project management; IT enterprise architecture; IT security compliance; IT services management system; IT and computing facilities management; multimedia; IT mobility and internet of things; integration application system; IT consultancy and advisory."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Lisensi BNSP",
+      "Untuk"
+     ],
+     "baris": [
+      [
+       "LSP-P1 industri",
+       "pengakuan internal kompetensi tenaga kerja sebuah perusahaan"
+      ],
+      [
+       "LSP-P1 diklat",
+       "bagian dari program diklat berbasis kompetensi sebuah lembaga pelatihan"
+      ],
+      [
+       "LSP-P2",
+       "dibentuk regulator atau instansi pengguna untuk sektornya"
+      ],
+      [
+       "LSP-P3",
+       "dibentuk asosiasi industri atau profesi, diakui sektornya (contoh: LSP Telematika, LSP TIK Indonesia)"
+      ],
+      [
+       "Panitia teknis uji kompetensi",
+       "BNSP sendiri, untuk bidang yang belum memiliki LSP"
+      ]
+     ],
+     "caption": "Jenis lisensi LSP. Kandidat masuk ke uji kompetensi lewat dua jalur: pelatihan berbasis kompetensi, atau portofolio pengalaman. Contoh skema di slide: skema sertifikasi penyidik tindak pidana siber Polri"
     },
     {
      "t": "box",

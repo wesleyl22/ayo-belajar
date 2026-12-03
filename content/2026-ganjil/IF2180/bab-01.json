@@ -180,7 +180,7 @@
     {
      "t": "box",
      "jenis": "penting",
-     "x": "Hak cipta melindungi **wujud** karya yang bisa digandakan dan dikomersialkan, bukan idenya. Paten melindungi **penemuan teknologi** yang baru. Contoh paten dari slide: invensi machine learning, yang biasanya terletak pada struktur model, proses pelatihan, persiapan data input, pemetaan input ke model, atau pascapemrosesan output."
+     "x": "Hak cipta melindungi **wujud** karya yang bisa digandakan dan dikomersialkan, bukan idenya. Paten melindungi **penemuan teknologi** yang baru. Selain kebaruan, paten biasa juga mensyaratkan invensinya dapat diterapkan di industri dan bernilai bisnis. Slide memperlihatkan dua contoh dokumen paten AS: sistem ranker dengan preferensi domain (Microsoft, No. 10235679) dan sistem kontrol robot percakapan (Fuji Xerox, No. 10226866). Contoh paten lain dari slide: invensi machine learning, yang biasanya terletak pada struktur model, proses pelatihan, persiapan data input, pemetaan input ke model, atau pascapemrosesan output."
     },
     {
      "t": "box",
@@ -214,7 +214,7 @@
      "t": "box",
      "jenis": "definisi",
      "judul": "Lisensi",
-     "x": "Pemberian izin atau hak dari satu pihak ke pihak lain untuk memproduksi produk atau jasa tertentu yang dilindungi (barang, karya cipta, atau proses produksi), berdasarkan perjanjian antara pemberi dan penerima lisensi. Biasanya penerima membayar **royalti**."
+     "x": "Pemberian izin atau hak dari satu pihak ke pihak lain untuk memproduksi produk atau jasa tertentu yang telah dipatenkan atau dilindungi (barang, karya cipta, atau proses produksi), berdasarkan perjanjian antara pemberi dan penerima lisensi. Biasanya penerima membayar **royalti**."
     },
     {
      "t": "tabel",
@@ -400,12 +400,12 @@
    "id": "b01-1",
    "level": 1,
    "tipe": "benar-salah",
-   "soal": "Seorang mahasiswa membuat game. Mana yang dilindungi **hak cipta**? (A) kode sumber game, (B) mesin fisika baru yang belum pernah dipublikasikan dan ia daftarkan, (C) ilustrasi karakter yang ia gambar, (D) nama studio dan logonya, (E) musik latar ciptaannya.",
+   "soal": "Seorang mahasiswa membuat game. Mana yang dilindungi **hak cipta**? (A) kode sumber game, (B) metode simulasi fisika baru yang ia patenkan, (C) ilustrasi karakter yang ia gambar, (D) nama studio dan logonya, (E) musik latar ciptaannya.",
    "jawaban": "A ya, B tidak, C ya, D tidak, E ya",
    "pembahasan": [
     {
      "t": "p",
-     "x": "Kode sumber (program komputer), gambar, dan musik adalah ciptaan di bidang ilmu, seni, dan sastra. Penemuan teknologi yang baru masuk paten; nama dan logo studio masuk merek."
+     "x": "Kode sumber (program komputer), gambar, dan musik adalah ciptaan di bidang ilmu, seni, dan sastra. Metode teknis baru yang dipatenkan dilindungi paten; nama dan logo studio masuk merek."
     }
    ]
   },

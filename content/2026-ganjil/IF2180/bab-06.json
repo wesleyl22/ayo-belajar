@@ -70,6 +70,11 @@
     },
     {
      "t": "box",
+     "jenis": "jebakan",
+     "x": "Slide menulis delik aduan di UU 19/2016 \"berdasarkan Pasal 27A\". Pasal 27A sebenarnya baru ditambahkan oleh UU 1/2024; pada 2016 sifat delik aduan diatur di Pasal 45 ayat (5). Bila pernyataan ujian menyalin kalimat slide, kemungkinan besar dianggap benar."
+    },
+    {
+     "t": "box",
      "jenis": "penting",
      "x": "Ruang lingkup UU ITE: informasi elektronik, transaksi elektronik, sistem elektronik, tanda tangan elektronik, serta perlindungan data dan pengguna. Tujuan utamanya: kepastian hukum pemanfaatan TIK, transaksi elektronik yang aman dan andal, serta melindungi hak, keamanan, dan kepentingan masyarakat di ruang digital."
     }
@@ -82,7 +87,7 @@
      "t": "box",
      "jenis": "definisi",
      "judul": "Penyelenggara Sistem Elektronik (PSE)",
-     "x": "Pihak yang menyediakan, mengelola, dan/atau mengoperasikan sistem elektronik untuk melayani masyarakat dalam aktivitas transaksi elektronik. Dasar utamanya PP 71/2019 tentang Penyelenggaraan Sistem dan Transaksi Elektronik, dan PSE wajib **mendaftar ke Komdigi**."
+     "x": "Setiap orang, penyelenggara negara, badan usaha, dan masyarakat yang menyediakan, mengelola, dan/atau mengoperasikan sistem elektronik, untuk keperluannya sendiri maupun pihak lain (definisi PP 71/2019 Pasal 1). Slide menekankan kegunaannya untuk melayani masyarakat dalam transaksi elektronik. Dasar utamanya PP 71/2019 tentang Penyelenggaraan Sistem dan Transaksi Elektronik, dan PSE wajib **mendaftar ke Komdigi**."
     },
     {
      "t": "list",
@@ -200,7 +205,7 @@
       [
        "Larangan dan pidana",
        "memperoleh, mengungkap, menggunakan, atau memalsukan data pribadi secara melawan hukum",
-       "65–70"
+       "65–70 (di UU: larangan 65–66, pidana 67–73)"
       ]
      ],
      "caption": "Matriks UU No. 27 Tahun 2022 menurut slide"
@@ -253,9 +258,9 @@
      "langkah": [
       "Detak jantung adalah data kesehatan dan sidik jari adalah data biometrik: keduanya **data pribadi spesifik** yang butuh dasar pemrosesan dan perlindungan lebih ketat.",
       "UU PDP tetap berlaku walau server di luar negeri, karena pemrosesannya berakibat hukum bagi subjek data di Indonesia.",
-      "Satu tombol untuk semua tujuan tidak memenuhi persetujuan yang eksplisit per tujuan, dan persetujuan harus tertulis atau terekam."
+      "Satu tombol untuk semua tujuan tidak memenuhi persetujuan yang sah dan eksplisit untuk tujuan tertentu yang jelas (persetujuan boleh untuk satu atau beberapa tujuan, asal spesifik), dan persetujuan harus tertulis atau terekam."
      ],
-     "jawaban": "Data spesifik, UU PDP berlaku ekstrateritorial, persetujuan tidak eksplisit dan tidak terekam"
+     "jawaban": "Data spesifik, UU PDP berlaku ekstrateritorial, persetujuan tidak spesifik dan tidak terekam"
     }
    ]
   },
