@@ -1,0 +1,390 @@
+{
+ "id": "bab-04",
+ "nomor": 4,
+ "judul": "Economy of software",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [],
+ "sumber": "Slide 2026 IF2180_11 Economy of Software, slide 1–36",
+ "satuKalimat": "Ekonomi perangkat lunak menilai apakah software layak secara bisnis: Lean Canvas merumuskan model bisnisnya dalam satu halaman sebagai hipotesis yang diuji, lalu nilai bisnisnya dihitung dengan membandingkan manfaat (penghematan, produktivitas, pendapatan) dengan seluruh ongkos lewat ROI.",
+ "jembatan": "Software yang bagus secara teknis belum tentu berhasil. Bab ini memberi dua alat: Lean Canvas untuk merumuskan siapa pelanggannya dan bagaimana menghasilkan uang, dan perhitungan ROI untuk memutuskan apakah implementasi software sepadan dengan biayanya.",
+ "bagian": [
+  {
+   "judul": "Ekonomi perangkat lunak melihat biaya, pendapatan, dan nilai",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Ekonomi perangkat lunak",
+     "x": "Dinamika keuangan dan pasar dalam **pengembangan, penerapan, dan konsumsi** perangkat lunak. Aspek yang dipertimbangkan: efisiensi biaya, peningkatan pendapatan, dan nilai yang diberikan software bagi bisnis dan pengguna akhir."
+    },
+    {
+     "t": "p",
+     "x": "**Market size dan skalabilitas**: software umumnya sangat scalable karena biaya tambahan untuk setiap pengguna baru relatif rendah. Karena itu, menargetkan pasar yang besar atau pasar niche bernilai tinggi bisa berdampak besar pada profitabilitas."
+    }
+   ]
+  },
+  {
+   "judul": "Lean Canvas merangkum model bisnis dalam satu halaman",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Rencana bisnis lengkap bisa butuh berminggu-minggu. **Lean Canvas** (2009) adalah kerangka satu halaman yang berfokus pada empat pemahaman: masalah, solusi, pasar, dan model keuangan. Kelebihannya menurut slide: **cepat** (beberapa model bisnis dalam satu sore), **ringkas** (memaksa merangkum inti produk; kamu hanya punya sekitar 30 detik untuk menarik investor dan 8 detik untuk pelanggan di landing page), **portabel** (mudah dibagikan dan diperbarui), dan **efektif** untuk pitching dan update ke tim."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 330\"><title>Sembilan kotak Lean Canvas; angka menunjukkan urutan pengisian</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"20\" width=\"136\" height=\"200\" rx=\"4\"/><text class=\"teks tebal\" x=\"30\" y=\"42\" text-anchor=\"start\">1</text><text class=\"teks teks-kecil\" x=\"88.0\" y=\"130.0\" text-anchor=\"middle\">Problem</text><rect class=\"kotak\" x=\"156\" y=\"20\" width=\"136\" height=\"100\" rx=\"4\"/><text class=\"teks tebal\" x=\"166\" y=\"42\" text-anchor=\"start\">4</text><text class=\"teks teks-kecil\" x=\"224.0\" y=\"80.0\" text-anchor=\"middle\">Solution</text><rect class=\"kotak\" x=\"156\" y=\"120\" width=\"136\" height=\"100\" rx=\"4\"/><text class=\"teks tebal\" x=\"166\" y=\"142\" text-anchor=\"start\">6</text><text class=\"teks teks-kecil\" x=\"224.0\" y=\"180.0\" text-anchor=\"middle\">Key metrics</text><rect class=\"isi-kuning\" x=\"292\" y=\"20\" width=\"136\" height=\"200\" rx=\"4\"/><text class=\"teks tebal\" x=\"302\" y=\"42\" text-anchor=\"start\">3</text><text class=\"teks teks-kecil\" x=\"360.0\" y=\"130.0\" text-anchor=\"middle\">Unique value prop.</text><rect class=\"kotak\" x=\"428\" y=\"20\" width=\"136\" height=\"100\" rx=\"4\"/><text class=\"teks tebal\" x=\"438\" y=\"42\" text-anchor=\"start\">9</text><text class=\"teks teks-kecil\" x=\"496.0\" y=\"80.0\" text-anchor=\"middle\">Unfair advantage</text><rect class=\"kotak\" x=\"428\" y=\"120\" width=\"136\" height=\"100\" rx=\"4\"/><text class=\"teks tebal\" x=\"438\" y=\"142\" text-anchor=\"start\">5</text><text class=\"teks teks-kecil\" x=\"496.0\" y=\"180.0\" text-anchor=\"middle\">Channels</text><rect class=\"isi-biru\" x=\"564\" y=\"20\" width=\"136\" height=\"200\" rx=\"4\"/><text class=\"teks tebal\" x=\"574\" y=\"42\" text-anchor=\"start\">2</text><text class=\"teks teks-kecil\" x=\"632.0\" y=\"130.0\" text-anchor=\"middle\">Customer segments</text><rect class=\"isi-merah\" x=\"20\" y=\"220\" width=\"340.0\" height=\"70\" rx=\"4\"/><text class=\"teks tebal\" x=\"30\" y=\"242\" text-anchor=\"start\">8</text><text class=\"teks teks-kecil\" x=\"190.0\" y=\"265.0\" text-anchor=\"middle\">Cost structure</text><rect class=\"isi-hijau\" x=\"360.0\" y=\"220\" width=\"340.0\" height=\"70\" rx=\"4\"/><text class=\"teks tebal\" x=\"370.0\" y=\"242\" text-anchor=\"start\">7</text><text class=\"teks teks-kecil\" x=\"530.0\" y=\"265.0\" text-anchor=\"middle\">Revenue streams</text><path class=\"garis-putus\" d=\"M360.0,14 L360.0,220\" fill=\"none\"/><text class=\"teks-redup teks-kecil\" x=\"190.0\" y=\"316\" text-anchor=\"middle\">sisi produk / perusahaan</text><text class=\"teks-redup teks-kecil\" x=\"530.0\" y=\"316\" text-anchor=\"middle\">sisi pasar / pelanggan</text></svg>",
+     "caption": "Kiri: sisi produk; kanan: sisi pasar"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kotak",
+      "Isi",
+      "Pegangan dari slide"
+     ],
+     "baris": [
+      [
+       "1 Problem",
+       "1–3 masalah utama segmen pelanggan",
+       "spesifik, mulai kecil, bisa bertingkat (nested), bisa dibuktikan salah (falsifiable)"
+      ],
+      [
+       "2 Customer segments",
+       "siapa pelanggannya",
+       "terhubung erat dengan problem; bisakah kamu menemukan mereka; pakai persona; bisa lebih dari satu jenis"
+      ],
+      [
+       "3 Unique value proposition",
+       "janji nilai, alasan pelanggan memilihmu",
+       "bukan tentang produk, tapi gabungan masalah dan pelanggan; pembeda dari kompetitor; bisa dirangkum dalam tagline"
+      ],
+      [
+       "4 Solution",
+       "produk, fitur utama, platform, kasus penggunaan inti",
+       "solusi ada di lapangan, bukan di kantor: wawancarai pelanggan"
+      ],
+      [
+       "5 Channels",
+       "cara menjangkau pelanggan",
+       "awal fokus belajar, bukan skala; cukup di tempat pelanggan berada; beberapa saluran; sekarang vs nanti; biaya penting"
+      ],
+      [
+       "6 Key metrics",
+       "KPI keberhasilan",
+       "hindari vanity metric, pakai yang actionable: OMTM, CAC, LTV, churn rate, ROI untuk pengguna"
+      ],
+      [
+       "7 Revenue streams",
+       "cara menetapkan harga",
+       "gratis atau terlalu murah menunda validasi dan menurunkan perceived value; LTV, margin kotor, pendapatan vs pengguna"
+      ],
+      [
+       "8 Cost structure",
+       "semua biaya membawa bisnis ke pasar",
+       "gaji, saluran pemasaran, CAC, operasional, burn rate, unit ekonomi; dipakai menghitung titik impas"
+      ],
+      [
+       "9 Unfair advantage",
+       "keunggulan yang tidak bisa disalin atau dibeli",
+       "informasi orang dalam, tim impian, dukungan pakar, pelanggan yang sudah ada; \"semangat\" bukan unfair advantage; sering belum ada"
+      ]
+     ],
+     "caption": "Isi sembilan kotak"
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "OMTM",
+       "en": "One Metric That Matters",
+       "arti": "Satu metrik yang paling berdampak pada pertumbuhan bisnis saat ini."
+      },
+      {
+       "term": "CAC",
+       "en": "Customer Acquisition Cost",
+       "arti": "Biaya untuk mendapatkan satu pelanggan baru."
+      },
+      {
+       "term": "LTV",
+       "en": "Lifetime Value",
+       "arti": "Total pendapatan dari satu pelanggan selama masa penggunaannya."
+      },
+      {
+       "term": "Churn rate",
+       "arti": "Persentase pelanggan yang berhenti memakai produk dalam periode tertentu."
+      },
+      {
+       "term": "Pivot",
+       "arti": "Mengubah arah ketika hipotesis di canvas terbukti salah."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Isi canvas adalah **hipotesis**, bukan fakta. Tugasmu: isi dulu, lalu buktikan atau pivot. Ada dua tonggak: **problem/solution fit** (masalahnya nyata dan solusimu menjawabnya) lalu **product/market fit** (produk benar-benar dibeli pasar, sehingga revenue dan cost mulai terisi data nyata). Slide memberi contoh canvas YouTube (2005: hosting video sulit, solusi situs berbagi video amatir, early adopters remaja, mahasiswa, pembuat film) dan Amazon (1994: toko buku daring dengan jutaan judul, unfair advantage harga rendah karena biaya operasional kecil)."
+    }
+   ]
+  },
+  {
+   "judul": "Nilai bisnis dihitung dari manfaat dikurangi ongkos",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 120\"><title>Langkah menghitung nilai bisnis software</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"14\" y=\"30\" width=\"126\" height=\"50\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"77\" y=\"60\" text-anchor=\"middle\">Tetapkan tujuan</text><line class=\"garis\" x1=\"140\" y1=\"55\" x2=\"154\" y2=\"55\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"156\" y=\"30\" width=\"126\" height=\"50\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"219\" y=\"60\" text-anchor=\"middle\">Estimasi manfaat</text><line class=\"garis\" x1=\"282\" y1=\"55\" x2=\"296\" y2=\"55\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"298\" y=\"30\" width=\"126\" height=\"50\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"361\" y=\"60\" text-anchor=\"middle\">Estimasi ongkos</text><line class=\"garis\" x1=\"424\" y1=\"55\" x2=\"438\" y2=\"55\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"440\" y=\"30\" width=\"126\" height=\"50\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"503\" y=\"60\" text-anchor=\"middle\">Hitung ROI</text><line class=\"garis\" x1=\"566\" y1=\"55\" x2=\"580\" y2=\"55\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"582\" y=\"30\" width=\"126\" height=\"50\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"645\" y=\"60\" text-anchor=\"middle\">Non-finansial</text><text class=\"teks-redup teks-kecil\" x=\"156\" y=\"104\" text-anchor=\"middle\">penghematan biaya, produktivitas, pendapatan</text></svg>",
+     "caption": "Urutan langkah dari slide"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Tetapkan tujuan implementasi**: mengurangi biaya operasional, meningkatkan produktivitas, otomatisasi tugas manual, memperbaiki pengalaman pelanggan, menambah pendapatan lewat produk baru.",
+      "**Penghematan biaya**: pengurangan tenaga kerja manual, pengurangan kesalahan (laporan salah, kerja ulang), pengurangan biaya operasional dari proses yang diotomatisasi.",
+      "**Peningkatan produktivitas**: waktu yang dihemat (misalnya tugas 8 jam menjadi 1 jam) dan peningkatan throughput tanpa menambah biaya.",
+      "**Peningkatan pendapatan**: peluang produk/layanan baru, retensi pelanggan, cross-sell/upsell."
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kelompok ongkos",
+      "Isi"
+     ],
+     "baris": [
+      [
+       "Pengembangan",
+       "tim pengembang, konsultan/outsourcing, waktu tim internal"
+      ],
+      [
+       "Infrastruktur",
+       "server (CPU, GPU), sewa cloud, jaringan, storage"
+      ],
+      [
+       "Software lain",
+       "lisensi software dan tools"
+      ],
+      [
+       "Khusus AI",
+       "data (pengumpulan, pembersihan, pelabelan) dan pelatihan model (komputasi, tuning hyperparameter)"
+      ],
+      [
+       "Implementasi dan deployment",
+       "integrasi dengan sistem lain, deployment ke produksi"
+      ],
+      [
+       "Pemeliharaan",
+       "model AI, infrastruktur, monitoring dan troubleshooting, security"
+      ],
+      [
+       "Lain-lain",
+       "pelatihan pengguna, regulasi dan kepatuhan (audit, uji etis, administrasi), biaya kesempatan, biaya penonaktifan atau penggantian"
+      ]
+     ],
+     "caption": "Ongkos sepanjang siklus hidup software"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Model penerapan",
+     "x": "**Cloud (SaaS)**: biaya awal lebih rendah, menghasilkan pendapatan operasional berkelanjutan. **On-premise**: biaya awal lebih tinggi, skala pendapatannya terbatas. **Hybrid**: gabungan keduanya."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Revenue model",
+      "Cara kerja"
+     ],
+     "baris": [
+      [
+       "Lisensi",
+       "biaya satu kali atau berulang untuk penggunaan"
+      ],
+      [
+       "Berlangganan",
+       "pendapatan berulang, sering dengan harga bertingkat"
+      ],
+      [
+       "Freemium",
+       "versi dasar gratis, fitur premium berbayar"
+      ],
+      [
+       "Berbasis penggunaan",
+       "biaya sesuai metrik pemakaian; umum di SaaS"
+      ]
+     ],
+     "caption": "Empat model pendapatan software"
+    },
+    {
+     "t": "rumus",
+     "nama": "Return on investment",
+     "tex": "\\text{ROI} = \\frac{\\text{nilai} - \\text{biaya}}{\\text{biaya}} \\times 100\\%",
+     "simbol": [
+      [
+       "\\text{nilai}",
+       "total nilai yang dihasilkan: penghematan + produktivitas + peningkatan pendapatan"
+      ],
+      [
+       "\\text{biaya}",
+       "seluruh biaya implementasi"
+      ]
+     ],
+     "kapan": "Menilai apakah implementasi software sepadan; negatif berarti rugi pada periode itu"
+    },
+    {
+     "t": "contoh",
+     "judul": "ROI tahun pertama (contoh slide)",
+     "soal": "Software menghemat Rp100 juta/tahun dari tenaga kerja dan menambah pendapatan Rp50 juta/tahun lewat otomatisasi penjualan. Biaya implementasi Rp200 juta. Hitung ROI tahun pertama.",
+     "langkah": [
+      "Nilai yang dihasilkan: 100 + 50 = Rp150 juta.",
+      "ROI = (150 − 200) / 200 × 100% = −25%.",
+      "Negatif berarti rugi di tahun pertama; dalam jangka panjang untung setelah nilai kumulatif melampaui biaya implementasi."
+     ],
+     "jawaban": "−25%"
+    },
+    {
+     "t": "contoh",
+     "judul": "Kapan ROI menjadi positif",
+     "soal": "Dengan angka yang sama dan biaya implementasi sekali saja, berapa ROI kumulatif setelah dua tahun?",
+     "langkah": [
+      "Nilai dua tahun: 2 × 150 = Rp300 juta.",
+      "ROI = (300 − 200) / 200 × 100% = 50%."
+     ],
+     "jawaban": "50%"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Pembagi ROI adalah **biaya implementasi**, bukan nilai yang dihasilkan. Dan manfaat non-finansial tidak masuk rumus: kecepatan pengambilan keputusan, peluang inovasi lanjutan, dan pengalaman pelanggan yang lebih baik dicatat terpisah karena sulit diukur, padahal berkontribusi pada nilai jangka panjang."
+    },
+    {
+     "t": "p",
+     "x": "Untuk memperkirakan angka-angka tersebut, lihat studi kasus perusahaan lain di industri serupa; data benchmark membantu memprediksi dampak. Kesimpulan slide: software berpotensi memberi nilai besar (efisiensi, penghematan, pendapatan baru), tetapi keberhasilannya bergantung pada pemahaman dan mitigasi risiko."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Ekonomi software: dinamika keuangan dan pasar dalam pengembangan, penerapan, konsumsi; aspek efisiensi biaya, pendapatan, nilai",
+  "Lean Canvas (2009): 9 kotak, cepat, ringkas, portabel, efektif; isinya hipotesis yang dibuktikan atau di-pivot",
+  "Urutan isi: problem, customer segments, UVP, solution, channels, key metrics, revenue, costs, unfair advantage",
+  "Metrik: OMTM, CAC, LTV, churn, ROI untuk pengguna; hindari vanity metric",
+  "Langkah nilai bisnis: tujuan → estimasi penghematan/produktivitas/pendapatan → ongkos → ROI → manfaat non-finansial",
+  "ROI = (nilai − biaya) / biaya × 100%; contoh slide 150 vs 200 juta = −25%",
+  "Revenue model: lisensi, berlangganan, freemium, berbasis penggunaan"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Ekonomi perangkat lunak",
+   "belakang": "Dinamika keuangan dan pasar dalam pengembangan, penerapan, dan konsumsi software."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat fokus Lean Canvas",
+   "belakang": "Masalah, solusi, pasar, model keuangan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat kelebihan Lean Canvas",
+   "belakang": "Cepat, ringkas, portabel, efektif."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Sembilan kotak Lean Canvas",
+   "belakang": "Problem, customer segments, UVP, solution, channels, key metrics, revenue streams, cost structure, unfair advantage."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Unique value proposition",
+   "belakang": "Janji nilai; alasan utama pelanggan memilihmu. Bukan tentang produk, pembeda dari kompetitor, bisa jadi tagline."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Unfair advantage",
+   "belakang": "Keunggulan yang tidak bisa disalin atau dibeli (orang dalam, tim impian, pakar, pelanggan existing). Semangat bukan unfair advantage."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "CAC vs LTV",
+   "belakang": "CAC: biaya mendapatkan satu pelanggan baru. LTV: total pendapatan dari satu pelanggan selama masa pakainya."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Churn rate",
+   "belakang": "Persentase pelanggan yang berhenti memakai produk dalam periode tertentu."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Problem/solution fit vs product/market fit",
+   "belakang": "Pertama: masalah nyata dan solusi menjawabnya. Kedua: produk benar-benar diterima pasar."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Rumus ROI",
+   "belakang": "(Total nilai yang dihasilkan − biaya implementasi) / biaya implementasi × 100%."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat revenue model",
+   "belakang": "Lisensi, berlangganan, freemium, berbasis penggunaan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "SaaS vs on-premise",
+   "belakang": "SaaS: biaya awal rendah, pendapatan berkelanjutan. On-premise: biaya awal tinggi, skala pendapatan terbatas."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Manfaat non-finansial",
+   "belakang": "Kecepatan pengambilan keputusan, inovasi, pengalaman pelanggan lebih baik."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b04-1",
+   "level": 1,
+   "tipe": "hitungan",
+   "soal": "Sistem antrean digital menghemat Rp120 juta/tahun biaya operasional dan menambah pendapatan Rp60 juta/tahun. Biaya implementasinya Rp150 juta. Berapa ROI tahun pertama?",
+   "jawaban": "20%",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Nilai = 120 + 60 = 180 juta. ROI = (180 − 150) / 150 × 100% = 20%."
+    }
+   ]
+  },
+  {
+   "id": "b04-2",
+   "level": 1,
+   "tipe": "benar-salah",
+   "soal": "Benar atau salah tentang Lean Canvas: (A) disusun dalam beberapa bulan seperti rencana bisnis, (B) isi awalnya adalah hipotesis, (C) UVP berisi daftar fitur produk, (D) \"tim yang sangat bersemangat\" adalah unfair advantage yang kuat, (E) jumlah unduhan tanpa konteks termasuk vanity metric.",
+   "jawaban": "A salah, B benar, C salah, D salah, E benar",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Lean Canvas bisa dibuat dalam satu sore. UVP bukan tentang produk tetapi alasan pelanggan memilihmu. Semangat bisa dimiliki siapa saja, jadi bukan unfair advantage."
+    }
+   ]
+  },
+  {
+   "id": "b04-3",
+   "level": 2,
+   "tipe": "pg",
+   "soal": "Startup menawarkan aplikasinya gratis selamanya untuk semua fitur agar cepat mendapat pengguna. Risiko yang disebut slide adalah",
+   "pilihan": [
+    "Validasi produk tertunda dan nilai yang dipersepsikan pengguna rendah",
+    "CAC menjadi nol sehingga LTV tidak bisa dihitung",
+    "Churn rate pasti naik menjadi 100%",
+    "Software tidak lagi scalable"
+   ],
+   "jawaban": "Validasi produk tertunda dan nilai yang dipersepsikan pengguna rendah",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Orang mudah mendaftar ke yang gratis, sehingga jumlah pendaftar tidak membuktikan mereka mau membayar; produk gratis juga dipersepsikan kurang bernilai."
+    }
+   ]
+  }
+ ]
+}

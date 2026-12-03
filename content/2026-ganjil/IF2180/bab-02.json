@@ -1,0 +1,328 @@
+{
+ "id": "bab-02",
+ "nomor": 2,
+ "judul": "Kategori lisensi perangkat lunak",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-01"
+ ],
+ "sumber": "Slide 2026 IF2180_9 HKI dan Lisensi Software, slide 42–69",
+ "satuKalimat": "Software dikategorikan dari kebebasan yang diberikan kepada penggunanya: free software dan open source memberi kode sumber serta hak mengubah dan menyebarkan, copyleft memaksa kebebasan itu tetap menempel, public domain tidak punya pemilik sama sekali, sedangkan proprietary, freeware, shareware, private, dan commercial membatasinya.",
+ "jembatan": "Di [[bab-01]] kamu belajar bahwa program komputer dilindungi hak cipta dan pemiliknya memberi izin pakai lewat lisensi. Bab ini membahas isi lisensi itu: seberapa bebas kamu boleh menjalankan, membaca, mengubah, dan membagikan sebuah software. Kata kuncinya: **gratis tidak sama dengan bebas**.",
+ "bagian": [
+  {
+   "judul": "Free berarti bebas, bukan gratis",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kata \"free\" dalam bahasa Inggris punya dua arti: bebas (free speech) dan gratis (free beer). Kategori lisensi software memisahkan keduanya. **Free software** soal kebebasan, **freeware** soal harga. Software bisa bebas tapi dijual, dan bisa gratis tapi sama sekali tidak bebas."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 366\"><title>Kategori software menurut kebebasan yang diberikan kepada pengguna</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-hijau\" x=\"20\" y=\"30\" width=\"330\" height=\"300\" rx=\"10\"/><text class=\"teks tebal\" x=\"185\" y=\"52\" text-anchor=\"middle\">free software</text><rect class=\"isi-merah\" x=\"380\" y=\"30\" width=\"320\" height=\"300\" rx=\"10\"/><text class=\"teks tebal\" x=\"540\" y=\"52\" text-anchor=\"middle\">non-free (proprietary)</text><rect class=\"kotak\" x=\"40\" y=\"70\" width=\"290\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"185\" y=\"95\" text-anchor=\"middle\">public domain dengan kode sumber</text><rect class=\"kotak\" x=\"40\" y=\"120\" width=\"290\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"185\" y=\"145\" text-anchor=\"middle\">lisensi permisif (lax)</text><rect class=\"kotak\" x=\"40\" y=\"170\" width=\"290\" height=\"90\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"185\" y=\"190\" text-anchor=\"middle\">copylefted software</text><rect class=\"isi-biru\" x=\"70\" y=\"205\" width=\"230\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"185\" y=\"230\" text-anchor=\"middle\">di bawah GNU GPL</text><path class=\"garis-putus\" d=\"M30,66 L340,66 L340,300 L30,300 Z\" fill=\"none\"/><text class=\"teks-redup teks-kecil\" x=\"185\" y=\"290\" text-anchor=\"middle\">kira-kira = open source software</text><rect class=\"kotak\" x=\"400\" y=\"70\" width=\"280\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"540\" y=\"95\" text-anchor=\"middle\">public domain tanpa kode sumber</text><rect class=\"kotak\" x=\"400\" y=\"120\" width=\"280\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"540\" y=\"145\" text-anchor=\"middle\">shareware (coba dulu, lalu bayar)</text><rect class=\"kotak\" x=\"400\" y=\"170\" width=\"280\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"540\" y=\"195\" text-anchor=\"middle\">freeware (gratis, tanpa kode)</text><rect class=\"kotak\" x=\"400\" y=\"220\" width=\"280\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"540\" y=\"245\" text-anchor=\"middle\">private (hanya dipakai internal)</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"352\" text-anchor=\"middle\">commercial software (dijual demi untung) bisa berada di kedua sisi</text></svg>",
+     "caption": "Peta kategori (diadaptasi dari pembagian GNU): kiri memberi kebebasan, kanan membatasi"
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Free software (perangkat lunak bebas)",
+     "x": "Software yang penggunanya bebas menjalankan, menyalin, mendistribusikan, mempelajari, mengubah, dan meningkatkannya. Sebuah program disebut free software bila penggunanya punya **empat kebebasan esensial** (0–3)."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 126\"><title>Empat kebebasan esensial free software; kotak kuning butuh akses kode sumber</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"20\" width=\"160\" height=\"90\" rx=\"8\"/><text class=\"teks tebal\" x=\"100\" y=\"48\" text-anchor=\"middle\">kebebasan 0</text><text class=\"teks teks-kecil\" x=\"100\" y=\"74\" text-anchor=\"middle\">menjalankan</text><text class=\"teks-redup teks-kecil\" x=\"100\" y=\"94\" text-anchor=\"middle\">untuk tujuan apa pun</text><rect class=\"isi-kuning\" x=\"195\" y=\"20\" width=\"160\" height=\"90\" rx=\"8\"/><text class=\"teks tebal\" x=\"275\" y=\"48\" text-anchor=\"middle\">kebebasan 1</text><text class=\"teks teks-kecil\" x=\"275\" y=\"74\" text-anchor=\"middle\">pelajari dan ubah</text><text class=\"teks-redup teks-kecil\" x=\"275\" y=\"94\" text-anchor=\"middle\">perlu kode sumber</text><rect class=\"kotak\" x=\"370\" y=\"20\" width=\"160\" height=\"90\" rx=\"8\"/><text class=\"teks tebal\" x=\"450\" y=\"48\" text-anchor=\"middle\">kebebasan 2</text><text class=\"teks teks-kecil\" x=\"450\" y=\"74\" text-anchor=\"middle\">sebar salinan</text><text class=\"teks-redup teks-kecil\" x=\"450\" y=\"94\" text-anchor=\"middle\">membantu sesama</text><rect class=\"isi-kuning\" x=\"545\" y=\"20\" width=\"160\" height=\"90\" rx=\"8\"/><text class=\"teks tebal\" x=\"625\" y=\"48\" text-anchor=\"middle\">kebebasan 3</text><text class=\"teks teks-kecil\" x=\"625\" y=\"74\" text-anchor=\"middle\">sebar versi ubahan</text><text class=\"teks-redup teks-kecil\" x=\"625\" y=\"94\" text-anchor=\"middle\">perlu kode sumber</text></svg>",
+     "caption": "Kebebasan 1 dan 3 mensyaratkan akses ke kode sumber"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Free software **tidak harus gratis**. Catatan slide untuk kebebasan 2 dan 3: salinan boleh didistribusikan secara gratis ataupun dengan biaya. Jadi pernyataan \"free software selalu gratis\" salah."
+    },
+    {
+     "t": "list",
+     "items": [
+      "Sistem operasi: GNU/Linux, BSD, Darwin, Debian, Ubuntu, OpenSolaris",
+      "Pemutar media: Rhythmbox, VLC, Amarok; kompilator GCC, debugger GDB, C libraries",
+      "Server: BIND, Sendmail, Apache HTTP Server, Samba; RDBMS: MySQL, PostgreSQL",
+      "Bahasa: Perl, PHP, Python, Ruby, Tcl; GUI: X Window System, GNOME, KDE, Xfce",
+      "OpenOffice.org, LibreOffice, Mozilla Firefox, GIMP; TeX dan LaTeX; Expect, Nagios, MediaWiki; format berkas ogg"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Open source menekankan metode kolaborasi, copyleft mengunci kebebasan",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Open source dan free software hampir selalu menunjuk program yang sama, tapi berangkat dari sudut pandang berbeda. Free software adalah **gerakan sosial** yang pada akhirnya juga mendorong kolaborasi; open source dipandang sebagai **metodologi pengembangan** yang bertujuan mendorong kolaborasi."
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Open Source Definition (OSI)",
+     "x": "Tiga syarat utama yang ditekankan slide: **redistribusi bebas** (boleh didistribusikan ulang tanpa batasan, gratis maupun berbayar), **kode sumber** harus tersedia agar bisa dipelajari, dimodifikasi, dan diperbaiki, dan **karya turunan** boleh dibuat dan didistribusikan."
+    },
+    {
+     "t": "p",
+     "x": "Contoh OSS dari slide: Linux, Mozilla Firefox, Apache web server, LibreOffice, OpenOffice, GIMP, Blender, WordPress, Android, Git, Kubernetes, Docker. Organisasi pendukungnya antara lain Linux Foundation, Mozilla Foundation, dan Open Source Initiative."
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Copylefted software",
+     "x": "Free software yang ketentuan distribusinya memastikan **semua salinan dari semua versinya tetap memiliki ketentuan distribusi yang sama**. Lisensi copyleft umumnya melarang menambahkan persyaratan baru dan mewajibkan kode sumber tersedia. Tujuannya: mencegah free software dan versi modifikasinya diubah menjadi proprietary."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Copyleft seperti resep warisan yang boleh kamu salin dan ubah sesukamu, dengan satu syarat: siapa pun yang menerima resep versimu juga harus boleh menyalin dan mengubahnya. Caranya unik: program **di-hak-cipta-kan dulu**, lalu ditambah ketentuan distribusi, sehingga hukum hak cipta justru dipakai untuk menjaga kebebasan."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**GNU General Public License (GPL)**: lisensi copyleft paling terkenal; dipakai Linux, GCC, dan hampir seluruh paket GNU. Pemberitahuan GPL berisi nama program, tahun dan nama pemegang hak cipta, pernyataan bahwa program boleh diredistribusi/diubah di bawah GPL versi 3 atau lebih baru, dan pernyataan tanpa garansi.",
+      "**Mozilla Public License (MPL)**: dipakai Firefox dan proyek Mozilla lain; mengizinkan modifikasi dan karya turunan dengan tetap menjaga kebebasan yang sama."
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Public domain tidak punya pemilik",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Public domain software",
+     "x": "Software yang tidak memiliki kepemilikan apa pun: tanpa hak cipta, merek, atau paten. Siapa pun boleh memodifikasi, mendistribusikan, bahkan menjualnya tanpa atribusi atau izin tambahan."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Klasik (sebelum 1988)**: ELIZA (1966), program percakapan komputer terkenal. ELIZA bekerja seperti sistem pakar sederhana: input pengguna dicocokkan dengan pola (pattern matching) di basis pengetahuan, lalu jawabannya disusun ulang dari kata-kata pengguna, meniru gaya psikoterapis Rogerian. Slide juga menunjukkan chatbot mirip ELIZA yang ditulis ulang dengan regex.",
+      "**Modern (setelah 1988)**: SQLite (2000). Seluruh kode dan dokumentasinya didedikasikan ke public domain; slide menegaskan SQLite **open-source tetapi bukan open-contribution**: siapa pun boleh memakai kodenya, tetapi kontribusi dari luar tidak diterima begitu saja agar status public domain-nya tidak tercemar."
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Aspek",
+      "Free software",
+      "Open source",
+      "Freeware",
+      "Public domain"
+     ],
+     "baris": [
+      [
+       "Arti kata kunci",
+       "\"free\" = kebebasan",
+       "\"open\" = akses kode + hak memakai, mempelajari, mengubah, menyebarkan",
+       "\"free\" = harga (gratis)",
+       "milik publik sepenuhnya"
+      ],
+      [
+       "Landasan filosofi",
+       "gerakan sosial",
+       "metodologi pengembangan",
+       "tujuan pemasaran",
+       "pelepasan hak cipta"
+      ],
+      [
+       "Aturan dasar",
+       "empat kebebasan (GNU)",
+       "Open Source Definition (OSI)",
+       "tidak ada",
+       "Creative Commons"
+      ],
+      [
+       "Pasti gratis?",
+       "tidak harus",
+       "tidak harus",
+       "ya",
+       "ya"
+      ],
+      [
+       "Dilindungi hak cipta?",
+       "ya",
+       "ya",
+       "ya",
+       "tidak"
+      ]
+     ],
+     "caption": "Tabel pembanding dari slide; baris terakhir sering keluar"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Hanya public domain yang **tidak** dilindungi hak cipta. Free software dan open source tetap berhak cipta; kebebasannya datang dari lisensi yang diberikan pemegang hak cipta."
+    }
+   ]
+  },
+  {
+   "judul": "Lima kategori yang membatasi pengguna",
+   "blok": [
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Proprietary software",
+       "arti": "Software tidak bebas (non-free). Ciri: pembatasan penggunaan (tidak bebas menjalankan sesuai keinginan), redistribusi terbatas (perlu izin pemilik hak cipta), pembatasan modifikasi (perlu izin khusus atau praktis tidak bisa)."
+      },
+      {
+       "term": "Freeware",
+       "arti": "Bisa dipakai tanpa biaya, tapi tanpa kode sumber dan tanpa kebebasan mengubah atau menyebarkan ulang. Tetap bertujuan komersial, biasanya lewat fitur premium. Contoh: Skype (fitur premium berbayar), Adobe Acrobat Reader (membaca gratis, mengedit berbayar)."
+      },
+      {
+       "term": "Shareware",
+       "arti": "Salinannya boleh disebarkan, tetapi pengguna yang ingin terus memakai harus membayar lisensi, biasanya setelah masa coba gratis berakhir. Bukan software bebas: umumnya tanpa kode sumber."
+      },
+      {
+       "term": "Private software",
+       "arti": "Dikembangkan untuk satu pengguna saja, biasanya organisasi. Hanya dipakai pembuatnya dan tidak dilepas ke publik, baik kode sumber maupun binary. Contoh: sistem inventaris, pelacakan proyek, atau ERP internal perusahaan."
+      },
+      {
+       "term": "Commercial software (payware)",
+       "arti": "Dikembangkan terutama untuk dijual atau dipakai secara komersial demi keuntungan lewat penjualan, langganan, atau lisensi. Bisa proprietary atau FOSS, tapi biasanya membatasi ketat penggunaan, distribusi, dan modifikasi. Contoh: Microsoft Windows dan paket Adobe."
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Mengkategorikan lisensi dari ciri-cirinya",
+     "soal": "Tentukan kategori: (a) aplikasi edit foto yang bisa diunduh gratis tanpa kode sumber, fitur ekspor resolusi tinggi berbayar; (b) program yang boleh disebar, tapi setelah 30 hari muncul permintaan membeli lisensi; (c) library dengan kode sumber, siapa pun yang mendistribusikan versi ubahannya wajib memakai lisensi yang sama; (d) aplikasi absensi yang hanya dipakai karyawan satu bank; (e) kode yang pembuatnya lepaskan tanpa hak cipta sama sekali.",
+     "langkah": [
+      "(a) Gratis tapi tanpa kebebasan dan bertujuan komersial lewat fitur premium: **freeware**.",
+      "(b) Boleh disebar, tetapi pemakaian lanjut harus bayar setelah masa coba: **shareware**.",
+      "(c) Kebebasan dikunci agar tetap menempel di semua turunan: **copyleft** (misalnya GPL).",
+      "(d) Satu pengguna, tidak dirilis ke publik: **private software**.",
+      "(e) Tanpa kepemilikan: **public domain**."
+     ],
+     "jawaban": "Freeware, shareware, copyleft, private, public domain"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Cara cepat membedakan: tanyakan tiga hal. Apakah ada kode sumber? Bolehkah diubah dan disebar? Apakah harus bayar? Free/OSS: ya, ya, tidak harus. Freeware: tidak, tidak, tidak. Shareware: biasanya tidak, boleh disebar, bayar setelah coba. Proprietary: tidak, tidak, tergantung."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Free software: empat kebebasan (0 menjalankan, 1 mempelajari dan mengubah, 2 menyebarkan salinan, 3 menyebarkan versi modifikasi); tidak harus gratis",
+  "OSS: metodologi kolaborasi; OSD menuntut redistribusi bebas, kode sumber, karya turunan",
+  "Copyleft: semua salinan dan turunan wajib berketentuan sama, melarang syarat tambahan, wajib kode sumber; contoh GPL dan MPL",
+  "Public domain: tanpa hak cipta, merek, paten; contoh ELIZA (1966) dan SQLite (2000)",
+  "Proprietary membatasi penggunaan, redistribusi, modifikasi; freeware gratis tapi tidak bebas; shareware bayar setelah coba; private hanya internal; commercial demi keuntungan"
+ ],
+ "flashcard": [
+  {
+   "jenis": "konsep",
+   "depan": "Empat kebebasan free software",
+   "belakang": "0 menjalankan untuk tujuan apa pun; 1 mempelajari dan mengubah; 2 mendistribusikan salinan; 3 mendistribusikan versi modifikasi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kebebasan mana yang butuh kode sumber",
+   "belakang": "Kebebasan 1 dan 3."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Free software vs OSS (filosofi)",
+   "belakang": "Free software: gerakan sosial (aturan: empat kebebasan GNU). OSS: metodologi pengembangan (aturan: Open Source Definition OSI)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga syarat OSD di slide",
+   "belakang": "Redistribusi bebas, kode sumber tersedia, karya turunan diizinkan."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Copyleft",
+   "belakang": "Free software yang memastikan semua salinan dan versinya memiliki ketentuan distribusi yang sama; melarang syarat tambahan dan mewajibkan kode sumber."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Contoh lisensi copyleft",
+   "belakang": "GNU GPL (Linux, GCC, paket GNU) dan Mozilla Public License (Firefox)."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Public domain software",
+   "belakang": "Software tanpa kepemilikan (hak cipta, merek, paten); boleh diubah, disebar, dijual tanpa izin. Contoh ELIZA, SQLite."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kategori yang tidak dilindungi hak cipta",
+   "belakang": "Hanya public domain. Free software, OSS, dan freeware tetap berhak cipta."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Freeware",
+   "belakang": "Gratis dipakai, tanpa kode sumber dan tanpa kebebasan mengubah/menyebar; tujuan komersial lewat fitur premium. Contoh Skype, Adobe Acrobat Reader."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Shareware",
+   "belakang": "Boleh disebar, tetapi harus membayar lisensi untuk terus memakai setelah masa coba."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Private software",
+   "belakang": "Dikembangkan dan dipakai satu organisasi saja; tidak dirilis ke publik (kode maupun binary)."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Commercial software",
+   "belakang": "Payware: dibuat untuk dijual demi keuntungan; bisa proprietary atau FOSS, biasanya membatasi ketat."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b02-1",
+   "level": 1,
+   "tipe": "benar-salah",
+   "soal": "Benar atau salah tentang free software: (A) harus selalu dibagikan tanpa biaya, (B) pengguna boleh memakai program untuk tujuan apa pun, (C) kebebasan mengubah program butuh akses ke kode sumber, (D) tidak dilindungi hak cipta, (E) contohnya PostgreSQL dan GIMP.",
+   "jawaban": "A salah, B benar, C benar, D salah, E benar",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Free software boleh dijual (A salah) dan tetap berhak cipta (D salah); kebebasannya diberikan lewat lisensi."
+    }
+   ]
+  },
+  {
+   "id": "b02-2",
+   "level": 2,
+   "tipe": "pg",
+   "soal": "Sebuah perusahaan mengambil library ber-GPL, mengubahnya, lalu ingin menjual versi ubahannya sebagai software tertutup tanpa kode sumber. Menurut prinsip copyleft,",
+   "pilihan": [
+    "Tidak boleh, karena versi turunan harus didistribusikan dengan ketentuan yang sama, termasuk kode sumber",
+    "Boleh, karena free software tidak harus gratis",
+    "Boleh, asalkan menyebut nama pembuat aslinya",
+    "Tidak boleh, karena software GPL dilarang dijual"
+   ],
+   "jawaban": "Tidak boleh, karena versi turunan harus didistribusikan dengan ketentuan yang sama, termasuk kode sumber",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Menjual itu boleh (pilihan terakhir salah), yang dilarang adalah menutup kebebasannya. Copyleft dibuat tepat untuk mencegah free software berubah menjadi proprietary."
+    }
+   ]
+  },
+  {
+   "id": "b02-3",
+   "level": 2,
+   "tipe": "benar-salah",
+   "soal": "Benar atau salah: (A) freeware memberi kebebasan memodifikasi karena gratis, (B) shareware biasanya tidak menyertakan kode sumber, (C) private software dirilis ke publik dalam bentuk binary, (D) commercial software bisa berupa software open source, (E) SQLite menerima kontribusi kode dari siapa saja karena open source.",
+   "jawaban": "A salah, B benar, C salah, D benar, E salah",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Freeware gratis tapi tidak bebas. Private software tidak dirilis sama sekali. SQLite open-source tetapi bukan open-contribution."
+    }
+   ]
+  }
+ ]
+}
