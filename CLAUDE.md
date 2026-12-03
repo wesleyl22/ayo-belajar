@@ -15,5 +15,5 @@ Public study site (Next.js static export on Vercel) built from JSON content writ
 
 ## UI
 - The visual direction is written at the top of `app/globals.css` (adapted from unslop by Damir Sokolovsky, @heydamir, CC BY 4.0; keep the credit). Warm dark neutral ramp, one accent (highlighter yellow `--acc`), semantic `--pos`/`--neg` only for meaning.
-- Chrome stays quiet: hairline borders, weights 400–600, sentence case, spacing on a 4px grid, one easing curve (`--ease`), line icons at stroke 1.5. Rich color belongs in diagrams and the chapter map; boxes are neutral except intuisi (blue), catatan (orange), jebakan (red) and sering-keluar (highlighter).
+- Chrome stays quiet: hairline borders, weights 400–600, sentence case, spacing on a 4px grid, one easing curve (`--ease`), line icons at stroke 1.5. Every content block that is not plain text has its own hue so it is noticed (see the header of app/globals.css); the chrome stays quiet.
 - No gradients between hues, glows, emoji, uppercase tracked labels, italic emphasis, or trailing periods on headings and labels.
