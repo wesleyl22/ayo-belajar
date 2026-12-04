@@ -9,7 +9,7 @@
   "bab-04"
  ],
  "sumber": "Slide 2025 Bab 9 Estimasi Parameter Populasi (slide 1–56); slide 2026 untuk bab ini belum diunggah",
- "satuKalimat": "Parameter populasi ditaksir dari sampel dengan satu angka (taksiran titik yang tak bias dan efisien) atau dengan selang yang memuat parameter dengan tingkat kepercayaan (1 − α), dan bentuk selangnya ditentukan oleh distribusi sampel dari [[bab-04]]: z, t, χ², atau F.",
+ "satuKalimat": "Parameter populasi ditaksir dari sampel dengan satu angka (taksiran titik yang tak bias dan efisien) atau dengan selang yang memuat parameter dengan tingkat kepercayaan (1 − α), dan bentuk selangnya ditentukan oleh distribusi sampel dari bab 4: z, t, χ², atau F.",
  "jembatan": "[[bab-04]] bergerak dari populasi ke sampel: bila μ diketahui, seberapa mungkin rataan sampel sekian? Bab ini membalik arahnya: kita hanya punya sampel, lalu ingin tahu di mana kira-kira μ (atau p, σ², selisih rataan) berada. Rumusnya hampir sama, hanya disusun ulang.",
  "bagian": [
   {

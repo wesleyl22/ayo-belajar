@@ -9,7 +9,7 @@
   "bab-06"
  ],
  "sumber": "Slide 2025 Bab 10 Tes Hipotesa (slide 33–36, 41–69); slide 2026 untuk bab ini belum diunggah",
- "satuKalimat": "Langkah ujinya selalu sama seperti di [[bab-06]]; yang berganti hanya statistik ujinya: z atau t untuk rataan, binomial atau z untuk proporsi, χ² untuk satu variansi, F untuk dua variansi, dan χ² = Σ(o − e)²/e untuk data kategori.",
+ "satuKalimat": "Langkah ujinya selalu sama seperti di bab 6; yang berganti hanya statistik ujinya: z atau t untuk rataan, binomial atau z untuk proporsi, χ² untuk satu variansi, F untuk dua variansi, dan χ² = Σ(o − e)²/e untuk data kategori.",
  "jembatan": "[[bab-06]] memberi kerangka: hipotesis, α, daerah kritis, nilai-P. Bab ini adalah katalog statistik ujinya. Kuncinya bukan menghafal semua rumus satu per satu, tetapi mengenali dari soal apa yang diuji, lalu memilih baris tabel yang tepat.",
  "bagian": [
   {
