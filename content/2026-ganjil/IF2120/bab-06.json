@@ -1,0 +1,357 @@
+{
+ "id": "bab-06",
+ "nomor": 6,
+ "judul": "Uji hipotesis: konsep, galat tipe I dan II",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-04"
+ ],
+ "sumber": "Slide 2025 Bab 10 Tes Hipotesa (slide 1–32, 37–40); slide 2026 untuk bab ini belum diunggah",
+ "satuKalimat": "Uji hipotesis memutuskan apakah data sampel cukup kuat untuk menolak sebuah klaim H₀ tentang parameter populasi; karena keputusannya berdasarkan sampel, bisa salah dengan dua cara: menolak H₀ yang benar (tipe I, peluangnya α) atau menerima H₀ yang salah (tipe II, peluangnya β).",
+ "jembatan": "Di [[bab-05]] kita bertanya \"di mana μ berada?\". Di sini pertanyaannya \"apakah μ = 70 masuk akal?\". Alatnya sama, distribusi sampel dari [[bab-04]], tetapi hasil akhirnya keputusan ya/tidak dan kesadaran akan seberapa besar peluang keputusan itu keliru.",
+ "bagian": [
+  {
+   "judul": "Hipotesis nol dan alternatif",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Uji hipotesis seperti pengadilan. Terdakwa dianggap tidak bersalah (H₀) sampai bukti cukup kuat untuk menyatakan sebaliknya (H₁). \"H₀ diterima\" sebenarnya berarti \"bukti belum cukup\", bukan \"H₀ terbukti benar\"."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Uji hipotesis statistik",
+       "arti": "Prosedur yang dikenakan pada sampel acak untuk menyimpulkan apakah H₀, pernyataan tentang nilai parameter satu atau lebih populasi, diterima atau ditolak."
+      },
+      {
+       "term": "Hipotesis nol (H₀)",
+       "arti": "Hipotesis yang dirumuskan dari parameter populasi yang akan diuji, biasanya berbentuk kesamaan, misalnya $\\mu=\\mu_0$."
+      },
+      {
+       "term": "Hipotesis alternatif (H₁)",
+       "arti": "Hipotesis tandingan H₀; berisi hal yang ingin dibuktikan, misalnya $\\mu>\\mu_0$."
+      },
+      {
+       "term": "Statistik uji",
+       "en": "test statistic",
+       "arti": "Transformasi nilai sampel ke nilai yang distribusinya diketahui, misalnya z normal baku."
+      },
+      {
+       "term": "Daerah kritis",
+       "en": "critical region",
+       "arti": "Himpunan nilai statistik uji yang membuat H₀ ditolak; batasnya disebut nilai kritis."
+      },
+      {
+       "term": "Tingkat signifikansi (α)",
+       "arti": "Peluang galat tipe I yang ditetapkan sebelum pengujian."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Slide merangkum konsep dasarnya dalam lima pasang: dua hipotesis (H₀ dan H₁), dua tipe galat (α dan β), statistik uji, dua cara menarik kesimpulan (daerah kritis dan nilai-P), serta dua bentuk uji (satu arah dan dua arah)."
+    },
+    {
+     "t": "contoh",
+     "judul": "Vaksin baru (ilustrasi slide)",
+     "soal": "Vaksin lama efektif 25% setelah 2 tahun. Vaksin baru dianggap lebih baik bila dari 20 orang, lebih dari 8 tidak tertular. Tuliskan hipotesis, daerah kritis, dan hitung α.",
+     "langkah": [
+      "X = banyak orang yang tidak tertular, binomial dengan n = 20. $H_0: p=\\tfrac14$ (sama efektif), $H_1: p>\\tfrac14$ (lebih baik).",
+      "Daerah kritis: $x>8$; daerah penerimaan: $x\\le8$; nilai kritis 8.",
+      "$\\alpha=P(X>8;\\,p=\\tfrac14)=1-\\sum_{x=0}^{8}b(x;20,\\tfrac14)=1-0{,}9591=0{,}0409$."
+     ],
+     "jawaban": "α = 0,0409, artinya 4,09% peluang menyatakan vaksin baru lebih baik padahal tidak"
+    }
+   ]
+  },
+  {
+   "judul": "Dua jenis galat",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "",
+      "H₀ benar",
+      "H₀ salah"
+     ],
+     "baris": [
+      [
+       "Tidak menolak H₀",
+       "keputusan benar",
+       "**galat tipe II** (β)"
+      ],
+      [
+       "Menolak H₀",
+       "**galat tipe I** (α)",
+       "keputusan benar"
+      ]
+     ],
+     "caption": "Empat kemungkinan hasil uji"
+    },
+    {
+     "t": "rumus",
+     "nama": "Peluang galat",
+     "tex": "\\alpha=P(\\text{tolak }H_0\\mid H_0\\text{ benar}),\\qquad \\beta=P(\\text{terima }H_0\\mid H_1\\text{ benar})",
+     "simbol": [
+      [
+       "\\alpha",
+       "tingkat signifikansi"
+      ],
+      [
+       "1-\\beta",
+       "kuasa (power) uji: peluang menolak H₀ yang memang salah"
+      ]
+     ],
+     "kapan": "β hanya bisa dihitung untuk satu nilai alternatif tertentu, misalnya p = 1/2 atau μ = 70"
+    },
+    {
+     "t": "contoh",
+     "judul": "Galat tipe II pada vaksin (lanjutan slide)",
+     "soal": "Dengan aturan yang sama, hitung β bila sebenarnya p = 1/2. Lalu hitung α dan β bila n = 100 dengan nilai kritis 36.",
+     "langkah": [
+      "$\\beta=P(X\\le8;\\,p=\\tfrac12)=\\sum_{x=0}^{8}b(x;20,\\tfrac12)=0{,}2517$.",
+      "n = 100: aproksimasi normal. Di bawah H₀: $\\mu=25$, $\\sigma=\\sqrt{100\\cdot\\tfrac14\\cdot\\tfrac34}=4{,}33$; $z=(36{,}5-25)/4{,}33=2{,}66$; $\\alpha=P(Z>2{,}66)=0{,}0039$.",
+      "Di bawah p = 1/2: $\\mu=50$, $\\sigma=5$; $z=(36{,}5-50)/5=-2{,}7$; $\\beta=P(Z<-2{,}7)=0{,}0035$."
+     ],
+     "jawaban": "n = 20: α = 0,0409, β = 0,2517. n = 100: α ≈ 0,0039, β ≈ 0,0035"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Kesimpulan slide tentang α dan β",
+     "x": "1) α dan β saling berhubungan: memperkecil satu (dengan menggeser nilai kritis) memperbesar yang lain. 2) α dapat diperkecil dengan mengatur nilai kritis. 3) **Menambah ukuran sampel memperkecil α dan β sekaligus.** 4) Bila H₀ salah, β paling besar ketika nilai sebenarnya dekat dengan nilai H₀, dan mengecil bila makin jauh."
+    }
+   ]
+  },
+  {
+   "judul": "Menghitung α dan β untuk rataan",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 284\"><title>Merah: tolak H₀ padahal H₀ benar (α). Biru: terima H₀ padahal μ = 70 (β)</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><path class=\"isi-merah\" d=\"M40.0,200.0 L40.0,200.0 L40.0,200.0 L44.0,200.0 L48.0,200.0 L52.0,200.0 L56.0,200.0 L60.0,199.9 L64.0,199.9 L68.0,199.9 L72.0,199.9 L76.0,199.8 L80.0,199.7 L84.0,199.7 L88.0,199.5 L92.0,199.4 L96.0,199.2 L100.0,199.0 L104.0,198.7 L108.0,198.3 L112.0,197.8 L116.0,197.2 L120.0,196.4 L124.0,195.5 L128.0,194.4 L132.0,193.0 L136.0,191.4 L140.0,189.5 L144.0,187.3 L146.7,185.6 L146.7,200.0 Z\"/><path class=\"isi-merah\" d=\"M360.0,200.0 L360.0,185.6 L360.0,185.6 L364.0,188.1 L368.0,190.2 L372.0,192.0 L376.0,193.5 L380.0,194.8 L384.0,195.8 L388.0,196.7 L392.0,197.4 L396.0,197.9 L400.0,198.4 L404.0,198.8 L408.0,199.1 L412.0,199.3 L416.0,199.5 L420.0,199.6 L424.0,199.7 L428.0,199.8 L432.0,199.8 L436.0,199.9 L440.0,199.9 L444.0,199.9 L448.0,200.0 L452.0,200.0 L456.0,200.0 L460.0,200.0 L464.0,200.0 L468.0,200.0 L472.0,200.0 L476.0,200.0 L480.0,200.0 L484.0,200.0 L488.0,200.0 L492.0,200.0 L496.0,200.0 L500.0,200.0 L504.0,200.0 L508.0,200.0 L512.0,200.0 L516.0,200.0 L520.0,200.0 L524.0,200.0 L528.0,200.0 L532.0,200.0 L536.0,200.0 L540.0,200.0 L544.0,200.0 L548.0,200.0 L552.0,200.0 L556.0,200.0 L560.0,200.0 L564.0,200.0 L568.0,200.0 L572.0,200.0 L576.0,200.0 L580.0,200.0 L584.0,200.0 L588.0,200.0 L592.0,200.0 L596.0,200.0 L600.0,200.0 L604.0,200.0 L608.0,200.0 L612.0,200.0 L616.0,200.0 L620.0,200.0 L624.0,200.0 L628.0,200.0 L632.0,200.0 L636.0,200.0 L640.0,200.0 L644.0,200.0 L648.0,200.0 L652.0,200.0 L656.0,200.0 L660.0,200.0 L664.0,200.0 L668.0,200.0 L672.0,200.0 L676.0,200.0 L680.0,200.0 L680.0,200.0 L680.0,200.0 Z\"/><line class=\"garis\" x1=\"40\" y1=\"200\" x2=\"680\" y2=\"200\"/><path class=\"garis\" fill=\"none\" d=\"M40.0,200.0 L44.0,200.0 L48.0,200.0 L52.0,200.0 L56.0,200.0 L60.0,199.9 L64.0,199.9 L68.0,199.9 L72.0,199.9 L76.0,199.8 L80.0,199.7 L84.0,199.7 L88.0,199.5 L92.0,199.4 L96.0,199.2 L100.0,199.0 L104.0,198.7 L108.0,198.3 L112.0,197.8 L116.0,197.2 L120.0,196.4 L124.0,195.5 L128.0,194.4 L132.0,193.0 L136.0,191.4 L140.0,189.5 L144.0,187.3 L148.0,184.7 L152.0,181.7 L156.0,178.2 L160.0,174.3 L164.0,169.9 L168.0,165.0 L172.0,159.5 L176.0,153.6 L180.0,147.1 L184.0,140.1 L188.0,132.7 L192.0,124.9 L196.0,116.7 L200.0,108.3 L204.0,99.8 L208.0,91.2 L212.0,82.7 L216.0,74.4 L220.0,66.4 L224.0,59.0 L228.0,52.1 L232.0,46.0 L236.0,40.7 L240.0,36.4 L244.0,33.2 L248.0,31.0 L252.0,30.1 L256.0,30.3 L260.0,31.6 L264.0,34.1 L268.0,37.8 L272.0,42.4 L276.0,47.9 L280.0,54.3 L284.0,61.4 L288.0,69.0 L292.0,77.1 L296.0,85.5 L300.0,94.0 L304.0,102.6 L308.0,111.1 L312.0,119.4 L316.0,127.5 L320.0,135.2 L324.0,142.5 L328.0,149.3 L332.0,155.6 L336.0,161.4 L340.0,166.7 L344.0,171.4 L348.0,175.7 L352.0,179.4 L356.0,182.7 L360.0,185.6 L364.0,188.1 L368.0,190.2 L372.0,192.0 L376.0,193.5 L380.0,194.8 L384.0,195.8 L388.0,196.7 L392.0,197.4 L396.0,197.9 L400.0,198.4 L404.0,198.8 L408.0,199.1 L412.0,199.3 L416.0,199.5 L420.0,199.6 L424.0,199.7 L428.0,199.8 L432.0,199.8 L436.0,199.9 L440.0,199.9 L444.0,199.9 L448.0,200.0 L452.0,200.0 L456.0,200.0 L460.0,200.0 L464.0,200.0 L468.0,200.0 L472.0,200.0 L476.0,200.0 L480.0,200.0 L484.0,200.0 L488.0,200.0 L492.0,200.0 L496.0,200.0 L500.0,200.0 L504.0,200.0 L508.0,200.0 L512.0,200.0 L516.0,200.0 L520.0,200.0 L524.0,200.0 L528.0,200.0 L532.0,200.0 L536.0,200.0 L540.0,200.0 L544.0,200.0 L548.0,200.0 L552.0,200.0 L556.0,200.0 L560.0,200.0 L564.0,200.0 L568.0,200.0 L572.0,200.0 L576.0,200.0 L580.0,200.0 L584.0,200.0 L588.0,200.0 L592.0,200.0 L596.0,200.0 L600.0,200.0 L604.0,200.0 L608.0,200.0 L612.0,200.0 L616.0,200.0 L620.0,200.0 L624.0,200.0 L628.0,200.0 L632.0,200.0 L636.0,200.0 L640.0,200.0 L644.0,200.0 L648.0,200.0 L652.0,200.0 L656.0,200.0 L660.0,200.0 L664.0,200.0 L668.0,200.0 L672.0,200.0 L676.0,200.0 L680.0,200.0\"/><path class=\"isi-biru\" d=\"M146.7,200.0 L146.7,200.0 L148.0,200.0 L152.0,200.0 L156.0,200.0 L160.0,200.0 L164.0,200.0 L168.0,200.0 L172.0,200.0 L176.0,200.0 L180.0,200.0 L184.0,200.0 L188.0,200.0 L192.0,200.0 L196.0,200.0 L200.0,200.0 L204.0,200.0 L208.0,200.0 L212.0,200.0 L216.0,200.0 L220.0,200.0 L224.0,200.0 L228.0,200.0 L232.0,200.0 L236.0,200.0 L240.0,200.0 L244.0,200.0 L248.0,200.0 L252.0,200.0 L256.0,200.0 L260.0,200.0 L264.0,200.0 L268.0,200.0 L272.0,200.0 L276.0,199.9 L280.0,199.9 L284.0,199.9 L288.0,199.8 L292.0,199.8 L296.0,199.7 L300.0,199.6 L304.0,199.5 L308.0,199.3 L312.0,199.1 L316.0,198.8 L320.0,198.4 L324.0,197.9 L328.0,197.4 L332.0,196.7 L336.0,195.8 L340.0,194.8 L344.0,193.5 L348.0,192.0 L352.0,190.2 L356.0,188.1 L360.0,185.6 L360.0,185.6 L360.0,200.0 Z\"/><line class=\"garis\" x1=\"40\" y1=\"200\" x2=\"680\" y2=\"200\"/><path class=\"garis\" fill=\"none\" d=\"M40.0,200.0 L44.0,200.0 L48.0,200.0 L52.0,200.0 L56.0,200.0 L60.0,200.0 L64.0,200.0 L68.0,200.0 L72.0,200.0 L76.0,200.0 L80.0,200.0 L84.0,200.0 L88.0,200.0 L92.0,200.0 L96.0,200.0 L100.0,200.0 L104.0,200.0 L108.0,200.0 L112.0,200.0 L116.0,200.0 L120.0,200.0 L124.0,200.0 L128.0,200.0 L132.0,200.0 L136.0,200.0 L140.0,200.0 L144.0,200.0 L148.0,200.0 L152.0,200.0 L156.0,200.0 L160.0,200.0 L164.0,200.0 L168.0,200.0 L172.0,200.0 L176.0,200.0 L180.0,200.0 L184.0,200.0 L188.0,200.0 L192.0,200.0 L196.0,200.0 L200.0,200.0 L204.0,200.0 L208.0,200.0 L212.0,200.0 L216.0,200.0 L220.0,200.0 L224.0,200.0 L228.0,200.0 L232.0,200.0 L236.0,200.0 L240.0,200.0 L244.0,200.0 L248.0,200.0 L252.0,200.0 L256.0,200.0 L260.0,200.0 L264.0,200.0 L268.0,200.0 L272.0,200.0 L276.0,199.9 L280.0,199.9 L284.0,199.9 L288.0,199.8 L292.0,199.8 L296.0,199.7 L300.0,199.6 L304.0,199.5 L308.0,199.3 L312.0,199.1 L316.0,198.8 L320.0,198.4 L324.0,197.9 L328.0,197.4 L332.0,196.7 L336.0,195.8 L340.0,194.8 L344.0,193.5 L348.0,192.0 L352.0,190.2 L356.0,188.1 L360.0,185.6 L364.0,182.7 L368.0,179.4 L372.0,175.7 L376.0,171.4 L380.0,166.7 L384.0,161.4 L388.0,155.6 L392.0,149.3 L396.0,142.5 L400.0,135.2 L404.0,127.5 L408.0,119.4 L412.0,111.1 L416.0,102.6 L420.0,94.0 L424.0,85.5 L428.0,77.1 L432.0,69.0 L436.0,61.4 L440.0,54.3 L444.0,47.9 L448.0,42.4 L452.0,37.8 L456.0,34.1 L460.0,31.6 L464.0,30.3 L468.0,30.1 L472.0,31.0 L476.0,33.2 L480.0,36.4 L484.0,40.7 L488.0,46.0 L492.0,52.1 L496.0,59.0 L500.0,66.4 L504.0,74.4 L508.0,82.7 L512.0,91.2 L516.0,99.8 L520.0,108.3 L524.0,116.7 L528.0,124.9 L532.0,132.7 L536.0,140.1 L540.0,147.1 L544.0,153.6 L548.0,159.5 L552.0,165.0 L556.0,169.9 L560.0,174.3 L564.0,178.2 L568.0,181.7 L572.0,184.7 L576.0,187.3 L580.0,189.5 L584.0,191.4 L588.0,193.0 L592.0,194.4 L596.0,195.5 L600.0,196.4 L604.0,197.2 L608.0,197.8 L612.0,198.3 L616.0,198.7 L620.0,199.0 L624.0,199.2 L628.0,199.4 L632.0,199.5 L636.0,199.7 L640.0,199.7 L644.0,199.8 L648.0,199.9 L652.0,199.9 L656.0,199.9 L660.0,199.9 L664.0,200.0 L668.0,200.0 L672.0,200.0 L676.0,200.0 L680.0,200.0\"/><line class=\"garis-putus\" x1=\"146.7\" y1=\"200.0\" x2=\"146.7\" y2=\"204\"/><text class=\"teks teks-kecil\" x=\"146.66666666666666\" y=\"220\" text-anchor=\"middle\">67</text><line class=\"garis-putus\" x1=\"253.3\" y1=\"200.0\" x2=\"253.3\" y2=\"204\"/><text class=\"teks teks-kecil\" x=\"253.33333333333331\" y=\"220\" text-anchor=\"middle\">68</text><line class=\"garis-putus\" x1=\"360.0\" y1=\"185.6\" x2=\"360.0\" y2=\"204\"/><text class=\"teks teks-kecil\" x=\"360.0\" y=\"220\" text-anchor=\"middle\">69</text><line class=\"garis-putus\" x1=\"466.7\" y1=\"30.0\" x2=\"466.7\" y2=\"204\"/><text class=\"teks teks-kecil\" x=\"466.66666666666663\" y=\"220\" text-anchor=\"middle\">70</text><text class=\"teks teks-kecil\" x=\"253\" y=\"22\" text-anchor=\"middle\">H₀: μ = 68</text><text class=\"teks teks-kecil\" x=\"467\" y=\"22\" text-anchor=\"middle\">H₁: μ = 70</text><text class=\"teks tebal teks-merah\" x=\"130\" y=\"190\" text-anchor=\"middle\">α/2</text><text class=\"teks tebal teks-merah\" x=\"520\" y=\"190\" text-anchor=\"middle\">α/2</text><text class=\"teks tebal teks-biru\" x=\"430\" y=\"160\" text-anchor=\"middle\">β</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"270\" text-anchor=\"middle\">terima H₀ bila 67 ≤ x̄ ≤ 69</text></svg>",
+     "caption": "Daerah penerimaan sama, tetapi luasnya dihitung di bawah dua kurva yang berbeda"
+    },
+    {
+     "t": "contoh",
+     "judul": "Berat badan mahasiswa (contoh slide)",
+     "soal": "Sampel n = 64, σ = 3,6. $H_0:\\mu=68$ vs $H_1:\\mu\\ne68$; H₀ diterima bila $67\\le\\bar x\\le69$. Hitung α, lalu β bila sebenarnya μ = 70. Ulangi untuk n = 100.",
+     "langkah": [
+      "Galat baku $=3{,}6/\\sqrt{64}=0{,}45$. Di bawah H₀: $z=\\pm(1/0{,}45)=\\pm2{,}22$.",
+      "$\\alpha=P(Z<-2{,}22)+P(Z>2{,}22)=2(0{,}0132)=0{,}0264$.",
+      "Di bawah μ = 70: $z_1=(67-70)/0{,}45=-6{,}67$, $z_2=(69-70)/0{,}45=-2{,}22$.",
+      "$\\beta=P(-6{,}67<Z<-2{,}22)=0{,}0132-0=0{,}0132$.",
+      "n = 100: galat baku 0,36; $z=\\pm2{,}78$, $\\alpha=2(0{,}0027)=0{,}0054$; di bawah μ = 70, $z$ dari −8,33 sampai −5,56, sehingga $\\beta\\approx0$."
+     ],
+     "jawaban": "n = 64: α = 0,0264, β = 0,0132. n = 100: α = 0,0054, β ≈ 0"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Untuk β, batas daerah penerimaan **tetap** (67 dan 69); yang berganti adalah rataan yang dipakai saat menghitung z (μ alternatif). Kesalahan paling umum adalah memakai μ₀ lagi. Slide sendiri salah ketik di langkah β (menulis batas 68, padahal angkanya dihitung dengan 69), dan di contoh vaksin menulis penjumlahan β dari x = 9; yang benar dari x = 0 sampai 8 dengan p = 1/2."
+    },
+    {
+     "t": "p",
+     "x": "Contoh slide lain (soal UAS lama): kecepatan cetak printer rata-rata 200 lembar/menit dengan σ = 15, diuji 9 kali, dianggap memuaskan bila $191<\\bar x<209$. Galat baku 5, jadi $z=\\pm1{,}8$ dan $\\alpha=2(0{,}0359)=0{,}0718$. Bila μ sebenarnya 215: z dari −4,8 sampai −1,2, sehingga $\\beta=0{,}1151$."
+    }
+   ]
+  },
+  {
+   "judul": "Satu arah atau dua arah, daerah kritis atau nilai-P",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 200\"><title>Daerah kritis (kuning): seluruh α di satu ekor, atau dibagi dua α/2 di tiap ekor</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><path class=\"isi-kuning\" d=\"M255.2,150.0 L255.2,116.4 L256.0,117.4 L258.0,119.7 L260.0,121.9 L262.0,124.0 L264.0,126.0 L266.0,127.8 L268.0,129.6 L270.0,131.3 L272.0,132.8 L274.0,134.3 L276.0,135.7 L278.0,136.9 L280.0,138.1 L282.0,139.2 L284.0,140.2 L286.0,141.2 L288.0,142.0 L290.0,142.8 L292.0,143.5 L294.0,144.2 L296.0,144.8 L298.0,145.4 L300.0,145.9 L302.0,146.3 L304.0,146.7 L306.0,147.1 L308.0,147.4 L310.0,147.7 L312.0,148.0 L314.0,148.2 L316.0,148.4 L318.0,148.6 L320.0,148.8 L322.0,149.0 L324.0,149.1 L326.0,149.2 L328.0,149.3 L330.0,149.4 L332.0,149.5 L334.0,149.6 L336.0,149.6 L338.0,149.7 L340.0,149.7 L340.0,149.7 L340.0,150.0 Z\"/><line class=\"garis\" x1=\"20\" y1=\"150\" x2=\"340\" y2=\"150\"/><path class=\"garis\" fill=\"none\" d=\"M20.0,149.7 L22.0,149.7 L24.0,149.6 L26.0,149.6 L28.0,149.5 L30.0,149.4 L32.0,149.3 L34.0,149.2 L36.0,149.1 L38.0,149.0 L40.0,148.8 L42.0,148.6 L44.0,148.4 L46.0,148.2 L48.0,148.0 L50.0,147.7 L52.0,147.4 L54.0,147.1 L56.0,146.7 L58.0,146.3 L60.0,145.9 L62.0,145.4 L64.0,144.8 L66.0,144.2 L68.0,143.5 L70.0,142.8 L72.0,142.0 L74.0,141.2 L76.0,140.2 L78.0,139.2 L80.0,138.1 L82.0,136.9 L84.0,135.7 L86.0,134.3 L88.0,132.8 L90.0,131.3 L92.0,129.6 L94.0,127.8 L96.0,126.0 L98.0,124.0 L100.0,121.9 L102.0,119.7 L104.0,117.4 L106.0,114.9 L108.0,112.4 L110.0,109.7 L112.0,107.0 L114.0,104.2 L116.0,101.2 L118.0,98.2 L120.0,95.1 L122.0,91.9 L124.0,88.6 L126.0,85.3 L128.0,81.9 L130.0,78.5 L132.0,75.1 L134.0,71.6 L136.0,68.2 L138.0,64.8 L140.0,61.3 L142.0,58.0 L144.0,54.7 L146.0,51.4 L148.0,48.2 L150.0,45.2 L152.0,42.2 L154.0,39.4 L156.0,36.7 L158.0,34.2 L160.0,31.9 L162.0,29.7 L164.0,27.7 L166.0,26.0 L168.0,24.4 L170.0,23.1 L172.0,22.0 L174.0,21.1 L176.0,20.5 L178.0,20.1 L180.0,20.0 L182.0,20.1 L184.0,20.5 L186.0,21.1 L188.0,22.0 L190.0,23.1 L192.0,24.4 L194.0,26.0 L196.0,27.7 L198.0,29.7 L200.0,31.9 L202.0,34.2 L204.0,36.7 L206.0,39.4 L208.0,42.2 L210.0,45.2 L212.0,48.2 L214.0,51.4 L216.0,54.7 L218.0,58.0 L220.0,61.3 L222.0,64.8 L224.0,68.2 L226.0,71.6 L228.0,75.1 L230.0,78.5 L232.0,81.9 L234.0,85.3 L236.0,88.6 L238.0,91.9 L240.0,95.1 L242.0,98.2 L244.0,101.2 L246.0,104.2 L248.0,107.0 L250.0,109.7 L252.0,112.4 L254.0,114.9 L256.0,117.4 L258.0,119.7 L260.0,121.9 L262.0,124.0 L264.0,126.0 L266.0,127.8 L268.0,129.6 L270.0,131.3 L272.0,132.8 L274.0,134.3 L276.0,135.7 L278.0,136.9 L280.0,138.1 L282.0,139.2 L284.0,140.2 L286.0,141.2 L288.0,142.0 L290.0,142.8 L292.0,143.5 L294.0,144.2 L296.0,144.8 L298.0,145.4 L300.0,145.9 L302.0,146.3 L304.0,146.7 L306.0,147.1 L308.0,147.4 L310.0,147.7 L312.0,148.0 L314.0,148.2 L316.0,148.4 L318.0,148.6 L320.0,148.8 L322.0,149.0 L324.0,149.1 L326.0,149.2 L328.0,149.3 L330.0,149.4 L332.0,149.5 L334.0,149.6 L336.0,149.6 L338.0,149.7 L340.0,149.7\"/><line class=\"garis-putus\" x1=\"180.0\" y1=\"20.0\" x2=\"180.0\" y2=\"154\"/><text class=\"teks teks-kecil\" x=\"180.0\" y=\"170\" text-anchor=\"middle\">θ₀</text><line class=\"garis-putus\" x1=\"255.2\" y1=\"116.4\" x2=\"255.2\" y2=\"154\"/><text class=\"teks teks-kecil\" x=\"255.2\" y=\"170\" text-anchor=\"middle\">nilai kritis</text><text class=\"teks teks-kecil\" x=\"180\" y=\"186\" text-anchor=\"middle\">satu arah: H₁: θ > θ₀</text><path class=\"isi-kuning\" d=\"M380.0,150.0 L380.0,149.7 L380.0,149.7 L382.0,149.7 L384.0,149.6 L386.0,149.6 L388.0,149.5 L390.0,149.4 L392.0,149.3 L394.0,149.2 L396.0,149.1 L398.0,149.0 L400.0,148.8 L402.0,148.6 L404.0,148.4 L406.0,148.2 L408.0,148.0 L410.0,147.7 L412.0,147.4 L414.0,147.1 L416.0,146.7 L418.0,146.3 L420.0,145.9 L422.0,145.4 L424.0,144.8 L426.0,144.2 L428.0,143.5 L430.0,142.8 L432.0,142.0 L434.0,141.2 L436.0,140.2 L438.0,139.2 L440.0,138.1 L442.0,136.9 L444.0,135.7 L446.0,134.3 L448.0,132.8 L450.0,131.3 L450.4,131.0 L450.4,150.0 Z\"/><path class=\"isi-kuning\" d=\"M629.6,150.0 L629.6,131.0 L630.0,131.3 L632.0,132.8 L634.0,134.3 L636.0,135.7 L638.0,136.9 L640.0,138.1 L642.0,139.2 L644.0,140.2 L646.0,141.2 L648.0,142.0 L650.0,142.8 L652.0,143.5 L654.0,144.2 L656.0,144.8 L658.0,145.4 L660.0,145.9 L662.0,146.3 L664.0,146.7 L666.0,147.1 L668.0,147.4 L670.0,147.7 L672.0,148.0 L674.0,148.2 L676.0,148.4 L678.0,148.6 L680.0,148.8 L682.0,149.0 L684.0,149.1 L686.0,149.2 L688.0,149.3 L690.0,149.4 L692.0,149.5 L694.0,149.6 L696.0,149.6 L698.0,149.7 L700.0,149.7 L700.0,149.7 L700.0,150.0 Z\"/><line class=\"garis\" x1=\"380\" y1=\"150\" x2=\"700\" y2=\"150\"/><path class=\"garis\" fill=\"none\" d=\"M380.0,149.7 L382.0,149.7 L384.0,149.6 L386.0,149.6 L388.0,149.5 L390.0,149.4 L392.0,149.3 L394.0,149.2 L396.0,149.1 L398.0,149.0 L400.0,148.8 L402.0,148.6 L404.0,148.4 L406.0,148.2 L408.0,148.0 L410.0,147.7 L412.0,147.4 L414.0,147.1 L416.0,146.7 L418.0,146.3 L420.0,145.9 L422.0,145.4 L424.0,144.8 L426.0,144.2 L428.0,143.5 L430.0,142.8 L432.0,142.0 L434.0,141.2 L436.0,140.2 L438.0,139.2 L440.0,138.1 L442.0,136.9 L444.0,135.7 L446.0,134.3 L448.0,132.8 L450.0,131.3 L452.0,129.6 L454.0,127.8 L456.0,126.0 L458.0,124.0 L460.0,121.9 L462.0,119.7 L464.0,117.4 L466.0,114.9 L468.0,112.4 L470.0,109.7 L472.0,107.0 L474.0,104.2 L476.0,101.2 L478.0,98.2 L480.0,95.1 L482.0,91.9 L484.0,88.6 L486.0,85.3 L488.0,81.9 L490.0,78.5 L492.0,75.1 L494.0,71.6 L496.0,68.2 L498.0,64.8 L500.0,61.3 L502.0,58.0 L504.0,54.7 L506.0,51.4 L508.0,48.2 L510.0,45.2 L512.0,42.2 L514.0,39.4 L516.0,36.7 L518.0,34.2 L520.0,31.9 L522.0,29.7 L524.0,27.7 L526.0,26.0 L528.0,24.4 L530.0,23.1 L532.0,22.0 L534.0,21.1 L536.0,20.5 L538.0,20.1 L540.0,20.0 L542.0,20.1 L544.0,20.5 L546.0,21.1 L548.0,22.0 L550.0,23.1 L552.0,24.4 L554.0,26.0 L556.0,27.7 L558.0,29.7 L560.0,31.9 L562.0,34.2 L564.0,36.7 L566.0,39.4 L568.0,42.2 L570.0,45.2 L572.0,48.2 L574.0,51.4 L576.0,54.7 L578.0,58.0 L580.0,61.3 L582.0,64.8 L584.0,68.2 L586.0,71.6 L588.0,75.1 L590.0,78.5 L592.0,81.9 L594.0,85.3 L596.0,88.6 L598.0,91.9 L600.0,95.1 L602.0,98.2 L604.0,101.2 L606.0,104.2 L608.0,107.0 L610.0,109.7 L612.0,112.4 L614.0,114.9 L616.0,117.4 L618.0,119.7 L620.0,121.9 L622.0,124.0 L624.0,126.0 L626.0,127.8 L628.0,129.6 L630.0,131.3 L632.0,132.8 L634.0,134.3 L636.0,135.7 L638.0,136.9 L640.0,138.1 L642.0,139.2 L644.0,140.2 L646.0,141.2 L648.0,142.0 L650.0,142.8 L652.0,143.5 L654.0,144.2 L656.0,144.8 L658.0,145.4 L660.0,145.9 L662.0,146.3 L664.0,146.7 L666.0,147.1 L668.0,147.4 L670.0,147.7 L672.0,148.0 L674.0,148.2 L676.0,148.4 L678.0,148.6 L680.0,148.8 L682.0,149.0 L684.0,149.1 L686.0,149.2 L688.0,149.3 L690.0,149.4 L692.0,149.5 L694.0,149.6 L696.0,149.6 L698.0,149.7 L700.0,149.7\"/><line class=\"garis-putus\" x1=\"450.4\" y1=\"131.0\" x2=\"450.4\" y2=\"154\"/><text class=\"teks teks-kecil\" x=\"450.4\" y=\"170\" text-anchor=\"middle\">−zα/2</text><line class=\"garis-putus\" x1=\"540.0\" y1=\"20.0\" x2=\"540.0\" y2=\"154\"/><text class=\"teks teks-kecil\" x=\"540.0\" y=\"170\" text-anchor=\"middle\">θ₀</text><line class=\"garis-putus\" x1=\"629.6\" y1=\"131.0\" x2=\"629.6\" y2=\"154\"/><text class=\"teks teks-kecil\" x=\"629.6\" y=\"170\" text-anchor=\"middle\">zα/2</text><text class=\"teks teks-kecil\" x=\"540\" y=\"186\" text-anchor=\"middle\">dua arah: H₁: θ ≠ θ₀</text></svg>",
+     "caption": "Arah daerah kritis mengikuti tanda pada H₁"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Uji satu arah",
+      "poin": [
+       "$H_1:\\theta>\\theta_0$: daerah kritis di kanan nilai kritis",
+       "$H_1:\\theta<\\theta_0$: daerah kritis di kiri",
+       "Seluruh α di satu ekor: $z_\\alpha$",
+       "Kata kunci soal: \"lebih dari\", \"kurang dari\", \"lebih baik\", \"meningkat\""
+      ]
+     },
+     "kanan": {
+      "judul": "Uji dua arah",
+      "poin": [
+       "$H_1:\\theta\\ne\\theta_0$",
+       "Daerah kritis di kedua ekor, biasanya sama besar",
+       "α dibagi dua: $z_{\\alpha/2}$",
+       "Kata kunci soal: \"berbeda\", \"berubah\", \"tidak sama\""
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Nilai-P",
+     "x": "Peluang memperoleh statistik uji **seekstrem atau lebih ekstrem** dari yang teramati, bila H₀ benar. Tolak H₀ bila nilai-P < α. Untuk uji dua arah, nilai-P = 2 × luas ekor."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Slide menulis \"nilai-P dari tes = 1 − β\". Itu definisi **kuasa (power)** uji, bukan nilai-P. Nilai-P dihitung dari data teramati di bawah H₀ (lihat contoh di bawah: P(Z > 2,02) = 0,0217); kuasa 1 − β dihitung untuk satu nilai alternatif. Bila soal bertanya \"nilai-P\", hitung luas ekor dari statistik uji."
+    },
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Tentukan H₀",
+       "x": "$H_0:\\theta=\\theta_0$, dengan θ bisa μ, σ², p, atau bentuk distribusi data (normal, binomial)."
+      },
+      {
+       "judul": "Pilih H₁",
+       "x": "Salah satu dari $\\theta<\\theta_0$, $\\theta>\\theta_0$, atau $\\theta\\ne\\theta_0$."
+      },
+      {
+       "judul": "Tetapkan α",
+       "x": "Misalnya 0,05 atau 0,01."
+      },
+      {
+       "judul": "Pilih statistik uji dan daerah kritis",
+       "x": "z, t, χ², atau F sesuai parameternya (tabel lengkap di [[bab-07]])."
+      },
+      {
+       "judul": "Hitung statistik uji dari data",
+       "x": "Substitusikan nilai sampel."
+      },
+      {
+       "judul": "Hitung nilai-P",
+       "x": "Luas ekor sesuai arah H₁."
+      },
+      {
+       "judul": "Keputusan dengan daerah kritis",
+       "x": "Tolak H₀ bila nilai uji berada di daerah kritis."
+      },
+      {
+       "judul": "Keputusan dengan nilai-P (uji signifikansi)",
+       "x": "Tolak H₀ bila nilai-P lebih kecil dari α; tulis kesimpulan dalam kalimat soal."
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Umur rata-rata (contoh slide)",
+     "soal": "100 sampel umur memberi rataan 71,8 tahun dengan simpangan baku 8,9. Apakah rata-rata umur lebih dari 70 tahun? Pakai α = 0,05.",
+     "langkah": [
+      "$H_0:\\mu=70$; $H_1:\\mu>70$ (satu arah, kanan); α = 0,05.",
+      "Daerah kritis: $z>1{,}645$ (n besar, σ ≈ s).",
+      "$z=\\frac{71{,}8-70}{8{,}9/\\sqrt{100}}=2{,}02$.",
+      "2,02 > 1,645, maka tolak H₀. Nilai-P $=P(Z>2{,}02)=0{,}0217<0{,}05$, kesimpulan sama."
+     ],
+     "jawaban": "Tolak H₀: rata-rata umur lebih dari 70 tahun"
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "H₀ berbentuk kesamaan; H₁ berisi yang ingin dibuktikan; \"terima H₀\" = bukti belum cukup",
+  "Galat tipe I: tolak H₀ yang benar (α = tingkat signifikansi); tipe II: terima H₀ yang salah (β); kuasa = 1 − β",
+  "β dihitung dengan batas penerimaan yang sama tetapi μ alternatif",
+  "α dan β saling tarik; menambah n memperkecil keduanya; β terbesar bila alternatif dekat H₀",
+  "Satu arah: $z_\\alpha$ di satu ekor; dua arah: $z_{\\alpha/2}$ di dua ekor",
+  "Nilai-P = peluang hasil seekstrem ini bila H₀ benar; tolak H₀ bila nilai-P < α",
+  "Delapan langkah: H₀, H₁, α, statistik uji dan daerah kritis, hitung, nilai-P, keputusan, kesimpulan"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Galat tipe I",
+   "belakang": "Menolak H₀ padahal H₀ benar; peluangnya α."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Galat tipe II",
+   "belakang": "Menerima H₀ padahal H₁ benar; peluangnya β."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Kuasa (power) uji",
+   "belakang": "$1-\\beta$: peluang menolak H₀ ketika alternatif tertentu benar."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Nilai-P",
+   "belakang": "Peluang statistik uji seekstrem atau lebih ekstrem dari yang teramati bila H₀ benar."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Efek menambah ukuran sampel",
+   "belakang": "α dan β sama-sama mengecil (dengan daerah penerimaan yang sama)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kapan β terbesar",
+   "belakang": "Bila nilai parameter sebenarnya dekat dengan nilai H₀."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Daerah kritis $H_1:\\mu>\\mu_0$, α = 0,05",
+   "belakang": "$z>1{,}645$"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Daerah kritis $H_1:\\mu\\ne\\mu_0$, α = 0,05",
+   "belakang": "$z<-1{,}96$ atau $z>1{,}96$"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Keputusan dengan nilai-P",
+   "belakang": "Tolak H₀ bila nilai-P < α."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b06-1",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Sebuah mesin pengisi diatur 50 g dengan σ = 6 g. Setiap kali, 16 bungkus ditimbang; mesin dianggap normal bila $47\\le\\bar x\\le53$. (a) Hitung α. (b) Hitung β bila rataan mesin bergeser ke 55 g.",
+   "jawaban": "(a) 0,0455; (b) 0,0912",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Galat baku $=6/4=1{,}5$. (a) $z=\\pm3/1{,}5=\\pm2$; $\\alpha=2(0{,}02275)=0{,}0455$. (b) Di bawah μ = 55: $z_1=(47-55)/1{,}5=-5{,}33$, $z_2=(53-55)/1{,}5=-1{,}333$; $\\beta=P(-5{,}33<Z<-1{,}333)=0{,}0912$ (dengan tabel dan z = −1,33 diperoleh 0,0918)."
+    }
+   ]
+  },
+  {
+   "id": "b06-2",
+   "level": 2,
+   "tipe": "pg",
+   "soal": "Pada soal sebelumnya, ukuran sampel dinaikkan dari 16 menjadi 36 dengan batas penerimaan tetap 47–53. Yang terjadi:",
+   "pilihan": [
+    "α dan β sama-sama turun",
+    "α turun, β naik",
+    "α naik, β turun",
+    "α dan β tidak berubah"
+   ],
+   "jawaban": "α dan β sama-sama turun",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Galat baku menjadi 1, kedua kurva lebih sempit: $\\alpha=2P(Z<-3)=0{,}0027$ dan $\\beta=P(-8<Z<-2)=0{,}0228$."
+    }
+   ]
+  },
+  {
+   "id": "b06-3",
+   "level": 1,
+   "tipe": "benar-salah",
+   "soal": "Benar atau salah: (A) \"menerima H₀\" berarti H₀ terbukti benar; (B) α ditetapkan sebelum data dianalisis; (C) bila nilai-P = 0,03 dan α = 0,05, H₀ ditolak; (D) nilai-P sama dengan 1 − β; (E) uji dengan H₁: μ ≠ μ₀ memakai daerah kritis di dua ekor.",
+   "jawaban": "A salah, B benar, C benar, D salah, E benar",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Menerima H₀ hanya berarti bukti belum cukup. 1 − β adalah kuasa uji, bukan nilai-P."
+    }
+   ]
+  }
+ ]
+}

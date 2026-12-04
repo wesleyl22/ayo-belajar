@@ -18,22 +18,116 @@
  ],
  "bab": [
   "bab-01",
-  "bab-02"
+  "bab-02",
+  "bab-03",
+  "bab-04",
+  "bab-05",
+  "bab-06",
+  "bab-07",
+  "bab-08"
  ],
  "paket": [
   "paket-uts-1"
  ],
- "rencana": false,
+ "rencana": true,
  "gambaranBesar": [
   {
    "t": "p",
-   "x": "Bayangkan mata kuliah ini sebagai dua lantai. **Lantai 1 (probabilitas)**: kita tahu aturan mainnya (misalnya dadu yang adil), lalu kita bertanya seberapa mungkin suatu hasil muncul. **Lantai 2 (statistika)**: kebalikannya, kita hanya punya data, lalu menebak aturan mainnya."
+   "x": "Bayangkan mata kuliah ini sebagai dua lantai. **Lantai 1 (probabilitas)**: kita tahu aturan mainnya (misalnya dadu yang adil), lalu bertanya seberapa mungkin suatu hasil muncul. **Lantai 2 (statistika)**: kebalikannya, kita hanya punya data, lalu menebak aturan mainnya."
   },
   {
    "t": "box",
    "jenis": "intuisi",
-   "x": "Probabilitas: dari *aturan* ke *data*. Statistika: dari *data* ke *aturan*. Semua bab ada di salah satu arah ini."
+   "x": "Probabilitas bergerak dari aturan ke data. Statistika bergerak dari data ke aturan. Semua bab ada di salah satu arah ini."
+  },
+  {
+   "t": "p",
+   "x": "UTS berada di lantai 1: peluang, variabel random, ekspektasi, dan distribusi. UAS naik ke lantai 2. [[bab-04]] menjelaskan bagaimana statistik sampel (rataan, variansi) berperilaku. Dengan bekal itu, [[bab-05]] menebak parameter populasi dalam bentuk selang, [[bab-06]] dan [[bab-07]] memutuskan apakah sebuah klaim tentang populasi masuk akal, dan [[bab-08]] mencari hubungan garis lurus antara dua variabel. [[bab-03]] mengulang alat dari lantai 1 yang dipakai terus: kurva normal."
+  },
+  {
+   "t": "box",
+   "jenis": "penting",
+   "x": "Kunci UAS: kenali **statistik apa** yang dipakai (z, t, χ², atau F). Pilihannya bergantung pada apa yang ditanya (rataan, proporsi, variansi), apakah σ populasi diketahui, dan berapa besar sampelnya. Tabel ringkasnya ada di awal [[bab-07]]."
   }
  ],
- "jenis": "wajib-prodi"
+ "jenis": "wajib-prodi",
+ "sks": 3,
+ "bobot": [
+  {
+   "topik": "Uji hipotesis (termasuk galat tipe I/II dan chi-kuadrat)",
+   "bab": [
+    "bab-06",
+    "bab-07"
+   ],
+   "frekuensi": 21
+  },
+  {
+   "topik": "Estimasi parameter (interval kepercayaan, ukuran sampel)",
+   "bab": [
+    "bab-05"
+   ],
+   "frekuensi": 13
+  },
+  {
+   "topik": "Distribusi sampel (rataan, selisih rataan, variansi)",
+   "bab": [
+    "bab-04"
+   ],
+   "frekuensi": 12
+  },
+  {
+   "topik": "Regresi linier dan korelasi",
+   "bab": [
+    "bab-08"
+   ],
+   "frekuensi": 6
+  },
+  {
+   "topik": "Distribusi normal dan aproksimasi binomial",
+   "bab": [
+    "bab-03"
+   ],
+   "frekuensi": 6
+  }
+ ],
+ "bobotSumber": "Jumlah nomor soal per topik di 9 UAS yang teksnya tersedia di bundel soal Probstat (2008/09 sampai 2024/25); UAS 2021/22 memberi nilai: distribusi sampel 20, estimasi 25, uji hipotesis 40, regresi 15",
+ "polaSoal": [
+  {
+   "ujian": "uas",
+   "format": "Uraian hitungan · 4–5 soal bertingkat (a, b, c) · 120 menit (UAS 2024/25) · boleh kalkulator dan 1 lembar cheat sheet",
+   "ringkas": "Setiap soal adalah cerita singkat dengan angka (sampel, rataan, simpangan baku) lalu meminta peluang, selang, atau keputusan uji. Nilai diberikan per langkah, jadi tulis hipotesis, statistik uji, daerah kritis, dan kesimpulan.",
+   "tipe": [
+    {
+     "nama": "Peluang dari distribusi sampel",
+     "porsi": "1 soal",
+     "contoh": "Peluang selisih rataan dua kelompok lebih dari sekian poin"
+    },
+    {
+     "nama": "Interval kepercayaan dan ukuran sampel",
+     "porsi": "1 soal",
+     "contoh": "Selang 95% untuk proporsi, lalu ukuran sampel agar galat kurang dari 2%"
+    },
+    {
+     "nama": "Uji hipotesis dengan galat tipe I/II",
+     "porsi": "1–2 soal",
+     "contoh": "Hitung α dan β dari batas kritis yang diberikan, lalu efek menambah ukuran sampel"
+    },
+    {
+     "nama": "Uji chi-kuadrat",
+     "porsi": "1 soal",
+     "contoh": "Tabel kontingensi: uji kebebasan dua klasifikasi"
+    },
+    {
+     "nama": "Regresi",
+     "porsi": "1 soal",
+     "contoh": "Hitung garis regresi dari 7 pasang data dan koefisien determinasi"
+    }
+   ],
+   "ciri": [
+    "Tabel z, t, χ², dan F harus siap dibaca cepat",
+    "Sering ada pertanyaan konsep singkat di akhir soal: pengaruh n terhadap α dan β, arti selang kepercayaan",
+    "Kesimpulan saja tanpa langkah nilainya kecil"
+   ]
+  }
+ ]
 }
