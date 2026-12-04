@@ -1,0 +1,75 @@
+{
+ "ujian": "uas",
+ "judul": "Rencana menuju UAS (3 hari)",
+ "dibuat": "2026-12-04",
+ "strategi": [
+  {
+   "t": "box",
+   "jenis": "penting",
+   "x": "Di UAS tahun lalu, HKI dan lisensi ([[bab-01]], [[bab-02]]), sertifikasi ([[bab-03]]), economy of software ([[bab-04]]), dan UU bidang TI ([[bab-05]], [[bab-06]]) masing-masing keluar sekitar 10 soal benar/salah. Bobotnya setara, jadi semua bab dibaca penuh."
+  },
+  {
+   "t": "list",
+   "items": [
+    "Soalnya menguji definisi, ciri, dan angka (nomor UU, masa berlaku, jenjang KKNI), jadi setiap bab langsung dilanjutkan dengan flashcard-nya.",
+    "Bab 5 dan 6 paling padat istilah, jadi diberi satu hari sendiri bersama bab 4.",
+    "Hari ujian dipakai untuk mengulang flashcard yang belum hafal dan latihan cepat yang dinilai Ragu, tanpa materi baru.",
+    "Topik Komunikasi di dunia kerja (15 soal tahun lalu) belum ada di halaman ini; bila diujikan lagi, baca slide Komunikasi 2026."
+   ]
+  }
+ ],
+ "hari": [
+  {
+   "tanggal": "2026-12-05",
+   "jenis": "belajar",
+   "durasi": "3 jam",
+   "fokus": [
+    "bab-01",
+    "bab-02",
+    "bab-03"
+   ],
+   "tugas": [
+    "Baca bab 1 (HKI) dan hafalkan tabel hak cipta, paten, merek",
+    "Baca bab 2 dan isi sendiri tiga pertanyaan pembeda (kode sumber, ubah dan sebar, bayar) untuk tiap kategori",
+    "Baca bab 3, terutama sifat sertifikasi dan tangga KKNI",
+    "Kerjakan latihan cepat bab 1–3"
+   ]
+  },
+  {
+   "tanggal": "2026-12-06",
+   "jenis": "belajar",
+   "durasi": "3,5 jam",
+   "fokus": [
+    "bab-04",
+    "bab-05",
+    "bab-06"
+   ],
+   "tugas": [
+    "Flashcard bab 1–3: hanya yang belum hafal",
+    "Baca bab 4 dan hitung ulang contoh ROI tanpa melihat jawaban",
+    "Baca bab 5 (telekomunikasi, penyiaran, RT/RW Net)",
+    "Baca bab 6 (UU ITE, PSE, PDP, penyadapan)",
+    "Kerjakan latihan cepat bab 4–6"
+   ]
+  },
+  {
+   "tanggal": "2026-12-07",
+   "jenis": "review",
+   "durasi": "2 jam",
+   "fokus": [
+    "bab-01",
+    "bab-02",
+    "bab-03",
+    "bab-04",
+    "bab-05",
+    "bab-06"
+   ],
+   "tugas": [
+    "Flashcard bab 1–6: hanya yang belum hafal",
+    "Ulangi latihan cepat yang dinilai Ragu atau Belum",
+    "Baca ringkasan bab 5 dan 6 sekali lagi (nomor UU dan pasal)",
+    "Tidak ada materi baru"
+   ]
+  }
+ ]
+}
