@@ -1,0 +1,87 @@
+{
+ "ujian": "uas",
+ "judul": "Rencana menuju UAS (4 hari)",
+ "dibuat": "2026-12-04",
+ "strategi": [
+  {
+   "t": "box",
+   "jenis": "penting",
+   "x": "Uji hipotesis ([[bab-06]], [[bab-07]]) paling sering keluar di UAS lama, disusul estimasi ([[bab-05]]) dan distribusi sampel ([[bab-04]]). Urutannya mengikuti prasyarat: kurva normal dulu, lalu distribusi sampel, karena semua bab sesudahnya memakai keduanya."
+  },
+  {
+   "t": "list",
+   "items": [
+    "Bab 3 adalah materi UTS yang diulang singkat; bila hitung z sudah lancar, cukup baca ringkasan dan kerjakan latihan cepatnya.",
+    "Setiap hari ditutup dengan latihan cepat tanpa melihat pembahasan, karena soal UAS berupa hitungan bertingkat.",
+    "Regresi ([[bab-08]]) paling mandiri dan rumusnya sedikit, jadi ditaruh terakhir.",
+    "Pagi hari ujian hanya pengulangan: flashcard rumus dan tabel pemilihan uji di awal bab 7."
+   ]
+  }
+ ],
+ "hari": [
+  {
+   "tanggal": "2026-12-11",
+   "jenis": "belajar",
+   "durasi": "4 jam",
+   "fokus": [
+    "bab-03",
+    "bab-04"
+   ],
+   "tugas": [
+    "Bab 3: baca bagian 2 dan 3, hafalkan tabel z penting",
+    "Kerjakan latihan cepat bab 3",
+    "Baca bab 4 semua bagian; hitung ulang contoh selisih dua rataan",
+    "Kerjakan latihan cepat bab 4"
+   ]
+  },
+  {
+   "tanggal": "2026-12-12",
+   "jenis": "belajar",
+   "durasi": "4 jam",
+   "fokus": [
+    "bab-05",
+    "bab-06"
+   ],
+   "tugas": [
+    "Flashcard bab 3–4: hanya yang belum hafal",
+    "Baca bab 5 bagian 2–5; tulis sendiri tabel empat bentuk selang dua rataan",
+    "Kerjakan latihan cepat bab 5",
+    "Baca bab 6 dan hitung ulang α dan β contoh berat badan",
+    "Kerjakan latihan cepat bab 6"
+   ]
+  },
+  {
+   "tanggal": "2026-12-13",
+   "jenis": "belajar",
+   "durasi": "3,5 jam",
+   "fokus": [
+    "bab-07",
+    "bab-08"
+   ],
+   "tugas": [
+    "Flashcard bab 5–6: hanya yang belum hafal",
+    "Baca bab 7; kerjakan ulang contoh uji kebebasan pajak tanpa melihat",
+    "Baca bab 8 dan hitung ulang garis regresi data jam belajar",
+    "Kerjakan latihan cepat bab 7–8 tanpa catatan (45 menit)"
+   ]
+  },
+  {
+   "tanggal": "2026-12-14",
+   "jenis": "review",
+   "durasi": "2 jam",
+   "fokus": [
+    "bab-04",
+    "bab-05",
+    "bab-06",
+    "bab-07",
+    "bab-08"
+   ],
+   "tugas": [
+    "Flashcard bab 4–8: hanya yang belum hafal",
+    "Ulangi latihan cepat yang dinilai Ragu atau Belum",
+    "Baca tabel pemilihan uji di awal bab 7 sekali lagi",
+    "Tidak ada materi baru"
+   ]
+  }
+ ]
+}

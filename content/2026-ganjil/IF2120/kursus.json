@@ -29,7 +29,7 @@
  "paket": [
   "paket-uts-1"
  ],
- "rencana": false,
+ "rencana": true,
  "gambaranBesar": [
   {
    "t": "p",
