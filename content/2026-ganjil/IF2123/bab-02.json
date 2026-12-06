@@ -1,0 +1,400 @@
+{
+ "id": "bab-02",
+ "nomor": 2,
+ "judul": "Diagonalisasi dan aplikasi eigen",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-01"
+ ],
+ "sumber": "Slide Algeo #20 Nilai Eigen dan Vektor Eigen Bagian 2 (versi 2025 di situs kuliah, 41 slide), termasuk AHP dan eigenface",
+ "satuKalimat": "Matriks n × n yang punya n vektor eigen bebas linier dapat ditulis A = PDP⁻¹, dengan kolom P vektor-vektor eigen dan D matriks diagonal berisi nilai-nilai eigen.",
+ "jembatan": "Di [[bab-01]] kita mencari arah-arah yang hanya diregangkan oleh A. Kalau arah-arah itu cukup banyak (n buah yang bebas linier), kita bisa memakainya sebagai sumbu koordinat baru. Di sumbu baru itu A hanya mengalikan setiap koordinat dengan nilai eigennya, sehingga A tampak sebagai matriks diagonal. Ide ini dipakai lagi di SVD ([[bab-03]]). Soal UAS sering meminta P, D, lalu perpangkatan $A^k$.",
+ "bagian": [
+  {
+   "judul": "A dapat didiagonalisasi bila mirip dengan matriks diagonal",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Dapat didiagonalisasi",
+     "x": "Matriks persegi $A$ **dapat didiagonalisasi** (diagonalizable) jika ada matriks $P$ yang punya balikan sehingga $P^{-1}AP = D$ adalah matriks diagonal. P dikatakan **mendiagonalisasi** A, dan A dikatakan **mirip** (similar) dengan D. Matriks diagonal adalah matriks yang semua elemen di luar diagonal utamanya nol."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 176\"><title>Diagonalisasi memecah A menjadi ganti koordinat, regangan sederhana, lalu kembali</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"40\" width=\"150\" height=\"64\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"95.0\" y=\"69.0\" text-anchor=\"middle\">x</text><text class=\"teks-redup teks-kecil\" x=\"95.0\" y=\"87.0\" text-anchor=\"middle\">koordinat biasa</text><line class=\"garis\" x1=\"170\" y1=\"72\" x2=\"196\" y2=\"72\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"200\" y=\"40\" width=\"150\" height=\"64\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"275.0\" y=\"69.0\" text-anchor=\"middle\">P⁻¹x</text><text class=\"teks-redup teks-kecil\" x=\"275.0\" y=\"87.0\" text-anchor=\"middle\">koordinat eigen</text><line class=\"garis\" x1=\"350\" y1=\"72\" x2=\"376\" y2=\"72\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"380\" y=\"40\" width=\"150\" height=\"64\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"455.0\" y=\"69.0\" text-anchor=\"middle\">DP⁻¹x</text><text class=\"teks-redup teks-kecil\" x=\"455.0\" y=\"87.0\" text-anchor=\"middle\">regang per sumbu</text><line class=\"garis\" x1=\"530\" y1=\"72\" x2=\"556\" y2=\"72\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"560\" y=\"40\" width=\"150\" height=\"64\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"635.0\" y=\"69.0\" text-anchor=\"middle\">PDP⁻¹x = Ax</text><text class=\"teks-redup teks-kecil\" x=\"635.0\" y=\"87.0\" text-anchor=\"middle\">kembali ke biasa</text><text class=\"teks-redup teks-kecil\" x=\"285\" y=\"132\" text-anchor=\"middle\">P⁻¹</text><text class=\"teks-redup teks-kecil\" x=\"465\" y=\"132\" text-anchor=\"middle\">D</text><text class=\"teks-redup teks-kecil\" x=\"645\" y=\"132\" text-anchor=\"middle\">P</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"160\" text-anchor=\"middle\">D hanya mengalikan setiap koordinat eigen dengan λ-nya; Aᵏ = PDᵏP⁻¹</text></svg>",
+     "caption": "Membaca A = PDP⁻¹ dari kanan ke kiri"
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Matriks diagonal",
+       "arti": "Matriks persegi yang semua elemen di atas dan di bawah diagonal utamanya nol."
+      },
+      {
+       "term": "Mirip",
+       "en": "similar",
+       "arti": "A dan B mirip bila B = P⁻¹AP untuk suatu P yang punya balikan."
+      },
+      {
+       "term": "Mendiagonalisasi",
+       "arti": "P mendiagonalisasi A bila P⁻¹AP diagonal; kolom P adalah vektor eigen A."
+      },
+      {
+       "term": "Diagonalisasi ortogonal",
+       "arti": "Diagonalisasi dengan P ortogonal (P⁻¹ = Pᵀ); selalu mungkin untuk matriks simetris."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Syarat dan cara membentuk P",
+     "x": "A ($n \\times n$) dapat didiagonalisasi **jika dan hanya jika** A punya n vektor eigen yang bebas linier. Kolom-kolom P adalah vektor basis semua ruang eigen, dan elemen diagonal ke-i dari D adalah nilai eigen milik kolom ke-i dari P. Urutan kolom P dan urutan nilai eigen di D harus sama."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Sifat yang sama pada A dan P⁻¹AP",
+      "Alasan singkat"
+     ],
+     "baris": [
+      [
+       "Determinan",
+       "det(P⁻¹AP) = det(P⁻¹) det(A) det(P) = det(A)"
+      ],
+      [
+       "Rank dan nullity",
+       "P dan P⁻¹ punya balikan, jadi tidak mengubah dimensi ruang kolom"
+      ],
+      [
+       "Trace",
+       "sama-sama jumlah nilai eigen"
+      ],
+      [
+       "Polinom karakteristik dan nilai eigen",
+       "det(λI − P⁻¹AP) = det(P⁻¹(λI − A)P) = det(λI − A)"
+      ],
+      [
+       "Ada/tidaknya balikan",
+       "akibat determinan yang sama"
+      ]
+     ],
+     "caption": "Matriks-matriks yang mirip berbagi banyak sifat; vektor eigennya yang berbeda"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Rumusnya $D = P^{-1}AP$, bukan $PAP^{-1}$. Untuk mengingatnya: $AP = PD$ karena $A$ dikalikan setiap kolom P (vektor eigen) memberi λ kali kolom itu. Kalikan kedua ruas dengan $P^{-1}$ di kiri. Juga, A dan P **tidak** punya nilai eigen yang sama; yang mirip adalah A dan D."
+    }
+   ]
+  },
+  {
+   "judul": "Menyusun P dan D langkah demi langkah",
+   "blok": [
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Cari nilai eigen",
+       "x": "Selesaikan det(λI − A) = 0."
+      },
+      {
+       "judul": "Cari basis setiap ruang eigen",
+       "x": "Untuk setiap λ, selesaikan (λI − A)x = 0 dan ambil vektor-vektor basisnya."
+      },
+      {
+       "judul": "Hitung vektor basis",
+       "x": "Kalau totalnya kurang dari n, A **tidak** dapat didiagonalisasi. Kalau tepat n, lanjutkan."
+      },
+      {
+       "judul": "Susun P dan D",
+       "x": "Jadikan vektor-vektor basis itu kolom P; tulis nilai eigen yang berkoresponden di diagonal D dengan urutan yang sama."
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Mendiagonalisasi matriks 2 × 2",
+     "soal": "Tentukan P yang mendiagonalisasi $A = \\begin{pmatrix}4 & 1\\\\ 2 & 3\\end{pmatrix}$ dan D yang mirip dengan A.",
+     "langkah": [
+      "Dari [[bab-01]]: λ = 5 dengan basis (1, 1), λ = 2 dengan basis (1, −2).",
+      "Ada 2 vektor bebas linier untuk matriks 2 × 2, jadi A dapat didiagonalisasi.",
+      "$P = \\begin{pmatrix}1 & 1\\\\ 1 & -2\\end{pmatrix}$, $D = \\begin{pmatrix}5 & 0\\\\ 0 & 2\\end{pmatrix}$.",
+      "Periksa: $P^{-1} = \\tfrac{1}{3}\\begin{pmatrix}2 & 1\\\\ 1 & -1\\end{pmatrix}$ dan $P^{-1}AP = \\begin{pmatrix}5 & 0\\\\ 0 & 2\\end{pmatrix}$."
+     ],
+     "jawaban": "P = [[1, 1], [1, −2]], D = diag(5, 2)"
+    },
+    {
+     "t": "contoh",
+     "judul": "Nilai eigen kembar yang tetap dapat didiagonalisasi",
+     "soal": "Apakah $A = \\begin{pmatrix}2 & 1 & 1\\\\ 1 & 2 & 1\\\\ 1 & 1 & 2\\end{pmatrix}$ dapat didiagonalisasi?",
+     "langkah": [
+      "Dari [[bab-01]]: λ = 1 (kembar) punya **dua** vektor basis (−1, 1, 0) dan (−1, 0, 1); λ = 4 punya (1, 1, 1).",
+      "Total 3 vektor bebas linier untuk matriks 3 × 3, jadi dapat didiagonalisasi.",
+      "$P = \\begin{pmatrix}-1 & -1 & 1\\\\ 1 & 0 & 1\\\\ 0 & 1 & 1\\end{pmatrix}$, $D = \\operatorname{diag}(1, 1, 4)$."
+     ],
+     "jawaban": "Ya; D = diag(1, 1, 4)"
+    },
+    {
+     "t": "contoh",
+     "judul": "Matriks yang tidak dapat didiagonalisasi",
+     "soal": "Apakah $A = \\begin{pmatrix}3 & 0 & 0\\\\ 1 & 3 & 0\\\\ 0 & 0 & 2\\end{pmatrix}$ dapat didiagonalisasi?",
+     "langkah": [
+      "Matriks segitiga: nilai eigennya elemen diagonal, yaitu 3 (kembar) dan 2.",
+      "λ = 3: $(3I - A) = \\begin{pmatrix}0&0&0\\\\-1&0&0\\\\0&0&1\\end{pmatrix}$ memberi $x_1 = 0$, $x_3 = 0$, $x_2 = t$. Hanya **satu** vektor basis (0, 1, 0).",
+      "λ = 2: satu vektor basis (0, 0, 1).",
+      "Total 2 vektor, kurang dari 3."
+     ],
+     "jawaban": "Tidak dapat didiagonalisasi"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Nilai eigen yang semuanya berbeda menjamin A dapat didiagonalisasi. Nilai eigen kembar belum tentu bermasalah; yang menentukan adalah banyak vektor basis ruang eigennya. Kembar 2 kali tetapi ruang eigennya hanya berdimensi 1 berarti kekurangan vektor."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Matriks simetris",
+     "x": "Bila $A$ simetris ($A^T = A$), vektor-vektor eigen dari nilai eigen yang berbeda selalu saling ortogonal. Setelah dinormalkan, P menjadi matriks ortogonal ($P^{-1} = P^T$) dan $A = PDP^T$. Ini disebut **diagonalisasi ortogonal**, dan dipakai langsung di SVD karena $A^TA$ selalu simetris. Contoh: $\\begin{pmatrix}3 & 1\\\\ 1 & 3\\end{pmatrix}$ punya vektor eigen (1, 1) untuk λ = 4 dan (−1, 1) untuk λ = 2, yang saling tegak lurus."
+    }
+   ]
+  },
+  {
+   "judul": "Diagonalisasi membuat perpangkatan matriks murah",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Perpangkatan matriks",
+     "tex": "A^k = (PDP^{-1})^k = PD^kP^{-1}, \\qquad D^k = \\operatorname{diag}(\\lambda_1^k, \\ldots, \\lambda_n^k)",
+     "simbol": [
+      [
+       "k",
+       "pangkat bulat positif"
+      ],
+      [
+       "D^k",
+       "cukup pangkatkan setiap elemen diagonal"
+      ]
+     ],
+     "kapan": "Soal meminta A⁵, A¹⁰, dan sejenisnya",
+     "catatan": "Semua $P^{-1}P$ di tengah saling meniadakan: $(PDP^{-1})(PDP^{-1}) = PD^2P^{-1}$."
+    },
+    {
+     "t": "contoh",
+     "judul": "Menghitung A³",
+     "soal": "Hitung $A^3$ untuk $A = \\begin{pmatrix}4 & 1\\\\ 2 & 3\\end{pmatrix}$ memakai diagonalisasi.",
+     "langkah": [
+      "$D^3 = \\operatorname{diag}(5^3, 2^3) = \\operatorname{diag}(125, 8)$.",
+      "$PD^3 = \\begin{pmatrix}1&1\\\\1&-2\\end{pmatrix}\\begin{pmatrix}125&0\\\\0&8\\end{pmatrix} = \\begin{pmatrix}125 & 8\\\\ 125 & -16\\end{pmatrix}$.",
+      "$A^3 = PD^3P^{-1} = \\begin{pmatrix}125 & 8\\\\ 125 & -16\\end{pmatrix}\\cdot\\tfrac{1}{3}\\begin{pmatrix}2 & 1\\\\ 1 & -1\\end{pmatrix} = \\tfrac13\\begin{pmatrix}258 & 117\\\\ 234 & 141\\end{pmatrix}$."
+     ],
+     "jawaban": "$A^3 = \\begin{pmatrix}86 & 39\\\\ 78 & 47\\end{pmatrix}$"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Periksa cepat: trace $A^3$ = 86 + 47 = 133 = 5³ + 2³, dan det = 86 · 47 − 39 · 78 = 1000 = (5 · 2)³."
+    }
+   ]
+  },
+  {
+   "judul": "AHP memakai vektor eigen untuk menimbang pilihan",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Analytic Hierarchy Process (AHP) adalah metode pengambilan keputusan. Pilihan dibandingkan berpasangan dengan skala rasio (1 = sama penting, 3, 5, 7, 9 = makin lebih penting). Bobot setiap pilihan dibaca dari **vektor eigen** matriks perbandingan, dan konsistensi penilaiannya diukur dari **nilai eigen terbesar**."
+    },
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Perbandingan berpasangan",
+       "x": "Untuk n pilihan diperlukan $n(n-1)/2$ perbandingan. Tiga pilihan berarti 3 perbandingan."
+      },
+      {
+       "judul": "Matriks perbandingan",
+       "x": "Bila pilihan i dinilai k kali lebih penting dari j, isi $a_{ij} = k$ dan $a_{ji} = 1/k$. Diagonal selalu 1."
+      },
+      {
+       "judul": "Vektor prioritas",
+       "x": "Cari $\\lambda_{\\max}$ dan vektor eigennya, lalu normalkan agar jumlah komponennya 1. Itulah bobot pilihan."
+      },
+      {
+       "judul": "Indeks dan rasio konsistensi",
+       "x": "$CI = \\dfrac{\\lambda_{\\max} - n}{n - 1}$ dan $CR = CI/RI$, dengan RI indeks acak dari tabel (untuk n = 3, RI = 0,58). Penilaian dianggap konsisten bila CR < 10%."
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Memilih satu dari tiga laptop",
+     "soal": "Laptop X dinilai 3 kali lebih baik dari Y dan 5 kali lebih baik dari Z; Y 2 kali lebih baik dari Z. Tentukan bobot dan apakah penilaian konsisten.",
+     "langkah": [
+      "$A = \\begin{pmatrix}1 & 3 & 5\\\\ 1/3 & 1 & 2\\\\ 1/5 & 1/2 & 1\\end{pmatrix}$.",
+      "Nilai eigen terbesar $\\lambda_{\\max} \\approx 3{,}0037$; vektor eigennya setelah dinormalkan $\\approx (0{,}648;\\ 0{,}230;\\ 0{,}122)$.",
+      "$CI = (3{,}0037 - 3)/2 \\approx 0{,}0018$; $CR = 0{,}0018/0{,}58 \\approx 0{,}3\\%$."
+     ],
+     "jawaban": "X 64,8%, Y 23,0%, Z 12,2%; CR ≈ 0,3% < 10%, konsisten"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Pada matriks perbandingan yang konsisten sempurna ($a_{ij}a_{jk} = a_{ik}$), $\\lambda_{\\max}$ tepat sama dengan n. Makin tidak konsisten penilaiannya, makin besar $\\lambda_{\\max}$ melampaui n, jadi CI mengukur seberapa jauh penilaian itu menyimpang."
+    },
+    {
+     "t": "p",
+     "x": "**Eigenface** adalah metode pengenalan wajah (dikembangkan Sirovich dan Kirby, dipakai Turk dan Pentland). Setiap citra wajah diubah menjadi vektor, lalu dihitung vektor-vektor eigen dari matriks kovarians wajah-wajah latih. Vektor eigen dengan nilai eigen terbesar (eigenface) menjadi bentuk dasar; setiap wajah didekati sebagai rata-rata wajah ditambah kombinasi linier beberapa eigenface, sehingga dimensinya jauh berkurang sebelum dibandingkan. Idenya sama dengan eigenhead: wajah dalam satu kelompok adalah kombinasi beberapa lusin bentuk primer."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "A dapat didiagonalisasi ⇔ ada P berbalikan dengan P⁻¹AP = D diagonal ⇔ A punya n vektor eigen bebas linier",
+  "Kolom P = vektor basis ruang eigen; diagonal D = nilai eigen dengan urutan yang sama",
+  "Matriks mirip berbagi determinan, rank, nullity, trace, polinom karakteristik, dan nilai eigen",
+  "Aᵏ = PDᵏP⁻¹; Dᵏ cukup memangkatkan elemen diagonal",
+  "Matriks simetris dapat didiagonalisasi secara ortogonal: A = PDPᵀ",
+  "AHP: bobot = vektor eigen λmax yang dinormalkan; CI = (λmax − n)/(n − 1), CR = CI/RI < 10%"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Matriks dapat didiagonalisasi",
+   "belakang": "Ada P berbalikan sehingga P⁻¹AP diagonal."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Syarat A (n × n) dapat didiagonalisasi",
+   "belakang": "A punya n vektor eigen yang bebas linier."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Hubungan A, P, D",
+   "belakang": "D = P⁻¹AP, atau A = PDP⁻¹"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Isi kolom P dan diagonal D",
+   "belakang": "Kolom P vektor basis ruang eigen; diagonal D nilai eigen yang berkoresponden, urutan sama."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Sifat yang sama pada A dan P⁻¹AP",
+   "belakang": "det, rank, nullity, trace, polinom karakteristik, nilai eigen."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Aᵏ dengan diagonalisasi",
+   "belakang": "Aᵏ = PDᵏP⁻¹"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Nilai eigen semua berbeda",
+   "belakang": "Menjamin A dapat didiagonalisasi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Diagonalisasi ortogonal",
+   "belakang": "Untuk A simetris: P ortogonal (P⁻¹ = Pᵀ), A = PDPᵀ."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Indeks konsistensi AHP",
+   "belakang": "CI = (λmax − n)/(n − 1); CR = CI/RI, konsisten bila < 10%."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Banyak perbandingan berpasangan untuk n pilihan",
+   "belakang": "n(n − 1)/2"
+  }
+ ],
+ "soal": [
+  {
+   "id": "b02-1",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Diketahui $A = \\begin{pmatrix}1 & 0\\\\ 6 & -1\\end{pmatrix}$. Matriks P dan D mana yang memenuhi $D = P^{-1}AP$?",
+   "pilihan": [
+    "P = [[1, 0], [3, 1]], D = diag(1, −1)",
+    "P = [[1, 0], [3, 1]], D = diag(−1, 1)",
+    "P = [[0, 1], [1, 3]], D = diag(1, −1)",
+    "P = [[1, 3], [0, 1]], D = diag(1, −1)"
+   ],
+   "jawaban": "P = [[1, 0], [3, 1]], D = diag(1, −1)",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Nilai eigen matriks segitiga adalah diagonalnya: 1 dan −1. Untuk λ = 1: $(I - A) = \\begin{pmatrix}0&0\\\\-6&2\\end{pmatrix}$, jadi $x_2 = 3x_1$: vektor (1, 3). Untuk λ = −1: $(-I - A) = \\begin{pmatrix}-2&0\\\\-6&0\\end{pmatrix}$, jadi $x_1 = 0$: vektor (0, 1). Kolom pertama P = (1, 3) harus berpasangan dengan elemen pertama D = 1."
+    }
+   ]
+  },
+  {
+   "id": "b02-2",
+   "level": 2,
+   "tipe": "isian",
+   "soal": "Matriks $A = \\begin{pmatrix}5 & 0 & 0\\\\ 0 & 5 & 0\\\\ 1 & 0 & 5\\end{pmatrix}$. Berapa banyak vektor basis ruang eigen untuk λ = 5, dan apakah A dapat didiagonalisasi (tulis ya atau tidak)?",
+   "cek": [
+    {
+     "label": "Banyak vektor basis E(5)",
+     "nilai": 2
+    },
+    {
+     "label": "Dapat didiagonalisasi",
+     "teks": [
+      "tidak"
+     ]
+    }
+   ],
+   "jawaban": "2 vektor; tidak dapat didiagonalisasi",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Satu-satunya nilai eigen adalah 5 (kembar tiga). $(5I - A) = \\begin{pmatrix}0&0&0\\\\0&0&0\\\\-1&0&0\\end{pmatrix}$ memberi hanya $x_1 = 0$, dengan $x_2, x_3$ bebas: basis (0, 1, 0) dan (0, 0, 1). Dua vektor kurang dari tiga, jadi A tidak dapat didiagonalisasi."
+    }
+   ]
+  },
+  {
+   "id": "b02-3",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "$A = \\begin{pmatrix}2 & 1\\\\ 0 & 3\\end{pmatrix}$ didiagonalisasi oleh $P = \\begin{pmatrix}1 & 1\\\\ 0 & 1\\end{pmatrix}$ dengan $D = \\operatorname{diag}(2, 3)$. Hitung elemen baris 1 kolom 2 dari $A^4$.",
+   "cek": [
+    {
+     "label": "Elemen (1, 2) dari A⁴",
+     "nilai": 65
+    }
+   ],
+   "jawaban": "65",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$A^4 = PD^4P^{-1}$ dengan $D^4 = \\operatorname{diag}(16, 81)$ dan $P^{-1} = \\begin{pmatrix}1 & -1\\\\ 0 & 1\\end{pmatrix}$. $PD^4 = \\begin{pmatrix}16 & 81\\\\ 0 & 81\\end{pmatrix}$, lalu $PD^4P^{-1} = \\begin{pmatrix}16 & -16 + 81\\\\ 0 & 81\\end{pmatrix} = \\begin{pmatrix}16 & 65\\\\ 0 & 81\\end{pmatrix}$."
+    }
+   ]
+  },
+  {
+   "id": "b02-4",
+   "level": 1,
+   "tipe": "isian",
+   "soal": "Matriks perbandingan AHP untuk 4 pilihan punya $\\lambda_{\\max} = 4{,}27$. Berapa indeks konsistensi CI-nya?",
+   "cek": [
+    {
+     "label": "CI",
+     "nilai": 0.09,
+     "tol": 0.001
+    }
+   ],
+   "jawaban": "CI = (4,27 − 4)/3 = 0,09",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$CI = (\\lambda_{\\max} - n)/(n - 1) = 0{,}27/3 = 0{,}09$. Dengan RI = 0,90 untuk n = 4, CR = 0,10, tepat di batas 10%."
+    }
+   ]
+  }
+ ]
+}

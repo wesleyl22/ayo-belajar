@@ -1,0 +1,148 @@
+{
+ "schema": 1,
+ "kode": "IF2123",
+ "nama": "Aljabar Linier dan Geometri",
+ "semester": "Ganjil 2026/2027",
+ "ringkas": "Paruh kedua Aljabar Linier dan Geometri punya dua cerita. Pertama, **memecah matriks** menjadi faktor-faktor yang lebih sederhana: lewat nilai dan vektor eigen (diagonalisasi), SVD, LU, dan QR. Kedua, **memutar dan mengukur di ruang**: bilangan kompleks memutar di bidang, quaternion memutar di 3D, dan aljabar geometri menyatukan luas, volume, dan rotasi dalam satu perkalian.",
+ "ujian": [
+  {
+   "id": "uts",
+   "nama": "UTS"
+  },
+  {
+   "id": "uas",
+   "nama": "UAS",
+   "tanggal": "2026-12-17",
+   "jam": "12.30–15.30"
+  }
+ ],
+ "bab": [
+  "bab-01",
+  "bab-02",
+  "bab-03",
+  "bab-04",
+  "bab-05",
+  "bab-06",
+  "bab-07",
+  "bab-08"
+ ],
+ "jenis": "wajib-prodi",
+ "sks": 3,
+ "gambaranBesar": [
+  {
+   "t": "p",
+   "x": "Halaman ini hanya mencakup materi **UAS** (slide Algeo #19 sampai #32). Materi UTS (matriks, SPL, determinan, vektor, ruang vektor) dianggap sudah dikuasai, dan dipakai terus: hampir setiap hitungan UAS berujung pada determinan atau SPL homogen."
+  },
+  {
+   "t": "diagram",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 346\"><title>Peta materi UAS IF2123: dekomposisi matriks di kiri, aljabar rotasi dan geometri di kanan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"30\" y=\"40\" width=\"160\" height=\"56\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"110.0\" y=\"65.0\" text-anchor=\"middle\">Eigen</text><text class=\"teks-redup teks-kecil\" x=\"110.0\" y=\"83.0\" text-anchor=\"middle\">bab 1</text><rect class=\"kotak\" x=\"30\" y=\"130\" width=\"160\" height=\"56\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"110.0\" y=\"155.0\" text-anchor=\"middle\">Diagonalisasi</text><text class=\"teks-redup teks-kecil\" x=\"110.0\" y=\"173.0\" text-anchor=\"middle\">bab 2</text><rect class=\"kotak\" x=\"30\" y=\"220\" width=\"160\" height=\"56\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"110.0\" y=\"245.0\" text-anchor=\"middle\">SVD</text><text class=\"teks-redup teks-kecil\" x=\"110.0\" y=\"263.0\" text-anchor=\"middle\">bab 3</text><rect class=\"kotak\" x=\"210\" y=\"220\" width=\"160\" height=\"56\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"290.0\" y=\"245.0\" text-anchor=\"middle\">LU dan QR</text><text class=\"teks-redup teks-kecil\" x=\"290.0\" y=\"263.0\" text-anchor=\"middle\">bab 4</text><rect class=\"kotak\" x=\"270\" y=\"40\" width=\"160\" height=\"56\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"350.0\" y=\"65.0\" text-anchor=\"middle\">Kompleks</text><text class=\"teks-redup teks-kecil\" x=\"350.0\" y=\"83.0\" text-anchor=\"middle\">bab 5</text><rect class=\"isi-kuning\" x=\"450\" y=\"40\" width=\"160\" height=\"56\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"530.0\" y=\"65.0\" text-anchor=\"middle\">Quaternion</text><text class=\"teks-redup teks-kecil\" x=\"530.0\" y=\"83.0\" text-anchor=\"middle\">bab 6</text><rect class=\"kotak\" x=\"450\" y=\"150\" width=\"160\" height=\"56\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"530.0\" y=\"175.0\" text-anchor=\"middle\">Outer product</text><text class=\"teks-redup teks-kecil\" x=\"530.0\" y=\"193.0\" text-anchor=\"middle\">bab 7</text><rect class=\"isi-kuning\" x=\"450\" y=\"250\" width=\"160\" height=\"56\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"530.0\" y=\"275.0\" text-anchor=\"middle\">Perkalian geometri</text><text class=\"teks-redup teks-kecil\" x=\"530.0\" y=\"293.0\" text-anchor=\"middle\">bab 8</text><line class=\"garis\" x1=\"110\" y1=\"96\" x2=\"110\" y2=\"126\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"110\" y1=\"186\" x2=\"110\" y2=\"216\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"190\" y1=\"248\" x2=\"206\" y2=\"248\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"190\" y1=\"68\" x2=\"266\" y2=\"68\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"430\" y1=\"68\" x2=\"446\" y2=\"68\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"530\" y1=\"206\" x2=\"530\" y2=\"246\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"330\" text-anchor=\"start\">Bagian matriks: bab 1–4 · Bagian geometri: bab 5–8 (sekitar dua pertiga nilai UAS)</text></svg>",
+   "caption": "Panah menunjukkan bab yang menjadi dasar bab berikutnya"
+  },
+  {
+   "t": "box",
+   "jenis": "intuisi",
+   "x": "Benang merahnya: cari cara menulis objek yang rumit sebagai gabungan objek yang sederhana. Matriks menjadi PDP⁻¹, UΣVᵀ, LU, atau QR. Rotasi menjadi perkalian dengan e^(iθ), q (quaternion), atau e^(Iθ) (aljabar geometri)."
+  },
+  {
+   "t": "p",
+   "x": "Bab 1–2 (eigen dan diagonalisasi) adalah fondasi bab 3 (SVD), sedangkan LU dan QR di bab 4 berdiri cukup terpisah. Bab 5 (bilangan kompleks) menyiapkan dua arah: quaternion di bab 6 untuk rotasi 3D, dan perkalian geometri di bab 8 yang membangun ulang bilangan kompleks dari vektor. Bab 7 (outer product) wajib dikuasai sebelum bab 8."
+  },
+  {
+   "t": "box",
+   "jenis": "penting",
+   "x": "Prioritas belajar dari soal UAS 2022 dan 2024: aljabar geometri dan perkalian geometri (bab 7–8) muncul paling banyak, lalu rotasi quaternion (bab 6) yang hampir selalu menjadi soal uraian bernilai besar, lalu eigen dan diagonalisasi (bab 1–2)."
+  }
+ ],
+ "bobot": [
+  {
+   "topik": "Perkalian geometri: ab, pseudoskalar, balikan vektor, meet",
+   "bab": [
+    "bab-08"
+   ],
+   "frekuensi": 9
+  },
+  {
+   "topik": "Dekomposisi LU dan QR",
+   "bab": [
+    "bab-04"
+   ],
+   "frekuensi": 6
+  },
+  {
+   "topik": "Eigen dan diagonalisasi",
+   "bab": [
+    "bab-01",
+    "bab-02"
+   ],
+   "frekuensi": 5
+  },
+  {
+   "topik": "Outer product: bivektor, luas, volume",
+   "bab": [
+    "bab-07"
+   ],
+   "frekuensi": 5
+  },
+  {
+   "topik": "Quaternion dan rotasi 3D",
+   "bab": [
+    "bab-06"
+   ],
+   "frekuensi": 4
+  },
+  {
+   "topik": "Bilangan kompleks",
+   "bab": [
+    "bab-05"
+   ],
+   "frekuensi": 3
+  },
+  {
+   "topik": "SVD",
+   "bab": [
+    "bab-03"
+   ],
+   "frekuensi": 2
+  }
+ ],
+ "bobotSumber": "Jumlah nomor soal per topik di UAS 2022/23 (22 pilihan ganda + 4 uraian) dan UAS 2024/25 (10 pilihan ganda + 4 uraian) dari arsip kuliah; soal uraian quaternion dan aljabar geometri bernilai 15–20 poin, pilihan ganda 3 poin",
+ "polaSoal": [
+  {
+   "ujian": "uas",
+   "format": "Pilihan ganda + uraian · 120 menit · closed book (UAS 2024/25: 10 PG × 3 poin dan 4 uraian bernilai 15–20)",
+   "ringkas": "Pilihan ganda menguji definisi dan sifat (pernyataan benar/salah tentang eigen, SVD, LU, QR, bivektor). Uraian hampir selalu berisi satu rotasi quaternion, satu soal perkalian geometri atau balikan vektor, satu soal meet, dan satu soal SVD atau eigen.",
+   "tipe": [
+    {
+     "nama": "Rotasi titik dengan quaternion",
+     "porsi": "1 uraian (15–20 poin)",
+     "contoh": "Bayangan titik setelah diputar 90° mengelilingi sumbu di bidang YZ yang miring 45° terhadap sumbu Y; akar dibiarkan dalam bentuk akar"
+    },
+    {
+     "nama": "Perkalian geometri dan balikan vektor",
+     "porsi": "1 uraian + 1–2 PG",
+     "contoh": "Diketahui B = ab dan b, tentukan a; hitung Ia dan aI"
+    },
+    {
+     "nama": "Operasi meet",
+     "porsi": "1 uraian (15–20 poin)",
+     "contoh": "Perpotongan bidang a ∧ b dengan bidang e₂ ∧ e₃"
+    },
+    {
+     "nama": "SVD atau eigen",
+     "porsi": "1 uraian",
+     "contoh": "Bentuk SVD tereduksi dan matriks A dari U, Σ, V yang diberikan"
+    },
+    {
+     "nama": "Konsep pilihan ganda",
+     "porsi": "10–20 PG",
+     "contoh": "Ukuran Q dan R untuk A 4 × 1; tabel B₁B₂, B₂B₃; banyak trivektor di R⁵; sudut bilangan kompleks di kuadran 2"
+    }
+   ],
+   "ciri": [
+    "Tidak boleh kalkulator untuk akar: tulis √2, √3 apa adanya",
+    "Banyak pilihan ganda berbentuk \"pernyataan mana yang benar\" dengan kombinasi jawaban",
+    "Tanda (plus/minus) bivektor dan urutan perkalian paling sering menjadi sumber salah"
+   ]
+  }
+ ]
+}

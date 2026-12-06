@@ -1,0 +1,370 @@
+{
+ "id": "bab-01",
+ "nomor": 1,
+ "judul": "Nilai eigen dan vektor eigen",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [],
+ "sumber": "Slide Algeo #19 Nilai Eigen dan Vektor Eigen Bagian 1 (versi 2025 di situs kuliah, 24 slide) dan Algeo #20 Bagian 2 slide 3–6",
+ "satuKalimat": "Vektor eigen adalah arah khusus yang tidak dibelokkan oleh matriks, hanya diregangkan atau disusutkan, dan faktor regangannya disebut nilai eigen.",
+ "jembatan": "Sebelum UTS kamu sudah belajar menyelesaikan SPL homogen dan menghitung determinan. Bab ini memakai keduanya sekaligus: nilai eigen adalah akar persamaan det(λI − A) = 0, dan vektor eigen adalah solusi tak-trivial SPL (λI − A)x = 0. Hampir semua bab UAS berikutnya (diagonalisasi, SVD, bahkan bilangan kompleks) dibangun di atas cara menghitung ini, dan setiap UAS selalu punya soal eigen.",
+ "bagian": [
+  {
+   "judul": "Vektor eigen tidak berubah arah ketika dikalikan matriks",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Mengalikan matriks $A$ dengan sebuah vektor biasanya mengubah panjang **dan** arah vektor itu. Tetapi untuk hampir setiap matriks persegi ada beberapa arah istimewa: vektor pada arah itu hanya menjadi lebih panjang, lebih pendek, atau berbalik, tanpa berbelok. Arah itulah yang dicari di bab ini."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 310\"><title>Vektor eigen hanya diregangkan oleh A; vektor lain dibelokkan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-putus\" x1=\"20\" y1=\"200\" x2=\"330\" y2=\"200\"/><line class=\"garis-putus\" x1=\"120\" y1=\"290\" x2=\"120\" y2=\"20\"/><line class=\"garis-kuning\" x1=\"120\" y1=\"200\" x2=\"160\" y2=\"160\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"176\" y=\"152\" text-anchor=\"start\">x = (1, 1)</text><line class=\"garis\" x1=\"120\" y1=\"200\" x2=\"320\" y2=\"0\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"272\" y=\"34\" text-anchor=\"end\">Ax = (5, 5) = 5x</text><line class=\"garis-kuning\" x1=\"120\" y1=\"200\" x2=\"150\" y2=\"260\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"158\" y=\"272\" text-anchor=\"start\">y = (1, −2)</text><text class=\"teks-redup teks-kecil\" x=\"40\" y=\"300\" text-anchor=\"start\">A = [[4, 1], [2, 3]]</text><line class=\"garis-putus\" x1=\"380\" y1=\"200\" x2=\"690\" y2=\"200\"/><line class=\"garis-putus\" x1=\"480\" y1=\"290\" x2=\"480\" y2=\"20\"/><line class=\"garis\" x1=\"480\" y1=\"200\" x2=\"520\" y2=\"160\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"528\" y=\"152\" text-anchor=\"start\">z = (1, 0)</text><line class=\"garis\" x1=\"480\" y1=\"200\" x2=\"640\" y2=\"120\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"560\" y=\"108\" text-anchor=\"start\">Az = (4, 2)</text><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"250\" text-anchor=\"start\">arah berubah:</text><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"270\" text-anchor=\"start\">z bukan vektor eigen</text></svg>",
+     "caption": "Untuk A = [[4, 1], [2, 3]], vektor (1, 1) menjadi 5 kali lipat dan (1, −2) menjadi 2 kali lipat; vektor (1, 0) berbelok"
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Nilai eigen dan vektor eigen",
+     "x": "Jika $A$ matriks $n \\times n$, vektor **tidak-nol** $\\mathbf{x}$ di $\\mathbb{R}^n$ disebut **vektor eigen** dari $A$ bila $A\\mathbf{x} = \\lambda\\mathbf{x}$ untuk suatu skalar $\\lambda$. Skalar $\\lambda$ disebut **nilai eigen** dari $A$, dan $\\mathbf{x}$ vektor eigen yang berkoresponden dengan $\\lambda$. Kata eigen berasal dari bahasa Jerman yang berarti asli atau karakteristik, jadi nilai eigen adalah nilai karakteristik matriks."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Nilai eigen",
+       "en": "eigenvalue",
+       "arti": "Skalar λ yang membuat Ax = λx punya solusi x ≠ 0. Faktor regangan pada arah vektor eigen."
+      },
+      {
+       "term": "Vektor eigen",
+       "en": "eigenvector",
+       "arti": "Vektor tidak-nol x dengan Ax = λx. Kelipatan tak-nolnya juga vektor eigen untuk λ yang sama."
+      },
+      {
+       "term": "Persamaan karakteristik",
+       "en": "characteristic equation",
+       "arti": "det(λI − A) = 0. Akar-akarnya adalah nilai-nilai eigen (disebut juga akar karakteristik)."
+      },
+      {
+       "term": "Ruang eigen",
+       "en": "eigenspace",
+       "arti": "Himpunan semua solusi (λI − A)x = 0 untuk satu λ, termasuk vektor nol. Ditulis E(λ)."
+      },
+      {
+       "term": "Basis ruang eigen",
+       "arti": "Himpunan vektor bebas linier yang merentang E(λ); dibaca dari parameter solusi SPL."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Tanda λ menentukan arah: λ > 1 meregangkan, 0 < λ < 1 menyusutkan, λ < 0 membalik arah, dan λ = 0 memampatkan vektor itu menjadi vektor nol."
+    },
+    {
+     "t": "contoh",
+     "judul": "Memeriksa apakah sebuah vektor adalah vektor eigen",
+     "soal": "Diketahui $A = \\begin{pmatrix}4 & 1\\\\ 2 & 3\\end{pmatrix}$. Apakah $\\mathbf{x} = (1, -2)$ vektor eigen dari A? Apakah $\\mathbf{z} = (1, 0)$?",
+     "langkah": [
+      "Hitung $A\\mathbf{x} = (4\\cdot1 + 1\\cdot(-2),\\ 2\\cdot1 + 3\\cdot(-2)) = (2, -4)$.",
+      "$(2, -4) = 2\\,(1, -2)$, jadi $A\\mathbf{x} = 2\\mathbf{x}$: x vektor eigen dengan λ = 2.",
+      "$A\\mathbf{z} = (4, 2)$, dan tidak ada skalar λ dengan $(4, 2) = \\lambda(1, 0)$ karena komponen keduanya 2 ≠ 0. Jadi z bukan vektor eigen."
+     ],
+     "jawaban": "x vektor eigen (λ = 2); z bukan"
+    }
+   ]
+  },
+  {
+   "judul": "Nilai eigen adalah akar persamaan det(λI − A) = 0",
+   "blok": [
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Tulis ulang Ax = λx",
+       "x": "Kalikan λx dengan matriks identitas: λx = λIx. Maka $A\\mathbf{x} = \\lambda I\\mathbf{x}$, atau $(\\lambda I - A)\\mathbf{x} = \\mathbf{0}$."
+      },
+      {
+       "judul": "Syarat solusi tak-trivial",
+       "x": "x = 0 selalu solusi (solusi trivial), tetapi vektor eigen harus tidak-nol. SPL homogen punya solusi tidak-nol hanya bila matriks koefisiennya tidak punya balikan, yaitu $\\det(\\lambda I - A) = 0$."
+      },
+      {
+       "judul": "Selesaikan persamaan karakteristik",
+       "x": "Uraikan determinan menjadi polinom berderajat n dalam λ, lalu cari akar-akarnya. Itulah nilai-nilai eigen."
+      },
+      {
+       "judul": "Untuk setiap λ, selesaikan SPL",
+       "x": "Substitusikan λ ke $(\\lambda I - A)\\mathbf{x} = \\mathbf{0}$, selesaikan dengan eliminasi Gauss, dan tulis solusinya dalam parameter. Vektor-vektor di depan parameter adalah basis ruang eigen."
+      }
+     ]
+    },
+    {
+     "t": "rumus",
+     "nama": "Persamaan karakteristik",
+     "tex": "\\det(\\lambda I - A) = 0",
+     "simbol": [
+      [
+       "λ",
+       "nilai eigen yang dicari"
+      ],
+      [
+       "I",
+       "matriks identitas n × n"
+      ],
+      [
+       "A",
+       "matriks persegi n × n"
+      ]
+     ],
+     "kapan": "Langkah pertama setiap soal eigen; untuk 2 × 2 hasilnya polinom kuadrat",
+     "catatan": "Beberapa buku menulis det(A − λI) = 0. Akar-akarnya sama, karena kedua determinan hanya berbeda tanda $(-1)^n$."
+    },
+    {
+     "t": "contoh",
+     "judul": "Nilai eigen dan basis ruang eigen matriks 2 × 2",
+     "soal": "Tentukan nilai eigen, ruang eigen, dan basis ruang eigen dari $A = \\begin{pmatrix}4 & 1\\\\ 2 & 3\\end{pmatrix}$.",
+     "langkah": [
+      "$\\lambda I - A = \\begin{pmatrix}\\lambda-4 & -1\\\\ -2 & \\lambda-3\\end{pmatrix}$, sehingga $\\det = (\\lambda-4)(\\lambda-3) - 2 = \\lambda^2 - 7\\lambda + 10$.",
+      "$\\lambda^2 - 7\\lambda + 10 = (\\lambda-5)(\\lambda-2) = 0$, jadi $\\lambda_1 = 5$ dan $\\lambda_2 = 2$.",
+      "λ = 5: $\\begin{pmatrix}1 & -1\\\\ -2 & 2\\end{pmatrix}\\mathbf{x} = \\mathbf{0}$ memberi $x_1 = x_2$. Misalkan $x_2 = t$: $\\mathbf{x} = t(1, 1)$. $E(5) = \\{t(1,1)\\}$, basis $\\{(1, 1)\\}$.",
+      "λ = 2: $\\begin{pmatrix}-2 & -1\\\\ -2 & -1\\end{pmatrix}\\mathbf{x} = \\mathbf{0}$ memberi $2x_1 + x_2 = 0$. Misalkan $x_1 = t$: $\\mathbf{x} = t(1, -2)$. Basis $E(2)$: $\\{(1, -2)\\}$."
+     ],
+     "jawaban": "λ = 5 dengan basis (1, 1); λ = 2 dengan basis (1, −2)"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Basis ruang eigen boleh ditulis dengan kelipatan apa pun selama tidak nol: (1, −2), (−1, 2), dan (½, −1) sama-sama benar. Yang salah adalah menuliskan vektor nol, atau menyebut ruang eigen sebagai satu vektor saja (ruang eigen adalah himpunan semua kelipatannya)."
+    },
+    {
+     "t": "contoh",
+     "judul": "Matriks 3 × 3 dengan nilai eigen kembar",
+     "soal": "Tentukan nilai eigen dan basis ruang eigen dari $A = \\begin{pmatrix}2 & 1 & 1\\\\ 1 & 2 & 1\\\\ 1 & 1 & 2\\end{pmatrix}$.",
+     "langkah": [
+      "Uraikan $\\det(\\lambda I - A)$ (misalnya dengan ekspansi kofaktor baris pertama) menjadi $\\lambda^3 - 6\\lambda^2 + 9\\lambda - 4 = (\\lambda - 1)^2(\\lambda - 4)$.",
+      "Nilai eigen: λ = 4 dan λ = 1 (akar kembar).",
+      "λ = 1: $\\lambda I - A$ semua barisnya $(-1, -1, -1)$, jadi tersisa satu persamaan $x_1 + x_2 + x_3 = 0$. Dua parameter: $x_2 = s$, $x_3 = t$, $x_1 = -s - t$. $\\mathbf{x} = s(-1, 1, 0) + t(-1, 0, 1)$.",
+      "λ = 4: eliminasi Gauss memberi $x_1 = x_2 = x_3$, jadi $\\mathbf{x} = t(1, 1, 1)$."
+     ],
+     "jawaban": "E(1) berbasis {(−1, 1, 0), (−1, 0, 1)}; E(4) berbasis {(1, 1, 1)}"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Banyak parameter bebas pada solusi SPL menentukan banyak vektor basis ruang eigen. Untuk 3 × 3, ekspansi kofaktor sepanjang baris atau kolom yang paling banyak nol membuat polinomnya lebih cepat didapat."
+    }
+   ]
+  },
+  {
+   "judul": "Tidak semua matriks punya nilai eigen riil",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Persamaan karakteristik bisa tidak punya akar riil. Contohnya $A = \\begin{pmatrix}0 & -1\\\\ 1 & 0\\end{pmatrix}$ (rotasi 90°): $\\det(\\lambda I - A) = \\lambda^2 + 1 = 0$ tidak punya solusi riil. Tidak ada arah di bidang yang tidak berbelok ketika diputar 90°, jadi tidak ada vektor eigen riil. Nilai eigennya adalah $\\pm i$, dan akan dibahas lagi di [[bab-05]]."
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Nilai eigen dan matriks balikan",
+     "x": "Matriks persegi $A$ punya balikan **jika dan hanya jika λ = 0 bukan nilai eigen** dari A. Alasannya: λ = 0 nilai eigen berarti $\\det(0I - A) = \\det(-A) = 0$, padahal A punya balikan tepat ketika $\\det(A) \\neq 0$."
+    },
+    {
+     "t": "rumus",
+     "nama": "Determinan dan trace dari nilai eigen",
+     "tex": "\\det(A) = \\lambda_1\\lambda_2\\cdots\\lambda_n, \\qquad \\operatorname{tr}(A) = \\lambda_1 + \\lambda_2 + \\cdots + \\lambda_n",
+     "simbol": [
+      [
+       "λᵢ",
+       "nilai eigen, dihitung sesuai kelipatannya"
+      ],
+      [
+       "tr(A)",
+       "jumlah elemen diagonal utama"
+      ]
+     ],
+     "kapan": "Memeriksa hasil hitungan nilai eigen, atau menjawab soal pilihan ganda tanpa menghitung polinom",
+     "catatan": "Untuk A = [[4, 1], [2, 3]]: 5 · 2 = 10 = det(A) dan 5 + 2 = 7 = trace. Nilai eigen $A^k$ adalah $\\lambda_i^k$, jadi $\\det(A^k) = (\\det A)^k$."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Pernyataan tentang A (n × n)",
+      "Setara dengan A punya balikan"
+     ],
+     "baris": [
+      [
+       "det(A) ≠ 0",
+       "ya"
+      ],
+      [
+       "Ax = 0 hanya punya solusi trivial",
+       "ya"
+      ],
+      [
+       "Bentuk eselon baris tereduksi A adalah I",
+       "ya"
+      ],
+      [
+       "Kolom-kolom (dan baris-baris) A bebas linier",
+       "ya"
+      ],
+      [
+       "rank(A) = n, nullity(A) = 0",
+       "ya"
+      ],
+      [
+       "λ = 0 bukan nilai eigen A",
+       "ya"
+      ]
+     ],
+     "caption": "Daftar pernyataan ekivalen yang diperluas dengan nilai eigen; satu benar berarti semua benar"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Nilai eigen A **tidak sama** dengan nilai eigen bentuk eselon baris A. Operasi baris elementer mengubah polinom karakteristik. Soal pilihan ganda UAS pernah menguji ini."
+    },
+    {
+     "t": "p",
+     "x": "Nilai dan vektor eigen dipakai di grafika komputer, fisika (getaran mekanis, aliran panas, mekanika kuantum), dinamika populasi di biologi, sistem pendukung keputusan, dan ekonomi. Dua contoh konkretnya (AHP dan eigenface) dibahas di [[bab-02]]."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Ax = λx dengan x ≠ 0: x vektor eigen, λ nilai eigen",
+  "Nilai eigen = akar det(λI − A) = 0 (persamaan karakteristik)",
+  "Vektor eigen = solusi tak-trivial (λI − A)x = 0; ruang eigen E(λ) = semua solusinya; basisnya dari parameter",
+  "Tidak semua matriks punya nilai eigen riil, misalnya rotasi 90° (λ² + 1 = 0)",
+  "A punya balikan ⇔ 0 bukan nilai eigen; det(A) = hasil kali nilai eigen, tr(A) = jumlahnya"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Vektor eigen",
+   "belakang": "Vektor tidak-nol x dengan Ax = λx untuk suatu skalar λ."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Nilai eigen",
+   "belakang": "Skalar λ yang membuat Ax = λx punya solusi x ≠ 0."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Persamaan karakteristik",
+   "belakang": "det(λI − A) = 0"
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Ruang eigen E(λ)",
+   "belakang": "Himpunan semua solusi (λI − A)x = 0, termasuk vektor nol."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kenapa harus det(λI − A) = 0?",
+   "belakang": "Agar SPL homogen (λI − A)x = 0 punya solusi selain x = 0."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Arti geometris λ negatif",
+   "belakang": "Vektor eigen dibalik arahnya dan diskalakan sebesar |λ|."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "A punya balikan jika dan hanya jika …",
+   "belakang": "0 bukan nilai eigen A."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "det(A) dan tr(A) dari nilai eigen",
+   "belakang": "det = λ₁λ₂…λₙ, tr = λ₁ + λ₂ + … + λₙ"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Matriks rotasi 90° [[0, −1], [1, 0]]",
+   "belakang": "λ² + 1 = 0, tidak ada nilai eigen riil (nilai eigennya ±i)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Nilai eigen A vs bentuk eselon A",
+   "belakang": "Umumnya berbeda; OBE mengubah polinom karakteristik."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b01-1",
+   "level": 1,
+   "tipe": "isian",
+   "soal": "Tentukan kedua nilai eigen matriks $A = \\begin{pmatrix}1 & 2\\\\ 4 & 3\\end{pmatrix}$.",
+   "cek": [
+    {
+     "label": "Nilai eigen terbesar",
+     "nilai": 5
+    },
+    {
+     "label": "Nilai eigen terkecil",
+     "nilai": -1
+    }
+   ],
+   "jawaban": "λ = 5 dan λ = −1",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$\\det(\\lambda I - A) = (\\lambda-1)(\\lambda-3) - 8 = \\lambda^2 - 4\\lambda - 5 = (\\lambda - 5)(\\lambda + 1)$. Periksa: 5 + (−1) = 4 = trace, 5 · (−1) = −5 = det(A)."
+    }
+   ]
+  },
+  {
+   "id": "b01-2",
+   "level": 2,
+   "tipe": "isian",
+   "soal": "Untuk $A = \\begin{pmatrix}1 & 2\\\\ 4 & 3\\end{pmatrix}$ dan λ = 5, basis ruang eigennya berbentuk $\\{(1, k)\\}$. Berapa k?",
+   "cek": [
+    {
+     "label": "k",
+     "nilai": 2
+    }
+   ],
+   "jawaban": "k = 2, basis {(1, 2)}",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$(5I - A) = \\begin{pmatrix}4 & -2\\\\ -4 & 2\\end{pmatrix}$, sehingga $4x_1 - 2x_2 = 0$ atau $x_2 = 2x_1$. Dengan $x_1 = t$: $\\mathbf{x} = t(1, 2)$."
+    }
+   ]
+  },
+  {
+   "id": "b01-3",
+   "level": 2,
+   "tipe": "pg",
+   "soal": "Polinom karakteristik matriks 3 × 3 A adalah $\\lambda(\\lambda - 2)(\\lambda + 3)$. Pernyataan yang benar:",
+   "pilihan": [
+    "A punya balikan dan det(A) = −6",
+    "A tidak punya balikan dan tr(A) = −1",
+    "A tidak punya balikan dan tr(A) = 5",
+    "A punya balikan dan tr(A) = −1"
+   ],
+   "jawaban": "A tidak punya balikan dan tr(A) = −1",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Nilai eigennya 0, 2, −3. Karena 0 nilai eigen, det(A) = 0 · 2 · (−3) = 0 dan A tidak punya balikan. Trace = 0 + 2 + (−3) = −1."
+    }
+   ]
+  },
+  {
+   "id": "b01-4",
+   "level": 3,
+   "tipe": "uraian",
+   "soal": "Tunjukkan bahwa jika λ nilai eigen A dengan vektor eigen x, maka λ² nilai eigen $A^2$ dengan vektor eigen yang sama. Gunakan hasil itu untuk menentukan nilai eigen $A^3$ bila nilai eigen A adalah 2 dan −1.",
+   "jawaban": "A²x = λ²x; nilai eigen A³ adalah 8 dan −1",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$A^2\\mathbf{x} = A(A\\mathbf{x}) = A(\\lambda\\mathbf{x}) = \\lambda(A\\mathbf{x}) = \\lambda^2\\mathbf{x}$. Dengan cara yang sama $A^3\\mathbf{x} = \\lambda^3\\mathbf{x}$, sehingga nilai eigen $A^3$ adalah $2^3 = 8$ dan $(-1)^3 = -1$. Akibatnya $\\det(A^3) = 8 \\cdot (-1) = -8 = (\\det A)^3$."
+    }
+   ]
+  }
+ ]
+}

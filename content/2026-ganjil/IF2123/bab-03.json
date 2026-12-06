@@ -1,0 +1,404 @@
+{
+ "id": "bab-03",
+ "nomor": 3,
+ "judul": "Singular value decomposition (SVD)",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-02"
+ ],
+ "sumber": "Slide Algeo #21 SVD Bagian 1 (versi 2025, 34 slide) dan Algeo #22 SVD Bagian 2 (versi 2025, 42 slide)",
+ "satuKalimat": "SVD menulis matriks m × n apa pun sebagai A = UΣVᵀ, dengan U dan V matriks ortogonal dan Σ berisi nilai singular, yaitu akar nilai eigen AᵀA.",
+ "jembatan": "Diagonalisasi di [[bab-02]] hanya berlaku untuk matriks persegi, dan tidak semua matriks persegi bisa. SVD mengatasi keduanya: matriks ukuran berapa pun **selalu** punya SVD. Kuncinya, $A^TA$ selalu simetris, sehingga dapat didiagonalisasi secara ortogonal. SVD adalah salah satu dari tiga cara memfaktorkan matriks yang dipelajari di UAS, selain LU dan QR di [[bab-04]], dan dipakai untuk memampatkan citra.",
+ "bagian": [
+  {
+   "judul": "Mendekomposisi berarti memfaktorkan matriks menjadi hasil kali matriks lain",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Mendekomposisi matriks A berarti menulisnya sebagai hasil kali beberapa matriks, $A = P_1P_2\\cdots P_k$, yang masing-masing punya bentuk khusus dan mudah dihitung. Ada tiga yang dipelajari: **LU** (segitiga bawah kali segitiga atas), **QR** (ortogonal kali segitiga atas), dan **SVD** (ortogonal kali diagonal kali ortogonal)."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 210\"><title>SVD memfaktorkan matriks m × n sembarang menjadi dua matriks ortogonal dan satu matriks diagonal</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"40\" width=\"150\" height=\"90\" rx=\"6\"/><text class=\"teks tebal\" x=\"95.0\" y=\"90.0\" text-anchor=\"middle\">A</text><text class=\"teks-redup teks-kecil\" x=\"95.0\" y=\"148\" text-anchor=\"middle\">m × n</text><text class=\"teks tebal\" x=\"196\" y=\"90\" text-anchor=\"middle\">=</text><rect class=\"isi-biru\" x=\"220\" y=\"40\" width=\"90\" height=\"90\" rx=\"6\"/><text class=\"teks tebal\" x=\"265.0\" y=\"90.0\" text-anchor=\"middle\">U</text><text class=\"teks-redup teks-kecil\" x=\"265.0\" y=\"148\" text-anchor=\"middle\">m × m, ortogonal</text><rect class=\"isi-kuning\" x=\"340\" y=\"40\" width=\"150\" height=\"90\" rx=\"6\"/><text class=\"teks tebal\" x=\"415.0\" y=\"90.0\" text-anchor=\"middle\">Σ</text><text class=\"teks-redup teks-kecil\" x=\"415.0\" y=\"148\" text-anchor=\"middle\">m × n, σ di diagonal</text><rect class=\"isi-biru\" x=\"520\" y=\"22\" width=\"126\" height=\"126\" rx=\"6\"/><text class=\"teks tebal\" x=\"583.0\" y=\"90.0\" text-anchor=\"middle\">Vᵀ</text><text class=\"teks-redup teks-kecil\" x=\"583.0\" y=\"166\" text-anchor=\"middle\">n × n, ortogonal</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"196\" text-anchor=\"middle\">kolom U: vektor singular kiri · σ₁ ≥ σ₂ ≥ … ≥ 0 · kolom V: vektor singular kanan</text></svg>",
+     "caption": "Ukuran setiap faktor SVD"
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Matriks ortogonal",
+       "arti": "Matriks persegi yang kolom-kolomnya saling ortogonal (hasil kali titiknya 0). Di kuliah ini, untuk U dan V di SVD, kolomnya juga vektor satuan."
+      },
+      {
+       "term": "Matriks ortonormal",
+       "arti": "Matriks ortogonal yang kolom-kolomnya vektor satuan (panjang 1). Berlaku $Q^TQ = QQ^T = I$, jadi $Q^{-1} = Q^T$."
+      },
+      {
+       "term": "Diagonal utama matriks m × n",
+       "arti": "Elemen $a_{11}, a_{22}, \\ldots, a_{kk}$ dengan $k = \\min(m, n)$. Σ hanya boleh tidak nol di posisi ini."
+      },
+      {
+       "term": "Nilai singular",
+       "en": "singular value",
+       "arti": "$\\sigma_i = \\sqrt{\\lambda_i}$, dengan $\\lambda_i$ nilai eigen $A^TA$, diurut $\\sigma_1 \\ge \\sigma_2 \\ge \\cdots \\ge 0$."
+      },
+      {
+       "term": "Vektor singular kanan / kiri",
+       "arti": "Kolom V (vektor eigen $A^TA$) dan kolom U (vektor eigen $AA^T$)."
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Memeriksa matriks ortonormal",
+     "soal": "Apakah $Q = \\tfrac{1}{\\sqrt2}\\begin{pmatrix}1 & -1\\\\ 1 & 1\\end{pmatrix}$ ortonormal?",
+     "langkah": [
+      "Kolom 1 · kolom 2 = $\\tfrac12(1\\cdot(-1) + 1\\cdot1) = 0$, jadi saling ortogonal.",
+      "Panjang setiap kolom: $\\sqrt{\\tfrac12 + \\tfrac12} = 1$.",
+      "Akibatnya $Q^TQ = I$."
+     ],
+     "jawaban": "Ya, Q ortonormal (rotasi 45°)"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "$A^TA$ berukuran **n × n** (jumlah kolom A), sedangkan $AA^T$ berukuran **m × m**. Nilai eigen tidak-nol keduanya sama. Nilai eigen $A^TA$ selalu ≥ 0 (bisa 0), dan nilai singular adalah **akarnya**, bukan nilai eigen itu sendiri."
+    }
+   ]
+  },
+  {
+   "judul": "Nilai singular adalah akar nilai eigen AᵀA",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Nilai singular",
+     "tex": "\\sigma_i = \\sqrt{\\lambda_i(A^TA)}, \\qquad \\sigma_1 \\ge \\sigma_2 \\ge \\cdots \\ge \\sigma_n \\ge 0",
+     "simbol": [
+      [
+       "λᵢ(AᵀA)",
+       "nilai eigen ke-i dari AᵀA"
+      ],
+      [
+       "σᵢ",
+       "nilai singular ke-i dari A"
+      ]
+     ],
+     "kapan": "Langkah pertama SVD; banyak σ yang tidak nol sama dengan rank A"
+    },
+    {
+     "t": "contoh",
+     "judul": "Nilai singular matriks 3 × 2",
+     "soal": "Tentukan nilai singular $A = \\begin{pmatrix}1 & 0\\\\ 1 & 1\\\\ 0 & 1\\end{pmatrix}$.",
+     "langkah": [
+      "$A^TA = \\begin{pmatrix}2 & 1\\\\ 1 & 2\\end{pmatrix}$.",
+      "$\\det(\\lambda I - A^TA) = (\\lambda - 2)^2 - 1 = (\\lambda - 3)(\\lambda - 1) = 0$, jadi $\\lambda = 3, 1$.",
+      "$\\sigma_1 = \\sqrt3$, $\\sigma_2 = 1$."
+     ],
+     "jawaban": "σ₁ = √3, σ₂ = 1"
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Teorema SVD",
+     "x": "Jika A matriks $m \\times n$ dengan rank k, maka $A = U\\Sigma V^T$ dengan: (1) $V = [\\mathbf{v}_1, \\ldots, \\mathbf{v}_n]$ mendiagonalisasi $A^TA$ secara ortogonal, kolomnya diurut sesuai $\\lambda_1 \\ge \\lambda_2 \\ge \\cdots$; (2) $\\mathbf{u}_i = \\dfrac{A\\mathbf{v}_i}{\\sigma_i}$ untuk $i = 1, \\ldots, k$, dan $\\{\\mathbf{u}_1, \\ldots, \\mathbf{u}_k\\}$ basis ortonormal ruang kolom A; (3) bila $k < m$, $\\{\\mathbf{u}_1, \\ldots, \\mathbf{u}_k\\}$ diperluas menjadi basis ortonormal $\\mathbb{R}^m$; (4) Σ berukuran $m \\times n$ dengan $\\sigma_1, \\ldots, \\sigma_k$ di diagonal utama dan nol di tempat lain."
+    }
+   ]
+  },
+  {
+   "judul": "Cara 1: hitung V dari AᵀA, lalu U dari uᵢ = Avᵢ/σᵢ",
+   "blok": [
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Vektor singular kanan",
+       "x": "Cari nilai eigen dan vektor eigen $A^TA$. Normalkan setiap vektor eigen (bagi dengan panjangnya) dan susun menjadi V, diurut dari λ terbesar. Ambil $V^T$."
+      },
+      {
+       "judul": "Vektor singular kiri",
+       "x": "Untuk setiap $\\sigma_i \\neq 0$, hitung $\\mathbf{u}_i = A\\mathbf{v}_i/\\sigma_i$. Bila U belum lengkap m kolom, tambahkan vektor satuan yang ortogonal ke kolom yang sudah ada."
+      },
+      {
+       "judul": "Matriks Σ",
+       "x": "Ukuran sama dengan A ($m \\times n$); isi $\\sigma_1, \\sigma_2, \\ldots$ di diagonal utama, sisanya nol."
+      },
+      {
+       "judul": "Susun",
+       "x": "Tulis $A = U\\Sigma V^T$ dan periksa dengan mengalikan."
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "SVD matriks 2 × 3 dengan cara 1",
+     "soal": "Faktorkan $A = \\begin{pmatrix}1 & 1 & 0\\\\ 0 & 1 & 1\\end{pmatrix}$ dengan SVD.",
+     "langkah": [
+      "$A^TA = \\begin{pmatrix}1&1&0\\\\1&2&1\\\\0&1&1\\end{pmatrix}$ dengan nilai eigen 3, 1, 0. Vektor eigennya (1, 2, 1), (−1, 0, 1), (1, −1, 1).",
+      "Normalkan: $\\mathbf{v}_1 = \\tfrac{1}{\\sqrt6}(1, 2, 1)$, $\\mathbf{v}_2 = \\tfrac{1}{\\sqrt2}(-1, 0, 1)$, $\\mathbf{v}_3 = \\tfrac{1}{\\sqrt3}(1, -1, 1)$.",
+      "$\\sigma_1 = \\sqrt3$, $\\sigma_2 = 1$. $\\mathbf{u}_1 = A\\mathbf{v}_1/\\sqrt3 = \\tfrac{1}{\\sqrt6}(3, 3)/\\sqrt3 = \\tfrac{1}{\\sqrt2}(1, 1)$; $\\mathbf{u}_2 = A\\mathbf{v}_2/1 = \\tfrac{1}{\\sqrt2}(-1, 1)$.",
+      "$\\Sigma = \\begin{pmatrix}\\sqrt3 & 0 & 0\\\\ 0 & 1 & 0\\end{pmatrix}$, $U = \\tfrac{1}{\\sqrt2}\\begin{pmatrix}1 & -1\\\\ 1 & 1\\end{pmatrix}$, dan $V^T$ berisi $\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_3$ sebagai baris."
+     ],
+     "jawaban": "$A = U\\Sigma V^T$ dengan σ = √3 dan 1"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Tanda vektor eigen bebas dipilih, tetapi pada cara 1 tanda $\\mathbf{u}_i$ **mengikuti** $\\mathbf{v}_i$ lewat $\\mathbf{u}_i = A\\mathbf{v}_i/\\sigma_i$. Kalau U dan V dihitung terpisah (cara 2), pasangan tandanya bisa tidak cocok, dan $U\\Sigma V^T$ tidak kembali ke A. Selalu periksa dengan mengalikan, atau perbaiki tanda satu kolom."
+    }
+   ]
+  },
+  {
+   "judul": "Cara 2: hitung U dari AAᵀ dan V dari AᵀA secara terpisah",
+   "blok": [
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Vektor singular kiri",
+       "x": "Cari nilai eigen $AA^T$; rank A = banyak nilai eigen tidak nol. Cari vektor eigennya, normalkan, susun menjadi U."
+      },
+      {
+       "judul": "Vektor singular kanan",
+       "x": "Cari nilai eigen dan vektor eigen $A^TA$, normalkan, susun menjadi V, lalu ambil $V^T$."
+      },
+      {
+       "judul": "Σ dan hasil",
+       "x": "Nilai singular = akar nilai eigen tidak nol (sama untuk $AA^T$ dan $A^TA$). Susun Σ lalu tulis $A = U\\Sigma V^T$."
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Matriks yang sama dengan cara 2",
+     "soal": "Hitung U untuk $A = \\begin{pmatrix}1 & 1 & 0\\\\ 0 & 1 & 1\\end{pmatrix}$ lewat $AA^T$.",
+     "langkah": [
+      "$AA^T = \\begin{pmatrix}2 & 1\\\\ 1 & 2\\end{pmatrix}$, nilai eigen 3 dan 1 (rank 2).",
+      "λ = 3: vektor eigen (1, 1) → $\\tfrac{1}{\\sqrt2}(1, 1)$; λ = 1: (−1, 1) → $\\tfrac{1}{\\sqrt2}(-1, 1)$.",
+      "Sama dengan U dari cara 1 karena tanda (−1, 1) kebetulan cocok dengan $A\\mathbf{v}_2$."
+     ],
+     "jawaban": "U = (1/√2)[[1, −1], [1, 1]]"
+    }
+   ]
+  },
+  {
+   "judul": "SVD tereduksi membuang baris dan kolom nol, dan dipakai untuk memampatkan citra",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "SVD tereduksi dan ekspansinya",
+     "tex": "A = U_1\\Sigma_1V_1^T = \\sigma_1\\mathbf{u}_1\\mathbf{v}_1^T + \\sigma_2\\mathbf{u}_2\\mathbf{v}_2^T + \\cdots + \\sigma_k\\mathbf{u}_k\\mathbf{v}_k^T",
+     "simbol": [
+      [
+       "k",
+       "rank A (banyak σ tidak nol)"
+      ],
+      [
+       "U₁",
+       "k kolom pertama U (m × k)"
+      ],
+      [
+       "Σ₁",
+       "matriks diagonal k × k"
+      ],
+      [
+       "V₁ᵀ",
+       "k baris pertama Vᵀ (k × n)"
+      ]
+     ],
+     "kapan": "Soal meminta bentuk SVD tereduksi atau bentuk ekspansi",
+     "catatan": "Setiap suku $\\sigma_i\\mathbf{u}_i\\mathbf{v}_i^T$ adalah matriks $m \\times n$ ber-rank 1."
+    },
+    {
+     "t": "contoh",
+     "judul": "Bentuk ekspansi",
+     "soal": "Tulis A dari contoh cara 1 dalam bentuk ekspansi SVD.",
+     "langkah": [
+      "Rank 2, jadi ada dua suku.",
+      "$\\sigma_1\\mathbf{u}_1\\mathbf{v}_1^T = \\sqrt3\\cdot\\tfrac{1}{\\sqrt2}\\begin{pmatrix}1\\\\1\\end{pmatrix}\\tfrac{1}{\\sqrt6}(1, 2, 1) = \\tfrac12\\begin{pmatrix}1 & 2 & 1\\\\ 1 & 2 & 1\\end{pmatrix}$.",
+      "$\\sigma_2\\mathbf{u}_2\\mathbf{v}_2^T = \\tfrac{1}{\\sqrt2}\\begin{pmatrix}-1\\\\1\\end{pmatrix}\\tfrac{1}{\\sqrt2}(-1, 0, 1) = \\tfrac12\\begin{pmatrix}1 & 0 & -1\\\\ -1 & 0 & 1\\end{pmatrix}$.",
+      "Jumlahnya $\\begin{pmatrix}1 & 1 & 0\\\\ 0 & 1 & 1\\end{pmatrix} = A$."
+     ],
+     "jawaban": "A = ½[[1, 2, 1], [1, 2, 1]] + ½[[1, 0, −1], [−1, 0, 1]]"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 190\"><title>Ekspansi SVD: suku dengan σ kecil dibuang untuk memampatkan citra</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"30\" y=\"40\" width=\"120\" height=\"60\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"90\" y=\"76\" text-anchor=\"middle\">σ₁u₁v₁ᵀ</text><rect class=\"isi-oranye\" x=\"30\" y=\"112\" width=\"120.0\" height=\"10\" rx=\"2\"/><text class=\"teks tebal\" x=\"175\" y=\"76\" text-anchor=\"middle\">+</text><rect class=\"isi-kuning\" x=\"200\" y=\"40\" width=\"120\" height=\"60\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"260\" y=\"76\" text-anchor=\"middle\">σ₂u₂v₂ᵀ</text><rect class=\"isi-oranye\" x=\"200\" y=\"112\" width=\"72.0\" height=\"10\" rx=\"2\"/><text class=\"teks tebal\" x=\"345\" y=\"76\" text-anchor=\"middle\">+</text><rect class=\"kotak\" x=\"370\" y=\"40\" width=\"120\" height=\"60\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"430\" y=\"76\" text-anchor=\"middle\">σ₃u₃v₃ᵀ</text><rect class=\"isi-oranye\" x=\"370\" y=\"112\" width=\"36.0\" height=\"10\" rx=\"2\"/><text class=\"teks tebal\" x=\"515\" y=\"76\" text-anchor=\"middle\">+</text><rect class=\"kotak\" x=\"540\" y=\"40\" width=\"120\" height=\"60\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"600\" y=\"76\" text-anchor=\"middle\">σ₄u₄v₄ᵀ</text><rect class=\"isi-oranye\" x=\"540\" y=\"112\" width=\"14.399999999999999\" height=\"10\" rx=\"2\"/><text class=\"teks-redup teks-kecil\" x=\"30\" y=\"146\" text-anchor=\"start\">panjang batang = besar σ</text><text class=\"teks-kuning teks-kecil\" x=\"360\" y=\"176\" text-anchor=\"middle\">rank 2: simpan hanya suku kuning → 2(m + n + 1) angka</text></svg>",
+     "caption": "Aproksimasi rank r menyimpan r suku pertama saja"
+    },
+    {
+     "t": "p",
+     "x": "Citra digital adalah matriks $M \\times N$ berisi intensitas piksel: citra biner (1 piksel = 1 bit, hanya 0/1), citra grayscale (umumnya 8 bit per piksel), dan citra berwarna RGB (3 × 8 bit). Citra 1200 × 1500 sudah berisi 1,8 juta piksel, dan citra RGB 1200 × 1600 butuh 1200 × 1600 × 3 = 5.760.000 byte. Pemampatan mengurangi redundansi agar penyimpanan dan pengiriman lebih hemat."
+    },
+    {
+     "t": "rumus",
+     "nama": "Memori aproksimasi rank r",
+     "tex": "A \\approx \\sigma_1\\mathbf{u}_1\\mathbf{v}_1^T + \\cdots + \\sigma_r\\mathbf{u}_r\\mathbf{v}_r^T, \\qquad \\text{memori} = r(m + n + 1)",
+     "simbol": [
+      [
+       "r",
+       "banyak nilai singular yang disimpan"
+      ],
+      [
+       "m + n + 1",
+       "satu uᵢ (m angka), satu vᵢ (n angka), satu σᵢ"
+      ]
+     ],
+     "kapan": "Membandingkan memori citra asli (m × n angka) dengan hasil pemampatan",
+     "catatan": "Citra 1000 × 1000 dengan r = 100 butuh 100 × 2001 = 200.100 angka, dibanding 1.000.000 angka aslinya."
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Nilai singular yang kecil menyumbang detail halus. Membuangnya membuat citra sedikit kabur tetapi hemat memori. Makin besar r, makin bagus kualitasnya dan makin banyak memori yang dipakai. Untuk citra RGB, setiap kanal warna dimampatkan sendiri-sendiri."
+    },
+    {
+     "t": "p",
+     "x": "Aplikasi SVD lain: pengolahan citra, machine learning (misalnya reduksi dimensi), computer vision, dan watermarking."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Tiga dekomposisi: LU, QR, SVD; SVD berlaku untuk matriks m × n apa pun",
+  "Matriks ortonormal: kolom saling ortogonal dan panjang 1, QᵀQ = I",
+  "Nilai singular σᵢ = √λᵢ(AᵀA), diurut menurun; banyak σ tidak nol = rank A",
+  "A = UΣVᵀ: V dari vektor eigen AᵀA, uᵢ = Avᵢ/σᵢ (cara 1) atau U dari AAᵀ (cara 2); Σ berukuran m × n",
+  "SVD tereduksi A = U₁Σ₁V₁ᵀ = Σ σᵢuᵢvᵢᵀ; aproksimasi rank r butuh r(m + n + 1) angka"
+ ],
+ "flashcard": [
+  {
+   "jenis": "rumus",
+   "depan": "Bentuk SVD",
+   "belakang": "A = UΣVᵀ (U m × m ortogonal, Σ m × n, V n × n ortogonal)"
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Matriks ortonormal",
+   "belakang": "Kolom saling ortogonal dan panjang 1; QᵀQ = QQᵀ = I."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Nilai singular",
+   "belakang": "σᵢ = akar nilai eigen AᵀA, diurut σ₁ ≥ σ₂ ≥ … ≥ 0"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Vektor singular kiri dari kanan",
+   "belakang": "uᵢ = Avᵢ / σᵢ"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Ukuran AᵀA dan AAᵀ untuk A m × n",
+   "belakang": "AᵀA n × n; AAᵀ m × m; nilai eigen tidak nolnya sama."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Apakah setiap matriks punya SVD?",
+   "belakang": "Ya, setiap matriks m × n punya SVD."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kenapa AᵀA selalu bisa didiagonalisasi secara ortogonal?",
+   "belakang": "Karena AᵀA simetris."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Ekspansi SVD",
+   "belakang": "A = σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ + … + σₖuₖvₖᵀ, k = rank A"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Memori aproksimasi rank r citra m × n",
+   "belakang": "r(m + n + 1)"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Hubungan rank A dengan nilai singular",
+   "belakang": "rank A = banyak nilai singular yang tidak nol."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b03-1",
+   "level": 1,
+   "tipe": "isian",
+   "soal": "Tentukan nilai singular $A = \\begin{pmatrix}3 & 0\\\\ 0 & -2\\\\ 0 & 0\\end{pmatrix}$, dari yang terbesar.",
+   "cek": [
+    {
+     "label": "σ₁",
+     "nilai": 3
+    },
+    {
+     "label": "σ₂",
+     "nilai": 2
+    }
+   ],
+   "jawaban": "σ₁ = 3, σ₂ = 2",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$A^TA = \\begin{pmatrix}9 & 0\\\\ 0 & 4\\end{pmatrix}$, nilai eigennya 9 dan 4, jadi σ = 3 dan 2. Nilai singular selalu tidak negatif walaupun ada elemen −2."
+    }
+   ]
+  },
+  {
+   "id": "b03-2",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Pernyataan yang benar tentang matriks A berukuran 4 × 6:",
+   "pilihan": [
+    "AᵀA berukuran 4 × 4",
+    "Σ pada SVD A berukuran 6 × 4",
+    "Paling banyak 4 nilai singular A yang tidak nol",
+    "A tidak punya SVD karena tidak persegi"
+   ],
+   "jawaban": "Paling banyak 4 nilai singular A yang tidak nol",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "AᵀA berukuran 6 × 6 dan Σ berukuran sama dengan A, yaitu 4 × 6. Rank A paling banyak min(4, 6) = 4, jadi paling banyak 4 nilai singular tidak nol. Setiap matriks punya SVD."
+    }
+   ]
+  },
+  {
+   "id": "b03-3",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Citra grayscale 800 × 600 dimampatkan dengan aproksimasi SVD rank 50. Berapa angka yang disimpan, dan berapa persen dari ukuran asli (800 × 600 angka)?",
+   "cek": [
+    {
+     "label": "Banyak angka",
+     "nilai": 70050
+    },
+    {
+     "label": "Persentase",
+     "nilai": 14.59,
+     "tol": 0.02,
+     "satuan": "%"
+    }
+   ],
+   "jawaban": "50 × (800 + 600 + 1) = 70.050 angka ≈ 14,59%",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Setiap suku butuh m + n + 1 = 1401 angka, jadi 50 suku butuh 70.050 angka. Ukuran asli 480.000 angka, sehingga rasionya 70.050/480.000 ≈ 14,59%."
+    }
+   ]
+  },
+  {
+   "id": "b03-4",
+   "level": 3,
+   "tipe": "uraian",
+   "soal": "SVD sebuah matriks A adalah $A = U\\Sigma V^T$ dengan $\\Sigma = \\begin{pmatrix}4 & 0 & 0\\\\ 0 & 0 & 0\\end{pmatrix}$, $\\mathbf{u}_1 = \\tfrac{1}{\\sqrt2}(1, 1)$, dan $\\mathbf{v}_1 = \\tfrac13(1, 2, 2)$. Tuliskan SVD tereduksinya dan tentukan A.",
+   "jawaban": "A = 4u₁v₁ᵀ = (2√2/3)[[1, 2, 2], [1, 2, 2]]",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Rank A = 1 karena hanya satu σ tidak nol. SVD tereduksi: $A = \\mathbf{u}_1(4)\\mathbf{v}_1^T$. Hitung $4\\cdot\\tfrac{1}{\\sqrt2}\\cdot\\tfrac13\\begin{pmatrix}1\\\\1\\end{pmatrix}(1, 2, 2) = \\tfrac{4}{3\\sqrt2}\\begin{pmatrix}1 & 2 & 2\\\\ 1 & 2 & 2\\end{pmatrix} = \\tfrac{2\\sqrt2}{3}\\begin{pmatrix}1 & 2 & 2\\\\ 1 & 2 & 2\\end{pmatrix}$."
+    }
+   ]
+  }
+ ]
+}

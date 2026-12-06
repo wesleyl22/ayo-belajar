@@ -1,0 +1,673 @@
+{
+ "id": "bab-08",
+ "nomor": 8,
+ "judul": "Perkalian geometri, multivektor, dan operasi meet",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-07",
+  "bab-05"
+ ],
+ "sumber": "Slide Algeo #30 Perkalian Geometri Bagian 1 (versi 2025, 58 slide), Algeo #31 Bagian 2 (versi 2025, 18 slide), dan Algeo #32 Pembahasan Soal Aljabar dan Perkalian Geometri",
+ "satuKalimat": "Perkalian geometri ab = a · b + a ∧ b menyatukan dot product dan outer product, sehingga vektor bisa dibagi (b⁻¹ = b/|b|²), diputar dengan pseudoskalar I, dan dipakai mencari perpotongan bidang dengan operasi meet.",
+ "jembatan": "Di [[bab-07]] outer product memberi luas dan volume, tetapi kita belum bisa \"membagi\" dengan vektor atau memutar vektor. Clifford menggabungkan dot product dan outer product menjadi satu perkalian. Hasilnya: bilangan kompleks dari [[bab-05]] dan quaternion dari [[bab-06]] muncul lagi sebagai kasus khusus, dan hasil kali silang bisa diturunkan dari outer product. Soal UAS hampir selalu meminta ab, balikan vektor, perkalian dengan I, volume, atau meet.",
+ "bagian": [
+  {
+   "judul": "Perkalian geometri dua vektor adalah dot product ditambah outer product",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Perkalian vektor yang sudah dikenal: hasil kali titik a · b (skalar), hasil kali silang a × b (vektor, hanya di R³), dan outer product a ∧ b (bivektor). Perkalian geometri ditemukan William Kingdon Clifford (1845–1879) dan bekerja pada **multivektor**, objek yang memuat skalar, vektor, luas, dan volume sekaligus."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 196\"><title>Perkalian geometri dua vektor menggabungkan hasil kali titik dan outer product</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"20\" y=\"40\" width=\"200\" height=\"70\" rx=\"10\"/><text class=\"teks tebal\" x=\"120.0\" y=\"72.0\" text-anchor=\"middle\">ab</text><text class=\"teks-redup teks-kecil\" x=\"120.0\" y=\"90.0\" text-anchor=\"middle\">perkalian geometri</text><text class=\"teks tebal\" x=\"250\" y=\"82\" text-anchor=\"middle\">=</text><rect class=\"isi-biru\" x=\"280\" y=\"40\" width=\"180\" height=\"70\" rx=\"10\"/><text class=\"teks tebal\" x=\"370.0\" y=\"72.0\" text-anchor=\"middle\">a · b</text><text class=\"teks-redup teks-kecil\" x=\"370.0\" y=\"90.0\" text-anchor=\"middle\">skalar (grade 0)</text><text class=\"teks tebal\" x=\"490\" y=\"82\" text-anchor=\"middle\">+</text><rect class=\"isi-ungu\" x=\"520\" y=\"40\" width=\"180\" height=\"70\" rx=\"10\"/><text class=\"teks tebal\" x=\"610.0\" y=\"72.0\" text-anchor=\"middle\">a ∧ b</text><text class=\"teks-redup teks-kecil\" x=\"610.0\" y=\"90.0\" text-anchor=\"middle\">bivektor (grade 2)</text><text class=\"teks-redup teks-kecil\" x=\"240\" y=\"150\" text-anchor=\"middle\">a · b = ½(ab + ba)</text><text class=\"teks-redup teks-kecil\" x=\"500\" y=\"150\" text-anchor=\"middle\">a ∧ b = ½(ab − ba)</text><text class=\"teks-redup teks-kecil\" x=\"370\" y=\"176\" text-anchor=\"middle\">ba = a · b − a ∧ b</text></svg>",
+     "caption": "Hasil perkalian geometri dua vektor adalah skalar ditambah bivektor"
+    },
+    {
+     "t": "rumus",
+     "nama": "Perkalian geometri dua vektor",
+     "tex": "ab = a\\cdot b + a\\wedge b",
+     "simbol": [
+      [
+       "a · b",
+       "a₁b₁ + a₂b₂ + …"
+      ],
+      [
+       "a ∧ b",
+       "bivektor dari [[bab-07]]"
+      ]
+     ],
+     "kapan": "Setiap kali dua vektor dikalikan langsung tanpa simbol",
+     "catatan": "Karena $ba = a\\cdot b - a\\wedge b$: $a\\cdot b = \\tfrac12(ab + ba)$ dan $a\\wedge b = \\tfrac12(ab - ba)$."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Sifat",
+      "Rumus"
+     ],
+     "baris": [
+      [
+       "Asosiatif",
+       "a(bc) = (ab)c = abc"
+      ],
+      [
+       "Distributif",
+       "a(b + c) = ab + ac"
+      ],
+      [
+       "Skalar",
+       "(λa)b = λ(ab)"
+      ],
+      [
+       "Kuadrat vektor (modulus)",
+       "a² = aa = a · a = |a|², karena a ∧ a = 0"
+      ],
+      [
+       "Besar hasil kali",
+       "|ab| = |a||b|"
+      ],
+      [
+       "Tidak komutatif",
+       "ba = a · b − a ∧ b ≠ ab bila a ∧ b ≠ 0"
+      ]
+     ],
+     "caption": "Sifat-sifat perkalian geometri"
+    },
+    {
+     "t": "contoh",
+     "judul": "Menghitung ab, ba, dan a²",
+     "soal": "a = 3e₁ + e₂, b = e₁ + 2e₂. Hitung ab, ba, a², dan |ab|.",
+     "langkah": [
+      "a · b = 3 · 1 + 1 · 2 = 5; a ∧ b = (3 · 2 − 1 · 1)e₁₂ = 5e₁₂.",
+      "ab = 5 + 5e₁₂; ba = 5 − 5e₁₂.",
+      "a² = a · a = 9 + 1 = 10.",
+      "|ab| = √(5² + 5²) = 5√2, sama dengan |a||b| = √10 · √5 = √50."
+     ],
+     "jawaban": "ab = 5 + 5e₁₂, ba = 5 − 5e₁₂, a² = 10, |ab| = 5√2"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Hasil kali basis",
+      "Nilai"
+     ],
+     "baris": [
+      [
+       "e₁e₁ = e₂e₂ = e₃e₃",
+       "1"
+      ],
+      [
+       "e₁e₂",
+       "e₁ ∧ e₂ = e₁₂ (karena e₁ · e₂ = 0)"
+      ],
+      [
+       "e₂e₁",
+       "−e₁₂"
+      ],
+      [
+       "(e₁₂)² = e₁e₂e₁e₂",
+       "−e₁e₁e₂e₂ = −1"
+      ]
+     ],
+     "caption": "Vektor basis yang berbeda saling antikomutatif; bivektor satuan berkuadrat −1 seperti i"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Saat menyederhanakan hasil kali basis, setiap pertukaran dua vektor basis **berbeda** yang bersebelahan memberi tanda minus, lalu pasangan yang sama dihapus karena $e_ie_i = 1$. Contoh: $e_{31}e_{23} = e_3e_1e_2e_3 = -e_3e_1e_3e_2 = e_3e_3e_1e_2 = e_{12}$."
+    }
+   ]
+  },
+  {
+   "judul": "Pseudoskalar memutar vektor, dan skalar + bivektor berperilaku seperti bilangan kompleks",
+   "blok": [
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Grade",
+       "arti": "Banyaknya vektor basis dalam satu suku: skalar grade 0, vektor grade 1, bivektor grade 2, trivektor grade 3."
+      },
+      {
+       "term": "Pseudoskalar",
+       "arti": "Elemen dengan grade tertinggi di suatu ruang: I = e₁₂ di R², I = e₁₂₃ di R³. Di R² dan R³, I² = −1."
+      },
+      {
+       "term": "Multivektor",
+       "arti": "Jumlah skalar, vektor, bivektor, trivektor, dan seterusnya, misalnya 4 + 3e₁ − e₂ + 2e₁₂."
+      },
+      {
+       "term": "Rotor",
+       "arti": "Elemen yang memutar vektor lewat perkalian, misalnya I atau e^(Iθ)."
+      }
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 300\"><title>Di R², pseudoskalar I bertindak seperti satuan imajiner i</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-putus\" x1=\"60\" y1=\"170\" x2=\"360\" y2=\"170\"/><line class=\"garis-putus\" x1=\"210\" y1=\"300\" x2=\"210\" y2=\"30\"/><line class=\"garis-kuning\" x1=\"210\" y1=\"170\" x2=\"300\" y2=\"140\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning tebal\" x=\"306\" y=\"136\" text-anchor=\"start\">a</text><line class=\"garis\" x1=\"210\" y1=\"170\" x2=\"180\" y2=\"80\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"174\" y=\"74\" text-anchor=\"end\">aI</text><line class=\"garis\" x1=\"210\" y1=\"170\" x2=\"240\" y2=\"260\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"250\" y=\"276\" text-anchor=\"start\">Ia</text><text class=\"teks-redup teks-kecil\" x=\"232\" y=\"112\" text-anchor=\"start\">+90°</text><text class=\"teks-redup teks-kecil\" x=\"200\" y=\"230\" text-anchor=\"end\">−90°</text><text class=\"teks teks-kecil\" x=\"420\" y=\"60\" text-anchor=\"start\">I = e₁₂, I² = −1</text><text class=\"teks teks-kecil\" x=\"420\" y=\"90\" text-anchor=\"start\">aI: putar 90° berlawanan jarum jam</text><text class=\"teks teks-kecil\" x=\"420\" y=\"116\" text-anchor=\"start\">Ia: putar 90° searah jarum jam</text><text class=\"teks-kuning teks-kecil\" x=\"420\" y=\"160\" text-anchor=\"start\">v′ = v e^(Iθ) = v(cos θ + I sin θ)</text></svg>",
+     "caption": "Urutan perkalian menentukan arah putaran"
+    },
+    {
+     "t": "rumus",
+     "nama": "Rotasi 90° dengan I di R²",
+     "tex": "aI = (a_1e_1 + a_2e_2)e_{12} = -a_2e_1 + a_1e_2, \\qquad Ia = a_2e_1 - a_1e_2",
+     "simbol": [
+      [
+       "aI",
+       "putar 90° berlawanan jarum jam"
+      ],
+      [
+       "Ia",
+       "putar 90° searah jarum jam"
+      ]
+     ],
+     "kapan": "Soal perkalian vektor dengan pseudoskalar di R²",
+     "catatan": "Perkalian tidak komutatif, jadi aI = −Ia di R²."
+    },
+    {
+     "t": "p",
+     "x": "Skalar ditambah bivektor, $Z = p + qe_{12}$, berperilaku persis seperti bilangan kompleks $p + qi$ karena $e_{12}^2 = -1$. Sebuah vektor bisa diubah menjadi \"bilangan kompleks\" dengan mengalikan e₁ di depannya: $e_1a = a_1 + a_2e_{12}$, sedangkan $ae_1 = a_1 - a_2e_{12}$ adalah sekawannya."
+    },
+    {
+     "t": "rumus",
+     "nama": "Rotasi sembarang sudut di R²",
+     "tex": "v' = v\\,e^{I\\theta} = v(\\cos\\theta + I\\sin\\theta)",
+     "simbol": [
+      [
+       "θ > 0",
+       "berlawanan jarum jam"
+      ],
+      [
+       "θ < 0",
+       "searah jarum jam"
+      ]
+     ],
+     "kapan": "Memutar vektor di R² dengan aljabar geometri",
+     "catatan": "Sama dengan rotasi z e^(iθ) di [[bab-05]]."
+    },
+    {
+     "t": "contoh",
+     "judul": "Rotasi 90° dan 45°",
+     "soal": "Putar v = 3e₁ + e₂ sejauh 90° dan 45° berlawanan arah jarum jam.",
+     "langkah": [
+      "90°: v′ = vI = 3e₁e₁₂ + e₂e₁₂ = 3e₂ − e₁ = −e₁ + 3e₂.",
+      "45°: v′ = v(cos 45° + I sin 45°) = (√2/2)(v + vI) = (√2/2)((3e₁ + e₂) + (−e₁ + 3e₂)) = (√2/2)(2e₁ + 4e₂).",
+      "v′ = √2 e₁ + 2√2 e₂; panjangnya tetap √10."
+     ],
+     "jawaban": "90°: −e₁ + 3e₂; 45°: √2e₁ + 2√2e₂"
+    },
+    {
+     "t": "contoh",
+     "judul": "Operasi multivektor di R²",
+     "soal": "A = 2 + e₁ − e₂ + 3e₁₂ dan B = 1 + 2e₁ + e₂ − e₁₂. Hitung A + B dan AB.",
+     "langkah": [
+      "A + B = 3 + 3e₁ + 0e₂ + 2e₁₂.",
+      "AB: kalikan setiap suku A dengan setiap suku B (16 suku), sederhanakan dengan e₁² = e₂² = 1, e₂e₁ = −e₁₂, e₁e₁₂ = e₂, e₂e₁₂ = −e₁, e₁₂e₁ = −e₂, e₁₂e₂ = e₁, e₁₂² = −1.",
+      "Kelompokkan per grade: skalar 6, e₁: 7, e₂: −6, e₁₂: 4."
+     ],
+     "jawaban": "A + B = 3 + 3e₁ + 2e₁₂, AB = 6 + 7e₁ − 6e₂ + 4e₁₂"
+    }
+   ]
+  },
+  {
+   "judul": "Di R³: trivektor, bivektor satuan, dan perkalian antargrade",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Volume dengan pseudoskalar R³",
+     "tex": "a\\wedge b\\wedge c = V\\,e_{123}, \\qquad I = e_{123},\\ I^2 = -1",
+     "simbol": [
+      [
+       "V",
+       "volume bertanda = det[a; b; c]"
+      ]
+     ],
+     "kapan": "Soal volume bangun ruang dari tiga vektor",
+     "catatan": "Urutan a ∧ b ∧ c, b ∧ c ∧ a, dan c ∧ a ∧ b memberi volume yang sama (pergeseran siklis)."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Perkalian",
+      "Hasil",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "vektor × bivektor satuan",
+       "vektor + trivektor",
+       "a e₁₂ = a₁e₂ − a₂e₁ + a₃e₁₂₃"
+      ],
+      [
+       "bivektor satuan × vektor",
+       "vektor + trivektor",
+       "e₁₂ a = −a₁e₂ + a₂e₁ + a₃e₁₂₃"
+      ],
+      [
+       "bivektor satuan × bivektor satuan",
+       "bivektor atau −1",
+       "e₁₂e₂₃ = −e₃₁, e₂₃e₃₁ = −e₁₂, e₃₁e₁₂ = −e₂₃, e₁₂² = −1"
+      ],
+      [
+       "vektor × trivektor",
+       "bivektor (komutatif)",
+       "a e₁₂₃ = a₁e₂₃ + a₂e₃₁ + a₃e₁₂"
+      ],
+      [
+       "bivektor × trivektor",
+       "vektor (komutatif)",
+       "e₁₂e₁₂₃ = −e₃, e₂₃e₁₂₃ = −e₁, e₃₁e₁₂₃ = −e₂"
+      ],
+      [
+       "trivektor × trivektor",
+       "skalar",
+       "e₁₂₃² = −1"
+      ]
+     ],
+     "caption": "Ringkasan perkalian geometri di R³"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Tafsiran $e_{12}a$: bagian a pada bidang $e_1 \\wedge e_2$ diputar 90° searah jarum jam, sedangkan komponen $a_3$ membentuk volume dengan alas $e_{12}$ dan tinggi $a_3$. Pada $ae_{12}$, putarannya berlawanan jarum jam."
+    },
+    {
+     "t": "rumus",
+     "nama": "Vektor kali bivektor",
+     "tex": "aB = a\\cdot B + a\\wedge B, \\qquad a\\cdot B = \\tfrac12(aB - Ba),\\quad a\\wedge B = \\tfrac12(aB + Ba)",
+     "simbol": [
+      [
+       "a · B",
+       "bagian vektor (inner product)"
+      ],
+      [
+       "a ∧ B",
+       "bagian trivektor (volume)"
+      ]
+     ],
+     "kapan": "Soal a · B atau a ∧ (b + c) dengan B = b ∧ c",
+     "catatan": "Perhatikan tanda di sini terbalik dibanding dua vektor: untuk vektor dan bivektor, bagian dalam memakai selisih dan bagian luar memakai jumlah."
+    },
+    {
+     "t": "contoh",
+     "judul": "Vektor kali bivektor",
+     "soal": "a = e₁ + 2e₂, b = e₁ + e₃, c = e₂ + e₃, dan B = b ∧ c. Hitung B, aB, a · B, dan a ∧ B.",
+     "langkah": [
+      "B = b ∧ c: e₁₂: 1·1 − 0·0 = 1; e₂₃: 0·1 − 1·1 = −1; e₃₁: 1·0 − 1·1 = −1. B = e₁₂ − e₂₃ − e₃₁.",
+      "aB = −2e₁ + e₂ − e₃ − 3e₁₂₃ dan Ba = 2e₁ − e₂ + e₃ − 3e₁₂₃.",
+      "a · B = ½(aB − Ba) = −2e₁ + e₂ − e₃.",
+      "a ∧ B = ½(aB + Ba) = −3e₁₂₃; cek dengan det[a; b; c] = 1(0 − 1) − 2(1 − 0) + 0 = −3."
+     ],
+     "jawaban": "a · B = −2e₁ + e₂ − e₃, a ∧ B = −3e₁₂₃"
+    },
+    {
+     "t": "contoh",
+     "judul": "Bivektor kali trivektor",
+     "soal": "B = e₁₂ + 2e₂₃ − e₃₁ dan C = 3e₁₂₃. Hitung BC.",
+     "langkah": [
+      "e₁₂ · 3e₁₂₃ = 3(−e₃) = −3e₃.",
+      "2e₂₃ · 3e₁₂₃ = 6(−e₁) = −6e₁.",
+      "−e₃₁ · 3e₁₂₃ = −3(−e₂) = 3e₂."
+     ],
+     "jawaban": "BC = −6e₁ + 3e₂ − 3e₃"
+    }
+   ]
+  },
+  {
+   "judul": "Balikan vektor membuat pembagian dengan vektor mungkin",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Balikan vektor",
+     "tex": "b^{-1} = \\frac{b}{|b|^2}, \\qquad B = ab \\;\\Rightarrow\\; a = Bb^{-1}",
+     "simbol": [
+      [
+       "|b|²",
+       "b · b = b²"
+      ]
+     ],
+     "kapan": "Soal \"jika B = ab, tentukan a\" atau \"hitung balikan vektor\"",
+     "catatan": "Asalnya: $Bb = abb = ab^2 = a|b|^2$, jadi $a = Bb/|b|^2$."
+    },
+    {
+     "t": "contoh",
+     "judul": "Memulihkan vektor dari hasil kali geometri",
+     "soal": "a = 3e₁ − e₂ dan b = e₁ + 2e₂. Hitung B = ab dan b⁻¹, lalu periksa Bb⁻¹ = a.",
+     "langkah": [
+      "a · b = 3 − 2 = 1; a ∧ b = (3·2 − (−1)·1)e₁₂ = 7e₁₂. B = 1 + 7e₁₂.",
+      "b⁻¹ = (e₁ + 2e₂)/5.",
+      "Bb⁻¹ = ⅕(1 + 7e₁₂)(e₁ + 2e₂) = ⅕(e₁ + 2e₂ + 7e₁₂e₁ + 14e₁₂e₂) = ⅕(e₁ + 2e₂ − 7e₂ + 14e₁) = ⅕(15e₁ − 5e₂).",
+      "Hasilnya 3e₁ − e₂ = a."
+     ],
+     "jawaban": "B = 1 + 7e₁₂, b⁻¹ = (e₁ + 2e₂)/5"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Urutan penting: dari B = ab, a = Bb⁻¹ (b⁻¹ di **kanan**). Untuk mencari b, gunakan a⁻¹ di kiri: b = a⁻¹B. Menulis b⁻¹B memberi vektor yang salah karena perkalian geometri tidak komutatif."
+    }
+   ]
+  },
+  {
+   "judul": "Operasi meet mencari perpotongan dua bidang",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Operasi meet",
+     "tex": "A \\cap B = A^*\\cdot B, \\qquad A^* = IA = e_{123}A, \\qquad v\\cdot B = \\tfrac12(vB - Bv)",
+     "simbol": [
+      [
+       "A, B",
+       "bivektor (bidang) di R³"
+      ],
+      [
+       "A*",
+       "dual A: bidang A diubah menjadi vektor normalnya"
+      ]
+     ],
+     "kapan": "Perpotongan dua bidang (hasilnya vektor arah garis potong)",
+     "catatan": "Contoh dual: A = e₃ memberi A* = e₁₂₃e₃ = e₁₂; A = 2e₁ + e₃ memberi 2e₂₃ + e₁₂."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Bilah",
+      "Perpotongan"
+     ],
+     "baris": [
+      [
+       "e₁₂ dan e₂₃",
+       "sumbu e₂"
+      ],
+      [
+       "e₂₃ dan e₃₁",
+       "sumbu e₃"
+      ],
+      [
+       "e₁₂ dan e₃₁",
+       "sumbu e₁"
+      ]
+     ],
+     "caption": "Perpotongan bilah-bilah basis; dengan rumus meet hasilnya bisa bertanda ±"
+    },
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Bentuk bivektor bidang pertama",
+       "x": "A = a ∧ b dengan rumus R³ dari [[bab-07]]."
+      },
+      {
+       "judul": "Hitung dual",
+       "x": "A* = e₁₂₃A, memakai e₁₂₃e₁₂ = −e₃, e₁₂₃e₂₃ = −e₁, e₁₂₃e₃₁ = −e₂."
+      },
+      {
+       "judul": "Inner product dengan bidang kedua",
+       "x": "A* · B = ½(A*B − BA*). Hasilnya vektor arah garis potong."
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Perpotongan bidang a ∧ b dengan bidang e₁₂",
+     "soal": "a = e₁ + e₂ dan b = e₂ + e₃. Tentukan perpotongan bidang A = a ∧ b dengan B = e₁₂.",
+     "langkah": [
+      "A = (1·1 − 1·0)e₁₂ + (1·1 − 0·1)e₂₃ + (0·0 − 1·1)e₃₁ = e₁₂ + e₂₃ − e₃₁.",
+      "A* = e₁₂₃(e₁₂ + e₂₃ − e₃₁) = −e₃ − e₁ + e₂.",
+      "A* e₁₂ = −e₁e₁₂ + e₂e₁₂ − e₃e₁₂ = −e₂ − e₁ − e₁₂₃; e₁₂A* = e₂ + e₁ − e₁₂₃.",
+      "A ∩ B = ½(A*e₁₂ − e₁₂A*) = −e₁ − e₂."
+     ],
+     "jawaban": "Garis potong berarah −e₁ − e₂ (sejajar (1, 1, 0))"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Cek geometris: normal bidang A adalah a × b = (1, −1, 1), dan bidang e₁₂ adalah bidang z = 0. Garis potongnya tegak lurus kedua normal, yaitu sejajar (1, 1, 0). Tanda hasil meet tergantung urutan, jadi −e₁ − e₂ dan e₁ + e₂ menyatakan garis yang sama."
+    }
+   ]
+  },
+  {
+   "judul": "Aljabar geometri merangkum aljabar vektor, bilangan kompleks, dan quaternion",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Hasil kali silang dari outer product",
+     "tex": "a\\times b = -I(a\\wedge b) = -e_{123}(a\\wedge b)",
+     "simbol": [
+      [
+       "I",
+       "e₁₂₃"
+      ]
+     ],
+     "kapan": "Menurunkan cross product dari aljabar geometri",
+     "catatan": "Karena $e_{123}e_{23} = -e_1$, $e_{123}e_{31} = -e_2$, $e_{123}e_{12} = -e_3$, mengalikan dengan $-I$ mengubah setiap bivektor basis menjadi vektor normalnya."
+    },
+    {
+     "t": "contoh",
+     "judul": "Cross product dua cara",
+     "soal": "a = e₁ + 2e₂ dan b = e₂ + 3e₃. Hitung a × b langsung dan lewat −I(a ∧ b).",
+     "langkah": [
+      "Langsung: a × b = (2·3 − 0·1, 0·0 − 1·3, 1·1 − 2·0) = (6, −3, 1).",
+      "a ∧ b = 1e₁₂ + 6e₂₃ − 3e₃₁.",
+      "−e₁₂₃(e₁₂ + 6e₂₃ − 3e₃₁) = e₃ + 6e₁ − 3e₂."
+     ],
+     "jawaban": "a × b = 6e₁ − 3e₂ + e₃ (sama)"
+    },
+    {
+     "t": "p",
+     "x": "Hubungan dengan quaternion: tiga bivektor satuan $B_1 = e_{23}$, $B_2 = e_{31}$, $B_3 = e_{12}$ masing-masing berkuadrat −1 seperti i, j, k. Tabel perkaliannya adalah cerminan tabel quaternion terhadap diagonal utama dengan tanda berlawanan: $B_1B_2 = -B_3$, $B_2B_3 = -B_1$, $B_3B_1 = -B_2$ (sedangkan ij = k, jk = i, ki = j). Akibatnya $B_1B_2B_3 = 1$, bukan −1."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Pilihan ganda UAS sering menguji tabel ini. Hafalkan polanya: hasil kali dua bivektor basis berbeda yang berurutan siklis (23 → 31 → 12) adalah **minus** bivektor ketiga."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "ab = a · b + a ∧ b; ba = a · b − a ∧ b; a² = |a|²; |ab| = |a||b|",
+  "e₁e₂ = e₁₂ = −e₂e₁; (e₁₂)² = −1; pseudoskalar I = e₁₂ (R²), e₁₂₃ (R³), I² = −1",
+  "R²: aI putar 90° berlawanan jarum jam, Ia searah; v′ = v e^(Iθ); skalar + bivektor ≈ bilangan kompleks",
+  "Vektor × trivektor → bivektor; bivektor × trivektor → vektor (keduanya komutatif); aB = a · B + a ∧ B",
+  "b⁻¹ = b/|b|²; B = ab ⇒ a = Bb⁻¹",
+  "Meet: A ∩ B = (IA) · B dengan v · B = ½(vB − Bv); a × b = −I(a ∧ b); e₂₃e₃₁ = −e₁₂ dst."
+ ],
+ "flashcard": [
+  {
+   "jenis": "rumus",
+   "depan": "Perkalian geometri dua vektor",
+   "belakang": "ab = a · b + a ∧ b"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "a · b dan a ∧ b dari ab dan ba",
+   "belakang": "a · b = ½(ab + ba), a ∧ b = ½(ab − ba)"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "a² dalam perkalian geometri",
+   "belakang": "|a|² (skalar)"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "(e₁₂)²",
+   "belakang": "−1"
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Pseudoskalar",
+   "belakang": "Elemen grade tertinggi: e₁₂ di R², e₁₂₃ di R³."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "aI dan Ia di R²",
+   "belakang": "aI memutar 90° berlawanan jarum jam; Ia searah jarum jam."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Rotasi sejauh θ di R²",
+   "belakang": "v′ = v e^(Iθ) = v(cos θ + I sin θ)"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Balikan vektor",
+   "belakang": "b⁻¹ = b / |b|²"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Dari B = ab, a = …",
+   "belakang": "a = Bb⁻¹"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "a e₁₂₃",
+   "belakang": "a₁e₂₃ + a₂e₃₁ + a₃e₁₂ (komutatif)"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "e₁₂e₁₂₃, e₂₃e₁₂₃, e₃₁e₁₂₃",
+   "belakang": "−e₃, −e₁, −e₂"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Operasi meet",
+   "belakang": "A ∩ B = A* · B, A* = e₁₂₃A, v · B = ½(vB − Bv)"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Cross product dari outer product",
+   "belakang": "a × b = −e₁₂₃(a ∧ b)"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "e₂₃e₃₁",
+   "belakang": "−e₁₂ (tabel bivektor cermin quaternion, tanda berlawanan)"
+  }
+ ],
+ "soal": [
+  {
+   "id": "b08-1",
+   "level": 1,
+   "tipe": "isian",
+   "soal": "a = 2e₁ + e₂ dan b = e₁ − 3e₂. Hitung ab dalam bentuk p + qe₁₂.",
+   "cek": [
+    {
+     "label": "p (skalar)",
+     "nilai": -1
+    },
+    {
+     "label": "q (koefisien e₁₂)",
+     "nilai": -7
+    }
+   ],
+   "jawaban": "ab = −1 − 7e₁₂",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "a · b = 2 − 3 = −1; a ∧ b = (2·(−3) − 1·1)e₁₂ = −7e₁₂."
+    }
+   ]
+  },
+  {
+   "id": "b08-2",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Misalkan B₁ = e₂ ∧ e₃, B₂ = e₃ ∧ e₁, B₃ = e₁ ∧ e₂. Pernyataan yang selalu berlaku:",
+   "pilihan": [
+    "B₁B₂ = B₃",
+    "B₃B₁ = B₂",
+    "B₁B₂B₃ = −1",
+    "B₂B₃ = −B₁",
+    "B₃B₃ = 1"
+   ],
+   "jawaban": "B₂B₃ = −B₁",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "e₃₁e₁₂ = e₃e₁e₁e₂ = e₃e₂ = −e₂₃, jadi B₂B₃ = −B₁. Sebaliknya B₁B₂ = −B₃, B₃B₁ = −B₂, B₁B₂B₃ = (−B₃)B₃ = 1, dan B₃² = −1."
+    }
+   ]
+  },
+  {
+   "id": "b08-3",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Multivektor B = 22 − 4e₁₂ adalah hasil B = ab dengan b = 3e₁ + 4e₂. Tentukan a.",
+   "cek": [
+    {
+     "label": "Koefisien e₁",
+     "nilai": 2
+    },
+    {
+     "label": "Koefisien e₂",
+     "nilai": 4
+    }
+   ],
+   "jawaban": "a = 2e₁ + 4e₂",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "b⁻¹ = (3e₁ + 4e₂)/25. a = Bb⁻¹ = (1/25)(22 − 4e₁₂)(3e₁ + 4e₂) = (1/25)(66e₁ + 88e₂ − 12e₁₂e₁ − 16e₁₂e₂) = (1/25)(66e₁ + 88e₂ + 12e₂ − 16e₁) = (1/25)(50e₁ + 100e₂) = 2e₁ + 4e₂. Cek: a · b = 6 + 16 = 22 dan a ∧ b = (2·4 − 4·3)e₁₂ = −4e₁₂."
+    }
+   ]
+  },
+  {
+   "id": "b08-4",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "a = 2e₁ + e₂ − e₃ dan I = e₁₂₃. Hitung Ia, tuliskan koefisien e₁₂, e₂₃, e₃₁.",
+   "cek": [
+    {
+     "label": "Koefisien e₁₂",
+     "nilai": -1
+    },
+    {
+     "label": "Koefisien e₂₃",
+     "nilai": 2
+    },
+    {
+     "label": "Koefisien e₃₁",
+     "nilai": 1
+    }
+   ],
+   "jawaban": "Ia = aI = 2e₂₃ + e₃₁ − e₁₂",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Vektor kali trivektor komutatif dan $e_{123}e_1 = e_{23}$, $e_{123}e_2 = e_{31}$, $e_{123}e_3 = e_{12}$. Jadi Ia = 2e₂₃ + 1e₃₁ − 1e₁₂, dan aI sama."
+    }
+   ]
+  },
+  {
+   "id": "b08-5",
+   "level": 3,
+   "tipe": "hitungan",
+   "soal": "a = e₁ + 2e₃ dan b = e₂ + e₃. Tentukan perpotongan bidang A = a ∧ b dengan bidang e₂ ∧ e₃ memakai operasi meet. Tuliskan koefisien e₁, e₂, e₃ hasilnya.",
+   "cek": [
+    {
+     "label": "Koefisien e₁",
+     "nilai": 0
+    },
+    {
+     "label": "Koefisien e₂",
+     "nilai": 1
+    },
+    {
+     "label": "Koefisien e₃",
+     "nilai": 1
+    }
+   ],
+   "jawaban": "e₂ + e₃",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "A = (1·1 − 0·0)e₁₂ + (0·1 − 2·1)e₂₃ + (2·0 − 1·1)e₃₁ = e₁₂ − 2e₂₃ − e₃₁. A* = e₁₂₃A = −e₃ + 2e₁ + e₂. A* · e₂₃ = ½(A*e₂₃ − e₂₃A*) = e₂ + e₃. Cek: normal A adalah a × b = (−2, −1, 1), bidang e₂₃ adalah x = 0; arah yang tegak lurus keduanya sejajar (0, 1, 1)."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,529 @@
+{
+ "id": "bab-05",
+ "nomor": 5,
+ "judul": "Aljabar bilangan kompleks",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-01"
+ ],
+ "sumber": "Slide Algeo #25 Aljabar Kompleks (versi 2025 di situs kuliah, 38 slide)",
+ "satuKalimat": "Bilangan kompleks a + bi adalah vektor di bidang, dan mengalikannya dengan e^(iθ) = cos θ + i sin θ berarti memutarnya sejauh θ.",
+ "jembatan": "Di [[bab-01]] matriks rotasi 90° tidak punya nilai eigen riil; nilai eigennya ±i. Bab ini memberi alat untuk bekerja dengan bilangan seperti itu, dan sekaligus menyiapkan dua bab berikutnya: quaternion di [[bab-06]] adalah perluasan bilangan kompleks ke tiga dimensi, dan aljabar geometri di [[bab-08]] membangun ulang bilangan kompleks dari vektor. Soal UAS biasanya bentuk polar dan eksponen, rotasi, dan operasi aritmetika.",
+ "bagian": [
+  {
+   "judul": "Bilangan kompleks punya bagian riil dan bagian imajiner",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Bilangan kompleks",
+     "x": "Bilangan kompleks berbentuk $z = a + bi$, dengan a **bagian riil** (Re(z) = a), b **bagian imajiner** (Im(z) = b), dan $i^2 = -1$. **Konyugasi** (sekawan) dari z ditulis $z^*$ atau $\\bar z$, yaitu $z^* = a - bi$. Contoh: z = 3 + 2i, z* = 3 − 2i."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 340\"><title>Bilangan kompleks sebagai vektor di bidang Argand; mengalikan dengan i memutarnya 90°</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-putus\" x1=\"30\" y1=\"180\" x2=\"380\" y2=\"180\"/><line class=\"garis-putus\" x1=\"200\" y1=\"330\" x2=\"200\" y2=\"20\"/><text class=\"teks-redup teks-kecil\" x=\"372\" y=\"172\" text-anchor=\"middle\">Re</text><text class=\"teks-redup teks-kecil\" x=\"208\" y=\"30\" text-anchor=\"start\">Im</text><line class=\"garis-kuning\" x1=\"200\" y1=\"180\" x2=\"320\" y2=\"100\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"326\" y=\"94\" text-anchor=\"start\">z = 3 + 2i</text><line class=\"garis-putus\" x1=\"320\" y1=\"100\" x2=\"320\" y2=\"180\"/><text class=\"teks-redup teks-kecil\" x=\"326\" y=\"150\" text-anchor=\"start\">b = 2</text><text class=\"teks-redup teks-kecil\" x=\"250\" y=\"198\" text-anchor=\"middle\">a = 3</text><path class=\"garis\" d=\"M 240 180 A 40 40 0 0 0 233 158\" fill=\"none\"/><text class=\"teks teks-kecil\" x=\"252\" y=\"168\" text-anchor=\"middle\">θ</text><line class=\"garis\" x1=\"200\" y1=\"180\" x2=\"120\" y2=\"60\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"114\" y=\"54\" text-anchor=\"end\">iz = −2 + 3i</text><path class=\"garis-putus\" d=\"M 300 80 A 110 110 0 0 0 150 80\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"212\" y=\"70\" text-anchor=\"start\">×i: putar 90°</text><text class=\"teks teks-kecil\" x=\"560\" y=\"60\" text-anchor=\"middle\">|z| = √(a² + b²)</text><text class=\"teks teks-kecil\" x=\"560\" y=\"90\" text-anchor=\"middle\">z = |z|(cos θ + i sin θ)</text><text class=\"teks teks-kecil\" x=\"560\" y=\"120\" text-anchor=\"middle\">= |z| e^(iθ)</text><text class=\"teks-kuning teks-kecil\" x=\"560\" y=\"170\" text-anchor=\"middle\">z e^(iφ): putar sejauh φ</text><text class=\"teks-kuning teks-kecil\" x=\"560\" y=\"200\" text-anchor=\"middle\">berlawanan jarum jam</text></svg>",
+     "caption": "Diagram Argand: sumbu mendatar riil, sumbu tegak imajiner"
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Bagian riil / imajiner",
+       "arti": "Re(z) = a dan Im(z) = b untuk z = a + bi; keduanya bilangan riil."
+      },
+      {
+       "term": "Diagram Argand",
+       "arti": "Bidang tempat z = a + bi digambar sebagai vektor (a, b)."
+      },
+      {
+       "term": "Modulus",
+       "arti": "Panjang vektor z, |z| = √(a² + b²)."
+      },
+      {
+       "term": "Argumen",
+       "arti": "Sudut θ antara sumbu riil positif dan vektor z."
+      },
+      {
+       "term": "Rotor",
+       "arti": "Bilangan yang bila dikalikan memutar vektor; i memutar 90°, e^(iθ) memutar θ."
+      }
+     ]
+    },
+    {
+     "t": "rumus",
+     "nama": "Modulus dan sudut",
+     "tex": "|z| = \\sqrt{a^2 + b^2}, \\qquad \\theta = \\begin{cases}\\tan^{-1}(b/a) & a > 0\\ \\text{(kuadran 1 dan 4)}\\\\ 180^\\circ + \\tan^{-1}(b/a) & a < 0\\ \\text{(kuadran 2 dan 3)}\\end{cases}",
+     "simbol": [
+      [
+       "|z|",
+       "panjang vektor z (modulus)"
+      ],
+      [
+       "θ",
+       "sudut z terhadap sumbu riil positif (argumen)"
+      ]
+     ],
+     "kapan": "Mengubah z ke bentuk polar atau eksponen",
+     "catatan": "Kalkulator memberi tan⁻¹ di antara −90° dan 90°, jadi untuk a < 0 harus ditambah 180°. Contoh: z = −1 + √3 i memberi tan⁻¹(−√3) = −60°, sehingga θ = 120°."
+    },
+    {
+     "t": "rumus",
+     "nama": "Bentuk polar",
+     "tex": "a = |z|\\cos\\theta,\\quad b = |z|\\sin\\theta \\;\\Rightarrow\\; z = |z|(\\cos\\theta + i\\sin\\theta)",
+     "simbol": [
+      [
+       "|z|, θ",
+       "modulus dan argumen"
+      ]
+     ],
+     "kapan": "Perkalian, perpangkatan, dan rotasi jauh lebih mudah dalam bentuk ini"
+    }
+   ]
+  },
+  {
+   "judul": "Operasi aritmetika selalu menghasilkan bilangan kompleks lagi",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Operasi",
+      "Rumus",
+      "Contoh z₁ = 2 + i, z₂ = 1 − 3i"
+     ],
+     "baris": [
+      [
+       "Penjumlahan",
+       "(a₁ + a₂) + (b₁ + b₂)i",
+       "3 − 2i"
+      ],
+      [
+       "Pengurangan",
+       "(a₁ − a₂) + (b₁ − b₂)i",
+       "1 + 4i"
+      ],
+      [
+       "Perkalian",
+       "(a₁a₂ − b₁b₂) + (a₁b₂ + b₁a₂)i",
+       "(2 + 3) + (−6 + 1)i = 5 − 5i"
+      ],
+      [
+       "Pembagian",
+       "z₁/z₂ = z₁z₂*/(a₂² + b₂²)",
+       "(2 + i)(1 + 3i)/10 = (−1 + 7i)/10"
+      ]
+     ],
+     "caption": "Ketiga hasil tetap berbentuk a + bi: sifat tertutup (closure)"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Pada perkalian, suku $b_1b_2i^2$ menjadi $-b_1b_2$ dan pindah ke bagian riil. Pada pembagian, kalikan pembilang **dan** penyebut dengan sekawan penyebut, sehingga penyebutnya riil: $z_2z_2^* = a_2^2 + b_2^2 = |z_2|^2$."
+    },
+    {
+     "t": "rumus",
+     "nama": "Sekawan kali bilangan lain",
+     "tex": "z_1^*z_2 = (a_1a_2 + b_1b_2) + (a_1b_2 - b_1a_2)\\,i",
+     "simbol": [
+      [
+       "a₁a₂ + b₁b₂",
+       "hasil kali titik vektor (a₁, b₁) dan (a₂, b₂)"
+      ],
+      [
+       "a₁b₂ − b₁a₂",
+       "determinan, yaitu luas bertanda jajaran genjang yang dibentuk z₁ dan z₂"
+      ]
+     ],
+     "kapan": "Menghubungkan perkalian kompleks dengan dot product dan luas",
+     "catatan": "Untuk z₁ = 2 + i dan z₂ = 1 + 3i: z₁*z₂ = 5 + 5i, jadi dot product 5 dan luas jajaran genjangnya 5."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Aksioma",
+      "Penjumlahan",
+      "Perkalian"
+     ],
+     "baris": [
+      [
+       "Tertutup",
+       "z₁ + z₂ ∈ ℂ",
+       "z₁z₂ ∈ ℂ"
+      ],
+      [
+       "Komutatif",
+       "z₁ + z₂ = z₂ + z₁",
+       "z₁z₂ = z₂z₁"
+      ],
+      [
+       "Asosiatif",
+       "(z₁ + z₂) + z₃ = z₁ + (z₂ + z₃)",
+       "(z₁z₂)z₃ = z₁(z₂z₃)"
+      ],
+      [
+       "Identitas",
+       "z + 0 = z",
+       "z · 1 = z"
+      ],
+      [
+       "Invers",
+       "z + (−z) = 0",
+       "z · z⁻¹ = 1 untuk z ≠ 0"
+      ],
+      [
+       "Distributif",
+       "z₁(z₂ + z₃) = z₁z₂ + z₁z₃",
+       ""
+      ]
+     ],
+     "caption": "Aksioma bilangan kompleks: sama dengan bilangan riil; quaternion nanti kehilangan sifat komutatif perkalian"
+    }
+   ]
+  },
+  {
+   "judul": "Mengalikan dengan i memutar 90°, dan e^(iθ) memutar sejauh θ",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kalikan z = a + bi dengan i: $iz = ai + bi^2 = -b + ai$. Vektor (a, b) menjadi (−b, a), yaitu diputar 90° berlawanan arah jarum jam. Jadi i dapat ditafsirkan sebagai **rotor** (pemutar). Mengalikan dengan −i memutar 90° searah jarum jam, dan mengalikan dua kali dengan i ($i^2 = -1$) memutar 180°."
+    },
+    {
+     "t": "rumus",
+     "nama": "Persamaan Euler",
+     "tex": "e^{i\\theta} = \\cos\\theta + i\\sin\\theta",
+     "simbol": [
+      [
+       "e",
+       "bilangan alam ≈ 2,71828"
+      ],
+      [
+       "θ",
+       "sudut dalam radian"
+      ]
+     ],
+     "kapan": "Mengubah bentuk polar menjadi bentuk eksponen, dan merumuskan rotasi",
+     "catatan": "Diturunkan dari deret Maclaurin $e^x = 1 + x + \\tfrac{x^2}{2!} + \\cdots$: substitusi x = iθ, lalu kelompokkan suku riil (deret cos θ) dan suku imajiner (deret sin θ)."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "θ",
+      "e^(iθ)",
+      "Efek bila mengalikan z"
+     ],
+     "baris": [
+      [
+       "0",
+       "1",
+       "tidak berubah"
+      ],
+      [
+       "π/4 (45°)",
+       "(√2/2)(1 + i)",
+       "putar 45°"
+      ],
+      [
+       "π/2 (90°)",
+       "i",
+       "putar 90° berlawanan jarum jam"
+      ],
+      [
+       "π (180°)",
+       "−1",
+       "putar 180°: z menjadi −z"
+      ],
+      [
+       "−π/2",
+       "−i",
+       "putar 90° searah jarum jam"
+      ]
+     ],
+     "caption": "Titik e^(iθ) selalu berada pada lingkaran satuan"
+    },
+    {
+     "t": "rumus",
+     "nama": "Bentuk eksponen dan rotasi",
+     "tex": "z = |z|e^{i\\theta}, \\qquad z' = z\\,e^{i\\varphi}",
+     "simbol": [
+      [
+       "z'",
+       "z diputar sejauh φ berlawanan arah jarum jam"
+      ],
+      [
+       "φ < 0",
+       "putaran searah jarum jam"
+      ]
+     ],
+     "kapan": "Soal rotasi bilangan kompleks"
+    },
+    {
+     "t": "contoh",
+     "judul": "Bentuk polar, eksponen, dan rotasi",
+     "soal": "Nyatakan $z = 1 + \\sqrt3\\,i$ dalam bentuk polar dan eksponen, lalu putar z sejauh 90° berlawanan arah jarum jam.",
+     "langkah": [
+      "$|z| = \\sqrt{1 + 3} = 2$; a > 0 jadi $\\theta = \\tan^{-1}(\\sqrt3) = 60^\\circ = \\pi/3$.",
+      "Polar: $z = 2(\\cos\\tfrac{\\pi}{3} + i\\sin\\tfrac{\\pi}{3})$. Eksponen: $z = 2e^{i\\pi/3}$.",
+      "Rotasi: $z' = z\\,e^{i\\pi/2} = zi = i + \\sqrt3\\,i^2 = -\\sqrt3 + i$. Dalam bentuk eksponen $2e^{i5\\pi/6}$ (sudutnya bertambah 90°)."
+     ],
+     "jawaban": "$2e^{i\\pi/3}$; hasil rotasi $-\\sqrt3 + i$"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Dalam bentuk eksponen, perkalian cukup mengalikan modulus dan **menjumlahkan** sudut: $r_1e^{i\\theta_1}\\cdot r_2e^{i\\theta_2} = r_1r_2e^{i(\\theta_1 + \\theta_2)}$. Akibatnya perpangkatan juga mudah: $z^n = r^ne^{in\\theta}$."
+    },
+    {
+     "t": "contoh",
+     "judul": "Akar-akar z³ = −1",
+     "soal": "Berapa banyak akar riil persamaan $z^3 = -1$?",
+     "langkah": [
+      "Tulis $-1 = e^{i\\pi} = e^{i(\\pi + 2\\pi k)}$.",
+      "$z = e^{i(\\pi + 2\\pi k)/3}$ untuk k = 0, 1, 2: sudut 60°, 180°, 300°.",
+      "$e^{i\\pi} = -1$ riil; dua lainnya $\\tfrac12 \\pm \\tfrac{\\sqrt3}{2}i$ kompleks sekawan."
+     ],
+     "jawaban": "Satu akar riil (−1) dan dua akar kompleks"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Contoh akar ini melengkapi materi slide (perpangkatan dalam bentuk eksponen) karena pernah muncul sebagai soal pilihan ganda UAS."
+    }
+   ]
+  },
+  {
+   "judul": "Vektor kompleks: hasil kali titik memakai sekawan",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Ruang vektor yang komponennya bilangan kompleks disebut **ruang vektor kompleks**, dan yang berorde n ditulis $\\mathbb{C}^n$. Setiap vektor $\\mathbf{v} \\in \\mathbb{C}^n$ dapat dipecah menjadi $\\mathbf{v} = \\operatorname{Re}(\\mathbf{v}) + i\\operatorname{Im}(\\mathbf{v})$, dan sekawannya $\\bar{\\mathbf{v}} = \\operatorname{Re}(\\mathbf{v}) - i\\operatorname{Im}(\\mathbf{v})$. Contoh: v = (1 + i, −2i, 3) punya Re(v) = (1, 0, 3), Im(v) = (1, −2, 0), dan $\\bar{\\mathbf{v}}$ = (1 − i, 2i, 3)."
+    },
+    {
+     "t": "rumus",
+     "nama": "Hasil kali titik kompleks",
+     "tex": "\\mathbf{u}\\cdot\\mathbf{v} = u_1\\bar v_1 + u_2\\bar v_2 + \\cdots + u_n\\bar v_n, \\qquad \\lVert\\mathbf{u}\\rVert = \\sqrt{\\mathbf{u}\\cdot\\mathbf{u}} = \\sqrt{|u_1|^2 + \\cdots + |u_n|^2}",
+     "simbol": [
+      [
+       "v̄ᵢ",
+       "sekawan komponen v"
+      ],
+      [
+       "u · v = 0",
+       "u dan v ortogonal"
+      ]
+     ],
+     "kapan": "Panjang dan keortogonalan vektor kompleks",
+     "catatan": "Sekawan diperlukan agar u · u selalu riil dan tidak negatif. Akibatnya $\\mathbf{u}\\cdot\\mathbf{v} = \\overline{\\mathbf{v}\\cdot\\mathbf{u}}$, tidak komutatif seperti di $\\mathbb{R}^n$."
+    },
+    {
+     "t": "contoh",
+     "judul": "Hasil kali titik dan norma",
+     "soal": "u = (1 + i, 2i), v = (1 − i, 3). Hitung u · v dan ‖u‖.",
+     "langkah": [
+      "$\\bar{\\mathbf{v}} = (1 + i, 3)$.",
+      "$\\mathbf{u}\\cdot\\mathbf{v} = (1 + i)(1 + i) + (2i)(3) = (1 + 2i - 1) + 6i = 8i$.",
+      "$\\lVert\\mathbf{u}\\rVert = \\sqrt{|1 + i|^2 + |2i|^2} = \\sqrt{2 + 4} = \\sqrt6$."
+     ],
+     "jawaban": "u · v = 8i, ‖u‖ = √6"
+    },
+    {
+     "t": "contoh",
+     "judul": "Nilai eigen dan vektor eigen kompleks",
+     "soal": "Tentukan nilai eigen dan basis ruang eigen $A = \\begin{pmatrix}0 & -1\\\\ 1 & 0\\end{pmatrix}$ di $\\mathbb{C}^2$.",
+     "langkah": [
+      "$\\det(\\lambda I - A) = \\lambda^2 + 1 = 0$, jadi λ = i dan λ = −i.",
+      "λ = i: $(iI - A) = \\begin{pmatrix}i & 1\\\\ -1 & i\\end{pmatrix}$. Baris 2 = i × baris 1, jadi tersisa $ix_1 + x_2 = 0$, $x_2 = -ix_1$. Basis {(1, −i)}.",
+      "Cek: $A(1, -i) = (i, 1) = i\\,(1, -i)$.",
+      "λ = −i: basisnya sekawan dari basis sebelumnya, {(1, i)}, tidak perlu dihitung ulang."
+     ],
+     "jawaban": "λ = ±i; basis {(1, −i)} dan {(1, i)}"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Untuk matriks dengan elemen **riil**, nilai eigen kompleks selalu muncul berpasangan sekawan, dan vektor eigennya juga sekawan. Itulah sebabnya cukup menghitung satu dari pasangan itu."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "z = a + bi, z* = a − bi; |z| = √(a² + b²); θ = tan⁻¹(b/a), tambah 180° bila a < 0",
+  "Polar z = |z|(cos θ + i sin θ), eksponen z = |z|e^(iθ) dengan e^(iθ) = cos θ + i sin θ",
+  "Perkalian: modulus dikalikan, sudut dijumlahkan; pembagian lewat sekawan penyebut",
+  "i memutar 90° berlawanan jarum jam; z e^(iφ) memutar sejauh φ",
+  "z₁*z₂ = dot product + i·(luas bertanda)",
+  "Di ℂⁿ: u · v = Σ uᵢv̄ᵢ; nilai eigen kompleks matriks riil berpasangan sekawan"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Sekawan (konyugasi) z = a + bi",
+   "belakang": "z* = a − bi"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Modulus",
+   "belakang": "|z| = √(a² + b²)"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Sudut z untuk a < 0 (kuadran 2, 3)",
+   "belakang": "θ = 180° + tan⁻¹(b/a)"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Persamaan Euler",
+   "belakang": "e^(iθ) = cos θ + i sin θ"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Perkalian (a₁ + b₁i)(a₂ + b₂i)",
+   "belakang": "(a₁a₂ − b₁b₂) + (a₁b₂ + b₁a₂)i"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Mengalikan z dengan i",
+   "belakang": "Memutar z sejauh 90° berlawanan arah jarum jam."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Mengalikan z dengan −i",
+   "belakang": "Memutar z sejauh 90° searah jarum jam."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Rotasi sejauh φ",
+   "belakang": "z' = z e^(iφ)"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "e^(iπ)",
+   "belakang": "−1 (putar 180°)"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Hasil kali titik kompleks",
+   "belakang": "u · v = u₁v̄₁ + … + uₙv̄ₙ"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Nilai eigen kompleks matriks riil",
+   "belakang": "Muncul berpasangan sekawan, vektor eigennya juga sekawan."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b05-1",
+   "level": 1,
+   "tipe": "isian",
+   "soal": "Untuk $z = -2 + 2i$, tentukan $|z|$ dan sudut θ dalam derajat (0° ≤ θ < 360°).",
+   "cek": [
+    {
+     "label": "|z|",
+     "nilai": 2.8284,
+     "tol": 0.002
+    },
+    {
+     "label": "θ",
+     "nilai": 135,
+     "satuan": "°"
+    }
+   ],
+   "jawaban": "|z| = 2√2, θ = 135°",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$|z| = \\sqrt{4 + 4} = 2\\sqrt2$. Karena a < 0 (kuadran 2), $\\theta = 180^\\circ + \\tan^{-1}(2/(-2)) = 180^\\circ - 45^\\circ = 135^\\circ$."
+    }
+   ]
+  },
+  {
+   "id": "b05-2",
+   "level": 1,
+   "tipe": "isian",
+   "soal": "Hitung $\\dfrac{3 + 4i}{1 - 2i}$ dalam bentuk a + bi.",
+   "cek": [
+    {
+     "label": "a",
+     "nilai": -1
+    },
+    {
+     "label": "b",
+     "nilai": 2
+    }
+   ],
+   "jawaban": "−1 + 2i",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Kalikan dengan sekawan penyebut: $\\dfrac{(3 + 4i)(1 + 2i)}{1 + 4} = \\dfrac{3 + 6i + 4i + 8i^2}{5} = \\dfrac{-5 + 10i}{5} = -1 + 2i$."
+    }
+   ]
+  },
+  {
+   "id": "b05-3",
+   "level": 2,
+   "tipe": "pg",
+   "soal": "Bilangan kompleks z diputar 90° berlawanan arah jarum jam. Hasilnya sama dengan:",
+   "pilihan": [
+    "zi",
+    "−zi",
+    "z e^(iπ)",
+    "z + i"
+   ],
+   "jawaban": "zi",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$e^{i\\pi/2} = i$, jadi $z' = ze^{i\\pi/2} = zi$. Mengalikan dengan −i memutar searah jarum jam, dan $e^{i\\pi} = -1$ memutar 180°."
+    }
+   ]
+  },
+  {
+   "id": "b05-4",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Putar $z = 4 - 2i$ sejauh 90° searah jarum jam. Tulis hasilnya dalam bentuk a + bi.",
+   "cek": [
+    {
+     "label": "a",
+     "nilai": -2
+    },
+    {
+     "label": "b",
+     "nilai": -4
+    }
+   ],
+   "jawaban": "−2 − 4i",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Searah jarum jam berarti φ = −90°, $e^{-i\\pi/2} = -i$. $z' = (4 - 2i)(-i) = -4i + 2i^2 = -2 - 4i$. Cek: (4, −2) di kuadran 4 berpindah ke (−2, −4) di kuadran 3, sudutnya berkurang 90°."
+    }
+   ]
+  },
+  {
+   "id": "b05-5",
+   "level": 3,
+   "tipe": "hitungan",
+   "soal": "Diketahui u = (2i, 1 − i) dan v = (1 + i, 2). Hitung u · v dalam bentuk a + bi.",
+   "cek": [
+    {
+     "label": "a",
+     "nilai": 4
+    },
+    {
+     "label": "b",
+     "nilai": 0
+    }
+   ],
+   "jawaban": "4",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$\\bar{\\mathbf{v}} = (1 - i, 2)$. $\\mathbf{u}\\cdot\\mathbf{v} = 2i(1 - i) + (1 - i)(2) = 2i - 2i^2 + 2 - 2i = 2 + 2 = 4$."
+    }
+   ]
+  }
+ ]
+}
