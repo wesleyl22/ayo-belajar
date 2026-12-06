@@ -451,7 +451,22 @@
    "id": "b16-2",
    "level": 2,
    "tipe": "kode",
-   "soal": "Dengan type multilist di bab ini, tulis fungsi nbSucc(g: Graph, x: integer) → integer yang menghitung banyak busur keluar dari simpul x (0 bila x tidak ada).",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type graf berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type AdrNode: pointer to Node\ntype AdrSuccNode: pointer to SuccNode\ntype Node: < id: integer,           { identitas simpul }\n             nPred: integer,        { banyak busur masuk }\n             trail: AdrSuccNode,    { list successor }\n             next: AdrNode >\ntype SuccNode: < succ: AdrNode,     { address simpul successor }\n                 next: AdrSuccNode >\ntype Graph: < first: AdrNode >\n\nfunction searchNode(g: Graph, x: integer) → AdrNode\n{ address simpul id = x, NIL jika belum ada }\nfunction searchEdge(g: Graph, prec: integer, succ: integer) → AdrSuccNode\n{ address trailer yang menyimpan busur <prec, succ>, NIL jika belum ada }\nprocedure deallocGraphNode(input p: AdrNode)\nprocedure deallocSuccNode(input p: AdrSuccNode)",
+     "caption": "Type graf multilist dan primitif yang tersedia"
+    },
+    {
+     "t": "p",
+     "x": "Dengan type multilist di bab ini, tulis fungsi nbSucc(g: Graph, x: integer) → integer yang menghitung banyak busur keluar dari simpul x (0 bila x tidak ada)."
+    }
+   ],
    "jawaban": "searchNode, lalu hitung panjang trailer",
    "pembahasan": [
     {
@@ -469,7 +484,22 @@
    "id": "b16-3",
    "level": 2,
    "tipe": "kode",
-   "soal": "Tulis prosedur deleteEdge(input/output g: Graph, input prec, succ: integer) yang menghapus busur <prec, succ> bila ada, termasuk memperbarui nPred dan dealokasi.",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type graf berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type AdrNode: pointer to Node\ntype AdrSuccNode: pointer to SuccNode\ntype Node: < id: integer,           { identitas simpul }\n             nPred: integer,        { banyak busur masuk }\n             trail: AdrSuccNode,    { list successor }\n             next: AdrNode >\ntype SuccNode: < succ: AdrNode,     { address simpul successor }\n                 next: AdrSuccNode >\ntype Graph: < first: AdrNode >\n\nfunction searchNode(g: Graph, x: integer) → AdrNode\n{ address simpul id = x, NIL jika belum ada }\nfunction searchEdge(g: Graph, prec: integer, succ: integer) → AdrSuccNode\n{ address trailer yang menyimpan busur <prec, succ>, NIL jika belum ada }\nprocedure deallocGraphNode(input p: AdrNode)\nprocedure deallocSuccNode(input p: AdrSuccNode)",
+     "caption": "Type graf multilist dan primitif yang tersedia"
+    },
+    {
+     "t": "p",
+     "x": "Tulis prosedur deleteEdge(input/output g: Graph, input prec, succ: integer) yang menghapus busur <prec, succ> bila ada, termasuk memperbarui nPred dan dealokasi."
+    }
+   ],
    "petunjuk": "Seperti searchEdge, tetapi simpan predesesor elemen trailer.",
    "jawaban": "Cari leader prec, telusuri trailer dengan precT, lepas elemen, nPred succ − 1, deallocSuccNode",
    "pembahasan": [

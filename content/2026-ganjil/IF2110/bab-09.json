@@ -606,13 +606,28 @@
    "id": "b09-2",
    "level": 2,
    "tipe": "tracing",
-   "soal": "Prosedur factorialP2 dipanggil sebagai `t ← 0; factorialP2(4, t)`. Berapa isi t sesudahnya, dan apa kesalahannya?",
-   "petunjuk": "Lihat I.S. factorialP2: tmpResult diinisialisasi dengan berapa?",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui prosedur berikut. Nama dan isi prosedur seperti ini bisa berbeda di soal lain, jadi acuannya I.S., F.S., dan badan kodenya."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure factorialP2 (input n: integer, input/output tmpResult: integer)\n{ I.S. n ≥ 0; tmpResult diinisialisasi dengan 1 }\n{ F.S. tmpResult = n!; hasil sementara disimpan pada parameter I/O }\nALGORITMA\n  if (n = 0) then              { basis }\n    { do nothing }\n  else                         { rekurens }\n    factorialP2(n-1, tmpResult)\n    tmpResult ← n * tmpResult",
+     "caption": "Spesifikasi dan badan prosedur"
+    },
+    {
+     "t": "p",
+     "x": "Prosedur factorialP2 dipanggil sebagai `t ← 0; factorialP2(4, t)`. Berapa isi t sesudahnya, dan apa kesalahannya?"
+    }
+   ],
+   "petunjuk": "Baca I.S. pada kode di atas: tmpResult harus diinisialisasi dengan berapa, dan apa yang terjadi bila nilai awalnya 0?",
    "jawaban": "t = 0; pemanggil seharusnya mengisi t ← 1",
    "pembahasan": [
     {
      "t": "p",
-     "x": "Basis tidak mengubah t, jadi t tetap 0. Setiap frame lalu menghitung `t ← n * t`, dan semua perkalian dengan 0 menghasilkan 0. I.S. meminta tmpResult = 1, karena $0!$ = 1. Ini contoh kesalahan inisialisasi parameter input/output."
+     "x": "Basis tidak mengubah t, jadi t tetap 0. Setiap frame lalu menghitung `t ← n * t`, dan semua perkalian dengan 0 menghasilkan 0. I.S. meminta tmpResult = 1, karena $0!$ = 1. Ini contoh kesalahan inisialisasi parameter input/output. Di ujian, nama prosedur dan parameternya bisa berbeda; yang dibaca adalah I.S., F.S., dan badan kodenya, bukan namanya."
     }
    ]
   },
@@ -620,7 +635,22 @@
    "id": "b09-3",
    "level": 2,
    "tipe": "kode",
-   "soal": "Ubah factorialP2 menjadi prosedur sumP(n, acc) yang menghasilkan 0 + 1 + 2 + … + n di acc. Dengan nilai berapa pemanggil harus mengisi acc, dan apa isi basisnya?",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui prosedur berikut sebagai bahan."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure factorialP2 (input n: integer, input/output tmpResult: integer)\n{ I.S. n ≥ 0; tmpResult diinisialisasi dengan 1 }\n{ F.S. tmpResult = n!; hasil sementara disimpan pada parameter I/O }\nALGORITMA\n  if (n = 0) then              { basis }\n    { do nothing }\n  else                         { rekurens }\n    factorialP2(n-1, tmpResult)\n    tmpResult ← n * tmpResult",
+     "caption": "Spesifikasi dan badan prosedur"
+    },
+    {
+     "t": "p",
+     "x": "Ubah factorialP2 menjadi prosedur sumP(n, acc) yang menghasilkan 0 + 1 + 2 + … + n di acc. Dengan nilai berapa pemanggil harus mengisi acc, dan apa isi basisnya?"
+    }
+   ],
    "jawaban": "acc diawali 0; basis n = 0 tidak melakukan apa-apa; rekurens: sumP(n-1, acc) lalu acc ← n + acc",
    "pembahasan": [
     {
@@ -638,7 +668,22 @@
    "id": "b09-4",
    "level": 2,
    "tipe": "kode",
-   "soal": "Tulis fungsi C `int countIf(const int t[], int n, Pred p)` yang menghitung banyaknya elemen t yang memenuhi p. Berapa hasil `countIf(t, 4, isEven)` untuk t = {1, -2, 3, 4}?",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui:"
+    },
+    {
+     "t": "kode",
+     "bahasa": "C",
+     "x": "typedef bool (*Pred)(int);        /* pointer ke fungsi int → bool */\n\nbool isEven(int x) { return x % 2 == 0; }\n\n/* countIf(t, n, p): banyaknya t[i], 0 ≤ i < n, dengan p(t[i]) = true */",
+     "caption": "Type dan predikat yang tersedia"
+    },
+    {
+     "t": "p",
+     "x": "Tulis fungsi C `int countIf(const int t[], int n, Pred p)` yang menghitung banyaknya elemen t yang memenuhi p. Berapa hasil `countIf(t, 4, isEven)` untuk t = {1, -2, 3, 4}?"
+    }
+   ],
    "jawaban": "2",
    "pembahasan": [
     {

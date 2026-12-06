@@ -329,7 +329,22 @@
    "id": "b17-1",
    "level": 1,
    "tipe": "pg",
-   "soal": "Pada rancangan pegawai–anak alternatif 2, operasi mana yang biayanya sebanding dengan banyaknya pegawai × banyaknya anak?",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui dua rancangan type berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "{ Alternatif 1 }\ntype Pegawai: < nip: integer, nama: string, jabatan: string,\n                gajiPokok: real, firstAnak: AdrAnak, nextPeg: AdrPeg >\ntype Anak: < nama: string, tglLahir: integer, nextAnak: AdrAnak >\n\n{ Alternatif 2 }\ntype Pegawai: < nip: integer, nama: string, jabatan: string,\n                gajiPokok: real, nextPeg: AdrPeg >\ntype Anak: < nama: string, tglLahir: integer, nextAnak: AdrAnak,\n             father: AdrPeg >\n{ satu list anak untuk semua pegawai: FirstPeg dan FirstAnak }",
+     "caption": "Dua rancangan type"
+    },
+    {
+     "t": "p",
+     "x": "Pada rancangan pegawai–anak alternatif 2, operasi mana yang biayanya sebanding dengan banyaknya pegawai × banyaknya anak?"
+    }
+   ],
    "pilihan": [
     "Daftar anak berumur < 18",
     "Mencari orang tua dari nama anak",
@@ -348,7 +363,22 @@
    "id": "b17-2",
    "level": 2,
    "tipe": "kode",
-   "soal": "Dengan type alternatif 3 di bab ini, tulis prosedur ListMKDosen(input FirstRel: AdrRel, input pd: AdrDosen) yang menuliskan nama semua mata kuliah yang diajar dosen pd, atau pesan bila tidak ada.",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type AdrDosen: pointer to Dosen\ntype AdrMK: pointer to MataKuliah\ntype AdrRel: pointer to Relasi\ntype Dosen: < kode: string, nama: string, nextDosen: AdrDosen >\ntype MataKuliah: < kodeMK: string, nama: string, nextMK: AdrMK >\ntype Relasi: < dosen: AdrDosen, mk: AdrMK, nextRel: AdrRel >\n{ satu elemen Relasi = satu pasangan (dosen, mata kuliah);\n  list: FirstDosen, FirstMK, FirstRel; NIL = list kosong }",
+     "caption": "Type alternatif 3 (relasi M-N sebagai list terpisah)"
+    },
+    {
+     "t": "p",
+     "x": "Dengan type alternatif 3 di bab ini, tulis prosedur ListMKDosen(input FirstRel: AdrRel, input pd: AdrDosen) yang menuliskan nama semua mata kuliah yang diajar dosen pd, atau pesan bila tidak ada."
+    }
+   ],
    "jawaban": "Traversal list relasi, cetak r↑.mk↑.nama bila r↑.dosen = pd, hitung untuk pesan",
    "pembahasan": [
     {
@@ -366,7 +396,22 @@
    "id": "b17-3",
    "level": 3,
    "tipe": "kode",
-   "soal": "Tulis fungsi MKTersibuk(FirstMK: AdrMK, FirstRel: AdrRel) → AdrMK yang mengirim mata kuliah dengan dosen pengajar terbanyak (NIL bila list mata kuliah kosong; bila seri, ambil yang pertama).",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type AdrDosen: pointer to Dosen\ntype AdrMK: pointer to MataKuliah\ntype AdrRel: pointer to Relasi\ntype Dosen: < kode: string, nama: string, nextDosen: AdrDosen >\ntype MataKuliah: < kodeMK: string, nama: string, nextMK: AdrMK >\ntype Relasi: < dosen: AdrDosen, mk: AdrMK, nextRel: AdrRel >\n{ satu elemen Relasi = satu pasangan (dosen, mata kuliah);\n  list: FirstDosen, FirstMK, FirstRel; NIL = list kosong }",
+     "caption": "Type alternatif 3 (relasi M-N sebagai list terpisah)"
+    },
+    {
+     "t": "p",
+     "x": "Tulis fungsi MKTersibuk(FirstMK: AdrMK, FirstRel: AdrRel) → AdrMK yang mengirim mata kuliah dengan dosen pengajar terbanyak (NIL bila list mata kuliah kosong; bila seri, ambil yang pertama)."
+    }
+   ],
    "petunjuk": "Pola minimum/maksimum di atas traversal bersarang: untuk setiap mata kuliah, hitung relasinya.",
    "jawaban": "Loop MK, hitung relasi dengan r↑.mk = pm, simpan maksimum dan address-nya",
    "pembahasan": [
