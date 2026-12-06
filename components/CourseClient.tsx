@@ -252,7 +252,6 @@ export default function CourseClient({ prefix, babIds, ujianIds }: { prefix: str
       if (t.classList.contains("es")) {
         const sq = t.closest<HTMLElement>(".sq")!;
         S.set("isi:" + sq.dataset.sq, t.value);
-        sq.querySelector<HTMLButtonElement>(".ck")!.disabled = t.value.trim().length < 15;
         return;
       }
       if (t.closest(".ci")) {
@@ -284,7 +283,6 @@ export default function CourseClient({ prefix, babIds, ujianIds }: { prefix: str
       const ta = sq.querySelector<HTMLTextAreaElement>(".es");
       if (!ta || !v) return;
       ta.value = v;
-      sq.querySelector<HTMLButtonElement>(".ck")!.disabled = v.trim().length < 15;
     });
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;

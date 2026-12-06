@@ -197,9 +197,9 @@ export function makeRenderer(c: Course) {
           )
           .join("")}</div>`;
       } else {
-        jawab += `<textarea class="es" rows="4" placeholder="Tulis jawabanmu di sini" aria-label="Jawabanmu"></textarea>`;
+        jawab += `<textarea class="es" rows="4" placeholder="Tulis jawabanmu di sini (boleh dikosongkan)" aria-label="Jawabanmu"></textarea>`;
       }
-      jawab += `<div class="ck-r"><button type="button" class="ck"${mode === "esai" ? " disabled" : ""}>${mode === "esai" ? "Buka kunci jawaban" : "Periksa"}</button></div>`;
+      jawab += `<div class="ck-r"><button type="button" class="ck">${mode === "esai" ? "Buka kunci jawaban" : "Periksa"}</button></div>`;
     }
     return `<article class="sq fx" data-sq="${esc(q.id)}" data-m="${mode}"${ujian.length ? ` data-u="${esc(ujian.join(" "))}"` : ""} data-bab="${esc(q.bab || "")}" data-lvl="${esc(q.level)}"><header class="sq-h"><span class="sq-n">${String(n).padStart(2, "0")}</span>${
       q.level ? `<span class="tag lvl-${+q.level}">${LVL[q.level] || esc(q.level)}</span>` : ""
@@ -207,7 +207,7 @@ export function makeRenderer(c: Course) {
       q.poin ? `<span class="tag">${esc(q.poin)} poin</span>` : ""
     }${q.polaDari ? `<span class="tag u">Pola: ${esc(q.polaDari)}</span>` : ""}</header>
 <div class="sq-b">${mob(q.soal)}${jawab}<p class="hs" role="status" hidden></p></div>
-<div class="rv">${det("h", "Petunjuk", q.petunjuk ? mob(q.petunjuk) : "")}<p class="lk-n">${mode === "esai" ? "Kunci jawaban terbuka setelah kamu menulis jawaban" : "Kunci jawaban terbuka setelah kamu menjawab"}</p><div class="kunci" hidden>${det("a", "Jawaban", mob(q.jawaban))}${det("p", "Pembahasan lengkap", mob(q.pembahasan))}</div></div>
+<div class="rv">${det("h", "Petunjuk", q.petunjuk ? mob(q.petunjuk) : "")}<p class="lk-n">${mode === "esai" ? "Coba jawab dulu, lalu buka kunci jawaban" : "Kunci jawaban terbuka setelah kamu menjawab"}</p><div class="kunci" hidden>${det("a", "Jawaban", mob(q.jawaban))}${det("p", "Pembahasan lengkap", mob(q.pembahasan))}</div></div>
 <footer class="sq-f"><span>Hasilku:</span>${[["bisa", "Bisa"], ["ragu", "Ragu"], ["belum", "Belum bisa"]]
       .map(([v, l]) => `<button type="button" class="rt" data-q="${esc(q.id)}" data-v="${v}">${l}</button>`)
       .join("")}</footer></article>`;

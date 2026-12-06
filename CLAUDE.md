@@ -6,7 +6,7 @@ Public study site (Next.js static export on Vercel) built from JSON content writ
 - One folder per course: `content/<semester-id>/<KODE>/` with `kursus.json`, `bab-XX.json`, `paket-*.json`, optional `rencana.json`. No `data/` subfolder here.
 - `kursus.json` also has `jenis` (`wajib-prodi` | `wajib-itb` | `pilihan`) and optional `sks`. The semester comes from the folder; add new semesters to `content/semester.json` (`{"id","nama":"Semester N","periode"}`).
 - Block and question format: see the plugin's `references/format-data.md`.
-- Questions are interactive on the site. `pg`: `jawaban` must equal one of `pilihan` (or set `kunci`, index from 0). `benar-salah`: `jawaban` is `Benar`/`Salah` or `A benar, B salah, …` (ya/tidak also works). `isian`/`hitungan`/`tracing` with a final value: add `cek: [{"label", "nilai", "tol"?, "satuan"?} | {"label", "teks": [accepted answers]}]`. Without `cek`, the question is answered in a text box and the key unlocks after the reader writes something.
+- Questions are interactive on the site. `pg`: `jawaban` must equal one of `pilihan` (or set `kunci`, index from 0). `benar-salah`: `jawaban` is `Benar`/`Salah` or `A benar, B salah, …` (ya/tidak also works). `isian`/`hitungan`/`tracing` with a final value: add `cek: [{"label", "nilai", "tol"?, "satuan"?} | {"label", "teks": [accepted answers]}]`. Without `cek`, the question gets an optional text box and a button that opens the key.
 - The site is public. Write explanations in your own words; exercises are new questions modelled on past patterns. Never paste slide text, slide images, or original exam questions verbatim. Keep transcriptions and analysis notes out of the repo.
 
 ## Before committing
