@@ -22,7 +22,7 @@
     {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 366\"><title>Kategori software menurut kebebasan yang diberikan kepada pengguna</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-hijau\" x=\"20\" y=\"30\" width=\"330\" height=\"300\" rx=\"10\"/><text class=\"teks tebal\" x=\"185\" y=\"52\" text-anchor=\"middle\">free software</text><rect class=\"isi-merah\" x=\"380\" y=\"30\" width=\"320\" height=\"300\" rx=\"10\"/><text class=\"teks tebal\" x=\"540\" y=\"52\" text-anchor=\"middle\">non-free (proprietary)</text><rect class=\"kotak\" x=\"40\" y=\"70\" width=\"290\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"185\" y=\"95\" text-anchor=\"middle\">public domain dengan kode sumber</text><rect class=\"kotak\" x=\"40\" y=\"120\" width=\"290\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"185\" y=\"145\" text-anchor=\"middle\">lisensi permisif (lax)</text><rect class=\"kotak\" x=\"40\" y=\"170\" width=\"290\" height=\"90\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"185\" y=\"190\" text-anchor=\"middle\">copylefted software</text><rect class=\"isi-biru\" x=\"70\" y=\"205\" width=\"230\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"185\" y=\"230\" text-anchor=\"middle\">di bawah GNU GPL</text><path class=\"garis-putus\" d=\"M30,66 L340,66 L340,300 L30,300 Z\" fill=\"none\"/><text class=\"teks-redup teks-kecil\" x=\"185\" y=\"290\" text-anchor=\"middle\">kira-kira = open source software</text><rect class=\"kotak\" x=\"400\" y=\"70\" width=\"280\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"540\" y=\"95\" text-anchor=\"middle\">public domain tanpa kode sumber</text><rect class=\"kotak\" x=\"400\" y=\"120\" width=\"280\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"540\" y=\"145\" text-anchor=\"middle\">shareware (coba dulu, lalu bayar)</text><rect class=\"kotak\" x=\"400\" y=\"170\" width=\"280\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"540\" y=\"195\" text-anchor=\"middle\">freeware (gratis, tanpa kode)</text><rect class=\"kotak\" x=\"400\" y=\"220\" width=\"280\" height=\"40\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"540\" y=\"245\" text-anchor=\"middle\">private (hanya dipakai internal)</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"352\" text-anchor=\"middle\">commercial software (dijual demi untung) bisa berada di kedua sisi</text></svg>",
-     "caption": "Peta kategori (diadaptasi dari pembagian GNU): kiri memberi kebebasan, kanan membatasi"
+     "caption": "Peta kategori (diadaptasi dari pembagian GNU): kiri memberi kebebasan, kanan membatasi. Di peta GNU ada juga wilayah free-download software yang memotong keduanya: sebagian free software dan sebagian shareware bisa diunduh gratis"
     },
     {
      "t": "box",
@@ -151,7 +151,7 @@
        "tidak"
       ]
      ],
-     "caption": "Tabel pembanding dari slide; baris terakhir sering keluar"
+     "caption": "Tabel pembanding dari slide (slide menulis aturan OSS sebagai \"Open Software Initiative\" dan public domain sebagai \"Creative Common Organization\"); contoh: free software Linux, Ubuntu; OSS MySQL, Apache; freeware Skype, Adobe Acrobat Reader; public domain SQLite"
     },
     {
      "t": "box",

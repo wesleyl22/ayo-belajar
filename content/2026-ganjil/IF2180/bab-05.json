@@ -29,10 +29,16 @@
      "caption": "Implikasi bagi hukum: pengaturan harus terintegrasi lintas sektor dan berlapis"
     },
     {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Layer 2 dibagi tiga kelompok: **protokol** (aturan komunikasi data: TCP/IP, HTTP/HTTPS, SMTP, FTP), **standar** (spesifikasi teknis agar kompatibel: HTML, IPv6, Wi-Fi IEEE 802.11, 5G 3GPP), dan **layanan** (fungsi jaringan berbasis protokol dan standar: DNS, DHCP, SSL/TLS, CDN). Fungsinya mengatur komunikasi data, menjamin interoperabilitas, menjaga keamanan dan keandalan."
+    },
+    {
      "t": "list",
      "items": [
       "**Lanskap jaringan Indonesia**: jaringan seluler 2G–5G, jaringan tetap (serat optik/FTTH), satelit (SATRIA untuk wilayah 3T), kabel laut internasional dan domestik, pusat data dan cloud, serta internet exchange (IX). Backbone serat optik nasional diperkuat lewat Palapa Ring.",
-      "**Pengguna internet (survei APJII 2026)**: 235,26 juta orang, penetrasi 81,72% (naik 1,06 poin). Perangkat utama smartphone. Penggunaan utama: komunikasi dan media sosial, menonton video, belanja daring, belajar, bermain game.",
+      "**Pengguna internet (survei APJII 2026)**: 235,26 juta dari 287,89 juta penduduk, penetrasi 81,72% (naik 1,06 poin). Penetrasi tertinggi di Jawa (85,95%), terendah di Maluku dan Papua (69,74%). Perangkat utama smartphone (98,63%). Media sosial terbanyak: WhatsApp 67,63%, YouTube 49,76%, Instagram 39,66%, TikTok 39,26%, Facebook 38,72%. Pengguna e-commerce 201,39 juta (Shopee teratas).",
+      "**Slide potret penggunaan internet** memakai angka lain: 221,6 juta pengguna (79,5% dari 278,7 juta jiwa), dengan penggunaan utama komunikasi dan media sosial (98,7%), menonton video/streaming, belanja daring, belajar daring, dan bermain game. Tata kelolanya: UU ITE, UU Telekomunikasi, PP PSTE 71/2019, UU PDP 27/2022. Soal bisa memakai salah satu dari dua angka ini.",
       "**Infrastruktur**: serat optik lebih dari 707.000 km dan BTS seluler lebih dari 459.000 unit. Tantangannya kesenjangan akses, terutama di wilayah 3T."
      ]
     }
@@ -72,7 +78,7 @@
       [
        "Izin",
        "penyelenggaraan telekomunikasi wajib memiliki izin usaha",
-       "10–18"
+       "10–14"
       ],
       [
        "Spektrum frekuensi",
@@ -101,6 +107,11 @@
       ]
      ],
      "caption": "UU No. 36 Tahun 1999 tentang Telekomunikasi (disahkan 8 September, diundangkan 13 September 1999) menurut slide"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Rentang pasal di tabel ini mengikuti slide dan tidak semuanya sama dengan nomor pasal di UU-nya. Di teks UU 36/1999: penyelenggara Pasal 8, izin Pasal 11, frekuensi dan orbit satelit Pasal 33–34, larangan penyadapan Pasal 40, ketentuan pidana Pasal 47–59 (misalnya Pasal 56 untuk penyadapan, lihat [[bab-06]]). Untuk soal yang mengutip slide, pakai versi slide."
     },
     {
      "t": "p",
@@ -138,7 +149,7 @@
        "infrastruktur telekomunikasi"
       ]
      ],
-     "caption": "Ditambah standar teknis lain seperti SNI dan ketentuan ITU"
+     "caption": "Judul Permenkominfo mengikuti slide; sebagian berbeda dari judul resminya (misalnya Permenkominfo 7/2021 resminya tentang penggunaan spektrum frekuensi radio). Ditambah standar teknis lain seperti SNI dan ketentuan ITU"
     },
     {
      "t": "diagram",
@@ -147,7 +158,7 @@
     },
     {
      "t": "p",
-     "x": "Sebagai pembanding, slide menunjukkan **Malaysia** (pemerintah lewat kementerian komunikasi, regulator **MCMC**, operator seperti Maxis dan CelcomDigi, konsumen lewat Consumer Forum of Malaysia) dan **Inggris** (pemerintah lewat DSIT, regulator independen **Ofcom** yang mengatur telekomunikasi, penyiaran, internet, dan pos, operator, serta Ofcom Consumer Panel). Polanya sama: regulator independen berdiri di antara pemerintah, operator, dan konsumen."
+     "x": "Sebagai pembanding, slide menunjukkan **Malaysia** (pemerintah lewat kementerian komunikasi, regulator **MCMC**, operator seperti Maxis dan CelcomDigi, konsumen lewat Consumer Forum of Malaysia) dan **Inggris** (pemerintah lewat DSIT, regulator independen **Ofcom** yang mengatur telekomunikasi, penyiaran, internet, dan pos, operator, serta Ofcom Consumer Panel). Dasar hukumnya: Malaysia memakai Communications and Multimedia Act 1998 (Act 588) dan MCMC Act 1998 (Act 589); Inggris memakai Communications Act 2003 yang membentuk Ofcom, regulator yang bertanggung jawab kepada parlemen dan berjarak dari pemerintah. Polanya sama: regulator independen berdiri di antara pemerintah, operator, dan konsumen."
     }
    ]
   },
@@ -202,8 +213,8 @@
      ],
      "baris": [
       [
-       "Definisi",
-       "penyiaran, siaran, lembaga penyiaran, ruang lingkup",
+       "Definisi dan asas",
+       "penyiaran, siaran, lembaga penyiaran, ruang lingkup; asas penyelenggaraan",
        "1–3"
       ],
       [
@@ -242,15 +253,17 @@
        "55–61"
       ]
      ],
-     "caption": "UU No. 32 Tahun 2002 (disahkan 28 Desember 2002)"
+     "caption": "UU No. 32 Tahun 2002 (disahkan 28 Desember 2002; slide menulis berlaku sejak diundangkan 29 Desember 2002)"
     },
     {
      "t": "list",
      "items": [
-      "**LPP**: milik negara, berbadan hukum, contoh RRI dan TVRI. **LPS**: TV dan radio swasta. **LPK**: oleh komunitas, nirlaba. **LPB**: TV berbayar.",
-      "**KPI** menetapkan **P3SPS** (Pedoman Perilaku Penyiaran dan Standar Program Siaran) dan memberi sanksi; pemerintah (Komdigi, Ditjen SDPPI) mengelola spektrum, izin stasiun radio, dan transformasi TV digital.",
+      "**Asas penyelenggaraan menurut slide**: manfaat dan adil, kepastian hukum, tidak diskriminatif, keberagaman, kemitraan, kemandirian, keterbukaan, akuntabilitas. (Pasal 2 UU-nya menulis: manfaat, adil dan merata, kepastian hukum, keamanan, keberagaman, kemitraan, etika, kemandirian, kebebasan, dan tanggung jawab.)",
+      "**Tujuan UU**: menjamin kemerdekaan memperoleh informasi; mewujudkan penyiaran yang demokratis, berkeadilan, dan bertanggung jawab; menjaga kepentingan publik; melestarikan budaya bangsa dan memperkuat integrasi nasional.",
+      "**LPP**: milik negara, berbadan hukum, contoh RRI dan TVRI. **LPS**: TV dan radio swasta (misalnya SCTV, RCTI). **LPK**: oleh komunitas, nirlaba. **LPB**: TV berbayar.",
+      "**KPI** (pusat) dan **KPID** (daerah) menetapkan **P3SPS** (Pedoman Perilaku Penyiaran dan Standar Program Siaran) dan memberi sanksi; pemerintah (Komdigi, Ditjen SDPPI) mengelola spektrum, izin stasiun radio, dan transformasi TV digital.",
       "**Tujuan pengaturan**: menjamin kemerdekaan berekspresi yang bertanggung jawab, melindungi kepentingan masyarakat, siaran yang sehat dan berimbang, menjaga keberagaman dan persatuan.",
-      "**Pihak lain di ekosistem**: lembaga penyiaran, industri konten dan produksi, mitra industri (agensi, sponsor), masyarakat sebagai penerima dan pengawas isi siaran, serta lembaga pendukung (asosiasi, akademisi, LSM)."
+      "**Pihak lain di ekosistem**: lembaga penyiaran (termasuk penyiaran swasta berbasis internet/streaming), industri konten dan produksi, mitra industri (agensi, sponsor), masyarakat sebagai penerima dan pengawas isi siaran, serta lembaga pendukung (asosiasi, akademisi, LSM)."
      ]
     },
     {
@@ -309,7 +322,7 @@
     {
      "t": "box",
      "jenis": "penting",
-     "x": "RT/RW Net yang hanya **membeli bandwidth dari ISP berizin lalu menjual kembali** adalah reseller, **bukan ISP**, sehingga tidak perlu izin ISP sendiri. Syaratnya kerja sama dengan ISP sesuai Permenkominfo 13/2019 (kerja sama penyelenggaraan, termasuk jual kembali), memakai merek ISP sesuai ketentuan, dan bertanggung jawab atas layanan ke pelanggan. Internet komunitas diusulkan memakai skema perizinan khusus yang lebih sederhana."
+     "x": "RT/RW Net yang hanya **membeli bandwidth dari ISP berizin lalu menjual kembali** adalah reseller, **bukan ISP**, sehingga tidak perlu izin ISP sendiri. Menurut slide, dasarnya PP 46/2021 Pasal 31 (jual kembali diperbolehkan) dan Permenkominfo 13/2019 Pasal 22 (ketentuan rinci reseller). Syaratnya: perjanjian kerja sama dengan ISP, memakai merek ISP (boleh ditambah merek reseller), melaporkan kegiatan usahanya ke Komdigi, KBLI 61201, dan bertanggung jawab atas layanan ke pelanggan. Internet komunitas diusulkan memakai skema perizinan khusus yang lebih sederhana."
     },
     {
      "t": "tabel",

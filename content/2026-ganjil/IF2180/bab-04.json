@@ -315,6 +315,11 @@
    "belakang": "Persentase pelanggan yang berhenti memakai produk dalam periode tertentu."
   },
   {
+   "jenis": "istilah",
+   "depan": "Early adopters",
+   "belakang": "Pengguna awal yang paling merasakan masalah dan mau mencoba solusi yang belum sempurna."
+  },
+  {
    "jenis": "konsep",
    "depan": "Problem/solution fit vs product/market fit",
    "belakang": "Pertama: masalah nyata dan solusi menjawabnya. Kedua: produk benar-benar diterima pasar."
