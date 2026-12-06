@@ -8,33 +8,46 @@
  "prasyarat": [
   "bab-13"
  ],
- "sumber": "Slide 2025 12_1 Pohon Biner bagian 1 (36 slide) dan 12_2 Pohon Biner bagian 2 (26 slide); slide 2026 belum tersedia",
+ "sumber": "Slide 2026 13x01 Pohon Biner bagian 1 (52 slide) dan 13x02 Pohon Biner bagian 2 (46 slide)",
  "satuKalimat": "Pohon biner adalah list rekursif dengan dua sisa (subpohon kiri dan kanan), jadi hampir setiap operasinya berbentuk: basis pohon kosong (atau satu elemen), rekurens ke p↑.left dan p↑.right, lalu gabungkan hasilnya.",
- "jembatan": "Di [[bab-13]] satu node punya satu next, dan rekursi berjalan ke l↑.next. Di sini satu node punya **dua** penunjuk: left dan right. Pola basis–rekurens, parameter input/output untuk mengubah struktur, dan disiplin dealokasi semuanya terbawa. Binary search tree (BST) adalah salah satu dari empat soal UAS tahun lalu, biasanya dengan info berisi kunci dan count.",
+ "jembatan": "Di [[bab-13]] satu node punya satu next, dan rekursi berjalan ke l↑.next. Di sini satu node punya **dua** penunjuk: left dan right, jadi fungsi pohon biasanya memanggil dirinya dua kali. Pola basis–rekurens, parameter input/output untuk mengubah struktur, dan disiplin dealokasi semuanya terbawa. Binary search tree (BST) adalah salah satu dari empat soal UAS tahun lalu, biasanya dengan info berisi key dan count.",
  "bagian": [
   {
    "judul": "Pohon didefinisikan secara rekursif: akar dan subpohon yang juga pohon",
    "blok": [
     {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Mengikuti slide 2025",
-     "x": "Slide 2026 untuk pohon prosedural belum keluar. Bab ini ditulis dari slide 2025 (Pohon Biner bagian 1 dan 2) dan akan diperbarui begitu slide 2026-nya tersedia. Bagian pohon fungsional dari paruh UTS tidak diulang di sini."
+     "t": "p",
+     "x": "Menu aplikasi adalah contoh pohon yang sehari-hari kita pakai: menu utama bercabang ke File, Format, View; File bercabang lagi ke New, Open, Save, Exit. Item yang tidak bercabang lagi (misalnya Save) adalah perintah yang langsung dijalankan, dan dalam istilah pohon disebut **daun**."
     },
     {
-     "t": "p",
-     "x": "Pohon ada di mana-mana: menu aplikasi (File → New, Open, Save), susunan bab dalam buku, silsilah keluarga. Semuanya punya satu titik awal yang bercabang, dan setiap cabang adalah struktur yang sama dalam ukuran lebih kecil."
+     "t": "banding",
+     "kiri": {
+      "judul": "Simpul list berkait",
+      "poin": [
+       "Menyimpan satu address: simpul berikutnya",
+       "Setiap simpul punya paling banyak satu penerus",
+       "displayList memanggil dirinya sekali"
+      ]
+     },
+     "kanan": {
+      "judul": "Simpul pohon biner",
+      "poin": [
+       "Menyimpan dua address: akar subpohon kiri dan akar subpohon kanan",
+       "Sebuah simpul boleh punya banyak anak, tetapi paling banyak satu ayah",
+       "Pemrosesan pohon biner memanggil dirinya dua kali"
+      ]
+     }
     },
     {
      "t": "box",
      "jenis": "definisi",
      "judul": "Pohon",
-     "x": "Pohon adalah himpunan terbatas tidak kosong dengan satu elemen yang dibedakan, yaitu **akar** (basis), sedangkan elemen lain (jika ada) dibagi menjadi beberapa himpunan bagian yang saling lepas (disjoint), masing-masing juga pohon, disebut **subpohon** (rekurens). Akhiran -aire menyatakan banyak subpohon maksimum: binaire (biner) maksimum 2, N-aire maksimum N."
+     "x": "Pohon adalah himpunan terbatas yang **tidak kosong**. Satu elemennya dibedakan dari yang lain, yaitu **akar**. Elemen lainnya (jika ada) dibagi menjadi beberapa subhimpunan yang saling lepas (disjoint), dan masing-masing subhimpunan itu juga pohon, disebut **subpohon**. Akhiran -aire menyatakan banyak subpohon maksimum: binaire (biner) maksimum 2, N-aire maksimum N."
     },
     {
      "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 260\"><title>Pohon contoh: akar K dengan tiga subpohon; kedalaman 4, lebar 3, daun O, P, M, R</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"360\" y1=\"52\" x2=\"200\" y2=\"82\"/><line class=\"garis\" x1=\"360\" y1=\"52\" x2=\"360\" y2=\"82\"/><line class=\"garis\" x1=\"360\" y1=\"52\" x2=\"520\" y2=\"82\"/><line class=\"garis\" x1=\"200\" y1=\"118\" x2=\"140\" y2=\"148\"/><line class=\"garis\" x1=\"200\" y1=\"118\" x2=\"260\" y2=\"148\"/><line class=\"garis\" x1=\"520\" y1=\"118\" x2=\"520\" y2=\"148\"/><line class=\"garis\" x1=\"520\" y1=\"184\" x2=\"520\" y2=\"214\"/><circle class=\"isi-kuning\" cx=\"360\" cy=\"34\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"360\" y=\"39\" text-anchor=\"middle\">K</text><circle class=\"kotak\" cx=\"200\" cy=\"100\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"200\" y=\"105\" text-anchor=\"middle\">L</text><circle class=\"kotak\" cx=\"360\" cy=\"100\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"360\" y=\"105\" text-anchor=\"middle\">M</text><circle class=\"kotak\" cx=\"520\" cy=\"100\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"520\" y=\"105\" text-anchor=\"middle\">N</text><circle class=\"kotak\" cx=\"140\" cy=\"166\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"140\" y=\"171\" text-anchor=\"middle\">O</text><circle class=\"kotak\" cx=\"260\" cy=\"166\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"260\" y=\"171\" text-anchor=\"middle\">P</text><circle class=\"kotak\" cx=\"520\" cy=\"166\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"520\" y=\"171\" text-anchor=\"middle\">Q</text><circle class=\"kotak\" cx=\"520\" cy=\"232\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"520\" y=\"237\" text-anchor=\"middle\">R</text><text class=\"teks-redup teks-kecil\" x=\"40\" y=\"39\" text-anchor=\"start\">tingkat 1</text><text class=\"teks-redup teks-kecil\" x=\"40\" y=\"105\" text-anchor=\"start\">tingkat 2</text><text class=\"teks-redup teks-kecil\" x=\"40\" y=\"171\" text-anchor=\"start\">tingkat 3</text><text class=\"teks-redup teks-kecil\" x=\"40\" y=\"237\" text-anchor=\"start\">tingkat 4</text><text class=\"teks-kuning teks-kecil\" x=\"400\" y=\"38\" text-anchor=\"start\">akar</text><text class=\"teks-redup teks-kecil\" x=\"610\" y=\"105\" text-anchor=\"start\">derajat(N) = 1</text><text class=\"teks-redup teks-kecil\" x=\"610\" y=\"237\" text-anchor=\"start\">R daun, tingkat 4</text><text class=\"teks-redup teks-kecil\" x=\"400\" y=\"105\" text-anchor=\"start\">M daun</text></svg>",
-     "caption": "Pohon 3-aire yang dipakai untuk menjelaskan istilah"
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 260\"><title>Pohon contoh: akar K dengan tiga subpohon; tinggi 4, lebar 3, daun O, P, M, R</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"360\" y1=\"52\" x2=\"200\" y2=\"82\"/><line class=\"garis\" x1=\"360\" y1=\"52\" x2=\"360\" y2=\"82\"/><line class=\"garis\" x1=\"360\" y1=\"52\" x2=\"520\" y2=\"82\"/><line class=\"garis\" x1=\"200\" y1=\"118\" x2=\"140\" y2=\"148\"/><line class=\"garis\" x1=\"200\" y1=\"118\" x2=\"260\" y2=\"148\"/><line class=\"garis\" x1=\"520\" y1=\"118\" x2=\"520\" y2=\"148\"/><line class=\"garis\" x1=\"520\" y1=\"184\" x2=\"520\" y2=\"214\"/><circle class=\"isi-kuning\" cx=\"360\" cy=\"34\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"360\" y=\"39\" text-anchor=\"middle\">K</text><circle class=\"kotak\" cx=\"200\" cy=\"100\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"200\" y=\"105\" text-anchor=\"middle\">L</text><circle class=\"kotak\" cx=\"360\" cy=\"100\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"360\" y=\"105\" text-anchor=\"middle\">M</text><circle class=\"kotak\" cx=\"520\" cy=\"100\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"520\" y=\"105\" text-anchor=\"middle\">N</text><circle class=\"kotak\" cx=\"140\" cy=\"166\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"140\" y=\"171\" text-anchor=\"middle\">O</text><circle class=\"kotak\" cx=\"260\" cy=\"166\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"260\" y=\"171\" text-anchor=\"middle\">P</text><circle class=\"kotak\" cx=\"520\" cy=\"166\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"520\" y=\"171\" text-anchor=\"middle\">Q</text><circle class=\"kotak\" cx=\"520\" cy=\"232\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"520\" y=\"237\" text-anchor=\"middle\">R</text><text class=\"teks-redup teks-kecil\" x=\"40\" y=\"39\" text-anchor=\"start\">kedalaman 0</text><text class=\"teks-redup teks-kecil\" x=\"40\" y=\"105\" text-anchor=\"start\">kedalaman 1</text><text class=\"teks-redup teks-kecil\" x=\"40\" y=\"171\" text-anchor=\"start\">kedalaman 2</text><text class=\"teks-redup teks-kecil\" x=\"40\" y=\"237\" text-anchor=\"start\">kedalaman 3</text><text class=\"teks-kuning teks-kecil\" x=\"400\" y=\"38\" text-anchor=\"start\">akar</text><text class=\"teks-redup teks-kecil\" x=\"610\" y=\"105\" text-anchor=\"start\">derajat(N) = 1</text><text class=\"teks-redup teks-kecil\" x=\"610\" y=\"237\" text-anchor=\"start\">R daun</text><text class=\"teks-redup teks-kecil\" x=\"400\" y=\"105\" text-anchor=\"start\">M daun</text></svg>",
+     "caption": "Pohon 3-aire untuk menjelaskan istilah; angka di kiri adalah kedalaman"
     },
     {
      "t": "istilah",
@@ -45,19 +58,14 @@
        "arti": "K ayah dari L, M, N; L, M, N anak K dan saling bersaudara."
       },
       {
+       "term": "Daun",
+       "en": "leaf",
+       "arti": "Simpul terminal, tanpa anak: O, P, M, R."
+      },
+      {
        "term": "Jalan",
        "en": "path",
        "arti": "Urutan cabang dari satu simpul ke simpul lain, misalnya K–N–Q–R."
-      },
-      {
-       "term": "Tingkat",
-       "en": "level",
-       "arti": "Panjang jalan dari akar ke simpul itu, dengan akar bertingkat 1. Tingkat P = 3, tingkat R = 4."
-      },
-      {
-       "term": "Kedalaman",
-       "en": "depth",
-       "arti": "Tingkat terpanjang. Kedalaman pohon contoh = 4."
       },
       {
        "term": "Derajat",
@@ -65,25 +73,26 @@
        "arti": "Banyaknya anak sebuah simpul. Derajat K = 3, N = 1, M = 0."
       },
       {
-       "term": "Lebar",
-       "en": "breadth",
-       "arti": "Banyak simpul maksimum pada satu tingkat. Pada contoh 3 (tingkat 2 dan 3)."
+       "term": "Kedalaman simpul",
+       "en": "depth",
+       "arti": "Banyaknya **cabang** dari akar ke simpul itu; akar berkedalaman 0. Kedalaman P = 2, kedalaman R = 3."
       },
       {
-       "term": "Daun",
-       "en": "leaf",
-       "arti": "Simpul terminal, derajatnya 0: O, P, M, R."
+       "term": "Tinggi pohon",
+       "en": "height",
+       "arti": "Banyaknya **simpul** pada jalan terpanjang dari akar ke daun; pohon kosong bertinggi 0. Tinggi pohon contoh = 4 (K, N, Q, R)."
+      },
+      {
+       "term": "Lebar",
+       "en": "breadth",
+       "arti": "Banyak simpul maksimum pada kedalaman yang sama. Pada contoh 3 (L, M, N atau O, P, Q)."
       }
      ]
     },
     {
-     "t": "list",
-     "items": [
-      "**Graf**: simpul dan garis seperti gambar di atas.",
-      "**Himpunan**: setiap subpohon digambar sebagai lingkaran di dalam lingkaran ayahnya.",
-      "**Indentasi**: setiap tingkat menjorok satu langkah, seperti daftar isi.",
-      "**Bentuk linier prefix**: akar lalu subpohon dalam kurung, misalnya (K (L (O) (P)) (M) (N (Q (R)))). **Postfix**: subpohon dulu baru akar."
-     ]
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Kedalaman dihitung dalam **cabang** dan dimulai dari 0, sedangkan tinggi dihitung dalam **simpul**. Akibatnya tinggi pohon = kedalaman simpul terdalam + 1. Slide 2025 memakai istilah tingkat dengan akar bertingkat 1; slide 2026 tidak memakainya lagi."
     }
    ]
   },
@@ -94,35 +103,63 @@
      "t": "box",
      "jenis": "definisi",
      "judul": "Pohon biner",
-     "x": "Pohon biner adalah himpunan terbatas yang **mungkin kosong**, atau terdiri atas satu simpul akar dan dua himpunan lain yang disjoint, masing-masing pohon biner, disebut subpohon kiri dan subpohon kanan. Berbeda dengan pohon umum, pohon biner boleh kosong dan posisi kiri/kanan dibedakan."
+     "x": "Pohon biner adalah himpunan terbatas yang **mungkin kosong**, atau terdiri atas satu simpul akar dan dua himpunan lain yang disjoint, masing-masing pohon biner, disebut subpohon kiri dan subpohon kanan. Berbeda dengan pohon n-aire yang tidak mungkin kosong, pohon biner boleh kosong dan posisi kiri/kanan dibedakan."
     },
     {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 230\"><title>Pohon ekspresi dan dua pohon condong (skewed)</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"110\" y1=\"54\" x2=\"60\" y2=\"82\"/><line class=\"garis\" x1=\"110\" y1=\"54\" x2=\"160\" y2=\"82\"/><line class=\"garis\" x1=\"160\" y1=\"118\" x2=\"120\" y2=\"146\"/><line class=\"garis\" x1=\"160\" y1=\"118\" x2=\"200\" y2=\"146\"/><circle class=\"isi-kuning\" cx=\"110\" cy=\"36\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"41\" text-anchor=\"middle\">+</text><circle class=\"kotak\" cx=\"60\" cy=\"100\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"60\" y=\"105\" text-anchor=\"middle\">3</text><circle class=\"kotak\" cx=\"160\" cy=\"100\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"160\" y=\"105\" text-anchor=\"middle\">*</text><circle class=\"kotak\" cx=\"120\" cy=\"164\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"120\" y=\"169\" text-anchor=\"middle\">4</text><circle class=\"kotak\" cx=\"200\" cy=\"164\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"200\" y=\"169\" text-anchor=\"middle\">5</text><text class=\"teks-redup teks-kecil\" x=\"130\" y=\"214\" text-anchor=\"middle\">3 + (4 × 5)</text><line class=\"garis\" x1=\"380\" y1=\"54\" x2=\"340\" y2=\"82\"/><line class=\"garis\" x1=\"340\" y1=\"118\" x2=\"300\" y2=\"146\"/><circle class=\"kotak\" cx=\"380\" cy=\"36\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"380\" y=\"41\" text-anchor=\"middle\">a</text><circle class=\"kotak\" cx=\"340\" cy=\"100\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"340\" y=\"105\" text-anchor=\"middle\">b</text><circle class=\"kotak\" cx=\"300\" cy=\"164\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"300\" y=\"169\" text-anchor=\"middle\">c</text><text class=\"teks-redup teks-kecil\" x=\"340\" y=\"214\" text-anchor=\"middle\">condong kiri</text><line class=\"garis\" x1=\"540\" y1=\"54\" x2=\"580\" y2=\"82\"/><line class=\"garis\" x1=\"580\" y1=\"118\" x2=\"620\" y2=\"146\"/><circle class=\"kotak\" cx=\"540\" cy=\"36\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"540\" y=\"41\" text-anchor=\"middle\">a</text><circle class=\"kotak\" cx=\"580\" cy=\"100\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"580\" y=\"105\" text-anchor=\"middle\">b</text><circle class=\"kotak\" cx=\"620\" cy=\"164\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"620\" y=\"169\" text-anchor=\"middle\">c</text><text class=\"teks-redup teks-kecil\" x=\"580\" y=\"214\" text-anchor=\"middle\">condong kanan</text></svg>",
-     "caption": "Pohon ekspresi menyimpan operator di simpul dalam dan operand di daun"
+     "caption": "Pohon ekspresi menyimpan operator di simpul dalam dan operand di daun; dua pohon condong ini berbeda karena kiri dan kanan bermakna"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kelompok",
+      "Operasi"
+     ],
+     "baris": [
+      [
+       "Konstruktor",
+       "newTree, createTree"
+      ],
+      [
+       "Selektor",
+       "akar, subpohon kiri, subpohon kanan"
+      ],
+      [
+       "Predikat",
+       "isTreeEmpty, isOneElmt, isUnerLeft, isUnerRight, isBiner"
+      ]
+     ],
+     "caption": "ADT pohon biner. Kontraknya tidak menyebut address; address dan NIL baru muncul pada realisasi berkait"
     },
     {
      "t": "kode",
      "bahasa": "notasi algoritmik",
-     "x": "KAMUS\nconstant NIL: ...           { pohon kosong }\ntype ElType: ...\ntype Address: ...\ntype BinTree: Address\ntype TreeNode: < info: ElType,     { simpul/akar }\n                 left: BinTree,    { subpohon kiri }\n                 right: BinTree >  { subpohon kanan }\n{ list tambahan untuk menampung elemen pohon }\ntype Node: < info: ElType, next: AddressList >\ntype NodeList: AddressList",
-     "caption": "ADT pohon biner dengan representasi berkait"
+     "x": "KAMUS\n{ Deklarasi type pohon biner }\nconstant NIL: ...           { pohon kosong }\ntype ElType: ...\ntype Address: ...\ntype BinTree: Address\ntype TreeNode: < info: ElType,     { simpul/akar }\n                 left: BinTree,    { subpohon kiri }\n                 right: BinTree >  { subpohon kanan }",
+     "caption": "Pohon biner diwakili address akarnya; pohon kosong p = NIL"
     },
     {
      "t": "kode",
      "bahasa": "c",
-     "x": "#define NIL NULL\ntypedef int ElType;\ntypedef struct treeNode* Address;\ntypedef struct treeNode {\n    ElType info;\n    Address left;\n    Address right;\n} TreeNode;\ntypedef Address BinTree;      /* pohon kosong: p = NIL */",
-     "caption": "Struktur data pohon biner dalam C"
+     "x": "#define NIL NULL\ntypedef int ElType;\ntypedef struct treeNode* Address;\ntypedef struct treeNode {\n    ElType info;\n    Address left;\n    Address right;\n} TreeNode;\ntypedef Address BinTree;      /* pohon kosong: p = NIL */\n/* p↑.info → p->info, p↑.left → p->left, p↑.right → p->right */",
+     "caption": "Struktur data pohon biner dalam C, tanpa makro selektor"
     },
     {
      "t": "kode",
      "bahasa": "notasi algoritmik",
-     "x": "function NewTree(akar: ElType, l: BinTree, r: BinTree) → BinTree\n{ pohon dari akar, l, r; NIL jika alokasi gagal }\nprocedure CreateTree(input akar: ElType, input l, r: BinTree, output p: BinTree)\n\nfunction newTreeNode(x: ElType) → Address\n{ p↑.info = x, p↑.left = NIL, p↑.right = NIL; NIL jika gagal }\nprocedure deallocTreeNode(input/output p: Address)\n\nfunction isTreeEmpty(p: BinTree) → boolean\n  → (p = NIL)\nfunction isOneElmt(p: BinTree) → boolean\n  if not isTreeEmpty(p) then → (p↑.left = NIL) and (p↑.right = NIL)\n  else → false\nfunction isUnerLeft(p: BinTree) → boolean    { hanya punya subpohon kiri }\nfunction isUnerRight(p: BinTree) → boolean   { hanya punya subpohon kanan }\nfunction isBiner(p: BinTree) → boolean       { punya kiri dan kanan }",
-     "caption": "Konstruktor, manajemen memori, dan predikat; selektornya p↑.info, p↑.left, p↑.right"
+     "x": "function newTree(x: ElType, l: BinTree, r: BinTree) → BinTree\n{ pohon biner dengan akar x, subpohon kiri l, subpohon kanan r }\nKAMUS LOKAL\n  p: Address\nALGORITMA\n  p ← newTreeNode(x)\n  p↑.left ← l\n  p↑.right ← r\n  → p\n\nprocedure createTree(input x: ElType, input l, r: BinTree, output p: BinTree)\n{ I.S. sembarang; F.S. p pohon biner dari x, l, dan r }\n\nfunction newTreeNode(x: ElType) → Address\n{ p↑.info = x, p↑.left = NIL, p↑.right = NIL.\n  Memori dianggap selalu cukup: hasilnya tidak pernah NIL }\nprocedure deallocTreeNode(input p: Address)\n{ I.S. p ≠ NIL, hasil newTreeNode\n  F.S. simpul p dikembalikan ke sistem dan tidak boleh diakses lagi }",
+     "caption": "Konstruktor dan manajemen memori; selektor p↑.info, p↑.left, p↑.right hanya sah bila p ≠ NIL"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function isTreeEmpty(p: BinTree) → boolean\n  → (p = NIL)\nfunction isOneElmt(p: BinTree) → boolean\n  if not(isTreeEmpty(p)) then → (p↑.left = NIL) and (p↑.right = NIL)\n  else → false\n{ tiga predikat berikut berprekondisi p tidak kosong }\nfunction isUnerLeft(p: BinTree) → boolean    { hanya subpohon kiri }\n  → (p↑.left ≠ NIL) and (p↑.right = NIL)\nfunction isUnerRight(p: BinTree) → boolean   { hanya subpohon kanan }\n  → (p↑.left = NIL) and (p↑.right ≠ NIL)\nfunction isBiner(p: BinTree) → boolean       { kiri dan kanan }\n  → (p↑.left ≠ NIL) and (p↑.right ≠ NIL)",
+     "caption": "Predikat penting"
     },
     {
      "t": "box",
      "jenis": "catatan",
-     "x": "List untuk menampung elemen pohon (NodeList) butuh primitif alokasi sendiri, terpisah dari newTreeNode, karena node list dan node pohon berbeda type."
+     "x": "Setiap newTreeNode harus berpasangan dengan tepat satu deallocTreeNode. Aturan ini sama dengan alokasi/dealokasi node list di [[bab-11]]."
     }
    ]
   },
@@ -151,13 +188,79 @@
     {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 230\"><title>Tiga urutan traversal pada pohon yang sama; bedanya hanya kapan akar diproses</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"360\" y1=\"54\" x2=\"220\" y2=\"84\"/><line class=\"garis\" x1=\"360\" y1=\"54\" x2=\"500\" y2=\"84\"/><line class=\"garis\" x1=\"220\" y1=\"120\" x2=\"150\" y2=\"150\"/><line class=\"garis\" x1=\"220\" y1=\"120\" x2=\"290\" y2=\"150\"/><line class=\"garis\" x1=\"500\" y1=\"120\" x2=\"430\" y2=\"150\"/><line class=\"garis\" x1=\"500\" y1=\"120\" x2=\"570\" y2=\"150\"/><circle class=\"isi-kuning\" cx=\"360\" cy=\"36\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"360\" y=\"41\" text-anchor=\"middle\">A</text><circle class=\"kotak\" cx=\"220\" cy=\"102\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"220\" y=\"107\" text-anchor=\"middle\">B</text><circle class=\"kotak\" cx=\"500\" cy=\"102\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"500\" y=\"107\" text-anchor=\"middle\">E</text><circle class=\"kotak\" cx=\"150\" cy=\"168\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"150\" y=\"173\" text-anchor=\"middle\">C</text><circle class=\"kotak\" cx=\"290\" cy=\"168\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"290\" y=\"173\" text-anchor=\"middle\">D</text><circle class=\"kotak\" cx=\"430\" cy=\"168\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"430\" y=\"173\" text-anchor=\"middle\">F</text><circle class=\"kotak\" cx=\"570\" cy=\"168\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"570\" y=\"173\" text-anchor=\"middle\">G</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"214\" text-anchor=\"middle\">pre-order A B C D E F G · in-order C B D A F E G · post-order C D B F G E A</text></svg>",
-     "caption": "Pre-order: akar–kiri–kanan. In-order: kiri–akar–kanan. Post-order: kiri–kanan–akar"
+     "caption": "Preorder: akar–kiri–kanan. Inorder: kiri–akar–kanan. Postorder: kiri–kanan–akar"
     },
     {
      "t": "kode",
      "bahasa": "notasi algoritmik",
-     "x": "procedure preOrder(input p: BinTree)\n{ F.S. semua node diproses: akar, kiri, kanan }\nALGORITMA\n  if isTreeEmpty(p) then       { Basis-0 }\n    { do nothing }\n  else\n    proses(p)\n    preOrder(p↑.left)\n    preOrder(p↑.right)\n\nprocedure inOrder(input p: BinTree)\n  if not isTreeEmpty(p) then\n    inOrder(p↑.left)\n    proses(p)\n    inOrder(p↑.right)\n\nprocedure postOrder(input p: BinTree)\n  if not isTreeEmpty(p) then\n    postOrder(p↑.left)\n    postOrder(p↑.right)\n    proses(p)",
+     "x": "procedure preOrder(input p: BinTree)\n{ I.S. p terdefinisi; F.S. semua node diproses: akar, kiri, kanan }\nALGORITMA\n  if isTreeEmpty(p) then       { Basis-0 }\n    { do nothing }\n  else                         { Rekurens }\n    proses(p)\n    preOrder(p↑.left)\n    preOrder(p↑.right)\n\nprocedure inOrder(input p: BinTree)      { kiri, akar, kanan }\n  if isTreeEmpty(p) then { do nothing }\n  else\n    inOrder(p↑.left)\n    proses(p)\n    inOrder(p↑.right)\n\nprocedure postOrder(input p: BinTree)    { kiri, kanan, akar }\n  if isTreeEmpty(p) then { do nothing }\n  else\n    postOrder(p↑.left)\n    postOrder(p↑.right)\n    proses(p)",
      "caption": "Tiga skema traversal; printPreOrder mengganti proses(p) dengan output(p↑.info)"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Panggilan ke-",
+      "p",
+      "Aksi"
+     ],
+     "baris": [
+      [
+       "1",
+       "A",
+       "inOrder(p↑.left)"
+      ],
+      [
+       "2",
+       "B",
+       "inOrder(p↑.left)"
+      ],
+      [
+       "3",
+       "NIL",
+       "basis-0, kembali"
+      ],
+      [
+       "2",
+       "B",
+       "output(B), lalu inOrder(p↑.right)"
+      ],
+      [
+       "4",
+       "NIL",
+       "basis-0, kembali"
+      ],
+      [
+       "1",
+       "A",
+       "output(A), lalu inOrder(p↑.right)"
+      ],
+      [
+       "5",
+       "C",
+       "inOrder(p↑.left)"
+      ],
+      [
+       "6",
+       "NIL",
+       "basis-0, kembali"
+      ],
+      [
+       "5",
+       "C",
+       "output(C), lalu inOrder(p↑.right)"
+      ],
+      [
+       "7",
+       "NIL",
+       "basis-0, kembali"
+      ]
+     ],
+     "caption": "Menelusuri inOrder pada pohon A dengan anak kiri B dan anak kanan C. Saat B dicetak, panggilan 1 dan 2 masih aktif"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Untuk pohon dengan n simpul, traversal basis-0 dipanggil 2n + 1 kali: n kali untuk simpul dan n + 1 kali untuk NIL (setiap pohon biner n simpul punya n + 1 penunjuk kosong). Pada tabel di atas n = 3 dan ada 7 panggilan."
     }
    ]
   },
@@ -183,113 +286,218 @@
     {
      "t": "kode",
      "bahasa": "notasi algoritmik",
-     "x": "function nbElmt(p: BinTree) → integer       { basis 0, p boleh kosong }\n  if isTreeEmpty(p) then → 0\n  else → 1 + nbElmt(p↑.left) + nbElmt(p↑.right)\n\nfunction nbElmt(p: BinTree) → integer       { basis 1, p tidak kosong }\n  if isOneElmt(p) then → 1\n  else\n    depend on p\n      isUnerLeft(p) : → 1 + nbElmt(p↑.left)\n      isUnerRight(p): → 1 + nbElmt(p↑.right)\n      isBiner(p)    : → 1 + nbElmt(p↑.left) + nbElmt(p↑.right)",
+     "x": "function nbElmt(p: BinTree) → integer       { basis 0, p boleh kosong }\n  if isTreeEmpty(p) then → 0\n  else → 1 + nbElmt(p↑.left) + nbElmt(p↑.right)\n\nfunction nbElmt(p: BinTree) → integer       { basis 1, p tidak kosong }\n  if isOneElmt(p) then → 1\n  else\n    depend on p\n      isUnerLeft(p) : → nbElmt(p↑.left) + 1\n      isUnerRight(p): → 1 + nbElmt(p↑.right)\n      isBiner(p)    : → nbElmt(p↑.left) + 1 + nbElmt(p↑.right)",
      "caption": "nbElmt dalam dua versi basis"
     },
     {
      "t": "kode",
      "bahasa": "notasi algoritmik",
-     "x": "function nbLeaf(p: BinTree) → integer\n  if isTreeEmpty(p) then → 0\n  else → nbLeaf1(p)\n\nfunction nbLeaf1(p: BinTree) → integer      { Prekondisi: p tidak kosong }\n  if isOneElmt(p) then → 1                  { akar sendirian adalah daun }\n  else\n    depend on p\n      isUnerLeft(p) : → nbLeaf1(p↑.left)\n      isUnerRight(p): → nbLeaf1(p↑.right)\n      isBiner(p)    : → nbLeaf1(p↑.left) + nbLeaf1(p↑.right)\n\nfunction depth(p: BinTree) → integer\n  if isTreeEmpty(p) then → 0                { Basis 0 }\n  else → 1 + max(depth(p↑.left), depth(p↑.right))",
+     "x": "function nbLeaf(p: BinTree) → integer\n  if isTreeEmpty(p) then → 0\n  else → nbLeaf1(p)\n\nfunction nbLeaf1(p: BinTree) → integer      { Prekondisi: p tidak kosong }\n  if isOneElmt(p) then → 1                  { Basis-1: akar sendirian adalah daun }\n  else\n    depend on p\n      isUnerLeft(p) : → nbLeaf1(p↑.left)\n      isUnerRight(p): → nbLeaf1(p↑.right)\n      isBiner(p)    : → nbLeaf1(p↑.left) + nbLeaf1(p↑.right)\n\nfunction height(p: BinTree) → integer\n{ tinggi pohon; pohon kosong bertinggi 0 }\n  if isTreeEmpty(p) then → 0                { Basis-0 }\n  else → 1 + max(height(p↑.left), height(p↑.right))",
      "caption": "nbLeaf memakai pembungkus agar pohon kosong ditangani, lalu nbLeaf1 berbasis-1"
     },
     {
      "t": "box",
      "jenis": "intuisi",
-     "x": "Kenapa nbLeaf tidak berbasis-0 saja? Karena dengan basis-0, simpul yang tidak punya anak akan menghasilkan 0 + 0 = 0, padahal ia daun. Daun baru bisa dikenali saat kita melihat simpul satu elemen, jadi basisnya harus isOneElmt."
+     "x": "Kenapa nbLeaf tidak berbasis-0 saja? Rumus \"0 untuk akar + daun kiri + daun kanan\" memberi 0 untuk pohon yang hanya berisi akar, padahal akar itu daun. Daun baru bisa dikenali saat kita melihat simpul satu elemen, jadi basisnya harus isOneElmt."
     },
+    {
+     "t": "contoh",
+     "judul": "Tinggi pohon 7 simpul",
+     "soal": "Berapa tinggi pohon biner condong dengan 7 simpul, dan berapa tinggi minimum pohon biner dengan 7 simpul?",
+     "langkah": [
+      "Pohon condong: setiap simpul hanya punya satu anak, jadi jalan terpanjang memuat ketujuh simpul. Tinggi 7.",
+      "Tinggi minimum: isi penuh setiap kedalaman. Kedalaman 0 memuat 1, kedalaman 1 memuat 2, kedalaman 2 memuat 4; total 7.",
+      "Jalan terpanjang memuat 3 simpul, jadi tinggi 3 = ⌈log₂(7 + 1)⌉."
+     ],
+     "jawaban": "Condong 7, minimum 3"
+    }
+   ]
+  },
+  {
+   "judul": "Prosedur yang mengubah pohon memakai input/output dan menjaga disiplin memori",
+   "blok": [
     {
      "t": "kode",
      "bahasa": "notasi algoritmik",
-     "x": "procedure addLeft(input/output p: BinTree, input x: ElType)\n{ I.S. p boleh kosong; F.S. x menjadi daun terkiri }\n  if isTreeEmpty(p) then p ← newTreeNode(x)     { Basis-0 }\n  else addLeft(p↑.left, x)\n\nprocedure delLeft(input/output p: BinTree, output x: ElType)\n{ I.S. p tidak kosong; F.S. daun terkiri dihapus, nilainya di x }\nKAMUS LOKAL\n  n: Address\nALGORITMA\n  if isOneElmt(p) then                          { Basis-1 }\n    x ← p↑.info\n    n ← p\n    p ← NIL\n    deallocTreeNode(n)\n  else\n    depend on p\n      isUnerRight(p): delLeft(p↑.right, x)\n      else          : delLeft(p↑.left, x)",
-     "caption": "Mengubah struktur pohon: p sebagai input/output, persis seperti deleteX pada list"
+     "x": "procedure addLeftmost(input/output p: BinTree, input x: ElType)\n{ I.S. p boleh kosong; F.S. p bertambah satu simpul, x menjadi daun terkiri }\nALGORITMA\n  if isTreeEmpty(p) then         { Basis-0 }\n    p ← newTreeNode(x)\n  else                           { Rekurens }\n    addLeftmost(p↑.left, x)\n\nprocedure delLeftmost(input/output p: BinTree, output x: ElType)\n{ I.S. p tidak kosong; F.S. daun terkiri p dihapus, nilainya ditampung di x }\nKAMUS LOKAL\n  n: Address\nALGORITMA\n  if isOneElmt(p) then           { Basis-1 }\n    x ← p↑.info\n    n ← p\n    p ← NIL\n    deallocTreeNode(n)\n  else                           { Rekurens }\n    depend on p\n      isUnerRight(p): delLeftmost(p↑.right, x)\n      else          : delLeftmost(p↑.left, x)",
+     "caption": "p harus input/output karena prosedur mengganti NIL dengan simpul baru, atau simpul dengan NIL"
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "void addLeftmost(BinTree *p, ElType x) {\n  if (isTreeEmpty(*p)) {          /* Basis-0 */\n    *p = newTreeNode(x);\n  } else {                        /* Rekurens */\n    addLeftmost(&((*p)->left), x);\n  }\n}",
+     "caption": "Di C, parameter input/output menjadi BinTree *; rekurens mengirim alamat field left"
     },
     {
      "t": "box",
      "jenis": "jebakan",
-     "x": "Daun terkiri belum tentu ada di jalur p↑.left terus-menerus. Kalau sebuah simpul hanya punya anak kanan (isUnerRight), daun terkirinya ada di subpohon kanan. Itu sebabnya delLeft memeriksa isUnerRight lebih dulu."
+     "x": "Ada dua jebakan di sini. Pertama, kalau parameter di C ditulis BinTree p (bukan BinTree *p), simpul baru hanya terpasang di salinan lokal dan pohon pemanggil tidak berubah. Kedua, di delLeftmost baris n ← p harus ditulis **sebelum** p ← NIL; kalau ditukar, n berisi NIL dan simpul yang dilepas tidak pernah didealokasi. Daun terkiri juga belum tentu ada di jalur p↑.left terus-menerus: simpul yang hanya punya anak kanan (isUnerRight) menyimpan daun terkirinya di kanan."
     },
     {
      "t": "kode",
      "bahasa": "notasi algoritmik",
-     "x": "function makeListPreorder(p: BinTree) → NodeList\n{ list berisi semua elemen p dengan urutan pre-order; kosong bila p kosong }\nKAMUS LOKAL\n  e: AddressList\nALGORITMA\n  if isTreeEmpty(p) then                  { Basis-0 }\n    → NIL\n  else\n    e ← newNode(p↑.info)                  { node list, bukan node pohon }\n    if (e ≠ NIL) then\n      e↑.next ← makeListPreorder(p↑.left)\n      → concat(e, makeListPreorder(p↑.right))\n    else\n      → NIL",
+     "x": "procedure deleteTree(input/output p: BinTree)\n{ I.S. p terdefinisi, mungkin kosong\n  F.S. p = NIL; semua simpul p sudah didealokasi }\nALGORITMA\n  if isTreeEmpty(p) then         { Basis-0 }\n    { do nothing }\n  else                           { Rekurens }\n    deleteTree(p↑.left)\n    deleteTree(p↑.right)\n    deallocTreeNode(p)\n    p ← NIL",
+     "caption": "Memusnahkan pohon harus postorder: anak dulu, baru akarnya"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Kenapa postorder? Kalau deallocTreeNode(p) dipindah ke baris pertama rekurens, p↑.left dan p↑.right dibaca dari simpul yang sudah dikembalikan ke sistem. Hasilnya tidak dapat diduga. Dengan postorder, akar dilepas paling akhir, saat alamat anak-anaknya sudah tidak diperlukan lagi."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kesalahan",
+      "Contoh",
+      "Akibat"
+     ],
+     "baris": [
+      [
+       "Penunjuk menggantung",
+       "deallocTreeNode(p), lalu membaca p↑.left",
+       "membaca memori yang sudah dikembalikan"
+      ],
+      [
+       "Kebocoran memori",
+       "p ← NIL tanpa dealokasi",
+       "subpohon tak terjangkau lagi"
+      ],
+      [
+       "Berbagi subpohon",
+       "t ← newTree(x, s, s)",
+       "bukan pohon; deleteTree(t) mendealokasi s dua kali"
+      ],
+      [
+       "Akses NIL",
+       "p↑.left dengan p = NIL",
+       "program berhenti (crash)"
+      ]
+     ],
+     "caption": "Empat kesalahan memori yang sering muncul pada pohon"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type Node: < info: ElType, next: AddressList >\ntype NodeList: AddressList\n\nfunction makeListPreorder(p: BinTree) → NodeList\n{ p kosong: list kosong. Lainnya: list semua elemen p, urutan preorder }\nKAMUS LOKAL\n  e: AddressList\nALGORITMA\n  if isTreeEmpty(p) then                  { Basis-0 }\n    → NIL\n  else                                    { Rekurens }\n    e ← newNode(p↑.info)                  { node list, bukan node pohon }\n    e↑.next ← makeListPreorder(p↑.left)\n    → concat(e, makeListPreorder(p↑.right))",
      "caption": "Akar menjadi elemen pertama, disusul list subpohon kiri, lalu list subpohon kanan"
     },
     {
      "t": "box",
      "jenis": "jebakan",
-     "x": "Slide hanya menyebut concat \"sudah diberikan\". Kalau yang dipakai concat dari [[bab-13]] yang menyalin kedua list, list e dan list subpohon kanan disalin lalu ditinggalkan tanpa dealokasi, sehingga memori bocor di setiap tingkat. Di sini concat harus **menyambung tanpa menyalin** (seperti concatMove: next simpul terakhir list e diarahkan ke list kanan), atau kedua list asal didealokasi sesudah disalin."
+     "x": "concat dari [[bab-13]] **menyalin** kedua list. Di makeListPreorder, kedua list masukan (list e dan list subpohon kanan) adalah list sementara yang tidak dipakai lagi, sehingga salinannya membuat list asal bocor di setiap tingkat. Slide meminta memperbaikinya dengan concatMove: next simpul terakhir list e langsung diarahkan ke list kanan, tanpa menyalin."
     },
     {
-     "t": "contoh",
-     "judul": "Menghitung sifat pohon BST di bawah",
-     "soal": "Untuk pohon dengan akar 50 pada diagram BST di bagian berikutnya (kunci 50, 30, 70, 20, 40, 60, 80, 45), hitung nbElmt, nbLeaf, dan depth.",
-     "langkah": [
-      "nbElmt: 8 simpul (30 hanya satu simpul walau count-nya 2).",
-      "Daun: 20, 45, 60, 80. Simpul 40 bukan daun karena punya anak kanan 45. nbLeaf = 4.",
-      "depth: jalan terpanjang 50–30–40–45 berisi 4 simpul, jadi depth = 4."
+     "t": "tabel",
+     "kepala": [
+      "Kesalahan",
+      "Gejala",
+      "Cara memeriksa"
      ],
-     "jawaban": "nbElmt = 8, nbLeaf = 4, depth = 4"
+     "baris": [
+      [
+       "Fungsi basis-1 dipanggil pada pohon kosong",
+       "crash pada pohon kosong",
+       "adakah kasus khusus pohon kosong?"
+      ],
+      [
+       "Rekurens basis-1 tidak lengkap",
+       "crash pada pohon condong",
+       "isUnerLeft, isUnerRight, isBiner semua ditangani?"
+      ],
+      [
+       "Hanya satu subpohon diproses",
+       "hasil terlalu kecil",
+       "apakah kedua subpohon dipanggil?"
+      ],
+      [
+       "p bukan input/output",
+       "pohon tidak berubah",
+       "perubahan p terlihat oleh pemanggil?"
+      ],
+      [
+       "Simpul didealokasi sebelum anaknya",
+       "hasil tidak dapat diduga",
+       "apakah dealokasi dilakukan postorder?"
+      ]
+     ],
+     "caption": "Daftar periksa sebelum menyerahkan jawaban soal pohon"
     }
    ]
   },
   {
-   "judul": "Pohon seimbang dibangun dengan membagi n simpul sama rata ke kiri dan kanan",
+   "judul": "BST menjaga key kecil di kiri dan besar di kanan, dengan count untuk key kembar",
    "blok": [
     {
      "t": "box",
-     "jenis": "definisi",
-     "judul": "Pohon seimbang",
-     "x": "Pohon seimbang (balanced tree) memenuhi: selisih tinggi subpohon kiri dan kanan paling banyak 1, selisih banyak simpulnya paling banyak 1, dan kedua subpohonnya juga seimbang. Dipakai misalnya untuk indeks pada file system dan sistem basis data."
+     "jenis": "analogi",
+     "x": "Permainan tebak angka 1–100 dengan jawaban \"lebih besar\" atau \"lebih kecil\": tebakan terbaik selalu di tengah rentang yang tersisa (50, lalu 25 atau 75, dan seterusnya). Kalau semua tebakan itu digambar sebagai pohon, setiap simpul punya bilangan yang lebih kecil di cabang kiri dan yang lebih besar di cabang kanan. Itulah BST."
     },
-    {
-     "t": "kode",
-     "bahasa": "notasi algoritmik",
-     "x": "function buildBalancedTree(n: integer) → BinTree\n{ Basis: n = 0 → pohon kosong; Rekurens: bagi sisa node ke kiri dan kanan }\nKAMUS LOKAL\n  p: Address; l, r: BinTree; x: ElType; nL, nR: integer\nALGORITMA\n  if (n = 0) then\n    → NIL\n  else\n    input(x)                       { isi akar }\n    p ← newTreeNode(x)\n    if (p ≠ NIL) then\n      nL ← n div 2\n      nR ← n - nL - 1\n      l ← buildBalancedTree(nL)\n      r ← buildBalancedTree(nR)\n      p↑.left ← l\n      p↑.right ← r\n    → p",
-     "caption": "Setiap pemanggilan mengambil satu nilai untuk akar, lalu membagi n − 1 sisanya"
-    },
-    {
-     "t": "contoh",
-     "judul": "Pembagian simpul untuk n = 6",
-     "soal": "Berapa nL dan nR di setiap tingkat bila buildBalancedTree(6) dipanggil?",
-     "langkah": [
-      "Akar: nL = 6 div 2 = 3, nR = 6 − 3 − 1 = 2.",
-      "Subpohon kiri (3): nL = 1, nR = 1. Subpohon kanan (2): nL = 1, nR = 0.",
-      "Semua subpohon 1 simpul: nL = 0, nR = 0, basis.",
-      "Tinggi kiri 2, tinggi kanan 2; banyak simpul 3 dan 2, selisih 1. Seimbang."
-     ],
-     "jawaban": "6 → (3, 2), 3 → (1, 1), 2 → (1, 0)"
-    }
-   ]
-  },
-  {
-   "judul": "BST menjaga kunci kecil di kiri dan besar di kanan, dengan count untuk kunci kembar",
-   "blok": [
     {
      "t": "box",
      "jenis": "definisi",
      "judul": "Binary search tree",
-     "x": "BST (pohon biner terurut) adalah pohon biner yang setiap simpulnya punya nilai, subpohon kiri dan kanannya juga BST, semua simpul di subpohon kiri < akar, dan semua simpul di subpohon kanan ≥ akar. Di kuliah ini kunci dibuat **unik**; kemunculan berulang dicatat di field count."
+     "x": "BST (pohon biner terurut, pohon biner pencarian) adalah pohon biner yang setiap simpulnya punya nilai, subpohon kiri dan kanannya juga BST, dan untuk setiap simpul: nilai **setiap** simpul di subpohon kiri < nilai akar, dan nilai **setiap** simpul di subpohon kanan > nilai akar. Di kuliah ini key dibuat **unik**; banyak kemunculan suatu key dicatat di field count."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Memeriksa setiap simpul hanya terhadap ayahnya tidak cukup. Misalnya akar 8 dengan anak kiri 3, dan 3 punya anak kanan 9: 9 > 3 benar terhadap ayahnya, tetapi 9 ada di subpohon kiri 8 padahal 9 > 8. Pohon itu bukan BST."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Lapis",
+      "Isi"
+     ],
+     "baris": [
+      [
+       "ADT yang dilihat klien",
+       "Set: contains, add, remove"
+      ],
+      [
+       "Realisasi",
+       "pohon biner terurut: pohon biner + invarian + algoritma yang menjaga invarian"
+      ],
+      [
+       "Struktur data di bawahnya",
+       "pohon biner berkait (bagian awal bab ini)"
+      ]
+     ],
+     "caption": "BST bukan ADT, melainkan cara merealisasikan ADT Set; klien tidak perlu tahu elemennya disimpan dalam pohon"
     },
     {
      "t": "kode",
      "bahasa": "notasi algoritmik",
-     "x": "type ElType: < key: ..., count: integer >\ntype Node: < info: ElType, left: BinTree, right: BinTree >\ntype BinTree: Address\n\nprocedure insSearchTree(input x: ElType, input/output p: BinTree)\n{ Basis: pohon kosong → buat akar.\n  Rekurens: kiri bila x.key < key akar, kanan bila lebih besar,\n  naikkan count bila sama. Simpul baru selalu menjadi daun. }\nALGORITMA\n  if isTreeEmpty(p) then\n    CreateTree(x, NIL, NIL, p)\n  else\n    depend on x, p↑.info.key\n      x.key = p↑.info.key : p↑.info.count ← p↑.info.count + 1\n      x.key < p↑.info.key : insSearchTree(x, p↑.left)\n      x.key > p↑.info.key : insSearchTree(x, p↑.right)",
+     "x": "type ElType: < key: ...,          { terdefinisi }\n               count: integer >\ntype TreeNode: < info: ElType, left: BinTree, right: BinTree >\ntype BinTree: Address\n{ p↑.info.key, p↑.info.count, p↑.left, p↑.right }\n\nfunction bSearch(p: BinTree, x: KeyType) → boolean\n{ true jika ada node BST p yang bernilai x }\nALGORITMA\n  if isTreeEmpty(p) then                { Basis-0 }\n    → false\n  else                                  { Rekurens }\n    depend on p↑.info.key, x\n      p↑.info.key = x: → true\n      p↑.info.key < x: → bSearch(p↑.right, x)\n      p↑.info.key > x: → bSearch(p↑.left, x)",
+     "caption": "Pencarian membuang satu subpohon di setiap langkah, jadi banyak perbandingan tidak lebih dari tinggi pohon"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure insSearchTree(input x: ElType, input/output p: BinTree)\n{ Basis: pohon kosong → buat akar.\n  Rekurens: ke kiri bila x.key < key akar, ke kanan bila lebih besar,\n  naikkan count bila sama. Simpul baru selalu menjadi daun. }\nALGORITMA\n  if isTreeEmpty(p) then\n    createTree(x, NIL, NIL, p)\n  else\n    depend on x, p↑.info.key\n      x.key = p↑.info.key : p↑.info.count ← p↑.info.count + 1\n      x.key < p↑.info.key : insSearchTree(x, p↑.left)\n      x.key > p↑.info.key : insSearchTree(x, p↑.right)",
      "caption": "Insert ke BST dengan count"
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "void insSearchTree(ElType x, BinTree *p) {\n  if (isTreeEmpty(*p)) {                  /* Basis */\n    *p = newTree(x, NIL, NIL);\n  } else if (x.key == (*p)->info.key) {\n    (*p)->info.count++;\n  } else if (x.key < (*p)->info.key) {\n    insSearchTree(x, &((*p)->left));\n  } else {\n    insSearchTree(x, &((*p)->right));\n  }\n}",
+     "caption": "Versi C; p->info.key adalah p↑.info.key"
     },
     {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 286\"><title>BST: semua kunci di kiri lebih kecil dari akar, semua di kanan lebih besar</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"360\" y1=\"53\" x2=\"220\" y2=\"79\"/><line class=\"garis\" x1=\"360\" y1=\"53\" x2=\"500\" y2=\"79\"/><line class=\"garis\" x1=\"220\" y1=\"117\" x2=\"150\" y2=\"143\"/><line class=\"garis\" x1=\"220\" y1=\"117\" x2=\"290\" y2=\"143\"/><line class=\"garis\" x1=\"500\" y1=\"117\" x2=\"430\" y2=\"143\"/><line class=\"garis\" x1=\"500\" y1=\"117\" x2=\"570\" y2=\"143\"/><line class=\"garis\" x1=\"290\" y1=\"181\" x2=\"340\" y2=\"207\"/><circle class=\"kotak\" cx=\"360\" cy=\"34\" r=\"19\"/><text class=\"teks tebal teks-kecil\" x=\"360\" y=\"39\" text-anchor=\"middle\">50</text><circle class=\"kotak\" cx=\"220\" cy=\"98\" r=\"19\"/><text class=\"teks tebal teks-kecil\" x=\"220\" y=\"103\" text-anchor=\"middle\">30</text><circle class=\"kotak\" cx=\"500\" cy=\"98\" r=\"19\"/><text class=\"teks tebal teks-kecil\" x=\"500\" y=\"103\" text-anchor=\"middle\">70</text><circle class=\"kotak\" cx=\"150\" cy=\"162\" r=\"19\"/><text class=\"teks tebal teks-kecil\" x=\"150\" y=\"167\" text-anchor=\"middle\">20</text><circle class=\"kotak\" cx=\"290\" cy=\"162\" r=\"19\"/><text class=\"teks tebal teks-kecil\" x=\"290\" y=\"167\" text-anchor=\"middle\">40</text><circle class=\"kotak\" cx=\"430\" cy=\"162\" r=\"19\"/><text class=\"teks tebal teks-kecil\" x=\"430\" y=\"167\" text-anchor=\"middle\">60</text><circle class=\"kotak\" cx=\"570\" cy=\"162\" r=\"19\"/><text class=\"teks tebal teks-kecil\" x=\"570\" y=\"167\" text-anchor=\"middle\">80</text><circle class=\"isi-kuning\" cx=\"340\" cy=\"226\" r=\"19\"/><text class=\"teks tebal teks-kecil\" x=\"340\" y=\"231\" text-anchor=\"middle\">45</text><text class=\"teks-kuning teks-kecil\" x=\"244\" y=\"92\" text-anchor=\"start\">count 2</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"270\" text-anchor=\"middle\">sisip 50, 30, 70, 20, 40, 60, 80, 30, 45: 30 kedua hanya menaikkan count</text></svg>",
-     "caption": "In-order BST ini menghasilkan kunci terurut: 20, 30, 40, 45, 50, 60, 70, 80"
+     "caption": "Inorder BST ini menghasilkan key terurut: 20, 30, 40, 45, 50, 60, 70, 80"
     },
     {
      "t": "box",
      "jenis": "intuisi",
-     "x": "Traversal **in-order** pada BST selalu menghasilkan kunci terurut menaik, karena kiri (lebih kecil) diproses sebelum akar dan kanan (lebih besar) sesudahnya. Pencarian hanya menelusuri satu jalur, jadi biayanya sebanding kedalaman: $O(\\log n)$ bila seimbang, $O(n)$ bila condong."
-    },
-    {
-     "t": "h",
-     "x": "Menghapus simpul"
-    },
+     "x": "Simpul baru selalu menjadi daun, dan invarian tetap terjaga: simpul itu ditaruh tepat di posisi kosong yang akan dikunjungi bSearch untuk key yang sama, sehingga semua leluhurnya sudah membandingkan dan mengarahkannya ke sisi yang benar. Traversal **inorder** pada BST selalu menghasilkan key terurut menaik."
+    }
+   ]
+  },
+  {
+   "judul": "Menghapus simpul berdua anak memakai simpul terkanan subpohon kiri",
+   "blok": [
     {
      "t": "tabel",
      "kepala": [
@@ -311,21 +519,101 @@
       ],
       [
        "Dua anak (isBiner)",
-       "salin simpul terkanan subpohon kiri ke q, lalu hapus simpul terkanan itu (delNode)"
+       "salin simpul terkanan subpohon kiri ke q, lalu lepas simpul terkanan itu (delNode)"
       ]
      ],
-     "caption": "Empat kasus penghapusan; simpul q lalu didealokasi"
+     "caption": "Empat kasus penghapusan; simpul yang ditunjuk q lalu didealokasi"
     },
     {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 292\"><title>Menghapus simpul berdua anak: salin simpul terkanan subpohon kiri, lalu hapus simpul itu</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"170\" y1=\"58\" x2=\"90\" y2=\"86\"/><line class=\"garis\" x1=\"170\" y1=\"58\" x2=\"250\" y2=\"86\"/><line class=\"garis\" x1=\"90\" y1=\"122\" x2=\"50\" y2=\"150\"/><line class=\"garis\" x1=\"90\" y1=\"122\" x2=\"130\" y2=\"150\"/><line class=\"garis\" x1=\"250\" y1=\"122\" x2=\"210\" y2=\"150\"/><line class=\"garis\" x1=\"250\" y1=\"122\" x2=\"290\" y2=\"150\"/><line class=\"garis\" x1=\"130\" y1=\"186\" x2=\"110\" y2=\"214\"/><circle class=\"isi-kuning\" cx=\"170\" cy=\"40\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"170\" y=\"45\" text-anchor=\"middle\">20</text><circle class=\"kotak\" cx=\"90\" cy=\"104\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"90\" y=\"109\" text-anchor=\"middle\">10</text><circle class=\"kotak\" cx=\"250\" cy=\"104\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"250\" y=\"109\" text-anchor=\"middle\">30</text><circle class=\"kotak\" cx=\"50\" cy=\"168\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"50\" y=\"173\" text-anchor=\"middle\">5</text><circle class=\"isi-kuning\" cx=\"130\" cy=\"168\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"130\" y=\"173\" text-anchor=\"middle\">15</text><circle class=\"kotak\" cx=\"210\" cy=\"168\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"210\" y=\"173\" text-anchor=\"middle\">25</text><circle class=\"kotak\" cx=\"290\" cy=\"168\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"290\" y=\"173\" text-anchor=\"middle\">40</text><circle class=\"kotak\" cx=\"110\" cy=\"232\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"237\" text-anchor=\"middle\">12</text><text class=\"teks-redup teks-kecil\" x=\"170\" y=\"276\" text-anchor=\"middle\">hapus 20 (punya dua anak)</text><line class=\"garis-kuning\" x1=\"330\" y1=\"140\" x2=\"390\" y2=\"140\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"550\" y1=\"58\" x2=\"470\" y2=\"86\"/><line class=\"garis\" x1=\"550\" y1=\"58\" x2=\"630\" y2=\"86\"/><line class=\"garis\" x1=\"470\" y1=\"122\" x2=\"430\" y2=\"150\"/><line class=\"garis\" x1=\"470\" y1=\"122\" x2=\"510\" y2=\"150\"/><line class=\"garis\" x1=\"630\" y1=\"122\" x2=\"590\" y2=\"150\"/><line class=\"garis\" x1=\"630\" y1=\"122\" x2=\"670\" y2=\"150\"/><circle class=\"isi-kuning\" cx=\"550\" cy=\"40\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"550\" y=\"45\" text-anchor=\"middle\">15</text><circle class=\"kotak\" cx=\"470\" cy=\"104\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"470\" y=\"109\" text-anchor=\"middle\">10</text><circle class=\"kotak\" cx=\"630\" cy=\"104\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"630\" y=\"109\" text-anchor=\"middle\">30</text><circle class=\"kotak\" cx=\"430\" cy=\"168\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"430\" y=\"173\" text-anchor=\"middle\">5</text><circle class=\"kotak\" cx=\"510\" cy=\"168\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"510\" y=\"173\" text-anchor=\"middle\">12</text><circle class=\"kotak\" cx=\"590\" cy=\"168\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"590\" y=\"173\" text-anchor=\"middle\">25</text><circle class=\"kotak\" cx=\"670\" cy=\"168\" r=\"18\"/><text class=\"teks tebal teks-kecil\" x=\"670\" y=\"173\" text-anchor=\"middle\">40</text><text class=\"teks-redup teks-kecil\" x=\"550\" y=\"276\" text-anchor=\"middle\">15 = simpul terkanan subpohon kiri; 12 naik</text></svg>",
-     "caption": "15 adalah kunci terbesar yang masih lebih kecil dari 20, jadi BST tetap terurut"
+     "caption": "15 adalah key terbesar yang masih lebih kecil dari 20, jadi BST tetap terurut"
     },
     {
      "t": "kode",
      "bahasa": "notasi algoritmik",
-     "x": "procedure delBTree(input/output p: BinTree, input x: ElType)\n{ hapus simpul dengan key = x.key; x.key pasti ada di p }\nKAMUS LOKAL\n  q: Address\n  procedure delNode(input/output p: BinTree)\nALGORITMA\n  depend on x, p↑.info.key\n    x.key < p↑.info.key : delBTree(p↑.left, x)\n    x.key > p↑.info.key : delBTree(p↑.right, x)\n    x.key = p↑.info.key :\n      q ← p\n      depend on q\n        isOneElmt(q)  : p ← NIL\n        isUnerLeft(q) : p ← q↑.left\n        isUnerRight(q): p ← q↑.right\n        isBiner(q)    : delNode(q↑.left)\n      deallocTreeNode(q)\n\nprocedure delNode(input/output p: BinTree)\n{ I.S. p tidak kosong; memakai q milik delBTree }\nALGORITMA\n  depend on p\n    p↑.right ≠ NIL: delNode(p↑.right)\n    p↑.right = NIL:                       { p simpul terkanan }\n      q↑.info.key ← p↑.info.key           { salin ke simpul yang dihapus }\n      q↑.info.count ← p↑.info.count\n      q ← p                               { yang didealokasi: simpul terkanan }\n      p ← p↑.left                         { anak kiri naik, jika ada }",
+     "x": "procedure delBTree(input/output p: BinTree, input x: ElType)\n{ hapus simpul dengan key x.key; asumsi: x.key pasti ada di p }\nKAMUS LOKAL\n  q: Address\nALGORITMA\n  depend on x, p↑.info.key\n    x.key < p↑.info.key: delBTree(p↑.left, x)\n    x.key > p↑.info.key: delBTree(p↑.right, x)\n    x.key = p↑.info.key:\n      q ← p                          { hapus simpul ini }\n      depend on q\n        isOneElmt(q)  : p ← NIL\n        isUnerLeft(q) : p ← q↑.left\n        isUnerRight(q): p ← q↑.right\n        isBiner(q)    : delNode(q↑.left, q)\n      deallocTreeNode(q)\n\nprocedure delNode(input/output p: BinTree, input/output q: Address)\n{ I.S. p tidak kosong; q↑ simpul yang akan diganti nilainya\n  F.S. nilai simpul terkanan p disalin ke q↑; simpul terkanan itu\n       dilepas dari p dan kini ditunjuk q }\nALGORITMA\n  depend on p\n    p↑.right ≠ NIL: delNode(p↑.right, q)\n    p↑.right = NIL:                     { p simpul terkanan }\n      q↑.info.key ← p↑.info.key         { salin info p ke q }\n      q↑.info.count ← p↑.info.count\n      q ← p                             { q: yang akan dihapus }\n      p ← p↑.left                       { anak kiri naik, jika ada }",
      "caption": "Pada kasus dua anak, yang benar-benar didealokasi adalah simpul terkanan, bukan simpul asal"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "q dikirim sebagai parameter input/output ke delNode. Setelah delNode kembali, q sudah menunjuk simpul terkanan yang dilepas, sehingga deallocTreeNode(q) di delBTree mendealokasi simpul yang benar. Kalau q hanya input, delBTree akan mendealokasi simpul asal yang masih terpasang di pohon."
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Kenapa pengganti diambil dari simpul terkanan subpohon kiri? Simpul itu adalah key terbesar yang masih lebih kecil dari key yang dihapus. Setelah dipindah ke atas, semua sisa subpohon kiri tetap lebih kecil darinya dan seluruh subpohon kanan tetap lebih besar. Simpul terkiri subpohon kanan juga bisa dipakai dengan alasan yang sama."
+    }
+   ]
+  },
+  {
+   "judul": "Biaya operasi BST ditentukan tinggi pohon",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 356\"><title>Dua BST berisi kunci yang sama; bentuknya bergantung pada urutan penyisipan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"170\" y1=\"57\" x2=\"100\" y2=\"87\"/><line class=\"garis\" x1=\"170\" y1=\"57\" x2=\"240\" y2=\"87\"/><line class=\"garis\" x1=\"100\" y1=\"121\" x2=\"65\" y2=\"151\"/><line class=\"garis\" x1=\"100\" y1=\"121\" x2=\"135\" y2=\"151\"/><line class=\"garis\" x1=\"240\" y1=\"121\" x2=\"205\" y2=\"151\"/><line class=\"garis\" x1=\"240\" y1=\"121\" x2=\"275\" y2=\"151\"/><circle class=\"kotak\" cx=\"170\" cy=\"40\" r=\"17\"/><text class=\"teks tebal teks-kecil\" x=\"170\" y=\"45\" text-anchor=\"middle\">40</text><circle class=\"kotak\" cx=\"100\" cy=\"104\" r=\"17\"/><text class=\"teks tebal teks-kecil\" x=\"100\" y=\"109\" text-anchor=\"middle\">20</text><circle class=\"kotak\" cx=\"240\" cy=\"104\" r=\"17\"/><text class=\"teks tebal teks-kecil\" x=\"240\" y=\"109\" text-anchor=\"middle\">60</text><circle class=\"kotak\" cx=\"65\" cy=\"168\" r=\"17\"/><text class=\"teks tebal teks-kecil\" x=\"65\" y=\"173\" text-anchor=\"middle\">10</text><circle class=\"kotak\" cx=\"135\" cy=\"168\" r=\"17\"/><text class=\"teks tebal teks-kecil\" x=\"135\" y=\"173\" text-anchor=\"middle\">30</text><circle class=\"kotak\" cx=\"205\" cy=\"168\" r=\"17\"/><text class=\"teks tebal teks-kecil\" x=\"205\" y=\"173\" text-anchor=\"middle\">50</text><circle class=\"isi-kuning\" cx=\"275\" cy=\"168\" r=\"17\"/><text class=\"teks tebal teks-kecil\" x=\"275\" y=\"173\" text-anchor=\"middle\">70</text><text class=\"teks-redup teks-kecil\" x=\"170\" y=\"214\" text-anchor=\"middle\">(A) tinggi 3: cari 70 butuh 3 perbandingan</text><line class=\"garis\" x1=\"430\" y1=\"42\" x2=\"466\" y2=\"60\"/><line class=\"garis\" x1=\"466\" y1=\"88\" x2=\"502\" y2=\"106\"/><line class=\"garis\" x1=\"502\" y1=\"134\" x2=\"538\" y2=\"152\"/><line class=\"garis\" x1=\"538\" y1=\"180\" x2=\"574\" y2=\"198\"/><line class=\"garis\" x1=\"574\" y1=\"226\" x2=\"610\" y2=\"244\"/><line class=\"garis\" x1=\"610\" y1=\"272\" x2=\"646\" y2=\"290\"/><circle class=\"kotak\" cx=\"430\" cy=\"28\" r=\"14\"/><text class=\"teks tebal teks-kecil\" x=\"430\" y=\"33\" text-anchor=\"middle\">10</text><circle class=\"kotak\" cx=\"466\" cy=\"74\" r=\"14\"/><text class=\"teks tebal teks-kecil\" x=\"466\" y=\"79\" text-anchor=\"middle\">20</text><circle class=\"kotak\" cx=\"502\" cy=\"120\" r=\"14\"/><text class=\"teks tebal teks-kecil\" x=\"502\" y=\"125\" text-anchor=\"middle\">30</text><circle class=\"kotak\" cx=\"538\" cy=\"166\" r=\"14\"/><text class=\"teks tebal teks-kecil\" x=\"538\" y=\"171\" text-anchor=\"middle\">40</text><circle class=\"kotak\" cx=\"574\" cy=\"212\" r=\"14\"/><text class=\"teks tebal teks-kecil\" x=\"574\" y=\"217\" text-anchor=\"middle\">50</text><circle class=\"kotak\" cx=\"610\" cy=\"258\" r=\"14\"/><text class=\"teks tebal teks-kecil\" x=\"610\" y=\"263\" text-anchor=\"middle\">60</text><circle class=\"isi-kuning\" cx=\"646\" cy=\"304\" r=\"14\"/><text class=\"teks tebal teks-kecil\" x=\"646\" y=\"309\" text-anchor=\"middle\">70</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"340\" text-anchor=\"middle\">(B) tinggi 7: disisip menaik 10, 20, …, 70</text></svg>",
+     "caption": "Kedua pohon berisi key 10–70. (B) terbentuk bila key disisipkan dalam urutan menaik"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "n",
+      "Tinggi minimum ⌈log₂(n+1)⌉",
+      "Tinggi maksimum n"
+     ],
+     "baris": [
+      [
+       "7",
+       "3",
+       "7"
+      ],
+      [
+       "1.000",
+       "10",
+       "1.000"
+      ],
+      [
+       "1.000.000",
+       "20",
+       "1.000.000"
+      ]
+     ],
+     "caption": "Tinggi pohon biner n simpul berada di antara ⌈log₂(n+1)⌉ dan n"
+    },
+    {
+     "t": "inti",
+     "x": "bSearch, insSearchTree, dan delBTree masing-masing hanya menelusuri satu jalur dari akar, jadi biayanya $O(h)$ dengan $h$ tinggi pohon. Bila urutan penyisipan acak, $h$ rata-rata sebanding dengan $\\log n$. Bila data disisipkan sudah terurut, $h = n$ dan BST tidak lebih cepat dari list."
+    }
+   ]
+  },
+  {
+   "judul": "Pohon seimbang dibangun dengan membagi n simpul sama rata ke kiri dan kanan",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Pohon seimbang",
+     "x": "Ada dua macam pohon seimbang (balanced tree): **seimbang tingginya** (selisih tinggi subpohon kiri dan kanan paling banyak 1) dan **seimbang banyaknya simpul** (selisih banyak simpul subpohon kiri dan kanan paling banyak 1). Pada keduanya, subpohon kiri dan kanan juga harus seimbang, dan tinggi pohon sebanding dengan log n. Pohon seimbang jenis lain (AVL, red-black tree, B-tree) dipakai untuk indeks pada file system dan sistem basis data. Yang dibahas di sini jenis seimbang banyaknya simpul."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function buildBalancedTree(n: integer) → BinTree\n{ Basis: n = 0 → pohon kosong\n  Rekurens: n > 0 → partisi banyak node anak kiri dan kanan, proses yang sama }\nKAMUS LOKAL\n  p: Address\n  x: ElType\n  nL, nR: integer\nALGORITMA\n  if (n = 0) then\n    → NIL                          { Basis-0 }\n  else                             { Rekurens }\n    input(x)                       { isi akar }\n    p ← newTreeNode(x)\n    nL ← n div 2\n    nR ← n - nL - 1\n    p↑.left ← buildBalancedTree(nL)\n    p↑.right ← buildBalancedTree(nR)\n    → p",
+     "caption": "Setiap pemanggilan mengambil satu nilai untuk akar, lalu membagi n − 1 sisanya"
+    },
+    {
+     "t": "contoh",
+     "judul": "Pembagian simpul untuk n = 6",
+     "soal": "Berapa nL dan nR di setiap tingkat bila buildBalancedTree(6) dipanggil? Apakah hasilnya BST?",
+     "langkah": [
+      "Akar: nL = 6 div 2 = 3, nR = 6 − 3 − 1 = 2.",
+      "Subpohon kiri (3): nL = 1, nR = 1. Subpohon kanan (2): nL = 1, nR = 0.",
+      "Semua subpohon 1 simpul: nL = 0, nR = 0, basis.",
+      "Banyak simpul kiri 3 dan kanan 2, selisih 1, dan setiap subpohon juga seimbang.",
+      "Nilai diisi dalam urutan input (preorder), tidak dibandingkan. Jadi hasilnya BST hanya kebetulan, misalnya kalau inputnya sudah disusun khusus."
+     ],
+     "jawaban": "6 → (3, 2), 3 → (1, 1), 2 → (1, 0); umumnya bukan BST"
     }
    ]
   },
@@ -334,23 +622,23 @@
    "blok": [
     {
      "t": "p",
-     "x": "Bentuk linier prefix bisa ditulis di pita karakter: setiap pohon adalah `(` akar subpohon-kiri subpohon-kanan `)`, dan pohon kosong ditulis `()`. Contoh: `(A()())` adalah satu simpul; `(A(B()())(C()()))` akar A dengan anak B dan C; `(A(B()())())` A hanya punya anak kiri B."
+     "x": "Pohon bisa ditulis linier di pita karakter: setiap pohon adalah `(` akar subpohon-kiri subpohon-kanan `)`, dan pohon kosong ditulis `()`. Contoh: `(A()())` adalah satu simpul; `(A(B()())(C()()))` akar A dengan anak B dan C; `(A(B()())())` A hanya punya anak kiri B."
     },
     {
      "t": "banding",
      "kiri": {
       "judul": "Ide 1: iteratif",
       "poin": [
-       "Karakter dibaca berurutan dan simpul selalu disisipkan sebagai daun",
-       "Butuh pointer ke ayah: Node < parent, left, info, right >",
-       "Abjad: buat simpul. '(': subpohon baru, kiri bila karakter sebelumnya abjad, kanan bila sebelumnya ')'. ')': naik ke ayah",
-       "Butuh karakter sebelumnya, jadi memakai mesin couple (c1 dan cc)"
+       "Pita dibaca berurutan, jadi pembentukan selalu dimulai dari akar dan simpul baru selalu disisipkan sebagai daun",
+       "Butuh pointer ke ayah: TreeNode < parent, left, info, right >",
+       "Abjad: buat simpul sebagai anak kiri atau kanan. '(': subpohon baru, kiri bila karakter sebelumnya abjad, kanan bila sebelumnya ')'. ')': pohon selesai, kembali ke ayah",
+       "Butuh karakter sebelumnya, jadi memakai mesin couple (c1 dan cc), bukan mesin karakter biasa"
       ]
      },
      "kanan": {
       "judul": "Ide 2: rekursif",
       "poin": [
-       "Struktur pohon biasa, tanpa pointer ayah",
+       "Struktur pohon biner biasa, tanpa pointer ayah",
        "Cukup mesin karakter",
        "Struktur programnya mengikuti definisi rekursif pita: basis '()' → NIL, rekurens akar lalu dua subpohon"
       ]
@@ -359,12 +647,18 @@
     {
      "t": "kode",
      "bahasa": "c",
-     "x": "#define LEFT(p)  (p)->left\n#define RIGHT(p) (p)->right\ntypedef Address Tree;     /* dari tree.h di slide */\n\nvoid BuildTree(Tree *t) {\n/* I.S. cc berisi '('; F.S. t terdefinisi */\n    adv();\n    if (cc == ')') {            /* Basis: pohon kosong */\n        *t = NIL;\n    } else {                    /* Rekurens */\n        *t = newTreeNode(cc);\n        adv();\n        BuildTree(&LEFT(*t));\n        BuildTree(&RIGHT(*t));\n    }\n    adv();                      /* lewati ')' penutup */\n}\n\nint main() {\n    Tree t;\n    start();\n    BuildTree(&t);\n    displayTree(t);\n    return 0;\n}",
-     "caption": "Versi rekursif dengan mesin karakter; slide menulis `t = newTreeNode(cc)`, yang benar `*t = …` karena t adalah alamat"
+     "x": "void makeTree(BinTree *t) {\n  Address currParent = NIL, ptr;\n  boolean insLeft = true;\n  startCouple();\n  while (!eop) {\n    switch (cc) {\n      case '(': insLeft = (c1 != ')');     /* siap sisip kiri */\n                break;\n      case ')': if (c1 != '(') currParent = currParent->parent;\n                break;\n      default:                             /* cc abjad */\n        ptr = newTreeNode(cc);\n        if (currParent == NIL) *t = ptr;\n        else if (insLeft) currParent->left = ptr;\n        else currParent->right = ptr;\n        ptr->parent = currParent;\n        currParent = ptr;\n        break;\n    }\n    advCouple();\n  }\n}",
+     "caption": "Ide 1: makeTree iteratif dengan mesin couple; ')' setelah '(' adalah pohon kosong, jadi tidak naik ke ayah"
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "void buildTree(BinTree *t) {\n/* I.S. cc berisi '('; F.S. t terdefinisi, cc sesudah ')' penutup */\n  adv();\n  if (cc == ')') {            /* Basis: pohon kosong */\n    *t = NIL;\n  } else {                    /* Rekurens */\n    *t = newTreeNode(cc);\n    adv();\n    buildTree(&((*t)->left));\n    buildTree(&((*t)->right));\n  }\n  adv();                      /* lewati ')' penutup */\n}\n\nint main() {\n  BinTree t;\n  start();\n  buildTree(&t);\n  printTree(t);\n  return 0;\n}",
+     "caption": "Ide 2: buildTree rekursif dengan mesin karakter"
     },
     {
      "t": "contoh",
-     "judul": "Menelusuri BuildTree pada (A(B()())())",
+     "judul": "Menelusuri buildTree pada (A(B()())())",
      "soal": "Tuliskan urutan pemanggilan dan pohon yang terbentuk.",
      "langkah": [
       "Panggilan 1 (cc = '('): adv ke 'A', bukan ')', buat simpul A, adv ke '('.",
@@ -377,7 +671,7 @@
     {
      "t": "kode",
      "bahasa": "c",
-     "x": "void BuildTreeFromString(Tree *t, char *st, int *idx) {\n/* I.S. st[*idx] == '(' */\n    (*idx)++;\n    if (st[*idx] == ')') {\n        *t = NIL;\n    } else {\n        *t = newTreeNode(st[*idx]);\n        (*idx)++;\n        BuildTreeFromString(&LEFT(*t), st, idx);\n        BuildTreeFromString(&RIGHT(*t), st, idx);\n    }\n    (*idx)++;\n}\n/* pemakaian: char *s = \"(A()())\"; int idx = 0; BuildTreeFromString(&t, s, &idx); */",
+     "x": "void buildTreeFromString(BinTree *t, char *st, int *idx) {\n/* I.S. st[*idx] == '('; F.S. t terdefinisi, *idx sesudah ')' penutup */\n  (*idx)++;\n  if (st[*idx] == ')') {\n    *t = NIL;\n  } else {\n    *t = newTreeNode(st[*idx]);\n    (*idx)++;\n    buildTreeFromString(&((*t)->left), st, idx);\n    buildTreeFromString(&((*t)->right), st, idx);\n  }\n  (*idx)++;\n}\n/* pemakaian: char *s = \"(A()())\"; int idx = 0; buildTreeFromString(&t, s, &idx); */",
      "caption": "Versi string: idx dikirim sebagai pointer agar posisi baca terbawa antarpemanggilan"
     }
    ]
@@ -385,11 +679,13 @@
  ],
  "ringkasan": [
   "Pohon: akar + subpohon disjoint; pohon biner boleh kosong dan membedakan kiri/kanan",
-  "Istilah: ayah, anak, saudara, jalan, tingkat, kedalaman, derajat, lebar, daun",
+  "Kedalaman simpul dihitung dalam cabang (akar 0); tinggi pohon dalam simpul (pohon kosong 0)",
   "Basis-0 (isTreeEmpty) atau basis-1 (isOneElmt + isUnerLeft/isUnerRight/isBiner); rekurens ke p↑.left dan p↑.right",
-  "Traversal pre-order akar–kiri–kanan, in-order kiri–akar–kanan, post-order kiri–kanan–akar",
-  "BST: kiri < akar ≤ kanan, kunci unik dengan count; in-order terurut; hapus simpul berdua anak dengan simpul terkanan subpohon kiri",
-  "Pohon seimbang: nL = n div 2, nR = n − nL − 1; pohon dari pita (A()()) dibangun rekursif dengan mesin karakter"
+  "Traversal preorder akar–kiri–kanan, inorder kiri–akar–kanan, postorder kiri–kanan–akar",
+  "Prosedur yang mengubah pohon memakai input/output (BinTree * di C); setiap newTreeNode berpasangan satu deallocTreeNode; deleteTree postorder",
+  "BST: semua key kiri < akar < semua key kanan, key unik dengan count; merealisasikan Set; biaya cari/sisip/hapus O(h)",
+  "Hapus simpul berdua anak: salin simpul terkanan subpohon kiri ke q, lalu dealokasi simpul terkanan itu",
+  "Pohon seimbang: nL = n div 2, nR = n − nL − 1; pohon dari pita (A()()) dibangun iteratif (mesin couple) atau rekursif"
  ],
  "flashcard": [
   {
@@ -404,58 +700,78 @@
   },
   {
    "jenis": "istilah",
-   "depan": "Kedalaman pohon",
-   "belakang": "Tingkat terpanjang (akar bertingkat 1)."
+   "depan": "Kedalaman simpul",
+   "belakang": "Banyak cabang dari akar ke simpul itu; akar berkedalaman 0."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Tinggi pohon",
+   "belakang": "Banyak simpul pada jalan terpanjang dari akar ke daun; pohon kosong bertinggi 0."
   },
   {
    "jenis": "istilah",
    "depan": "Lebar pohon",
-   "belakang": "Banyak simpul maksimum pada satu tingkat."
+   "belakang": "Banyak simpul maksimum pada kedalaman yang sama."
   },
   {
    "jenis": "konsep",
    "depan": "isUnerLeft, isUnerRight, isBiner",
-   "belakang": "Hanya punya subpohon kiri; hanya kanan; punya keduanya."
+   "belakang": "Hanya punya subpohon kiri; hanya kanan; punya keduanya. Prekondisi: p tidak kosong."
   },
   {
    "jenis": "konsep",
-   "depan": "Urutan pre-order, in-order, post-order",
+   "depan": "Urutan preorder, inorder, postorder",
    "belakang": "Akar–kiri–kanan; kiri–akar–kanan; kiri–kanan–akar."
   },
   {
    "jenis": "rumus",
-   "depan": "depth(p)",
-   "belakang": "0 bila kosong; 1 + max(depth(p↑.left), depth(p↑.right))"
+   "depan": "height(p)",
+   "belakang": "0 bila kosong; 1 + max(height(p↑.left), height(p↑.right))"
   },
   {
    "jenis": "konsep",
    "depan": "Kenapa nbLeaf1 berbasis-1?",
-   "belakang": "Daun hanya bisa dikenali sebagai simpul satu elemen; basis-0 memberi 0 untuk daun."
+   "belakang": "Daun hanya bisa dikenali sebagai simpul satu elemen; rumus basis-0 memberi 0 untuk daun."
   },
   {
    "jenis": "konsep",
-   "depan": "Pembagian simpul buildBalancedTree(n)",
-   "belakang": "nL = n div 2, nR = n − nL − 1 (satu untuk akar)."
+   "depan": "Kenapa deleteTree harus postorder?",
+   "belakang": "Akar baru boleh didealokasi setelah kedua subpohonnya; kalau lebih dulu, p↑.left dan p↑.right dibaca dari memori yang sudah dikembalikan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Bahaya newTree(x, s, s)",
+   "belakang": "Subpohon s dipakai dua kali: hasilnya bukan pohon, dan deleteTree mendealokasi s dua kali."
   },
   {
    "jenis": "istilah",
    "depan": "BST",
-   "belakang": "Pohon biner dengan semua kunci kiri < akar dan semua kunci kanan ≥ akar, dan subpohonnya BST."
+   "belakang": "Pohon biner dengan semua key subpohon kiri < akar < semua key subpohon kanan, dan subpohonnya juga BST."
   },
   {
    "jenis": "konsep",
-   "depan": "Insert kunci yang sudah ada di BST (kunci unik)",
+   "depan": "Insert key yang sudah ada di BST (key unik)",
    "belakang": "Tidak membuat simpul baru; count simpul itu dinaikkan."
   },
   {
    "jenis": "konsep",
    "depan": "Hapus simpul BST berdua anak",
-   "belakang": "Salin simpul terkanan subpohon kiri ke simpul itu, lalu hapus simpul terkanan (anak kirinya naik)."
+   "belakang": "delNode(q↑.left, q): salin simpul terkanan subpohon kiri ke q, q menunjuk simpul terkanan itu, anak kirinya naik, lalu q didealokasi."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Tinggi minimum dan maksimum pohon biner n simpul",
+   "belakang": "⌈log₂(n+1)⌉ dan n"
   },
   {
    "jenis": "konsep",
-   "depan": "Traversal yang memberi kunci BST terurut",
-   "belakang": "In-order."
+   "depan": "Biaya bSearch, insSearchTree, delBTree",
+   "belakang": "O(h), h tinggi pohon: O(log n) bila seimbang, O(n) bila condong."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Pembagian simpul buildBalancedTree(n)",
+   "belakang": "nL = n div 2, nR = n − nL − 1 (satu untuk akar)."
   },
   {
    "jenis": "konsep",
@@ -481,14 +797,14 @@
     },
     {
      "t": "p",
-     "x": "Untuk BST hasil sisip 50, 30, 70, 20, 40, 60, 80, 30, 45, tuliskan urutan pre-order dan post-order kuncinya."
+     "x": "Untuk BST hasil sisip 50, 30, 70, 20, 40, 60, 80, 30, 45, tuliskan urutan preorder dan postorder key-nya."
     }
    ],
    "jawaban": "Pre-order 50 30 20 40 45 70 60 80; post-order 20 45 40 30 60 80 70 50",
    "pembahasan": [
     {
      "t": "p",
-     "x": "Pre-order mencetak akar sebelum subpohonnya: 50, lalu seluruh subpohon 30 (30, 20, 40, 45), lalu subpohon 70 (70, 60, 80). Post-order mencetak akar paling akhir: subpohon 30 menjadi 20, 45, 40, 30; subpohon 70 menjadi 60, 80, 70; terakhir 50. Sisipan 30 kedua tidak menambah simpul."
+     "x": "Preorder mencetak akar sebelum subpohonnya: 50, lalu seluruh subpohon 30 (30, 20, 40, 45), lalu subpohon 70 (70, 60, 80). Postorder mencetak akar paling akhir: subpohon 30 menjadi 20, 45, 40, 30; subpohon 70 menjadi 60, 80, 70; terakhir 50. Sisipan 30 kedua tidak menambah simpul."
     }
    ],
    "cek": [
@@ -529,10 +845,10 @@
     },
     {
      "t": "p",
-     "x": "Tulis fungsi countRange(p: BinTree, a, b: integer) → integer yang menjumlahkan count semua kunci k dengan a ≤ k ≤ b pada BST p. Manfaatkan sifat BST agar tidak menelusuri subpohon yang pasti di luar rentang. Berapa hasilnya untuk BST soal 1 dengan a = 30, b = 60?"
+     "x": "Tulis fungsi countRange(p: BinTree, a, b: integer) → integer yang menjumlahkan count semua key k dengan a ≤ k ≤ b pada BST p. Manfaatkan sifat BST agar tidak menelusuri subpohon yang pasti di luar rentang. Berapa hasilnya untuk BST hasil sisip 50, 30, 70, 20, 40, 60, 80, 30, 45 (insSearchTree) dengan a = 30, b = 60?"
     }
    ],
-   "petunjuk": "Subpohon kiri hanya perlu ditelusuri bila kunci akar > a; subpohon kanan bila kunci akar < b.",
+   "petunjuk": "Subpohon kiri hanya perlu ditelusuri bila key akar > a; subpohon kanan bila key akar < b.",
    "jawaban": "6",
    "pembahasan": [
     {
@@ -542,7 +858,7 @@
     },
     {
      "t": "p",
-     "x": "Kunci dalam rentang: 30 (count 2), 40, 45, 50, 60, total 6. Subpohon kiri 20 dan subpohon kanan 80 tidak perlu dijumlahkan karena di luar rentang."
+     "x": "Key dalam rentang: 30 (count 2), 40, 45, 50, 60, total 6. Subpohon kiri 20 dan subpohon kanan 80 tidak perlu dijumlahkan karena di luar rentang."
     }
    ]
   },
@@ -570,19 +886,19 @@
     {
      "t": "kode",
      "bahasa": "notasi algoritmik",
-     "x": "procedure delBTree(input/output p: BinTree, input x: ElType)\n{ hapus simpul dengan key = x.key; x.key pasti ada di p }\nKAMUS LOKAL\n  q: Address\n  procedure delNode(input/output p: BinTree)\nALGORITMA\n  depend on x, p↑.info.key\n    x.key < p↑.info.key : delBTree(p↑.left, x)\n    x.key > p↑.info.key : delBTree(p↑.right, x)\n    x.key = p↑.info.key :\n      q ← p\n      depend on q\n        isOneElmt(q)  : p ← NIL\n        isUnerLeft(q) : p ← q↑.left\n        isUnerRight(q): p ← q↑.right\n        isBiner(q)    : delNode(q↑.left)\n      deallocTreeNode(q)\n\nprocedure delNode(input/output p: BinTree)\n{ I.S. p tidak kosong; memakai q milik delBTree }\nALGORITMA\n  depend on p\n    p↑.right ≠ NIL: delNode(p↑.right)\n    p↑.right = NIL:                       { p simpul terkanan }\n      q↑.info.key ← p↑.info.key           { salin ke simpul yang dihapus }\n      q↑.info.count ← p↑.info.count\n      q ← p                               { yang didealokasi: simpul terkanan }\n      p ← p↑.left                         { anak kiri naik, jika ada }",
+     "x": "procedure delBTree(input/output p: BinTree, input x: ElType)\n{ hapus simpul dengan key x.key; asumsi: x.key pasti ada di p }\nKAMUS LOKAL\n  q: Address\nALGORITMA\n  depend on x, p↑.info.key\n    x.key < p↑.info.key: delBTree(p↑.left, x)\n    x.key > p↑.info.key: delBTree(p↑.right, x)\n    x.key = p↑.info.key:\n      q ← p\n      depend on q\n        isOneElmt(q)  : p ← NIL\n        isUnerLeft(q) : p ← q↑.left\n        isUnerRight(q): p ← q↑.right\n        isBiner(q)    : delNode(q↑.left, q)\n      deallocTreeNode(q)\n\nprocedure delNode(input/output p: BinTree, input/output q: Address)\n{ I.S. p tidak kosong; q↑ simpul yang akan diganti nilainya\n  F.S. nilai simpul terkanan p disalin ke q↑; simpul terkanan itu\n       dilepas dari p dan kini ditunjuk q }\nALGORITMA\n  depend on p\n    p↑.right ≠ NIL: delNode(p↑.right, q)\n    p↑.right = NIL:\n      q↑.info.key ← p↑.info.key\n      q↑.info.count ← p↑.info.count\n      q ← p\n      p ← p↑.left",
      "caption": "Prosedur penghapusan yang dipakai"
     },
     {
      "t": "p",
-     "x": "Dari BST soal 1, hapus kunci 50 dengan aturan delBTree. Apa akar barunya dan bagaimana pre-order hasilnya?"
+     "x": "BST dibentuk dengan insSearchTree untuk key 50, 30, 70, 20, 40, 60, 80, 30, 45 (count awal 1). Hapus key 50 dengan aturan delBTree. Apa akar barunya dan bagaimana preorder hasilnya?"
     }
    ],
    "jawaban": "Akar baru 45; pre-order 45 30 20 40 70 60 80",
    "pembahasan": [
     {
      "t": "p",
-     "x": "50 punya dua anak. Simpul terkanan subpohon kirinya: 30 → 40 → 45. Nilai 45 disalin ke akar, lalu simpul 45 lama dihapus (anak kirinya kosong, jadi right milik 40 menjadi NIL). In-order tetap terurut: 20, 30, 40, 45, 60, 70, 80."
+     "x": "50 punya dua anak, jadi delNode(q↑.left, q) dipanggil. Simpul terkanan subpohon kirinya: 30 → 40 → 45. Nilai 45 disalin ke akar, q berpindah ke simpul 45 lama, simpul itu dilepas (anak kirinya kosong, jadi right milik 40 menjadi NIL), lalu didealokasi. Inorder tetap terurut: 20, 30, 40, 45, 60, 70, 80."
     }
    ],
    "cek": [
@@ -628,6 +944,69 @@
     {
      "t": "p",
      "x": "Polanya sama dengan isEqual pada list di bab 13, hanya rekurensnya ke dua arah."
+    }
+   ]
+  },
+  {
+   "id": "b15-5",
+   "level": 1,
+   "tipe": "isian",
+   "soal": "Sebuah BST berisi 1.000 key berbeda. Berapa tinggi minimum dan tinggi maksimumnya, dan berapa perbandingan paling banyak yang dilakukan bSearch pada masing-masing?",
+   "jawaban": "Minimum 10, maksimum 1.000; bSearch paling banyak 10 dan 1.000 perbandingan",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Tinggi minimum ⌈log₂(1000 + 1)⌉ = 10, karena pohon penuh setinggi 9 hanya memuat 511 simpul dan setinggi 10 memuat 1.023. Tinggi maksimum 1.000, yaitu pohon condong yang terbentuk bila key disisipkan terurut. bSearch menelusuri satu jalur, jadi banyak perbandingannya paling banyak sama dengan tinggi."
+    }
+   ],
+   "cek": [
+    {
+     "label": "Tinggi minimum",
+     "nilai": 10
+    },
+    {
+     "label": "Tinggi maksimum",
+     "nilai": 1000
+    }
+   ]
+  },
+  {
+   "id": "b15-6",
+   "level": 2,
+   "tipe": "kode",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type pohon biner dan konstruktor berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type ElType: < key: integer, count: integer >   { count = banyak kemunculan key }\ntype Address: pointer to TreeNode\ntype BinTree: Address                           { pohon kosong: p = NIL }\ntype TreeNode: < info: ElType, left: BinTree, right: BinTree >\n\nfunction isTreeEmpty(p: BinTree) → boolean   { p = NIL }\nfunction isOneElmt(p: BinTree) → boolean     { p tidak kosong, left = NIL, right = NIL }\nfunction isUnerLeft(p: BinTree) → boolean    { hanya punya subpohon kiri }\nfunction isUnerRight(p: BinTree) → boolean   { hanya punya subpohon kanan }\nfunction isBiner(p: BinTree) → boolean       { punya subpohon kiri dan kanan }",
+     "caption": "Type pohon biner dan predikatnya"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function newTree(x: ElType, l: BinTree, r: BinTree) → BinTree\n{ pohon biner baru: akar x (simpul baru hasil newTreeNode),\n  subpohon kiri l, subpohon kanan r; l dan r tidak disalin }",
+     "caption": "Konstruktor yang tersedia"
+    },
+    {
+     "t": "p",
+     "x": "Tulis fungsi copyTree(p: BinTree) → BinTree yang menghasilkan salinan p: bentuk dan nilainya sama, semua simpulnya baru, dan tidak berbagi simpul dengan p."
+    }
+   ],
+   "petunjuk": "Basis-0; rekurens membuat akar baru dengan newTree dari salinan kedua subpohon.",
+   "jawaban": "if isTreeEmpty(p) → NIL else → newTree(p↑.info, copyTree(p↑.left), copyTree(p↑.right))",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function copyTree(p: BinTree) → BinTree\nALGORITMA\n  if isTreeEmpty(p) then         { Basis-0 }\n    → NIL\n  else                           { Rekurens }\n    → newTree(p↑.info, copyTree(p↑.left), copyTree(p↑.right))"
+    },
+    {
+     "t": "p",
+     "x": "Kalau yang ditulis newTree(p↑.info, p↑.left, p↑.right), hanya akarnya yang baru dan kedua subpohon dipakai bersama. Setelah itu deleteTree pada salah satu pohon membuat pohon lainnya menunjuk memori yang sudah dikembalikan."
     }
    ]
   }

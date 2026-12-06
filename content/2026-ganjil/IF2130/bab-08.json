@@ -849,6 +849,27 @@
      "t": "p",
      "x": "Pada worst fit, hole terbesar setelah alokasi pertama masih H3 (220), jadi 100 MB masuk ke H3 lagi. Lalu hole terbesar H1 (120) = H3 (120); pilih yang lebih dulu, H1."
     }
+   ],
+   "cek": [
+    {
+     "label": "First fit (hole untuk 80, 100, 50)",
+     "teks": [
+      "120 300 60"
+     ]
+    },
+    {
+     "label": "Best fit",
+     "teks": [
+      "90 120 60"
+     ]
+    },
+    {
+     "label": "Worst fit",
+     "teks": [
+      "300 300 120",
+      "300 220 120"
+     ]
+    }
    ]
   },
   {
