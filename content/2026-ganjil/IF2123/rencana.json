@@ -1,0 +1,82 @@
+{
+ "ujian": "uas",
+ "judul": "Rencana menuju UAS (3 hari)",
+ "dibuat": "2026-12-06",
+ "strategi": [
+  {
+   "t": "box",
+   "jenis": "penting",
+   "x": "Di UAS 2022 dan 2024, aljabar geometri dan perkalian geometri ([[bab-07]], [[bab-08]]) menyumbang soal terbanyak, rotasi quaternion ([[bab-06]]) hampir selalu menjadi uraian bernilai 15–20, lalu eigen dan diagonalisasi ([[bab-01]], [[bab-02]]). Hari terakhir sebelum ujian karena itu dipakai penuh untuk bab 5–8."
+  },
+  {
+   "t": "list",
+   "items": [
+    "Rencana dimulai sore 15 Desember, sesudah UAS IF2150 selesai.",
+    "Bab 1–3 berurutan karena SVD memakai nilai eigen dan diagonalisasi; bab 4 (LU dan QR) cukup mandiri.",
+    "Bab 5 (bilangan kompleks) dibaca sebelum quaternion dan perkalian geometri, karena keduanya memakai ide rotasi yang sama.",
+    "Soal UAS melarang membulatkan akar dengan kalkulator, jadi latihan rotasi quaternion dikerjakan dengan akar dibiarkan.",
+    "Pagi hari ujian hanya pengulangan: flashcard dan latihan cepat yang dinilai Ragu atau Belum."
+   ]
+  }
+ ],
+ "hari": [
+  {
+   "tanggal": "2026-12-15",
+   "jenis": "belajar",
+   "durasi": "4 jam",
+   "fokus": [
+    "bab-01",
+    "bab-02",
+    "bab-03",
+    "bab-04"
+   ],
+   "tugas": [
+    "Baca bab 1; hitung ulang nilai eigen dan basis ruang eigen contoh 2 × 2 tanpa melihat",
+    "Baca bab 2; susun sendiri P dan D, lalu hitung A³",
+    "Kerjakan latihan cepat bab 1–2",
+    "Baca bab 3; ulangi contoh SVD cara 1 dan bentuk ekspansinya",
+    "Baca bab 4; kerjakan satu LU-Gauss dan satu QR dari contoh tanpa melihat",
+    "Kerjakan latihan cepat bab 3–4"
+   ]
+  },
+  {
+   "tanggal": "2026-12-16",
+   "jenis": "belajar",
+   "durasi": "5,5 jam",
+   "fokus": [
+    "bab-05",
+    "bab-06",
+    "bab-07",
+    "bab-08"
+   ],
+   "tugas": [
+    "Flashcard bab 1–4: hanya yang belum hafal",
+    "Baca bab 5; latih sudut kuadran 2 dan 3 serta rotasi e^(iθ)",
+    "Baca bab 6; kerjakan ulang rotasi 90° dan 120° dengan p′ = qpq⁻¹",
+    "Kerjakan latihan cepat bab 5–6",
+    "Baca bab 7; latih rumus a ∧ b di R³ dan volume",
+    "Baca bab 8; ulangi contoh balikan vektor dan operasi meet",
+    "Kerjakan latihan cepat bab 7–8 tanpa catatan"
+   ]
+  },
+  {
+   "tanggal": "2026-12-17",
+   "jenis": "review",
+   "durasi": "2,5 jam",
+   "fokus": [
+    "bab-06",
+    "bab-07",
+    "bab-08",
+    "bab-01",
+    "bab-02",
+    "bab-03"
+   ],
+   "tugas": [
+    "Flashcard bab 1–8: hanya yang belum hafal",
+    "Ulangi latihan cepat yang dinilai Ragu atau Belum",
+    "Baca tabel ringkasan perkalian geometri di R³ (bab 8) sekali lagi",
+    "Tidak ada materi baru"
+   ]
+  }
+ ]
+}
