@@ -360,7 +360,22 @@
    "id": "b10-1",
    "level": 1,
    "tipe": "isian",
-   "soal": "Pita berisi \"ALGORITMA DUA.\". Program memakai skema pemrosesan dengan MARK untuk menghitung huruf vokal (A, I, U, E, O). Berapa hasilnya?",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui mesin karakter berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "{ State: cc = karakter pada pita saat ini; eop = (cc = MARK); MARK = '.' }\n\nprocedure start\n{ I.S.: sembarang\n  F.S.: cc adalah karakter pertama pada pita\n        Jika cc ≠ MARK maka eop padam (false)\n        Jika cc = MARK maka eop menyala (true) }\n\nprocedure adv\n{ I.S.: cc ≠ MARK\n  F.S.: cc adalah karakter berikutnya dari cc yang lama,\n        cc mungkin = MARK\n        Jika cc = MARK maka eop menyala (true) }",
+     "caption": "Mesin karakter yang tersedia; pita selalu diakhiri MARK"
+    },
+    {
+     "t": "p",
+     "x": "Pita berisi \"ALGORITMA DUA.\". Program memakai skema pemrosesan dengan MARK untuk menghitung huruf vokal (A, I, U, E, O). Berapa hasilnya?"
+    }
+   ],
    "jawaban": "6",
    "pembahasan": [
     {
@@ -373,7 +388,22 @@
    "id": "b10-2",
    "level": 1,
    "tipe": "pg",
-   "soal": "Sesudah start dijalankan pada pita \".\", apa state mesin karakter?",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui mesin karakter berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "{ State: cc = karakter pada pita saat ini; eop = (cc = MARK); MARK = '.' }\n\nprocedure start\n{ I.S.: sembarang\n  F.S.: cc adalah karakter pertama pada pita\n        Jika cc ≠ MARK maka eop padam (false)\n        Jika cc = MARK maka eop menyala (true) }\n\nprocedure adv\n{ I.S.: cc ≠ MARK\n  F.S.: cc adalah karakter berikutnya dari cc yang lama,\n        cc mungkin = MARK\n        Jika cc = MARK maka eop menyala (true) }",
+     "caption": "Mesin karakter yang tersedia; pita selalu diakhiri MARK"
+    },
+    {
+     "t": "p",
+     "x": "Sesudah start dijalankan pada pita \".\", apa state mesin karakter?"
+    }
+   ],
    "pilihan": [
     "cc = '.', eop = true",
     "cc = '.', eop = false",
@@ -392,7 +422,22 @@
    "id": "b10-3",
    "level": 2,
    "tipe": "uraian",
-   "soal": "Program berikut dimaksudkan menghitung karakter selain blank. Apa yang salah menurut kontrak mesin karakter?\n`ctr ← 0; start; while (cc ≠ MARK) do { adv; if (cc ≠ ' ') then ctr ← ctr + 1 }; output(ctr)`",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui mesin karakter berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "{ State: cc = karakter pada pita saat ini; eop = (cc = MARK); MARK = '.' }\n\nprocedure start\n{ I.S.: sembarang\n  F.S.: cc adalah karakter pertama pada pita\n        Jika cc ≠ MARK maka eop padam (false)\n        Jika cc = MARK maka eop menyala (true) }\n\nprocedure adv\n{ I.S.: cc ≠ MARK\n  F.S.: cc adalah karakter berikutnya dari cc yang lama,\n        cc mungkin = MARK\n        Jika cc = MARK maka eop menyala (true) }",
+     "caption": "Mesin karakter yang tersedia; pita selalu diakhiri MARK"
+    },
+    {
+     "t": "p",
+     "x": "Program berikut dimaksudkan menghitung karakter selain blank. Apa yang salah menurut kontrak mesin karakter?\n`ctr ← 0; start; while (cc ≠ MARK) do { adv; if (cc ≠ ' ') then ctr ← ctr + 1 }; output(ctr)`"
+    }
+   ],
    "petunjuk": "Perhatikan urutan adv dan proses di dalam loop.",
    "jawaban": "Karakter pertama tidak pernah diproses dan MARK ikut dihitung; adv harus di akhir badan loop",
    "pembahasan": [

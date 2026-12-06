@@ -412,7 +412,28 @@
    "id": "b14-1",
    "level": 1,
    "tipe": "isian",
-   "soal": "Program averageWordLength dijalankan pada pita \"__ITB___ADA_DI__.\" (garis bawah = blank). Berapa nbWord, totalLength, dan keluarannya?",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui mesin kata dan program berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "KAMUS UMUM\n  constant MARK: character = '.'\n  constant BLANK: character = ' '\n  constant NMAX: integer = 50\n  type Word: < buffer: array [0..NMAX-1] of character, length: integer >\n  endWord: boolean        { penanda akhir akuisisi kata }\n  currentWord: Word       { kata yang sudah diakuisisi }\n\nprocedure startWord\n{ I.S.: cc sembarang\n  F.S.: endWord = true, dan cc = MARK;\n        atau endWord = false, currentWord kata yang sudah diakuisisi,\n        cc karakter pertama sesudah karakter terakhir kata }\n\nprocedure advWord\n{ I.S.: cc = BLANK atau cc = MARK (sesudah kata terakhir yang diakuisisi)\n  F.S.: endWord = true, dan cc = MARK; atau currentWord kata berikutnya }",
+     "caption": "Mesin kata yang tersedia (memakai mesin karakter)"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "Program averageWordLength\nKAMUS\n  use MESINKATA\n  nbWord: integer        { banyaknya kata dalam pita }\n  totalLength: integer   { akumulasi panjang kata }\nALGORITMA\n  totalLength ← 0\n  nbWord ← 0\n  startWord\n  while not endWord do\n    totalLength ← totalLength + currentWord.length\n    nbWord ← nbWord + 1\n    advWord\n  if (nbWord ≠ 0) then\n    output(totalLength/nbWord)\n  else\n    output(\"Pita tidak mengandung kata\")",
+     "caption": "Program yang dijalankan"
+    },
+    {
+     "t": "p",
+     "x": "Program averageWordLength dijalankan pada pita \"__ITB___ADA_DI__.\" (garis bawah = blank). Berapa nbWord, totalLength, dan keluarannya?"
+    }
+   ],
    "jawaban": "nbWord = 3, totalLength = 8, keluaran 8/3 ≈ 2,67",
    "pembahasan": [
     {
@@ -425,7 +446,28 @@
    "id": "b14-2",
    "level": 2,
    "tipe": "uraian",
-   "soal": "Seseorang memindahkan `adv` di copyWord ke dalam blok `if (i < NMAX) then`. Kasus uji mana yang akan menangkap kesalahan ini, dan apa gejalanya?",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui mesin kata dan prosedur copyWord berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "KAMUS UMUM\n  constant MARK: character = '.'\n  constant BLANK: character = ' '\n  constant NMAX: integer = 50\n  type Word: < buffer: array [0..NMAX-1] of character, length: integer >\n  endWord: boolean        { penanda akhir akuisisi kata }\n  currentWord: Word       { kata yang sudah diakuisisi }\n\nprocedure startWord\n{ I.S.: cc sembarang\n  F.S.: endWord = true, dan cc = MARK;\n        atau endWord = false, currentWord kata yang sudah diakuisisi,\n        cc karakter pertama sesudah karakter terakhir kata }\n\nprocedure advWord\n{ I.S.: cc = BLANK atau cc = MARK (sesudah kata terakhir yang diakuisisi)\n  F.S.: endWord = true, dan cc = MARK; atau currentWord kata berikutnya }",
+     "caption": "Mesin kata yang tersedia (memakai mesin karakter)"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure copyWord\n{ I.S.: cc adalah karakter pertama dari kata\n  F.S.: currentWord berisi kata yang sudah diakuisisi; jika kata\n        lebih panjang dari NMAX, currentWord berisi NMAX karakter\n        pertamanya dan sisa kata dilewati;\n        cc = BLANK atau cc = MARK, karakter sesudah kata }\nKAMUS LOKAL\n  i: integer\nALGORITMA\n  i ← 0\n  repeat\n    if (i < NMAX) then\n      currentWord.buffer[i] ← cc\n      i ← i + 1\n    adv\n  until (cc = MARK) or (cc = BLANK)\n  currentWord.length ← i",
+     "caption": "Prosedur yang dibahas"
+    },
+    {
+     "t": "p",
+     "x": "Seseorang memindahkan `adv` di copyWord ke dalam blok `if (i < NMAX) then`. Kasus uji mana yang akan menangkap kesalahan ini, dan apa gejalanya?"
+    }
+   ],
    "jawaban": "Kata dengan NMAX + 1 karakter; loop tidak pernah berhenti",
    "pembahasan": [
     {
@@ -438,7 +480,22 @@
    "id": "b14-3",
    "level": 2,
    "tipe": "kode",
-   "soal": "Tulis program yang menuliskan panjang kata terpanjang pada pita, atau 0 bila pita tidak mengandung kata.",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui mesin kata berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "KAMUS UMUM\n  constant MARK: character = '.'\n  constant BLANK: character = ' '\n  constant NMAX: integer = 50\n  type Word: < buffer: array [0..NMAX-1] of character, length: integer >\n  endWord: boolean        { penanda akhir akuisisi kata }\n  currentWord: Word       { kata yang sudah diakuisisi }\n\nprocedure startWord\n{ I.S.: cc sembarang\n  F.S.: endWord = true, dan cc = MARK;\n        atau endWord = false, currentWord kata yang sudah diakuisisi,\n        cc karakter pertama sesudah karakter terakhir kata }\n\nprocedure advWord\n{ I.S.: cc = BLANK atau cc = MARK (sesudah kata terakhir yang diakuisisi)\n  F.S.: endWord = true, dan cc = MARK; atau currentWord kata berikutnya }",
+     "caption": "Mesin kata yang tersedia (memakai mesin karakter)"
+    },
+    {
+     "t": "p",
+     "x": "Tulis program yang menuliskan panjang kata terpanjang pada pita, atau 0 bila pita tidak mengandung kata."
+    }
+   ],
    "jawaban": "Skema startWord–while not endWord–advWord dengan maks diawali 0",
    "pembahasan": [
     {

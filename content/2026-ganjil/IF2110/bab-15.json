@@ -468,7 +468,22 @@
    "id": "b15-1",
    "level": 1,
    "tipe": "isian",
-   "soal": "Untuk BST hasil sisip 50, 30, 70, 20, 40, 60, 80, 30, 45, tuliskan urutan pre-order dan post-order kuncinya.",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui aturan BST berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "{ BST: untuk setiap simpul, semua key di subpohon kiri < key akar\n  dan semua key di subpohon kanan > key akar.\n  Menyisipkan key yang sudah ada tidak menambah simpul, hanya count ← count + 1.\n  Simpul baru selalu menjadi daun. }",
+     "caption": "Aturan BST yang dipakai"
+    },
+    {
+     "t": "p",
+     "x": "Untuk BST hasil sisip 50, 30, 70, 20, 40, 60, 80, 30, 45, tuliskan urutan pre-order dan post-order kuncinya."
+    }
+   ],
    "jawaban": "Pre-order 50 30 20 40 45 70 60 80; post-order 20 45 40 30 60 80 70 50",
    "pembahasan": [
     {
@@ -481,7 +496,28 @@
    "id": "b15-2",
    "level": 2,
    "tipe": "kode",
-   "soal": "Tulis fungsi countRange(p: BinTree, a, b: integer) → integer yang menjumlahkan count semua kunci k dengan a ≤ k ≤ b pada BST p. Manfaatkan sifat BST agar tidak menelusuri subpohon yang pasti di luar rentang. Berapa hasilnya untuk BST soal 1 dengan a = 30, b = 60?",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type pohon dan aturan BST berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type ElType: < key: integer, count: integer >   { count = banyak kemunculan key }\ntype Address: pointer to TreeNode\ntype BinTree: Address                           { pohon kosong: p = NIL }\ntype TreeNode: < info: ElType, left: BinTree, right: BinTree >\n\nfunction isTreeEmpty(p: BinTree) → boolean   { p = NIL }\nfunction isOneElmt(p: BinTree) → boolean     { p tidak kosong, left = NIL, right = NIL }\nfunction isUnerLeft(p: BinTree) → boolean    { hanya punya subpohon kiri }\nfunction isUnerRight(p: BinTree) → boolean   { hanya punya subpohon kanan }\nfunction isBiner(p: BinTree) → boolean       { punya subpohon kiri dan kanan }",
+     "caption": "Type pohon biner dan predikatnya"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "{ BST: untuk setiap simpul, semua key di subpohon kiri < key akar\n  dan semua key di subpohon kanan > key akar.\n  Menyisipkan key yang sudah ada tidak menambah simpul, hanya count ← count + 1.\n  Simpul baru selalu menjadi daun. }",
+     "caption": "Aturan BST yang dipakai"
+    },
+    {
+     "t": "p",
+     "x": "Tulis fungsi countRange(p: BinTree, a, b: integer) → integer yang menjumlahkan count semua kunci k dengan a ≤ k ≤ b pada BST p. Manfaatkan sifat BST agar tidak menelusuri subpohon yang pasti di luar rentang. Berapa hasilnya untuk BST soal 1 dengan a = 30, b = 60?"
+    }
+   ],
    "petunjuk": "Subpohon kiri hanya perlu ditelusuri bila kunci akar > a; subpohon kanan bila kunci akar < b.",
    "jawaban": "6",
    "pembahasan": [
@@ -500,7 +536,34 @@
    "id": "b15-3",
    "level": 2,
    "tipe": "tracing",
-   "soal": "Dari BST soal 1, hapus kunci 50 dengan aturan delBTree. Apa akar barunya dan bagaimana pre-order hasilnya?",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type pohon, aturan BST, dan prosedur penghapusan berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type ElType: < key: integer, count: integer >   { count = banyak kemunculan key }\ntype Address: pointer to TreeNode\ntype BinTree: Address                           { pohon kosong: p = NIL }\ntype TreeNode: < info: ElType, left: BinTree, right: BinTree >\n\nfunction isTreeEmpty(p: BinTree) → boolean   { p = NIL }\nfunction isOneElmt(p: BinTree) → boolean     { p tidak kosong, left = NIL, right = NIL }\nfunction isUnerLeft(p: BinTree) → boolean    { hanya punya subpohon kiri }\nfunction isUnerRight(p: BinTree) → boolean   { hanya punya subpohon kanan }\nfunction isBiner(p: BinTree) → boolean       { punya subpohon kiri dan kanan }",
+     "caption": "Type pohon biner dan predikatnya"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "{ BST: untuk setiap simpul, semua key di subpohon kiri < key akar\n  dan semua key di subpohon kanan > key akar.\n  Menyisipkan key yang sudah ada tidak menambah simpul, hanya count ← count + 1.\n  Simpul baru selalu menjadi daun. }",
+     "caption": "Aturan BST yang dipakai"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure delBTree(input/output p: BinTree, input x: ElType)\n{ hapus simpul dengan key = x.key; x.key pasti ada di p }\nKAMUS LOKAL\n  q: Address\n  procedure delNode(input/output p: BinTree)\nALGORITMA\n  depend on x, p↑.info.key\n    x.key < p↑.info.key : delBTree(p↑.left, x)\n    x.key > p↑.info.key : delBTree(p↑.right, x)\n    x.key = p↑.info.key :\n      q ← p\n      depend on q\n        isOneElmt(q)  : p ← NIL\n        isUnerLeft(q) : p ← q↑.left\n        isUnerRight(q): p ← q↑.right\n        isBiner(q)    : delNode(q↑.left)\n      deallocTreeNode(q)\n\nprocedure delNode(input/output p: BinTree)\n{ I.S. p tidak kosong; memakai q milik delBTree }\nALGORITMA\n  depend on p\n    p↑.right ≠ NIL: delNode(p↑.right)\n    p↑.right = NIL:                       { p simpul terkanan }\n      q↑.info.key ← p↑.info.key           { salin ke simpul yang dihapus }\n      q↑.info.count ← p↑.info.count\n      q ← p                               { yang didealokasi: simpul terkanan }\n      p ← p↑.left                         { anak kiri naik, jika ada }",
+     "caption": "Prosedur penghapusan yang dipakai"
+    },
+    {
+     "t": "p",
+     "x": "Dari BST soal 1, hapus kunci 50 dengan aturan delBTree. Apa akar barunya dan bagaimana pre-order hasilnya?"
+    }
+   ],
    "jawaban": "Akar baru 45; pre-order 45 30 20 40 70 60 80",
    "pembahasan": [
     {
@@ -513,7 +576,22 @@
    "id": "b15-4",
    "level": 3,
    "tipe": "kode",
-   "soal": "Tulis fungsi isEqualTree(p1, p2: BinTree) → boolean yang benar bila kedua pohon sama bentuk dan isinya.",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type pohon biner berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type ElType: < key: integer, count: integer >   { count = banyak kemunculan key }\ntype Address: pointer to TreeNode\ntype BinTree: Address                           { pohon kosong: p = NIL }\ntype TreeNode: < info: ElType, left: BinTree, right: BinTree >\n\nfunction isTreeEmpty(p: BinTree) → boolean   { p = NIL }\nfunction isOneElmt(p: BinTree) → boolean     { p tidak kosong, left = NIL, right = NIL }\nfunction isUnerLeft(p: BinTree) → boolean    { hanya punya subpohon kiri }\nfunction isUnerRight(p: BinTree) → boolean   { hanya punya subpohon kanan }\nfunction isBiner(p: BinTree) → boolean       { punya subpohon kiri dan kanan }",
+     "caption": "Type pohon biner dan predikatnya"
+    },
+    {
+     "t": "p",
+     "x": "Tulis fungsi isEqualTree(p1, p2: BinTree) → boolean yang benar bila kedua pohon sama bentuk dan isinya."
+    }
+   ],
    "jawaban": "Dua basis seperti isEqual list; rekurens membandingkan akar, kiri, dan kanan",
    "pembahasan": [
     {

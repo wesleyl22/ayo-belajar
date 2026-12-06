@@ -377,7 +377,22 @@
    "id": "b18-2",
    "level": 2,
    "tipe": "tracing",
-   "soal": "Pasangan: M < N, K < M, K < L, L < N. Leader terbentuk dengan urutan kemunculan pertama (M, N, K, L). Dengan solusi 1 yang selalu mengambil leader pertama ber-predCount 0, tuliskan predCount awal dan hasil urutannya.",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui struktur multilist berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type Node: < id: character, predCount: integer, trail: AdrSuccNode, next: AdrNode >\n{ leader = Node; trailer = SuccNode berisi alamat leader successor.\n  predCount = banyak predesesor yang belum diproses. }",
+     "caption": "Struktur leader dan trailer"
+    },
+    {
+     "t": "p",
+     "x": "Pasangan: M < N, K < M, K < L, L < N. Leader terbentuk dengan urutan kemunculan pertama (M, N, K, L). Dengan solusi 1 yang selalu mengambil leader pertama ber-predCount 0, tuliskan predCount awal dan hasil urutannya."
+    }
+   ],
    "jawaban": "predCount awal M 1, N 2, K 0, L 1; hasil K M L N",
    "pembahasan": [
     {
@@ -396,7 +411,22 @@
    "id": "b18-3",
    "level": 2,
    "tipe": "kode",
-   "soal": "Dengan type graf bab 16, tulis fungsi adaSumber(g: Graph) → boolean yang bernilai true bila ada simpul dengan nPred = 0. Jelaskan perannya dalam topological sort.",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type graf berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type AdrNode: pointer to Node\ntype AdrSuccNode: pointer to SuccNode\ntype Node: < id: integer,           { identitas simpul }\n             nPred: integer,        { banyak busur masuk }\n             trail: AdrSuccNode,    { list successor }\n             next: AdrNode >\ntype SuccNode: < succ: AdrNode,     { address simpul successor }\n                 next: AdrSuccNode >\ntype Graph: < first: AdrNode >\n\nfunction searchNode(g: Graph, x: integer) → AdrNode\n{ address simpul id = x, NIL jika belum ada }\nfunction searchEdge(g: Graph, prec: integer, succ: integer) → AdrSuccNode\n{ address trailer yang menyimpan busur <prec, succ>, NIL jika belum ada }\nprocedure deallocGraphNode(input p: AdrNode)\nprocedure deallocSuccNode(input p: AdrSuccNode)",
+     "caption": "Type graf multilist dan primitif yang tersedia"
+    },
+    {
+     "t": "p",
+     "x": "Dengan type graf bab 16, tulis fungsi adaSumber(g: Graph) → boolean yang bernilai true bila ada simpul dengan nPred = 0. Jelaskan perannya dalam topological sort."
+    }
+   ],
    "jawaban": "Search leader dengan nPred = 0; bila false padahal g tidak kosong, ada siklus",
    "pembahasan": [
     {

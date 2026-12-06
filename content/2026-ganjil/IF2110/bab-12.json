@@ -503,7 +503,22 @@
    "id": "b12-3",
    "level": 2,
    "tipe": "uraian",
-   "soal": "Sebuah aplikasi sering menghapus elemen terakhir list. Apakah mencatat pointer last pada list linier berkait (satu arah) membuat deleteLast menjadi O(1)? Jelaskan.",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type list berkait berikut; list hanya mencatat alamat elemen pertama."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type ElType: integer\ntype Address: pointer to Node\ntype Node: < info: ElType, next: Address >\ntype List: Address            { list kosong: l = NIL }\n\nfunction newNode(x: ElType) → Address\n{ node baru dengan info = x, next = NIL; NIL bila alokasi gagal }\nprocedure dealokasi(input p: Address)\n{ I.S. p ≠ NIL; F.S. node p dikembalikan ke sistem }\nfunction isEmpty(l: List) → boolean       { l = NIL }",
+     "caption": "Type list berkait dan primitif dasarnya"
+    },
+    {
+     "t": "p",
+     "x": "Sebuah aplikasi sering menghapus elemen terakhir list. Apakah mencatat pointer last pada list linier berkait (satu arah) membuat deleteLast menjadi O(1)? Jelaskan."
+    }
+   ],
    "jawaban": "Tidak; deleteLast tetap O(n)",
    "pembahasan": [
     {
