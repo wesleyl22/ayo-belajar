@@ -1,0 +1,437 @@
+{
+ "id": "bab-06",
+ "nomor": 6,
+ "judul": "Aljabar quaternion dan rotasi 3D",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-05"
+ ],
+ "sumber": "Slide Algeo #26 Aljabar Quaternion Bagian 1 (versi 2025, 41 slide) dan Algeo #27 Bagian 2 (versi 2025, 21 slide)",
+ "satuKalimat": "Quaternion q = a + bi + cj + dk adalah skalar ditambah vektor dengan aturan i² = j² = k² = ijk = −1, dan rotasi 3D sejauh θ mengelilingi sumbu û dihitung dengan p′ = qpq⁻¹ untuk q = cos(θ/2) + sin(θ/2)û.",
+ "jembatan": "Di [[bab-05]] bilangan kompleks memutar vektor di bidang. Hamilton ingin melakukan hal yang sama di ruang tiga dimensi, dan ternyata butuh **tiga** satuan imajiner sekaligus. Hasilnya, quaternion, sekarang dipakai di grafika komputer, robotika, dan game untuk rotasi. Hampir setiap UAS punya satu soal uraian rotasi dengan quaternion bernilai 15–20 poin, ditambah pilihan ganda operasi quaternion.",
+ "bagian": [
+  {
+   "judul": "Hamilton menambahkan satuan imajiner ketiga karena triplet tidak bisa dikalikan",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Sir William Rowan Hamilton (1805–1865) mencoba memperluas bilangan kompleks dari $\\mathbb{R}^2$ ke $\\mathbb{R}^3$ dengan **triplet** $z = a + bi + cj$. Penjumlahan triplet mudah (jumlahkan komponen sejenis). Perkaliannya macet: setelah memakai $i^2 = j^2 = -1$, tersisa suku $ij$ dan $ji$ yang tidak bisa didefinisikan secara konsisten. Konon putranya bertanya setiap pagi, \"Papa, can you multiply triplets?\""
+    },
+    {
+     "t": "p",
+     "x": "Pada 16 Oktober 1843, saat berjalan di sepanjang kanal di Dublin, Hamilton menyadari bahwa ia butuh **empat** komponen. Ia mengukir rumus $i^2 = j^2 = k^2 = ijk = -1$ di batu jembatan, dan menamai bilangan $a + bi + cj + dk$ **quaternion**."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 240\"><title>Aturan perkalian satuan quaternion: searah siklus i → j → k bertanda positif</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-kuning\" x1=\"143.6265330672727\" y1=\"72.14311623431814\" x2=\"195.32527208139862\" y2=\"156.15356713227277\" marker-end=\"url(#pn)\"/><line class=\"garis-kuning\" x1=\"184.0\" y1=\"180.0\" x2=\"78.0\" y2=\"180.0\" marker-end=\"url(#pn)\"/><line class=\"garis-kuning\" x1=\"63.6265330672727\" y1=\"157.85688376568186\" x2=\"115.32527208139862\" y2=\"73.84643286772723\" marker-end=\"url(#pn)\"/><circle class=\"isi-ungu\" cx=\"130\" cy=\"50\" r=\"22\"/><text class=\"teks tebal\" x=\"130\" y=\"56\" text-anchor=\"middle\">i</text><circle class=\"isi-ungu\" cx=\"210\" cy=\"180\" r=\"22\"/><text class=\"teks tebal\" x=\"210\" y=\"186\" text-anchor=\"middle\">j</text><circle class=\"isi-ungu\" cx=\"50\" cy=\"180\" r=\"22\"/><text class=\"teks tebal\" x=\"50\" y=\"186\" text-anchor=\"middle\">k</text><text class=\"teks-redup teks-kecil\" x=\"130\" y=\"224\" text-anchor=\"middle\">searah panah: +, melawan panah: −</text><text class=\"teks tebal\" x=\"330\" y=\"60\" text-anchor=\"start\">ij = k</text><text class=\"teks\" x=\"520\" y=\"60\" text-anchor=\"start\">ji = −k</text><text class=\"teks tebal\" x=\"330\" y=\"100\" text-anchor=\"start\">jk = i</text><text class=\"teks\" x=\"520\" y=\"100\" text-anchor=\"start\">kj = −i</text><text class=\"teks tebal\" x=\"330\" y=\"140\" text-anchor=\"start\">ki = j</text><text class=\"teks\" x=\"520\" y=\"140\" text-anchor=\"start\">ik = −j</text><text class=\"teks tebal\" x=\"330\" y=\"180\" text-anchor=\"start\">i² = j² = k² = ijk = −1</text></svg>",
+     "caption": "Hasil kali dua satuan berbeda adalah satuan ketiga; menukar urutan membalik tandanya"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Perkalian quaternion **tidak komutatif**: ij = k tetapi ji = −k. Akibatnya $q_1q_2 \\neq q_2q_1$ pada umumnya, dan urutan di rumus rotasi $qpq^{-1}$ tidak boleh ditukar."
+    }
+   ]
+  },
+  {
+   "judul": "Quaternion adalah skalar ditambah vektor",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Quaternion",
+     "x": "Quaternion adalah gabungan skalar dan vektor: $q = a + \\mathbf{v} = a + bi + cj + dk = (a, \\mathbf{v})$, dengan a bagian skalar dan $\\mathbf{v} = bi + cj + dk$ bagian vektor. Penjumlahan dan pengurangan dilakukan per komponen."
+    },
+    {
+     "t": "rumus",
+     "nama": "Perkalian quaternion",
+     "tex": "q_1q_2 = (a_1a_2 - \\mathbf{v}_1\\cdot\\mathbf{v}_2) + (a_1\\mathbf{v}_2 + a_2\\mathbf{v}_1 + \\mathbf{v}_1\\times\\mathbf{v}_2)",
+     "simbol": [
+      [
+       "v₁ · v₂",
+       "hasil kali titik bagian vektor"
+      ],
+      [
+       "v₁ × v₂",
+       "hasil kali silang bagian vektor"
+      ]
+     ],
+     "kapan": "Cara paling cepat dan paling aman tandanya",
+     "catatan": "Cara lain: kalikan suku demi suku seperti polinom, lalu ganti $i^2, ij, ji, \\ldots$ dengan aturan Hamilton. Hasilnya sama."
+    },
+    {
+     "t": "contoh",
+     "judul": "Penjumlahan dan perkalian",
+     "soal": "$q_1 = 1 + 2i - j + 3k$, $q_2 = 2 - i + j + k$. Hitung $q_1 + q_2$, $q_1q_2$, dan $q_2q_1$.",
+     "langkah": [
+      "$q_1 + q_2 = 3 + i + 0j + 4k = 3 + i + 4k$.",
+      "$\\mathbf{v}_1\\cdot\\mathbf{v}_2 = (2)(-1) + (-1)(1) + (3)(1) = 0$, jadi bagian skalar $q_1q_2 = 1\\cdot2 - 0 = 2$.",
+      "$a_1\\mathbf{v}_2 + a_2\\mathbf{v}_1 = (-1, 1, 1) + (4, -2, 6) = (3, -1, 7)$; $\\mathbf{v}_1\\times\\mathbf{v}_2 = (-4, -5, 1)$.",
+      "$q_1q_2 = 2 + (3 - 4)i + (-1 - 5)j + (7 + 1)k = 2 - i - 6j + 8k$.",
+      "$q_2q_1$: hasil silangnya berbalik tanda, $(4, 5, -1)$, sehingga $q_2q_1 = 2 + 7i + 4j + 6k$."
+     ],
+     "jawaban": "q₁q₂ = 2 − i − 6j + 8k, q₂q₁ = 2 + 7i + 4j + 6k"
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Norma (magnitude)",
+       "arti": "$|q| = \\sqrt{a^2 + b^2 + c^2 + d^2}$. Untuk q₁ di atas, $|q_1| = \\sqrt{15}$."
+      },
+      {
+       "term": "Quaternion satuan",
+       "en": "unit quaternion",
+       "arti": "Quaternion dengan |q| = 1; didapat dengan membagi q dengan |q| (normalisasi)."
+      },
+      {
+       "term": "Quaternion murni",
+       "en": "pure quaternion",
+       "arti": "Quaternion dengan skalar nol, q = bi + cj + dk. Hasil kali dua quaternion murni umumnya tidak murni ($pq = -\\mathbf{p}\\cdot\\mathbf{q} + \\mathbf{p}\\times\\mathbf{q}$), jadi tidak tertutup."
+      },
+      {
+       "term": "Sekawan",
+       "en": "conjugate",
+       "arti": "$q^* = a - bi - cj - dk$. Berlaku $qq^* = q^*q = |q|^2$."
+      },
+      {
+       "term": "Balikan",
+       "en": "inverse",
+       "arti": "$q^{-1} = \\dfrac{q^*}{|q|^2}$, sehingga $qq^{-1} = 1$. Untuk quaternion satuan, $q^{-1} = q^*$."
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Sekawan, norma, dan balikan",
+     "soal": "Untuk $q = 1 + 2i - j + 3k$, hitung $qq^*$ dan $q^{-1}$.",
+     "langkah": [
+      "$q^* = 1 - 2i + j - 3k$.",
+      "$qq^* = 1^2 + 2^2 + (-1)^2 + 3^2 = 15$ (semua bagian vektor saling meniadakan).",
+      "$q^{-1} = \\tfrac{1}{15}(1 - 2i + j - 3k)$."
+     ],
+     "jawaban": "qq* = 15, q⁻¹ = (1 − 2i + j − 3k)/15"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Aksioma",
+      "Berlaku?"
+     ],
+     "baris": [
+      [
+       "Penjumlahan tertutup, komutatif, asosiatif, ada 0 dan −q",
+       "ya"
+      ],
+      [
+       "Perkalian tertutup dan asosiatif",
+       "ya"
+      ],
+      [
+       "Perkalian komutatif",
+       "tidak"
+      ],
+      [
+       "Identitas perkalian 1 dan balikan untuk q ≠ 0",
+       "ya"
+      ],
+      [
+       "Distributif kiri dan kanan",
+       "ya"
+      ]
+     ],
+     "caption": "Aksioma aljabar quaternion: semuanya seperti bilangan kompleks kecuali komutatif perkalian"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Kuis pernah meminta membuktikan $ijk = -1$ dan $ki = j$ dengan perkalian matriks. Idenya: setiap satuan diwakili matriks 4 × 4 (atau 2 × 2 kompleks) yang memenuhi aturan Hamilton, lalu hasil kali matriksnya diperiksa. Dari aturan saja: $ijk = (ij)k = k\\cdot k = -1$."
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "from pyquaternion import Quaternion   # pip install pyquaternion\n\nq1 = Quaternion(scalar=1, vector=(2, -1, 3))\nq2 = Quaternion(scalar=2, vector=(-1, 1, 1))\nprint(q1 + q2)            # 3 + 1i + 0j + 4k\nprint(q1 * q2)            # 2 - 1i - 6j + 8k\nprint(q1.norm)            # 3.872... = sqrt(15)\nprint(q1.conjugate, q1.inverse, q1.normalised)",
+     "caption": "Memeriksa hitungan quaternion dengan paket pyquaternion"
+    }
+   ]
+  },
+  {
+   "judul": "Rotasi 3D: p′ = qpq⁻¹ dengan q = cos(θ/2) + sin(θ/2)û",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 250\"><title>Rotasi vektor p mengelilingi sumbu û sejauh θ dengan quaternion satuan q</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-kuning\" x1=\"360\" y1=\"220\" x2=\"360\" y2=\"20\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"372\" y=\"30\" text-anchor=\"start\">sumbu û</text><ellipse class=\"garis-putus\" cx=\"360\" cy=\"150\" rx=\"170\" ry=\"40\" fill=\"none\"/><line class=\"garis\" x1=\"360\" y1=\"150\" x2=\"210\" y2=\"170\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"200\" y=\"188\" text-anchor=\"middle\">p</text><line class=\"garis\" x1=\"360\" y1=\"150\" x2=\"500\" y2=\"170\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"512\" y=\"188\" text-anchor=\"start\">p′ = qpq⁻¹</text><path class=\"garis\" d=\"M 250 184 Q 360 214 470 184\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"236\" text-anchor=\"middle\">θ berlawanan arah jarum jam dilihat dari ujung û</text><text class=\"teks teks-kecil\" x=\"60\" y=\"60\" text-anchor=\"start\">q = cos(θ/2) + sin(θ/2) û</text><text class=\"teks teks-kecil\" x=\"60\" y=\"84\" text-anchor=\"start\">q⁻¹ = cos(θ/2) − sin(θ/2) û</text></svg>",
+     "caption": "Vektor p ditulis sebagai quaternion murni, lalu diapit q dan q⁻¹"
+    },
+    {
+     "t": "rumus",
+     "nama": "Rotasi dengan quaternion",
+     "tex": "p' = q\\,p\\,q^{-1}, \\qquad q = \\cos\\tfrac{\\theta}{2} + \\sin\\tfrac{\\theta}{2}\\,\\hat{\\mathbf{u}}, \\qquad q^{-1} = \\cos\\tfrac{\\theta}{2} - \\sin\\tfrac{\\theta}{2}\\,\\hat{\\mathbf{u}}",
+     "simbol": [
+      [
+       "p",
+       "vektor yang diputar, ditulis 0 + xi + yj + zk"
+      ],
+      [
+       "û",
+       "vektor satuan sumbu putar (bagi dengan panjangnya dulu)"
+      ],
+      [
+       "θ",
+       "sudut putar, berlawanan arah jarum jam dilihat dari ujung û"
+      ]
+     ],
+     "kapan": "Setiap soal rotasi titik atau vektor di R³",
+     "catatan": "q selalu quaternion satuan, jadi q⁻¹ cukup sekawannya. Hasil p′ selalu quaternion murni; kalau bagian skalarnya tidak nol, ada salah hitung."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Dua kesalahan paling sering: memakai θ, bukan **θ/2**, di dalam cos dan sin; dan lupa menormalkan sumbu (u = (1, 1, 1) harus menjadi $\\tfrac{1}{\\sqrt3}(1, 1, 1)$). Searah jarum jam berarti θ negatif."
+    },
+    {
+     "t": "contoh",
+     "judul": "Rotasi 90° mengelilingi sumbu z",
+     "soal": "Putar p = (1, 0, 0) sejauh 90° berlawanan arah jarum jam mengelilingi sumbu z.",
+     "langkah": [
+      "$\\hat{\\mathbf{u}} = k$, θ/2 = 45°: $q = \\tfrac{\\sqrt2}{2}(1 + k)$, $q^{-1} = \\tfrac{\\sqrt2}{2}(1 - k)$.",
+      "$qp = \\tfrac{\\sqrt2}{2}(1 + k)i = \\tfrac{\\sqrt2}{2}(i + ki) = \\tfrac{\\sqrt2}{2}(i + j)$.",
+      "$qpq^{-1} = \\tfrac12(i + j)(1 - k) = \\tfrac12(i + j - ik - jk) = \\tfrac12(i + j + j - i) = j$."
+     ],
+     "jawaban": "p′ = (0, 1, 0)"
+    },
+    {
+     "t": "contoh",
+     "judul": "Rotasi 120° mengelilingi diagonal (1, 1, 1)",
+     "soal": "Putar p = (1, 2, 0) sejauh 120° berlawanan arah jarum jam mengelilingi sumbu u = (1, 1, 1).",
+     "langkah": [
+      "$\\hat{\\mathbf{u}} = \\tfrac{1}{\\sqrt3}(1, 1, 1)$, θ/2 = 60°: $q = \\tfrac12 + \\tfrac{\\sqrt3}{2}\\cdot\\tfrac{1}{\\sqrt3}(i + j + k) = \\tfrac12(1 + i + j + k)$, $q^{-1} = \\tfrac12(1 - i - j - k)$.",
+      "$qp$ dengan p = 0 + i + 2j: skalar $-\\tfrac12(1 + 2) = -\\tfrac32$; vektor $\\tfrac12[(1, 2, 0) + (1, 1, 1)\\times(1, 2, 0)] = \\tfrac12[(1, 2, 0) + (-2, 1, 1)] = (-\\tfrac12, \\tfrac32, \\tfrac12)$.",
+      "Kalikan $(qp)q^{-1}$ dengan $\\mathbf{v}_1 = (-\\tfrac12, \\tfrac32, \\tfrac12)$ dan $\\mathbf{v}_2 = (-\\tfrac12, -\\tfrac12, -\\tfrac12)$. Skalar: $(-\\tfrac32)(\\tfrac12) - \\mathbf{v}_1\\cdot\\mathbf{v}_2 = -\\tfrac34 - (-\\tfrac34) = 0$.",
+      "Vektor: $-\\tfrac32\\mathbf{v}_2 + \\tfrac12\\mathbf{v}_1 + \\mathbf{v}_1\\times\\mathbf{v}_2 = (\\tfrac34, \\tfrac34, \\tfrac34) + (-\\tfrac14, \\tfrac34, \\tfrac14) + (-\\tfrac12, -\\tfrac12, 1) = (0, 1, 2)$.",
+      "Periksa: rotasi 120° mengelilingi (1, 1, 1) memindahkan sumbu x ke y, y ke z, z ke x, jadi (x, y, z) → (z, x, y) = (0, 1, 2)."
+     ],
+     "jawaban": "p′ = (0, 1, 2)"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Kenapa θ/2? q mengalikan p dari kiri dan q⁻¹ dari kanan; masing-masing menyumbang setengah putaran. Pemeriksaan cepat untuk rotasi 180°: $p' = 2(\\mathbf{p}\\cdot\\hat{\\mathbf{u}})\\hat{\\mathbf{u}} - \\mathbf{p}$, jadi vektor yang tegak lurus sumbu cukup dibalik tandanya."
+    },
+    {
+     "t": "contoh",
+     "judul": "Sumbu yang diberikan dengan sudut inklinasi",
+     "soal": "Sumbu putar terletak pada bidang YZ dan membentuk sudut 45° dengan sumbu Y positif. Tuliskan û dan q untuk rotasi 90°.",
+     "langkah": [
+      "Pada bidang YZ komponen x nol: $\\hat{\\mathbf{u}} = (0, \\cos45^\\circ, \\sin45^\\circ) = (0, \\tfrac{\\sqrt2}{2}, \\tfrac{\\sqrt2}{2})$.",
+      "θ/2 = 45°: $q = \\tfrac{\\sqrt2}{2} + \\tfrac{\\sqrt2}{2}(\\tfrac{\\sqrt2}{2}j + \\tfrac{\\sqrt2}{2}k) = \\tfrac{\\sqrt2}{2} + \\tfrac12 j + \\tfrac12 k$.",
+      "Biarkan akar dalam bentuk akar; soal UAS melarang membulatkan dengan kalkulator."
+     ],
+     "jawaban": "q = √2/2 + ½j + ½k"
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "from pyquaternion import Quaternion\nimport math\n\nq = Quaternion(axis=[1, 1, 1], angle=math.radians(120))  # sumbu dinormalkan otomatis\nprint(q.rotate([1, 2, 0]))   # [0, 1, 2]",
+     "caption": "Memeriksa hasil rotasi; pyquaternion memakai q = cos(θ/2) + sin(θ/2)û"
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "q = a + bi + cj + dk = (a, v); i² = j² = k² = ijk = −1; ij = k, jk = i, ki = j, urutan dibalik → tanda negatif",
+  "q₁q₂ = (a₁a₂ − v₁·v₂) + (a₁v₂ + a₂v₁ + v₁×v₂); tidak komutatif",
+  "|q| = √(a² + b² + c² + d²); q* = a − v; qq* = |q|²; q⁻¹ = q*/|q|²",
+  "Quaternion murni: skalar 0; hasil kali dua quaternion murni umumnya tidak murni",
+  "Rotasi: p′ = qpq⁻¹, q = cos(θ/2) + sin(θ/2)û, û satuan, θ berlawanan jarum jam"
+ ],
+ "flashcard": [
+  {
+   "jenis": "rumus",
+   "depan": "Aturan Hamilton",
+   "belakang": "i² = j² = k² = ijk = −1"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "ij, jk, ki",
+   "belakang": "k, i, j (dibalik: −k, −i, −j)"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Perkalian q₁q₂",
+   "belakang": "(a₁a₂ − v₁·v₂) + (a₁v₂ + a₂v₁ + v₁ × v₂)"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Apakah perkalian quaternion komutatif?",
+   "belakang": "Tidak; q₁q₂ dan q₂q₁ berbeda di bagian v₁ × v₂."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Norma quaternion",
+   "belakang": "|q| = √(a² + b² + c² + d²)"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "q q*",
+   "belakang": "a² + b² + c² + d² = |q|²"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Balikan quaternion",
+   "belakang": "q⁻¹ = q* / |q|²"
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Quaternion murni",
+   "belakang": "Bagian skalarnya nol: q = bi + cj + dk."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Rotor rotasi sejauh θ mengelilingi û",
+   "belakang": "q = cos(θ/2) + sin(θ/2)û, q⁻¹ = cos(θ/2) − sin(θ/2)û"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Rumus rotasi vektor p",
+   "belakang": "p′ = q p q⁻¹"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Rotasi 120° mengelilingi (1, 1, 1)",
+   "belakang": "(x, y, z) → (z, x, y)"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Penemu quaternion dan tahunnya",
+   "belakang": "William Rowan Hamilton, 1843."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b06-1",
+   "level": 1,
+   "tipe": "isian",
+   "soal": "Diketahui $q = 2 + 3i - 4j + k$. Hitung $qq^*$.",
+   "cek": [
+    {
+     "label": "qq*",
+     "nilai": 30
+    }
+   ],
+   "jawaban": "30",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$qq^* = 2^2 + 3^2 + (-4)^2 + 1^2 = 4 + 9 + 16 + 1 = 30$."
+    }
+   ]
+  },
+  {
+   "id": "b06-2",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Hitung $pq$ untuk $p = 1 + i$ dan $q = j + k$. Tulis koefisien a, b, c, d dari hasil a + bi + cj + dk.",
+   "cek": [
+    {
+     "label": "a",
+     "nilai": 0
+    },
+    {
+     "label": "b",
+     "nilai": 0
+    },
+    {
+     "label": "c",
+     "nilai": 0
+    },
+    {
+     "label": "d",
+     "nilai": 2
+    }
+   ],
+   "jawaban": "pq = 2k",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Suku demi suku: $(1 + i)(j + k) = j + k + ij + ik = j + k + k - j = 2k$. Dengan rumus: $\\mathbf{v}_1\\cdot\\mathbf{v}_2 = (1, 0, 0)\\cdot(0, 1, 1) = 0$, $a_1\\mathbf{v}_2 = (0, 1, 1)$, $a_2\\mathbf{v}_1 = 0$, $\\mathbf{v}_1\\times\\mathbf{v}_2 = (0, -1, 1)$; jumlahnya (0, 0, 2)."
+    }
+   ]
+  },
+  {
+   "id": "b06-3",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Putar vektor p = (0, 1, 0) sejauh 180° mengelilingi sumbu yang terletak di bidang YZ dan membentuk sudut 45° dengan sumbu Y positif. Tentukan p′.",
+   "cek": [
+    {
+     "label": "x′",
+     "nilai": 0
+    },
+    {
+     "label": "y′",
+     "nilai": 0
+    },
+    {
+     "label": "z′",
+     "nilai": 1
+    }
+   ],
+   "jawaban": "p′ = (0, 0, 1)",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$\\hat{\\mathbf{u}} = (0, \\tfrac{\\sqrt2}{2}, \\tfrac{\\sqrt2}{2})$, θ/2 = 90°, jadi $q = 0 + \\hat{\\mathbf{u}}$ dan $q^{-1} = -\\hat{\\mathbf{u}}$. Untuk 180° berlaku $\\mathbf{p}' = 2(\\mathbf{p}\\cdot\\hat{\\mathbf{u}})\\hat{\\mathbf{u}} - \\mathbf{p} = 2\\cdot\\tfrac{\\sqrt2}{2}\\cdot(0, \\tfrac{\\sqrt2}{2}, \\tfrac{\\sqrt2}{2}) - (0, 1, 0) = (0, 1, 1) - (0, 1, 0) = (0, 0, 1)$. Secara geometris sumbu Y dicerminkan terhadap garis 45° menjadi sumbu Z."
+    }
+   ]
+  },
+  {
+   "id": "b06-4",
+   "level": 3,
+   "tipe": "hitungan",
+   "soal": "Putar vektor p = (3, 0, 1) sejauh 120° berlawanan arah jarum jam mengelilingi sumbu u = (1, 1, 1). Tentukan p′.",
+   "cek": [
+    {
+     "label": "x′",
+     "nilai": 1
+    },
+    {
+     "label": "y′",
+     "nilai": 3
+    },
+    {
+     "label": "z′",
+     "nilai": 0
+    }
+   ],
+   "jawaban": "p′ = (1, 3, 0)",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$q = \\tfrac12(1 + i + j + k)$ dan $q^{-1} = \\tfrac12(1 - i - j - k)$, seperti contoh di bab. Rotasi 120° mengelilingi (1, 1, 1) memetakan (x, y, z) ke (z, x, y), sehingga (3, 0, 1) menjadi (1, 3, 0). Hitungan lengkap $qpq^{-1}$ memberi hasil yang sama dengan bagian skalar 0."
+    }
+   ]
+  },
+  {
+   "id": "b06-5",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Rotor untuk memutar sejauh 60° mengelilingi sumbu x adalah:",
+   "pilihan": [
+    "q = cos 60° + i sin 60°",
+    "q = cos 30° + i sin 30°",
+    "q = cos 30° − i sin 30°",
+    "q = 1 + i"
+   ],
+   "jawaban": "q = cos 30° + i sin 30°",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Rotor memakai setengah sudut: θ/2 = 30°, dengan û = i. Pilihan dengan tanda minus adalah $q^{-1}$."
+    }
+   ]
+  }
+ ]
+}

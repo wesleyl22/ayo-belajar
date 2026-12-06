@@ -1,0 +1,493 @@
+{
+ "id": "bab-07",
+ "nomor": 7,
+ "judul": "Aljabar geometri: outer product dan bivektor",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [],
+ "sumber": "Slide Algeo #28 Aljabar Geometri Bagian 1 (versi 2025, 29 slide) dan Algeo #29 Bagian 2 (versi 2025, 19 slide)",
+ "satuKalimat": "Outer product a ∧ b adalah luas jajaran genjang berorientasi (bivektor), dan a ∧ b ∧ c adalah volume berorientasi (trivektor), yang komponennya dihitung dari determinan seperti hasil kali silang.",
+ "jembatan": "Di aljabar vektor sebelum UTS, |u × v| adalah luas jajaran genjang, tetapi hasil kali silang hanya terdefinisi di R³ dan hasilnya vektor yang tegak lurus. Aljabar geometri (geometric algebra) menyimpan luas itu sendiri sebagai objek baru, **bivektor**, yang berlaku di dimensi berapa pun. Bab ini menyiapkan perkalian geometri di [[bab-08]]; bersama-sama keduanya menyumbang soal terbanyak di UAS (sekitar sepertiga nilai).",
+ "bagian": [
+  {
+   "judul": "Outer product menyatakan luas berorientasi yang dibentuk dua vektor",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Aljabar geometri ditemukan Hermann Günther Grassmann (abad ke-19) dan dirumuskan William Kingdon Clifford. Idenya: selain skalar dan vektor, ada objek berdimensi lebih tinggi untuk luas dan volume. Di bab ini vektor ditulis dengan huruf kecil miring seperti a dan b (bukan huruf tebal), dan skalar dengan huruf Yunani."
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Outer product dan bivektor",
+     "x": "Outer product (wedge product) dua vektor ditulis $a \\wedge b$. Hasilnya **bivektor**: jajaran genjang dengan luas $|a \\wedge b| = |a||b|\\sin\\theta$ dan arah putar dari a ke b. Besarnya sama dengan $|a \\times b|$, tetapi bivektor adalah bidang, bukan vektor yang tegak lurus bidang."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 270\"><title>Outer product dua vektor adalah luas jajaran genjang yang berorientasi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><polygon class=\"isi-kuning\" points=\"40,200 220,200 290,90 110,90\"/><line class=\"garis\" x1=\"40\" y1=\"200\" x2=\"220\" y2=\"200\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"40\" y1=\"200\" x2=\"110\" y2=\"90\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"210\" y=\"222\" text-anchor=\"middle\">a</text><text class=\"teks tebal\" x=\"96\" y=\"84\" text-anchor=\"middle\">b</text><path class=\"garis\" d=\"M 195 164 A 30 22 0 1 0 195 138\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"165\" y=\"252\" text-anchor=\"middle\">a ∧ b: berlawanan jarum jam (+)</text><text class=\"teks tebal\" x=\"165\" y=\"155\" text-anchor=\"middle\">a ∧ b</text><polygon class=\"isi-kuning\" points=\"400,200 580,200 650,90 470,90\"/><line class=\"garis\" x1=\"400\" y1=\"200\" x2=\"580\" y2=\"200\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"400\" y1=\"200\" x2=\"470\" y2=\"90\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"570\" y=\"222\" text-anchor=\"middle\">a</text><text class=\"teks tebal\" x=\"456\" y=\"84\" text-anchor=\"middle\">b</text><path class=\"garis\" d=\"M 555 138 A 30 22 0 1 1 555 164\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"525\" y=\"252\" text-anchor=\"middle\">b ∧ a = −a ∧ b: searah jarum jam (−)</text><text class=\"teks tebal\" x=\"525\" y=\"155\" text-anchor=\"middle\">b ∧ a</text></svg>",
+     "caption": "Menukar urutan membalik arah putar dan tanda luasnya"
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Outer product",
+       "en": "wedge product",
+       "arti": "Perkalian a ∧ b yang menghasilkan bivektor."
+      },
+      {
+       "term": "Bivektor",
+       "arti": "Bidang berorientasi dengan luas tertentu; bivektor satuan e₁₂, e₂₃, e₃₁."
+      },
+      {
+       "term": "Trivektor",
+       "arti": "Volume berorientasi a ∧ b ∧ c; trivektor satuan e₁₂₃."
+      },
+      {
+       "term": "Luas bertanda",
+       "en": "signed area",
+       "arti": "Luas dengan tanda: positif bila putaran dari a ke b berlawanan jarum jam."
+      },
+      {
+       "term": "Blade (bilah)",
+       "arti": "Hasil outer product beberapa vektor, misalnya e₁ ∧ e₂ disebut bilah bidang xy."
+      }
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Sifat",
+      "Rumus"
+     ],
+     "baris": [
+      [
+       "Antikomutatif",
+       "a ∧ b = −b ∧ a"
+      ],
+      [
+       "Distributif",
+       "a ∧ (b + c) = a ∧ b + a ∧ c"
+      ],
+      [
+       "Vektor sejajar",
+       "a ∧ a = 0, dan a ∧ λa = 0"
+      ],
+      [
+       "Skalar keluar",
+       "(λa) ∧ b = λ(a ∧ b)"
+      ]
+     ],
+     "caption": "Sifat-sifat outer product"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Akibat a ∧ a = 0: bila satu vektor muncul dua kali dalam outer product, hasilnya nol. Jadi $e_1 \\wedge e_2 \\wedge e_1 = -e_1 \\wedge e_1 \\wedge e_2 = 0$, **bukan** volume. Soal pilihan ganda UAS pernah menanyakan ini."
+    }
+   ]
+  },
+  {
+   "judul": "Di R², a ∧ b = (a₁b₂ − a₂b₁) e₁₂",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Tulis vektor sebagai kombinasi linier basis: $a = a_1e_1 + a_2e_2$, $b = b_1e_1 + b_2e_2$. Uraikan dengan sifat distributif, lalu pakai $e_1 \\wedge e_1 = e_2 \\wedge e_2 = 0$ dan $e_2 \\wedge e_1 = -e_1 \\wedge e_2$."
+    },
+    {
+     "t": "rumus",
+     "nama": "Outer product di R²",
+     "tex": "a \\wedge b = (a_1b_2 - a_2b_1)\\,e_1 \\wedge e_2 = \\begin{vmatrix}a_1 & a_2\\\\ b_1 & b_2\\end{vmatrix} e_{12}",
+     "simbol": [
+      [
+       "e₁₂",
+       "singkatan e₁ ∧ e₂, bivektor satuan (luas 1)"
+      ],
+      [
+       "a₁b₂ − a₂b₁",
+       "luas bertanda"
+      ]
+     ],
+     "kapan": "Luas jajaran genjang atau segitiga di bidang",
+     "catatan": "Tanda positif berarti dari a ke b berlawanan arah jarum jam."
+    },
+    {
+     "t": "contoh",
+     "judul": "Luas bertanda di R²",
+     "soal": "Hitung $a \\wedge b$ untuk $a = 2e_1 + 3e_2$ dan $b = 4e_1 - e_2$, lalu $b \\wedge a$.",
+     "langkah": [
+      "$a \\wedge b = (2\\cdot(-1) - 3\\cdot4)\\,e_{12} = -14\\,e_{12}$.",
+      "Luas jajaran genjang 14; tanda negatif berarti dari a ke b searah jarum jam.",
+      "$b \\wedge a = -a \\wedge b = 14\\,e_{12}$."
+     ],
+     "jawaban": "a ∧ b = −14e₁₂, b ∧ a = 14e₁₂"
+    }
+   ]
+  },
+  {
+   "judul": "Di R³ ada tiga bivektor basis, dan komponennya sama dengan komponen hasil kali silang",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 320\"><title>Tiga bivektor satuan di R³ dan pasangan sumbunya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"200\" y1=\"220\" x2=\"200\" y2=\"40\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"200\" y=\"30\" text-anchor=\"middle\">e₃</text><line class=\"garis\" x1=\"200\" y1=\"220\" x2=\"380\" y2=\"220\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"394\" y=\"226\" text-anchor=\"middle\">e₂</text><line class=\"garis\" x1=\"200\" y1=\"220\" x2=\"100\" y2=\"290\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"88\" y=\"304\" text-anchor=\"middle\">e₁</text><polygon class=\"isi-biru\" points=\"200,220 290,220 240,255 150,255\"/><text class=\"teks tebal teks-kecil\" x=\"222\" y=\"246\" text-anchor=\"middle\">e₁₂</text><polygon class=\"isi-hijau\" points=\"200,220 290,220 290,130 200,130\"/><text class=\"teks tebal teks-kecil\" x=\"246\" y=\"180\" text-anchor=\"middle\">e₂₃</text><polygon class=\"isi-ungu\" points=\"200,220 150,255 150,165 200,130\"/><text class=\"teks tebal teks-kecil\" x=\"176\" y=\"196\" text-anchor=\"middle\">e₃₁</text><text class=\"teks teks-kecil\" x=\"440\" y=\"80\" text-anchor=\"start\">e₂₃ = e₂ ∧ e₃ ⟂ sumbu x</text><text class=\"teks teks-kecil\" x=\"440\" y=\"110\" text-anchor=\"start\">e₃₁ = e₃ ∧ e₁ ⟂ sumbu y</text><text class=\"teks teks-kecil\" x=\"440\" y=\"140\" text-anchor=\"start\">e₁₂ = e₁ ∧ e₂ ⟂ sumbu z</text><text class=\"teks-kuning teks-kecil\" x=\"440\" y=\"190\" text-anchor=\"start\">a ∧ b = (a₁b₂ − a₂b₁)e₁₂</text><text class=\"teks-kuning teks-kecil\" x=\"440\" y=\"214\" text-anchor=\"start\">      + (a₂b₃ − a₃b₂)e₂₃</text><text class=\"teks-kuning teks-kecil\" x=\"440\" y=\"238\" text-anchor=\"start\">      + (a₃b₁ − a₁b₃)e₃₁</text></svg>",
+     "caption": "Setiap bivektor basis tegak lurus satu sumbu"
+    },
+    {
+     "t": "rumus",
+     "nama": "Outer product di R³",
+     "tex": "a \\wedge b = (a_1b_2 - a_2b_1)e_{12} + (a_2b_3 - a_3b_2)e_{23} + (a_3b_1 - a_1b_3)e_{31}",
+     "simbol": [
+      [
+       "e₂₃, e₃₁, e₁₂",
+       "bivektor satuan yang tegak lurus sumbu x, y, z"
+      ]
+     ],
+     "kapan": "Menghitung bivektor, luas, atau luas proyeksi di R³",
+     "catatan": "Hasil kali silang $a \\times b = (a_2b_3 - a_3b_2)i + (a_3b_1 - a_1b_3)j + (a_1b_2 - a_2b_1)k$ punya angka yang sama: komponen i sama dengan koefisien e₂₃, j dengan e₃₁, k dengan e₁₂."
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Koefisien $e_{12}$ adalah luas bertanda bayangan jajaran genjang pada bidang $e_1 \\wedge e_2$ (proyeksi a dan b ke bidang xy), demikian juga untuk dua bidang lainnya. Luas jajaran genjang aslinya: $|a \\wedge b| = \\sqrt{(\\text{koef } e_{12})^2 + (\\text{koef } e_{23})^2 + (\\text{koef } e_{31})^2}$."
+    },
+    {
+     "t": "contoh",
+     "judul": "Bivektor, luas proyeksi, dan luas",
+     "soal": "Untuk $a = 2e_1 + e_2 - e_3$ dan $b = e_1 + 3e_2 + 2e_3$, hitung $a \\wedge b$, luas proyeksi pada ketiga bidang basis, dan luas jajaran genjang.",
+     "langkah": [
+      "$e_{12}$: $2\\cdot3 - 1\\cdot1 = 5$. $e_{23}$: $1\\cdot2 - (-1)\\cdot3 = 5$. $e_{31}$: $(-1)\\cdot1 - 2\\cdot2 = -5$.",
+      "$a \\wedge b = 5e_{12} + 5e_{23} - 5e_{31}$: luas proyeksi bertanda 5, 5, dan −5.",
+      "Luas $= \\sqrt{25 + 25 + 25} = 5\\sqrt3$.",
+      "Cek dengan sudut: a · b = 2 + 3 − 2 = 3, |a||b| = √6 · √14 = √84, sehingga $|a||b|\\sin\\theta = \\sqrt{84 - 9} = \\sqrt{75} = 5\\sqrt3$."
+     ],
+     "jawaban": "a ∧ b = 5e₁₂ + 5e₂₃ − 5e₃₁, luas 5√3"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Urutan basis di R³ siklis: $e_{12}, e_{23}, e_{31}$. Koefisien untuk $e_{31}$ adalah $a_3b_1 - a_1b_3$. Bila jawaban ditulis dengan $e_{13}$, tandanya berbalik karena $e_{13} = -e_{31}$."
+    },
+    {
+     "t": "h",
+     "x": "Dimensi lebih tinggi"
+    },
+    {
+     "t": "p",
+     "x": "Hasil kali silang hanya terdefinisi dengan baik di R³, sedangkan outer product berlaku di dimensi berapa pun. Di R⁴, $a \\wedge b$ punya **enam** bivektor basis: $e_{12}, e_{13}, e_{14}, e_{23}, e_{24}, e_{34}$, dan luasnya tetap akar jumlah kuadrat koefisiennya."
+    },
+    {
+     "t": "contoh",
+     "judul": "Luas jajaran genjang di R⁴",
+     "soal": "Hitung luas jajaran genjang yang dibentuk $a = e_1 + e_2 + e_3 + e_4$ dan $b = e_1 + 2e_3$.",
+     "langkah": [
+      "Koefisien $e_{ij}$ adalah $a_ib_j - a_jb_i$: $e_{12}: -1$, $e_{13}: 1$, $e_{14}: -1$, $e_{23}: 2$, $e_{24}: 0$, $e_{34}: -2$.",
+      "Luas $= \\sqrt{1 + 1 + 1 + 4 + 0 + 4} = \\sqrt{11}$.",
+      "Cek: |a| = 2, |b| = √5, a · b = 3: $\\sqrt{4\\cdot5 - 9} = \\sqrt{11}$."
+     ],
+     "jawaban": "√11 ≈ 3,3166"
+    },
+    {
+     "t": "rumus",
+     "nama": "Banyaknya k-vektor basis di Rⁿ",
+     "tex": "\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}",
+     "simbol": [
+      [
+       "k = 2",
+       "bivektor"
+      ],
+      [
+       "k = 3",
+       "trivektor"
+      ]
+     ],
+     "kapan": "Soal \"berapa banyak trivektor di R⁵\"",
+     "catatan": "Di R⁵: 5 vektor, 10 bivektor, 10 trivektor, 5 quadvektor, 1 quintvektor, ditambah 1 skalar; total 2⁵ = 32 komponen multivektor."
+    }
+   ]
+  },
+  {
+   "judul": "Luas segitiga, volume paralelepipedum, dan titik potong garis",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Luas segitiga ABC",
+     "tex": "L = \\tfrac12\\,\\big|(b - a)\\wedge(c - a)\\big| = \\tfrac12\\,\\big|a\\wedge b + b\\wedge c + c\\wedge a\\big|",
+     "simbol": [
+      [
+       "a, b, c",
+       "vektor posisi titik A, B, C"
+      ]
+     ],
+     "kapan": "Luas segitiga dari koordinat titik-titiknya"
+    },
+    {
+     "t": "contoh",
+     "judul": "Luas segitiga",
+     "soal": "Hitung luas segitiga A(1, 1), B(5, 2), C(2, 4) dengan outer product.",
+     "langkah": [
+      "$a \\wedge b = 1\\cdot2 - 1\\cdot5 = -3$, $b \\wedge c = 5\\cdot4 - 2\\cdot2 = 16$, $c \\wedge a = 2\\cdot1 - 4\\cdot1 = -2$ (semua koefisien $e_{12}$).",
+      "Jumlah 11, jadi $L = \\tfrac12\\cdot11 = 5{,}5$.",
+      "Cara lain: $(b - a)\\wedge(c - a) = (4, 1)\\wedge(1, 3) = 12 - 1 = 11$."
+     ],
+     "jawaban": "5,5 satuan luas"
+    },
+    {
+     "t": "rumus",
+     "nama": "Volume paralelepipedum (trivektor)",
+     "tex": "a \\wedge b \\wedge c = \\begin{vmatrix}a_1 & a_2 & a_3\\\\ b_1 & b_2 & b_3\\\\ c_1 & c_2 & c_3\\end{vmatrix}\\,e_{123}",
+     "simbol": [
+      [
+       "e₁₂₃",
+       "e₁ ∧ e₂ ∧ e₃, volume satuan (trivektor)"
+      ],
+      [
+       "determinan",
+       "volume bertanda"
+      ]
+     ],
+     "kapan": "Volume bangun ruang yang dibentuk tiga vektor",
+     "catatan": "Saat menguraikan, hanya suku dengan tiga basis berbeda yang bertahan; suku seperti $e_1 \\wedge e_2 \\wedge e_1$ bernilai nol. Hasilnya sama dengan rumus hasil kali campuran $u \\cdot (v \\times w)$ di aljabar vektor."
+    },
+    {
+     "t": "contoh",
+     "judul": "Volume dan pengaruh urutan",
+     "soal": "Hitung volume yang dibentuk $a = e_1 + 2e_2$, $b = e_2 + e_3$, $c = 2e_1 + e_3$. Berapa $c \\wedge b \\wedge a$?",
+     "langkah": [
+      "$\\det\\begin{pmatrix}1 & 2 & 0\\\\ 0 & 1 & 1\\\\ 2 & 0 & 1\\end{pmatrix} = 1(1 - 0) - 2(0 - 2) + 0 = 5$.",
+      "$a \\wedge b \\wedge c = 5e_{123}$, volume 5.",
+      "Membalik urutan menukar baris pertama dan ketiga determinan: $c \\wedge b \\wedge a = -5e_{123}$."
+     ],
+     "jawaban": "Volume 5; c ∧ b ∧ a = −5e₁₂₃"
+    },
+    {
+     "t": "h",
+     "x": "Titik potong dua garis di bidang"
+    },
+    {
+     "t": "p",
+     "x": "Garis pertama melalui titik R dengan arah a, garis kedua melalui S dengan arah b; keduanya berpotongan di P. Setiap titik pada garis pertama membentuk jajaran genjang yang sama luasnya dengan a, jadi $p \\wedge a = r \\wedge a$. Begitu juga $p \\wedge b = s \\wedge b$. Dari dua persamaan itu p dapat dicari."
+    },
+    {
+     "t": "rumus",
+     "nama": "Titik potong dua garis",
+     "tex": "p = \\frac{(s\\wedge b)\\,a - (r\\wedge a)\\,b}{a\\wedge b}",
+     "simbol": [
+      [
+       "r, s",
+       "vektor posisi titik R dan S pada masing-masing garis"
+      ],
+      [
+       "a, b",
+       "arah kedua garis"
+      ],
+      [
+       "x ∧ y",
+       "di sini cukup koefisien e₁₂-nya (sebuah skalar)"
+      ]
+     ],
+     "kapan": "Soal perpotongan garis dengan aljabar geometri",
+     "catatan": "Diturunkan dengan menulis p = αa + βb: $p \\wedge a = \\beta\\,b \\wedge a$ dan $p \\wedge b = \\alpha\\,a \\wedge b$."
+    },
+    {
+     "t": "contoh",
+     "judul": "Titik potong dua garis",
+     "soal": "Garis pertama melalui R(0, 2) dengan arah $a = e_1 + e_2$; garis kedua melalui S(4, 0) dengan arah $b = e_1 - e_2$. Tentukan titik potongnya.",
+     "langkah": [
+      "$a \\wedge b = 1\\cdot(-1) - 1\\cdot1 = -2$.",
+      "$s \\wedge b = 4\\cdot(-1) - 0\\cdot1 = -4$; $r \\wedge a = 0\\cdot1 - 2\\cdot1 = -2$.",
+      "$p = \\dfrac{-4(1, 1) - (-2)(1, -1)}{-2} = \\dfrac{(-2, -6)}{-2} = (1, 3)$.",
+      "Cek: garis y = x + 2 dan y = −x + 4 berpotongan di (1, 3)."
+     ],
+     "jawaban": "P(1, 3)"
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "a ∧ b: bivektor, luas jajaran genjang berorientasi; |a ∧ b| = |a||b| sin θ",
+  "Antikomutatif, distributif, a ∧ a = 0; e₁ ∧ e₂ ∧ e₁ = 0",
+  "R²: a ∧ b = (a₁b₂ − a₂b₁)e₁₂",
+  "R³: koefisien e₁₂, e₂₃, e₃₁ = komponen z, x, y dari a × b; luas = akar jumlah kuadratnya",
+  "Rⁿ: banyak k-vektor basis C(n, k); R⁴ punya 6 bivektor",
+  "Luas segitiga ½|a∧b + b∧c + c∧a|; volume a ∧ b ∧ c = det · e₁₂₃; titik potong p = [(s∧b)a − (r∧a)b]/(a∧b)"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Bivektor",
+   "belakang": "Hasil a ∧ b: bidang berorientasi dengan luas |a||b| sin θ."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "b ∧ a",
+   "belakang": "−a ∧ b"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "a ∧ a",
+   "belakang": "0"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "a ∧ b di R²",
+   "belakang": "(a₁b₂ − a₂b₁)e₁₂"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "a ∧ b di R³",
+   "belakang": "(a₁b₂ − a₂b₁)e₁₂ + (a₂b₃ − a₃b₂)e₂₃ + (a₃b₁ − a₁b₃)e₃₁"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Hubungan a ∧ b dan a × b",
+   "belakang": "Koefisien e₂₃, e₃₁, e₁₂ sama dengan komponen x, y, z dari a × b; besarnya sama."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Keunggulan outer product dibanding cross product",
+   "belakang": "Berlaku di dimensi berapa pun, bukan hanya R³."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Banyak trivektor basis di R⁵",
+   "belakang": "C(5, 3) = 10"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Volume dari a, b, c",
+   "belakang": "a ∧ b ∧ c = det[a; b; c] e₁₂₃"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "e₁ ∧ e₂ ∧ e₁",
+   "belakang": "0 (basis berulang), bukan volume."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Luas segitiga ABC",
+   "belakang": "½|a ∧ b + b ∧ c + c ∧ a|"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Titik potong dua garis",
+   "belakang": "p = [(s ∧ b)a − (r ∧ a)b] / (a ∧ b)"
+  }
+ ],
+ "soal": [
+  {
+   "id": "b07-1",
+   "level": 1,
+   "tipe": "isian",
+   "soal": "Diketahui $a = 3e_1 - 2e_2$ dan $b = e_1 + 4e_2$. Hitung koefisien $e_{12}$ dari $a \\wedge b$.",
+   "cek": [
+    {
+     "label": "Koefisien e₁₂",
+     "nilai": 14
+    }
+   ],
+   "jawaban": "a ∧ b = 14e₁₂",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$a_1b_2 - a_2b_1 = 3\\cdot4 - (-2)\\cdot1 = 12 + 2 = 14$. Luas jajaran genjangnya 14 dan arahnya berlawanan jarum jam."
+    }
+   ]
+  },
+  {
+   "id": "b07-2",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Untuk $a = e_1 + 2e_2 - e_3$ dan $b = 2e_1 - e_2 + e_3$, tuliskan koefisien $e_{12}$, $e_{23}$, $e_{31}$ dari $a \\wedge b$, lalu luas jajaran genjangnya.",
+   "cek": [
+    {
+     "label": "Koefisien e₁₂",
+     "nilai": -5
+    },
+    {
+     "label": "Koefisien e₂₃",
+     "nilai": 1
+    },
+    {
+     "label": "Koefisien e₃₁",
+     "nilai": -3
+    },
+    {
+     "label": "Luas",
+     "nilai": 5.9161,
+     "tol": 0.002
+    }
+   ],
+   "jawaban": "a ∧ b = −5e₁₂ + e₂₃ − 3e₃₁, luas √35",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$e_{12}$: $1\\cdot(-1) - 2\\cdot2 = -5$. $e_{23}$: $2\\cdot1 - (-1)(-1) = 1$. $e_{31}$: $(-1)\\cdot2 - 1\\cdot1 = -3$. Luas $= \\sqrt{25 + 1 + 9} = \\sqrt{35} \\approx 5{,}916$."
+    }
+   ]
+  },
+  {
+   "id": "b07-3",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Multivektor di R⁵ dibentuk dari basis e₁, e₂, e₃, e₄, e₅. Banyaknya trivektor basisnya adalah:",
+   "pilihan": [
+    "3",
+    "5",
+    "10",
+    "15",
+    "20"
+   ],
+   "jawaban": "10",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Trivektor basis dipilih dari 3 vektor basis berbeda tanpa memperhatikan urutan: $\\binom{5}{3} = 10$."
+    }
+   ]
+  },
+  {
+   "id": "b07-4",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Hitung volume paralelepipedum yang dibentuk $a = e_1 + e_2$, $b = e_2 + 2e_3$, dan $c = 3e_1 + e_3$, yaitu koefisien $e_{123}$ dari $a \\wedge b \\wedge c$.",
+   "cek": [
+    {
+     "label": "Koefisien e₁₂₃",
+     "nilai": 7
+    }
+   ],
+   "jawaban": "7",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$\\det\\begin{pmatrix}1 & 1 & 0\\\\ 0 & 1 & 2\\\\ 3 & 0 & 1\\end{pmatrix} = 1(1 - 0) - 1(0 - 6) + 0 = 7$. Volumenya 7."
+    }
+   ]
+  },
+  {
+   "id": "b07-5",
+   "level": 3,
+   "tipe": "hitungan",
+   "soal": "Garis pertama melalui R(0, 1) dengan arah $a = 2e_1 + e_2$; garis kedua melalui S(3, 0) dengan arah $b = e_2$. Tentukan titik potongnya dengan rumus outer product.",
+   "cek": [
+    {
+     "label": "x",
+     "nilai": 3
+    },
+    {
+     "label": "y",
+     "nilai": 2.5,
+     "tol": 0.001
+    }
+   ],
+   "jawaban": "P(3; 2,5)",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$a \\wedge b = 2\\cdot1 - 1\\cdot0 = 2$. $s \\wedge b = 3\\cdot1 - 0\\cdot0 = 3$. $r \\wedge a = 0\\cdot1 - 1\\cdot2 = -2$. $p = \\dfrac{3(2, 1) + 2(0, 1)}{2} = \\dfrac{(6, 5)}{2} = (3;\\ 2{,}5)$. Cek: garis pertama y = 1 + x/2 memberi y = 2,5 pada x = 3."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,494 @@
+{
+ "id": "bab-04",
+ "nomor": 4,
+ "judul": "Dekomposisi LU dan QR",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-03"
+ ],
+ "sumber": "Slide Algeo #23 Dekomposisi LU (versi 2025, 42 slide) dan Algeo #24 Dekomposisi QR (versi 2025, 24 slide)",
+ "satuKalimat": "LU menulis A sebagai matriks segitiga bawah kali segitiga atas sehingga SPL cukup diselesaikan dengan dua substitusi; QR menulis A sebagai matriks ortonormal kali segitiga atas lewat Gram-Schmidt.",
+ "jembatan": "Eliminasi Gauss yang kamu pakai sebelum UTS ternyata diam-diam menghasilkan dua matriks: pengali-pengali OBE (yang menjadi L) dan hasil akhirnya (U). Dekomposisi LU menyimpan keduanya, jadi SPL dengan matriks A yang sama tetapi ruas kanan b berbeda-beda bisa diselesaikan cepat. QR memakai proses Gram-Schmidt dari materi ruang vektor. Bersama SVD di [[bab-03]], ini tiga dekomposisi yang dipelajari; UAS biasanya menguji definisi dan sifatnya lewat pilihan ganda, dan kadang hitungan LU atau QR kecil.",
+ "bagian": [
+  {
+   "judul": "LU memfaktorkan matriks persegi menjadi segitiga bawah kali segitiga atas",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Dekomposisi LU",
+     "x": "Jika A matriks persegi non-singular, A dapat difaktorkan menjadi $A = LU$ dengan L matriks **segitiga bawah** (lower) dan U matriks **segitiga atas** (upper). Di slide (dan banyak literatur), diagonal utama L semuanya 1. Di buku Howard Anton, yang diagonalnya 1 adalah U. Ada dua metode: **LU-Gauss** (berdasarkan eliminasi Gauss) dan **reduksi Crout** (berdasarkan kesamaan dua matriks)."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 196\"><title>Dekomposisi LU: A menjadi segitiga bawah kali segitiga atas</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"30\" width=\"120\" height=\"120\" rx=\"6\"/><text class=\"teks tebal\" x=\"80\" y=\"96\" text-anchor=\"middle\">A</text><text class=\"teks-redup teks-kecil\" x=\"80\" y=\"176\" text-anchor=\"middle\">persegi, n × n</text><text class=\"teks tebal\" x=\"164\" y=\"96\" text-anchor=\"middle\">=</text><rect class=\"kotak\" x=\"190\" y=\"30\" width=\"120\" height=\"120\" rx=\"6\"/><polygon class=\"isi-hijau\" points=\"196,36 196,144 304,144\"/><text class=\"teks-redup teks-kecil\" x=\"250\" y=\"176\" text-anchor=\"middle\">segitiga bawah, diagonal 1</text><text class=\"teks tebal\" x=\"226\" y=\"126\" text-anchor=\"middle\">L</text><rect class=\"kotak\" x=\"340\" y=\"30\" width=\"120\" height=\"120\" rx=\"6\"/><polygon class=\"isi-kuning\" points=\"346,36 454,36 454,144\"/><text class=\"teks-redup teks-kecil\" x=\"400\" y=\"176\" text-anchor=\"middle\">segitiga atas</text><text class=\"teks tebal\" x=\"434\" y=\"70\" text-anchor=\"middle\">U</text><text class=\"teks teks-kecil\" x=\"500\" y=\"70\" text-anchor=\"start\">Ly = b: maju</text><text class=\"teks teks-kecil\" x=\"500\" y=\"96\" text-anchor=\"start\">Ux = y: mundur</text><text class=\"teks-kuning teks-kecil\" x=\"500\" y=\"132\" text-anchor=\"start\">det A = (−1)ᵖ u₁₁u₂₂…uₙₙ</text></svg>",
+     "caption": "Bentuk L dan U, dan dua pemakaian utamanya"
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Matriks segitiga bawah",
+       "en": "lower triangular",
+       "arti": "Semua elemen di atas diagonal utama nol."
+      },
+      {
+       "term": "Matriks segitiga atas",
+       "en": "upper triangular",
+       "arti": "Semua elemen di bawah diagonal utama nol."
+      },
+      {
+       "term": "Pengali",
+       "en": "multiplier",
+       "arti": "m_ik = a_ik / a_kk, bilangan yang dipakai untuk menolkan elemen (i, k) pada eliminasi Gauss."
+      },
+      {
+       "term": "Penyulihan maju / mundur",
+       "en": "forward / backward substitution",
+       "arti": "Menyelesaikan SPL segitiga dari baris pertama ke bawah (maju) atau dari baris terakhir ke atas (mundur)."
+      },
+      {
+       "term": "Matriks permutasi",
+       "arti": "Matriks identitas yang barisnya ditukar; mencatat pertukaran baris, determinannya ±1."
+      }
+     ]
+    },
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Tulis A = IA",
+       "x": "Mulai dengan L = I dan U = A."
+      },
+      {
+       "judul": "Eliminasi Gauss pada U",
+       "x": "Untuk membuat nol di bawah pivot $u_{kk}$, kurangkan baris i dengan $m_{ik} = a_{ik}/a_{kk}$ kali baris k."
+      },
+      {
+       "judul": "Simpan pengali di L",
+       "x": "Tulis $m_{ik}$ tepat di posisi (i, k) matriks L, posisi yang baru saja dinolkan di U."
+      },
+      {
+       "judul": "Selesai",
+       "x": "Setelah semua elemen di bawah diagonal U nol, A = LU."
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "LU-Gauss tanpa pertukaran baris",
+     "soal": "Faktorkan $A = \\begin{pmatrix}2 & 1 & 1\\\\ 4 & 3 & 3\\\\ 8 & 7 & 9\\end{pmatrix}$.",
+     "langkah": [
+      "Kolom 1: $m_{21} = 4/2 = 2$, $m_{31} = 8/2 = 4$. $R_2 - 2R_1 = (0, 1, 1)$, $R_3 - 4R_1 = (0, 3, 5)$.",
+      "Kolom 2: $m_{32} = 3/1 = 3$. $R_3 - 3R_2 = (0, 0, 2)$.",
+      "$L = \\begin{pmatrix}1 & 0 & 0\\\\ 2 & 1 & 0\\\\ 4 & 3 & 1\\end{pmatrix}$, $U = \\begin{pmatrix}2 & 1 & 1\\\\ 0 & 1 & 1\\\\ 0 & 0 & 2\\end{pmatrix}$."
+     ],
+     "jawaban": "L berisi pengali 2, 4, 3 di bawah diagonal; U = [[2, 1, 1], [0, 1, 1], [0, 0, 2]]"
+    }
+   ]
+  },
+  {
+   "judul": "Dengan A = LU, SPL Ax = b diselesaikan dengan penyulihan maju lalu mundur",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Karena $A\\mathbf{x} = LU\\mathbf{x} = \\mathbf{b}$, misalkan $U\\mathbf{x} = \\mathbf{y}$. Maka $L\\mathbf{y} = \\mathbf{b}$. L segitiga bawah, jadi $y_1$ langsung terbaca, lalu $y_2$, dan seterusnya (**penyulihan maju**, forward substitution). Setelah y diketahui, $U\\mathbf{x} = \\mathbf{y}$ diselesaikan dari baris terakhir ke atas (**penyulihan mundur**, backward substitution)."
+    },
+    {
+     "t": "contoh",
+     "judul": "Menyelesaikan SPL dengan L dan U di atas",
+     "soal": "Selesaikan $A\\mathbf{x} = (4, 10, 24)$ untuk A pada contoh sebelumnya.",
+     "langkah": [
+      "Ly = b: $y_1 = 4$; $2y_1 + y_2 = 10 \\Rightarrow y_2 = 2$; $4y_1 + 3y_2 + y_3 = 24 \\Rightarrow y_3 = 2$.",
+      "Ux = y: $2x_3 = 2 \\Rightarrow x_3 = 1$; $x_2 + x_3 = 2 \\Rightarrow x_2 = 1$; $2x_1 + x_2 + x_3 = 4 \\Rightarrow x_1 = 1$."
+     ],
+     "jawaban": "x = (1, 1, 1)"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Keuntungannya terasa bila ada banyak SPL dengan A sama tetapi b berbeda: faktorisasi LU dikerjakan sekali, lalu setiap b hanya butuh dua substitusi yang murah."
+    },
+    {
+     "t": "h",
+     "x": "Bila pivot bernilai nol"
+    },
+    {
+     "t": "p",
+     "x": "Kalau pivot $a_{kk}$ menjadi 0 di tengah eliminasi, tukar baris itu dengan baris di bawahnya yang pivotnya tidak nol. Pertukaran yang sama harus dilakukan pada **vektor b** dan pada **pengali yang sudah tersimpan** di L (bagian di kiri diagonal), sehingga sebenarnya yang difaktorkan adalah A dengan baris tertukar."
+    },
+    {
+     "t": "contoh",
+     "judul": "LU-Gauss dengan pertukaran baris",
+     "soal": "Selesaikan $\\begin{pmatrix}1 & 1 & 1\\\\ 2 & 2 & 5\\\\ 4 & 6 & 8\\end{pmatrix}\\mathbf{x} = \\begin{pmatrix}3\\\\ 9\\\\ 18\\end{pmatrix}$ dengan LU.",
+     "langkah": [
+      "$m_{21} = 2$, $m_{31} = 4$: baris 2 menjadi (0, 0, 3), baris 3 menjadi (0, 2, 4). Pivot $u_{22} = 0$.",
+      "Tukar $R_2 \\leftrightarrow R_3$, termasuk pengalinya di L dan elemen b: b menjadi (3, 18, 9).",
+      "$L = \\begin{pmatrix}1&0&0\\\\4&1&0\\\\2&0&1\\end{pmatrix}$, $U = \\begin{pmatrix}1&1&1\\\\0&2&4\\\\0&0&3\\end{pmatrix}$ (tidak perlu eliminasi lagi karena $m_{32} = 0$).",
+      "Ly = (3, 18, 9): y = (3, 6, 3). Ux = y: $x_3 = 1$, $x_2 = (6 - 4)/2 = 1$, $x_1 = 3 - 1 - 1 = 1$."
+     ],
+     "jawaban": "x = (1, 1, 1), dengan satu kali pertukaran baris"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Tidak semua matriks persegi bisa difaktorkan LU. Kalau setelah eliminasi seluruh sisa kolom di bawah pivot nol (misalnya satu baris U menjadi nol semua dan pengali berikutnya tidak bisa ditentukan), faktorisasi berhenti. Ini terjadi pada matriks singular. Pernyataan \"semua matriks bujur sangkar dapat didekomposisi LU\" salah."
+    }
+   ]
+  },
+  {
+   "judul": "Reduksi Crout menghitung L dan U langsung dari kesamaan LU = A",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Tulis L (diagonal 1) dan U dengan elemen yang belum diketahui, kalikan, lalu samakan dengan A elemen demi elemen. Urutannya: baris 1 U, kolom 1 L, baris 2 U, kolom 2 L, dan seterusnya. Slide menyebut nama lain metode ini reduksi Cholesky atau Doolittle."
+    },
+    {
+     "t": "rumus",
+     "nama": "Rumus Crout (n × n)",
+     "tex": "u_{pj} = a_{pj} - \\sum_{k=1}^{p-1} l_{pk}u_{kj}\\ \\ (j \\ge p), \\qquad l_{iq} = \\dfrac{a_{iq} - \\sum_{k=1}^{q-1} l_{ik}u_{kq}}{u_{qq}}\\ \\ (i > q)",
+     "simbol": [
+      [
+       "u_pj",
+       "elemen baris p matriks U"
+      ],
+      [
+       "l_iq",
+       "elemen kolom q matriks L, di bawah diagonal"
+      ],
+      [
+       "u_qq",
+       "tidak boleh nol; bila nol, tukar baris A dan b"
+      ]
+     ],
+     "kapan": "Soal meminta metode Crout, atau LU tanpa menuliskan OBE",
+     "catatan": "Untuk 3 × 3: $u_{1j} = a_{1j}$; $l_{21} = a_{21}/u_{11}$, $l_{31} = a_{31}/u_{11}$; $u_{22} = a_{22} - l_{21}u_{12}$, $u_{23} = a_{23} - l_{21}u_{13}$; $l_{32} = (a_{32} - l_{31}u_{12})/u_{22}$; $u_{33} = a_{33} - l_{31}u_{13} - l_{32}u_{23}$."
+    },
+    {
+     "t": "contoh",
+     "judul": "Crout pada matriks yang sama",
+     "soal": "Faktorkan $A = \\begin{pmatrix}2 & 1 & 1\\\\ 4 & 3 & 3\\\\ 8 & 7 & 9\\end{pmatrix}$ dengan Crout.",
+     "langkah": [
+      "Baris 1 U: $u_{11} = 2$, $u_{12} = 1$, $u_{13} = 1$.",
+      "Kolom 1 L: $l_{21} = 4/2 = 2$, $l_{31} = 8/2 = 4$.",
+      "Baris 2 U: $u_{22} = 3 - 2\\cdot1 = 1$, $u_{23} = 3 - 2\\cdot1 = 1$. Kolom 2 L: $l_{32} = (7 - 4\\cdot1)/1 = 3$.",
+      "$u_{33} = 9 - 4\\cdot1 - 3\\cdot1 = 2$."
+     ],
+     "jawaban": "Sama dengan hasil LU-Gauss"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Elemen di bawah diagonal U selalu nol dan diagonal L selalu 1, jadi keduanya bisa disimpan dalam satu matriks n × n (pengali L di bawah diagonal, U di diagonal ke atas), bahkan menimpa A. Karena itu LU disebut juga metode **kompaksi memori**."
+    }
+   ]
+  },
+  {
+   "judul": "Determinan dari LU adalah hasil kali diagonal U, dengan tanda dari pertukaran baris",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Determinan lewat LU",
+     "tex": "\\det(A) = (-1)^p\\,\\det(L)\\det(U) = (-1)^p\\,u_{11}u_{22}\\cdots u_{nn}",
+     "simbol": [
+      [
+       "p",
+       "banyak pertukaran baris selama LU-Gauss"
+      ],
+      [
+       "det(L)",
+       "= 1 karena diagonal L semuanya 1"
+      ]
+     ],
+     "kapan": "Menghitung determinan matriks besar tanpa ekspansi kofaktor",
+     "catatan": "Tanpa pertukaran baris p = 0. Dengan pertukaran, yang difaktorkan sebenarnya PA = LU dengan P matriks permutasi, dan det(P) = (−1)ᵖ."
+    },
+    {
+     "t": "contoh",
+     "judul": "Determinan dari dua contoh LU",
+     "soal": "Hitung determinan kedua matriks pada contoh LU-Gauss di atas.",
+     "langkah": [
+      "Tanpa pertukaran: det = 2 · 1 · 2 = 4.",
+      "Dengan satu pertukaran: det = (−1)¹ · 1 · 2 · 3 = −6.",
+      "Cek kedua dengan kofaktor: 1(16 − 30) − 1(16 − 20) + 1(12 − 8) = −6."
+     ],
+     "jawaban": "4 dan −6"
+    }
+   ]
+  },
+  {
+   "judul": "QR memfaktorkan A menjadi matriks ortonormal kali segitiga atas",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Dekomposisi QR",
+     "x": "Memfaktorkan matriks $m \\times n$ (kolom bebas linier) menjadi $A = QR$, dengan Q berukuran $m \\times n$ yang kolom-kolomnya **ortonormal** dan R matriks **segitiga atas** $n \\times n$. Untuk A non-singular, Q dan R unik bila diagonal R dipilih positif. Salah satu cara menghitungnya adalah proses **Gram-Schmidt**."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 260\"><title>Gram-Schmidt: kurangi a₂ dengan proyeksinya pada e₁, sisanya tegak lurus e₁</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-putus\" x1=\"60\" y1=\"220\" x2=\"660\" y2=\"220\"/><line class=\"garis-kuning\" x1=\"160\" y1=\"220\" x2=\"400\" y2=\"220\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"300\" y=\"244\" text-anchor=\"middle\">e₁ (arah a₁)</text><line class=\"garis\" x1=\"160\" y1=\"220\" x2=\"520\" y2=\"60\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"470\" y=\"52\" text-anchor=\"middle\">a₂</text><line class=\"garis-putus\" x1=\"520\" y1=\"60\" x2=\"520\" y2=\"220\"/><line class=\"garis\" x1=\"160\" y1=\"220\" x2=\"520\" y2=\"220\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"240\" text-anchor=\"middle\">(a₂·e₁)e₁</text><line class=\"garis-kuning\" x1=\"160\" y1=\"220\" x2=\"160\" y2=\"60\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"140\" y=\"52\" text-anchor=\"start\">u₂ = a₂ − (a₂·e₁)e₁</text><rect class=\"kotak\" x=\"512\" y=\"212\" width=\"8\" height=\"8\" rx=\"0\"/></svg>",
+     "caption": "Setiap kolom baru dikurangi proyeksinya pada arah-arah sebelumnya"
+    },
+    {
+     "t": "rumus",
+     "nama": "Gram-Schmidt untuk QR",
+     "tex": "\\mathbf{u}_{k+1} = \\mathbf{a}_{k+1} - \\sum_{j=1}^{k}(\\mathbf{a}_{k+1}\\cdot\\mathbf{e}_j)\\,\\mathbf{e}_j, \\qquad \\mathbf{e}_{k+1} = \\dfrac{\\mathbf{u}_{k+1}}{\\lVert\\mathbf{u}_{k+1}\\rVert}",
+     "simbol": [
+      [
+       "aₖ",
+       "kolom ke-k matriks A"
+      ],
+      [
+       "eₖ",
+       "kolom ke-k matriks Q"
+      ],
+      [
+       "u₁ = a₁",
+       "langkah awal"
+      ]
+     ],
+     "kapan": "Membentuk kolom-kolom Q satu per satu"
+    },
+    {
+     "t": "rumus",
+     "nama": "Isi Q dan R",
+     "tex": "Q = [\\mathbf{e}_1\\ \\mathbf{e}_2\\ \\cdots\\ \\mathbf{e}_n], \\qquad R = \\begin{pmatrix}\\mathbf{a}_1\\cdot\\mathbf{e}_1 & \\mathbf{a}_2\\cdot\\mathbf{e}_1 & \\cdots\\\\ 0 & \\mathbf{a}_2\\cdot\\mathbf{e}_2 & \\cdots\\\\ 0 & 0 & \\ddots\\end{pmatrix} = Q^TA",
+     "simbol": [
+      [
+       "r_ij = aⱼ·eᵢ",
+       "untuk i ≤ j, nol di bawah diagonal"
+      ]
+     ],
+     "kapan": "Setelah Q didapat, R bisa dari tabel hasil kali titik atau langsung R = QᵀA"
+    },
+    {
+     "t": "contoh",
+     "judul": "QR matriks 3 × 2",
+     "soal": "Dekomposisi $A = \\begin{pmatrix}1 & 2\\\\ 0 & 1\\\\ 1 & 0\\end{pmatrix}$ menjadi QR.",
+     "langkah": [
+      "$\\mathbf{u}_1 = \\mathbf{a}_1 = (1, 0, 1)$, $\\lVert\\mathbf{u}_1\\rVert = \\sqrt2$, $\\mathbf{e}_1 = \\tfrac{1}{\\sqrt2}(1, 0, 1)$.",
+      "$\\mathbf{a}_2\\cdot\\mathbf{e}_1 = 2/\\sqrt2 = \\sqrt2$. $\\mathbf{u}_2 = (2, 1, 0) - \\sqrt2\\,\\mathbf{e}_1 = (2, 1, 0) - (1, 0, 1) = (1, 1, -1)$.",
+      "$\\lVert\\mathbf{u}_2\\rVert = \\sqrt3$, $\\mathbf{e}_2 = \\tfrac{1}{\\sqrt3}(1, 1, -1)$, dan $\\mathbf{a}_2\\cdot\\mathbf{e}_2 = 3/\\sqrt3 = \\sqrt3$.",
+      "$Q = \\begin{pmatrix}1/\\sqrt2 & 1/\\sqrt3\\\\ 0 & 1/\\sqrt3\\\\ 1/\\sqrt2 & -1/\\sqrt3\\end{pmatrix}$, $R = \\begin{pmatrix}\\sqrt2 & \\sqrt2\\\\ 0 & \\sqrt3\\end{pmatrix}$."
+     ],
+     "jawaban": "Q berukuran 3 × 2, R = [[√2, √2], [0, √3]]"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "QR **tidak unik**: mengganti tanda $\\mathbf{e}_i$ (dan baris ke-i R) tetap memberi QR yang sah. Untuk A berukuran $m \\times n$ dengan $m > n$, Q berukuran $m \\times n$ dan R $n \\times n$, jadi Q bukan matriks persegi dan determinannya tidak terdefinisi. Bila A persegi, $\\det(A) = \\det(Q)\\det(R) = \\pm\\,r_{11}r_{22}\\cdots r_{nn}$ karena det Q = ±1."
+    },
+    {
+     "t": "p",
+     "x": "Di Python, QR tersedia langsung: `Q, R = numpy.linalg.qr(A)`. Tanda kolomnya bisa berbeda dengan hitungan tangan karena alasan ketidakunikan di atas."
+    }
+   ]
+  },
+  {
+   "judul": "QR menyelesaikan SPL lewat Rx = Qᵀb",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "SPL dengan QR",
+     "tex": "A\\mathbf{x} = \\mathbf{b} \\;\\Rightarrow\\; QR\\mathbf{x} = \\mathbf{b} \\;\\Rightarrow\\; R\\mathbf{x} = Q^T\\mathbf{b}",
+     "simbol": [
+      [
+       "Qᵀ",
+       "pengganti Q⁻¹ karena kolom Q ortonormal"
+      ]
+     ],
+     "kapan": "Diselesaikan dengan penyulihan mundur karena R segitiga atas"
+    },
+    {
+     "t": "contoh",
+     "judul": "SPL 2 × 2 dengan QR",
+     "soal": "Selesaikan $3x_1 + x_2 = 5$, $4x_1 + 2x_2 = 6$ dengan dekomposisi QR.",
+     "langkah": [
+      "$\\mathbf{e}_1 = \\tfrac15(3, 4)$. $\\mathbf{a}_2\\cdot\\mathbf{e}_1 = \\tfrac{11}{5}$. $\\mathbf{u}_2 = (1, 2) - \\tfrac{11}{25}(3, 4) = (-\\tfrac{8}{25}, \\tfrac{6}{25})$, panjang $\\tfrac25$, jadi $\\mathbf{e}_2 = (-\\tfrac45, \\tfrac35)$.",
+      "$R = \\begin{pmatrix}5 & 11/5\\\\ 0 & 2/5\\end{pmatrix}$. $Q^T\\mathbf{b} = (\\tfrac{3\\cdot5 + 4\\cdot6}{5}, \\tfrac{-4\\cdot5 + 3\\cdot6}{5}) = (\\tfrac{39}{5}, -\\tfrac25)$.",
+      "Mundur: $\\tfrac25x_2 = -\\tfrac25 \\Rightarrow x_2 = -1$; $5x_1 + \\tfrac{11}{5}(-1) = \\tfrac{39}{5} \\Rightarrow x_1 = 2$."
+     ],
+     "jawaban": "x₁ = 2, x₂ = −1"
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "LU: A (persegi, non-singular) = L segitiga bawah (diagonal 1) × U segitiga atas",
+  "LU-Gauss: pengali OBE m_ik disimpan di L; pertukaran baris juga dilakukan pada b dan pengali di L",
+  "Ax = b: Ly = b (maju), lalu Ux = y (mundur)",
+  "Crout: samakan LU = A elemen demi elemen; u_qq tidak boleh nol",
+  "det A = (−1)ᵖ u₁₁u₂₂…uₙₙ",
+  "QR: Q kolom ortonormal (Gram-Schmidt), R = QᵀA segitiga atas; tidak unik (tanda); Ax = b → Rx = Qᵀb"
+ ],
+ "flashcard": [
+  {
+   "jenis": "rumus",
+   "depan": "Dekomposisi LU",
+   "belakang": "A = LU, L segitiga bawah (diagonal 1), U segitiga atas"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Dua metode LU di kuliah",
+   "belakang": "LU-Gauss (eliminasi Gauss) dan reduksi Crout (kesamaan LU = A)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Isi L pada LU-Gauss",
+   "belakang": "Pengali m_ik = a_ik/a_kk di posisi (i, k)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Menyelesaikan Ax = b dengan LU",
+   "belakang": "Ly = b dengan penyulihan maju, lalu Ux = y dengan penyulihan mundur."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Pivot nol saat LU-Gauss",
+   "belakang": "Tukar baris; tukar juga elemen b dan pengali yang sudah ada di L."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Determinan dari LU",
+   "belakang": "det A = (−1)ᵖ × hasil kali diagonal U"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Apakah setiap matriks persegi punya LU?",
+   "belakang": "Tidak; misalnya matriks singular yang eliminasinya macet."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Dekomposisi QR",
+   "belakang": "A = QR, Q kolom ortonormal, R segitiga atas"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Gram-Schmidt",
+   "belakang": "u_{k+1} = a_{k+1} − Σ(a_{k+1}·eⱼ)eⱼ, e = u/‖u‖"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Cara cepat R",
+   "belakang": "R = QᵀA"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "SPL dengan QR",
+   "belakang": "Rx = Qᵀb, lalu penyulihan mundur"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Ukuran Q dan R untuk A m × n (m > n)",
+   "belakang": "Q m × n, R n × n."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b04-1",
+   "level": 1,
+   "tipe": "isian",
+   "soal": "Pada LU-Gauss untuk $A = \\begin{pmatrix}3 & 1 & 2\\\\ 6 & 4 & 5\\\\ -3 & 3 & 4\\end{pmatrix}$, tentukan $l_{21}$, $l_{31}$, $l_{32}$, dan $u_{33}$.",
+   "cek": [
+    {
+     "label": "l₂₁",
+     "nilai": 2
+    },
+    {
+     "label": "l₃₁",
+     "nilai": -1
+    },
+    {
+     "label": "l₃₂",
+     "nilai": 2
+    },
+    {
+     "label": "u₃₃",
+     "nilai": 4
+    }
+   ],
+   "jawaban": "l₂₁ = 2, l₃₁ = −1, l₃₂ = 2, u₃₃ = 4",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$R_2 - 2R_1 = (0, 2, 1)$, $R_3 + R_1 = (0, 4, 6)$, jadi $l_{21} = 2$ dan $l_{31} = -1$. Lalu $l_{32} = 4/2 = 2$ dan $R_3 - 2R_2 = (0, 0, 4)$, sehingga $u_{33} = 4$. U = [[3, 1, 2], [0, 2, 1], [0, 0, 4]] dan det A = 3 · 2 · 4 = 24."
+    }
+   ]
+  },
+  {
+   "id": "b04-2",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Diketahui $A = LU$ dengan $L = \\begin{pmatrix}1 & 0\\\\ 3 & 1\\end{pmatrix}$ dan $U = \\begin{pmatrix}2 & 1\\\\ 0 & -1\\end{pmatrix}$. Selesaikan $A\\mathbf{x} = (5, 12)$.",
+   "cek": [
+    {
+     "label": "x₁",
+     "nilai": 1
+    },
+    {
+     "label": "x₂",
+     "nilai": 3
+    }
+   ],
+   "jawaban": "y = (5, −3); x = (1, 3)",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Ly = b: $y_1 = 5$, $3\\cdot5 + y_2 = 12 \\Rightarrow y_2 = -3$. Ux = y: $-x_2 = -3 \\Rightarrow x_2 = 3$; $2x_1 + 3 = 5 \\Rightarrow x_1 = 1$. Cek: A = LU = [[2, 1], [6, 2]] dan (2 + 3, 6 + 6) = (5, 12)."
+    }
+   ]
+  },
+  {
+   "id": "b04-3",
+   "level": 2,
+   "tipe": "pg",
+   "soal": "Matriks A berukuran 4 × 1 (satu kolom tak nol) didekomposisi menjadi A = QR. Pernyataan yang benar:",
+   "pilihan": [
+    "Q berukuran 4 × 1 dan R berukuran 1 × 1",
+    "Q berukuran 4 × 4 dan det Q = 1",
+    "det A = |det R|",
+    "R berukuran 4 × 1"
+   ],
+   "jawaban": "Q berukuran 4 × 1 dan R berukuran 1 × 1",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Untuk A $m \\times n$, Q berukuran $m \\times n$ dan R $n \\times n$. Di sini Q = a₁/‖a₁‖ (4 × 1) dan R = (‖a₁‖). A dan Q tidak persegi, jadi determinannya tidak terdefinisi."
+    }
+   ]
+  },
+  {
+   "id": "b04-4",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Pada dekomposisi QR matriks $A = \\begin{pmatrix}1 & 1\\\\ 1 & 3\\end{pmatrix}$ dengan Gram-Schmidt (diagonal R positif), tentukan $r_{11}$, $r_{12}$, dan $r_{22}$.",
+   "cek": [
+    {
+     "label": "r₁₁",
+     "nilai": 1.4142,
+     "tol": 0.002
+    },
+    {
+     "label": "r₁₂",
+     "nilai": 2.8284,
+     "tol": 0.002
+    },
+    {
+     "label": "r₂₂",
+     "nilai": 1.4142,
+     "tol": 0.002
+    }
+   ],
+   "jawaban": "r₁₁ = √2, r₁₂ = 2√2, r₂₂ = √2",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$\\mathbf{e}_1 = \\tfrac{1}{\\sqrt2}(1, 1)$, $r_{11} = \\lVert\\mathbf{a}_1\\rVert = \\sqrt2$. $r_{12} = \\mathbf{a}_2\\cdot\\mathbf{e}_1 = 4/\\sqrt2 = 2\\sqrt2$. $\\mathbf{u}_2 = (1, 3) - 2\\sqrt2\\,\\mathbf{e}_1 = (1, 3) - (2, 2) = (-1, 1)$, jadi $r_{22} = \\lVert\\mathbf{u}_2\\rVert = \\sqrt2$. Cek: det A = 2 = √2 · √2."
+    }
+   ]
+  }
+ ]
+}
