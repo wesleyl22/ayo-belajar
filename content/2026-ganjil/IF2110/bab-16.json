@@ -647,7 +647,7 @@
     },
     {
      "t": "p",
-     "x": "Dengan type multilist di bab ini, tulis fungsi nbSucc(g: Graph, x: integer) → integer yang menghitung banyak busur keluar dari simpul x (0 bila x tidak ada)."
+     "x": "Dengan type multilist di atas, tulis fungsi nbSucc(g: Graph, x: integer) → integer yang menghitung banyak busur keluar dari simpul x (0 bila x tidak ada)."
     }
    ],
    "jawaban": "searchNode, lalu hitung panjang trailer",
@@ -720,7 +720,22 @@
    "id": "b16-5",
    "level": 2,
    "tipe": "hitungan",
-   "soal": "Graf tak berarah 4 simpul punya busur (1,2), (1,3), (2,3), (3,4), dan loop (4,4). Fungsi h menjumlahkan g.m[i, j] untuk i = 1..n dan j = i..n (segitiga atas termasuk diagonal). Berapa h(g)? Berapa hasilnya bila j dimulai dari 1?",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type dan fungsi berikut."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "KAMUS\n  constant NMAX: integer = 100\n  type Graph: < nNode: integer,     { simpul bernomor 1..nNode }\n                m: matrix [1..NMAX, 1..NMAX] of integer >\n  { m[i,j]: banyaknya busur antara simpul i dan j; graf tak berarah,\n    jadi m simetris; loop di simpul i membuat m[i,i] = 1 }\n\nfunction h(g: Graph) → integer\nKAMUS LOKAL\n  i, j, n: integer\nALGORITMA\n  n ← 0\n  i traversal [1..g.nNode]\n    j traversal [i..g.nNode]\n      n ← n + g.m[i,j]\n  → n",
+     "caption": "Type adjacency matrix dan fungsi yang dibaca"
+    },
+    {
+     "t": "p",
+     "x": "Graf tak berarah 4 simpul punya busur (1,2), (1,3), (2,3), (3,4), dan loop (4,4). Berapa h(g)? Berapa hasilnya bila baris j traversal [i..g.nNode] diganti j traversal [1..g.nNode]?"
+    }
+   ],
    "jawaban": "h(g) = 5; bila j dari 1 hasilnya 9",
    "pembahasan": [
     {

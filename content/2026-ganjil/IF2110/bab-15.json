@@ -845,7 +845,7 @@
     },
     {
      "t": "p",
-     "x": "Tulis fungsi countRange(p: BinTree, a, b: integer) → integer yang menjumlahkan count semua key k dengan a ≤ k ≤ b pada BST p. Manfaatkan sifat BST agar tidak menelusuri subpohon yang pasti di luar rentang. Berapa hasilnya untuk BST soal 1 dengan a = 30, b = 60?"
+     "x": "Tulis fungsi countRange(p: BinTree, a, b: integer) → integer yang menjumlahkan count semua key k dengan a ≤ k ≤ b pada BST p. Manfaatkan sifat BST agar tidak menelusuri subpohon yang pasti di luar rentang. Berapa hasilnya untuk BST hasil sisip 50, 30, 70, 20, 40, 60, 80, 30, 45 (insSearchTree) dengan a = 30, b = 60?"
     }
    ],
    "petunjuk": "Subpohon kiri hanya perlu ditelusuri bila key akar > a; subpohon kanan bila key akar < b.",
@@ -891,7 +891,7 @@
     },
     {
      "t": "p",
-     "x": "Dari BST soal 1, hapus key 50 dengan aturan delBTree. Apa akar barunya dan bagaimana preorder hasilnya?"
+     "x": "BST dibentuk dengan insSearchTree untuk key 50, 30, 70, 20, 40, 60, 80, 30, 45 (count awal 1). Hapus key 50 dengan aturan delBTree. Apa akar barunya dan bagaimana preorder hasilnya?"
     }
    ],
    "jawaban": "Akar baru 45; pre-order 45 30 20 40 70 60 80",

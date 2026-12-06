@@ -376,7 +376,7 @@
     },
     {
      "t": "p",
-     "x": "Dengan type alternatif 3 di bab ini, tulis prosedur ListMKDosen(input FirstRel: AdrRel, input pd: AdrDosen) yang menuliskan nama semua mata kuliah yang diajar dosen pd, atau pesan bila tidak ada."
+     "x": "Dengan type alternatif 3 di atas, tulis prosedur ListMKDosen(input FirstRel: AdrRel, input pd: AdrDosen) yang menuliskan nama semua mata kuliah yang diajar dosen pd, atau pesan bila tidak ada."
     }
    ],
    "jawaban": "Traversal list relasi, cetak r↑.mk↑.nama bila r↑.dosen = pd, hitung untuk pesan",
