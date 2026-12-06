@@ -382,6 +382,12 @@
      "t": "p",
      "x": "Vokal pada ALGORITMA: A, O, I, A (4). Pada DUA: U, A (2). Blank dan MARK tidak dihitung. Totalnya 6."
     }
+   ],
+   "cek": [
+    {
+     "label": "Banyak vokal",
+     "nilai": 6
+    }
    ]
   },
   {

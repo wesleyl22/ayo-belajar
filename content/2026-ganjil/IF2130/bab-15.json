@@ -759,7 +759,17 @@
    "soal": "RSA dengan p = 5, q = 11, k_e = 3. Tentukan k_d, lalu enkripsi m = 9.",
    "petunjuk": "Hitung (p−1)(q−1) dulu, lalu cari k_d dengan 3·k_d mod 40 = 1.",
    "jawaban": "k_d = 27; c = 14",
-   "pembahasan": "$N = 55$, $(p-1)(q-1) = 4 \\times 10 = 40$. $3 k_d \\equiv 1 \\pmod{40}$: $3 \\times 27 = 81 = 2 \\times 40 + 1$, jadi $k_d = 27$. Enkripsi: $9^3 = 729$, $729 \\bmod 55 = 729 - 13 \\times 55 = 14$. Cek: $14^{27} \\bmod 55 = 9$ ✓."
+   "pembahasan": "$N = 55$, $(p-1)(q-1) = 4 \\times 10 = 40$. $3 k_d \\equiv 1 \\pmod{40}$: $3 \\times 27 = 81 = 2 \\times 40 + 1$, jadi $k_d = 27$. Enkripsi: $9^3 = 729$, $729 \\bmod 55 = 729 - 13 \\times 55 = 14$. Cek: $14^{27} \\bmod 55 = 9$ ✓.",
+   "cek": [
+    {
+     "label": "$k_d$",
+     "nilai": 27
+    },
+    {
+     "label": "c",
+     "nilai": 14
+    }
+   ]
   },
   {
    "id": "b15-2",

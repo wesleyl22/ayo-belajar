@@ -26,6 +26,35 @@ export function store(prefix: string) {
   };
 }
 
+function parseAngka(raw: string): number | null {
+  let s = raw.trim().replace(/\s+/g, "").replace(/−/g, "-").replace(/[%a-zA-Zµμ]+$/, "");
+  const fr = /^(-?[\d.,]+)\/(-?[\d.,]+)$/.exec(s);
+  if (fr) {
+    const a = parseAngka(fr[1]);
+    const b = parseAngka(fr[2]);
+    return a != null && b ? a / b : null;
+  }
+  if (s.includes(".") && s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  else if (s.includes(",")) s = s.replace(",", ".");
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+  return parseFloat(s);
+}
+const normTeks = (s: string) =>
+  s.toLowerCase().replace(/[\s,;→>\-–]+/g, " ").replace(/[()]/g, "").trim();
+
+function cekIsian(i: HTMLInputElement): boolean {
+  const v = i.value;
+  if (i.dataset.n != null) {
+    const x = parseAngka(v);
+    const n = +i.dataset.n;
+    const tol = Math.max(+(i.dataset.tol || 0), Math.abs(n) * 1e-9);
+    return x != null && Math.abs(x - n) <= tol + 1e-12;
+  }
+  const ok: string[] = JSON.parse(i.dataset.t || "[]");
+  return ok.some((t) => normTeks(t) === normTeks(v));
+}
+
 export default function CourseClient({ prefix, babIds, ujianIds }: { prefix: string; babIds: string[]; ujianIds: string[] }) {
   useEffect(() => {
     const S = store(prefix);
@@ -109,9 +138,83 @@ export default function CourseClient({ prefix, babIds, ujianIds }: { prefix: str
       });
     };
 
+    const buka = (sq: HTMLElement, pesan: string, cls: string) => {
+      const hs = sq.querySelector<HTMLElement>(".hs")!;
+      hs.textContent = pesan;
+      hs.className = "hs " + cls;
+      hs.hidden = !pesan;
+      sq.querySelector<HTMLElement>(".kunci")!.hidden = false;
+      sq.querySelector<HTMLElement>(".lk-n")!.hidden = true;
+    };
+    const periksa = (sq: HTMLElement, t: HTMLElement) => {
+      const m = sq.dataset.m;
+      if (m === "pg") {
+        const ol = sq.querySelector<HTMLElement>(".pg-i")!;
+        if (ol.classList.contains("dj")) return;
+        const k = +ol.dataset.k!;
+        const o = +t.dataset.o!;
+        ol.classList.add("dj");
+        ol.querySelectorAll<HTMLButtonElement>(".opt").forEach((b) => {
+          const i = +b.dataset.o!;
+          b.classList.toggle("ya", i === k);
+          b.classList.toggle("no", i === o && o !== k);
+          b.setAttribute("aria-pressed", String(i === o));
+        });
+        buka(sq, o === k ? "Benar" : `Belum tepat. Jawabannya ${"ABCDEFGH"[k]}`, o === k ? "ya" : "no");
+      } else if (m === "bs") {
+        const rows = [...sq.querySelectorAll<HTMLElement>(".bs-r")];
+        const kosong = rows.filter((r) => !r.querySelector(".bs-b.on")).length;
+        if (kosong) {
+          const hs = sq.querySelector<HTMLElement>(".hs")!;
+          hs.textContent = kosong === 1 && rows.length === 1 ? "Pilih jawabanmu dulu" : `Masih ada ${kosong} pernyataan yang belum dijawab`;
+          hs.className = "hs";
+          hs.hidden = false;
+          return;
+        }
+        let ok = 0;
+        rows.forEach((r) => {
+          const b = r.querySelector<HTMLElement>(".bs-b.on")!;
+          const benar = b.dataset.b === r.dataset.k;
+          if (benar) ok++;
+          r.classList.toggle("ya", benar);
+          r.classList.toggle("no", !benar);
+        });
+        buka(sq, rows.length === 1 ? (ok ? "Benar" : "Belum tepat") : `${ok} dari ${rows.length} benar`, ok === rows.length ? "ya" : "no");
+      } else if (m === "isi") {
+        const ins = [...sq.querySelectorAll<HTMLInputElement>(".ci input")];
+        if (ins.every((i) => !i.value.trim())) {
+          const hs = sq.querySelector<HTMLElement>(".hs")!;
+          hs.textContent = "Isi jawabanmu dulu";
+          hs.className = "hs";
+          hs.hidden = false;
+          return;
+        }
+        let ok = 0;
+        ins.forEach((i) => {
+          const b = cekIsian(i);
+          if (b) ok++;
+          i.classList.toggle("ya", b);
+          i.classList.toggle("no", !b);
+        });
+        buka(sq, ins.length === 1 ? (ok ? "Benar" : "Belum tepat") : `${ok} dari ${ins.length} benar`, ok === ins.length ? "ya" : "no");
+      } else {
+        buka(sq, "", "");
+      }
+    };
+
     const onClick = (e: MouseEvent) => {
       const t = (e.target as HTMLElement).closest<HTMLElement>("button,a");
       if (!t) return;
+      const sq = t.closest<HTMLElement>(".sq[data-m]");
+      if (sq && (t.classList.contains("opt") || t.classList.contains("ck"))) {
+        periksa(sq, t);
+        return;
+      }
+      if (sq && t.classList.contains("bs-b")) {
+        t.parentElement!.querySelectorAll(".bs-b").forEach((b) => b.classList.toggle("on", b === t));
+        t.parentElement!.classList.remove("ya", "no");
+        return;
+      }
       if (t.dataset.f) {
         S.set("filter", t.dataset.f);
         applyFilter(t.dataset.f);
@@ -146,6 +249,16 @@ export default function CourseClient({ prefix, babIds, ujianIds }: { prefix: str
     };
     const onInput = (e: Event) => {
       const t = e.target as HTMLInputElement;
+      if (t.classList.contains("es")) {
+        const sq = t.closest<HTMLElement>(".sq")!;
+        S.set("isi:" + sq.dataset.sq, t.value);
+        sq.querySelector<HTMLButtonElement>(".ck")!.disabled = t.value.trim().length < 15;
+        return;
+      }
+      if (t.closest(".ci")) {
+        t.classList.remove("ya", "no");
+        return;
+      }
       if (t.id !== "gq") return;
       const q = t.value.toLowerCase().trim();
       let n = 0;
@@ -166,6 +279,22 @@ export default function CourseClient({ prefix, babIds, ujianIds }: { prefix: str
     applyPaham();
     applyRating();
     applyPlan();
+    $$(".sq[data-m=esai]").forEach((sq) => {
+      const v = S.get<string>("isi:" + sq.dataset.sq, "");
+      const ta = sq.querySelector<HTMLTextAreaElement>(".es");
+      if (!ta || !v) return;
+      ta.value = v;
+      sq.querySelector<HTMLButtonElement>(".ck")!.disabled = v.trim().length < 15;
+    });
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.key === "Enter" && t.closest(".ci")) {
+        e.preventDefault();
+        const sq = t.closest<HTMLElement>(".sq")!;
+        periksa(sq, sq.querySelector<HTMLElement>(".ck")!);
+      }
+    };
+    document.addEventListener("keydown", onKey);
     if (matchMedia("(max-width:900px)").matches) {
       const d = document.getElementById("nvbab") as HTMLDetailsElement | null;
       if (d) d.open = false;
@@ -176,6 +305,7 @@ export default function CourseClient({ prefix, babIds, ujianIds }: { prefix: str
       document.removeEventListener("click", onClick);
       document.removeEventListener("change", onChange);
       document.removeEventListener("input", onInput);
+      document.removeEventListener("keydown", onKey);
     };
   }, [prefix, babIds, ujianIds]);
   return null;

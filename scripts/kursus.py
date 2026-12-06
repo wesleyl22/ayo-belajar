@@ -224,6 +224,26 @@ def soal(where, q, r, ids, bab_ids):
         mixed(f"{where}.{k}", q.get(k), r)
     for j, p in enumerate(q.get("pilihan") or []):
         text(f"{where}.pilihan[{j}]", p, r)
+    pil = [str(p).strip() for p in (q.get("pilihan") or [])]
+    if pil and not isinstance(q.get("kunci"), int):
+        j = str(q.get("jawaban") or "").strip()
+        m = re.match(r"^([A-H])[.)]\s*(.*)$", j)
+        if j not in pil and not (m and (m.group(2).strip() in pil or "ABCDEFGH".index(m.group(1)) < len(pil))):
+            r.w(where, "jawaban pilihan ganda tidak cocok dengan salah satu pilihan; isi kunci (indeks 0..n-1) agar bisa dicek")
+    if q.get("tipe") == "benar-salah":
+        j = str(q.get("jawaban") or "").strip()
+        if j.lower() not in ("benar", "salah") and not re.search(r"\b[A-H]\s+(benar|salah|ya|tidak)\b", j, re.I):
+            r.w(where, "jawaban benar-salah harus 'Benar', 'Salah', atau 'A benar, B salah, ...' agar bisa dicek")
+    for j, c in enumerate(q.get("cek") or []):
+        w = f"{where}.cek[{j}]"
+        if not isinstance(c, dict) or not c.get("label"):
+            r.e(w, "cek wajib punya label")
+        elif ("nilai" in c) == ("teks" in c):
+            r.e(w, "cek wajib punya tepat satu dari nilai (angka) atau teks (daftar jawaban)")
+        elif "nilai" in c and not isinstance(c["nilai"], (int, float)):
+            r.e(w, "nilai harus angka")
+        elif "teks" in c and not (isinstance(c["teks"], list) and c["teks"]):
+            r.e(w, "teks harus daftar jawaban yang diterima")
 
 
 def data_dir(d):

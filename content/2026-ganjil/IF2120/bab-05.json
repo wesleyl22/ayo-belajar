@@ -498,6 +498,20 @@
      "t": "p",
      "x": "$z_{0{,}005}=2{,}575$; galat $=2{,}575(0{,}5)/5=0{,}2575$; selang $30{,}2\\pm0{,}26$."
     }
+   ],
+   "cek": [
+    {
+     "label": "Batas bawah",
+     "nilai": 29.94,
+     "tol": 0.01,
+     "satuan": "cm"
+    },
+    {
+     "label": "Batas atas",
+     "nilai": 30.46,
+     "tol": 0.01,
+     "satuan": "cm"
+    }
    ]
   },
   {
@@ -510,6 +524,12 @@
     {
      "t": "p",
      "x": "$n=(1{,}96\\cdot0{,}5/0{,}1)^2=96{,}04$, dibulatkan ke atas menjadi 97."
+    }
+   ],
+   "cek": [
+    {
+     "label": "Banyak kabel",
+     "nilai": 97
     }
    ]
   },
@@ -542,6 +562,18 @@
     {
      "t": "p",
      "x": "$\\hat p_A=0{,}28$, $\\hat p_B=0{,}20$. Galat baku $=\\sqrt{0{,}28(0{,}72)/300+0{,}2(0{,}8)/250}=0{,}0362$; galat $=1{,}96(0{,}0362)=0{,}071$; selang $0{,}08\\pm0{,}071$."
+    }
+   ],
+   "cek": [
+    {
+     "label": "Batas bawah",
+     "nilai": 0.009,
+     "tol": 0.002
+    },
+    {
+     "label": "Batas atas",
+     "nilai": 0.151,
+     "tol": 0.002
     }
    ]
   }

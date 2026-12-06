@@ -29,10 +29,14 @@ export type Soal = {
   polaDari?: string;
   soal: string | Block[];
   pilihan?: string[];
+  kunci?: number;
+  cek?: Cek[];
   petunjuk?: string | Block[];
   jawaban: string | Block[];
   pembahasan?: string | Block[];
 };
+
+export type Cek = { label: string; nilai?: number; tol?: number; teks?: string[]; satuan?: string };
 
 export type Flashcard = { jenis?: string; depan: string; belakang: string; id?: string };
 

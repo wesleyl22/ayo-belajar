@@ -445,6 +445,12 @@
      "t": "p",
      "x": "Derajat: 2, 2, 3, 2, 1, totalnya 10. Setiap busur menyumbang 1 ke derajat kedua ujungnya, jadi jumlah derajat selalu dua kali banyak busur (5)."
     }
+   ],
+   "cek": [
+    {
+     "label": "Jumlah semua derajat",
+     "nilai": 10
+    }
    ]
   },
   {

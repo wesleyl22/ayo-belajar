@@ -440,6 +440,21 @@
      "t": "p",
      "x": "Kata-katanya ITB (3), ADA (3), DI (2). Blank berapa pun jumlahnya hanya pemisah. 8 / 3 ≈ 2,67."
     }
+   ],
+   "cek": [
+    {
+     "label": "nbWord",
+     "nilai": 3
+    },
+    {
+     "label": "totalLength",
+     "nilai": 8
+    },
+    {
+     "label": "Keluaran",
+     "nilai": 2.6666666666666665,
+     "tol": 0.01
+    }
    ]
   },
   {

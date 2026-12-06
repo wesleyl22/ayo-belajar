@@ -490,6 +490,20 @@
      "t": "p",
      "x": "Pre-order mencetak akar sebelum subpohonnya: 50, lalu seluruh subpohon 30 (30, 20, 40, 45), lalu subpohon 70 (70, 60, 80). Post-order mencetak akar paling akhir: subpohon 30 menjadi 20, 45, 40, 30; subpohon 70 menjadi 60, 80, 70; terakhir 50. Sisipan 30 kedua tidak menambah simpul."
     }
+   ],
+   "cek": [
+    {
+     "label": "Pre-order",
+     "teks": [
+      "50 30 20 40 45 70 60 80"
+     ]
+    },
+    {
+     "label": "Post-order",
+     "teks": [
+      "20 45 40 30 60 80 70 50"
+     ]
+    }
    ]
   },
   {
@@ -569,6 +583,18 @@
     {
      "t": "p",
      "x": "50 punya dua anak. Simpul terkanan subpohon kirinya: 30 → 40 → 45. Nilai 45 disalin ke akar, lalu simpul 45 lama dihapus (anak kirinya kosong, jadi right milik 40 menjadi NIL). In-order tetap terurut: 20, 30, 40, 45, 60, 70, 80."
+    }
+   ],
+   "cek": [
+    {
+     "label": "Akar baru",
+     "nilai": 45
+    },
+    {
+     "label": "Pre-order",
+     "teks": [
+      "45 30 20 40 70 60 80"
+     ]
     }
    ]
   },

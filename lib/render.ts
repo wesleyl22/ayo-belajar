@@ -27,6 +27,35 @@ const TIPE: Record<string, string> = {
   pg: "Pilihan ganda", uraian: "Uraian", isian: "Isian singkat", hitungan: "Hitungan", kode: "Menulis kode",
   bukti: "Pembuktian", "benar-salah": "Benar/salah", tracing: "Tracing",
 };
+export function pgKunci(q: Soal): number {
+  const p = q.pilihan || [];
+  if (typeof q.kunci === "number") return q.kunci;
+  if (typeof q.jawaban !== "string") return -1;
+  const j = q.jawaban.trim();
+  const i = p.findIndex((x) => x.trim() === j);
+  if (i >= 0) return i;
+  const m = /^([A-H])[.)]\s*(.*)$/.exec(j);
+  if (m) {
+    const i2 = p.findIndex((x) => x.trim() === m[2].trim());
+    return i2 >= 0 ? i2 : "ABCDEFGH".indexOf(m[1]) < p.length ? "ABCDEFGH".indexOf(m[1]) : -1;
+  }
+  return -1;
+}
+
+export function bsKunci(j: unknown): { yaTidak: boolean; item: [string, boolean][] } | null {
+  if (typeof j !== "string") return null;
+  const t = j.trim().toLowerCase();
+  if (t === "benar" || t === "salah") return { yaTidak: false, item: [["", t === "benar"]] };
+  const item: [string, boolean][] = [];
+  let yaTidak = false;
+  for (const m of j.matchAll(/\b([A-H])\s+(benar|salah|ya|tidak)\b/gi)) {
+    const v = m[2].toLowerCase();
+    if (v === "ya" || v === "tidak") yaTidak = true;
+    item.push([m[1], v === "benar" || v === "ya"]);
+  }
+  return item.length ? { yaTidak, item } : null;
+}
+
 export const ARROW_L = '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>';
 export const ARROW_R = '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>';
 export const CHECK = '<path d="M20 6 9 17l-5-5"/>';
@@ -140,13 +169,45 @@ export function makeRenderer(c: Course) {
 
   function soalCard(q: Soal, n: number, ujian: string[]) {
     const bab = q.bab ? babById(q.bab) : undefined;
-    return `<article class="sq fx"${ujian.length ? ` data-u="${esc(ujian.join(" "))}"` : ""} data-bab="${esc(q.bab || "")}" data-lvl="${esc(q.level)}"><header class="sq-h"><span class="sq-n">${String(n).padStart(2, "0")}</span>${
+    const pg = q.pilihan || [];
+    const k = pgKunci(q);
+    const bs = q.tipe === "benar-salah" ? bsKunci(q.jawaban) : null;
+    const cek = q.cek && q.cek.length ? q.cek : null;
+    const mode = pg.length && k >= 0 ? "pg" : bs ? "bs" : cek ? "isi" : "esai";
+    let jawab = "";
+    if (mode === "pg") {
+      jawab = `<ol class="pg pg-i" data-k="${k}">${pg
+        .map((p, i) => `<li><button type="button" class="opt" data-o="${i}"><span class="opt-l">${"ABCDEFGH"[i]}</span><span>${md(p)}</span></button></li>`)
+        .join("")}</ol>`;
+    } else {
+      if (pg.length) jawab += `<ol class="pg" type="A">${pg.map((p) => `<li>${md(p)}</li>`).join("")}</ol>`;
+      if (mode === "bs") {
+        const [a, b] = bs!.yaTidak ? ["Ya", "Tidak"] : ["Benar", "Salah"];
+        jawab += `<div class="bs">${bs!.item
+          .map(
+            ([l, v]) =>
+              `<div class="bs-r" data-k="${v ? 1 : 0}">${l ? `<span class="opt-l">${l}</span>` : ""}<button type="button" class="bs-b" data-b="1">${a}</button><button type="button" class="bs-b" data-b="0">${b}</button></div>`,
+          )
+          .join("")}</div>`;
+      } else if (mode === "isi") {
+        jawab += `<div class="ci">${cek!
+          .map(
+            (c) =>
+              `<label class="ci-r"><span>${md(c.label)}</span><span class="ci-f"><input type="text" autocomplete="off" spellcheck="false"${c.nilai != null ? ` inputmode="decimal" data-n="${c.nilai}" data-tol="${c.tol ?? 0}"` : ` data-t="${esc(JSON.stringify(c.teks || []))}"`}>${c.satuan ? `<span class="ci-s">${esc(c.satuan)}</span>` : ""}</span></label>`,
+          )
+          .join("")}</div>`;
+      } else {
+        jawab += `<textarea class="es" rows="4" placeholder="Tulis jawabanmu di sini" aria-label="Jawabanmu"></textarea>`;
+      }
+      jawab += `<div class="ck-r"><button type="button" class="ck"${mode === "esai" ? " disabled" : ""}>${mode === "esai" ? "Buka kunci jawaban" : "Periksa"}</button></div>`;
+    }
+    return `<article class="sq fx" data-sq="${esc(q.id)}" data-m="${mode}"${ujian.length ? ` data-u="${esc(ujian.join(" "))}"` : ""} data-bab="${esc(q.bab || "")}" data-lvl="${esc(q.level)}"><header class="sq-h"><span class="sq-n">${String(n).padStart(2, "0")}</span>${
       q.level ? `<span class="tag lvl-${+q.level}">${LVL[q.level] || esc(q.level)}</span>` : ""
     }${q.tipe ? `<span class="tag">${esc(TIPE[q.tipe] || q.tipe)}</span>` : ""}${bab ? `<a class="tag" href="${url(bab.id)}">Bab ${esc(bab.nomor)}</a>` : ""}${
       q.poin ? `<span class="tag">${esc(q.poin)} poin</span>` : ""
     }${q.polaDari ? `<span class="tag u">Pola: ${esc(q.polaDari)}</span>` : ""}</header>
-<div class="sq-b">${mob(q.soal)}${(q.pilihan || []).length ? `<ol class="pg" type="A">${q.pilihan!.map((p) => `<li>${md(p)}</li>`).join("")}</ol>` : ""}</div>
-<div class="rv">${det("h", "Petunjuk", q.petunjuk ? mob(q.petunjuk) : "")}${det("a", "Jawaban", mob(q.jawaban))}${det("p", "Pembahasan lengkap", mob(q.pembahasan))}</div>
+<div class="sq-b">${mob(q.soal)}${jawab}<p class="hs" role="status" hidden></p></div>
+<div class="rv">${det("h", "Petunjuk", q.petunjuk ? mob(q.petunjuk) : "")}<p class="lk-n">${mode === "esai" ? "Kunci jawaban terbuka setelah kamu menulis jawaban" : "Kunci jawaban terbuka setelah kamu menjawab"}</p><div class="kunci" hidden>${det("a", "Jawaban", mob(q.jawaban))}${det("p", "Pembahasan lengkap", mob(q.pembahasan))}</div></div>
 <footer class="sq-f"><span>Hasilku:</span>${[["bisa", "Bisa"], ["ragu", "Ragu"], ["belum", "Belum bisa"]]
       .map(([v, l]) => `<button type="button" class="rt" data-q="${esc(q.id)}" data-v="${v}">${l}</button>`)
       .join("")}</footer></article>`;
