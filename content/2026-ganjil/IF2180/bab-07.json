@@ -1,0 +1,553 @@
+{
+ "id": "bab-07",
+ "nomor": 7,
+ "judul": "Komunikasi profesional di dunia kerja",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [],
+ "sumber": "Kuliah tamu Komunikasi Profesional (rangkuman kelas IF'25, tanpa slide di folder) serta slide 2026 Komunikasi Lisan Efektif, Komunikasi Tertulis, Presentasi dan Mendengar Aktif",
+ "satuKalimat": "Komunikasi profesional berarti menyampaikan informasi, ide, atau perasaan di tempat kerja dengan sopan, jelas, dan bertanggung jawab: memilih gaya asertif, menyesuaikan diri dengan lawan bicara, menulis email yang rapi, mengelola emosi sebelum merespons, dan dalam tim software selalu mengklarifikasi dan mendokumentasikan.",
+ "jembatan": "Bab-bab lain membahas aturan tertulis: hukum, lisensi, sertifikat. Bab ini membahas aturan tak tertulis yang menentukan apakah kamu dipercaya di tempat kerja. Soal UAS tahun lalu di topik ini (15 soal, terbanyak) hampir semuanya berbentuk \"mana sikap yang profesional\", jadi yang perlu dikuasai adalah membedakan sikap yang tepat dari yang keliru dalam situasi kerja nyata.",
+ "bagian": [
+  {
+   "judul": "Komunikasi profesional dan model komunikasi",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Komunikasi profesional",
+     "x": "Menyampaikan informasi, ide, atau perasaan di dunia kerja secara **sopan, jelas, dan bertanggung jawab**. Kata komunikasi sendiri berasal dari bahasa Latin communicare (berbagi) atau communis (sama): berkomunikasi adalah membangun kesamaan makna dengan lawan bicara."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Keuntungannya** menurut kuliah tamu: mengurangi salah paham, membuatmu menonjol, menjadi jembatan untuk menyampaikan ide, mengurangi drama kantor, dan membuatmu dipercaya menangani tugas yang lebih besar. Kuliah tamu menyarankan menjadikan komunikasi profesional bagian dari personal branding.",
+      "**Ciri generasi Z** yang disebut pembicara: melek teknologi, praktis dan ingin serba cepat, toleran terhadap budaya lain, terdorong oleh pengakuan, mudah beradaptasi. Kekuatan ini perlu diimbangi sopan santun: adab sebelum ilmu."
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 730 260\"><title>Model komunikasi dua arah; noise bisa masuk di setiap tahap</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"60\" width=\"130\" height=\"50\" rx=\"10\"/><text class=\"teks tebal\" x=\"85.0\" y=\"82.0\" text-anchor=\"middle\">Pengirim</text><text class=\"teks-redup teks-kecil\" x=\"85.0\" y=\"100.0\" text-anchor=\"middle\">sender</text><rect class=\"kotak\" x=\"190\" y=\"60\" width=\"100\" height=\"50\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"240.0\" y=\"82.0\" text-anchor=\"middle\">Encode</text><text class=\"teks-redup teks-kecil\" x=\"240.0\" y=\"100.0\" text-anchor=\"middle\">ide → pesan</text><rect class=\"isi-kuning\" x=\"330\" y=\"60\" width=\"120\" height=\"50\" rx=\"10\"/><text class=\"teks tebal\" x=\"390.0\" y=\"82.0\" text-anchor=\"middle\">Pesan</text><text class=\"teks-redup teks-kecil\" x=\"390.0\" y=\"100.0\" text-anchor=\"middle\">dalam konteks</text><rect class=\"kotak\" x=\"490\" y=\"60\" width=\"100\" height=\"50\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"540.0\" y=\"82.0\" text-anchor=\"middle\">Decode</text><text class=\"teks-redup teks-kecil\" x=\"540.0\" y=\"100.0\" text-anchor=\"middle\">pesan → makna</text><rect class=\"isi-biru\" x=\"630\" y=\"60\" width=\"80\" height=\"50\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"670.0\" y=\"90.0\" text-anchor=\"middle\">Penerima</text><line class=\"garis\" x1=\"150\" y1=\"85\" x2=\"188\" y2=\"85\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"290\" y1=\"85\" x2=\"328\" y2=\"85\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"450\" y1=\"85\" x2=\"488\" y2=\"85\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"590\" y1=\"85\" x2=\"628\" y2=\"85\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M670,110 L670,150 L85,150 L85,112\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"160\" y=\"170\" text-anchor=\"middle\">umpan balik (dua arah)</text><rect class=\"isi-merah\" x=\"250\" y=\"200\" width=\"280\" height=\"44\" rx=\"6\"/><text class=\"teks tebal\" x=\"390\" y=\"220\" text-anchor=\"middle\">noise</text><text class=\"teks-redup teks-kecil\" x=\"390\" y=\"237\" text-anchor=\"middle\">budaya, generasi, gangguan teknis, emosi</text><path class=\"garis-merah\" d=\"M330,200 L380,112\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis-merah\" d=\"M450,200 L520,112\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"40\" text-anchor=\"start\">frame of reference A</text><text class=\"teks-redup teks-kecil\" x=\"710\" y=\"40\" text-anchor=\"end\">frame of reference B</text></svg>",
+     "caption": "Komponen: pengirim, encode, pesan dan konteks, decode, penerima, dua arah"
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Encode",
+       "arti": "Mengubah ide di kepala pengirim menjadi kata, tulisan, atau isyarat."
+      },
+      {
+       "term": "Decode",
+       "arti": "Menafsirkan pesan yang diterima menjadi makna di kepala penerima."
+      },
+      {
+       "term": "Frame of reference",
+       "arti": "Latar belakang, pengalaman, dan nilai setiap orang yang memengaruhi cara ia menyusun dan menafsirkan pesan. Komunikasi terjadi di irisan frame of reference kedua pihak."
+      },
+      {
+       "term": "Noise",
+       "arti": "Gangguan yang menyebabkan miskomunikasi. Contoh di tempat kerja: perbedaan budaya dan generasi, gangguan teknis saat meeting online, emosi negatif yang belum dikelola."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Tidak semua perbedaan adalah noise. Perbedaan jabatan atasan–bawahan bukan gangguan pada pesan, dan email resmi justru saluran yang tepat untuk informasi penting. Slide Komunikasi Lisan memberi model sederhananya: pengirim menyampaikan, penerima mendengar dan merespons, lalu ada klarifikasi dan konfirmasi."
+    }
+   ]
+  },
+  {
+   "judul": "Pilih gaya asertif",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 270\"><title>Empat gaya komunikasi; hanya asertif yang menyeimbangkan kebutuhan sendiri dan orang lain</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"80\" y1=\"230\" x2=\"680\" y2=\"230\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"80\" y1=\"230\" x2=\"80\" y2=\"20\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"380\" y=\"256\" text-anchor=\"middle\">menghargai orang lain</text><text class=\"teks-redup teks-kecil\" transform=\"translate(56,125) rotate(-90)\" text-anchor=\"middle\">menyuarakan kebutuhan sendiri</text><rect class=\"isi-merah\" x=\"100\" y=\"30\" width=\"270\" height=\"90\" rx=\"8\"/><text class=\"teks tebal\" x=\"235\" y=\"70\" text-anchor=\"middle\">Agresif</text><text class=\"teks-redup teks-kecil\" x=\"235\" y=\"94\" text-anchor=\"middle\">menang sendiri, menyalahkan</text><rect class=\"isi-hijau\" x=\"390\" y=\"30\" width=\"270\" height=\"90\" rx=\"8\"/><text class=\"teks tebal\" x=\"525\" y=\"70\" text-anchor=\"middle\">Asertif</text><text class=\"teks-redup teks-kecil\" x=\"525\" y=\"94\" text-anchor=\"middle\">jujur, jelas, tegas, sopan</text><rect class=\"kotak\" x=\"100\" y=\"130\" width=\"270\" height=\"90\" rx=\"8\"/><text class=\"teks tebal\" x=\"235\" y=\"170\" text-anchor=\"middle\">Pasif</text><text class=\"teks-redup teks-kecil\" x=\"235\" y=\"194\" text-anchor=\"middle\">diam, selalu mengalah</text><rect class=\"isi-ungu\" x=\"390\" y=\"130\" width=\"270\" height=\"90\" rx=\"8\"/><text class=\"teks tebal\" x=\"525\" y=\"170\" text-anchor=\"middle\">Pasif-agresif</text><text class=\"teks-redup teks-kecil\" x=\"525\" y=\"194\" text-anchor=\"middle\">diam di depan, menyindir di belakang</text></svg>",
+     "caption": "Gaya ditentukan dua hal: seberapa kamu menyuarakan kebutuhanmu dan seberapa kamu menghargai orang lain"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Gaya",
+      "Ciri",
+      "Contoh kalimat (dibuat ulang)",
+      "Akibat"
+     ],
+     "baris": [
+      [
+       "Agresif",
+       "memaksakan pendapat, menyela, menyalahkan, mengintimidasi; ingin menang sendiri",
+       "\"Pokoknya ikuti cara saya.\"",
+       "input orang lain hilang, balasan agresif, konflik, tujuan tidak tercapai"
+      ],
+      [
+       "Pasif",
+       "diam, sulit berkata tidak, selalu mengalah, menghindari konflik",
+       "\"Terserah, saya ikut saja.\"",
+       "kebutuhan terabaikan, stres dan kesal yang menumpuk, bisa meledak menjadi agresif"
+      ],
+      [
+       "Pasif-agresif",
+       "tampak pasif, tetapi kekesalan keluar lewat sindiran, sarkasme, atau tindakan menghambat",
+       "\"Oh, bagus sekali, seperti biasa.\" lalu bilang \"cuma bercanda\"",
+       "hubungan tidak nyaman, komunikasi membingungkan, hilang rasa percaya"
+      ],
+      [
+       "Asertif",
+       "menyampaikan perasaan dan keinginan dengan jujur, jelas, tegas, tetap sopan dan menghargai; pendengar aktif",
+       "\"Saya kesulitan fokus kalau rapat mulai terlambat; bisa kita sepakati mulai tepat waktu?\"",
+       "kebutuhan kedua pihak terpenuhi, solusi menang-menang"
+      ]
+     ],
+     "caption": "Empat gaya komunikasi"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Praktik asertif** (kuliah tamu): beri penghargaan yang jujur dan tulus, hindari kritik dan menyalahkan, fokus pada tujuan dan solusi dengan penjelasan yang perlu, ajukan pertanyaan alih-alih perintah langsung.",
+      "**Asertif yang efektif di dunia kerja**: empati, jelas, sopan, tegas, solutif.",
+      "**Cara menjadi asertif** (slide): sampaikan fakta tanpa menghakimi, jangan membesar-besarkan dampak perilaku orang lain, jaga bahasa tubuh dan nada, dengarkan lalu bertanya, cari solusi menang-menang. Gunakan pernyataan \"saya\": \"saya merasa ...\" alih-alih \"kamu selalu ...\".",
+      "**Menghadapi gaya lain**: orang agresif didengarkan dengan tenang, dihormati, tanpa adu kekuatan; orang pasif diajak dengan pertanyaan langsung dan diberi ruang, bisa lewat tulisan; orang pasif-agresif dihadapi tanpa terpancing dan ditanya langsung masalahnya."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Keterbatasan asertif",
+     "x": "Slide mengingatkan tiga hal: ketegasan bergantung budaya (di budaya yang mengutamakan harmoni, terlalu tegas bisa dianggap kasar), tetap perlu sopan santun terutama kepada yang lebih tua atau berwenang, dan tidak selalu berhasil dengan orang yang sangat agresif atau sangat pasif. Pasif kadang tepat, misalnya saat perlu berkompromi."
+    }
+   ]
+  },
+  {
+   "judul": "Prinsip, lawan bicara, dan hambatan",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Prinsip REACH",
+      "Artinya"
+     ],
+     "baris": [
+      [
+       "Respect",
+       "sopan dan baik, mendengar dengan ramah, menghindari hal negatif, tidak terlalu mengkritik, menghargai pendapat"
+      ],
+      [
+       "Empathy",
+       "menempatkan diri di posisi lawan bicara (ikut merasakan), berbeda dari simpati yang hanya peduli atau kasihan"
+      ],
+      [
+       "Audible",
+       "volume dan intonasi pas, kecepatan diatur, saluran bebas gangguan, bicara dengan percaya diri"
+      ],
+      [
+       "Clarity",
+       "tidak ambigu, bertanya untuk memastikan, mencatat poin penting, peka bahasa tubuh, memakai alat bantu, menutup dengan rangkuman"
+      ],
+      [
+       "Humble",
+       "rendah hati: mau dikritik, berani mengakui salah, bertanya bila tidak tahu, membagi pujian kepada tim"
+      ]
+     ],
+     "caption": "Lima hukum komunikasi lisan efektif (slide Komunikasi Lisan)"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Model Mehrabian",
+     "x": "Dalam menyampaikan perasaan dan sikap, kata-kata hanya berpengaruh **7%**, nada suara **38%**, dan bahasa tubuh **55%**. Karena itu pesan tertulis lebih mudah disalahpahami: tidak ada nada dan ekspresi yang membantu."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Generasi",
+      "Lahir",
+      "Ciri",
+      "Cara berkomunikasi"
+     ],
+     "baris": [
+      [
+       "Baby boomers",
+       "1946–1964",
+       "loyal, hierarkis, menghargai pengalaman",
+       "dengarkan aktif, tunjukkan hormat, ide runut dengan data, jangan terburu-buru"
+      ],
+      [
+       "Gen X",
+       "1965–1980",
+       "mandiri, realistis, menghargai efisiensi",
+       "to the point, jelaskan manfaat konkret, pesan singkat tapi jelas"
+      ],
+      [
+       "Gen Y (milenial)",
+       "1981–1996",
+       "kolaboratif, transparan",
+       "ajak berdiskusi, pendekatan terbuka dan positif, tunjukkan semangat belajar"
+      ],
+      [
+       "Gen Z",
+       "1997–2012",
+       "melek teknologi, kritis, cepat",
+       "singkat, langsung, visual (chat, poin), jujur tapi sopan, respons cepat"
+      ]
+     ],
+     "caption": "Strategi berkomunikasi lintas generasi (kuliah tamu)"
+    },
+    {
+     "t": "p",
+     "x": "Lima kunci komunikasi menurut kuliah tamu: **active listening**, **empati**, **jelas dan ringkas**, keterampilan **nonverbal dan tertulis**, serta **umpan balik dan penyelesaian konflik**. Mendengar aktif berarti memberi umpan balik verbal dan nonverbal kepada pembicara: menghadap dan menjaga kontak mata, tidak menyela, berpikiran terbuka."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Hambatan",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "Fisik",
+       "staf di gedung berbeda, peralatan usang"
+      ],
+      [
+       "Desain sistem",
+       "struktur organisasi tidak jelas, alur kerja buruk, birokrasi rumit"
+      ],
+      [
+       "Sikap",
+       "konflik kepribadian, kurang motivasi, menolak perubahan"
+      ],
+      [
+       "Kemampuan bahasa",
+       "kata sulit, bahasa gaul, pesan yang kabur"
+      ],
+      [
+       "Fisiologis",
+       "kesehatan, penglihatan, pendengaran"
+      ],
+      [
+       "Psikologis",
+       "emosi tak terkelola, tidak suka anggota tim, merasa superior"
+      ],
+      [
+       "Penyajian informasi",
+       "tidak menyesuaikan dengan audiens, tanpa alat bantu"
+      ]
+     ],
+     "caption": "Tujuh hambatan komunikasi (slide Komunikasi Lisan)"
+    }
+   ]
+  },
+  {
+   "judul": "Etika, email, dan tulisan profesional",
+   "blok": [
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Melanggar etika",
+      "poin": [
+       "Menyampaikan keluhan pekerjaan penting hanya lewat chat informal",
+       "Membagikan informasi rahasia proyek ke pihak luar",
+       "Merespons kritik dengan defensif dan emosional",
+       "Diam saja untuk menghindari konflik",
+       "Bahasa gaul di komunikasi resmi"
+      ]
+     },
+     "kanan": {
+      "judul": "Sesuai etika",
+      "poin": [
+       "Menyesuaikan gaya dengan konteks dan lawan bicara",
+       "Memakai email kantor untuk mendokumentasikan keputusan",
+       "Bahasa sopan dan lugas",
+       "Menyebut nama lawan bicara saat berdiskusi",
+       "Respons cepat tetapi tidak ambigu"
+      ]
+     }
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Komunikasi tertulis**: surat, laporan, memo, buku panduan, pesan teks, proposal, kontrak, rilis berita. Dipengaruhi kosakata, tata bahasa dan tanda baca, gaya penulisan, serta ketepatan kalimat. Penting karena jelas, terdokumentasi, menunjukkan profesionalitas, dan memberi kesan pertama.",
+      "**Kunci tulisan**: jelas, ringkas, padat; gaya bahasa tepat; kalimat aktif dan pasif sesuai kebutuhan; tata bahasa benar. Pahami tujuan sebelum menulis, baca ulang, dan biasakan membalas pesan.",
+      "**Sembilan langkah email**: tahu penerima (To untuk penerima utama, CC untuk tembusan, BCC untuk tembusan yang tidak terlihat penerima lain), subjek, salam pembuka, tujuan dan isi singkat, salam penutup, lampiran bila perlu (jangan sampai lupa), bahasa sopan, periksa gaya bahasa, koreksi ejaan dan lampiran sebelum kirim."
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Melaporkan rekan yang tidak menyelesaikan tugas",
+     "soal": "Kamu perlu mengabari atasan bahwa modul yang dipegang rekanmu belum selesai padahal integrasi dijadwalkan besok. Bagaimana menyusun emailnya?",
+     "langkah": [
+      "Pakai fakta objektif, bukan perasaan: apa yang belum selesai dan sejak kapan.",
+      "Susun dengan **STAR**: Situation (integrasi besok), Task (modul X yang dibutuhkan), Action (apa yang sudah kamu coba, misalnya menanyakan langsung), Result (dampak bila tertunda).",
+      "Fokus ke dampak dan usulan solusi, misalnya membagi ulang tugas atau menggeser jadwal.",
+      "Hindari kalimat menyudutkan dan jangan menulis saat sedang kesal."
+     ],
+     "jawaban": "Email singkat berisi fakta, struktur STAR, dampak, dan usulan solusi tanpa menyalahkan"
+    }
+   ]
+  },
+  {
+   "judul": "Mengelola emosi sebelum merespons",
+   "blok": [
+    {
+     "t": "list",
+     "items": [
+      "**Lima cara mengelola emosi**: menyadari emosi yang muncul, teknik pernapasan, reframing (melihat situasi dari sudut pandang lain), menerima emosi alih-alih menekannya, dan berbagi cerita kepada orang yang dipercaya.",
+      "**Teknik napas untuk regulasi emosi**: diaphragmatic breathing (napas perut), 4-7-8 (tarik 4 hitungan, tahan 7, buang 8), box breathing (empat sisi sama panjang: tarik, tahan, buang, tahan), pursed-lip breathing (buang napas lewat bibir yang dimonyongkan).",
+      "**Meditasi ringan dan visualisasi**: duduk tenang dengan punggung tegak, tutup mata dan fokus pada napas, bayangkan tempat yang menenangkan, 5–10 menit.",
+      "**Relaksasi progresif**: dari kaki ke kepala, kencangkan satu kelompok otot sekitar 5 detik lalu lepaskan 10–15 detik sambil merasakan beda tegang dan rileks."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Saat emosi tinggi, **tunda respons** sampai stabil. Menulis email saat masih marah supaya \"cepat beres\" dan menyalahkan orang lain secara terbuka adalah pilihan yang salah; bernapas, reframing, dan menunda adalah pilihan yang benar."
+    }
+   ]
+  },
+  {
+   "judul": "Wawancara kerja dan CV",
+   "blok": [
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Kenali perusahaan",
+       "x": "Pelajari produk, nilai, dan berita terbarunya."
+      },
+      {
+       "judul": "Siapkan perkenalan diri",
+       "x": "Ucapkan terima kasih, latih elevator pitch sekitar 1 menit dengan pola masa lalu, sekarang, masa depan."
+      },
+      {
+       "judul": "Sikap dan bahasa tubuh positif",
+       "x": "Kontak mata, senyum, postur tegap."
+      },
+      {
+       "judul": "Jawab terstruktur",
+       "x": "Gunakan STAR: Situation, Task, Action, Result."
+      },
+      {
+       "judul": "Bahasa profesional",
+       "x": "Sopan, lugas, padat, tanpa bahasa gaul."
+      },
+      {
+       "judul": "Tunjukkan minat",
+       "x": "Siapkan pertanyaan balik; hargai dirimu dan akhiri dengan sopan."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Untuk CV, kuliah tamu menyarankan: pengalaman diurutkan dari yang terbaru, pengalaman sukarelawan menjadi nilai tambah, sertifikasi profesional dicantumkan (lihat [[bab-03]]), foto sebaiknya disertakan, dan media sosial dijaga karena ikut dilihat perekrut."
+    }
+   ]
+  },
+  {
+   "judul": "Komunikasi di tim software",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Situasi",
+      "Yang profesional",
+      "Yang keliru"
+     ],
+     "baris": [
+      [
+       "Kerja tim harian",
+       "sepakati definition of done, klarifikasi requirement sebelum coding, dokumentasikan keputusan teknis",
+       "menganggap semua orang paham konteks yang sama; menghindari diskusi"
+      ],
+      [
+       "User story ambigu",
+       "tanya product owner, catat hasil klarifikasi, sampaikan risiko bila tetap tidak jelas",
+       "langsung coding berdasarkan asumsi; berhenti tanpa kabar"
+      ],
+      [
+       "Code review",
+       "komentar tentang kode, bukan orangnya; saran disertai alasan teknis; hargai usaha",
+       "\"kode kamu jelek\"; mengabaikan masukan karena merasa paling benar"
+      ],
+      [
+       "Bug kritis dekat deadline",
+       "laporkan jujur dan objektif, usulkan mitigasi atau workaround, jelaskan dampak ke jadwal",
+       "menyembunyikan bug; menyalahkan rekan di grup chat"
+      ],
+      [
+       "Daily stand-up",
+       "progres singkat dan relevan, sebut blocker sedini mungkin, selaraskan pekerjaan",
+       "membahas detail teknis panjang; menyalahkan yang tertinggal"
+      ],
+      [
+       "Lintas peran (UI/UX, QA, non-teknis)",
+       "sesuaikan bahasa, hargai masukan peran lain, sepakati alur dan pembagian tugas",
+       "istilah teknis tanpa penjelasan; menganggap peran lain kurang penting"
+      ],
+      [
+       "Dikritik saat demo",
+       "dengarkan tanpa memotong, kelola emosi, jadikan masukan perbaikan",
+       "membela diri secara defensif; membalas dengan sarkasme"
+      ]
+     ],
+     "caption": "Pola situasi yang muncul di soal tahun lalu"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Penyebab proyek gagal saat demo** dari sisi komunikasi: tidak ada pertemuan rutin untuk sinkronisasi, hanya mengandalkan chat tanpa klarifikasi, menganggap semua anggota \"on track\" tanpa memeriksa, dan dokumentasi progres yang kurang. Pembagian peran yang jelas bukan penyebab.",
+      "**Menutup issue tanpa komentar** padahal belum selesai: tim mengira fitur siap rilis, risiko bug tersembunyi naik, kepercayaan turun, dan status pekerjaan disalahpahami. Transparansi justru turun.",
+      "**Mengapa penting di proyek mahasiswa**: kolaborasi lebih baik, risiko gagal turun, bekal transisi ke dunia kerja, dan membangun personal branding sebagai engineer profesional. Anggapan \"tidak relevan karena masih di kampus\" keliru."
+     ]
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Komunikasi profesional: sopan, jelas, bertanggung jawab; model pengirim, encode, pesan dan konteks, decode, penerima, dua arah; noise penyebab miskomunikasi",
+  "Empat gaya: agresif, pasif, pasif-agresif, asertif; asertif = jujur, jelas, tegas, tetap menghargai (empati, jelas, sopan, tegas, solutif)",
+  "REACH: respect, empathy, audible, clarity, humble; Mehrabian 7% kata, 38% nada, 55% bahasa tubuh",
+  "Lintas generasi: boomers runut dan hormat, X to the point, Y diajak diskusi, Z singkat dan visual",
+  "Email: penerima (To, CC, BCC), subjek, salam, tujuan, penutup, lampiran, sopan, koreksi; laporan memakai fakta dan STAR",
+  "Emosi: sadari, napas (4-7-8, box, diafragma, pursed-lip), reframing, terima, berbagi; tunda respons saat marah",
+  "Tim software: definition of done, klarifikasi requirement, code review tentang kode, laporkan bug dengan jujur, stand-up singkat dengan blocker"
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Komunikasi profesional",
+   "belakang": "Menyampaikan informasi, ide, atau perasaan di dunia kerja secara sopan, jelas, dan bertanggung jawab."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Noise",
+   "belakang": "Gangguan penyebab miskomunikasi, misalnya beda budaya/generasi, gangguan teknis meeting online, emosi negatif."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Gaya pasif-agresif",
+   "belakang": "Tampak pasif, tetapi kekesalan keluar lewat sindiran, sarkasme, atau tindakan menghambat."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Ciri komunikasi asertif di dunia kerja",
+   "belakang": "Empati, jelas, sopan, tegas, solutif."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Praktik asertif",
+   "belakang": "Penghargaan tulus, hindari kritik dan menyalahkan, fokus tujuan dan solusi, bertanya alih-alih memerintah."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "REACH",
+   "belakang": "Respect, Empathy, Audible, Clarity, Humble."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Model Mehrabian",
+   "belakang": "Kata 7%, nada suara 38%, bahasa tubuh 55%."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Berkomunikasi dengan Gen X",
+   "belakang": "To the point, jelaskan manfaat konkret, pesan singkat tapi jelas (lahir 1965–1980)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Berkomunikasi dengan Gen Z",
+   "belakang": "Singkat, langsung, visual; jujur tapi sopan; respons cepat (lahir 1997–2012)."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "STAR",
+   "belakang": "Situation, Task, Action, Result: struktur menjawab wawancara dan melaporkan masalah."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "CC vs BCC",
+   "belakang": "CC: tembusan yang terlihat penerima lain. BCC: tembusan yang tidak terlihat penerima lain."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima cara mengelola emosi",
+   "belakang": "Kesadaran emosi, teknik pernapasan, reframing, penerimaan emosi, berbagi (social sharing)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat teknik napas",
+   "belakang": "Diaphragmatic, 4-7-8, box/square, pursed-lip."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "User story ambigu",
+   "belakang": "Tanya product owner, dokumentasikan klarifikasi, sampaikan risiko; jangan berasumsi atau diam."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tujuan daily stand-up",
+   "belakang": "Progres singkat dan relevan, identifikasi blocker lebih awal, selaraskan pekerjaan tim."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b07-1",
+   "level": 1,
+   "tipe": "benar-salah",
+   "soal": "Mana yang mencerminkan komunikasi asertif? (A) \"Saya butuh data ini paling lambat Kamis supaya laporan tidak mundur.\" (B) Menyetujui semua permintaan agar tidak ada konflik. (C) Menyindir rekan di grup karena terlambat. (D) Mengusulkan solusi sambil menghargai usaha tim. (E) Memotong pembicaraan agar pendapat sendiri didengar.",
+   "jawaban": "A ya, B tidak, C tidak, D ya, E tidak",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "B pasif, C pasif-agresif, E agresif. A dan D menyampaikan kebutuhan dengan jelas sambil menghargai orang lain."
+    }
+   ]
+  },
+  {
+   "id": "b07-2",
+   "level": 1,
+   "tipe": "benar-salah",
+   "soal": "Dalam rapat online lintas kantor, mana yang termasuk noise? (A) koneksi putus-putus, (B) peserta yang masih kesal karena rapat sebelumnya, (C) istilah yang dipahami berbeda oleh dua generasi, (D) agenda rapat yang dikirim sebelumnya, (E) notulen yang dibagikan setelah rapat.",
+   "jawaban": "A ya, B ya, C ya, D tidak, E tidak",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Noise adalah gangguan yang menyebabkan miskomunikasi: teknis, emosi, perbedaan latar belakang. Agenda dan notulen justru mengurangi salah paham."
+    }
+   ]
+  },
+  {
+   "id": "b07-3",
+   "level": 2,
+   "tipe": "benar-salah",
+   "soal": "Kamu menemukan bug di fitur pembayaran dua hari sebelum rilis. Mana yang profesional? (A) memperbaikinya diam-diam tanpa memberi tahu tim, (B) menyampaikan status bug apa adanya di stand-up, (C) mengusulkan workaround sementara, (D) menyebut nama rekan yang menulis kode itu di grup besar, (E) menjelaskan dampaknya ke jadwal rilis.",
+   "jawaban": "A tidak, B ya, C ya, D tidak, E ya",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Laporan yang jujur, usulan mitigasi, dan dampak ke timeline membuat tim bisa mengambil keputusan. Menyembunyikan atau menyalahkan merusak kepercayaan."
+    }
+   ]
+  },
+  {
+   "id": "b07-4",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Atasanmu lahir tahun 1972 dan sering bilang waktunya terbatas. Cara mengusulkan ide yang paling cocok:",
+   "pilihan": [
+    "Pesan singkat yang langsung menyebut manfaat konkret",
+    "Presentasi panjang yang dimulai dari latar belakang",
+    "Rangkaian chat santai dengan banyak emoji",
+    "Menunggu ia bertanya lebih dulu"
+   ],
+   "jawaban": "Pesan singkat yang langsung menyebut manfaat konkret",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Lahir 1972 termasuk Gen X: mandiri, realistis, menghargai efisiensi, jadi to the point dan berorientasi hasil."
+    }
+   ]
+  }
+ ]
+}

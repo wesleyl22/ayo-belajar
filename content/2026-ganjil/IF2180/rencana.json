@@ -1,12 +1,12 @@
 {
  "ujian": "uas",
  "judul": "Rencana menuju UAS (3 hari)",
- "dibuat": "2026-12-04",
+ "dibuat": "2026-12-06",
  "strategi": [
   {
    "t": "box",
    "jenis": "penting",
-   "x": "Di UAS tahun lalu, HKI dan lisensi ([[bab-01]], [[bab-02]]), sertifikasi ([[bab-03]]), economy of software ([[bab-04]]), dan UU bidang TI ([[bab-05]], [[bab-06]]) masing-masing keluar sekitar 10 soal benar/salah. Bobotnya setara, jadi semua bab dibaca penuh."
+   "x": "Di UAS tahun lalu, komunikasi profesional ([[bab-07]]) keluar 15 soal, terbanyak; HKI dan lisensi ([[bab-01]], [[bab-02]]), sertifikasi ([[bab-03]]), economy of software ([[bab-04]]), dan UU bidang TI ([[bab-05]], [[bab-06]]) masing-masing sekitar 10 soal benar/salah. Karena itu bab 7 dibaca pertama pada 6 Desember, dan semua bab lain tetap dibaca penuh."
   },
   {
    "t": "list",
@@ -14,7 +14,7 @@
     "Soalnya menguji definisi, ciri, dan angka (nomor UU, masa berlaku, jenjang KKNI), jadi setiap bab langsung dilanjutkan dengan flashcard-nya.",
     "Bab 5 dan 6 paling padat istilah, jadi diberi satu hari sendiri bersama bab 4.",
     "Hari ujian dipakai untuk mengulang flashcard yang belum hafal dan latihan cepat yang dinilai Ragu, tanpa materi baru.",
-    "Topik Komunikasi di dunia kerja (15 soal tahun lalu) belum ada di halaman ini; bila diujikan lagi, baca slide Komunikasi 2026."
+    "Bab 7 sebagian besar berupa situasi kerja (tim software, email, emosi); latihan cepatnya melatih membedakan sikap yang profesional dari yang keliru."
    ]
   }
  ],
@@ -38,13 +38,16 @@
   {
    "tanggal": "2026-12-06",
    "jenis": "belajar",
-   "durasi": "3,5 jam",
+   "durasi": "4,5 jam",
    "fokus": [
+    "bab-07",
     "bab-04",
     "bab-05",
     "bab-06"
    ],
    "tugas": [
+    "Baca bab 7 (komunikasi profesional), terutama tabel gaya komunikasi dan tabel tim software",
+    "Kerjakan latihan cepat bab 7",
     "Flashcard bab 1–3: hanya yang belum hafal",
     "Baca bab 4 dan hitung ulang contoh ROI tanpa melihat jawaban",
     "Baca bab 5 (telekomunikasi, penyiaran, RT/RW Net)",
@@ -55,8 +58,9 @@
   {
    "tanggal": "2026-12-07",
    "jenis": "review",
-   "durasi": "2 jam",
+   "durasi": "2,5 jam",
    "fokus": [
+    "bab-07",
     "bab-01",
     "bab-02",
     "bab-03",
@@ -65,7 +69,7 @@
     "bab-06"
    ],
    "tugas": [
-    "Flashcard bab 1–6: hanya yang belum hafal",
+    "Flashcard bab 1–7: hanya yang belum hafal",
     "Ulangi latihan cepat yang dinilai Ragu atau Belum",
     "Baca ringkasan bab 5 dan 6 sekali lagi (nomor UU dan pasal)",
     "Tidak ada materi baru"
