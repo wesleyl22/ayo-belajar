@@ -497,6 +497,19 @@
      "t": "p",
      "x": "i bernilai 1, 2, 4, 8, 16, 32. Loop dalam berjalan i kali, totalnya 1 + 2 + 4 + 8 + 16 + 32 = 63. Secara umum jumlahnya kurang dari 2n, sehingga $O(n)$, bukan $O(n \\log n)$. Jangan langsung mengalikan banyak putaran luar dengan batas loop dalam."
     }
+   ],
+   "cek": [
+    {
+     "label": "Banyak x++ dijalankan",
+     "nilai": 63
+    },
+    {
+     "label": "Big O",
+     "teks": [
+      "O(n)",
+      "n"
+     ]
+    }
    ]
   },
   {

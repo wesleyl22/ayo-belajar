@@ -211,7 +211,14 @@
    "tipe": "isian",
    "soal": "Dari huruf-huruf kata **DATA**, satu huruf diambil secara acak. Berapa peluang yang terambil huruf A?",
    "jawaban": "$\\tfrac24=\\tfrac12$",
-   "pembahasan": "Ada 4 huruf (D, A, T, A), dan 2 di antaranya huruf A. Setiap huruf sama mungkin terambil, jadi $\\tfrac24$."
+   "pembahasan": "Ada 4 huruf (D, A, T, A), dan 2 di antaranya huruf A. Setiap huruf sama mungkin terambil, jadi $\\tfrac24$.",
+   "cek": [
+    {
+     "label": "Peluang",
+     "nilai": 0.5,
+     "tol": 0.001
+    }
+   ]
   },
   {
    "id": "b1-2",
@@ -228,6 +235,13 @@
     {
      "t": "p",
      "x": "$P(A'\\cap B')=1-P(A\\cup B)=0{,}3$."
+    }
+   ],
+   "cek": [
+    {
+     "label": "P(A′ ∩ B′)",
+     "nilai": 0.3,
+     "tol": 0.001
     }
    ]
   }

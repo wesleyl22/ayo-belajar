@@ -500,7 +500,16 @@
    "tipe": "isian",
    "soal": "File bermode `rw-r-----`. Tuliskan bentuk oktalnya dan siapa yang bisa membaca file itu.",
    "jawaban": "640; owner dan anggota group file",
-   "pembahasan": "owner rw- = 4+2 = 6, group r-- = 4, other --- = 0 → 640. Yang bisa membaca: owner dan anggota group (other tidak punya izin apa pun)."
+   "pembahasan": "owner rw- = 4+2 = 6, group r-- = 4, other --- = 0 → 640. Yang bisa membaca: owner dan anggota group (other tidak punya izin apa pun).",
+   "cek": [
+    {
+     "label": "Bentuk oktal",
+     "teks": [
+      "640",
+      "0640"
+     ]
+    }
+   ]
   }
  ]
 }

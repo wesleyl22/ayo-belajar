@@ -603,6 +603,20 @@
       "**C-LOOK naik**: 52 → … → 97 (45), lompat ke 14 (83), lalu 35, 41 (27). Total $45 + 83 + 27 = 155$."
      ]
     }
+   ],
+   "cek": [
+    {
+     "label": "FCFS",
+     "nilai": 327
+    },
+    {
+     "label": "C-SCAN",
+     "nilai": 187
+    },
+    {
+     "label": "C-LOOK",
+     "nilai": 155
+    }
    ]
   },
   {
@@ -612,7 +626,14 @@
    "polaDari": "UAS 2011/12",
    "soal": "Permintaan cylinder 14, 26, 23, 4, 37, 8, 33; head di 23 dan bergerak naik; seek 5 ms per cylinder. Berapa seek time dengan algoritma elevator (versi LOOK, berbalik di permintaan terakhir)?",
    "jawaban": "47 cylinder × 5 ms = 235 ms",
-   "pembahasan": "Urutan: 23 (sudah di posisi, 0), 26, 33, 37, lalu berbalik 14, 8, 4. Jarak $3 + 7 + 4 + 23 + 6 + 4 = 47$ cylinder, jadi $47 \\times 5 = 235$ ms. Jika head mula-mula turun: 23, 14, 8, 4, 26, 33, 37 = 52 cylinder = 260 ms."
+   "pembahasan": "Urutan: 23 (sudah di posisi, 0), 26, 33, 37, lalu berbalik 14, 8, 4. Jarak $3 + 7 + 4 + 23 + 6 + 4 = 47$ cylinder, jadi $47 \\times 5 = 235$ ms. Jika head mula-mula turun: 23, 14, 8, 4, 26, 33, 37 = 52 cylinder = 260 ms.",
+   "cek": [
+    {
+     "label": "Seek time",
+     "nilai": 235,
+     "satuan": "ms"
+    }
+   ]
   },
   {
    "id": "b10-3",
@@ -620,7 +641,14 @@
    "tipe": "hitungan",
    "soal": "Disk 6000 RPM, rata-rata seek 4 ms. Berapa access time rata-rata (seek + rotational latency)?",
    "jawaban": "9 ms",
-   "pembahasan": "Satu putaran $60/6000 = 0{,}01$ s $= 10$ ms; rata-rata latency $= 5$ ms. Access time $= 4 + 5 = 9$ ms."
+   "pembahasan": "Satu putaran $60/6000 = 0{,}01$ s $= 10$ ms; rata-rata latency $= 5$ ms. Access time $= 4 + 5 = 9$ ms.",
+   "cek": [
+    {
+     "label": "Access time",
+     "nilai": 9,
+     "satuan": "ms"
+    }
+   ]
   },
   {
    "id": "b10-4",
@@ -628,7 +656,15 @@
    "tipe": "hitungan",
    "soal": "RAID 5 dengan 4 disk. Pada satu stripe, D0 = 0101, D1 = 1110, dan parity P = 0011. Disk D2 rusak. Berapa isi D2 di stripe itu?",
    "jawaban": "1000",
-   "pembahasan": "$D2 = D0 \\oplus D1 \\oplus P = 0101 \\oplus 1110 \\oplus 0011$. $0101 \\oplus 1110 = 1011$, lalu $1011 \\oplus 0011 = 1000$. Cek: $0101 \\oplus 1110 \\oplus 1000 = 0011 = P$ ✓."
+   "pembahasan": "$D2 = D0 \\oplus D1 \\oplus P = 0101 \\oplus 1110 \\oplus 0011$. $0101 \\oplus 1110 = 1011$, lalu $1011 \\oplus 0011 = 1000$. Cek: $0101 \\oplus 1110 \\oplus 1000 = 0011 = P$ ✓.",
+   "cek": [
+    {
+     "label": "Isi D2",
+     "teks": [
+      "1000"
+     ]
+    }
+   ]
   }
  ]
 }

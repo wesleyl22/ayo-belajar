@@ -778,6 +778,12 @@
      "t": "p",
      "x": "Kuncinya: setiap kali fault, lihat **kapan terakhir** setiap page di frame dipakai, lalu buang yang paling lama. Hanya ref ke-5 (page 1) yang hit, jadi fault = 8 − 1 = **7**."
     }
+   ],
+   "cek": [
+    {
+     "label": "Banyak page fault",
+     "nilai": 7
+    }
    ]
   },
   {
@@ -786,7 +792,15 @@
    "tipe": "hitungan",
    "soal": "Akses memori 100 ns, layanan page fault 10 ms, page-fault rate 1 per 10.000 akses. Berapa EAT?",
    "jawaban": "≈ 1.100 ns (1,1 µs)",
-   "pembahasan": "$\\text{EAT} = 0{,}9999 \\times 100 + 0{,}0001 \\times 10.000.000 = 99{,}99 + 1.000 = 1.099{,}99 \\approx 1.100$ ns, sekitar 11× lebih lambat."
+   "pembahasan": "$\\text{EAT} = 0{,}9999 \\times 100 + 0{,}0001 \\times 10.000.000 = 99{,}99 + 1.000 = 1.099{,}99 \\approx 1.100$ ns, sekitar 11× lebih lambat.",
+   "cek": [
+    {
+     "label": "EAT",
+     "nilai": 1100,
+     "tol": 1,
+     "satuan": "ns"
+    }
+   ]
   },
   {
    "id": "b9-3",

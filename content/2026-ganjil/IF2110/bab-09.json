@@ -600,6 +600,16 @@
       "Urutan aksi memengaruhi hasil; inilah yang membedakan prosedural dari fungsional."
      ]
     }
+   ],
+   "cek": [
+    {
+     "label": "x di akhir P",
+     "nilai": 5
+    },
+    {
+     "label": "x di akhir Q",
+     "nilai": 4
+    }
    ]
   },
   {
@@ -628,6 +638,12 @@
     {
      "t": "p",
      "x": "Basis tidak mengubah t, jadi t tetap 0. Setiap frame lalu menghitung `t ← n * t`, dan semua perkalian dengan 0 menghasilkan 0. I.S. meminta tmpResult = 1, karena $0!$ = 1. Ini contoh kesalahan inisialisasi parameter input/output. Di ujian, nama prosedur dan parameternya bisa berbeda; yang dibaca adalah I.S., F.S., dan badan kodenya, bukan namanya."
+    }
+   ],
+   "cek": [
+    {
+     "label": "Isi t sesudahnya",
+     "nilai": 0
     }
    ]
   },

@@ -857,7 +857,21 @@
    "tipe": "hitungan",
    "soal": "Page 2 KB. Alamat logis 10000. Page table[4] = 9. Tentukan p, d, dan alamat fisiknya.",
    "jawaban": "p = 4, d = 1808, alamat fisik 20240",
-   "pembahasan": "$p = \\lfloor 10000/2048 \\rfloor = 4$, $d = 10000 - 4 \\times 2048 = 1808$. Frame 9, jadi alamat fisik $= 9 \\times 2048 + 1808 = 20240$."
+   "pembahasan": "$p = \\lfloor 10000/2048 \\rfloor = 4$, $d = 10000 - 4 \\times 2048 = 1808$. Frame 9, jadi alamat fisik $= 9 \\times 2048 + 1808 = 20240$.",
+   "cek": [
+    {
+     "label": "p",
+     "nilai": 4
+    },
+    {
+     "label": "d",
+     "nilai": 1808
+    },
+    {
+     "label": "Alamat fisik",
+     "nilai": 20240
+    }
+   ]
   },
   {
    "id": "b8-3",
@@ -865,7 +879,14 @@
    "tipe": "hitungan",
    "soal": "Akses memori 20 ns, hit ratio TLB 95%, waktu lookup TLB diabaikan. Berapa EAT?",
    "jawaban": "21 ns",
-   "pembahasan": "$0{,}95 \\times 20 + 0{,}05 \\times 40 = 19 + 2 = 21$ ns."
+   "pembahasan": "$0{,}95 \\times 20 + 0{,}05 \\times 40 = 19 + 2 = 21$ ns.",
+   "cek": [
+    {
+     "label": "EAT",
+     "nilai": 21,
+     "satuan": "ns"
+    }
+   ]
   },
   {
    "id": "b8-4",

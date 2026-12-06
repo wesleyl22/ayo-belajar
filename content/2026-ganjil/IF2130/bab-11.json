@@ -526,7 +526,20 @@
    "tipe": "hitungan",
    "soal": "Memindahkan 1 MB (1.048.576 byte) dari perangkat. Dengan programmed I/O, CPU butuh 100 ns per byte. Dengan DMA, CPU butuh 5 µs untuk setup dan 5 µs untuk menangani interrupt akhir. Berapa waktu CPU pada masing-masing cara?",
    "jawaban": "PIO ≈ 104,9 ms; DMA = 10 µs (sekitar 10.000× lebih hemat)",
-   "pembahasan": "PIO: $1.048.576 \\times 100 \\text{ ns} = 104.857.600 \\text{ ns} \\approx 104{,}9$ ms CPU. DMA: $5 + 5 = 10$ µs. Rasionya $104{,}9 \\text{ ms} / 10 \\text{ µs} \\approx 10.486$ kali."
+   "pembahasan": "PIO: $1.048.576 \\times 100 \\text{ ns} = 104.857.600 \\text{ ns} \\approx 104{,}9$ ms CPU. DMA: $5 + 5 = 10$ µs. Rasionya $104{,}9 \\text{ ms} / 10 \\text{ µs} \\approx 10.486$ kali.",
+   "cek": [
+    {
+     "label": "Programmed I/O",
+     "nilai": 104.9,
+     "tol": 0.1,
+     "satuan": "ms"
+    },
+    {
+     "label": "DMA",
+     "nilai": 10,
+     "satuan": "µs"
+    }
+   ]
   },
   {
    "id": "b11-3",

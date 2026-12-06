@@ -405,6 +405,14 @@
       "Putaran 4: N. Hasil K M L N."
      ]
     }
+   ],
+   "cek": [
+    {
+     "label": "Hasil urutan",
+     "teks": [
+      "K M L N"
+     ]
+    }
    ]
   },
   {

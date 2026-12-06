@@ -487,7 +487,14 @@
    "soal": "Inode punya 10 pointer direct, 1 single indirect, dan 1 double indirect. Blok 1 KB, alamat blok 4 byte. Berapa ukuran file maksimum?",
    "petunjuk": "Hitung k dulu: berapa pointer muat di satu blok 1 KB?",
    "jawaban": "65.802 KB ≈ 64,3 MB",
-   "pembahasan": "$k = 1024 / 4 = 256$. Jumlah blok $= 10 + 256 + 256^2 = 10 + 256 + 65.536 = 65.802$. Ukuran $= 65.802 \\times 1$ KB $= 65.802$ KB $\\approx 64{,}26$ MB. Tidak ada triple indirect, jadi suku $k^3$ tidak ada."
+   "pembahasan": "$k = 1024 / 4 = 256$. Jumlah blok $= 10 + 256 + 256^2 = 10 + 256 + 65.536 = 65.802$. Ukuran $= 65.802 \\times 1$ KB $= 65.802$ KB $\\approx 64{,}26$ MB. Tidak ada triple indirect, jadi suku $k^3$ tidak ada.",
+   "cek": [
+    {
+     "label": "Ukuran maksimum",
+     "nilai": 65802,
+     "satuan": "KB"
+    }
+   ]
   },
   {
    "id": "b13-2",
@@ -495,7 +502,14 @@
    "tipe": "hitungan",
    "soal": "Disk 512 GB dengan blok 4 KB. Berapa ukuran bit map free-space?",
    "jawaban": "2²⁷ bit = 16 MB",
-   "pembahasan": "Jumlah blok $= 2^{39} / 2^{12} = 2^{27}$, jadi bit map $= 2^{27}$ bit $= 2^{24}$ byte $= 16$ MB."
+   "pembahasan": "Jumlah blok $= 2^{39} / 2^{12} = 2^{27}$, jadi bit map $= 2^{27}$ bit $= 2^{24}$ byte $= 16$ MB.",
+   "cek": [
+    {
+     "label": "Ukuran bit map",
+     "nilai": 16,
+     "satuan": "MB"
+    }
+   ]
   },
   {
    "id": "b13-3",
