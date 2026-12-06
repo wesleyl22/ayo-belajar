@@ -9,7 +9,7 @@
   "bab-11",
   "bab-16"
  ],
- "sumber": "Slide 2025 14_1 Studi Kasus Multi List (23 slide) dan 14_2 Representasi Relasi M-N (9 slide); slide 2026 belum tersedia",
+ "sumber": "Slide 2025 14_1 Studi Kasus Multi List (23 slide) dan 14_2 Representasi Relasi M-N (9 slide); slide 2026 tidak memuat deck untuk topik ini",
  "satuKalimat": "Multilist adalah beberapa list yang elemennya saling menunjuk; pilihan siapa menunjuk siapa menentukan operasi mana yang murah, dan relasi M-N paling rapi disimpan sebagai list relasi terpisah yang menunjuk kedua pihak.",
  "jembatan": "Graf di [[bab-16]] sudah memakai dua jenis list yang saling menunjuk (leader dan trailer). Bab ini memakai ide yang sama untuk data sehari-hari: pegawai dan anaknya, dosen dan mata kuliah. Soal keempat UAS tahun lalu adalah studi kasus seperti ini: dua list data plus satu list relasi, lalu diminta menampilkan, mencari minimum, dan menambah elemen beserta relasinya.",
  "bagian": [
@@ -20,7 +20,7 @@
      "t": "box",
      "jenis": "catatan",
      "judul": "Mengikuti slide 2025",
-     "x": "Slide 2026 untuk multilist dan relasi M-N belum keluar. Bab ini ditulis dari slide 2025 (Studi Kasus Multi List dan Representasi Relasi M-N) dan akan diperbarui begitu slide 2026-nya tersedia."
+     "x": "Slide 2026 tidak memuat deck multilist dan relasi M-N, tetapi topik ini tetap tercantum di cakupan UAS. Bab ini ditulis dari slide 2025 (Studi Kasus Multi List dan Representasi Relasi M-N)."
     },
     {
      "t": "p",

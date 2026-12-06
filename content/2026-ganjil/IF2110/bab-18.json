@@ -9,7 +9,7 @@
   "bab-16",
   "bab-17"
  ],
- "sumber": "Slide 2025 14_3 Studi Kasus Topological Sort (23 slide); slide 2026 belum tersedia",
+ "sumber": "Slide 2025 14_3 Studi Kasus Topological Sort (23 slide); slide 2026 tidak memuat deck untuk topik ini",
  "satuKalimat": "Topological sort mengubah keterurutan parsial (X harus sebelum Y) menjadi satu urutan linier dengan berulang kali mengambil elemen yang tidak punya predesesor, lalu menghapusnya beserta busur keluarnya.",
  "jembatan": "Bab ini adalah studi kasus yang memakai hampir semua bab sebelumnya: graf berarah sebagai multilist dengan nPred ([[bab-16]]), list sebagai relasi pasangan ([[bab-17]]), search, insertLast, dan delete dengan dealokasi ([[bab-11]]). Kalau kamu bisa mengikuti jejak algoritma di bab ini, kamu siap untuk soal studi kasus multilist.",
  "bagian": [
@@ -20,7 +20,7 @@
      "t": "box",
      "jenis": "catatan",
      "judul": "Mengikuti slide 2025",
-     "x": "Slide 2026 untuk topological sort belum keluar. Bab ini ditulis dari slide 2025 (Studi Kasus Topological Sort) dan akan diperbarui begitu slide 2026-nya tersedia. Contoh di sini dibuat sendiri; contoh panjang di slide memakai pola yang sama."
+     "x": "Slide 2026 tidak memuat deck topological sort, tetapi topik ini tetap tercantum di cakupan UAS. Bab ini ditulis dari slide 2025 (Studi Kasus Topological Sort). Contoh di sini dibuat sendiri; contoh panjang di slide memakai pola yang sama."
     },
     {
      "t": "p",

@@ -9,29 +9,33 @@
   "bab-11",
   "bab-15"
  ],
- "sumber": "Slide 2025 13_1 Graph (18 slide); slide 2026 belum tersedia",
- "satuKalimat": "Graf adalah simpul yang dihubungkan busur tanpa aturan hierarki; di kuliah ini graf berarah direalisasikan sebagai multilist: list simpul yang masing-masing membawa list busur keluarnya.",
- "jembatan": "Pohon di [[bab-15]] punya satu akar dan setiap simpul hanya punya satu ayah. Graf melepas aturan itu: simpul mana pun boleh terhubung ke mana pun, termasuk membentuk siklus. Representasinya dibangun dari list berkait [[bab-11]], dan multilist di sini adalah pemanasan untuk studi kasus multilist di [[bab-17]] dan topological sort di [[bab-18]]. Soal UAS tahun lalu meminta menulis ADT graf lengkap lalu merealisasikan pencarian busur dan penghapusan simpul.",
+ "sumber": "Slide 2026 14x01 Graf bagian 1 (28 slide) dan 14x02 Graf bagian 2 (18 slide); bagian multilist juga memakai slide 2025 13_1 Graph untuk primitifnya",
+ "satuKalimat": "Graf adalah simpul yang dihubungkan busur tanpa akar dan tanpa jenjang; ADT-nya sama untuk semua representasi, yang berbeda hanya biaya setiap operasi.",
+ "jembatan": "Pohon di [[bab-15]] punya satu akar dan setiap simpul hanya punya satu ayah. Graf melepas aturan itu: simpul mana pun boleh terhubung ke mana pun, termasuk membentuk siklus. Seperti ADT List di [[bab-11]] dan [[bab-12]], ADT Graf punya beberapa realisasi (adjacency matrix, adjacency list, edge list), dan memilihnya berarti mencocokkan tabel biaya dengan pola pemakaian. Graf berarah sebagai multilist menjadi dasar [[bab-17]] dan topological sort di [[bab-18]]. Soal UAS tahun lalu meminta menulis ADT graf lalu merealisasikan pencarian busur dan penghapusan simpul.",
  "bagian": [
   {
-   "judul": "Graf adalah himpunan simpul tak kosong dan himpunan busur yang boleh kosong",
+   "judul": "Graf adalah himpunan simpul dan himpunan busur, keduanya boleh kosong",
    "blok": [
     {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Mengikuti slide 2025",
-     "x": "Slide 2026 untuk graf belum keluar. Bab ini ditulis dari slide 2025 (Graph) dan akan diperbarui begitu slide 2026-nya tersedia. Contoh graf di sini dibuat sendiri, bukan dari slide."
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 220\"><title>Pohon membatasi setiap simpul pada satu ayah; graf membolehkan simpul terhubung ke mana pun</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"130\" y1=\"55\" x2=\"80\" y2=\"85\"/><line class=\"garis\" x1=\"130\" y1=\"55\" x2=\"180\" y2=\"85\"/><line class=\"garis\" x1=\"80\" y1=\"115\" x2=\"55\" y2=\"145\"/><line class=\"garis\" x1=\"80\" y1=\"115\" x2=\"105\" y2=\"145\"/><line class=\"garis\" x1=\"180\" y1=\"115\" x2=\"155\" y2=\"145\"/><line class=\"garis\" x1=\"180\" y1=\"115\" x2=\"205\" y2=\"145\"/><circle class=\"kotak\" cx=\"130\" cy=\"40\" r=\"15\"/><text class=\"teks tebal teks-kecil\" x=\"130\" y=\"45\" text-anchor=\"middle\">a</text><circle class=\"kotak\" cx=\"80\" cy=\"100\" r=\"15\"/><text class=\"teks tebal teks-kecil\" x=\"80\" y=\"105\" text-anchor=\"middle\">b</text><circle class=\"kotak\" cx=\"180\" cy=\"100\" r=\"15\"/><text class=\"teks tebal teks-kecil\" x=\"180\" y=\"105\" text-anchor=\"middle\">c</text><circle class=\"kotak\" cx=\"55\" cy=\"160\" r=\"15\"/><text class=\"teks tebal teks-kecil\" x=\"55\" y=\"165\" text-anchor=\"middle\">d</text><circle class=\"kotak\" cx=\"105\" cy=\"160\" r=\"15\"/><text class=\"teks tebal teks-kecil\" x=\"105\" y=\"165\" text-anchor=\"middle\">e</text><circle class=\"kotak\" cx=\"155\" cy=\"160\" r=\"15\"/><text class=\"teks tebal teks-kecil\" x=\"155\" y=\"165\" text-anchor=\"middle\">f</text><circle class=\"kotak\" cx=\"205\" cy=\"160\" r=\"15\"/><text class=\"teks tebal teks-kecil\" x=\"205\" y=\"165\" text-anchor=\"middle\">g</text><text class=\"teks-redup teks-kecil\" x=\"130\" y=\"205\" text-anchor=\"middle\">pohon: satu akar, satu ayah</text><line class=\"garis\" x1=\"420\" y1=\"50\" x2=\"540\" y2=\"40\"/><line class=\"garis\" x1=\"540\" y1=\"40\" x2=\"600\" y2=\"120\"/><line class=\"garis\" x1=\"600\" y1=\"120\" x2=\"500\" y2=\"160\"/><line class=\"garis\" x1=\"500\" y1=\"160\" x2=\"400\" y2=\"140\"/><line class=\"garis\" x1=\"400\" y1=\"140\" x2=\"420\" y2=\"50\"/><line class=\"garis\" x1=\"420\" y1=\"50\" x2=\"500\" y2=\"160\"/><line class=\"garis\" x1=\"540\" y1=\"40\" x2=\"500\" y2=\"160\"/><circle class=\"kotak\" cx=\"420\" cy=\"50\" r=\"15\"/><text class=\"teks tebal teks-kecil\" x=\"420\" y=\"55\" text-anchor=\"middle\">p</text><circle class=\"kotak\" cx=\"540\" cy=\"40\" r=\"15\"/><text class=\"teks tebal teks-kecil\" x=\"540\" y=\"45\" text-anchor=\"middle\">q</text><circle class=\"kotak\" cx=\"600\" cy=\"120\" r=\"15\"/><text class=\"teks tebal teks-kecil\" x=\"600\" y=\"125\" text-anchor=\"middle\">r</text><circle class=\"kotak\" cx=\"500\" cy=\"160\" r=\"15\"/><text class=\"teks tebal teks-kecil\" x=\"500\" y=\"165\" text-anchor=\"middle\">s</text><circle class=\"kotak\" cx=\"400\" cy=\"140\" r=\"15\"/><text class=\"teks tebal teks-kecil\" x=\"400\" y=\"145\" text-anchor=\"middle\">u</text><text class=\"teks-redup teks-kecil\" x=\"500\" y=\"205\" text-anchor=\"middle\">graf: tanpa akar, boleh bersiklus</text></svg>",
+     "caption": "Di pohon biner setiap simpul selain akar punya tepat satu ayah dan paling banyak dua anak; di graf tidak ada aturan itu"
     },
     {
      "t": "box",
      "jenis": "definisi",
      "judul": "Graf",
-     "x": "Graf $G = (V, E)$ terdiri atas himpunan simpul (vertices atau nodes) V yang **tidak boleh kosong** dan himpunan busur (edges) E yang menghubungkan simpul-simpul, yang **boleh kosong**. Graf biasa digambar sebagai titik-titik (simpul) yang dihubungkan garis (busur)."
+     "x": "Graf $G = (V, E)$ terdiri atas himpunan simpul (vertices atau nodes) V dan himpunan busur (edges) E yang menghubungkan simpul-simpul. Pada slide 2026, **V dan E sama-sama boleh kosong**. Graf biasa digambar sebagai titik-titik (simpul) yang dihubungkan garis (busur)."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Slide 2025 menulis V tidak boleh kosong. Slide 2026 mengubahnya: V boleh kosong, sehingga ada operasi isEmpty untuk graf tanpa simpul. Ikuti versi 2026 kalau soal tidak menyebut sebaliknya."
     },
     {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 210\"><title>Graf tak berarah dengan 5 simpul dan 5 busur yang dipakai sepanjang bab</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"90\" y1=\"50\" x2=\"90\" y2=\"170\"/><text class=\"teks-redup teks-kecil\" x=\"102.0\" y=\"102.0\" text-anchor=\"middle\">e1</text><line class=\"garis\" x1=\"90\" y1=\"50\" x2=\"230\" y2=\"110\"/><text class=\"teks-redup teks-kecil\" x=\"160.0\" y=\"72.0\" text-anchor=\"middle\">e2</text><line class=\"garis\" x1=\"90\" y1=\"170\" x2=\"230\" y2=\"110\"/><text class=\"teks-redup teks-kecil\" x=\"160.0\" y=\"132.0\" text-anchor=\"middle\">e3</text><line class=\"garis-kuning\" x1=\"230\" y1=\"110\" x2=\"380\" y2=\"110\"/><text class=\"teks-redup teks-kecil\" x=\"305.0\" y=\"102.0\" text-anchor=\"middle\">e4</text><line class=\"garis\" x1=\"380\" y1=\"110\" x2=\"520\" y2=\"110\"/><text class=\"teks-redup teks-kecil\" x=\"450.0\" y=\"102.0\" text-anchor=\"middle\">e5</text><circle class=\"kotak\" cx=\"90\" cy=\"50\" r=\"20\"/><text class=\"teks tebal\" x=\"90\" y=\"55\" text-anchor=\"middle\">1</text><circle class=\"kotak\" cx=\"90\" cy=\"170\" r=\"20\"/><text class=\"teks tebal\" x=\"90\" y=\"175\" text-anchor=\"middle\">2</text><circle class=\"isi-kuning\" cx=\"230\" cy=\"110\" r=\"20\"/><text class=\"teks tebal\" x=\"230\" y=\"115\" text-anchor=\"middle\">3</text><circle class=\"kotak\" cx=\"380\" cy=\"110\" r=\"20\"/><text class=\"teks tebal\" x=\"380\" y=\"115\" text-anchor=\"middle\">4</text><circle class=\"kotak\" cx=\"520\" cy=\"110\" r=\"20\"/><text class=\"teks tebal\" x=\"520\" y=\"115\" text-anchor=\"middle\">5</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"60\" text-anchor=\"start\">3 dan 4 bertetangga</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"84\" text-anchor=\"start\">3 incident dengan e2, e3, e4</text><text class=\"teks-kuning teks-kecil\" x=\"560\" y=\"108\" text-anchor=\"start\">derajat(3) = 3</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"132\" text-anchor=\"start\">derajat(5) = 1</text></svg>",
-     "caption": "Busur e4 menghubungkan simpul 3 dan 4"
+     "caption": "Graf contoh: busur e4 menghubungkan simpul 3 dan 4"
     },
     {
      "t": "istilah",
@@ -96,16 +100,71 @@
      "caption": "Variasi graf"
     },
     {
-     "t": "kode",
-     "bahasa": "notasi fungsional",
-     "x": "CreateGraph: V, E → G        { V tidak kosong, E boleh kosong }\nIsEmpty: G → boolean\nAdjacent: G, v1, v2 → boolean { v1 dan v2 bertetangga? }\nIncident: G, v, e → boolean   { v berhubungan dengan e? }\nNeighbors: G, v → list of nodes\nAddV: G, v → G\nDeleteV: G, v → G             { hapus v berikut semua busur incident v }\nAddE: G, v1, v2 → G\nDeleteE: G, v1, v2 → G",
-     "caption": "Definisi fungsional operasi graf"
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Setiap busur tak berarah menyumbang 1 ke derajat kedua ujungnya. Karena itu jumlah derajat semua simpul selalu dua kali banyaknya busur. Pada graf contoh: 2 + 2 + 3 + 2 + 1 = 10 = 2 × 5."
     }
    ]
   },
   {
-   "judul": "Lima cara merepresentasikan graf, dengan biaya yang berbeda",
+   "judul": "ADT Graf ditulis sebagai kontrak, tanpa menyebut matriks atau address",
    "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kelompok",
+      "Operasi"
+     ],
+     "baris": [
+      [
+       "Konstruktor",
+       "createGraph"
+      ],
+      [
+       "Predikat",
+       "isEmpty, adjacent, incident"
+      ],
+      [
+       "Menghasilkan list",
+       "neighbors"
+      ],
+      [
+       "Mengubah simpul",
+       "addV, deleteV"
+      ],
+      [
+       "Mengubah busur",
+       "addE, deleteE"
+      ]
+     ],
+     "caption": "Model: himpunan simpul V dan himpunan busur E; setiap busur menghubungkan sepasang simpul"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi fungsional",
+     "x": "createGraph: V, E → G        { graf G = (V, E); V dan E boleh kosong }\nisEmpty: G → boolean         { G graf kosong? }\nadjacent: G, v1, v2 → boolean { v1 dan v2 bertetangga? }\nincident: G, v, e → boolean   { v berhubungan dengan e? }\nneighbors: G, v → list of nodes { semua simpul yang bertetangga dengan v }\naddV: G, v → G\ndeleteV: G, v → G             { hapus v berikut semua busur incident v }\naddE: G, v1, v2 → G           { tambah busur (v1, v2) }\ndeleteE: G, v1, v2 → G        { hapus busur (v1, v2) }",
+     "caption": "Definisi fungsional. Pada realisasi prosedural, operasi yang menghasilkan G ditulis sebagai procedure dengan parameter input/output g: Graph"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function degree(g: Graph, v: integer) → integer\n{ banyaknya busur yang berhubungan dengan simpul v }\nALGORITMA\n  → length(neighbors(g, v))",
+     "caption": "Klien hanya memakai kontrak: neighbors dari ADT Graf dan length dari ADT List"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "degree tidak tahu bagaimana graf disimpan, jadi kodenya tetap benar untuk representasi apa pun. Biayanya yang berubah: ia bergantung pada biaya neighbors dan length di realisasi yang dipakai."
+    }
+   ]
+  },
+  {
+   "judul": "Adjacency matrix: satu sel per pasangan simpul",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Graf dapat direpresentasikan dengan adjacency matrix, adjacency list, incidence matrix, incidence list, dan edge list. Kuliah 2026 membahas tiga: adjacency matrix, adjacency list, dan edge list."
+    },
     {
      "t": "tabel",
      "kepala": [
@@ -158,8 +217,44 @@
        "0"
       ]
      ],
-     "caption": "Adjacency matrix: matriks n × n, Mᵢⱼ = banyak busur antara simpul i dan j; simetris untuk graf tak berarah"
+     "caption": "Adjacency matrix graf contoh: matriks n × n, M[i, j] = banyak busur antara simpul i dan j; loop di simpul i membuat M[i, i] ≠ 0"
     },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "KAMUS\n  constant NMAX: integer = 100     { banyaknya simpul maksimum }\n  type Graph: < nNode: integer,    { simpul bernomor 1..nNode }\n                m: matrix [1..NMAX, 1..NMAX] of integer >\n  { m[i,j]: banyaknya busur antara simpul i dan simpul j }\n\nfunction adjacent(g: Graph, v1, v2: integer) → boolean\n{ tes apakah v1 dan v2 bertetangga }\nALGORITMA\n  → (g.m[v1,v2] ≠ 0)",
+     "caption": "Struktur data adjacency matrix"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**adjacent(g, 3, 4)** cukup membaca satu sel, M[3, 4] = 1, jadi hasilnya true.",
+      "**neighbors(g, 3)** membaca seluruh baris 3 (5 sel), walaupun tetangga 3 hanya tiga: 1, 2, 4.",
+      "Matriks graf tak berarah **simetris**, karena busur (i, j) sama dengan busur (j, i). addE(g, 2, 5) mengubah dua sel: M[2, 5] dan M[5, 2].",
+      "Pada graf **berarah**, matriks umumnya tidak simetris. Jumlah satu baris = banyak busur keluar simpul itu, jumlah satu kolom = banyak busur masuk."
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Membaca program pada adjacency matrix",
+     "soal": "Fungsi f(g, v) menjumlahkan g.m[v, j] untuk j = 1..g.nNode. Pada graf contoh, berapa f(g, 3) dan f(g, 5), dan apa yang dihitung f?",
+     "langkah": [
+      "Baris 3: 1 + 1 + 0 + 1 + 0 = 3.",
+      "Baris 5: 0 + 0 + 0 + 1 + 0 = 1.",
+      "Hasilnya sama dengan derajat simpul (untuk graf tanpa loop). f selalu membaca n sel, berapa pun banyak tetangga v."
+     ],
+     "jawaban": "f(g, 3) = 3, f(g, 5) = 1; f menghitung derajat v"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Untuk menghitung banyak busur graf tak berarah dari matriks, jumlahkan hanya segitiga atas (j mulai dari i), bukan seluruh matriks. Seluruh matriks menghitung setiap busur dua kali. Hasilnya juga tidak tepat dua kali bila ada loop, karena sel diagonal M[i, i] hanya muncul sekali."
+    }
+   ]
+  },
+  {
+   "judul": "Adjacency list dan edge list hanya menyimpan busur yang ada",
+   "blok": [
     {
      "t": "tabel",
      "kepala": [
@@ -188,83 +283,148 @@
        "4"
       ]
      ],
-     "caption": "Adjacency list: setiap simpul berupa record yang membawa list semua tetangganya"
+     "caption": "Adjacency list: setiap simpul membawa list semua tetangganya; busur tak berarah (i, j) dicatat dua kali"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "KAMUS\n  constant NMAX: integer = 100\n  type Address: pointer to Node\n  type Node: < info: integer,      { nomor simpul tetangga }\n               next: Address >\n  type Graph: < nNode: integer,\n                adj: array [1..NMAX] of Address >\n                { adj[i]: list tetangga simpul i }\n\nfunction adjacent(g: Graph, v1, v2: integer) → boolean\nKAMUS LOKAL\n  p: Address\n  found: boolean\nALGORITMA\n  p ← g.adj[v1]; found ← false\n  while (p ≠ NIL) and not found do\n    if (p↑.info = v2) then found ← true\n    else p ← p↑.next\n  → found",
+     "caption": "Struktur data adjacency list; adjacent mengulang paling banyak derajat v1 kali"
     },
     {
      "t": "tabel",
      "kepala": [
-      "",
-      "e1",
-      "e2",
-      "e3",
-      "e4",
-      "e5"
+      "Busur",
+      "Simpul-1",
+      "Simpul-2"
      ],
      "baris": [
       [
+       "e1",
        "1",
-       "1",
-       "1",
-       "0",
-       "0",
-       "0"
+       "2"
       ],
       [
+       "e2",
+       "1",
+       "3"
+      ],
+      [
+       "e3",
        "2",
-       "1",
-       "0",
-       "1",
-       "0",
-       "0"
+       "3"
       ],
       [
+       "e4",
        "3",
-       "0",
-       "1",
-       "1",
-       "1",
-       "0"
+       "4"
       ],
       [
+       "e5",
        "4",
-       "0",
-       "0",
-       "0",
-       "1",
-       "1"
-      ],
-      [
-       "5",
-       "0",
-       "0",
-       "0",
-       "0",
-       "1"
+       "5"
       ]
      ],
-     "caption": "Incidence matrix: baris simpul, kolom busur; Mᵢⱼ true bila simpul i berhubungan dengan busur j"
+     "caption": "Edge list: tabel pasangan simpul yang membentuk setiap busur"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Operasi",
+      "Adjacency matrix",
+      "Adjacency list",
+      "Edge list"
+     ],
+     "baris": [
+      [
+       "adjacent(g, v1, v2)",
+       "O(1)",
+       "O(deg(v1))",
+       "O(m)"
+      ],
+      [
+       "neighbors(g, v)",
+       "O(n)",
+       "O(deg(v))",
+       "O(m)"
+      ],
+      [
+       "addE(g, v1, v2)",
+       "O(1)",
+       "O(1)",
+       "O(1)"
+      ],
+      [
+       "deleteE(g, v1, v2)",
+       "O(1)",
+       "O(deg(v1) + deg(v2))",
+       "O(m)"
+      ],
+      [
+       "addV(g, v)",
+       "O(n²)",
+       "O(1)",
+       "O(1)"
+      ],
+      [
+       "deleteV(g, v)",
+       "O(n²)",
+       "O(n + m)",
+       "O(m)"
+      ],
+      [
+       "Ruang",
+       "O(n²)",
+       "O(n + m)",
+       "O(n + m)"
+      ]
+     ],
+     "caption": "Biaya setiap operasi; n banyak simpul, m banyak busur, addE tidak memeriksa duplikat"
     },
     {
      "t": "banding",
      "kiri": {
-      "judul": "Incidence list",
+      "judul": "Graf rapat (dense)",
       "poin": [
-       "Simpul dan busur sama-sama record",
-       "Setiap simpul menyimpan list busur yang terhubung dengannya: 3 → e2, e3, e4"
+       "m mendekati n²",
+       "Contoh: graf lengkap 1.000 simpul punya sekitar 500.000 busur",
+       "Matriks 1 juta sel hampir semuanya terisi"
       ]
      },
      "kanan": {
-      "judul": "Edge list",
+      "judul": "Graf jarang (sparse)",
       "poin": [
-       "Tabel pasangan simpul pembentuk setiap busur",
-       "e1 = (1, 2), e2 = (1, 3), e3 = (2, 3), e4 = (3, 4), e5 = (4, 5)"
+       "m jauh lebih kecil daripada n²",
+       "Contoh: jaringan jalan 1 juta persimpangan, sekitar 1,5 juta ruas",
+       "Matriksnya 1 triliun sel; adjacency list hanya sekitar 3 juta elemen"
       ]
      }
     },
     {
-     "t": "box",
-     "jenis": "intuisi",
-     "x": "Matriks menjawab \"apakah i dan j bertetangga?\" dalam satu akses, tetapi memakai n² sel walau busurnya sedikit. List hanya menyimpan busur yang ada, tetapi untuk tahu apakah i dan j bertetangga harus menelusuri list milik i. Pertimbangannya sama dengan tabel kontigu vs list berkait di [[bab-12]]."
+     "t": "tabel",
+     "kepala": [
+      "Representasi",
+      "Dipilih ketika"
+     ],
+     "baris": [
+      [
+       "Adjacency matrix",
+       "graf rapat, atau operasi tersering adalah memeriksa apakah dua simpul bertetangga"
+      ],
+      [
+       "Adjacency list",
+       "graf jarang dan operasi tersering adalah menelusuri tetangga sebuah simpul"
+      ],
+      [
+       "Edge list",
+       "semua busur diproses satu per satu dan tetangga sebuah simpul jarang ditanyakan"
+      ]
+     ],
+     "caption": "Memilih representasi berarti mencocokkan biaya dengan pola pemakaian"
+    },
+    {
+     "t": "inti",
+     "x": "Kontrak ADT Graf sama untuk ketiga representasi; yang berubah hanya biaya setiap operasi. Ini benang merah paruh prosedural: ADT List (kontigu vs berkait), tinggi BST, dan sekarang tabel biaya graf."
     }
    ]
   },
@@ -273,7 +433,7 @@
    "blok": [
     {
      "t": "p",
-     "x": "Kuliah ini memakai variasi adjacency list dalam bentuk **multilist**. Ada dua jenis list yang saling menunjuk:"
+     "x": "Graf berarah diimplementasikan dengan variasi adjacency list dalam bentuk **multilist**. Ada dua jenis list yang saling menunjuk:"
     },
     {
      "t": "list",
@@ -369,9 +529,11 @@
   }
  ],
  "ringkasan": [
-  "Graf G = (V, E): V tidak kosong, E boleh kosong; istilah bertetangga, incident, derajat",
+  "Graf G = (V, E): V dan E boleh kosong; istilah bertetangga, incident, derajat; jumlah derajat = 2 × banyak busur",
   "Variasi: weighted, directed, simple, regular, complete, empty",
-  "Representasi: adjacency matrix, adjacency list, incidence matrix, incidence list, edge list",
+  "ADT Graf: createGraph, isEmpty, adjacent, incident, neighbors, addV, deleteV, addE, deleteE, tanpa menyebut representasi",
+  "Adjacency matrix: adjacent O(1), neighbors O(n), ruang O(n²); adjacency list: neighbors O(deg v), ruang O(n + m); edge list: hampir semua O(m)",
+  "Matriks untuk graf rapat atau cek tetangga; adjacency list untuk graf jarang dan telusur tetangga; edge list untuk memproses semua busur",
   "Multilist graf berarah: leader < id, nPred, trail, next > dan trailer < succ, next >; Graph < first >",
   "insertEdge menambah simpul yang belum ada, menyisip trailer, dan menaikkan nPred succ",
   "deleteNode memutus busur masuk dan keluar (dengan nPred dan dealokasi), lalu melepas leader"
@@ -380,7 +542,7 @@
   {
    "jenis": "istilah",
    "depan": "Graf",
-   "belakang": "G = (V, E): himpunan simpul tidak kosong dan himpunan busur yang boleh kosong."
+   "belakang": "G = (V, E): himpunan simpul dan himpunan busur, keduanya boleh kosong (slide 2026)."
   },
   {
    "jenis": "istilah",
@@ -404,8 +566,23 @@
   },
   {
    "jenis": "konsep",
-   "depan": "Incidence matrix",
-   "belakang": "Baris simpul, kolom busur; true bila simpul berhubungan dengan busur."
+   "depan": "Biaya adjacent dan neighbors pada adjacency matrix",
+   "belakang": "adjacent O(1), membaca satu sel; neighbors O(n), membaca satu baris penuh."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Biaya neighbors pada adjacency list",
+   "belakang": "O(deg(v)): hanya elemen list tetangga v yang dibaca."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Ruang tiga representasi graf",
+   "belakang": "Matriks O(n²); adjacency list dan edge list O(n + m)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Graf rapat vs jarang",
+   "belakang": "Rapat: m mendekati n². Jarang: m jauh lebih kecil dari n² (jaringan jalan, pertemanan)."
   },
   {
    "jenis": "konsep",
@@ -517,6 +694,48 @@
     {
      "t": "p",
      "x": "nPred harus dikurangi sebelum dealokasi, karena sesudah deallocSuccNode(pt), pt↑.succ tidak boleh dibaca lagi."
+    }
+   ]
+  },
+  {
+   "id": "b16-4",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Aplikasi peta kota menyimpan 20.000 persimpangan; tiap persimpangan rata-rata terhubung ke 3 ruas jalan, dan aplikasi terus-menerus menelusuri persimpangan tetangga. Representasi graf mana yang paling cocok?",
+   "pilihan": [
+    "Adjacency matrix",
+    "Adjacency list",
+    "Edge list",
+    "Ketiganya sama saja"
+   ],
+   "jawaban": "Adjacency list",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Grafnya jarang (sekitar 30.000 busur dibanding 400 juta sel matriks) dan operasi tersering adalah neighbors. Pada adjacency list neighbors berbiaya O(deg v), sekitar 3 elemen; matriks harus membaca 20.000 sel per baris, dan edge list membaca semua busur."
+    }
+   ]
+  },
+  {
+   "id": "b16-5",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Graf tak berarah 4 simpul punya busur (1,2), (1,3), (2,3), (3,4), dan loop (4,4). Fungsi h menjumlahkan g.m[i, j] untuk i = 1..n dan j = i..n (segitiga atas termasuk diagonal). Berapa h(g)? Berapa hasilnya bila j dimulai dari 1?",
+   "jawaban": "h(g) = 5; bila j dari 1 hasilnya 9",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Segitiga atas memuat setiap busur tepat sekali, termasuk loop di diagonal, jadi h(g) = 5 = banyak busur. Bila j mulai dari 1, setiap busur bukan loop terhitung dua kali (4 × 2 = 8) dan loop sekali, total 9. Karena loop, hasilnya tidak tepat dua kali 5."
+    }
+   ],
+   "cek": [
+    {
+     "label": "h(g)",
+     "nilai": 5
+    },
+    {
+     "label": "Bila j dari 1",
+     "nilai": 9
     }
    ]
   }
