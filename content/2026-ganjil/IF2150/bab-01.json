@@ -793,6 +793,110 @@
      "caption": "Diagram sebagai kode: PlantUML punya sintaks use case bawaan, Mermaid tidak. Berkas gambar tidak dapat di-diff, sedangkan diagram berbentuk teks ikut masuk riwayat versi dan ikut ditinjau"
     }
    ]
+  },
+  {
+   "judul": "Istilah dan contoh yang dipakai versi kuliah sebelumnya",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Slide angkatan sebelumnya membahas materi yang sama dengan istilah sedikit berbeda. Soal ujian bisa memakai gaya mana pun, jadi kenali padanannya."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Istilah di bab ini",
+      "Istilah lain",
+      "Catatan"
+     ],
+     "baris": [
+      [
+       "«include»",
+       "«uses»",
+       "Perilaku wajib; panah dari dasar ke yang disertakan"
+      ],
+      [
+       "«extend»",
+       "«extends», insert",
+       "Perilaku opsional; panah dari perluasan ke dasar"
+      ],
+      [
+       "Jalur normal",
+       "basic path, basic flow, happy path",
+       "Satu per use case"
+      ],
+      [
+       "Pra-kondisi, pasca-kondisi",
+       "kondisi awal, kondisi akhir",
+       "Sama artinya"
+      ],
+      [
+       "Generalisasi",
+       "inheritance",
+       "Dipakai untuk aktor maupun use case"
+      ]
+     ],
+     "caption": "Padanan istilah antar angkatan"
+    },
+    {
+     "t": "h",
+     "x": "Deskripsi use case"
+    },
+    {
+     "t": "p",
+     "x": "Gambar use case perlu disertai keterangan singkat, kira-kira dua baris per use case, tentang langkah yang dikerjakan sistem saat berinteraksi dengan aktor, dan bagaimana use case itu terkait dengan use case lain. Keterangan ini disebut deskripsi use case. Isinya mencakup:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "kondisi awal dan kapan use case dimulai",
+      "urutan aksi",
+      "bagaimana dan kapan use case selesai, termasuk pasca-kondisi alternatif",
+      "jalur alternatif yang diambil dari jalur dasar, dan jalur eksekusi yang tidak diperbolehkan",
+      "interaksi sistem dengan aktor, serta objek dan sumber daya yang dipakai"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Pertanyaan untuk menggali skenario dari sudut pandang aktor"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Siapa aktor utama dan siapa aktor pendukung?",
+      "Apa tujuan aktor?",
+      "Kondisi awal apa yang harus ada sebelum cerita dimulai?",
+      "Apa tugas utama dan tugas tambahan yang dilakukan aktor?",
+      "Variasi apa yang mungkin terjadi dalam interaksi?",
+      "Informasi apa dari sistem yang dibutuhkan, dihasilkan, atau diubah oleh aktor?",
+      "Apakah aktor harus memberi tahu sistem bila lingkungan luar berubah, dan apakah aktor ingin diberi tahu bila ada perubahan di luar rencana?"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Paket pada model use case"
+    },
+    {
+     "t": "p",
+     "x": "Paket mengelompokkan elemen yang terkait secara semantik, supaya model lebih terstruktur. Kegunaannya: menandai batas lingkup satu atau beberapa use case, menunjukkan urutan atau konfigurasi sistem dan unit pengiriman, dan memudahkan pembagian pekerjaan dalam tim."
+    },
+    {
+     "t": "h",
+     "x": "Contoh tambahan untuk Mesin Daur Ulang dan layanan cetak"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Membuat Laporan Bulanan** memperluas Membuat Laporan Harian: laporan bulanan memakai data laporan harian, tetapi hanya dijalankan bila operator memilihnya.",
+      "**Layanan Pencetakan Mahasiswa**: Mencetak File diperluas oleh Memilih Berwarna; Mahasiswa memakai Menambah Kuota dan Melihat Kuota; SIAKAD adalah aktor sekunder yang menyediakan info mahasiswa.",
+      "Pada versi kasus pendaftaran ulang sebelumnya ada aktor Petugas Administrasi yang memproses pencetakan KSM, dan SIKAD juga memberi transkrip nilai untuk dosen wali. Versi tahun ini membiarkan Mahasiswa mencetak KSM. Kerjakan sesuai teks soal."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Kegunaan use case dalam proyek: membantu iterasi untuk memahami masalah, dan membantu menentukan prioritas pengembangan."
+    }
+   ]
   }
  ],
  "ringkasan": [

@@ -723,6 +723,66 @@
      "x": "Yang dirilis pada T3: diagram use case yang dinilai dengan daftar periksa sepuluh butir, skenario lengkap (satu normal, dua eksepsi per use case), dan matriks keterlacakan dari tabel T2 sampai kriteria penerimaan. Kata benda pada skenariomu menjadi kandidat kelas analisis di [[bab-03]]."
     }
    ]
+  },
+  {
+   "judul": "Penulisan lain: kondisi awal dan kondisi akhir, serta diagram aktivitas berpartisi",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Slide angkatan sebelumnya menulis skenario dengan kerangka kondisi awal, aksi, aksi alternatif, dan kondisi akhir. Isinya setara dengan pemicu, pra-kondisi, langkah, dan pasca-kondisi di atas."
+    },
+    {
+     "t": "contoh",
+     "judul": "Skenario Memasukkan Barang dalam kerangka kondisi awal dan akhir",
+     "soal": "Mesin daur ulang menerima botol dan kaleng. Tuliskan skenario use case Memasukkan Barang.",
+     "langkah": [
+      {
+       "judul": "Kondisi awal",
+       "x": "Pelanggan hendak meletakkan botol atau kaleng ke mesin."
+      },
+      {
+       "judul": "Aksi",
+       "x": "Pelanggan meletakkan tiap barang. Sistem menaikkan jumlah barang diterima dan mencatat total keseluruhan. Pelanggan menekan tombol selesai. Sistem mencetak tanda terima berisi jumlah barang."
+      },
+      {
+       "judul": "Aksi alternatif",
+       "x": "Barang terjepit di slot. Pelanggan diberi informasi, operator diberi notifikasi, dan mesin tetap mencetak tanda terima untuk barang yang berhasil masuk."
+      },
+      {
+       "judul": "Kondisi akhir",
+       "x": "Use case selesai setelah tombol selesai ditekan."
+      }
+     ],
+     "jawaban": "Skenario dengan empat bagian: kondisi awal, aksi, aksi alternatif, kondisi akhir."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Dua versi jumlah skenario. Slide sebelumnya menganjurkan sebanyak mungkin, terutama untuk use case berisiko tinggi atau menarik. Aturan T3 tahun ini lebih ketat: satu normal, minimal dua eksepsi. Skenario juga mempermudah penyusunan kasus uji."
+    },
+    {
+     "t": "h",
+     "x": "Diagram untuk use case yang rumit"
+    },
+    {
+     "t": "p",
+     "x": "Bila use case banyak dan punya banyak alternatif, skenario dalam teks menjadi tidak praktis. Tiga diagram dapat membantu: diagram statechart (state dan transisi di dalam use case), diagram aktivitas (urutan aksi, bentuk yang lebih umum dari diagram transisi state), dan diagram interaksi (interaksi antar instansiasi aktor dan use case)."
+    },
+    {
+     "t": "p",
+     "x": "Diagram aktivitas menggambarkan urutan proses prosedural, proses bisnis, atau alur kerja. Mirip diagram alir, tetapi dapat menyatakan perilaku paralel atau konkuren, yang tidak dikenal diagram alir. Satu aksi dapat didekomposisi menjadi diagram aktivitas bagian (subsidiary), dan diagram dapat dipartisi menurut siapa yang melakukan apa."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 220\"><title>Diagram aktivitas dengan partisi: aksi Mahasiswa di jalur atas, reaksi Sistem di jalur bawah</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"10\" y=\"20\" width=\"700\" height=\"90\" rx=\"6\"/><rect class=\"kotak\" x=\"10\" y=\"110\" width=\"700\" height=\"90\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"28\" y=\"44\" text-anchor=\"start\">Mahasiswa</text><text class=\"teks tebal teks-kecil\" x=\"28\" y=\"134\" text-anchor=\"start\">Sistem</text><rect class=\"isi-biru\" x=\"40\" y=\"52\" width=\"100\" height=\"40\" rx=\"10\"/><text class=\"teks-kecil\" x=\"90\" y=\"77\" text-anchor=\"middle\">Memilih menu</text><rect class=\"isi-toska\" x=\"152\" y=\"142\" width=\"100\" height=\"40\" rx=\"10\"/><text class=\"teks-kecil\" x=\"202\" y=\"167\" text-anchor=\"middle\">Menampilkan form</text><rect class=\"isi-biru\" x=\"264\" y=\"52\" width=\"100\" height=\"40\" rx=\"10\"/><text class=\"teks-kecil\" x=\"314\" y=\"77\" text-anchor=\"middle\">Mengisi kode</text><rect class=\"isi-toska\" x=\"376\" y=\"142\" width=\"100\" height=\"40\" rx=\"10\"/><text class=\"teks-kecil\" x=\"426\" y=\"167\" text-anchor=\"middle\">Menampilkan detail</text><rect class=\"isi-biru\" x=\"488\" y=\"52\" width=\"100\" height=\"40\" rx=\"10\"/><text class=\"teks-kecil\" x=\"538\" y=\"77\" text-anchor=\"middle\">Menekan SIMPAN</text><rect class=\"isi-toska\" x=\"600\" y=\"142\" width=\"100\" height=\"40\" rx=\"10\"/><text class=\"teks-kecil\" x=\"650\" y=\"167\" text-anchor=\"middle\">Menyimpan usulan</text><line class=\"garis\" x1=\"140\" y1=\"72\" x2=\"152\" y2=\"162\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"252\" y1=\"162\" x2=\"264\" y2=\"72\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"364\" y1=\"72\" x2=\"376\" y2=\"162\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"476\" y1=\"162\" x2=\"488\" y2=\"72\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"588\" y1=\"72\" x2=\"600\" y2=\"162\" marker-end=\"url(#pn)\"/></svg>",
+     "caption": "Skenario Mengajukan Usulan sebagai diagram aktivitas berpartisi. Tiap jalur menunjukkan pelaku aksi"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Partisi sama gunanya dengan tabel dua kolom aksi aktor dan reaksi sistem: keduanya memperlihatkan siapa melakukan apa."
+    }
+   ]
   }
  ],
  "ringkasan": [
