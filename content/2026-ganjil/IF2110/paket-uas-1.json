@@ -1,0 +1,529 @@
+{
+ "id": "paket-uas-1",
+ "judul": "Simulasi UAS sampai graf",
+ "ujian": "uas",
+ "durasi": "150 menit",
+ "sumberPola": "UAS 2025/26 (bundel HMIF): soal list rekursif, BST, dan graf berlist simpul-busur; soal mesin kata menggantikan soal multilist karena di luar cakupan",
+ "pengantar": [
+  {
+   "t": "p",
+   "x": "Format UAS 2025/26: tiap soal memberi definisi type dan spesifikasi primitif, lalu kamu merealisasikan beberapa fungsi atau prosedur dalam notasi algoritmik. Paket ini mengikuti pola tiga soal pertama (list rekursif, BST, graf) dan menambahkan mesin kata. Kerjakan di kertas dulu, lalu buka kunci."
+  },
+  {
+   "t": "box",
+   "jenis": "catatan",
+   "x": "UAS 2025/26 juga punya satu soal studi kasus multilist (tiga list dengan list relasi). Materi itu di luar batas graf yang diminta, jadi tidak ada di paket ini."
+  }
+ ],
+ "soal": [
+  {
+   "id": "s1-1",
+   "bab": "bab-13",
+   "level": 2,
+   "tipe": "kode",
+   "poin": 8,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type list dan primitif berikut. Nama type dan primitif di ujian bisa berbeda; pakai yang diberikan soal."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type ElType: integer\ntype Address: pointer to Node\ntype Node: < info: ElType, next: Address >\ntype List: Address                 { list kosong: l = NIL }\n\nfunction newNode(x: ElType) → Address\n{ node baru dengan info = x, next = NIL; memori dianggap selalu cukup }\nprocedure dealokasi(input p: Address)\n{ I.S. p ≠ NIL; F.S. node p dikembalikan ke sistem }\nfunction isEmpty(l: List) → boolean          { l = NIL }\nfunction head(l: List) → ElType              { l tidak kosong: l↑.info }\nfunction tail(l: List) → List                { l tidak kosong: l↑.next }\nfunction makeCons(e: ElType, l: List) → List { list l dengan e di depan; satu node baru }\nfunction copy(l: List) → List                { salinan l, node baru semua }",
+     "caption": "Type list rekursif dan primitif yang boleh dipakai"
+    },
+    {
+     "t": "p",
+     "x": "Realisasikan secara rekursif function isNaik(l: List) → boolean yang bernilai true bila list kosong, berisi satu elemen, atau setiap elemen ≤ elemen sesudahnya. Contoh: isNaik(⟨2, 2, 5, 7⟩) = true, isNaik(⟨3, 1, 4⟩) = false."
+    }
+   ],
+   "jawaban": "Dua basis (kosong dan satu elemen), lalu bandingkan dua elemen pertama dan rekursi ke tail.",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function isNaik(l: List) → boolean\nALGORITMA\n  if isEmpty(l) then                    { Basis 0 }\n    → true\n  else if isEmpty(tail(l)) then         { Basis 1 }\n    → true\n  else                                  { Rekurens }\n    → (head(l) ≤ head(tail(l))) and isNaik(tail(l))"
+    },
+    {
+     "t": "p",
+     "x": "Predikat ini membandingkan pasangan elemen bertetangga, jadi butuh dua elemen. Karena itu ada basis 1: list satu elemen tidak punya pasangan dan dianggap terurut. Rekurensnya: dua elemen pertama harus terurut dan sisa list (mulai elemen kedua) juga harus terurut."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Tanpa basis 1, ekspresi head(tail(l)) dievaluasi pada list satu elemen, padahal tail-nya kosong dan head tidak boleh dipanggil pada list kosong."
+    }
+   ],
+   "polaDari": "UAS 2025/26 soal 1 (list rekursif)"
+  },
+  {
+   "id": "s1-2",
+   "bab": "bab-13",
+   "level": 3,
+   "tipe": "kode",
+   "poin": 10,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type list dan primitif berikut. Nama type dan primitif di ujian bisa berbeda; pakai yang diberikan soal."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type ElType: integer\ntype Address: pointer to Node\ntype Node: < info: ElType, next: Address >\ntype List: Address                 { list kosong: l = NIL }\n\nfunction newNode(x: ElType) → Address\n{ node baru dengan info = x, next = NIL; memori dianggap selalu cukup }\nprocedure dealokasi(input p: Address)\n{ I.S. p ≠ NIL; F.S. node p dikembalikan ke sistem }\nfunction isEmpty(l: List) → boolean          { l = NIL }\nfunction head(l: List) → ElType              { l tidak kosong: l↑.info }\nfunction tail(l: List) → List                { l tidak kosong: l↑.next }\nfunction makeCons(e: ElType, l: List) → List { list l dengan e di depan; satu node baru }\nfunction copy(l: List) → List                { salinan l, node baru semua }",
+     "caption": "Type list rekursif dan primitif yang boleh dipakai"
+    },
+    {
+     "t": "p",
+     "x": "Realisasikan procedure pisahTanda(input l: List, output lNeg, lNonNeg: List). F.S.: lNeg berisi semua elemen l yang negatif dan lNonNeg berisi sisanya (≥ 0), keduanya list baru dengan urutan sama seperti di l; l tidak berubah. Tuliskan juga hasil untuk l = ⟨3, −1, 4, −1, 5, −9, 2, 6⟩."
+    }
+   ],
+   "jawaban": "lNeg = ⟨−1, −1, −9⟩, lNonNeg = ⟨3, 4, 5, 2, 6⟩",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure pisahTanda(input l: List, output lNeg, lNonNeg: List)\nKAMUS LOKAL\n  n1, n2: List\nALGORITMA\n  if isEmpty(l) then                       { Basis 0 }\n    lNeg ← NIL\n    lNonNeg ← NIL\n  else                                     { Rekurens }\n    pisahTanda(tail(l), n1, n2)            { pecah sisa list dulu }\n    if (head(l) < 0) then\n      lNeg ← makeCons(head(l), n1)\n      lNonNeg ← n2\n    else\n      lNeg ← n1\n      lNonNeg ← makeCons(head(l), n2)"
+    },
+    {
+     "t": "p",
+     "x": "Kuncinya: pecah sisa list dulu, baru tempelkan elemen pertama di depan salah satu hasil. Karena makeCons menaruh elemen di depan dan elemen pertama diproses paling akhir, urutan asli terjaga. makeCons membuat node baru, sehingga l tidak tersentuh."
+    },
+    {
+     "t": "p",
+     "x": "Untuk ⟨3, −1, 4, −1, 5, −9, 2, 6⟩: lNeg = ⟨−1, −1, −9⟩ dan lNonNeg = ⟨3, 4, 5, 2, 6⟩."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Menulis lNeg ← l atau menyambung ulang l↑.next memakai node lama, padahal soal meminta list baru dan l tetap utuh."
+    }
+   ],
+   "polaDari": "UAS 2025/26 soal 1 (list rekursif)"
+  },
+  {
+   "id": "s1-3",
+   "bab": "bab-13",
+   "level": 3,
+   "tipe": "kode",
+   "poin": 10,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type list dan primitif berikut. Nama type dan primitif di ujian bisa berbeda; pakai yang diberikan soal."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type ElType: integer\ntype Address: pointer to Node\ntype Node: < info: ElType, next: Address >\ntype List: Address                 { list kosong: l = NIL }\n\nfunction newNode(x: ElType) → Address\n{ node baru dengan info = x, next = NIL; memori dianggap selalu cukup }\nprocedure dealokasi(input p: Address)\n{ I.S. p ≠ NIL; F.S. node p dikembalikan ke sistem }\nfunction isEmpty(l: List) → boolean          { l = NIL }\nfunction head(l: List) → ElType              { l tidak kosong: l↑.info }\nfunction tail(l: List) → List                { l tidak kosong: l↑.next }\nfunction makeCons(e: ElType, l: List) → List { list l dengan e di depan; satu node baru }\nfunction copy(l: List) → List                { salinan l, node baru semua }",
+     "caption": "Type list rekursif dan primitif yang boleh dipakai"
+    },
+    {
+     "t": "p",
+     "x": "Realisasikan function selang(l1, l2: List) → List yang menghasilkan list baru berisi elemen l1 dan l2 berselang-seling, dimulai dari elemen pertama l1. Bila salah satu list habis, sisa list lain ditambahkan di belakang. Contoh: selang(⟨1, 3, 5⟩, ⟨2, 4, 6, 8, 10⟩) = ?"
+    }
+   ],
+   "jawaban": "⟨1, 2, 3, 4, 5, 6, 8, 10⟩",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function selang(l1, l2: List) → List\nALGORITMA\n  if isEmpty(l1) then                              { Basis 0 }\n    → copy(l2)\n  else                                             { Rekurens }\n    → makeCons(head(l1), selang(l2, tail(l1)))"
+    },
+    {
+     "t": "p",
+     "x": "Trik yang membuatnya pendek: setelah mengambil head(l1), panggil rekursif dengan urutan argumen ditukar, selang(l2, tail(l1)). Pemanggilan berikutnya akan mengambil elemen dari l2, lalu dari l1 lagi, dan seterusnya. Basisnya cukup satu: bila list pertama kosong, salin sisa list kedua."
+    },
+    {
+     "t": "p",
+     "x": "Penelusuran: 1 diambil dari l1, lalu 2 dari l2, 3, 4, 5, 6; ketika ⟨⟩ menjadi argumen pertama, sisa ⟨8, 10⟩ disalin. Hasil ⟨1, 2, 3, 4, 5, 6, 8, 10⟩."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Basis → l2 (tanpa copy) membuat hasil berbagi node dengan l2. Soal meminta list baru, jadi salin dengan copy."
+    }
+   ],
+   "cek": [
+    {
+     "label": "Hasil (pisahkan dengan koma)",
+     "teks": [
+      "1,2,3,4,5,6,8,10",
+      "1, 2, 3, 4, 5, 6, 8, 10",
+      "<1,2,3,4,5,6,8,10>",
+      "⟨1, 2, 3, 4, 5, 6, 8, 10⟩"
+     ]
+    }
+   ],
+   "polaDari": "UAS 2025/26 soal 1 (list rekursif)"
+  },
+  {
+   "id": "s2-1",
+   "bab": "bab-15",
+   "level": 2,
+   "tipe": "kode",
+   "poin": 8,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type BST berikut. Nama type dan primitif di ujian bisa berbeda; pakai yang diberikan soal."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type KeyType: integer\ntype ElType: < key: KeyType, count: integer >\ntype Address: pointer to TreeNode\ntype TreeNode: < info: ElType, left: BinTree, right: BinTree >\ntype BinTree: Address              { pohon kosong: p = NIL }\n{ BST: semua key subpohon kiri < key akar < semua key subpohon kanan;\n  key yang dimasukkan lagi menaikkan count, bukan membuat simpul baru }\n\nfunction isTreeEmpty(p: BinTree) → boolean   { p = NIL }\nfunction nbElmt(p: BinTree) → integer        { banyak simpul p; p boleh kosong }",
+     "caption": "Type BST dengan count dan primitif yang boleh dipakai"
+    },
+    {
+     "t": "p",
+     "x": "Data uji: key dimasukkan berurutan 40, 20, 60, 10, 30, 50, 70, 30, 25, 65, 40, 35 ke BST yang awalnya kosong."
+    },
+    {
+     "t": "p",
+     "x": "Realisasikan function totalCount(p: BinTree) → integer: jumlah count semua simpul (banyak key yang pernah dimasukkan, termasuk yang kembar). Berapa hasilnya untuk data uji?"
+    }
+   ],
+   "jawaban": "12",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function totalCount(p: BinTree) → integer\nALGORITMA\n  if isTreeEmpty(p) then                     { Basis 0 }\n    → 0\n  else                                       { Rekurens }\n    → p↑.info.count + totalCount(p↑.left) + totalCount(p↑.right)"
+    },
+    {
+     "t": "p",
+     "x": "Polanya sama dengan nbElmt, hanya yang dijumlahkan count, bukan 1. Data uji punya 12 key yang dimasukkan; 30 dan 40 masing-masing muncul dua kali, jadi ada 10 simpul dengan total count 12."
+    }
+   ],
+   "cek": [
+    {
+     "label": "totalCount",
+     "nilai": 12
+    }
+   ],
+   "polaDari": "UAS 2025/26 soal 2 (BST)"
+  },
+  {
+   "id": "s2-2",
+   "bab": "bab-15",
+   "level": 3,
+   "tipe": "kode",
+   "poin": 10,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type BST berikut. Nama type dan primitif di ujian bisa berbeda; pakai yang diberikan soal."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type KeyType: integer\ntype ElType: < key: KeyType, count: integer >\ntype Address: pointer to TreeNode\ntype TreeNode: < info: ElType, left: BinTree, right: BinTree >\ntype BinTree: Address              { pohon kosong: p = NIL }\n{ BST: semua key subpohon kiri < key akar < semua key subpohon kanan;\n  key yang dimasukkan lagi menaikkan count, bukan membuat simpul baru }\n\nfunction isTreeEmpty(p: BinTree) → boolean   { p = NIL }\nfunction nbElmt(p: BinTree) → integer        { banyak simpul p; p boleh kosong }",
+     "caption": "Type BST dengan count dan primitif yang boleh dipakai"
+    },
+    {
+     "t": "p",
+     "x": "Data uji: key dimasukkan berurutan 40, 20, 60, 10, 30, 50, 70, 30, 25, 65, 40, 35 ke BST yang awalnya kosong."
+    },
+    {
+     "t": "p",
+     "x": "Realisasikan function nbRange(p: BinTree, lo, hi: KeyType) → integer: banyak simpul dengan lo ≤ key ≤ hi. Manfaatkan sifat BST agar subpohon yang pasti di luar rentang tidak ditelusuri. Berapa nbRange untuk lo = 25, hi = 55 pada data uji?"
+    }
+   ],
+   "jawaban": "5",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function nbRange(p: BinTree, lo, hi: KeyType) → integer\nALGORITMA\n  if isTreeEmpty(p) then                          { Basis 0 }\n    → 0\n  else                                            { Rekurens }\n    depend on p↑.info.key\n      p↑.info.key < lo : → nbRange(p↑.right, lo, hi)   { kiri pasti lebih kecil }\n      p↑.info.key > hi : → nbRange(p↑.left, lo, hi)    { kanan pasti lebih besar }\n      else             : → 1 + nbRange(p↑.left, lo, hi) + nbRange(p↑.right, lo, hi)"
+    },
+    {
+     "t": "p",
+     "x": "Bila key akar < lo, akar dan seluruh subpohon kirinya lebih kecil dari lo, jadi hanya kanan yang perlu dilihat. Simetris untuk key > hi. Hanya bila akar di dalam rentang, keduanya ditelusuri dan akar dihitung."
+    },
+    {
+     "t": "p",
+     "x": "Key pada data uji: 10, 20, 25, 30, 35, 40, 50, 60, 65, 70. Yang berada di [25, 55]: 25, 30, 35, 40, 50, yaitu 5 simpul. Yang dihitung simpul, bukan count, jadi 30 dan 40 tetap dihitung sekali."
+    }
+   ],
+   "cek": [
+    {
+     "label": "nbRange(25, 55)",
+     "nilai": 5
+    }
+   ],
+   "polaDari": "UAS 2025/26 soal 2 (BST)"
+  },
+  {
+   "id": "s2-3",
+   "bab": "bab-15",
+   "level": 3,
+   "tipe": "kode",
+   "poin": 10,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type BST berikut. Nama type dan primitif di ujian bisa berbeda; pakai yang diberikan soal."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type KeyType: integer\ntype ElType: < key: KeyType, count: integer >\ntype Address: pointer to TreeNode\ntype TreeNode: < info: ElType, left: BinTree, right: BinTree >\ntype BinTree: Address              { pohon kosong: p = NIL }\n{ BST: semua key subpohon kiri < key akar < semua key subpohon kanan;\n  key yang dimasukkan lagi menaikkan count, bukan membuat simpul baru }\n\nfunction isTreeEmpty(p: BinTree) → boolean   { p = NIL }\nfunction nbElmt(p: BinTree) → integer        { banyak simpul p; p boleh kosong }",
+     "caption": "Type BST dengan count dan primitif yang boleh dipakai"
+    },
+    {
+     "t": "p",
+     "x": "Data uji: key dimasukkan berurutan 40, 20, 60, 10, 30, 50, 70, 30, 25, 65, 40, 35 ke BST yang awalnya kosong."
+    },
+    {
+     "t": "p",
+     "x": "Realisasikan function kthKey(p: BinTree, k: integer) → KeyType: key ke-k bila simpul dibaca inorder (terkecil adalah ke-1). Prekondisi 1 ≤ k ≤ nbElmt(p). Boleh memakai nbElmt. Berapa kthKey untuk k = 4 dan k = 7 pada data uji?"
+    }
+   ],
+   "jawaban": "k = 4: 30; k = 7: 50",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function kthKey(p: BinTree, k: integer) → KeyType\nKAMUS LOKAL\n  nL: integer\nALGORITMA\n  nL ← nbElmt(p↑.left)                      { banyak key lebih kecil dari akar }\n  depend on k\n    k = nL + 1 : → p↑.info.key               { akar sendiri }\n    k ≤ nL     : → kthKey(p↑.left, k)\n    k > nL + 1 : → kthKey(p↑.right, k - nL - 1)"
+    },
+    {
+     "t": "p",
+     "x": "Inorder membaca subpohon kiri dulu, lalu akar, lalu kanan. Jadi bila subpohon kiri punya nL simpul, akar berada di urutan nL + 1. Bila k lebih kecil, jawabannya ada di kiri dengan k yang sama; bila lebih besar, ada di kanan dengan k dikurangi nL + 1 (key kiri dan akar sudah dilewati). Tidak perlu basis pohon kosong karena prekondisi menjamin k selalu valid."
+    },
+    {
+     "t": "p",
+     "x": "Inorder data uji: 10, 20, 25, 30, 35, 40, 50, 60, 65, 70. Ke-4 adalah 30 dan ke-7 adalah 50."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Pada cabang kanan, lupa mengurangi k dengan nL + 1 dan memanggil kthKey(p↑.right, k)."
+    }
+   ],
+   "cek": [
+    {
+     "label": "k = 4",
+     "nilai": 30
+    },
+    {
+     "label": "k = 7",
+     "nilai": 50
+    }
+   ],
+   "polaDari": "UAS 2025/26 soal 2 (BST)"
+  },
+  {
+   "id": "s3-1",
+   "bab": "bab-16",
+   "level": 2,
+   "tipe": "kode",
+   "poin": 8,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type graf berarah berikut. Nama type dan primitif di ujian bisa berbeda; pakai yang diberikan soal."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type AdrNode: pointer to Node\ntype AdrEdge: pointer to Edge\ntype Node: < id: integer, next: AdrNode >\ntype Edge: < asal: AdrNode, tujuan: AdrNode, bobot: integer, next: AdrEdge >\ntype Graph: < firstNode: AdrNode, firstEdge: AdrEdge >\n{ Graf berarah. Busur e menyatakan e↑.asal → e↑.tujuan.\n  Simpul disimpan di list firstNode, busur di list firstEdge yang terpisah. }\n\nfunction searchNode(g: Graph, x: integer) → AdrNode\n{ address simpul ber-id x, NIL jika tidak ada }\nprocedure deallocNode(input p: AdrNode)\nprocedure deallocEdge(input e: AdrEdge)",
+     "caption": "Graf dengan list simpul dan list busur terpisah"
+    },
+    {
+     "t": "p",
+     "x": "Data uji: simpul 1, 2, 3, 4, 5 dan busur (asal → tujuan, bobot): 1→2 (4), 1→3 (2), 2→3 (5), 3→4 (1), 4→1 (3), 2→5 (6), 5→3 (2)."
+    },
+    {
+     "t": "p",
+     "x": "Realisasikan function outDegree(g: Graph, x: integer) → integer: banyak busur yang keluar dari simpul x (x pasti ada). Berapa outDegree(g, 2) dan berapa banyak busur yang masuk ke simpul 3 pada data uji?"
+    }
+   ],
+   "jawaban": "outDegree(2) = 2; busur masuk ke 3 = 3",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function outDegree(g: Graph, x: integer) → integer\nKAMUS LOKAL\n  pn: AdrNode\n  e: AdrEdge\n  n: integer\nALGORITMA\n  pn ← searchNode(g, x)\n  n ← 0\n  e ← g.firstEdge\n  while (e ≠ NIL) do\n    if (e↑.asal = pn) then n ← n + 1\n    e ← e↑.next\n  → n"
+    },
+    {
+     "t": "p",
+     "x": "Karena busur disimpan di satu list terpisah, derajat dihitung dengan menelusuri seluruh list busur, O(banyak busur). Membandingkan address (e↑.asal = pn) lebih tepat daripada membandingkan id lewat e↑.asal↑.id, walau keduanya benar."
+    },
+    {
+     "t": "p",
+     "x": "Busur keluar dari 2: 2→3 dan 2→5, jadi 2. Busur masuk ke 3: 1→3, 2→3, 5→3, jadi 3."
+    }
+   ],
+   "cek": [
+    {
+     "label": "outDegree(2)",
+     "nilai": 2
+    },
+    {
+     "label": "Busur masuk ke 3",
+     "nilai": 3
+    }
+   ],
+   "polaDari": "UAS 2025/26 soal 3 (graf list simpul dan list busur)"
+  },
+  {
+   "id": "s3-2",
+   "bab": "bab-16",
+   "level": 2,
+   "tipe": "kode",
+   "poin": 10,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type graf berarah berikut. Nama type dan primitif di ujian bisa berbeda; pakai yang diberikan soal."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type AdrNode: pointer to Node\ntype AdrEdge: pointer to Edge\ntype Node: < id: integer, next: AdrNode >\ntype Edge: < asal: AdrNode, tujuan: AdrNode, bobot: integer, next: AdrEdge >\ntype Graph: < firstNode: AdrNode, firstEdge: AdrEdge >\n{ Graf berarah. Busur e menyatakan e↑.asal → e↑.tujuan.\n  Simpul disimpan di list firstNode, busur di list firstEdge yang terpisah. }\n\nfunction searchNode(g: Graph, x: integer) → AdrNode\n{ address simpul ber-id x, NIL jika tidak ada }\nprocedure deallocNode(input p: AdrNode)\nprocedure deallocEdge(input e: AdrEdge)",
+     "caption": "Graf dengan list simpul dan list busur terpisah"
+    },
+    {
+     "t": "p",
+     "x": "Realisasikan procedure deleteEdge(input/output g: Graph, input a, b: integer). F.S.: busur a → b (paling banyak satu) dihapus dan didealokasi; bila tidak ada, g tetap."
+    }
+   ],
+   "jawaban": "Telusuri list busur sambil mencatat predesesor; bila ketemu, sambung ulang lalu dealokasi.",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure deleteEdge(input/output g: Graph, input a, b: integer)\nKAMUS LOKAL\n  e, prec: AdrEdge\n  found: boolean\nALGORITMA\n  prec ← NIL\n  e ← g.firstEdge\n  found ← false\n  while (e ≠ NIL) and (not found) do\n    if (e↑.asal↑.id = a) and (e↑.tujuan↑.id = b) then\n      found ← true\n    else\n      prec ← e\n      e ← e↑.next\n  if found then\n    if (prec = NIL) then\n      g.firstEdge ← e↑.next           { busur pertama }\n    else\n      prec↑.next ← e↑.next\n    deallocEdge(e)"
+    },
+    {
+     "t": "p",
+     "x": "Ini skema search dengan boolean pada list berkait, ditambah prec untuk menyambung ulang. Ada dua kasus: busur yang dihapus adalah elemen pertama (ubah g.firstEdge) atau bukan (ubah prec↑.next). Sambung ulang dulu, baru dealokasi."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Mendealokasi e sebelum membaca e↑.next, atau lupa kasus busur pertama sehingga g.firstEdge masih menunjuk node yang sudah dilepas."
+    }
+   ],
+   "polaDari": "UAS 2025/26 soal 3 (graf list simpul dan list busur)"
+  },
+  {
+   "id": "s3-3",
+   "bab": "bab-16",
+   "level": 3,
+   "tipe": "kode",
+   "poin": 12,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui type graf berarah berikut. Nama type dan primitif di ujian bisa berbeda; pakai yang diberikan soal."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type AdrNode: pointer to Node\ntype AdrEdge: pointer to Edge\ntype Node: < id: integer, next: AdrNode >\ntype Edge: < asal: AdrNode, tujuan: AdrNode, bobot: integer, next: AdrEdge >\ntype Graph: < firstNode: AdrNode, firstEdge: AdrEdge >\n{ Graf berarah. Busur e menyatakan e↑.asal → e↑.tujuan.\n  Simpul disimpan di list firstNode, busur di list firstEdge yang terpisah. }\n\nfunction searchNode(g: Graph, x: integer) → AdrNode\n{ address simpul ber-id x, NIL jika tidak ada }\nprocedure deallocNode(input p: AdrNode)\nprocedure deallocEdge(input e: AdrEdge)",
+     "caption": "Graf dengan list simpul dan list busur terpisah"
+    },
+    {
+     "t": "p",
+     "x": "Data uji: simpul 1, 2, 3, 4, 5 dan busur (asal → tujuan, bobot): 1→2 (4), 1→3 (2), 2→3 (5), 3→4 (1), 4→1 (3), 2→5 (6), 5→3 (2)."
+    },
+    {
+     "t": "p",
+     "x": "Realisasikan procedure deleteNode(input/output g: Graph, input x: integer). I.S.: x ada di g. F.S.: semua busur yang keluar dari atau masuk ke x dihapus dan didealokasi, lalu simpul x dihapus dan didealokasi. Setelah deleteNode(g, 3) pada data uji, berapa banyak busur yang tersisa dan berapa total bobotnya?"
+    }
+   ],
+   "jawaban": "3 busur, total bobot 13",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure deleteNode(input/output g: Graph, input x: integer)\nKAMUS LOKAL\n  pn, p: AdrNode\n  e, prec, q: AdrEdge\nALGORITMA\n  pn ← searchNode(g, x)\n  { 1. hapus semua busur yang menyentuh x }\n  prec ← NIL\n  e ← g.firstEdge\n  while (e ≠ NIL) do\n    if (e↑.asal = pn) or (e↑.tujuan = pn) then\n      q ← e\n      e ← e↑.next\n      if (prec = NIL) then g.firstEdge ← e\n      else prec↑.next ← e\n      deallocEdge(q)                  { prec tidak maju }\n    else\n      prec ← e\n      e ← e↑.next\n  { 2. lepas simpul x dari list simpul }\n  if (pn = g.firstNode) then\n    g.firstNode ← pn↑.next\n  else\n    p ← g.firstNode\n    while (p↑.next ≠ pn) do\n      p ← p↑.next\n    p↑.next ← pn↑.next\n  deallocNode(pn)"
+    },
+    {
+     "t": "p",
+     "x": "Busur harus dihapus lebih dulu karena busur menyimpan address simpul. Bila simpul didealokasi dulu, e↑.asal dan e↑.tujuan menunjuk memori yang sudah dilepas (dangling pointer)."
+    },
+    {
+     "t": "p",
+     "x": "Saat menghapus banyak elemen dalam satu traversal, prec hanya maju bila elemen saat ini tidak dihapus. Bila dihapus, prec tetap dan e pindah ke elemen berikutnya."
+    },
+    {
+     "t": "p",
+     "x": "Pada data uji, busur yang menyentuh 3 adalah 1→3, 2→3, 3→4, dan 5→3. Sisa: 1→2 (4), 4→1 (3), 2→5 (6). Jadi 3 busur dengan total bobot 13."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Memajukan prec setelah menghapus, sehingga prec menunjuk node yang sudah didealokasi; atau hanya menghapus busur keluar dan lupa busur masuk."
+    }
+   ],
+   "cek": [
+    {
+     "label": "Banyak busur tersisa",
+     "nilai": 3
+    },
+    {
+     "label": "Total bobot",
+     "nilai": 13
+    }
+   ],
+   "polaDari": "UAS 2025/26 soal 3 (graf list simpul dan list busur)"
+  },
+  {
+   "id": "s4-1",
+   "bab": "bab-14",
+   "level": 2,
+   "tipe": "kode",
+   "poin": 10,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui kontrak mesin kata berikut. Nama type dan primitif di ujian bisa berbeda; pakai yang diberikan soal."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "constant NMAX: integer = 5\nconstant BLANK: character = ' '\nconstant MARK: character = '.'\ntype Word: < buffer: array [0..NMAX-1] of character, length: integer >\nendWord: boolean      { true bila tidak ada kata lagi }\ncurrentWord: Word     { kata yang sedang diakuisisi }\n\nprocedure startWord\n{ I.S. pita siap dibaca. F.S. endWord = true jika pita tidak berisi kata;\n  jika tidak, currentWord berisi kata pertama }\nprocedure advWord\n{ I.S. endWord = false. F.S. endWord = true jika tidak ada kata lagi;\n  jika tidak, currentWord berisi kata berikutnya }\n{ Kata lebih panjang dari NMAX: currentWord berisi NMAX karakter pertamanya,\n  length = NMAX, dan sisa kata dilewati }",
+     "caption": "Kontrak mesin kata yang boleh dipakai"
+    },
+    {
+     "t": "p",
+     "x": "Realisasikan procedure hitungKata(input k: integer, output nKata, nPanjang: integer) yang memakai startWord, advWord, endWord, dan currentWord. F.S.: nKata banyak kata di pita, nPanjang banyak kata dengan length ≥ k. Untuk pita berisi \"  SAYA   BELAJAR  GRAF ITU  ASYIK.\" dan k = 5, berapa nKata dan nPanjang?"
+    }
+   ],
+   "jawaban": "nKata = 5, nPanjang = 2",
+   "pembahasan": [
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure hitungKata(input k: integer, output nKata, nPanjang: integer)\nALGORITMA\n  nKata ← 0\n  nPanjang ← 0\n  startWord\n  while (not endWord) do\n    nKata ← nKata + 1\n    if (currentWord.length ≥ k) then\n      nPanjang ← nPanjang + 1\n    advWord"
+    },
+    {
+     "t": "p",
+     "x": "Skema mesin kata sama dengan skema mesin karakter: start, ulangi selama belum selesai (proses lalu maju). Pita yang tidak berisi kata langsung membuat endWord true, sehingga loop tidak dijalankan dan kedua hasil 0."
+    },
+    {
+     "t": "p",
+     "x": "Kata yang terbaca: SAYA (4), BELAJ (5, karena BELAJAR terpotong pada NMAX = 5), GRAF (4), ITU (3), ASYIK (5). Kata terakhir menempel langsung ke titik, tapi tetap kata. nKata = 5; yang length ≥ 5 ada 2."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Menganggap BELAJAR punya length 7. Dengan NMAX = 5 nilai length paling besar 5, jadi syarat length ≥ k dengan k > NMAX tidak akan pernah terpenuhi."
+    }
+   ],
+   "cek": [
+    {
+     "label": "nKata",
+     "nilai": 5
+    },
+    {
+     "label": "nPanjang",
+     "nilai": 2
+    }
+   ]
+  }
+ ]
+}

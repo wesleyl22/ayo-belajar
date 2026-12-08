@@ -122,5 +122,9 @@
    ]
   }
  ],
- "rencana": true
+ "rencana": true,
+ "paket": [
+  "paket-uas-1",
+  "paket-uas-2"
+ ]
 }

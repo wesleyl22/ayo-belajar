@@ -1,0 +1,514 @@
+{
+ "id": "paket-uas-2",
+ "judul": "Drill tracing sampai graf",
+ "ujian": "uas",
+ "durasi": "45 menit",
+ "sumberPola": "Bab 9–16: tracing BST, multilist graf, representasi graf, list rekursif, mesin kata, dan kompleksitas",
+ "pengantar": [
+  {
+   "t": "p",
+   "x": "Soal pendek yang jawabannya bisa dicek langsung. Gunakan sebelum Simulasi UAS untuk memastikan cara membaca pohon, graf, dan rekursi sudah benar."
+  }
+ ],
+ "soal": [
+  {
+   "id": "d-1",
+   "bab": "bab-15",
+   "level": 2,
+   "tipe": "tracing",
+   "poin": 8,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Key berikut disisipkan berurutan ke BST kosong; key yang sudah ada hanya menaikkan count: 40, 20, 60, 10, 30, 50, 70, 30, 25, 65, 40, 35. Tuliskan urutan preorder, urutan postorder, dan tinggi pohon (pohon satu simpul bertinggi 1)."
+    }
+   ],
+   "jawaban": "Preorder 40 20 10 30 25 35 60 50 70 65; postorder 10 25 35 30 20 50 65 70 60 40; tinggi 4",
+   "pembahasan": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 280\"><title>BST hasil sisip 40, 20, 60, 10, 30, 50, 70, 30, 25, 65, 40, 35</title><line class=\"garis\" x1=\"300\" y1=\"47\" x2=\"160\" y2=\"78\"/><line class=\"garis\" x1=\"300\" y1=\"47\" x2=\"440\" y2=\"78\"/><line class=\"garis\" x1=\"160\" y1=\"112\" x2=\"90\" y2=\"143\"/><line class=\"garis\" x1=\"160\" y1=\"112\" x2=\"230\" y2=\"143\"/><line class=\"garis\" x1=\"440\" y1=\"112\" x2=\"370\" y2=\"143\"/><line class=\"garis\" x1=\"440\" y1=\"112\" x2=\"510\" y2=\"143\"/><line class=\"garis\" x1=\"230\" y1=\"177\" x2=\"190\" y2=\"208\"/><line class=\"garis\" x1=\"230\" y1=\"177\" x2=\"270\" y2=\"208\"/><line class=\"garis\" x1=\"510\" y1=\"177\" x2=\"470\" y2=\"208\"/><circle class=\"kotak\" cx=\"300\" cy=\"30\" r=\"17\"/><text class=\"teks\" x=\"300\" y=\"35\" text-anchor=\"middle\">40</text><circle class=\"kotak\" cx=\"160\" cy=\"95\" r=\"17\"/><text class=\"teks\" x=\"160\" y=\"100\" text-anchor=\"middle\">20</text><circle class=\"kotak\" cx=\"440\" cy=\"95\" r=\"17\"/><text class=\"teks\" x=\"440\" y=\"100\" text-anchor=\"middle\">60</text><circle class=\"kotak\" cx=\"90\" cy=\"160\" r=\"17\"/><text class=\"teks\" x=\"90\" y=\"165\" text-anchor=\"middle\">10</text><circle class=\"kotak\" cx=\"230\" cy=\"160\" r=\"17\"/><text class=\"teks\" x=\"230\" y=\"165\" text-anchor=\"middle\">30</text><circle class=\"kotak\" cx=\"370\" cy=\"160\" r=\"17\"/><text class=\"teks\" x=\"370\" y=\"165\" text-anchor=\"middle\">50</text><circle class=\"kotak\" cx=\"510\" cy=\"160\" r=\"17\"/><text class=\"teks\" x=\"510\" y=\"165\" text-anchor=\"middle\">70</text><circle class=\"kotak\" cx=\"190\" cy=\"225\" r=\"17\"/><text class=\"teks\" x=\"190\" y=\"230\" text-anchor=\"middle\">25</text><circle class=\"kotak\" cx=\"270\" cy=\"225\" r=\"17\"/><text class=\"teks\" x=\"270\" y=\"230\" text-anchor=\"middle\">35</text><circle class=\"kotak\" cx=\"470\" cy=\"225\" r=\"17\"/><text class=\"teks\" x=\"470\" y=\"230\" text-anchor=\"middle\">65</text><text class=\"teks-kecil teks-redup\" x=\"300\" y=\"268\" text-anchor=\"middle\">count 2 pada key 30 dan 40</text></svg>",
+     "caption": "BST setelah dua belas penyisipan; key kembar hanya menaikkan count"
+    },
+    {
+     "t": "p",
+     "x": "Gambar pohonnya dulu, lalu baca. Preorder: akar, kiri, kanan. Postorder: kiri, kanan, akar, sehingga akar 40 selalu paling akhir. Jalur terpanjang 40–20–30–25 berisi 4 simpul."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Membuat simpul baru untuk 30 dan 40 yang kedua. Pada BST dengan count, key kembar hanya menaikkan count."
+    }
+   ],
+   "cek": [
+    {
+     "label": "Preorder",
+     "teks": [
+      "40 20 10 30 25 35 60 50 70 65",
+      "40,20,10,30,25,35,60,50,70,65",
+      "40, 20, 10, 30, 25, 35, 60, 50, 70, 65"
+     ]
+    },
+    {
+     "label": "Postorder",
+     "teks": [
+      "10 25 35 30 20 50 65 70 60 40",
+      "10,25,35,30,20,50,65,70,60,40",
+      "10, 25, 35, 30, 20, 50, 65, 70, 60, 40"
+     ]
+    },
+    {
+     "label": "Tinggi",
+     "nilai": 4
+    }
+   ]
+  },
+  {
+   "id": "d-2",
+   "bab": "bab-15",
+   "level": 3,
+   "tipe": "tracing",
+   "poin": 8,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Pada BST hasil penyisipan 40, 20, 60, 10, 30, 50, 70, 30, 25, 65, 40, 35 (key kembar menaikkan count), simpul 40 dihapus. Simpul berdua anak diganti dengan simpul terkanan subpohon kirinya. Tuliskan preorder setelah penghapusan."
+    }
+   ],
+   "jawaban": "35 20 10 30 25 60 50 70 65",
+   "pembahasan": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 280\"><title>BST hasil sisip 40, 20, 60, 10, 30, 50, 70, 30, 25, 65, 40, 35</title><line class=\"garis\" x1=\"300\" y1=\"47\" x2=\"160\" y2=\"78\"/><line class=\"garis\" x1=\"300\" y1=\"47\" x2=\"440\" y2=\"78\"/><line class=\"garis\" x1=\"160\" y1=\"112\" x2=\"90\" y2=\"143\"/><line class=\"garis\" x1=\"160\" y1=\"112\" x2=\"230\" y2=\"143\"/><line class=\"garis\" x1=\"440\" y1=\"112\" x2=\"370\" y2=\"143\"/><line class=\"garis\" x1=\"440\" y1=\"112\" x2=\"510\" y2=\"143\"/><line class=\"garis\" x1=\"230\" y1=\"177\" x2=\"190\" y2=\"208\"/><line class=\"garis\" x1=\"230\" y1=\"177\" x2=\"270\" y2=\"208\"/><line class=\"garis\" x1=\"510\" y1=\"177\" x2=\"470\" y2=\"208\"/><circle class=\"kotak\" cx=\"300\" cy=\"30\" r=\"17\"/><text class=\"teks\" x=\"300\" y=\"35\" text-anchor=\"middle\">40</text><circle class=\"kotak\" cx=\"160\" cy=\"95\" r=\"17\"/><text class=\"teks\" x=\"160\" y=\"100\" text-anchor=\"middle\">20</text><circle class=\"kotak\" cx=\"440\" cy=\"95\" r=\"17\"/><text class=\"teks\" x=\"440\" y=\"100\" text-anchor=\"middle\">60</text><circle class=\"kotak\" cx=\"90\" cy=\"160\" r=\"17\"/><text class=\"teks\" x=\"90\" y=\"165\" text-anchor=\"middle\">10</text><circle class=\"kotak\" cx=\"230\" cy=\"160\" r=\"17\"/><text class=\"teks\" x=\"230\" y=\"165\" text-anchor=\"middle\">30</text><circle class=\"kotak\" cx=\"370\" cy=\"160\" r=\"17\"/><text class=\"teks\" x=\"370\" y=\"165\" text-anchor=\"middle\">50</text><circle class=\"kotak\" cx=\"510\" cy=\"160\" r=\"17\"/><text class=\"teks\" x=\"510\" y=\"165\" text-anchor=\"middle\">70</text><circle class=\"kotak\" cx=\"190\" cy=\"225\" r=\"17\"/><text class=\"teks\" x=\"190\" y=\"230\" text-anchor=\"middle\">25</text><circle class=\"kotak\" cx=\"270\" cy=\"225\" r=\"17\"/><text class=\"teks\" x=\"270\" y=\"230\" text-anchor=\"middle\">35</text><circle class=\"kotak\" cx=\"470\" cy=\"225\" r=\"17\"/><text class=\"teks\" x=\"470\" y=\"230\" text-anchor=\"middle\">65</text><text class=\"teks-kecil teks-redup\" x=\"300\" y=\"268\" text-anchor=\"middle\">count 2 pada key 30 dan 40</text></svg>",
+     "caption": "BST setelah dua belas penyisipan; key kembar hanya menaikkan count"
+    },
+    {
+     "t": "p",
+     "x": "40 punya dua anak. Simpul terkanan subpohon kiri (mulai dari 20, terus ke kanan) adalah 35. Info 35 (key dan count) disalin ke akar, lalu simpul 35 yang lama dilepas; karena tidak punya anak kiri, tempatnya menjadi NIL."
+    },
+    {
+     "t": "p",
+     "x": "Preorder baru: 35 20 10 30 25 60 50 70 65. Tinggi tetap 4 karena jalur 35–20–30–25 masih ada."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Mengambil simpul terkiri subpohon kanan (50). Itu juga menjaga sifat BST, tapi bukan aturan yang dipakai di kuliah ini."
+    }
+   ],
+   "cek": [
+    {
+     "label": "Preorder",
+     "teks": [
+      "35 20 10 30 25 60 50 70 65",
+      "35,20,10,30,25,60,50,70,65",
+      "35, 20, 10, 30, 25, 60, 50, 70, 65"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-3",
+   "bab": "bab-16",
+   "level": 2,
+   "tipe": "tracing",
+   "poin": 8,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui realisasi graf berarah berikut. Nama type dan primitif di ujian bisa berbeda; pakai yang diberikan soal."
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "type AdrNode: pointer to Node\ntype AdrSuccNode: pointer to SuccNode\ntype Node: < id: integer, nPred: integer, trail: AdrSuccNode, next: AdrNode >\ntype SuccNode: < succ: AdrNode, next: AdrSuccNode >\ntype Graph: < first: AdrNode >\n\nprocedure CreateGraph(input x: integer, output g: Graph)\n{ graf dengan satu simpul id = x }\nprocedure insertEdge(input/output g: Graph, input prec, succ: integer)\n{ busur sudah ada: g tetap. Jika belum: simpul yang belum ada disisipkan\n  di AKHIR list leader (prec dulu, lalu succ), trailer baru disisipkan di\n  AWAL trail milik prec, dan nPred milik succ naik 1 }",
+     "caption": "Graf berarah sebagai multilist"
+    },
+    {
+     "t": "p",
+     "x": "Jalankan: CreateGraph(1, g); insertEdge(g, 1, 2); insertEdge(g, 1, 3); insertEdge(g, 2, 3); insertEdge(g, 3, 1); insertEdge(g, 1, 2); insertEdge(g, 4, 2). Tuliskan urutan id di list leader, urutan id successor pada trail simpul 1, serta nPred simpul 2 dan simpul 3."
+    }
+   ],
+   "jawaban": "Leader 1 2 3 4; trail simpul 1: 3 2; nPred(2) = 2; nPred(3) = 2",
+   "pembahasan": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Langkah",
+      "Leader",
+      "Trail 1",
+      "nPred 1, 2, 3, 4"
+     ],
+     "baris": [
+      [
+       "CreateGraph(1)",
+       "1",
+       "–",
+       "0"
+      ],
+      [
+       "1→2",
+       "1 2",
+       "2",
+       "0 1"
+      ],
+      [
+       "1→3",
+       "1 2 3",
+       "3 2",
+       "0 1 1"
+      ],
+      [
+       "2→3",
+       "1 2 3",
+       "3 2",
+       "0 1 2"
+      ],
+      [
+       "3→1",
+       "1 2 3",
+       "3 2",
+       "1 1 2"
+      ],
+      [
+       "1→2 lagi",
+       "tetap",
+       "tetap",
+       "busur sudah ada"
+      ],
+      [
+       "4→2",
+       "1 2 3 4",
+       "3 2",
+       "1 2 2 0"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Simpul baru masuk di akhir leader, jadi urutannya sesuai kemunculan. Trailer disisipkan di awal, jadi trail simpul 1 terbalik dari urutan penyisipan: 3 lalu 2. Busur 1→2 yang kedua diabaikan sehingga nPred(2) tidak naik dua kali."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Menaikkan nPred untuk busur yang sudah ada, atau menulis trail dengan urutan penyisipan (2 3)."
+    }
+   ],
+   "cek": [
+    {
+     "label": "Leader",
+     "teks": [
+      "1 2 3 4",
+      "1,2,3,4",
+      "1, 2, 3, 4"
+     ]
+    },
+    {
+     "label": "Trail simpul 1",
+     "teks": [
+      "3 2",
+      "3,2",
+      "3, 2"
+     ]
+    },
+    {
+     "label": "nPred(2)",
+     "nilai": 2
+    },
+    {
+     "label": "nPred(3)",
+     "nilai": 2
+    }
+   ]
+  },
+  {
+   "id": "d-4",
+   "bab": "bab-16",
+   "level": 1,
+   "tipe": "hitungan",
+   "poin": 6,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Graf tak berarah sederhana punya 6 simpul dan busur {1,2}, {1,3}, {2,3}, {2,4}, {3,5}, {4,5}, {4,6}. Hitung jumlah derajat semua simpul, derajat simpul 4, banyak node tetangga yang disimpan bila direalisasikan dengan adjacency list (setiap busur dicatat di kedua ujungnya), dan banyak sel adjacency matrix 6 × 6."
+    }
+   ],
+   "jawaban": "14; 3; 14; 36",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Setiap busur menyumbang 1 derajat ke dua ujungnya, jadi jumlah derajat = 2 × 7 = 14. Simpul 4 bertetangga dengan 2, 5, 6, jadi derajatnya 3."
+    },
+    {
+     "t": "p",
+     "x": "Adjacency list graf tak berarah mencatat busur {u, v} di list u dan di list v, sehingga ada 2m = 14 node. Matriks selalu n² = 36 sel walau hanya 14 yang tidak nol; inilah sebabnya matriks boros untuk graf jarang."
+    }
+   ],
+   "cek": [
+    {
+     "label": "Jumlah derajat",
+     "nilai": 14
+    },
+    {
+     "label": "Derajat simpul 4",
+     "nilai": 3
+    },
+    {
+     "label": "Node adjacency list",
+     "nilai": 14
+    },
+    {
+     "label": "Sel matriks",
+     "nilai": 36
+    }
+   ]
+  },
+  {
+   "id": "d-5",
+   "bab": "bab-16",
+   "level": 2,
+   "tipe": "benar-salah",
+   "poin": 8,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Untuk graf dengan n simpul dan m busur, tentukan benar atau salah:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A. Pada adjacency matrix, mengecek apakah v1 dan v2 bertetangga butuh O(1).",
+      "B. Pada adjacency list, mendaftar semua tetangga v butuh O(n) untuk setiap v.",
+      "C. Edge list membutuhkan ruang O(n²).",
+      "D. Untuk graf jarang (m jauh lebih kecil dari n²), adjacency list lebih hemat ruang daripada adjacency matrix."
+     ]
+    }
+   ],
+   "jawaban": "A benar, B salah, C salah, D benar",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "B: adjacency list cukup menelusuri list tetangga v, O(deg v), bukan O(n); O(n) adalah biaya matriks yang harus membaca satu baris penuh. C: edge list hanya menyimpan busur yang ada, O(m). D benar karena ruang adjacency list O(n + m) sedangkan matriks O(n²)."
+    }
+   ]
+  },
+  {
+   "id": "d-6",
+   "bab": "bab-12",
+   "level": 1,
+   "tipe": "pg",
+   "poin": 5,
+   "soal": [
+    {
+     "t": "p",
+     "x": "List berkait diacu hanya lewat first (tanpa pointer last). Operasi mana yang O(1)?"
+    }
+   ],
+   "jawaban": "insertFirst",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "insertFirst cukup membuat node, menyambung ke first lama, lalu mengubah first. insertLast, deleteLast, dan mencari elemen ke-i harus menelusuri list, O(n). deleteLast bahkan butuh predesesor elemen terakhir, sehingga mencatat last saja tidak cukup untuk membuatnya O(1)."
+    }
+   ],
+   "pilihan": [
+    "insertFirst",
+    "insertLast",
+    "deleteLast",
+    "mengakses elemen ke-i"
+   ]
+  },
+  {
+   "id": "d-7",
+   "bab": "bab-13",
+   "level": 2,
+   "tipe": "tracing",
+   "poin": 6,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui fungsi rekursif pada list (head = elemen pertama, tail = sisa list):"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "function f(l: List) → integer\nALGORITMA\n  if isEmpty(l) then → 0\n  else → head(l) - f(tail(l))"
+    },
+    {
+     "t": "p",
+     "x": "Berapa f(⟨5, 3, 8, 2⟩)?"
+    }
+   ],
+   "jawaban": "8",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Hitung dari belakang. f(⟨⟩) = 0, f(⟨2⟩) = 2 − 0 = 2, f(⟨8, 2⟩) = 8 − 2 = 6, f(⟨3, 8, 2⟩) = 3 − 6 = −3, f(⟨5, 3, 8, 2⟩) = 5 − (−3) = 8."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Menghitung dari kiri, (5 − 3) − 8 − 2 = −8. Rekursi ini menunda pengurangan sampai sisa list selesai dihitung, sehingga tanda berselang-seling: 5 − 3 + 8 − 2."
+    }
+   ],
+   "cek": [
+    {
+     "label": "f(⟨5, 3, 8, 2⟩)",
+     "nilai": 8
+    }
+   ]
+  },
+  {
+   "id": "d-8",
+   "bab": "bab-13",
+   "level": 2,
+   "tipe": "tracing",
+   "poin": 6,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Prosedur deleteX menghapus semua elemen bernilai x:"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure deleteX(input/output l: List, input x: ElType)\nKAMUS LOKAL\n  p: Address\nALGORITMA\n  if (l ≠ NIL) then\n    deleteX(l↑.next, x)\n    if (l↑.info = x) then\n      p ← l\n      l ← l↑.next\n      dealokasi(p)"
+    },
+    {
+     "t": "p",
+     "x": "Untuk l = ⟨2, 1, 2, 2, 3⟩ dan x = 2, tuliskan l setelah pemanggilan dan berapa kali dealokasi dipanggil."
+    }
+   ],
+   "jawaban": "⟨1, 3⟩; dealokasi 3 kali",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Rekursi turun sampai list kosong, lalu memeriksa elemen dari belakang. Setiap elemen bernilai 2 dilepas dengan mengganti pointer yang menunjuknya (l adalah input/output, jadi yang berubah adalah next milik node sebelumnya atau first). Ada tiga angka 2, jadi tiga dealokasi, dan hasilnya ⟨1, 3⟩."
+    }
+   ],
+   "cek": [
+    {
+     "label": "Hasil l",
+     "teks": [
+      "1,3",
+      "1, 3",
+      "<1,3>",
+      "⟨1, 3⟩"
+     ]
+    },
+    {
+     "label": "Banyak dealokasi",
+     "nilai": 3
+    }
+   ]
+  },
+  {
+   "id": "d-9",
+   "bab": "bab-14",
+   "level": 2,
+   "tipe": "tracing",
+   "poin": 6,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Mesin kata dengan NMAX = 5, BLANK = ' ', MARK = '.'. Kata yang lebih panjang dari NMAX disimpan NMAX karakter pertamanya dengan length = NMAX. Pita: \"  SAYA   BELAJAR  GRAF ITU  ASYIK.\". Berapa banyak kata yang diakuisisi, dan berapa jumlah currentWord.length dari semua kata?"
+    }
+   ],
+   "jawaban": "5 kata; jumlah length 21",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Kata: SAYA (4), BELAJ (5), GRAF (4), ITU (3), ASYIK (5). Jumlah 4 + 5 + 4 + 3 + 5 = 21. ASYIK langsung diikuti MARK; copyWord berhenti pada BLANK atau MARK, jadi kata itu tetap utuh."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Menulis length 7 untuk BELAJAR, atau melewatkan ASYIK karena tidak diikuti spasi."
+    }
+   ],
+   "cek": [
+    {
+     "label": "Banyak kata",
+     "nilai": 5
+    },
+    {
+     "label": "Jumlah length",
+     "nilai": 21
+    }
+   ]
+  },
+  {
+   "id": "d-10",
+   "bab": "bab-15",
+   "level": 2,
+   "tipe": "hitungan",
+   "poin": 6,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Pohon seimbang dibangun rekursif: untuk n > 0 simpul, akar diambil satu, nL = n div 2 simpul ke subpohon kiri, nR = n − nL − 1 ke kanan; n = 0 menghasilkan pohon kosong. Untuk n = 10, berapa nL, nR pada akar, dan tinggi pohon (pohon satu simpul bertinggi 1)?"
+    }
+   ],
+   "jawaban": "nL = 5, nR = 4, tinggi 4",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Akar: nL = 10 div 2 = 5, nR = 10 − 5 − 1 = 4. Tinggi h(n) = 1 + max(h(nL), h(nR)) dengan h(0) = 0: h(1) = 1, h(2) = 2 (1 dan 0), h(4) = 3 (2 dan 1), h(5) = 3 (2 dan 2), h(10) = 1 + max(3, 3) = 4."
+    }
+   ],
+   "cek": [
+    {
+     "label": "nL",
+     "nilai": 5
+    },
+    {
+     "label": "nR",
+     "nilai": 4
+    },
+    {
+     "label": "Tinggi",
+     "nilai": 4
+    }
+   ]
+  },
+  {
+   "id": "d-11",
+   "bab": "bab-09",
+   "level": 1,
+   "tipe": "hitungan",
+   "poin": 5,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui:"
+    },
+    {
+     "t": "kode",
+     "bahasa": "notasi algoritmik",
+     "x": "procedure lengthAcc(input l: List, input acc: integer, output n: integer)\nALGORITMA\n  if (l = NIL) then n ← acc\n  else lengthAcc(l↑.next, acc + 1, n)"
+    },
+    {
+     "t": "p",
+     "x": "Untuk list 4 elemen yang dipanggil lengthAcc(l, 0, n), berapa kali lengthAcc dipanggil (termasuk pemanggilan pertama) dan berapa nilai acc pada pemanggilan terakhir?"
+    }
+   ],
+   "jawaban": "5 kali; acc = 4",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Satu pemanggilan per elemen ditambah satu pemanggilan untuk list kosong: 4 + 1 = 5 frame. acc naik satu setiap turun, dari 0 menjadi 4 ketika l = NIL, dan nilai itu yang disalin ke n."
+    }
+   ],
+   "cek": [
+    {
+     "label": "Banyak pemanggilan",
+     "nilai": 5
+    },
+    {
+     "label": "acc terakhir",
+     "nilai": 4
+    }
+   ]
+  }
+ ]
+}
