@@ -1,0 +1,7 @@
+{"schema":1,"kode":"IF2150","nama":"Rekayasa Perangkat Lunak","jenis":"wajib-prodi","sks":4,
+ "ringkas":"Rekayasa Perangkat Lunak mengajarkan cara membangun perangkat lunak sebagai pekerjaan terencana: dari kebutuhan yang ditulis rapi, dimodelkan dengan diagram, dirancang, dibangun, sampai diuji dan dikelola versinya. Halaman ini baru memuat bagian pemodelan kebutuhan (use case, skenario, keterlacakan); bab lain menyusul.",
+ "ujian":[{"id":"uas","nama":"UAS","tanggal":"2026-12-15","jam":"09.15–12.15"}],
+ "bab":["bab-01","bab-02"],"paket":[],
+ "gambaranBesar":[
+  {"t":"p","x":"Mata kuliah ini mengikuti satu rantai: kebutuhan, model, rancangan, kode, pengujian. Tiap tahap menghasilkan artefak yang bisa ditelusuri ke tahap sebelumnya, sehingga perubahan di satu ujung dapat dilacak dampaknya di ujung lain."},
+  {"t":"box","jenis":"intuisi","x":"Bab 1 dan 2 menjawab pertanyaan paling awal: siapa memakai sistem, untuk tujuan apa, lewat jalur apa, dan bagaimana tiap jalur diuji."}]}
