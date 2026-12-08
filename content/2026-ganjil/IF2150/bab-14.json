@@ -281,7 +281,7 @@
     {
      "t": "kode",
      "bahasa": "python",
-     "x": "@dataclass(frozen=True)\nclass KebijakanDenda:\n    tarif_harian: int\n    ambang_tambahan: int\n    tambahan: int\n\ndef hitung_denda(jatuh_tempo, akhir, harga_buku, kebijakan):\n    telat = (akhir - jatuh_tempo).days\n    if telat <= 0:\n        return 0\n    denda = telat * kebijakan.tarif_harian\n    if telat > kebijakan.ambang_tambahan:\n        denda += kebijakan.tambahan\n    return min(denda, harga_buku)",
+     "x": "@dataclass(frozen=True)\nclass KebijakanDenda:  # KNF-04\n    tarif_harian: int  # KF-09; 0 untuk dosen (KF-09a)\n    ambang_tambahan: int  # KF-09b\n    tambahan: int  # KF-09b; 0 untuk dosen\n\ndef hitung_denda(jatuh_tempo, akhir, harga_buku, kebijakan):\n    telat = (akhir - jatuh_tempo).days\n    if telat <= 0:\n        return 0\n    denda = telat * kebijakan.tarif_harian\n    if telat > kebijakan.ambang_tambahan:\n        denda += kebijakan.tambahan\n    return min(denda, harga_buku)",
      "caption": "hitung_denda setelah perbaikan: pengecualian dosen adalah nilai kebijakan (tarif 0 dan tambahan 0), bukan pernyataan if"
     },
     {

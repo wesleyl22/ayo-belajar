@@ -529,12 +529,6 @@
      "jenis": "jebakan",
      "judul": "Diagram dari AI belum tentu cocok",
      "x": "Dua studi tentang diagram sekuens buatan model bahasa menunjukkan pola serupa. Ferrari dkk. (2024), dengan 28 dokumen kebutuhan dan ChatGPT, menemukan istilah dan notasi umumnya rapi tetapi kelengkapan dan kebenaran lemah. MermaidSeqBench (2026), dengan 132 kasus dan model terbuka berukuran kecil sampai menengah, menemukan sintaks bernilai tertinggi sedangkan penanganan galat termasuk yang terendah. Model yang lebih baru mungkin lebih baik; kedua studi tidak mengujinya. Diagram yang rapi belum tentu cocok dengan skenario dan diagram kelasmu; alat yang menggambarnya tidak melihat kedua dokumen itu kecuali kamu memberikannya. Lima pemeriksaan tetap pekerjaanmu, dan pemakaian AI dicatat di AI-USAGE.md seperti tugas lain."
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Ketentuan tugas",
-     "x": "Tugas diagram sekuens meminta use case utama dengan sedikitnya dua skenario, termasuk jalur eksepsinya, dan diagram kelas yang sudah diperbarui ikut dikumpulkan. Rancangan harus konsisten dengan diagram kelas dan menangani kondisi salah."
     }
    ]
   }

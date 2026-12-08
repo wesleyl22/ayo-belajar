@@ -421,7 +421,7 @@
      "t": "box",
      "jenis": "definisi",
      "judul": "Daftar kebergantungan, fan-in, fan-out",
-     "x": "Pasangan (A, B) berarti A memakai layanan B, dan tiap panah pada diagram komponen menjadi satu baris. Fan-in adalah jumlah komponen yang bergantung pada komponen ini; fan-out adalah jumlah komponen tempat komponen ini bergantung."
+     "x": "Pasangan (A, B) berarti A memakai layanan B, dan tiap panah pada diagram komponen menjadi satu baris. Fan-in adalah jumlah komponen yang bergantung pada komponen ini; fan-out adalah jumlah komponen tempat komponen ini bergantung. Daftar ini menjadi sumber tunggal untuk pemeriksaan aturan dan penghitungan fan-in serta fan-out, sehingga diagram dan angka tidak dapat saling bertentangan."
     },
     {
      "t": "rumus",

@@ -281,11 +281,11 @@
      "langkah": [
       {
        "judul": "Sasaran",
-       "x": "Panah lintas komponen: cari, ada_pemesanan, perpanjang(dipesan), simpan, dan penolakan."
+       "x": "Panah lintas komponen: perpanjang(id) dari Layar ke Layanan, cari, ada_pemesanan, perpanjang(dipesan), simpan, dan penolakan."
       },
       {
        "judul": "Empat test case",
-       "x": "(1) buku tidak dipesan, perpanjang berhasil dan simpan dapat dibaca kembali; (2) buku dipesan, ditolak tanpa perubahan; (3) perpanjangan yang sudah dua kali ditolak; (4) kegagalan disengaja: Gerbang Reservasi tidak menjawab, pemanggil tidak boleh menyimpan perpanjangan dan petugas melihat alasan."
+       "x": "(1) Layar memanggil perpanjang(id) pada buku yang tidak dipesan, perpanjang berhasil dan simpan dapat dibaca kembali; (2) buku dipesan, ditolak tanpa perubahan; (3) perpanjangan yang sudah dua kali ditolak; (4) kegagalan disengaja: Gerbang Reservasi tidak menjawab, pemanggil tidak boleh menyimpan perpanjangan dan petugas melihat alasan."
       },
       {
        "judul": "Urutan bottom-up",
