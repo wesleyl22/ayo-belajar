@@ -1,0 +1,770 @@
+{
+ "id": "bab-07",
+ "nomor": 7,
+ "judul": "Pengujian integrasi dan sistem",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-04",
+  "bab-06"
+ ],
+ "sumber": "Slide 13x01 Pengujian Integrasi dan Sistem, hlm. 1–43; tambahan dari deck 2025 12b (top-down, bottom-up, sandwich, jenis pengujian sistem, mesin tiket)",
+ "satuKalimat": "Pengujian integrasi menangkap cacat di antarmuka dengan menjalankan komponen asli bersama, diturunkan dari diagram sekuens dan kontrak, sedangkan pengujian sistem menurunkan test dari skenario, kriteria penerimaan, dan KNF.",
+ "jembatan": "[[bab-06]] berakhir dengan stub yang menutupi parameter tertukar. Bab ini mengisi celahnya: test yang menjalankan dua komponen asli, diturunkan dari panah pada diagram sekuens di [[bab-04]], diurutkan dengan strategi integrasi, lalu dilengkapi test sistem dari skenario di [[bab-02]]. Berikutnya, [[bab-08]] menjalankan semua test itu otomatis pada tiap merge.",
+ "bagian": [
+  {
+   "judul": "Stub yang lulus padahal denda selalu nol",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Di [[bab-06]], setelah dua perubahan bergabung, test_kembalikan_dengan_stub_denda tetap lulus padahal denda selalu nol. Pertanyaannya: di mana letak cacatnya, test seperti apa yang dapat melihatnya, dan mengapa test dengan stub tetap lulus? Jawabannya adalah isi bab ini. Hanya test yang menjalankan dua komponen asli menangkap parameter yang tertukar, karena test itu memeriksa antarmuka antara kembalikan dan hitung_denda."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Tingkat",
+      "Yang diuji",
+      "Acuan"
+     ],
+     "baris": [
+      [
+       "Unit",
+       "Satu fungsi atau modul",
+       "Spesifikasi fungsi di DPPL"
+      ],
+      [
+       "Integrasi",
+       "Kerja sama komponen lewat antarmuka",
+       "Diagram sekuens, kontrak, diagram komponen"
+      ],
+      [
+       "Sistem",
+       "Sistem utuh, dijalankan dari luar",
+       "Skenario use case, KF, KNF"
+      ]
+     ],
+     "caption": "Tiga tingkat yang dibahas di bab ini (ringkasan dari [[bab-05]])"
+    }
+   ]
+  },
+  {
+   "judul": "Cacat di antarmuka",
+   "blok": [
+    {
+     "t": "istilah",
+     "judul": "Istilah antarmuka dan integrasi",
+     "items": [
+      {
+       "term": "Cacat antarmuka",
+       "en": "interface defect",
+       "arti": "Cacat pada anggapan satu komponen tentang komponen lain yang dipanggil."
+      },
+      {
+       "term": "Integrasi inkremental",
+       "en": "incremental integration",
+       "arti": "Menggabungkan komponen satu per satu atau sedikit demi sedikit, dengan test pada tiap langkah."
+      },
+      {
+       "term": "Irisan",
+       "en": "vertical slice",
+       "arti": "Satu atau beberapa skenario yang diimplementasikan utuh dari layar sampai penyimpanan."
+      },
+      {
+       "term": "Cakupan antarmuka",
+       "en": "interface coverage",
+       "arti": "Ukuran bahwa tiap panah lintas komponen dijalankan oleh sedikitnya satu test dengan penerima asli."
+      }
+     ]
+    },
+    {
+     "t": "list",
+     "judul": "Yang tidak terlihat oleh unit test",
+     "items": [
+      "Test double ditulis dari pemahaman penulis test. Bila pemahamannya keliru, test double keliru dengan cara yang sama, dan test lulus.",
+      "kembalikan benar dan hitung_denda benar; cacatnya adalah anggapan pemanggil tentang komponen yang dipanggil.",
+      "Cacat itu hanya terlihat bila kedua komponen asli dijalankan bersama.",
+      "Cacat antarmuka termasuk bentuk cacat yang paling umum pada sistem kompleks (Sommerville, mengutip Lutz)."
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Golongan",
+      "Artinya",
+      "Contoh di perpustakaan"
+     ],
+     "baris": [
+      [
+       "Salah pakai (misuse)",
+       "Urutan, jenis, atau jumlah argumen salah",
+       "Kedua tanggal untuk hitung_denda tertukar"
+      ],
+      [
+       "Salah paham (misunderstanding)",
+       "Anggapan keliru tentang perilaku yang dipanggil",
+       "cari mengembalikan tanggal sebagai teks"
+      ],
+      [
+       "Cacat waktu (timing)",
+       "Data dibaca sebelum diperbarui",
+       "Dua meja memindai eksemplar terakhir bersamaan"
+      ]
+     ],
+     "caption": "Tiga golongan cacat antarmuka"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Kegagalan yang disengaja",
+     "x": "Rancang test yang sengaja membuat komponen yang dipanggil gagal: eksepsi, nilai kosong, penolakan. Pemanggil sering hanya ditulis untuk jalur normal. Contoh: periksa_kuota melempar KuotaTerlampaui. Apa yang dilakukan pinjamkan, dan apa yang dilihat petugas? Kontrak Anggota.pinjam menyatakan bila ditolak tidak ada perubahan sama sekali. Ini diuji di tingkat integrasi, karena pemanggil mungkin sudah menyimpan sesuatu sebelum ditolak."
+    }
+   ]
+  },
+  {
+   "judul": "Test case integrasi dari DPPL",
+   "blok": [
+    {
+     "t": "langkah",
+     "judul": "Prosedur menurunkan test case integrasi",
+     "items": [
+      {
+       "judul": "Ambil diagram sekuens",
+       "x": "Satu skenario yang sudah diimplementasikan."
+      },
+      {
+       "judul": "Tandai panah lintas komponen",
+       "x": "Panah penuh yang menyeberang batas komponen."
+      },
+      {
+       "judul": "Catat tiga hal per panah",
+       "x": "Yang dikirim, yang dianggap pemanggil, yang dijanjikan kontrak."
+      },
+      {
+       "judul": "Tulis test case",
+       "x": "Gagal bila anggapan dan janji tidak cocok."
+      },
+      {
+       "judul": "Satu test per cabang",
+       "x": "Untuk tiap cabang alt atau opt dan tiap eksepsi bernama."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Kontrak belum ada",
+     "x": "Bila kontrak belum ada, expected result tidak dapat ditulis. Perbaiki DPPL-nya lebih dulu."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Panah",
+      "Janji penerima",
+      "Test case"
+     ],
+     "baris": [
+      [
+       "pinjamkan(kode)",
+       "Peminjaman, atau eksepsi bernama",
+       "I-1 bukti tampil; I-2 alasan tampil"
+      ],
+      [
+       "cariEksemplar(kode)",
+       "Eksepsi untuk kode tak dikenal",
+       "I-3 tidak ada peminjaman"
+      ],
+      [
+       "pinjam [terpenuhi]",
+       "Aktif bertambah satu; eksemplar dipinjam",
+       "I-4 anggota di batas dikurangi satu"
+      ],
+      [
+       "pinjam [selain itu]",
+       "Ditolak; tidak ada perubahan",
+       "I-5 anggota tepat di batas"
+      ],
+      [
+       "simpan(peminjaman)",
+       "Dapat dibaca kembali utuh",
+       "I-6 simpan, lalu cari"
+      ]
+     ],
+     "caption": "Test case integrasi UC-02 dari diagram SK-02-01 pada [[bab-04]]"
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Kecukupan pada tingkat integrasi",
+     "x": "Cakupan antarmuka: tiap panah lintas komponen dijalankan oleh sedikitnya satu test dengan penerima asli, termasuk tiap cabang fragmen dan tiap eksepsi bernama. Tabel test case menjadi argumen kecukupan yang dapat diperiksa, misalnya tiap panah lintas komponen pada SK-02-01 dan fragmen alt-nya, yaitu I-1 sampai I-6. Isinya menyatakan apa yang sudah diperiksa, sehingga yang belum dapat ditunjuk."
+    }
+   ]
+  },
+  {
+   "judul": "Urutan integrasi",
+   "blok": [
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Big bang",
+      "poin": [
+       "Semua komponen digabung sekaligus",
+       "Test gagal: cacat di antarmuka mana pun",
+       "Mencari penyebab dapat lebih lama daripada menulis test",
+       "Tidak perlu stub atau driver, tetapi tidak disarankan untuk sistem menengah sampai besar"
+      ]
+     },
+     "kanan": {
+      "judul": "Inkremental",
+      "poin": [
+       "Satu atau sedikit komponen per langkah",
+       "Test gagal: tersangka pertama adalah antarmuka yang baru diuji",
+       "Belum digabung: stub; pemanggil belum ada: driver",
+       "Fungsi uji sudah menjadi driver"
+      ]
+     }
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Urutan",
+      "Pengganti",
+      "Terlihat lebih dulu",
+      "Terlambat diuji"
+     ],
+     "baris": [
+      [
+       "Top-down",
+       "Stub lapisan bawah",
+       "Alur layar dan penolakan",
+       "Penyimpanan dan domain"
+      ],
+      [
+       "Bottom-up",
+       "Driver lapisan atas",
+       "Penyimpanan dan domain",
+       "Layar"
+      ],
+      [
+       "Sandwich",
+       "Keduanya",
+       "Kedua ujung",
+       "Lapisan sasaran"
+      ]
+     ],
+     "caption": "Tiga urutan inkremental pada lapisan perpustakaan"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 280\"><title>Urutan integrasi bottom-up dan top-down pada kolom Sirkulasi; angka menunjukkan langkah</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"170\" y=\"22\" text-anchor=\"middle\">Bottom-up: driver saja</text><rect class=\"isi-ungu\" x=\"30\" y=\"44\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"44\" y=\"68\" text-anchor=\"start\">penyajian</text><circle cx=\"266\" cy=\"63\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"266\" y=\"68\" text-anchor=\"middle\">3</text><rect class=\"isi-biru\" x=\"30\" y=\"96\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"44\" y=\"120\" text-anchor=\"start\">aplikasi</text><circle cx=\"266\" cy=\"115\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"266\" y=\"120\" text-anchor=\"middle\">2</text><rect class=\"isi-hijau\" x=\"30\" y=\"148\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"44\" y=\"172\" text-anchor=\"start\">domain</text><circle cx=\"266\" cy=\"167\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"266\" y=\"172\" text-anchor=\"middle\">2</text><rect class=\"isi-kuning\" x=\"30\" y=\"200\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"44\" y=\"224\" text-anchor=\"start\">data</text><circle cx=\"266\" cy=\"219\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"266\" y=\"224\" text-anchor=\"middle\">1</text><text class=\"teks-redup teks-kecil\" x=\"170\" y=\"262\" text-anchor=\"middle\">mulai dari penyimpanan</text><text class=\"teks tebal\" x=\"530\" y=\"22\" text-anchor=\"middle\">Top-down: stub saja</text><rect class=\"isi-ungu\" x=\"390\" y=\"44\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"404\" y=\"68\" text-anchor=\"start\">penyajian</text><circle cx=\"626\" cy=\"63\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"626\" y=\"68\" text-anchor=\"middle\">1</text><rect class=\"isi-biru\" x=\"390\" y=\"96\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"404\" y=\"120\" text-anchor=\"start\">aplikasi</text><circle cx=\"626\" cy=\"115\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"626\" y=\"120\" text-anchor=\"middle\">2</text><rect class=\"isi-hijau\" x=\"390\" y=\"148\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"404\" y=\"172\" text-anchor=\"start\">domain</text><circle cx=\"626\" cy=\"167\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"626\" y=\"172\" text-anchor=\"middle\">3</text><rect class=\"isi-kuning\" x=\"390\" y=\"200\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"404\" y=\"224\" text-anchor=\"start\">data</text><circle cx=\"626\" cy=\"219\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"626\" y=\"224\" text-anchor=\"middle\">4</text><text class=\"teks-redup teks-kecil\" x=\"530\" y=\"262\" text-anchor=\"middle\">mulai dari layar</text></svg>",
+     "caption": "Angka menunjukkan langkah penggabungan pada kolom Sirkulasi"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Kelebihan dan kekurangan pada kuliah sebelumnya",
+     "x": "Top-down dimulai dari komponen level atas, biasanya antarmuka, lalu komponen di bawahnya; hanya butuh stub dan tidak butuh driver. Kelebihannya mudah dimulai karena memakai UI atau program utama; kekurangannya kadang banyak stub dibutuhkan, memakan waktu, dan stub sendiri sering salah. Bottom-up mengintegrasikan komponen lapisan bawah yang sudah lulus unit test dengan lapisan di atasnya; hanya butuh driver. Sandwich menggabungkan keduanya."
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "judul": "Integrasi per irisan",
+     "x": "Irisan adalah satu atau beberapa skenario, utuh dari layar sampai penyimpanan. Saran kuliah: integrasi per irisan, bottom-up di dalam irisan. Driver hampir tanpa kerja tambahan karena fungsi uji sudah menjadi driver. Stub menyembunyikan cacat pada antarmuka yang digantikannya. Irisan kecil sampai ke layar dalam beberapa hari. Dengan branch pendek, integrasi terjadi pada tiap merge ke main."
+    },
+    {
+     "t": "contoh",
+     "judul": "Test case integrasi untuk perpanjang (UC-04)",
+     "soal": "Layar Sirkulasi memanggil perpanjang(id) pada Layanan Sirkulasi. Layanan memanggil cari(id) pada Repositori Peminjaman, ada_pemesanan(buku) pada Gerbang Reservasi, lalu pada fragmen alt [boleh] memanggil perpanjang(dipesan) dan simpan(peminjaman); selain itu ditolak(alasan). Kontrak ada_pemesanan mengembalikan True atau False, atau eksepsi bila layanan kampus tidak menjawab. Panah mana yang menjadi sasaran, tulis empat test case integrasi termasuk satu kegagalan yang disengaja, dan susun urutan bottom-up.",
+     "langkah": [
+      {
+       "judul": "Sasaran",
+       "x": "Panah lintas komponen: cari, ada_pemesanan, perpanjang(dipesan), simpan, dan penolakan."
+      },
+      {
+       "judul": "Empat test case",
+       "x": "(1) buku tidak dipesan, perpanjang berhasil dan simpan dapat dibaca kembali; (2) buku dipesan, ditolak tanpa perubahan; (3) perpanjangan yang sudah dua kali ditolak; (4) kegagalan disengaja: Gerbang Reservasi tidak menjawab, pemanggil tidak boleh menyimpan perpanjangan dan petugas melihat alasan."
+      },
+      {
+       "judul": "Urutan bottom-up",
+       "x": "Langkah 1: Repositori Peminjaman dengan basis data uji. Langkah 2: Layanan, domain, dan repositori. Langkah 3: Layar. Gerbang Reservasi tetap diganti karena milik unit lain dan di luar kendali tim; bungkus dengan modul tim lalu ganti modul itu."
+      }
+     ],
+     "jawaban": "Empat test case di atas; urutan data, aplikasi dan domain, lalu layar; Gerbang Reservasi tetap diganti."
+    }
+   ]
+  },
+  {
+   "judul": "Yang asli dan yang diganti: integrasi sempit dan lebar",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Jenis",
+      "Yang asli",
+      "Sifat"
+     ],
+     "baris": [
+      [
+       "Sempit (narrow)",
+       "Unit dan satu tetangga yang antarmukanya diuji",
+       "Kecil dan cepat; memakai kerangka unit test"
+      ],
+      [
+       "Lebar (broad)",
+       "Semua komponen, termasuk basis data",
+       "Seluruh jalur skenario; lambat, perlu lingkungan uji"
+      ]
+     ],
+     "caption": "Dua jenis test integrasi (Fowler)"
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "@pytest.fixture\ndef repositori(tmp_path):\n    repositori_peminjaman.hubungkan(tmp_path / \"uji.db\")\n    return repositori_peminjaman\n\ndef test_peminjaman_yang_disimpan_dapat_dibaca_utuh(repositori):\n    asli = Peminjaman(\"P-1\", \"A-017\", jatuh_tempo=date(2026, 11, 2), harga_buku=80000)\n    repositori.simpan(asli)\n    assert repositori.cari(\"P-1\") == asli",
+     "caption": "Integrasi sempit: repositori terhadap basis data uji SQLite; tmp_path adalah direktori sementara baru tiap test"
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "judul": "Tanggal yang kembali sebagai teks",
+     "x": "Test gagal: jatuh_tempo disimpan sebagai tanggal tetapi dibaca sebagai teks '2026-11-02'. Ini salah paham antarmuka; perbaikannya di cari, yang mengubah teks menjadi tanggal. Tanpa test sempit, kegagalan yang sama muncul sebagai TypeError di hitung_denda, padahal fungsi itu benar. Karena itu bottom-up dimulai dari repositori: test sempit menunjuk repositori."
+    },
+    {
+     "t": "list",
+     "judul": "Basis data uji",
+     "items": [
+      "Pakai mesin basis data yang sama dengan lingkungan pakai: tipe data, urutan hasil, dan huruf besar-kecil dapat berbeda antarmesin.",
+      "Mesin berbasis server dijalankan di container khusus pengujian; Testcontainers tersedia untuk Java, Python, dan JavaScript.",
+      "Tiap test memakai basis data atau transaksi sendiri."
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Pengujian sistem dari skenario",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Unsur skenario",
+      "Menjadi unsur test case"
+     ],
+     "baris": [
+      [
+       "Prakondisi",
+       "Data uji yang disiapkan"
+      ],
+      [
+       "Aksi aktor",
+       "Langkah penguji atau skrip uji"
+      ],
+      [
+       "Reaksi sistem",
+       "Expected result di layar"
+      ],
+      [
+       "Kriteria penerimaan",
+       "Expected result yang pasti dan terukur"
+      ],
+      [
+       "Pasca-akibat kontrak",
+       "Expected result pada data tersimpan"
+      ]
+     ],
+     "caption": "Dari skenario ke test case sistem. Pola ID: KP-⟨uc⟩-nn untuk kriteria dan UJI-⟨uc⟩-nn untuk test ([[bab-02]])"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "ID",
+      "Prakondisi",
+      "Expected result"
+     ],
+     "baris": [
+      [
+       "UJI-02-01",
+       "A-017: 9 aktif; E-0451 tersedia",
+       "Bukti tampil; 10 aktif; E-0451 dipinjam"
+      ],
+      [
+       "UJI-02-02",
+       "A-018: 10 aktif; E-0452 tersedia",
+       "Alasan tampil; tetap 10; E-0452 tersedia"
+      ],
+      [
+       "UJI-02-03",
+       "A-017: 0 aktif; E-0453 sedang dipinjam",
+       "Alasan tampil; tidak ada peminjaman baru"
+      ]
+     ],
+     "caption": "Test case sistem UC-02. Langkah tiap baris: pindai kartu, lalu pindai eksemplar. KP: ditolak saat memindai buku ke-11"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "I-5 (integrasi)",
+      "poin": [
+       "Memanggil pinjamkan langsung",
+       "Gagal: cacat di antarmuka layanan dan domain"
+      ]
+     },
+     "kanan": {
+      "judul": "UJI-02-02 (sistem)",
+      "poin": [
+       "Berjalan dari layar",
+       "Juga memeriksa alasan yang dilihat petugas",
+       "Gagal sedangkan I-5 lulus: cacat di antara layar dan layanan"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Kebutuhan non-fungsional di tingkat sistem",
+     "x": "KNF-04 (tarif dapat diubah tanpa mengubah kode) diperiksa, tidak dijalankan. KNF yang terukur saat berjalan diuji di tingkat sistem, misalnya ketika petugas memindai eksemplar dengan 20.000 peminjaman tersimpan dan 10 petugas serentak, bukti pinjam tampil dalam 2 detik pada persentil ke-95. Pemicu menjadi langkah, kondisi menjadi prakondisi, ukuran dan ambang menjadi expected result. Alat uji beban: k6, JMeter, Locust. Lingkungan harus menyerupai lingkungan pakai."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Manual",
+      "poin": [
+       "Penguji mengikuti langkah dan mencatat hasil",
+       "Murah untuk mulai; lambat bila diulang"
+      ]
+     },
+     "kanan": {
+      "judul": "End-to-end",
+      "poin": [
+       "Skrip menjalankan sistem dari luar: Playwright, Selenium",
+       "Paling dekat dengan cara pengguna; paling mahal, lambat, dan mudah gagal tanpa cacat"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Jenis pengujian sistem pada kuliah sebelumnya",
+     "x": "Validation testing berfokus pada kebutuhan perangkat lunak. System testing berfokus pada integrasi sistem. Alpha dan beta testing berfokus pada pengguna. Recovery testing membuat sistem gagal untuk melihat pemulihannya, misalnya internet tiba-tiba putus. Security testing memeriksa apakah mekanisme proteksi menahan penetrasi. Stress testing memberi permintaan melebihi jumlah, frekuensi, atau volume normal. Performance testing menguji kinerja pada konteks tertentu. Pengujian fungsional adalah bagian dari pengujian sistem dan bersifat black box, memakai model use case, skenario normal dan alternatif, serta partisi dan nilai batas."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Pengujian regresi",
+     "x": "Pengujian regresi mengeksekusi ulang sebagian test yang sudah dijalankan untuk meyakinkan bahwa perubahan baru tidak mengubah hasil sebelumnya dan tidak menimbulkan perilaku tak diinginkan di modul lain. Dapat dilakukan manual atau memakai alat otomatis seperti JUnit, NUnit, atau PHPUnit."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Test case",
+      "Kondisi awal",
+      "Skenario",
+      "Kondisi akhir"
+     ],
+     "baris": [
+      [
+       "TC1 uang pas",
+       "5 koin 1000, 2 koin 500",
+       "Tekan stasiun 3 (2500); masukkan dua koin 1000 dan satu koin 500",
+       "Tiket stasiun 3; tanpa kembalian"
+      ],
+      [
+       "TC2 tombol berbeda",
+       "Sama",
+       "Tekan stasiun 5, 3, 1, 2; masukkan dua koin 1000",
+       "Tiket stasiun 2 (1500); kembalian 500"
+      ],
+      [
+       "TC3 ganti stasiun setelah koin masuk",
+       "Sama",
+       "Tekan stasiun 5 (4000); masukkan dua koin 1000; tekan stasiun 3",
+       "Koin 2000 langsung kembali"
+      ],
+      [
+       "TC4 pengembalian koin",
+       "Sama",
+       "Tekan stasiun 3 (2500); masukkan tiga koin 1000",
+       "Kembalian 500"
+      ]
+     ],
+     "caption": "Contoh dari kuliah sebelumnya: mesin tiket kereta dengan lima stasiun tujuan berharga 1000, 1500, 2500, 3000, dan 4000"
+    },
+    {
+     "t": "contoh",
+     "judul": "Test case sistem untuk perpanjangan (UC-04)",
+     "soal": "Prakondisi: anggota memiliki peminjaman aktif yang belum lewat jatuh tempo. Langkah: 1 petugas memindai eksemplar; 2 sistem menampilkan peminjaman dan jatuh tempo; 3 petugas memilih perpanjang; 4 sistem memeriksa izin perpanjangan; 5 sistem menyimpan dan menampilkan jatuh tempo baru. KP-04-01: jatuh tempo baru adalah jatuh tempo lama ditambah 14 hari. KP-04-02: peminjaman yang sudah diperpanjang dua kali ditolak. KP-04-03: buku yang dipesan anggota lain tidak dapat diperpanjang. Tulis tiga test case UJI-04: satu normal, dua eksepsi; pilih data di batas; sebut yang harus dapat diatur di lingkungan pengujian.",
+     "langkah": [
+      {
+       "judul": "UJI-04-01 (normal)",
+       "x": "Prakondisi: peminjaman diperpanjang 1 kali, jatuh tempo 2 Des 2026, buku tidak dipesan. Langkah: pindai, pilih perpanjang. Expected: jatuh tempo baru 16 Des 2026, dan data tersimpan memuat perpanjangan 2."
+      },
+      {
+       "judul": "UJI-04-02 (eksepsi KP-04-02)",
+       "x": "Prakondisi: peminjaman sudah diperpanjang 2 kali. Expected: alasan tampil, jatuh tempo dan jumlah perpanjangan tidak berubah. Data batas: jumlah perpanjangan 1 (diterima) dan 2 (ditolak)."
+      },
+      {
+       "judul": "UJI-04-03 (eksepsi KP-04-03)",
+       "x": "Prakondisi: buku dipesan anggota lain. Expected: alasan tampil dan data tidak berubah."
+      },
+      {
+       "judul": "Yang harus dapat diatur",
+       "x": "Tanggal hari ini, jumlah perpanjangan, status pemesanan, dan basis data awal yang dapat dikembalikan ke keadaan semula tiap test."
+      }
+     ],
+     "jawaban": "Tiga test case dengan batas jumlah perpanjangan 1 dan 2; lingkungan harus dapat mengatur tanggal, jumlah perpanjangan, pemesanan, dan data awal."
+    }
+   ]
+  },
+  {
+   "judul": "Porsi tiap tingkat dan rencana pengujian integrasi",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 238\"><title>Piramida pengujian dan bentuk piala atau sarang lebah</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-merah\" x=\"125.0\" y=\"30\" width=\"150\" height=\"50\" rx=\"8\"/><text class=\"teks tebal\" x=\"200\" y=\"52\" text-anchor=\"middle\">Sistem</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"200\" y=\"70\" text-anchor=\"middle\">sedikit, lewat layar</text><rect class=\"isi-kuning\" x=\"85.0\" y=\"92\" width=\"230\" height=\"50\" rx=\"8\"/><text class=\"teks tebal\" x=\"200\" y=\"114\" text-anchor=\"middle\">Integrasi</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"200\" y=\"132\" text-anchor=\"middle\">lebih banyak</text><rect class=\"isi-hijau\" x=\"45.0\" y=\"154\" width=\"310\" height=\"50\" rx=\"8\"/><text class=\"teks tebal\" x=\"200\" y=\"176\" text-anchor=\"middle\">Unit</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"200\" y=\"194\" text-anchor=\"middle\">paling banyak, cepat</text><text class=\"teks tebal\" x=\"200\" y=\"16\" text-anchor=\"middle\">Piramida (Cohn)</text><rect class=\"isi-merah\" x=\"465.0\" y=\"30\" width=\"150\" height=\"50\" rx=\"8\"/><text class=\"teks tebal\" x=\"540\" y=\"52\" text-anchor=\"middle\">Sistem</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"540\" y=\"70\" text-anchor=\"middle\">sedikit</text><rect class=\"isi-kuning\" x=\"385.0\" y=\"92\" width=\"310\" height=\"50\" rx=\"8\"/><text class=\"teks tebal\" x=\"540\" y=\"114\" text-anchor=\"middle\">Integrasi</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"540\" y=\"132\" text-anchor=\"middle\">porsi terbesar</text><rect class=\"isi-hijau\" x=\"440.0\" y=\"154\" width=\"200\" height=\"50\" rx=\"8\"/><text class=\"teks tebal\" x=\"540\" y=\"176\" text-anchor=\"middle\">Unit</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"540\" y=\"194\" text-anchor=\"middle\">secukupnya</text><text class=\"teks tebal\" x=\"540\" y=\"16\" text-anchor=\"middle\">Piala, sarang lebah</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"222\" text-anchor=\"middle\">makin tinggi tingkat: lebih lambat, lebih mahal, cacat lebih sulit ditunjuk</text></svg>",
+     "caption": "Dua bentuk porsi pengujian"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Piramida (Cohn): banyak unit test, lebih sedikit integrasi, sedikit lewat UI. Makin tinggi tingkat, makin lambat, mahal, dan sulit menunjuk cacat.",
+      "Piala atau sarang lebah: porsi terbesar di integrasi, karena banyak kode hanya menyambungkan komponen.",
+      "Fowler: perbedaannya sebagian besar soal definisi unit test."
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Bagian kode",
+      "Contoh",
+      "Porsi terbesar"
+     ],
+     "baris": [
+      [
+       "Logika domain",
+       "hitung_denda, periksa_kuota",
+       "Unit: partisi dan batas"
+      ],
+      [
+       "Penyambung komponen",
+       "pinjamkan, repositori",
+       "Integrasi sempit per antarmuka"
+      ],
+      [
+       "Alur pengguna",
+       "Skenario UC-02, UC-03",
+       "Sistem: tiap skenario"
+      ]
+     ],
+     "caption": "Porsi untuk proyek. Data DORA: umpan balik pengujian otomatis kurang dari 10 menit, dan test dipelihara pengembang sendiri"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Langkah",
+      "Digabung",
+      "Masih diganti, alasannya",
+      "Test case"
+     ],
+     "baris": [
+      [
+       "1",
+       "Repositori + basis data uji",
+       "Tidak ada",
+       "I-6"
+      ],
+      [
+       "2",
+       "Layanan + domain + repositori",
+       "Repositori anggota: fake; sudah diuji di irisan lalu",
+       "I-3, I-4, I-5"
+      ],
+      [
+       "3",
+       "Layar + semua di bawahnya",
+       "Tidak ada",
+       "I-1, I-2, UJI-02"
+      ]
+     ],
+     "caption": "Rencana pengujian integrasi: satu tabel per irisan, sekaligus argumen kecukupan"
+    },
+    {
+     "t": "h",
+     "x": "Kesalahan yang berulang"
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "items": [
+      "Semua tetangga diganti stub, tetapi disebut test integrasi.",
+      "Hanya jalur normal antarmuka yang diuji.",
+      "Tampilan diperiksa; data tersimpan tidak.",
+      "Semua komponen digabung sekaligus menjelang tenggat.",
+      "Stub lapisan bawah dibiarkan hidup lama.",
+      "Satu basis data uji dipakai bersama beberapa test.",
+      "Test case sistem disalin dari layar yang sudah jadi.",
+      "KNF diuji di laptop pengembang."
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Tiga pertanyaan penutup",
+     "soal": "(1) Semua test integrasi mengganti RepositoriPeminjaman dengan stub. Antarmuka apa yang belum diuji dan oleh test apa seharusnya? (2) Tim menggabungkan lima komponen sekaligus, lalu satu test gagal. Mengapa sulit dan urutan apa yang dipilih lain kali? (3) Pengujian sistem apa yang memverifikasi KNF-04?",
+     "langkah": [
+      {
+       "judul": "(1)",
+       "x": "Antarmuka layanan ke repositori, termasuk penyimpanan dan pembacaan data; seharusnya test integrasi sempit seperti I-6 terhadap basis data uji."
+      },
+      {
+       "judul": "(2)",
+       "x": "Penyebab dapat berada di antarmuka mana pun dan mencarinya dapat lebih lama daripada menulis test. Pilih inkremental, per irisan, bottom-up."
+      },
+      {
+       "judul": "(3)",
+       "x": "Tidak ada yang menjalankannya: KNF-04 diperiksa (dengan menelaah apakah tarif ada di kebijakan), tidak dijalankan."
+      }
+     ],
+     "jawaban": "(1) antarmuka layanan dan repositori, diuji oleh I-6; (2) sulit menunjuk antarmuka, pilih per irisan bottom-up; (3) diperiksa, tidak dijalankan."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Cacat antarmuka tidak terlihat oleh unit test dengan test double: salah pakai, salah paham, dan cacat waktu.",
+  "Test integrasi diturunkan dari panah lintas komponen: satu test per panah, per cabang fragmen, dan per eksepsi bernama; tabelnya menjadi argumen kecukupan.",
+  "Big bang menyulitkan mencari cacat; urutan inkremental: top-down (stub), bottom-up (driver), sandwich; disarankan per irisan, bottom-up di dalam irisan.",
+  "Integrasi sempit (satu tetangga asli, cepat) dan lebar (semua komponen termasuk basis data, lambat).",
+  "Test sistem diturunkan dari skenario: prakondisi jadi data uji, reaksi jadi expected result di layar, pasca-akibat jadi data tersimpan; KNF terukur diuji di tingkat sistem.",
+  "Porsi: logika domain di unit, penyambung di integrasi sempit, alur pengguna di sistem."
+ ],
+ "flashcard": [
+  {
+   "jenis": "konsep",
+   "depan": "Tiga golongan cacat antarmuka",
+   "belakang": "Salah pakai (misuse), salah paham (misunderstanding), cacat waktu (timing)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Mengapa unit test dengan stub tidak melihat cacat antarmuka",
+   "belakang": "Test double ditulis dari pemahaman penulis test; pemahaman keliru membuat test double keliru dengan cara yang sama."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kegagalan yang disengaja",
+   "belakang": "Test yang membuat komponen yang dipanggil gagal: eksepsi, nilai kosong, penolakan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Prosedur test integrasi dari DPPL",
+   "belakang": "Diagram sekuens, tandai panah lintas komponen, catat kirim/anggap/janji, tulis test, satu test per cabang."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Cakupan antarmuka",
+   "belakang": "Tiap panah lintas komponen dijalankan sedikitnya satu test dengan penerima asli, termasuk cabang dan eksepsi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Big bang",
+   "belakang": "Semua komponen digabung sekaligus; cacat sulit dilacak; tidak disarankan untuk sistem menengah sampai besar."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Top-down dan bottom-up",
+   "belakang": "Top-down butuh stub, tidak butuh driver. Bottom-up butuh driver, tidak butuh stub. Sandwich menggabungkan keduanya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Integrasi per irisan",
+   "belakang": "Satu atau beberapa skenario utuh dari layar sampai penyimpanan; bottom-up di dalam irisan."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Integrasi sempit dan lebar",
+   "belakang": "Sempit: unit dan satu tetangga asli, cepat. Lebar: semua komponen termasuk basis data, lambat."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Skenario ke test sistem",
+   "belakang": "Prakondisi: data uji. Aksi: langkah. Reaksi: expected di layar. Pasca-akibat: expected pada data."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Pengujian regresi",
+   "belakang": "Mengeksekusi ulang test yang sudah ada untuk memastikan perubahan baru tidak merusak yang lama."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Piramida dan piala",
+   "belakang": "Piramida: banyak unit. Piala atau sarang lebah: porsi terbesar di integrasi."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b07-1",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Strategi integrasi yang hanya membutuhkan stub dan tidak membutuhkan driver adalah",
+   "pilihan": [
+    "bottom-up",
+    "top-down",
+    "big bang",
+    "sandwich"
+   ],
+   "jawaban": "top-down",
+   "pembahasan": "Top-down dimulai dari lapisan atas sehingga lapisan bawah yang belum digabung diganti stub. Bottom-up butuh driver."
+  },
+  {
+   "id": "b07-2",
+   "level": 2,
+   "tipe": "benar-salah",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Tentukan benar atau salah:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A. Test integrasi yang mengganti semua tetangga dengan stub tetap menangkap cacat antarmuka.",
+      "B. Cacat waktu mencakup data yang dibaca sebelum diperbarui.",
+      "C. Test sistem untuk KNF terukur dijalankan di lingkungan yang menyerupai lingkungan pakai.",
+      "D. Test integrasi cukup menguji jalur normal antarmuka."
+     ]
+    }
+   ],
+   "jawaban": "A salah, B benar, C benar, D salah",
+   "pembahasan": "A: stub menutupi cacat. D: kegagalan yang disengaja dan cabang fragmen juga perlu diuji."
+  },
+  {
+   "id": "b07-3",
+   "level": 2,
+   "tipe": "isian",
+   "soal": "Repositori menyimpan jatuh_tempo sebagai tanggal tetapi cari mengembalikannya sebagai teks. Sebutkan golongan cacat antarmuka ini.",
+   "cek": [
+    {
+     "label": "Golongan",
+     "teks": [
+      "salah paham",
+      "misunderstanding"
+     ]
+    }
+   ],
+   "jawaban": "salah paham",
+   "pembahasan": "Pemanggil menganggap cari mengembalikan tanggal, padahal mengembalikan teks: anggapan keliru tentang perilaku yang dipanggil."
+  },
+  {
+   "id": "b07-4",
+   "level": 3,
+   "tipe": "hitungan",
+   "soal": "Pada mesin tiket dengan koin 1000 dan 500, penumpang menekan stasiun 4 (Rp3.000), lalu memasukkan empat koin 1000. Berapa rupiah kembalian yang diharapkan?",
+   "cek": [
+    {
+     "label": "Kembalian",
+     "nilai": 1000,
+     "satuan": "rupiah"
+    }
+   ],
+   "jawaban": "1000",
+   "pembahasan": "Koin yang masuk 4 × 1.000 = 4.000; harga 3.000; kembalian 4.000 − 3.000 = 1.000."
+  }
+ ]
+}
