@@ -1,7 +1,85 @@
-{"schema":1,"kode":"IF2150","nama":"Rekayasa Perangkat Lunak","jenis":"wajib-prodi","sks":4,
- "ringkas":"Rekayasa Perangkat Lunak mengajarkan cara membangun perangkat lunak sebagai pekerjaan terencana: dari kebutuhan yang ditulis rapi, dimodelkan dengan diagram, dirancang, dibangun, sampai diuji dan dikelola versinya. Halaman ini baru memuat bagian pemodelan kebutuhan (use case, skenario, keterlacakan); bab lain menyusul.",
- "ujian":[{"id":"uas","nama":"UAS","tanggal":"2026-12-15","jam":"09.15–12.15"}],
- "bab":["bab-01","bab-02","bab-03","bab-04","bab-05","bab-06","bab-07","bab-08","bab-09","bab-10","bab-11","bab-12","bab-13","bab-14"],"paket":[],
- "gambaranBesar":[
-  {"t":"p","x":"Mata kuliah ini mengikuti satu rantai: kebutuhan, model, rancangan, kode, pengujian. Tiap tahap menghasilkan artefak yang bisa ditelusuri ke tahap sebelumnya, sehingga perubahan di satu ujung dapat dilacak dampaknya di ujung lain."},
-  {"t":"box","jenis":"intuisi","x":"Bab 1 dan 2 menjawab pertanyaan paling awal: siapa memakai sistem, untuk tujuan apa, lewat jalur apa, dan bagaimana tiap jalur diuji."}]}
+{
+ "schema": 1,
+ "kode": "IF2150",
+ "nama": "Rekayasa Perangkat Lunak",
+ "jenis": "wajib-prodi",
+ "sks": 4,
+ "ringkas": "Rekayasa Perangkat Lunak mengajarkan cara membangun perangkat lunak sebagai pekerjaan terencana oleh sebuah tim: kebutuhan ditulis rapi dan dimodelkan (use case, kelas, sekuens, mesin keadaan, data), dirancang dan dievaluasi, dibangun menjadi kode, diuji, lalu dikelola versinya dan dirilis. Satu ide menopang semuanya: tiap artefak harus dapat ditelusuri ke artefak sebelumnya, sehingga kesalahan dan perubahan dapat dilacak.",
+ "ujian": [
+  {
+   "id": "uas",
+   "nama": "UAS",
+   "tanggal": "2026-12-15",
+   "jam": "09.15–12.15"
+  }
+ ],
+ "bab": [
+  "bab-01",
+  "bab-02",
+  "bab-03",
+  "bab-04",
+  "bab-05",
+  "bab-06",
+  "bab-07",
+  "bab-08",
+  "bab-09",
+  "bab-10",
+  "bab-11",
+  "bab-12",
+  "bab-13",
+  "bab-14"
+ ],
+ "paket": [
+  "paket-uas-1"
+ ],
+ "gambaranBesar": [
+  {
+   "t": "p",
+   "x": "Mata kuliah ini mengikuti satu rantai: kebutuhan, model, rancangan, kode, pengujian, rilis. Bab 1 sampai 5 membangun rantai itu dari sisi pemodelan (use case, skenario, kelas, sekuens, test case). Bab 6 sampai 10 menjawab pertanyaan sesudahnya: bagaimana kode diuji, bagaimana tim mengelola versi dan rilis, dan bagaimana banyak produk mirip dibuat dari satu platform. Bab 11 sampai 14 melengkapi rancangan (mesin keadaan, data), menilainya, dan menurunkannya menjadi kode."
+  },
+  {
+   "t": "box",
+   "jenis": "intuisi",
+   "judul": "Satu ide untuk semua bab",
+   "x": "Tiap artefak punya asal dan tujuan: use case berasal dari kebutuhan, sekuens dari use case, kelas dari sekuens, test case dari skenario, kode dari rancangan. Bila sebuah artefak tidak punya asal, itu keputusan yang belum tercatat; bila tidak punya wujud, itu pekerjaan yang belum dikerjakan."
+  },
+  {
+   "t": "tabel",
+   "kepala": [
+    "Kelompok",
+    "Bab",
+    "Pertanyaan yang dijawab"
+   ],
+   "baris": [
+    [
+     "Pemodelan",
+     "1 sampai 5",
+     "Siapa memakai sistem, jalur apa, objek apa, urutan pesannya, dan bagaimana diuji"
+    ],
+    [
+     "Pengujian dan pengelolaan",
+     "6 sampai 9",
+     "Bagaimana kode diuji, otomatis, diversi, dan dirilis"
+    ],
+    [
+     "Lini produk",
+     "10",
+     "Bagaimana banyak produk dibuat dari satu platform"
+    ],
+    [
+     "Rancangan lanjutan dan kode",
+     "11 sampai 14",
+     "Perilaku, data, evaluasi, dan konstruksi"
+    ]
+   ],
+   "caption": "Peta bab. Arsitektur dan komponen belum ada bab tersendiri di halaman ini"
+  },
+  {
+   "t": "box",
+   "jenis": "sering-keluar",
+   "judul": "Pola UAS tahun lalu",
+   "x": "Bagian I: empat aktivitas SCM beserta penerapannya di kelompok, istilah Git (clone, pull, merge, commit, push), dan perbedaan pengujian pada domain dan application engineering. Bagian II: satu studi kasus yang meminta diagram use case, kelas, sekuens, dan perancangan test case. Daftar ini dari satu UAS, bukan hitungan statistik, sehingga bobot bab belum diisi."
+  }
+ ],
+ "rencana": true
+}

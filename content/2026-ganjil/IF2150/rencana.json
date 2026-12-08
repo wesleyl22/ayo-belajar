@@ -1,0 +1,146 @@
+{
+ "ujian": "uas",
+ "judul": "Rencana menuju UAS (8 hari)",
+ "dibuat": "2026-12-08",
+ "tanggalUjian": "2026-12-15",
+ "strategi": [
+  {
+   "t": "box",
+   "jenis": "penting",
+   "x": "UAS tahun lalu terdiri dari bagian teori terapan (empat aktivitas SCM beserta penerapannya, istilah Git, pengujian pada SPLE) dan satu studi kasus yang meminta use case, kelas, sekuens, dan test case. Karena itu bab 8, 9, dan 10 ([[bab-08]], [[bab-09]], [[bab-10]]) serta rantai use case, kelas, sekuens, dan test case ([[bab-01]], [[bab-03]], [[bab-04]], [[bab-05]]) dibaca lebih dulu."
+  },
+  {
+   "t": "list",
+   "items": [
+    "Cakupan UAS tahun ini belum diumumkan: rencana ini mengikuti pola UAS lalu, ditambah materi minggu 9 sampai 13 yang sudah ada slidenya.",
+    "Bab 6 dan 7 ([[bab-06]], [[bab-07]]) menjadi dasar test case; bab 11 sampai 14 dibaca setelah inti selesai karena paling besar kemungkinan berubah mengikuti pengumuman dosen.",
+    "Tiap hari ditutup dengan latihan cepat bab tersebut tanpa membuka pembahasan; studi kasus dikerjakan di kertas.",
+    "Sehari sebelum ujian: simulasi lengkap, lalu perbaiki hanya yang salah."
+   ]
+  }
+ ],
+ "hari": [
+  {
+   "tanggal": "2026-12-08",
+   "jenis": "belajar",
+   "durasi": "3 jam",
+   "fokus": [
+    "bab-01",
+    "bab-02",
+    "bab-03"
+   ],
+   "tugas": [
+    "Bab 1: baca semua, gambar ulang diagram use case perpustakaan tanpa melihat",
+    "Bab 2: baca sekilas skenario dan kriteria penerimaan",
+    "Bab 3: baca dan tulis tanggung jawab tiga kelas sendiri",
+    "Latihan cepat bab 1 dan 3"
+   ]
+  },
+  {
+   "tanggal": "2026-12-09",
+   "jenis": "belajar",
+   "durasi": "4 jam",
+   "fokus": [
+    "bab-04",
+    "bab-05"
+   ],
+   "tugas": [
+    "Bab 4: baca, lalu gambar sekuens untuk satu use case milik kelompokmu",
+    "Bab 5: pelajari partisi ekuivalen dan nilai batas, buat tabel test case sendiri",
+    "Latihan cepat bab 4 dan 5"
+   ]
+  },
+  {
+   "tanggal": "2026-12-10",
+   "jenis": "belajar",
+   "durasi": "3 jam",
+   "fokus": [
+    "bab-06",
+    "bab-07"
+   ],
+   "tugas": [
+    "Bab 6: baca pengujian unit dan hitung ulang contohnya",
+    "Bab 7: baca integrasi dan sistem; bedakan tiga strategi integrasi",
+    "Latihan cepat bab 6 dan 7"
+   ]
+  },
+  {
+   "tanggal": "2026-12-11",
+   "jenis": "belajar",
+   "durasi": "4 jam",
+   "fokus": [
+    "bab-08",
+    "bab-09"
+   ],
+   "tugas": [
+    "Bab 8: hafalkan empat aktivitas SCM dan padankan dengan praktik kelompokmu",
+    "Bab 9: tulis arti clone, pull, merge, commit, push dengan kata sendiri",
+    "Latihan cepat bab 8 dan 9",
+    "Flashcard bab 8 dan 9"
+   ]
+  },
+  {
+   "tanggal": "2026-12-12",
+   "jenis": "belajar",
+   "durasi": "4 jam",
+   "fokus": [
+    "bab-10",
+    "bab-11"
+   ],
+   "tugas": [
+    "Bab 10: bedakan domain dan application engineering; jawab pertanyaan pengujian dengan tabel",
+    "Bab 11: baca mesin keadaan, gambar tabel keadaan dan kejadian sendiri",
+    "Latihan cepat bab 10 dan 11"
+   ]
+  },
+  {
+   "tanggal": "2026-12-13",
+   "jenis": "belajar",
+   "durasi": "4 jam",
+   "fokus": [
+    "bab-12",
+    "bab-13",
+    "bab-14"
+   ],
+   "tugas": [
+    "Bab 12: baca model data dan hubungan antartabel",
+    "Bab 13: baca verifikasi dan validasi, tujuh unsur temuan",
+    "Bab 14: baca pemetaan DPPL ke kode dan standar koding",
+    "Latihan cepat bab 12 sampai 14"
+   ]
+  },
+  {
+   "tanggal": "2026-12-14",
+   "jenis": "simulasi",
+   "durasi": "4 jam",
+   "fokus": [
+    "bab-01",
+    "bab-03",
+    "bab-04",
+    "bab-05",
+    "bab-08",
+    "bab-09",
+    "bab-10"
+   ],
+   "tugas": [
+    "Kerjakan paket Simulasi UAS 1 dalam 3 jam, bagian II di kertas",
+    "Cocokkan dengan pembahasan, catat tiap kesalahan",
+    "Ulangi bab untuk soal yang salah"
+   ]
+  },
+  {
+   "tanggal": "2026-12-15",
+   "jenis": "review",
+   "durasi": "1 jam",
+   "fokus": [
+    "bab-08",
+    "bab-09",
+    "bab-10"
+   ],
+   "tugas": [
+    "Pagi sebelum UAS pukul 09.15: flashcard bab 8, 9, dan 10",
+    "Baca ulang ringkasan bab 1, 4, dan 5"
+   ]
+  }
+ ]
+}
