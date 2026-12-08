@@ -693,6 +693,11 @@
      "jenis": "catatan",
      "judul": "Tugas 10",
      "x": "Unit test dari tabel partisi dan batas termasuk jalur eksepsi; test integrasi dengan rencana per irisan; test case sistem per skenario yang dijalankan dengan hasil tercatat; pipeline CI yang menjalankan test pada tiap merge request dengan merge disyaratkan pipeline berhasil; argumen kecukupan; dan sedikitnya satu cacat yang ditelusuri sampai tag. Dikumpulkan minggu 16; rincian dan rubrik ada di dokumen tugas."
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "x": "Manajemen konfigurasi keluar di UAS 2005/06, 2006/07, dan 2025/26 (empat aktivitas SCM dan penerapannya pada proyek kelompok)."
     }
    ]
   },

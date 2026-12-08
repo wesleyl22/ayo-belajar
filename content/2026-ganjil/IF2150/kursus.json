@@ -30,7 +30,8 @@
   "bab-14"
  ],
  "paket": [
-  "paket-uas-1"
+  "paket-uas-1",
+  "paket-uas-2"
  ],
  "gambaranBesar": [
   {
@@ -78,8 +79,239 @@
    "t": "box",
    "jenis": "sering-keluar",
    "judul": "Pola UAS tahun lalu",
-   "x": "Bagian I: empat aktivitas SCM beserta penerapannya di kelompok, istilah Git (clone, pull, merge, commit, push), dan perbedaan pengujian pada domain dan application engineering. Bagian II: satu studi kasus yang meminta diagram use case, kelas, sekuens, dan perancangan test case. Daftar ini dari satu UAS, bukan hitungan statistik, sehingga bobot bab belum diisi."
+   "x": "Bagian I: empat aktivitas SCM beserta penerapannya di kelompok, istilah Git (clone, pull, merge, commit, push), dan perbedaan pengujian pada domain dan application engineering. Bagian II: satu studi kasus yang meminta diagram use case, kelas, sekuens, dan perancangan test case. Frekuensi per topik dihitung dari 12 UTS dan 11 UAS di bundel soal; soal sebelum 2013 memakai kurikulum lama, jadi UAS 2025/26 paling mewakili materi sekarang."
   }
  ],
- "rencana": true
+ "rencana": true,
+ "bobot": [
+  {
+   "topik": "Diagram kelas",
+   "bab": [
+    "bab-03"
+   ],
+   "frekuensi": 13,
+   "catatan": "Hampir selalu bagian studi kasus UAS, dengan atribut, operasi, dan multiplicity (UTS 3 dari 12, UAS 10 dari 11)"
+  },
+  {
+   "topik": "Diagram use case dan relasinya",
+   "bab": [
+    "bab-01"
+   ],
+   "frekuensi": 11,
+   "catatan": "Bagian pertama studi kasus; UTS 2025/26 menanyakan include dan extend serta aggregation dan inheritance (UTS 4 dari 12, UAS 7 dari 11)"
+  },
+  {
+   "topik": "DFD dan analisis terstruktur",
+   "bab": [],
+   "frekuensi": 10,
+   "catatan": "Belum ada bab di halaman ini; muncul di soal era kurikulum lama (UTS 8 dari 12, UAS 2 dari 11)"
+  },
+  {
+   "topik": "Diagram sekuens atau kolaborasi",
+   "bab": [
+    "bab-04"
+   ],
+   "frekuensi": 10,
+   "catatan": "Selalu mengikuti use case yang dipilih; kolaborasi dan sekuens sering ditanya perbedaannya (UTS 1 dari 12, UAS 9 dari 11)"
+  },
+  {
+   "topik": "Latar belakang dan definisi rekayasa perangkat lunak",
+   "bab": [],
+   "frekuensi": 8,
+   "catatan": "Belum ada bab di halaman ini; muncul di soal era kurikulum lama (UTS 6 dari 12, UAS 2 dari 11)"
+  },
+  {
+   "topik": "Statechart atau mesin keadaan",
+   "bab": [
+    "bab-11"
+   ],
+   "frekuensi": 8,
+   "catatan": "Pada UAS 2005 sampai 2013 untuk satu atau lebih objek; belum muncul di UAS 2025/26 (UTS 3 dari 12, UAS 5 dari 11)"
+  },
+  {
+   "topik": "Konsep perancangan (abstraksi, modularitas, kohesi)",
+   "bab": [
+    "bab-13"
+   ],
+   "frekuensi": 7,
+   "catatan": "Soal definisi singkat (UTS 5 dari 12, UAS 2 dari 11)"
+  },
+  {
+   "topik": "Konsep OO (kelas, objek, pewarisan, polimorfisme)",
+   "bab": [],
+   "frekuensi": 7,
+   "catatan": "Belum ada bab di halaman ini; muncul di soal era kurikulum lama (UTS 1 dari 12, UAS 6 dari 11)"
+  },
+  {
+   "topik": "ERD dan model data",
+   "bab": [
+    "bab-12"
+   ],
+   "frekuensi": 7,
+   "catatan": "Terutama UTS era analisis terstruktur (UTS 6 dari 12, UAS 1 dari 11)"
+  },
+  {
+   "topik": "Model proses dan SDLC",
+   "bab": [],
+   "frekuensi": 7,
+   "catatan": "Belum ada bab di halaman ini; muncul di soal era kurikulum lama (UTS 6 dari 12, UAS 1 dari 11)"
+  },
+  {
+   "topik": "Perancangan arsitektur",
+   "bab": [],
+   "frekuensi": 7,
+   "catatan": "Belum ada bab di halaman ini; muncul di soal era kurikulum lama (UTS 2 dari 12, UAS 5 dari 11)"
+  },
+  {
+   "topik": "Tugas requirement engineering",
+   "bab": [],
+   "frekuensi": 6,
+   "catatan": "Belum ada bab di halaman ini; muncul di soal era kurikulum lama (UTS 6 dari 12, UAS 0 dari 11)"
+  },
+  {
+   "topik": "Skenario normal dan alternatif",
+   "bab": [
+    "bab-02"
+   ],
+   "frekuensi": 6,
+   "catatan": "Diminta sebagai langkah antara use case dan sekuens (UTS 1 dari 12, UAS 5 dari 11)"
+  },
+  {
+   "topik": "Perancangan antarmuka pengguna",
+   "bab": [],
+   "frekuensi": 5,
+   "catatan": "Belum ada bab di halaman ini; muncul di soal era kurikulum lama (UTS 2 dari 12, UAS 3 dari 11)"
+  },
+  {
+   "topik": "Kebutuhan fungsional dan nonfungsional",
+   "bab": [
+    "bab-02"
+   ],
+   "frekuensi": 5,
+   "catatan": "Pada UTS, sering dengan contoh pada kasus (UTS 5 dari 12, UAS 0 dari 11)"
+  },
+  {
+   "topik": "Pengujian dan perancangan test case",
+   "bab": [
+    "bab-05",
+    "bab-06",
+    "bab-07"
+   ],
+   "frekuensi": 4,
+   "catatan": "Perancangan kasus uji baru muncul di UAS 2025/26; sebelumnya V&V, black box dan white box, driver dan stub (UTS 1 dari 12, UAS 3 dari 11)"
+  },
+  {
+   "topik": "Analisis terstruktur dibanding berorientasi objek",
+   "bab": [],
+   "frekuensi": 3,
+   "catatan": "Belum ada bab di halaman ini; muncul di soal era kurikulum lama (UTS 1 dari 12, UAS 2 dari 11)"
+  },
+  {
+   "topik": "System engineering",
+   "bab": [],
+   "frekuensi": 3,
+   "catatan": "Belum ada bab di halaman ini; muncul di soal era kurikulum lama (UTS 3 dari 12, UAS 0 dari 11)"
+  },
+  {
+   "topik": "Web engineering",
+   "bab": [],
+   "frekuensi": 3,
+   "catatan": "Belum ada bab di halaman ini; muncul di soal era kurikulum lama (UTS 0 dari 12, UAS 3 dari 11)"
+  },
+  {
+   "topik": "Manajemen proyek dan penjaminan mutu",
+   "bab": [],
+   "frekuensi": 3,
+   "catatan": "Belum ada bab di halaman ini; muncul di soal era kurikulum lama (UTS 0 dari 12, UAS 3 dari 11)"
+  },
+  {
+   "topik": "Manajemen konfigurasi (SCM)",
+   "bab": [
+    "bab-08"
+   ],
+   "frekuensi": 3,
+   "catatan": "UAS 2005/06, 2006/07, 2025/26 (UTS 0 dari 12, UAS 3 dari 11)"
+  },
+  {
+   "topik": "Activity diagram atau flowchart",
+   "bab": [],
+   "frekuensi": 3,
+   "catatan": "Belum ada bab di halaman ini; muncul di soal era kurikulum lama (UTS 0 dari 12, UAS 3 dari 11)"
+  },
+  {
+   "topik": "CMM dan CMMI",
+   "bab": [],
+   "frekuensi": 2,
+   "catatan": "Belum ada bab di halaman ini; muncul di soal era kurikulum lama (UTS 2 dari 12, UAS 0 dari 11)"
+  },
+  {
+   "topik": "Pengembangan berbasis komponen",
+   "bab": [],
+   "frekuensi": 2,
+   "catatan": "Belum ada bab di halaman ini; muncul di soal era kurikulum lama (UTS 0 dari 12, UAS 2 dari 11)"
+  },
+  {
+   "topik": "CASE dan standar",
+   "bab": [],
+   "frekuensi": 1,
+   "catatan": "Belum ada bab di halaman ini; muncul di soal era kurikulum lama (UTS 1 dari 12, UAS 0 dari 11)"
+  },
+  {
+   "topik": "Jenis perangkat lunak",
+   "bab": [],
+   "frekuensi": 1,
+   "catatan": "Belum ada bab di halaman ini; muncul di soal era kurikulum lama (UTS 1 dari 12, UAS 0 dari 11)"
+  },
+  {
+   "topik": "Refactoring",
+   "bab": [
+    "bab-14"
+   ],
+   "frekuensi": 1,
+   "catatan": "Satu soal benar-salah (UTS 0 dari 12, UAS 1 dari 11)"
+  },
+  {
+   "topik": "Git: clone, pull, merge, commit, push",
+   "bab": [
+    "bab-09"
+   ],
+   "frekuensi": 1,
+   "catatan": "Hanya UAS 2025/26 (UTS 0 dari 12, UAS 1 dari 11)"
+  },
+  {
+   "topik": "Lini produk perangkat lunak (SPLE)",
+   "bab": [
+    "bab-10"
+   ],
+   "frekuensi": 1,
+   "catatan": "Hanya UAS 2025/26, soal pengujian domain dan application engineering (UTS 0 dari 12, UAS 1 dari 11)"
+  }
+ ],
+ "bobotSumber": "Bundel soal HMIF: 12 UTS dan 11 UAS (2003–2013 dan 2025/26). Frekuensi adalah jumlah ujian yang memuat topik itu, hasil klasifikasi manual dari ingatan penyusun bundel; UTS 2016/17 dan UAS 2024/25 tidak memuat isi di bundel",
+ "polaSoal": [
+  {
+   "ujian": "uas",
+   "format": "Dua bagian: teori singkat lalu satu studi kasus yang wajib dikerjakan",
+   "ringkas": "Studi kasus ada di semua UAS dan memegang bobot terbesar: use case, lalu skenario, sekuens atau kolaborasi, dan diagram kelas, kadang dilanjutkan statechart atau activity diagram.",
+   "tipe": [
+    {
+     "nama": "Studi kasus bertahap",
+     "porsi": "11 dari 11 UAS",
+     "contoh": "Dari deskripsi sebuah sistem, gambar use case, lalu sekuens dan kelas untuk satu use case"
+    },
+    {
+     "nama": "Teori terapan",
+     "porsi": "Satu bagian di hampir tiap UAS",
+     "contoh": "Perbedaan dua diagram atau istilah; UAS 2025/26 menanyakan SCM, istilah Git, dan pengujian SPLE"
+    }
+   ],
+   "ciri": [
+    "Bagian studi kasus memakai hasil bagian sebelumnya: sekuens dan kelas mengikuti use case yang sama",
+    "Soal memakai domain sehari-hari (toko, klinik, komunitas olahraga)",
+    "Topik teori mengikuti materi semester itu, jadi UAS 2025/26 paling mewakili materi sekarang",
+    "Soal 2003 sampai 2013 banyak memuat DFD dan ERD yang tidak dibahas lagi",
+    "UTS memakai pola serupa: kebutuhan fungsional dan nonfungsional, include dan extend, lalu use case dan kelas pada UTS 2025/26"
+   ]
+  }
+ ]
 }

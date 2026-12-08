@@ -1,0 +1,335 @@
+{
+ "id": "paket-uas-2",
+ "judul": "Drill pola UAS dan UTS lama",
+ "ujian": "uas",
+ "durasi": "60 menit",
+ "sumberPola": "Bundel soal HMIF: UTS dan UAS 2005–2026; satu soal per pola yang sering keluar (include dan extend, kelas, BCE, statechart, kasus uji, V&V, Git, SCM)",
+ "pengantar": [
+  {
+   "t": "p",
+   "x": "Latihan singkat per pola yang berulang di soal lama, di luar studi kasus lengkap pada Simulasi UAS 1. Kerjakan tanpa membuka pembahasan; soal uraian bisa dicek dengan kunci."
+  }
+ ],
+ "soal": [
+  {
+   "id": "uas2-1",
+   "bab": "bab-01",
+   "level": 1,
+   "tipe": "pg",
+   "poin": 5,
+   "polaDari": "UTS 2025/26 Bagian I",
+   "soal": "Pada sebuah kantin online, use case Bayar pesanan selalu diikuti Cetak struk, sedangkan Terapkan kupon hanya kadang dijalankan di tengah Bayar pesanan. Hubungan yang tepat adalah",
+   "pilihan": [
+    "Bayar pesanan include Cetak struk; Terapkan kupon extend Bayar pesanan",
+    "Bayar pesanan extend Cetak struk; Terapkan kupon include Bayar pesanan",
+    "Keduanya include terhadap Bayar pesanan",
+    "Keduanya extend terhadap Bayar pesanan"
+   ],
+   "jawaban": "Bayar pesanan include Cetak struk; Terapkan kupon extend Bayar pesanan",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Include dipakai untuk langkah yang selalu dijalankan oleh use case dasar, sehingga use case dasar menunjuk ke yang disertakan. Extend dipakai untuk perilaku opsional yang menambah use case dasar pada kondisi tertentu, sehingga panahnya menunjuk dari ekstensi ke use case dasar."
+    }
+   ]
+  },
+  {
+   "id": "uas2-2",
+   "bab": "bab-03",
+   "level": 2,
+   "tipe": "benar-salah",
+   "poin": 8,
+   "polaDari": "UTS 2025/26 Bagian I",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Tentukan benar atau salah:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A. Pewarisan menyatakan hubungan adalah-sebuah antara kelas turunan dan kelas induk.",
+      "B. Pada agregasi, bagian tidak dapat ada tanpa keseluruhannya.",
+      "C. Kelas Mobil sebaiknya mewarisi kelas Roda karena mobil memiliki roda.",
+      "D. Pada komposisi, bila objek keseluruhan dihapus maka bagiannya ikut hilang."
+     ]
+    }
+   ],
+   "jawaban": "A benar, B salah, C salah, D benar",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "B: itu ciri komposisi; pada agregasi bagian boleh berdiri sendiri. C: mobil memiliki roda (bagian-dari), bukan adalah-sebuah roda, jadi memakai agregasi atau komposisi, bukan pewarisan."
+    }
+   ]
+  },
+  {
+   "id": "uas2-3",
+   "bab": "bab-02",
+   "level": 1,
+   "tipe": "pg",
+   "poin": 5,
+   "polaDari": "UTS 2025/26 Bagian II",
+   "soal": "Manakah yang merupakan kebutuhan nonfungsional pada sistem pemesanan kantin?",
+   "pilihan": [
+    "Pembeli dapat membatalkan pesanan sebelum disiapkan",
+    "Penjual dapat mengubah harga menu",
+    "Halaman daftar menu tampil dalam 2 detik untuk 95 persen permintaan pada 200 pengguna bersamaan",
+    "Sistem mengirim pemberitahuan saat pesanan siap"
+   ],
+   "jawaban": "Halaman daftar menu tampil dalam 2 detik untuk 95 persen permintaan pada 200 pengguna bersamaan",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Kebutuhan nonfungsional menyatakan mutu yang terukur (waktu, beban, persentil), bukan fungsi yang dilakukan pengguna. Ketiga pilihan lain adalah fungsi."
+    }
+   ]
+  },
+  {
+   "id": "uas2-4",
+   "bab": "bab-03",
+   "level": 2,
+   "tipe": "benar-salah",
+   "poin": 8,
+   "polaDari": "UAS 2011/12 Bagian B",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Pada sistem pemesanan kantin, tentukan benar atau salah:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A. FormPesan adalah kelas batas (boundary).",
+      "B. Pesanan adalah kelas entitas.",
+      "C. PesananController adalah kelas pengendali (controller).",
+      "D. Pembeli adalah kelas batas karena berinteraksi dengan sistem."
+     ]
+    }
+   ],
+   "jawaban": "A benar, B benar, C benar, D salah",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Kelas batas adalah antarmuka dengan pengguna, kelas entitas menyimpan data domain, dan kelas pengendali menangani satu unit pekerjaan. Pembeli adalah aktor atau data domain, bukan kelas batas."
+    }
+   ]
+  },
+  {
+   "id": "uas2-5",
+   "bab": "bab-11",
+   "level": 2,
+   "tipe": "hitungan",
+   "poin": 8,
+   "polaDari": "UAS 2005/06 dan 2010/11 (statechart)",
+   "soal": "Objek Pesanan kantin memiliki 4 keadaan (Dibuat, Dibayar, Disiapkan, Selesai) dan 3 kejadian (bayar, siap, ambil). Berapa sel pada tabel keadaan × kejadian? Bila 5 sel mustahil, berapa sel yang masih harus diputuskan?",
+   "cek": [
+    {
+     "label": "Jumlah sel",
+     "nilai": 12
+    },
+    {
+     "label": "Sel yang harus diputuskan",
+     "nilai": 7
+    }
+   ],
+   "jawaban": "12 sel; 7 sel yang diputuskan",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Jumlah sel sama dengan keadaan kali kejadian: 4 x 3 = 12. Sel mustahil tidak perlu keputusan perilaku, sehingga 12 - 5 = 7 sel perlu diputuskan: transisi, diabaikan, atau belum diputuskan."
+    }
+   ]
+  },
+  {
+   "id": "uas2-6",
+   "bab": "bab-11",
+   "level": 3,
+   "tipe": "uraian",
+   "poin": 15,
+   "polaDari": "UAS 2005/06 dan 2010/11 (statechart)",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Sebuah kantin online memiliki objek Pesanan. Pesanan dibuat berstatus Dibuat; bila pembeli membayar pesanan menjadi Dibayar; penjual menandainya siap, pesanan menjadi Disiapkan; pembeli mengambil, pesanan Selesai. Pesanan yang belum Dibayar dapat dibatalkan, dan pesanan yang belum dibayar selama 15 menit dibatalkan otomatis; keduanya menuju Dibatalkan. Buat statechart (keadaan, kejadian, syarat jaga bila ada) untuk Pesanan."
+    }
+   ],
+   "jawaban": "Keadaan: Dibuat, Dibayar, Disiapkan, Selesai, Dibatalkan. Transisi: Dibuat bayar ke Dibayar; Dibayar siap ke Disiapkan; Disiapkan ambil ke Selesai; Dibuat batal atau waktu habis 15 menit ke Dibatalkan.",
+   "pembahasan": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Dari",
+      "Kejadian",
+      "Ke"
+     ],
+     "baris": [
+      [
+       "Dibuat",
+       "bayar",
+       "Dibayar"
+      ],
+      [
+       "Dibayar",
+       "siap",
+       "Disiapkan"
+      ],
+      [
+       "Disiapkan",
+       "ambil",
+       "Selesai"
+      ],
+      [
+       "Dibuat",
+       "batal",
+       "Dibatalkan"
+      ],
+      [
+       "Dibuat",
+       "setelah 15 menit",
+       "Dibatalkan"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Hanya keadaan Dibuat yang dapat dibatalkan. Kejadian waktu (setelah 15 menit) dihitung sejak masuk ke Dibuat. Keadaan Selesai dan Dibatalkan adalah keadaan akhir."
+    }
+   ]
+  },
+  {
+   "id": "uas2-7",
+   "bab": "bab-05",
+   "level": 2,
+   "tipe": "hitungan",
+   "poin": 8,
+   "polaDari": "UAS 2025/26 Bagian II (kasus uji)",
+   "soal": "Reservasi meja menerima jumlah tamu 1 sampai 6 dan durasi 1 sampai 4 jam, keduanya bilangan bulat. Untuk setiap input, uji empat nilai batas (dua di dalam batas dan dua tepat di luar), dengan input lain diisi nilai valid biasa. Ditambah satu test case dasar dengan semua input valid biasa. Berapa total test case?",
+   "cek": [
+    {
+     "label": "Total test case",
+     "nilai": 9
+    }
+   ],
+   "jawaban": "9",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Tiap input punya empat nilai batas: jumlah tamu 0, 1, 6, 7 dan durasi 0, 1, 4, 5. Dua input memberi 2 x 4 = 8 test case, ditambah satu test case dasar, total 9. Nilai di luar batas diharapkan ditolak dengan pesan yang jelas."
+    }
+   ]
+  },
+  {
+   "id": "uas2-8",
+   "bab": "bab-13",
+   "level": 1,
+   "tipe": "pg",
+   "poin": 5,
+   "polaDari": "UAS 2007/08 (verifikasi dan validasi)",
+   "soal": "Membandingkan tiap pesan pada diagram sekuens dengan operasi pada diagram kelas termasuk kegiatan",
+   "pilihan": [
+    "verifikasi",
+    "validasi",
+    "regresi",
+    "debugging"
+   ],
+   "jawaban": "verifikasi",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Acuannya dokumen tertulis (diagram kelas), jadi verifikasi. Validasi membandingkan dengan kebutuhan nyata pemangku kepentingan."
+    }
+   ]
+  },
+  {
+   "id": "uas2-9",
+   "bab": "bab-09",
+   "level": 1,
+   "tipe": "pg",
+   "poin": 5,
+   "polaDari": "UAS 2025/26 Bagian I",
+   "soal": "Dua anggota mengubah baris yang sama pada dua branch berbeda. Saat branch digabung, Git berhenti dan meminta keputusan manusia. Situasi ini disebut",
+   "pilihan": [
+    "merge conflict",
+    "clone",
+    "push",
+    "rollback"
+   ],
+   "jawaban": "merge conflict",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Git dapat menggabung perubahan di bagian berbeda secara otomatis, tetapi tidak dapat memilih sendiri antara dua versi baris yang sama. Seseorang harus memilih atau menggabungkannya secara manual lalu commit."
+    }
+   ]
+  },
+  {
+   "id": "uas2-10",
+   "bab": "bab-08",
+   "level": 2,
+   "tipe": "pg",
+   "poin": 5,
+   "polaDari": "UAS 2025/26 Bagian I",
+   "soal": "Tim memasang pipeline yang membangun sistem dan menjalankan test pada setiap merge request. Ini penerapan aktivitas SCM",
+   "pilihan": [
+    "pembangunan sistem",
+    "manajemen rilis",
+    "manajemen versi",
+    "manajemen perubahan"
+   ],
+   "jawaban": "pembangunan sistem",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Menyusun sistem yang dapat dijalankan dari versi tertentu adalah pembangunan sistem. Manajemen versi adalah penyimpanan dan pelacakan versi, manajemen perubahan adalah persetujuan perubahan, dan manajemen rilis adalah penyerahan versi."
+    }
+   ]
+  },
+  {
+   "id": "uas2-11",
+   "bab": "bab-01",
+   "level": 3,
+   "tipe": "uraian",
+   "poin": 20,
+   "polaDari": "UAS 2012/13 dan UTS 2025/26",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Sebuah kantin kampus membuat sistem pemesanan: pembeli melihat menu, memesan, membayar (struk selalu dicetak, kupon opsional), dan membatalkan pesanan; penjual mengelola menu dan menandai pesanan siap. Buat daftar aktor, use case, dan relasi include atau extend untuk diagram use case."
+    }
+   ],
+   "jawaban": "Aktor: Pembeli, Penjual. Use case: Lihat menu, Pesan, Bayar pesanan, Batalkan pesanan, Kelola menu, Tandai pesanan siap. Bayar pesanan include Cetak struk; Terapkan kupon extend Bayar pesanan.",
+   "pembahasan": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Unsur",
+      "Isi"
+     ],
+     "baris": [
+      [
+       "Aktor",
+       "Pembeli; Penjual"
+      ],
+      [
+       "Pembeli",
+       "Lihat menu; Pesan; Bayar pesanan; Batalkan pesanan"
+      ],
+      [
+       "Penjual",
+       "Kelola menu; Tandai pesanan siap"
+      ],
+      [
+       "Relasi",
+       "Bayar pesanan include Cetak struk; Terapkan kupon extend Bayar pesanan"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Cetak struk dan Terapkan kupon tidak perlu aktor tersendiri: keduanya langkah di dalam atau ekstensi dari Bayar pesanan."
+    }
+   ]
+  }
+ ]
+}
