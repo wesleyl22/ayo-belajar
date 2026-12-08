@@ -1,0 +1,830 @@
+{
+ "id": "bab-06",
+ "nomor": 6,
+ "judul": "Pengujian unit",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-05"
+ ],
+ "sumber": "Slide 12x02 Teknik Pengujian Unit, hlm. 1–52; tambahan dari deck 2025 12b (driver, stub, scaffolding)",
+ "satuKalimat": "Pengujian unit mengubah tabel test case menjadi test otomatis yang cepat, terisolasi, dan dapat diulang, memakai test double untuk batas sistem dan property untuk aturan yang berlaku bagi semua masukan.",
+ "jembatan": "[[bab-05]] menghasilkan tabel test case dan argumen kecukupan di atas kertas. Bab ini menjalankannya sebagai kode: fungsi uji berparameter, test double untuk ketergantungan, property, dan mutant. Berikutnya, [[bab-07]] menguji komponen yang bekerja bersama.",
+ "bagian": [
+  {
+   "judul": "Dari tabel di kertas ke test yang berjalan",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Tabel test case di [[bab-05]] belum memeriksa apa pun. Test harus bisa dijalankan ulang setiap kode berubah, oleh siapa pun, dalam hitungan detik. Itulah pekerjaan unit test otomatis."
+    },
+    {
+     "t": "list",
+     "judul": "Empat komponen kerangka pengujian",
+     "items": [
+      "**Fungsi uji**: pytest mencari fungsi test_* di berkas test_*.py.",
+      "**Assertion**: membandingkan hasil dengan expected result.",
+      "**Test runner**: menemukan, menjalankan, dan mencatat tanpa fungsi uji perlu didaftarkan.",
+      "**Laporan**: fungsi uji yang gagal beserta nilai yang dibandingkan. Direktori tests/ berada di repositori yang sama dengan kode."
+     ]
+    },
+    {
+     "t": "istilah",
+     "judul": "Istilah pengujian unit",
+     "items": [
+      {
+       "term": "Assertion",
+       "en": "assertion",
+       "arti": "Pernyataan dalam test yang membandingkan hasil dengan expected result dan menentukan lulus atau gagal."
+      },
+      {
+       "term": "Test double",
+       "en": "test double",
+       "arti": "Pengganti komponen asli selama pengujian: dummy, stub, spy, mock, atau fake."
+      },
+      {
+       "term": "Seam",
+       "en": "seam",
+       "arti": "Tempat sebuah ketergantungan dapat diganti tanpa mengubah kode unit yang diuji."
+      },
+      {
+       "term": "Property",
+       "en": "property",
+       "arti": "Pernyataan dari spesifikasi yang benar untuk semua masukan; diperiksa pada masukan bangkitan."
+      }
+     ]
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "JATUH_TEMPO = date(2026, 11, 2)\nUMUM = KebijakanDenda(tarif_harian=1000, ambang_tambahan=30, tambahan=5000)\n\ndef test_telat_tiga_hari_kena_denda_harian():\n    # Arrange\n    akhir = JATUH_TEMPO + timedelta(days=3)\n    # Act\n    denda = hitung_denda(JATUH_TEMPO, akhir, 50000, UMUM)\n    # Assert\n    assert denda == 3000",
+     "caption": "Arrange, Act, Assert: siapkan keadaan, jalankan unit, bandingkan"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "judul": "Membaca laporan kegagalan",
+     "x": "Bila laporan berbunyi assert 3000 == 4000, hasil kode 3000 sedangkan harapan 4000. Dalam contoh ini cacatnya di test case, karena tiga hari kali Rp1.000 adalah 3.000. Karena itu periksa expected result dulu, baru kodenya."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Sifat",
+      "Artinya",
+      "Yang merusaknya"
+     ],
+     "baris": [
+      [
+       "Cepat",
+       "Seluruh test suite unit selesai dalam detik",
+       "Basis data, jaringan"
+      ],
+      [
+       "Terisolasi",
+       "Tidak bergantung pada test lain atau urutan",
+       "Data bersama yang diubah"
+      ],
+      [
+       "Dapat diulang",
+       "Hasil sama tiap kali, di mesin siapa pun",
+       "Jam sistem, acak, layanan luar"
+      ],
+      [
+       "Memeriksa sendiri",
+       "Lulus atau gagal ditentukan assertion",
+       "print yang dibaca orang"
+      ]
+     ],
+     "caption": "Sifat unit test yang baik"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Test driver, stub, dan scaffolding pada kuliah sebelumnya",
+     "x": "Kuliah sebelumnya menyebut test driver sebagai program yang memanggil unit yang diuji, memberi masukan, dan memeriksa hasil. Stub meniru unit lain yang dipanggil tetapi belum selesai (program dummy), misalnya fungsi pembaca gaji yang langsung mengembalikan angka tetap. Driver dan stub bersama-sama disebut scaffolding. Pada kuliah ini, driver adalah fungsi uji dan stub adalah salah satu dari lima jenis test double."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Driver",
+      "poin": [
+       "Memanggil unit yang diuji",
+       "Memberi masukan dan memeriksa hasil",
+       "Sekarang: fungsi uji"
+      ]
+     },
+     "kanan": {
+      "judul": "Stub",
+      "poin": [
+       "Dipanggil oleh unit yang diuji",
+       "Mengembalikan jawaban tetap",
+       "Sekarang: salah satu jenis test double"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "judul": "Fungsi uji berparameter, jalur eksepsi, dan fixture",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Satu tabel test case menjadi satu fungsi uji berparameter, dengan satu baris per test case."
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "@pytest.mark.parametrize(\"telat, harga, kebijakan, diharapkan\", [\n    pytest.param(-5, 100000, UMUM, 0, id=\"U1-lebih-awal\"),\n    pytest.param(0, 100000, UMUM, 0, id=\"U2-tepat-jatuh-tempo\"),\n    pytest.param(1, 100000, UMUM, 1000, id=\"U3-telat-1\"),\n    # KF-09b dibaca \"lebih dari 30 hari\"; menunggu pustakawan\n    pytest.param(30, 100000, UMUM, 30000, id=\"U5-telat-30\"),\n    pytest.param(31, 100000, UMUM, 36000, id=\"U6-telat-31\"),\n])\ndef test_hitung_denda(telat, harga, kebijakan, diharapkan):\n    akhir = JATUH_TEMPO + timedelta(days=telat)\n    hasil = hitung_denda(JATUH_TEMPO, akhir, harga, kebijakan)\n    assert hasil == diharapkan",
+     "caption": "Lima baris pertama tabel U1 sampai U12; baris lain berpola sama"
+    },
+    {
+     "t": "list",
+     "judul": "Supaya tetap tertelusur ke tabel",
+     "items": [
+      "Pakai ID dari tabel pada tiap baris, supaya [U5-telat-30] muncul di laporan.",
+      "Pakai besaran spesifikasi sebagai masukan: telat, bukan dua tanggal.",
+      "Tulis asumsi di baris yang bergantung padanya, seperti komentar KF-09b pada U5.",
+      "Semua baris diperiksa dengan cara yang sama. Bila persiapan atau assertion berbeda, buat fungsi uji tersendiri.",
+      "Hindari for di dalam satu fungsi uji."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Jalur eksepsi"
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "def periksa_kuota(id_anggota, jumlah_aktif, kuota):\n    if jumlah_aktif >= kuota:\n        raise KuotaTerlampaui(id_anggota)\n\ndef test_masih_di_bawah_kuota():\n    periksa_kuota(\"A-017\", 2, kuota=3)\n\ndef test_kuota_penuh_melempar():\n    with pytest.raises(KuotaTerlampaui):\n        periksa_kuota(\"A-017\", 3, kuota=3)",
+     "caption": "Batas di antara 2 dan 3: test lulus hanya bila KuotaTerlampaui dilempar"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Sebut eksepsi yang bernama",
+     "x": "Gunakan eksepsi yang bernama seperti KuotaTerlampaui, bukan Exception. Dengan Exception, test lulus untuk kegagalan apa pun, termasuk salah ketik di kode."
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "@pytest.fixture\ndef peminjaman_p1():\n    return Peminjaman(\"P-1\", \"A-017\", jatuh_tempo=date(2026, 11, 2), harga_buku=80000)\n\ndef test_contoh(peminjaman_p1):\n    ...",
+     "caption": "Fixture: persiapan bersama"
+    },
+    {
+     "t": "p",
+     "x": "Fixture dipanggil ulang sebelum tiap fungsi uji yang memintanya. Untuk data yang dapat diubah, kembalikan salinan baru tiap test supaya test tetap terisolasi. Padanannya adalah @BeforeEach pada JUnit dan beforeEach pada Jest."
+    },
+    {
+     "t": "contoh",
+     "judul": "Tabel ke kode: kategori keterlambatan",
+     "soal": "Aturan laporan sirkulasi: tidak telat (≤ 0 hari), ringan (1 sampai 7), sedang (8 sampai 30), berat (lebih dari 30). Fungsi kategori_keterlambatan(telat) mengembalikan teks kategori. Tentukan partisi dan nilai batas, tulis @pytest.mark.parametrize dengan ID tiap baris, dan cek batas yang terlewat.",
+     "langkah": [
+      {
+       "judul": "Partisi dan batas",
+       "x": "Empat partisi, tiga batas: 0 dan 1, 7 dan 8, 30 dan 31."
+      },
+      {
+       "judul": "Parametrize",
+       "x": "Satu baris per nilai: (0, tidak telat), (1, ringan), (7, ringan), (8, sedang), (30, sedang), (31, berat), masing-masing dengan id seperti B-7-8."
+      },
+      {
+       "judul": "Cek tetangga",
+       "x": "Bandingkan tiap batas dengan kedua sisinya. Test buatan asisten pada kegiatan berikutnya melewatkan batas 0 dan 1 serta sisi 31."
+      }
+     ],
+     "jawaban": "Enam baris: 0, 1, 7, 8, 30, 31 dengan kategori tidak telat, ringan, ringan, sedang, sedang, berat."
+    }
+   ]
+  },
+  {
+   "judul": "Ketergantungan dan test double",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Unit sering memanggil komponen lain. Fungsi kembalikan di bawah memanggil dua repositori sebelum menghitung denda."
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "def kembalikan(id_peminjaman, hari_ini):\n    p = repositori_peminjaman.cari(id_peminjaman)\n    k = repositori_kebijakan.untuk_anggota(p.id_anggota)\n    p.denda = hitung_denda(p.jatuh_tempo, hari_ini, p.harga_buku, k)\n    p.tanggal_kembali = hari_ini\n    repositori_peminjaman.simpan(p)\n    return p.denda",
+     "caption": "Unit yang memanggil repositori peminjaman dan repositori kebijakan"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 168\"><title>Driver memanggil unit yang diuji, dan unit memanggil test double sebagai pengganti repositori</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"30\" y=\"40\" width=\"170\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"115.0\" y=\"67.0\" text-anchor=\"middle\">Driver</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"115.0\" y=\"85.0\" text-anchor=\"middle\">fungsi uji</text><rect class=\"isi-biru\" x=\"275\" y=\"40\" width=\"170\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"360.0\" y=\"67.0\" text-anchor=\"middle\">Unit yang diuji</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"85.0\" text-anchor=\"middle\">kembalikan</text><rect class=\"isi-ungu\" x=\"520\" y=\"40\" width=\"170\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"605.0\" y=\"67.0\" text-anchor=\"middle\">Test double</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"605.0\" y=\"85.0\" text-anchor=\"middle\">pengganti repositori</text><line class=\"garis\" x1=\"200\" y1=\"60\" x2=\"275\" y2=\"60\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"237\" y=\"52\" text-anchor=\"middle\">id, hari_ini</text><line class=\"garis-putus\" x1=\"275\" y1=\"82\" x2=\"200\" y2=\"82\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"237\" y=\"100\" text-anchor=\"middle\">denda</text><line class=\"garis\" x1=\"445\" y1=\"60\" x2=\"520\" y2=\"60\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"482\" y=\"52\" text-anchor=\"middle\">cari, simpan</text><line class=\"garis-putus\" x1=\"520\" y1=\"82\" x2=\"445\" y2=\"82\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"482\" y=\"100\" text-anchor=\"middle\">data tetap</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"150\" text-anchor=\"middle\">driver memanggil lalu memeriksa; unit memanggil double, bukan komponen asli</text></svg>",
+     "caption": "Driver, unit, dan test double. Dua repositori diganti agar pengujian cepat, terisolasi, dan dapat diulang"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Jenis",
+      "Yang dilakukan",
+      "Contoh pada kasus"
+     ],
+     "baris": [
+      [
+       "Dummy",
+       "Mengisi parameter yang tidak dipakai",
+       "Kebijakan sembarang"
+      ],
+      [
+       "Stub",
+       "Mengembalikan jawaban tetap",
+       "cari selalu memberi P-1"
+      ],
+      [
+       "Spy",
+       "Stub yang mencatat pemanggilan",
+       "simpan menambah ke daftar"
+      ],
+      [
+       "Mock",
+       "Memeriksa harapan tentang pemanggilan",
+       "simpan tepat sekali"
+      ],
+      [
+       "Fake",
+       "Implementasi sederhana yang bekerja",
+       "Repositori di memori"
+      ]
+     ],
+     "caption": "Lima jenis test double (Meszaros, 2007)"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Seam lewat parameter",
+      "poin": [
+       "Komponen diberikan oleh pemanggil",
+       "Dependency injection, bahasa apa pun",
+       "hitung_denda: kebijakan dan tanggal"
+      ]
+     },
+     "kanan": {
+      "judul": "Seam pada batas modul",
+      "poin": [
+       "Nama yang dipakai kode diganti",
+       "Python monkeypatch, Jest jest.mock",
+       "kembalikan: repositori per modul"
+      ]
+     }
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "@pytest.fixture\ndef tersimpan(monkeypatch):\n    p = Peminjaman(\"P-1\", \"A-017\", jatuh_tempo=date(2026, 11, 2), harga_buku=80000)\n    daftar = []\n    monkeypatch.setattr(rp, \"cari\", lambda i: p)\n    monkeypatch.setattr(rp, \"simpan\", daftar.append)\n    monkeypatch.setattr(rk, \"untuk_anggota\", lambda i: UMUM)\n    return daftar\n\ndef test_kembalikan_dengan_hitung_denda_asli(tersimpan):\n    denda = layanan_sirkulasi.kembalikan(\"P-1\", date(2026, 11, 7))\n    assert denda == 5000\n    assert tersimpan[0].tanggal_kembali == date(2026, 11, 7)",
+     "caption": "Verifikasi keadaan: stub untuk cari, spy untuk simpan, hitung_denda tetap asli"
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "def test_kembalikan_menyimpan_tepat_sekali(monkeypatch):\n    p = Peminjaman(\"P-1\", \"A-017\", jatuh_tempo=date(2026, 11, 2), harga_buku=80000)\n    monkeypatch.setattr(rp, \"cari\", lambda i: p)\n    monkeypatch.setattr(rk, \"untuk_anggota\", lambda i: UMUM)\n    simpan = mock.Mock()\n    monkeypatch.setattr(rp, \"simpan\", simpan)\n    layanan_sirkulasi.kembalikan(\"P-1\", date(2026, 11, 7))\n    simpan.assert_called_once_with(p)",
+     "caption": "Verifikasi perilaku dengan mock: bila kembalikan menyimpan dua kali, test gagal dengan pesan dipanggil 2 kali"
+    },
+    {
+     "t": "list",
+     "judul": "Kapan mock tidak dipakai",
+     "items": [
+      "Ganti batas sistem, bukan logika domain: basis data, jam, jaringan, layanan luar.",
+      "Utamakan verifikasi keadaan; mock bila interaksinya sendiri yang dispesifikasikan.",
+      "Untuk komponen pihak lain, bungkus dengan modul tim lalu ganti modul itu.",
+      "Setiap test double menutupi perilaku komponen aslinya."
+     ]
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "def hitung_denda_hari_ini(jatuh_tempo, harga_buku, kebijakan):\n    telat = (date.today() - jatuh_tempo).days\n    ...",
+     "caption": "Jam sebagai ketergantungan tersembunyi"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Hasil bergantung pada hari dijalankan",
+     "x": "Test yang bergantung pada date.today() disebut flaky karena hasilnya berubah menurut hari. Bacalah jam sekali di batas sistem lalu teruskan sebagai parameter."
+    },
+    {
+     "t": "contoh",
+     "judul": "Memilih test double untuk perpanjang",
+     "soal": "perpanjang(id_peminjaman, hari_ini) mengambil peminjaman, bertanya ke layanan reservasi kampus, memanggil boleh_perpanjang, menyimpan, dan mencatat log audit. Untuk tiap ketergantungan, tentukan diganti atau tidak, jenis test double, dan verifikasi keadaan atau interaksi: (a) repositori peminjaman, (b) layanan reservasi kampus milik unit lain, (c) boleh_perpanjang, (d) log audit, (e) hari_ini.",
+     "langkah": [
+      {
+       "judul": "(a)",
+       "x": "Diganti: batas data. Fake berupa repositori di memori atau stub cari dengan spy untuk simpan; periksa keadaan."
+      },
+      {
+       "judul": "(b)",
+       "x": "Diganti: milik unit lain. Bungkus dengan modul tim lalu ganti dengan stub yang menjawab tetap."
+      },
+      {
+       "judul": "(c)",
+       "x": "Tidak diganti: logika domain."
+      },
+      {
+       "judul": "(d)",
+       "x": "Spy atau mock bila pencatatan itu sendiri dispesifikasikan; selain itu cukup fake."
+      },
+      {
+       "judul": "(e)",
+       "x": "Bukan test double: teruskan sebagai parameter."
+      }
+     ],
+     "jawaban": "Ganti (a), (b), dan (d); (c) tetap asli; (e) menjadi parameter."
+    }
+   ]
+  },
+  {
+   "judul": "Parameter yang tertukar: ketika test double menutupi cacat",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Anggota A mengubah urutan parameter hitung_denda menjadi akhir lebih dulu, sedangkan anggota B di kembalikan tetap memanggil jatuh tempo lebih dulu. Dua perubahan itu bergabung tanpa conflict di Git dan tanpa peringatan pemeriksa tipe, karena keduanya tanggal. Akibatnya telat negatif dan denda selalu 0."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Fungsi uji",
+      "Oleh",
+      "Yang diganti",
+      "Setelah merge"
+     ],
+     "baris": [
+      [
+       "test_hitung_denda[...]",
+       "A",
+       "tidak ada",
+       "lulus"
+      ],
+      [
+       "..._dengan_stub_denda",
+       "B",
+       "repositori, hitung_denda",
+       "lulus"
+      ],
+      [
+       "..._dengan_hitung_denda_asli",
+       "B",
+       "repositori saja",
+       "GAGAL"
+      ]
+     ],
+     "caption": "Hanya test yang memakai hitung_denda asli menangkap cacatnya"
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "def test_kembalikan_dengan_stub_denda(tersimpan, monkeypatch):\n    monkeypatch.setattr(layanan_sirkulasi, \"hitung_denda\", lambda *args: 5000)\n    hasil = layanan_sirkulasi.kembalikan(\"P-1\", date(2026, 11, 7))\n    assert hasil == 5000   # lulus, urutan argumen apa pun",
+     "caption": "Stub yang menutupi cacat: lulus dengan urutan argumen apa pun"
+    },
+    {
+     "t": "list",
+     "judul": "Tiga pelajaran",
+     "items": [
+      "Test double menutupi cacat pada kontrak yang digantikannya.",
+      "Test yang menangkapnya sudah melampaui satu unit: itu pengujian integrasi.",
+      "Cegah sejak konstruksi dengan parameter hanya-nama: def hitung_denda(*, jatuh_tempo, akhir, harga_buku, kebijakan) membuat pemanggilan posisional menghasilkan TypeError."
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Mengukur kecukupan dengan alat",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Coverage diukur dengan pytest-cov (Java: JaCoCo, JavaScript: jest --coverage) memakai opsi --cov-branch supaya cabang ikut dihitung. Contoh laporan untuk berkas peminjaman.py berbunyi 22 pernyataan, 2 terlewat, 6 cabang dengan 2 sebagian, cakupan 86%, dan baris terlewat 22 dan 25. Laporan itu hanya berkata baris mana yang tidak pernah dijalankan."
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Mutant buatan tangan",
+     "x": "Ubah telat > ambang menjadi telat >= ambang, lalu jalankan test suite. Hanya U5 (telat 30) yang gagal, sehingga hasilnya 1 gagal dan 12 lulus. Itu alasan kedua sisi batas diperlukan. Alat otomatis: mutmut (Python), PIT (Java), Stryker (JavaScript)."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Teknik",
+      "Python",
+      "Java",
+      "JavaScript"
+     ],
+     "baris": [
+      [
+       "Berparameter",
+       "parametrize",
+       "@ParameterizedTest",
+       "test.each"
+      ],
+      [
+       "Jalur eksepsi",
+       "pytest.raises",
+       "assertThrows",
+       "toThrow()"
+      ],
+      [
+       "Mock",
+       "unittest.mock",
+       "Mockito",
+       "jest.fn"
+      ],
+      [
+       "Coverage",
+       "pytest-cov",
+       "JaCoCo",
+       "--coverage"
+      ],
+      [
+       "Mutasi",
+       "mutmut",
+       "PIT",
+       "Stryker"
+      ],
+      [
+       "Property",
+       "Hypothesis",
+       "jqwik",
+       "fast-check"
+      ]
+     ],
+     "caption": "Teknik yang sama di kerangka lain"
+    }
+   ]
+  },
+  {
+   "judul": "Pembangkitan test otomatis: masukan mudah, expected result tidak",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Alat dapat membangkitkan masukan, tetapi expected result harus datang dari suatu sumber. Ada tiga sumber oracle."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Sumber oracle",
+      "Contoh",
+      "Menangkap",
+      "Tidak menangkap"
+     ],
+     "baris": [
+      [
+       "Tersirat: tidak boleh crash",
+       "Fuzzing",
+       "Eksepsi tak terduga",
+       "Hasil salah tanpa crash"
+      ],
+      [
+       "Spesifikasi: property yang ditulis",
+       "Property-based",
+       "Pelanggaran aturan",
+       "Aturan yang tidak ditulis"
+      ],
+      [
+       "Perilaku saat ini",
+       "Pembangkit dari kode; AI yang diberi kode",
+       "Perubahan perilaku",
+       "Cacat yang sudah ada"
+      ]
+     ],
+     "caption": "Tiga sumber expected result (Barr dkk., 2015)"
+    },
+    {
+     "t": "list",
+     "judul": "Fuzzing",
+     "items": [
+      "Masukan acak atau rusak dalam jumlah sangat besar.",
+      "Oracle tersirat: crash atau eksepsi yang tidak tertangani.",
+      "Dipakai mencari celah keamanan pada pengurai berkas dan protokol jaringan.",
+      "Untuk hitung_denda hanya menemukan masukan yang bukan tanggal."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Property-based testing: manusia menulis property, yaitu pernyataan yang benar untuk semua masukan dan diturunkan dari spesifikasi; alat membangkitkan masukan (bawaan Hypothesis sekitar 100 per property). Ini sama dengan spesifikasi formal pada bab sebelumnya, tetapi diperiksa pada sampel."
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "telat_apa_saja = st.integers(min_value=-400, max_value=400)\nharga_apa_saja = st.integers(min_value=0, max_value=1_000_000)\n\ndef denda(telat, harga, kebijakan=UMUM):\n    akhir = JATUH_TEMPO + timedelta(days=telat)\n    return hitung_denda(JATUH_TEMPO, akhir, harga, kebijakan)\n\n@given(telat_apa_saja, harga_apa_saja)\ndef test_tidak_negatif_dan_tidak_melebihi_harga(telat, harga):\n    assert 0 <= denda(telat, harga) <= harga\n\n@given(telat_apa_saja, harga_apa_saja)\ndef test_dosen_tidak_didenda(telat, harga):\n    assert denda(telat, harga, DOSEN) == 0\n\n@given(st.integers(min_value=-400, max_value=0), harga_apa_saja)\ndef test_tidak_telat_tidak_didenda(telat, harga):\n    assert denda(telat, harga) == 0\n\n@given(telat_apa_saja, harga_apa_saja)\ndef test_makin_telat_denda_tidak_turun(telat, harga):\n    assert denda(telat + 1, harga) >= denda(telat, harga)\n\n@given(st.integers(min_value=1, max_value=29))\ndef test_tiap_hari_sampai_hari_ke_30_menambah_satu_tarif(telat):\n    harga = 1_000_000\n    assert denda(telat + 1, harga) - denda(telat, harga) == 1000",
+     "caption": "Lima property untuk hitung_denda, tiap property menunjuk aturan KF atau rancangan"
+    },
+    {
+     "t": "p",
+     "x": "Bila property dilanggar, Hypothesis melakukan shrinking: ia mencari masukan paling sederhana yang masih melanggar, misalnya telat 1 hari dengan harga 0 untuk mutant tanpa batas harga."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Mutant",
+      "Property yang dilanggar",
+      "Terbunuh?"
+     ],
+     "baris": [
+      [
+       "M1: > menjadi >= ambang",
+       "tiap hari sampai hari ke-30",
+       "ya"
+      ],
+      [
+       "M2: min menjadi max",
+       "batas harga, dosen, tiap hari",
+       "ya"
+      ],
+      [
+       "M3: batas harga hilang",
+       "batas harga",
+       "ya"
+      ],
+      [
+       "M4: * menjadi +",
+       "dosen, tiap hari",
+       "ya"
+      ],
+      [
+       "M5: <= 0 menjadi < 0",
+       "tidak ada (ekuivalen)",
+       "tidak"
+      ]
+     ],
+     "caption": "Lima property terhadap lima mutant. Hasil ini sudah dicek dengan menjalankan tiap mutant"
+    },
+    {
+     "t": "list",
+     "judul": "Pembangkit berbasis kode",
+     "items": [
+      "Mencari masukan yang memperbesar coverage dan mencatat keluaran saat itu sebagai assertion (contoh: EvoSuite, Randoop, Pynguin).",
+      "Tepat untuk mengunci perilaku sebelum merapikan modul lama, dan untuk menemukan eksepsi tak terduga.",
+      "Tidak tepat dijadikan bukti bahwa kode benar: assertion berarti kode melakukan ini, bukan seharusnya."
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Menulis property untuk potong_judul",
+     "soal": "Aturan struk: judul dipotong menjadi paling banyak n karakter; bila dipotong, karakter terakhir diganti dengan tanda elipsis; judul yang tidak lebih dari n karakter tidak diubah. Fungsi potong_judul(judul, n). Tulis tiga property, pilih pembangkit, dan sebut contoh batas yang tetap ditulis sebagai test case biasa.",
+     "langkah": [
+      {
+       "judul": "Tiga property",
+       "x": "(1) panjang hasil paling banyak n; (2) bila panjang judul tidak lebih dari n, hasil sama dengan judul; (3) bila judul lebih panjang dari n, hasil berakhir dengan elipsis."
+      },
+      {
+       "judul": "Pembangkit",
+       "x": "Teks acak untuk judul dan bilangan bulat 1 sampai 50 untuk n, sehingga kedua partisi tercapai."
+      },
+      {
+       "judul": "Test biasa",
+       "x": "Judul sepanjang tepat n dan n+1, karena batas itu sempit dan lebih pasti bila ditulis eksplisit."
+      }
+     ],
+     "jawaban": "Tiga property di atas; batas panjang n dan n+1 tetap sebagai test case biasa."
+    }
+   ]
+  },
+  {
+   "judul": "Asisten AI dan test lebih dulu",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Asisten AI yang diberi kode cenderung menghasilkan oracle jenis ketiga: assertion yang meniru perilaku kode saat ini. Studi terbaru (pracetak arXiv 2024 dan 2026) melaporkan test yang dibangkitkan setelah melihat kode cacat hanya mendeteksi 14% cacat, sedangkan test independen 25%, karena kode dan test keliru dengan cara yang sama. Kode cacat di prompt menambah test yang membenarkan cacat; spesifikasi di prompt, bukan kode, mengurangi efek itu. Kode dan test dari percakapan yang sama juga membawa salah tafsir yang sama ke keduanya."
+    },
+    {
+     "t": "langkah",
+     "judul": "Alur memakai asisten AI untuk test",
+     "items": [
+      {
+       "judul": "Spesifikasi di prompt",
+       "x": "Berikan spesifikasi, bukan kode."
+      },
+      {
+       "judul": "Pemisah percakapan",
+       "x": "Pembuat kode berbeda dari pembuat test; sedikitnya percakapan baru."
+      },
+      {
+       "judul": "Pembagian tugas",
+       "x": "Asisten mengusulkan partisi, batas, dan property; expected result tetap keputusan Anda."
+      },
+      {
+       "judul": "Periksa tangan",
+       "x": "Periksa tiap expected result dengan tangan."
+      },
+      {
+       "judul": "Jalankan pada mutant",
+       "x": "Test yang lulus belum tentu menangkap cacat."
+      },
+      {
+       "judul": "Catat",
+       "x": "Catat di AI-USAGE.md, termasuk yang Anda ubah."
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Memeriksa test buatan asisten",
+     "soal": "Asisten yang hanya diberi kode menulis: kategori_keterlambatan(7) sama dengan ringan; (8) sedang; (30) berat; (45) berat. Aturan: ≤ 0 tidak telat, 1 sampai 7 ringan, 8 sampai 30 sedang, di atas 30 berat. Assertion mana yang bertentangan dengan aturan, apa artinya test ini lulus, batas mana yang hilang, dan langkah alur mana yang dilanggar?",
+     "langkah": [
+      {
+       "judul": "Assertion yang salah",
+       "x": "(30) berat bertentangan dengan aturan: 30 termasuk sedang."
+      },
+      {
+       "judul": "Test lulus",
+       "x": "Kodenya menulis batas yang sama dengan test, yaitu telat >= 30 menjadi berat. Kode dan test keliru dengan cara yang sama."
+      },
+      {
+       "judul": "Batas hilang",
+       "x": "0 dan 1, serta 31."
+      },
+      {
+       "judul": "Langkah dilanggar",
+       "x": "Asisten hanya diberi kode (langkah 1), dan expected result tidak diperiksa dengan tangan (langkah 4)."
+      }
+     ],
+     "jawaban": "Assertion (30) berat salah; kode ikut keliru; batas 0, 1, dan 31 hilang; langkah 1 dan 4 dilanggar."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Test lebih dulu",
+     "x": "TDD adalah siklus test gagal, kode minimal, rapikan, lalu ulangi. Data dari lokakarya profesional menyebut yang berkaitan dengan mutu adalah langkah kecil yang seragam, bukan urutan test-dulu atau kode-dulu itu sendiri (Fucci dkk., 2017). Bila Anda menulis test lebih dulu dan asisten menulis kode, langkah 1 dan 2 alur di atas terpenuhi."
+    },
+    {
+     "t": "h",
+     "x": "Kesalahan yang berulang"
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "items": [
+      "Assertion lemah: >= 0 atau is not None.",
+      "Seluruh tabel dalam satu for.",
+      "Mengharapkan eksepsi apa saja.",
+      "Logika domain diganti test double.",
+      "Mock untuk semua hal.",
+      "Jam sistem dibaca di dalam unit.",
+      "Test bangkitan diterima tanpa dibaca.",
+      "Kode dan test dari percakapan AI yang sama."
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Tiga pertanyaan penutup",
+     "soal": "(1) Fungsi Anda membaca jam sistem. Test double apa yang diperlukan? (2) Test suite lulus dengan coverage 100%. Sebutkan dua alasan cacat masih dapat lolos. (3) Mengapa percakapan AI yang menulis kode tidak boleh menulis test-nya?",
+     "langkah": [
+      {
+       "judul": "(1)",
+       "x": "Tidak ada test double: jam diteruskan sebagai parameter dari batas sistem."
+      },
+      {
+       "judul": "(2)",
+       "x": "Assertion lemah atau tidak ada, dan aturan yang tidak ditulis sebagai cabang. Mutant yang hidup juga menunjukkan test belum menangkap perubahan."
+      },
+      {
+       "judul": "(3)",
+       "x": "Salah tafsir yang sama masuk ke kode dan test, sehingga test membenarkan cacat."
+      }
+     ],
+     "jawaban": "(1) parameter, bukan test double; (2) assertion lemah dan aturan tidak tertulis; (3) kode dan test salah dengan cara yang sama."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Unit test otomatis: fungsi uji, assertion, test runner, laporan; pola Arrange, Act, Assert; cepat, terisolasi, dapat diulang, memeriksa sendiri.",
+  "Satu tabel menjadi satu fungsi uji berparameter dengan ID tiap baris; jalur eksepsi memakai eksepsi bernama.",
+  "Test double lima jenis: dummy, stub, spy, mock, fake; ganti batas sistem, bukan logika domain; utamakan verifikasi keadaan.",
+  "Test double menutupi cacat pada kontrak yang digantikannya; test yang menangkapnya adalah pengujian integrasi.",
+  "Tiga sumber oracle: tersirat, spesifikasi (property), perilaku saat ini; property diturunkan dari spesifikasi.",
+  "Test dari AI yang melihat kode cenderung membenarkan cacat; spesifikasi di prompt, pembuat berbeda, periksa tangan, jalankan pada mutant."
+ ],
+ "flashcard": [
+  {
+   "jenis": "konsep",
+   "depan": "Arrange, Act, Assert",
+   "belakang": "Siapkan keadaan, jalankan unit, bandingkan hasil dengan expected."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat sifat unit test yang baik",
+   "belakang": "Cepat, terisolasi, dapat diulang, memeriksa sendiri."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Test driver dan stub",
+   "belakang": "Driver memanggil unit yang diuji; stub dipanggil unit dan menjawab tetap; bersama disebut scaffolding."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Fixture",
+   "belakang": "Persiapan bersama yang dipanggil ulang sebelum tiap fungsi uji yang memintanya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima test double",
+   "belakang": "Dummy, stub, spy, mock, fake."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Seam",
+   "belakang": "Tempat test double dipasang: lewat parameter atau pada batas modul."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kapan mock tidak dipakai",
+   "belakang": "Untuk logika domain, dan bila verifikasi keadaan cukup."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Flaky test",
+   "belakang": "Hasil berubah tanpa kode berubah, misalnya karena membaca jam sistem; teruskan jam sebagai parameter."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga sumber oracle",
+   "belakang": "Tersirat (fuzzing), spesifikasi (property), perilaku saat ini (pembangkit dari kode)."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Property-based testing",
+   "belakang": "Manusia menulis pernyataan yang benar untuk semua masukan; alat membangkitkan masukan dan melakukan shrinking."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Alur memakai AI untuk test",
+   "belakang": "Spesifikasi di prompt, pembuat berbeda, usul partisi, periksa tangan, mutant, catat di AI-USAGE.md."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Pencegahan parameter tertukar",
+   "belakang": "Parameter hanya-nama pada konstruksi, supaya pemanggilan posisional memicu TypeError."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b06-1",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Test double yang mengembalikan jawaban tetap dan juga mencatat pemanggilannya ke daftar disebut",
+   "pilihan": [
+    "dummy",
+    "stub",
+    "spy",
+    "fake"
+   ],
+   "jawaban": "spy",
+   "pembahasan": "Stub hanya menjawab tetap. Spy adalah stub yang mencatat pemanggilan. Mock memeriksa harapan, fake adalah implementasi sederhana yang bekerja."
+  },
+  {
+   "id": "b06-2",
+   "level": 2,
+   "tipe": "benar-salah",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Tentukan benar atau salah:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A. Test untuk jalur eksepsi sebaiknya mengharapkan Exception apa saja.",
+      "B. Test yang memakai stub untuk hitung_denda dapat tetap lulus walau urutan argumen tertukar.",
+      "C. Fungsi yang membaca date.today() sebaiknya menerima tanggal sebagai parameter supaya test dapat diulang.",
+      "D. Test yang dibangkitkan dari kode yang cacat adalah bukti kode itu benar."
+     ]
+    }
+   ],
+   "jawaban": "A salah, B benar, C benar, D salah",
+   "pembahasan": "A: gunakan eksepsi bernama. D: assertion bangkitan berarti kode melakukan ini, bukan seharusnya."
+  },
+  {
+   "id": "b06-3",
+   "level": 2,
+   "tipe": "isian",
+   "soal": "Sebutkan nama fungsi pada kerangka pytest yang dipakai untuk memastikan sebuah eksepsi bernama dilempar.",
+   "cek": [
+    {
+     "label": "Fungsi",
+     "teks": [
+      "pytest.raises",
+      "raises"
+     ]
+    }
+   ],
+   "jawaban": "pytest.raises",
+   "pembahasan": "pytest.raises dipakai sebagai konteks with. Padanannya assertThrows di Java dan toThrow() di JavaScript."
+  },
+  {
+   "id": "b06-4",
+   "level": 3,
+   "tipe": "hitungan",
+   "soal": "Dengan kebijakan umum (Rp1.000 per hari, ambang 30, tambahan Rp5.000), layanan kembalikan dipanggil untuk jatuh tempo 2 Nov 2026 dan hari_ini 7 Nov 2026 pada buku berharga Rp80.000. Berapa rupiah denda yang dikembalikan?",
+   "cek": [
+    {
+     "label": "Denda",
+     "nilai": 5000,
+     "satuan": "rupiah"
+    }
+   ],
+   "jawaban": "5000",
+   "pembahasan": "Terlambat 5 hari, 5 × 1.000 = 5.000. Belum melewati ambang 30 dan di bawah harga buku."
+  }
+ ]
+}
