@@ -1,0 +1,463 @@
+{
+ "id": "paket-uas-1",
+ "judul": "Simulasi UAS 1: studi kasus",
+ "ujian": "uas",
+ "durasi": "180 menit",
+ "sumberPola": "UAS 2025/2026 (bagian I: SCM, Git, pengujian SPLE; bagian II: studi kasus use case, kelas, sekuens, test case)",
+ "pengantar": [
+  {
+   "t": "p",
+   "x": "Soal-soal ini baru, dengan pola yang sama dengan UAS lalu: bagian I teori terapan (SCM, istilah Git, pengujian SPLE), bagian II satu studi kasus yang diminta use case, kelas, sekuens, dan test case. Kerjakan bagian II dengan kertas dan tutup pembahasan dulu."
+  }
+ ],
+ "soal": [
+  {
+   "id": "uas1-1",
+   "bab": "bab-09",
+   "level": 1,
+   "tipe": "pg",
+   "poin": 5,
+   "polaDari": "UAS 2025/2026 Bagian I",
+   "soal": "Perintah Git yang mengambil perubahan dari repositori jarak jauh lalu menggabungkannya ke branch lokal yang sedang aktif adalah",
+   "pilihan": [
+    "pull",
+    "push",
+    "clone",
+    "commit"
+   ],
+   "jawaban": "pull",
+   "pembahasan": "Clone menyalin seluruh repositori untuk pertama kali. Commit mencatat perubahan di repositori lokal. Push mengirim commit lokal ke repositori jarak jauh. Pull mengambil perubahan dari jarak jauh dan menggabungkannya (merge) ke branch lokal."
+  },
+  {
+   "id": "uas1-2",
+   "bab": "bab-09",
+   "level": 2,
+   "tipe": "benar-salah",
+   "poin": 10,
+   "polaDari": "UAS 2025/2026 Bagian I",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Tentukan benar atau salah:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A. Merge conflict terjadi ketika dua branch mengubah bagian berkas yang sama dengan cara berbeda, sehingga Git tidak dapat memilih sendiri.",
+      "B. Commit yang sudah di-push boleh diubah riwayatnya dengan bebas karena hanya milik penulisnya.",
+      "C. Satu commit sebaiknya memuat satu perubahan logis dengan pesan yang menjelaskan alasannya.",
+      "D. Pipeline integrasi berkelanjutan (CI) yang gagal sebaiknya tidak menghalangi penggabungan ke main bila tenggatnya dekat."
+     ]
+    }
+   ],
+   "jawaban": "A benar, B salah, C benar, D salah",
+   "pembahasan": "B salah: riwayat yang sudah dibagikan dipakai anggota lain, sehingga mengubahnya merusak kerja mereka. D salah: syarat pipeline berhasil adalah bagian dari kendali perubahan; menembusnya berarti kendali tidak berfungsi."
+  },
+  {
+   "id": "uas1-3",
+   "bab": "bab-08",
+   "level": 3,
+   "tipe": "uraian",
+   "poin": 20,
+   "polaDari": "UAS 2025/2026 Bagian I No. 1",
+   "soal": "Sebutkan empat aktivitas manajemen konfigurasi perangkat lunak (SCM) dan jelaskan bagaimana sebuah kelompok tugas besar dapat menerapkan masing-masing di repositori timnya.",
+   "jawaban": "Manajemen perubahan (issue dan merge request yang ditinjau), manajemen versi (branch, commit beralasan, tag), pembangunan sistem (build otomatis lewat pipeline), manajemen rilis (tag, artefak, catatan rilis).",
+   "pembahasan": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Aktivitas",
+      "Arti",
+      "Penerapan di tim"
+     ],
+     "baris": [
+      [
+       "Manajemen perubahan",
+       "Mencatat, menilai, dan menyetujui permintaan perubahan",
+       "Tiap perubahan berawal dari issue; merge request ditinjau satu anggota lain; main dilindungi"
+      ],
+      [
+       "Manajemen versi",
+       "Menyimpan dan melacak versi artefak",
+       "Git, pola branch per issue, pesan commit yang merujuk issue"
+      ],
+      [
+       "Pembangunan sistem",
+       "Menyusun sistem yang dapat dijalankan dari versi tertentu",
+       "Pipeline CI yang membangun dan menjalankan uji pada tiap merge request"
+      ],
+      [
+       "Manajemen rilis",
+       "Menyiapkan dan menyerahkan versi yang dirilis",
+       "Tag versi, artefak build, catatan rilis"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Jawaban yang baik menyebut keempatnya dengan nama yang benar dan mengaitkan tiap aktivitas dengan praktik nyata tim, bukan hanya definisi umum."
+    }
+   ]
+  },
+  {
+   "id": "uas1-4",
+   "bab": "bab-10",
+   "level": 3,
+   "tipe": "uraian",
+   "poin": 15,
+   "polaDari": "UAS 2025/2026 Bagian I No. 3",
+   "soal": "Dalam rekayasa lini produk perangkat lunak (SPLE), jelaskan perbedaan pengujian pada domain engineering dan pada application engineering.",
+   "jawaban": "Domain: menguji komponen reusable tanpa aplikasi berjalan dan menghasilkan artefak uji yang dapat dipakai ulang. Aplikasi: menguji aplikasi yang sudah berjalan dengan menurunkan uji dari platform sesuai variant yang dipilih, dan menambah uji konfigurasi.",
+   "pembahasan": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Aspek",
+      "Domain engineering",
+      "Application engineering"
+     ],
+     "baris": [
+      [
+       "Objek uji",
+       "Komponen reusable dan bagian umum; tidak ada aplikasi berjalan",
+       "Aplikasi yang sudah dikonfigurasi dan berjalan"
+      ],
+      [
+       "Artefak uji",
+       "Dibuat dan disimpan agar dapat dipakai ulang",
+       "Diturunkan dari artefak domain dengan memilih variant"
+      ],
+      [
+       "Fokus tambahan",
+       "Variabilitas diuji pada tingkat komponen",
+       "Memastikan variant yang terikat sama dengan yang ditetapkan, serta uji konfigurasi"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uas1-5",
+   "bab": "bab-01",
+   "level": 3,
+   "tipe": "uraian",
+   "poin": 20,
+   "polaDari": "UAS 2025/2026 Bagian II",
+   "soal": [
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Kasus",
+     "x": "Sistem Peminjaman Ruang Kelas sebuah fakultas. Mahasiswa dan dosen dapat melihat ketersediaan ruang, mengajukan peminjaman (ruang, tanggal, jam mulai, durasi dalam jam, keperluan), dan membatalkan pengajuan. Petugas fakultas menyetujui atau menolak pengajuan. Ruang tidak boleh dipinjam dua pengaju pada jam yang beririsan. Durasi maksimum 8 jam. Setelah disetujui, sistem mengirim pemberitahuan kepada pengaju. Dosen boleh meminjam ruang sampai 30 hari ke depan, mahasiswa sampai 14 hari."
+    },
+    {
+     "t": "p",
+     "x": "Gambarlah diagram use case (sebutkan aktor, use case, dan relasi) untuk sistem pada kasus. Cukup tulis daftar aktor dan use case beserta relasi include atau extend bila ada."
+    }
+   ],
+   "jawaban": "Aktor: Pengaju (mahasiswa, dosen), Petugas fakultas. Use case: Lihat ketersediaan ruang, Ajukan peminjaman, Batalkan pengajuan, Setujui atau tolak pengajuan, dan Periksa bentrok jadwal (di-include oleh Ajukan peminjaman). Pemberitahuan dikirim sistem sebagai bagian Setujui atau tolak, bukan use case tersendiri.",
+   "pembahasan": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Unsur",
+      "Isi"
+     ],
+     "baris": [
+      [
+       "Aktor",
+       "Pengaju (generalisasi: Mahasiswa dan Dosen), Petugas fakultas"
+      ],
+      [
+       "Pengaju",
+       "Lihat ketersediaan ruang; Ajukan peminjaman; Batalkan pengajuan"
+      ],
+      [
+       "Petugas",
+       "Setujui atau tolak pengajuan"
+      ],
+      [
+       "Relasi",
+       "Ajukan peminjaman include Periksa bentrok jadwal (selalu dijalankan); pemberitahuan kepada pengaju dikirim sistem sebagai langkah Setujui atau tolak pengajuan"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Perbedaan batas hari antara dosen dan mahasiswa bukan use case baru, melainkan aturan di dalam Ajukan peminjaman; masukkan ke skenario atau kriteria penerimaan. Pemberitahuan dikirim sistem, sehingga tidak perlu menjadi use case atau aktor tersendiri kecuali ada layanan luar yang dicantumkan."
+    }
+   ]
+  },
+  {
+   "id": "uas1-6",
+   "bab": "bab-03",
+   "level": 3,
+   "tipe": "uraian",
+   "poin": 20,
+   "polaDari": "UAS 2025/2026 Bagian II",
+   "soal": [
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Kasus",
+     "x": "Sistem Peminjaman Ruang Kelas sebuah fakultas. Mahasiswa dan dosen dapat melihat ketersediaan ruang, mengajukan peminjaman (ruang, tanggal, jam mulai, durasi dalam jam, keperluan), dan membatalkan pengajuan. Petugas fakultas menyetujui atau menolak pengajuan. Ruang tidak boleh dipinjam dua pengaju pada jam yang beririsan. Durasi maksimum 8 jam. Setelah disetujui, sistem mengirim pemberitahuan kepada pengaju. Dosen boleh meminjam ruang sampai 30 hari ke depan, mahasiswa sampai 14 hari."
+    },
+    {
+     "t": "p",
+     "x": "Rancanglah diagram kelas untuk kasus: sebutkan kelas, atribut dan operasi pentingnya, serta relasi dengan multiplisitas."
+    }
+   ],
+   "jawaban": "Kelas: Pengaju (Mahasiswa, Dosen), Ruang, Pengajuan, Petugas, Pemberitahuan, RepositoriPengajuan. Pengaju 1 ke 0..* Pengajuan; Ruang 1 ke 0..* Pengajuan; Petugas 1 memproses 0..* Pengajuan; Pengajuan 1 ke 0..* Pemberitahuan. Operasi: Pengajuan.bentrokDengan(), Pengaju.batasHari().",
+   "pembahasan": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kelas",
+      "Atribut",
+      "Operasi"
+     ],
+     "baris": [
+      [
+       "Pengaju",
+       "id, nama",
+       "batasHari()"
+      ],
+      [
+       "Mahasiswa dan Dosen (turunan Pengaju)",
+       "-",
+       "batasHari() mengembalikan 14 atau 30"
+      ],
+      [
+       "Ruang",
+       "kode, kapasitas",
+       "tersedia(mulai, selesai)"
+      ],
+      [
+       "Pengajuan",
+       "tanggal, jamMulai, durasi, keperluan, status",
+       "bentrokDengan(lain), batalkan()"
+      ],
+      [
+       "Petugas",
+       "id, nama",
+       "setujui(pengajuan), tolak(pengajuan)"
+      ],
+      [
+       "Pemberitahuan",
+       "isi, waktuKirim",
+       "kirim()"
+      ],
+      [
+       "RepositoriPengajuan",
+       "-",
+       "simpan(pengajuan)"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Relasi: Pengaju 1 ke 0..* Pengajuan; Ruang 1 ke 0..* Pengajuan; Petugas 1 ke 0..* Pengajuan yang diproses; Pengajuan 1 ke 0..* Pemberitahuan. Aturan tidak boleh beririsan diletakkan di operasi bentrokDengan milik Pengajuan karena Pengajuan memegang jam dan durasinya (tanggung jawab mengikuti data)."
+    }
+   ]
+  },
+  {
+   "id": "uas1-7",
+   "bab": "bab-04",
+   "level": 3,
+   "tipe": "uraian",
+   "poin": 20,
+   "polaDari": "UAS 2025/2026 Bagian II",
+   "soal": [
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Kasus",
+     "x": "Sistem Peminjaman Ruang Kelas sebuah fakultas. Mahasiswa dan dosen dapat melihat ketersediaan ruang, mengajukan peminjaman (ruang, tanggal, jam mulai, durasi dalam jam, keperluan), dan membatalkan pengajuan. Petugas fakultas menyetujui atau menolak pengajuan. Ruang tidak boleh dipinjam dua pengaju pada jam yang beririsan. Durasi maksimum 8 jam. Setelah disetujui, sistem mengirim pemberitahuan kepada pengaju. Dosen boleh meminjam ruang sampai 30 hari ke depan, mahasiswa sampai 14 hari."
+    },
+    {
+     "t": "p",
+     "x": "Buatlah diagram sekuens untuk use case Ajukan peminjaman pada jalur berhasil: dari pengaju memilih ruang sampai pengajuan tersimpan dengan status menunggu. Tuliskan peserta dan pesan berurutan, dan sebutkan satu fragmen alt untuk jalur bentrok."
+    }
+   ],
+   "jawaban": "Peserta: Pengaju, Layar, LayananPengajuan, Ruang, Pengajuan, RepositoriPengajuan. Pesan: ajukan(ruang, tanggal, mulai, durasi) ke LayananPengajuan; batasHari() ke Pengaju; tersedia(mulai, selesai) ke Ruang; hasil tersedia; create ke Pengajuan; simpan(pengajuan) ke RepositoriPengajuan; kembalikan status menunggu. Alt: bila tidak tersedia, kembalikan penolakan dan Pengajuan tidak dibuat.",
+   "pembahasan": [
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "1",
+       "x": "Pengaju mengirim ajukan(ruang, tanggal, mulai, durasi) lewat Layar, diteruskan ke LayananPengajuan."
+      },
+      {
+       "judul": "2",
+       "x": "LayananPengajuan meminta batasHari() kepada Pengaju untuk memeriksa tanggal dan memeriksa durasi maksimum, lalu bertanya ke Ruang: tersedia(mulai, selesai)."
+      },
+      {
+       "judul": "3",
+       "x": "Fragmen alt: bila tidak tersedia, kembalikan pesan bentrok ke Layar dan berhenti; bila tersedia, lanjut."
+      },
+      {
+       "judul": "4",
+       "x": "LayananPengajuan membuat Pengajuan berstatus menunggu (pesan create), lalu meminta RepositoriPengajuan simpan(pengajuan)."
+      },
+      {
+       "judul": "5",
+       "x": "Hasil dikembalikan ke Layar: pengajuan tercatat."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Periksa konsistensi: tiap pesan sinkron harus ada sebagai operasi pada kelas penerimanya (tersedia pada Ruang, simpan pada penyimpanan)."
+    }
+   ]
+  },
+  {
+   "id": "uas1-8",
+   "bab": "bab-05",
+   "level": 3,
+   "tipe": "uraian",
+   "poin": 15,
+   "polaDari": "UAS 2025/2026 Bagian II",
+   "soal": [
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Kasus",
+     "x": "Sistem Peminjaman Ruang Kelas sebuah fakultas. Mahasiswa dan dosen dapat melihat ketersediaan ruang, mengajukan peminjaman (ruang, tanggal, jam mulai, durasi dalam jam, keperluan), dan membatalkan pengajuan. Petugas fakultas menyetujui atau menolak pengajuan. Ruang tidak boleh dipinjam dua pengaju pada jam yang beririsan. Durasi maksimum 8 jam. Setelah disetujui, sistem mengirim pemberitahuan kepada pengaju. Dosen boleh meminjam ruang sampai 30 hari ke depan, mahasiswa sampai 14 hari."
+    },
+    {
+     "t": "p",
+     "x": "Rancanglah test case (masukan, kondisi awal, keluaran yang diharapkan) untuk operasi Ajukan peminjaman. Sedikitnya empat test case yang mencakup kelas ekuivalen dan nilai batas."
+    }
+   ],
+   "jawaban": "Contoh sembilan test case: (1) ruang kosong, mahasiswa, durasi 3 jam, 10 hari ke depan: dibuat berstatus menunggu. (2) durasi 8 jam: diterima; (3) durasi 9 jam: ditolak; (4) durasi 0: ditolak. (5) mahasiswa 14 hari ke depan: diterima; (6) 15 hari: ditolak. (7) dosen 30 hari: diterima; (8) dosen 31 hari: ditolak. (9) jam beririsan dengan pengajuan lain: ditolak.",
+   "pembahasan": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "No.",
+      "Kondisi awal",
+      "Masukan",
+      "Keluaran yang diharapkan",
+      "Teknik"
+     ],
+     "baris": [
+      [
+       "1",
+       "Ruang kosong",
+       "Mahasiswa; durasi 3; 10 hari ke depan",
+       "Pengajuan dibuat, status menunggu",
+       "Kelas valid"
+      ],
+      [
+       "2",
+       "Ruang kosong",
+       "Durasi 8",
+       "Diterima",
+       "Batas atas valid"
+      ],
+      [
+       "3",
+       "Ruang kosong",
+       "Durasi 9",
+       "Ditolak, durasi tidak valid",
+       "Tepat di luar batas atas"
+      ],
+      [
+       "4",
+       "Ruang kosong",
+       "Durasi 0",
+       "Ditolak, durasi tidak valid",
+       "Tepat di luar batas bawah"
+      ],
+      [
+       "5",
+       "Ruang kosong",
+       "Mahasiswa; 14 hari ke depan",
+       "Diterima",
+       "Batas valid"
+      ],
+      [
+       "6",
+       "Ruang kosong",
+       "Mahasiswa; 15 hari ke depan",
+       "Ditolak, melewati batas",
+       "Tepat di luar batas"
+      ],
+      [
+       "7",
+       "Ruang kosong",
+       "Dosen; 30 hari ke depan",
+       "Diterima",
+       "Batas valid dosen"
+      ],
+      [
+       "8",
+       "Ruang kosong",
+       "Dosen; 31 hari ke depan",
+       "Ditolak, melewati batas",
+       "Tepat di luar batas dosen"
+      ],
+      [
+       "9",
+       "Ruang sudah diajukan jam 09.00–11.00 pada tanggal yang sama",
+       "Pengajuan 10.00–12.00",
+       "Ditolak, bentrok",
+       "Kelas tidak valid"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Setiap test case perlu kondisi awal (status ruang) dan keluaran yang dapat diperiksa; tanpa itu ia hanya ide."
+    }
+   ]
+  },
+  {
+   "id": "uas1-9",
+   "bab": "bab-05",
+   "level": 3,
+   "tipe": "hitungan",
+   "poin": 10,
+   "polaDari": "UAS 2025/2026 Bagian II",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Diketahui fungsi berikut. Catatan: nama dan isi fungsi di ujian dapat berbeda; pegangan kamu adalah badan kodenya."
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "def biaya_sewa(jam, tarif_awal=50000, tarif_lanjut=30000):\n    if jam <= 0 or jam > 8:\n        raise ValueError(\"durasi tidak valid\")\n    if jam <= 3:\n        return jam * tarif_awal\n    return 3 * tarif_awal + (jam - 3) * tarif_lanjut"
+    },
+    {
+     "t": "p",
+     "x": "Hitung biaya_sewa(5) dalam rupiah, dan V(G) fungsi ini (kondisi majemuk dengan or dihitung satu titik keputusan)."
+    }
+   ],
+   "cek": [
+    {
+     "label": "biaya_sewa(5)",
+     "nilai": 210000,
+     "satuan": "rupiah"
+    },
+    {
+     "label": "V(G)",
+     "nilai": 3
+    }
+   ],
+   "jawaban": "210.000 rupiah; V(G) = 3",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "biaya_sewa(5): 3 jam pertama 3 x 50.000 = 150.000, dua jam berikutnya 2 x 30.000 = 60.000, total 210.000."
+    },
+    {
+     "t": "p",
+     "x": "Titik keputusan: if jam <= 0 or jam > 8, dan if jam <= 3. Dua titik keputusan, sehingga V(G) = 2 + 1 = 3, batas bawah jumlah test case."
+    }
+   ]
+  }
+ ]
+}

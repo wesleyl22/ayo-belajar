@@ -1,0 +1,1041 @@
+{
+ "id": "bab-01",
+ "nomor": 1,
+ "judul": "Diagram use case",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [],
+ "sumber": "Slide 03x01 Diagram Use Case, hlm. 1–53",
+ "satuKalimat": "Diagram use case menggambar siapa (aktor) memakai sistem untuk mencapai tujuan apa (use case), di dalam batas sistem yang mana.",
+ "jembatan": "Sebelum bab ini kamu sudah menulis kebutuhan sebagai kalimat berpola EARS di tabel T2. Kalimat-kalimat itu masih terpisah satu per satu: belum jelas siapa pelakunya, mana yang satu pekerjaan, dan di mana batas sistem. Bab ini mengubahnya menjadi satu peta. Bab berikutnya, [[bab-02]], mengisi tiap use case dengan skenario.",
+ "bagian": [
+  {
+   "judul": "Tabel kebutuhan belum menunjukkan siapa, apa yang utuh, dan di mana batasnya",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Dari Tugas 2 kamu sudah punya satu tabel dengan enam kolom: ID, pernyataan (pola EARS), tipe, sumber, prioritas, dan kriteria penerimaan. Kolom tipe berisi empat nilai: fungsional, non-fungsional, batasan, dan aturan domain. Tabel itu adalah bahan baku seluruh bab ini."
+    },
+    {
+     "t": "p",
+     "x": "Tabel yang rapi pun belum menjawab tiga hal. Pertama, **siapa yang memicu** sebuah kebutuhan: kolom sumber hanya menyebut dari mana kebutuhan berasal, bukan siapa yang menjalankannya. Kedua, **kebutuhan mana yang satu kesatuan**: beberapa baris bisa jadi bagian dari satu pekerjaan yang sama. Ketiga, **batas tanggung jawab**: tabel tidak menyatakan apa yang dibangun tim dan apa yang dianggap sudah ada."
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Diagram use case menjawab ketiganya dengan satu gambar: aktor menjawab siapa, use case mengelompokkan baris yang satu tujuan, dan batas sistem menandai mana yang tanggung jawab tim."
+    },
+    {
+     "t": "h",
+     "x": "Kedudukan model analisis"
+    },
+    {
+     "t": "p",
+     "x": "Alurnya dari deskripsi sistem ke model analisis, lalu ke model desain. Model analisis berfokus pada **domain masalah**, bukan pada teknologi penyelesaiannya. Tiap elemennya dipakai untuk memahami kebutuhan, bukan untuk merancang, dan dibuat sederhana: kerincian ditambah hanya bila menjawab pertanyaan nyata."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Keluarga model",
+      "Pertanyaan yang dijawab",
+      "Minggu"
+     ],
+     "baris": [
+      [
+       "Berbasis skenario",
+       "Bagaimana sistem dipakai?",
+       "1, 3, 7"
+      ],
+      [
+       "Berbasis kelas",
+       "Entitas apa yang ada di domain?",
+       "4"
+      ],
+      [
+       "Berbasis perilaku",
+       "Bagaimana keadaan berubah?",
+       "9"
+      ],
+      [
+       "Berorientasi aliran",
+       "Bagaimana data mengalir?",
+       "Mandiri"
+      ]
+     ],
+     "caption": "Empat keluarga model analisis dan minggu kuliah yang membahasnya"
+    },
+    {
+     "t": "istilah",
+     "judul": "Istilah dasar pemodelan",
+     "items": [
+      {
+       "term": "UML",
+       "en": "Unified Modeling Language",
+       "arti": "Bahasa notasi grafis untuk memodelkan sistem perangkat lunak. Dibakukan oleh Object Management Group, versi berlaku 2.5.1 (2017), mendefinisikan 14 jenis diagram; mata kuliah ini memakai lima."
+      },
+      {
+       "term": "Model analisis",
+       "en": "analysis model",
+       "arti": "Gambaran domain masalah untuk memahami kebutuhan, belum membahas cara membangunnya."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "UML adalah notasi, bukan metode: ia mendefinisikan bentuk gambar, bukan urutan kerja."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Diagram",
+      "Memodelkan",
+      "Minggu",
+      "Tugas"
+     ],
+     "baris": [
+      [
+       "Aktivitas",
+       "Alur proses bisnis",
+       "1",
+       "T1"
+      ],
+      [
+       "Use case",
+       "Interaksi aktor dengan sistem",
+       "3",
+       "T3"
+      ],
+      [
+       "Kelas",
+       "Struktur entitas domain",
+       "4",
+       "T4"
+      ],
+      [
+       "Sequence",
+       "Urutan pesan antar objek",
+       "7",
+       "T7"
+      ],
+      [
+       "State machine",
+       "Perilaku dinamis satu objek",
+       "9",
+       "T8"
+      ]
+     ],
+     "caption": "Lima diagram UML yang dipakai di IF2150"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Dimodelkan oleh diagram use case",
+      "poin": [
+       "Cara pengguna berinteraksi dengan perangkat lunak",
+       "Cara perangkat lunak berinteraksi dengan sistem lain"
+      ]
+     },
+     "kanan": {
+      "judul": "Tidak dimodelkan",
+      "poin": [
+       "Struktur internal, algoritme, rancangan basis data, dan tata letak antarmuka",
+       "Keputusan rancangan (sekitar minggu 6 sampai 9)"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "judul": "Aktor adalah peran di luar batas sistem, bukan orang tertentu",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Tiga istilah dasar harus kamu pegang dulu sebelum menggambar apa pun. Setelah itu pembedaan peran akan terasa wajar."
+    },
+    {
+     "t": "istilah",
+     "judul": "Aktor, use case, skenario",
+     "items": [
+      {
+       "term": "Aktor",
+       "en": "actor",
+       "arti": "Entitas di luar batas sistem yang berinteraksi dengan sistem."
+      },
+      {
+       "term": "Use case",
+       "en": "use case",
+       "arti": "Urutan aksi yang dilakukan sistem dan bernilai bagi aktor."
+      },
+      {
+       "term": "Skenario",
+       "en": "scenario",
+       "arti": "Satu penelusuran konkret melalui sebuah use case. Dibahas di [[bab-02]]."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Menurut Jacobson, use case menetapkan apa yang ada di luar sistem dan apa yang harus dikerjakan sistem."
+    },
+    {
+     "t": "h",
+     "x": "Aktor mewakili peran"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Aktor bukan bagian dari sistem.",
+      "Aktor bisa aktif (memicu) atau pasif (hanya menerima informasi).",
+      "Kriteria memisahkan dua aktor: tanggung jawab dan hak akses terhadap sistem berbeda.",
+      "Dua orang dengan tanggung jawab yang sama adalah satu aktor.",
+      "Aktor belum tentu orang."
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 220\"><title>Ali memegang dua peran terhadap sistem, jadi digambar sebagai dua aktor</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"22\" text-anchor=\"middle\">Satu orang, dua aktor</text><circle class=\"garis\" cx=\"70\" cy=\"70\" r=\"9\" fill=\"none\"/><line class=\"garis\" x1=\"70\" y1=\"79\" x2=\"70\" y2=\"104\"/><line class=\"garis\" x1=\"54\" y1=\"88\" x2=\"86\" y2=\"88\"/><line class=\"garis\" x1=\"70\" y1=\"104\" x2=\"56\" y2=\"124\"/><line class=\"garis\" x1=\"70\" y1=\"104\" x2=\"84\" y2=\"124\"/><text class=\"teks tebal teks-kecil\" x=\"70\" y=\"142\" text-anchor=\"middle\">Ali</text><rect class=\"isi-ungu\" x=\"150\" y=\"80\" width=\"110\" height=\"40\" rx=\"10\"/><text class=\"teks tebal\" x=\"205\" y=\"105\" text-anchor=\"middle\">Mahasiswa</text><rect class=\"isi-toska\" x=\"150\" y=\"140\" width=\"110\" height=\"40\" rx=\"10\"/><text class=\"teks tebal\" x=\"205\" y=\"165\" text-anchor=\"middle\">Dosen</text><line class=\"garis-putus\" x1=\"96\" y1=\"100\" x2=\"148\" y2=\"100\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"96\" y1=\"112\" x2=\"148\" y2=\"158\" marker-end=\"url(#pn)\"/><ellipse class=\"isi-biru\" cx=\"430\" cy=\"100\" rx=\"86\" ry=\"28\"/><text class=\"teks\" x=\"430\" y=\"105.0\" text-anchor=\"middle\">Mengajukan Usulan</text><ellipse class=\"isi-biru\" cx=\"430\" cy=\"160\" rx=\"86\" ry=\"28\"/><text class=\"teks\" x=\"430\" y=\"165.0\" text-anchor=\"middle\">Menilai Tugas</text><line class=\"garis\" x1=\"262\" y1=\"100\" x2=\"342\" y2=\"100\"/><line class=\"garis\" x1=\"262\" y1=\"160\" x2=\"342\" y2=\"160\"/><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"100\" text-anchor=\"middle\">tanggung jawab beda</text><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"118\" text-anchor=\"middle\">= aktor beda</text></svg>",
+     "caption": "Satu orang dapat menjadi beberapa aktor. Ali digambar sebagai Mahasiswa dan Dosen karena tanggung jawabnya terhadap sistem berbeda, meski orangnya satu"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Aktor bukan manusia",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "Sistem lain",
+       "SIAKAD, SISKEU, gerbang pembayaran"
+      ],
+      [
+       "Perangkat keras",
+       "Pembaca kartu, sensor, pemindai"
+      ],
+      [
+       "Pemicu waktu",
+       "Penjadwal yang menjalankan use case pada waktu tertentu"
+      ],
+      [
+       "Agen otomatis",
+       "Bot atau asisten AI yang memanggil sistem lewat API"
+      ]
+     ],
+     "caption": "Empat jenis aktor non-manusia"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Use case yang berjalan tanpa manusia tetap perlu aktor: pemicu waktu."
+    },
+    {
+     "t": "h",
+     "x": "Aktor primer dan sekunder"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 160\"><title>Aktor primer memicu use case, aktor sekunder dipanggil sistem saat use case berjalan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><circle class=\"garis\" cx=\"60\" cy=\"40\" r=\"9\" fill=\"none\"/><line class=\"garis\" x1=\"60\" y1=\"49\" x2=\"60\" y2=\"74\"/><line class=\"garis\" x1=\"44\" y1=\"58\" x2=\"76\" y2=\"58\"/><line class=\"garis\" x1=\"60\" y1=\"74\" x2=\"46\" y2=\"94\"/><line class=\"garis\" x1=\"60\" y1=\"74\" x2=\"74\" y2=\"94\"/><text class=\"teks tebal teks-kecil\" x=\"60\" y=\"112\" text-anchor=\"middle\">Mahasiswa</text><circle class=\"garis\" cx=\"660\" cy=\"40\" r=\"9\" fill=\"none\"/><line class=\"garis\" x1=\"660\" y1=\"49\" x2=\"660\" y2=\"74\"/><line class=\"garis\" x1=\"644\" y1=\"58\" x2=\"676\" y2=\"58\"/><line class=\"garis\" x1=\"660\" y1=\"74\" x2=\"646\" y2=\"94\"/><line class=\"garis\" x1=\"660\" y1=\"74\" x2=\"674\" y2=\"94\"/><text class=\"teks tebal teks-kecil\" x=\"660\" y=\"112\" text-anchor=\"middle\">SIKAD</text><ellipse class=\"isi-biru\" cx=\"360\" cy=\"72\" rx=\"100\" ry=\"30\"/><text class=\"teks\" x=\"360\" y=\"77.0\" text-anchor=\"middle\">Mengajukan Usulan</text><line class=\"garis\" x1=\"80\" y1=\"70\" x2=\"258\" y2=\"72\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"460\" y1=\"72\" x2=\"640\" y2=\"70\" marker-end=\"url(#pn)\"/><text class=\"teks-oranye teks-kecil\" x=\"60\" y=\"134\" text-anchor=\"middle\">aktor primer</text><text class=\"teks-redup teks-kecil\" x=\"660\" y=\"134\" text-anchor=\"middle\">aktor sekunder</text><text class=\"teks-redup teks-kecil\" x=\"170\" y=\"100\" text-anchor=\"middle\">memicu</text><text class=\"teks-redup teks-kecil\" x=\"550\" y=\"100\" text-anchor=\"middle\">dipanggil sistem</text></svg>",
+     "caption": "Mahasiswa adalah aktor primer; SIKAD adalah aktor sekunder"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Primer** memicu use case dan memperoleh nilai darinya.",
+      "**Sekunder** dipanggil sistem selama use case berjalan, untuk menyediakan layanan.",
+      "Keduanya digambar sama; perbedaannya dinyatakan lewat arah panah atau teks skenario."
+     ]
+    },
+    {
+     "t": "inti",
+     "x": "Aktor ditentukan oleh peran dan hak akses, bukan oleh orangnya."
+    }
+   ]
+  },
+  {
+   "judul": "Use case adalah tujuan aktor pada tingkat kerja, bukan langkah layar",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Use case merepresentasikan dialog antara aktor dan sistem. Ia dimulai oleh aktor dan berakhir ketika sistem mengembalikan sesuatu yang bernilai. Ia harus utuh dan dapat berdiri sendiri. Satu use case menampung banyak jalur, dan jalurnya ditulis di [[bab-02]]."
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Aturan penamaan use case",
+     "blok": [
+      {
+       "t": "list",
+       "items": [
+        "Mulai dengan kata kerja aktif, dari sudut pandang aktor.",
+        "Nama menggambarkan sekumpulan aksi, bukan satu aksi tunggal.",
+        "Nama tidak menyebut elemen antarmuka: formulir, tombol, halaman."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Contoh nama yang benar: Mengajukan Usulan, Menyetujui Usulan, Mencetak KSM."
+    },
+    {
+     "t": "h",
+     "x": "Tingkat tujuan"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 300\"><title>Tangga tingkat tujuan: tingkat kerja berada di tengah</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-merah\" x=\"200\" y=\"30\" width=\"420\" height=\"60\" rx=\"12\"/><text class=\"teks tebal\" x=\"410.0\" y=\"56\" text-anchor=\"middle\">Mengelola Akademik</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"410.0\" y=\"76\" text-anchor=\"middle\">pekerjaan berhari-hari</text><text class=\"teks tebal teks-kecil\" x=\"24\" y=\"65\" text-anchor=\"start\">terlalu tinggi</text><rect class=\"isi-hijau\" x=\"150\" y=\"120\" width=\"520\" height=\"60\" rx=\"12\"/><text class=\"teks tebal\" x=\"410.0\" y=\"146\" text-anchor=\"middle\">Mengajukan Usulan Matakuliah</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"410.0\" y=\"166\" text-anchor=\"middle\">selesai dalam satu sesi oleh satu aktor</text><text class=\"teks tebal teks-kecil\" x=\"24\" y=\"155\" text-anchor=\"start\">tingkat kerja</text><rect class=\"isi-merah\" x=\"200\" y=\"210\" width=\"420\" height=\"60\" rx=\"12\"/><text class=\"teks tebal\" x=\"410.0\" y=\"236\" text-anchor=\"middle\">Memvalidasi Kode Matakuliah</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"410.0\" y=\"256\" text-anchor=\"middle\">hanya bagian dari pekerjaan lain</text><text class=\"teks tebal teks-kecil\" x=\"24\" y=\"245\" text-anchor=\"start\">terlalu rendah</text><line class=\"garis-putus\" x1=\"110\" y1=\"90\" x2=\"110\" y2=\"120\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"110\" y1=\"180\" x2=\"110\" y2=\"210\" marker-end=\"url(#pn)\"/></svg>",
+     "caption": "Hanya tingkat tengah yang cocok untuk diagram T3"
+    },
+    {
+     "t": "p",
+     "x": "Tingkat terlalu tinggi, seperti Mengelola Akademik, adalah pekerjaan berhari-hari dan bukan satu unit kerja. Tingkat terlalu rendah, seperti Memvalidasi Kode Matakuliah, hanya bagian dari pekerjaan lain. Tingkat kerja selesai dalam satu sesi oleh satu aktor. Diagram use case pada T3 ditulis pada tingkat kerja."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Uji jeda",
+      "poin": [
+       "Setelah use case ini selesai, apakah aktor dapat berhenti dan pergi dengan pekerjaannya tuntas?",
+       "Mengikuti tingkat tujuan Cockburn"
+      ]
+     },
+     "kanan": {
+      "judul": "Uji nilai",
+      "poin": [
+       "Apa yang diperoleh aktor?",
+       "Bila jawabannya sebuah layar, use case belum di tingkat kerja"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Terapkan uji jeda dan uji nilai pada setiap kandidat use case sebelum menggambar."
+    },
+    {
+     "t": "contoh",
+     "judul": "Menguji tiga kandidat nama",
+     "soal": "Aktor Mahasiswa memakai SIAKAD. Uji tiga kandidat: Menampilkan Layar Login, Mengajukan Usulan Matakuliah, dan Mengelola Akademik.",
+     "langkah": [
+      {
+       "judul": "Menampilkan Layar Login",
+       "x": "Nama menyebut layar, jadi hampir pasti terlalu rendah. Uji jeda: setelah layar tampil mahasiswa belum bisa pergi dengan pekerjaan tuntas. Gagal."
+      },
+      {
+       "judul": "Mengelola Akademik",
+       "x": "Uji jeda: pekerjaan ini tidak selesai satu sesi, melainkan berhari-hari. Terlalu tinggi."
+      },
+      {
+       "judul": "Mengajukan Usulan Matakuliah",
+       "x": "Selesai dalam satu sesi, dan aktor memperoleh usulan yang tersimpan. Lolos uji jeda dan uji nilai."
+      }
+     ],
+     "jawaban": "Hanya Mengajukan Usulan Matakuliah yang berada di tingkat kerja."
+    }
+   ]
+  },
+  {
+   "judul": "Batas sistem dan relasi menentukan apa yang digambar dan apa yang tidak",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kotak besar di sekeliling use case adalah **batas sistem**. Di dalam kotak adalah tanggung jawab sistem, di luar kotak adalah aktor. Menggeser kotak berarti mengubah lingkup, dan lingkup menentukan estimasi kerja."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 360\"><title>Diagram use case Mesin Daur Ulang: dua aktor, lima use case, satu include dan satu extend</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"150\" y=\"16\" width=\"540\" height=\"330\" rx=\"14\"/><text class=\"teks-redup teks-kecil\" x=\"170\" y=\"40\" text-anchor=\"start\">Sistem Mesin Daur Ulang</text><circle class=\"garis\" cx=\"60\" cy=\"52\" r=\"9\" fill=\"none\"/><line class=\"garis\" x1=\"60\" y1=\"61\" x2=\"60\" y2=\"86\"/><line class=\"garis\" x1=\"44\" y1=\"70\" x2=\"76\" y2=\"70\"/><line class=\"garis\" x1=\"60\" y1=\"86\" x2=\"46\" y2=\"106\"/><line class=\"garis\" x1=\"60\" y1=\"86\" x2=\"74\" y2=\"106\"/><text class=\"teks tebal teks-kecil\" x=\"60\" y=\"124\" text-anchor=\"middle\">Pelanggan</text><circle class=\"garis\" cx=\"60\" cy=\"196\" r=\"9\" fill=\"none\"/><line class=\"garis\" x1=\"60\" y1=\"205\" x2=\"60\" y2=\"230\"/><line class=\"garis\" x1=\"44\" y1=\"214\" x2=\"76\" y2=\"214\"/><line class=\"garis\" x1=\"60\" y1=\"230\" x2=\"46\" y2=\"250\"/><line class=\"garis\" x1=\"60\" y1=\"230\" x2=\"74\" y2=\"250\"/><text class=\"teks tebal teks-kecil\" x=\"60\" y=\"268\" text-anchor=\"middle\">Operator</text><ellipse class=\"isi-biru\" cx=\"320\" cy=\"100\" rx=\"84\" ry=\"30\"/><text class=\"teks\" x=\"320\" y=\"97.0\" text-anchor=\"middle\">Memasukkan</text><text class=\"teks\" x=\"320\" y=\"113.0\" text-anchor=\"middle\">Barang</text><ellipse class=\"isi-biru\" cx=\"320\" cy=\"200\" rx=\"84\" ry=\"30\"/><text class=\"teks\" x=\"320\" y=\"197.0\" text-anchor=\"middle\">Membuat Laporan</text><text class=\"teks\" x=\"320\" y=\"213.0\" text-anchor=\"middle\">Harian</text><ellipse class=\"isi-biru\" cx=\"320\" cy=\"300\" rx=\"84\" ry=\"30\"/><text class=\"teks\" x=\"320\" y=\"297.0\" text-anchor=\"middle\">Mengubah Nilai</text><text class=\"teks\" x=\"320\" y=\"313.0\" text-anchor=\"middle\">Barang</text><ellipse class=\"isi-oranye\" cx=\"600\" cy=\"60\" rx=\"76\" ry=\"28\"/><text class=\"teks\" x=\"600\" y=\"57.0\" text-anchor=\"middle\">Barang</text><text class=\"teks\" x=\"600\" y=\"73.0\" text-anchor=\"middle\">Terjepit</text><ellipse class=\"isi-hijau\" cx=\"600\" cy=\"200\" rx=\"76\" ry=\"28\"/><text class=\"teks\" x=\"600\" y=\"197.0\" text-anchor=\"middle\">Mencetak</text><text class=\"teks\" x=\"600\" y=\"213.0\" text-anchor=\"middle\">Struk</text><line class=\"garis\" x1=\"76\" y1=\"80\" x2=\"236\" y2=\"98\"/><line class=\"garis\" x1=\"76\" y1=\"238\" x2=\"236\" y2=\"206\"/><line class=\"garis\" x1=\"76\" y1=\"238\" x2=\"236\" y2=\"296\"/><line class=\"garis-putus\" x1=\"392\" y1=\"118\" x2=\"540\" y2=\"182\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"480\" y=\"138\" text-anchor=\"middle\">«include»</text><line class=\"garis-putus\" x1=\"404\" y1=\"200\" x2=\"524\" y2=\"200\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"464\" y=\"190\" text-anchor=\"middle\">«include»</text><line class=\"garis-putus\" x1=\"540\" y1=\"68\" x2=\"402\" y2=\"90\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"470\" y=\"66\" text-anchor=\"middle\">«extend»</text></svg>",
+     "caption": "Notasi lengkap: aktor di luar kotak, use case di dalam, garis lurus untuk asosiasi, panah putus-putus berlabel untuk include dan extend"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Elemen notasi",
+      "Bentuk",
+      "Catatan"
+     ],
+     "baris": [
+      [
+       "Aktor",
+       "Figur orang",
+       "Di luar batas sistem"
+      ],
+      [
+       "Use case",
+       "Elips",
+       "Di dalam batas sistem"
+      ],
+      [
+       "Batas sistem",
+       "Kotak",
+       "Menandai lingkup"
+      ],
+      [
+       "Asosiasi",
+       "Garis lurus",
+       "Tidak pernah berlabel"
+      ],
+      [
+       "«include» / «extend»",
+       "Panah putus-putus",
+       "Selalu berpasangan dengan stereotip"
+      ],
+      [
+       "Generalisasi",
+       "Panah segitiga",
+       "Aktor khusus mewarisi aktor umum"
+      ]
+     ],
+     "caption": "Garis putus-putus selalu berpasangan dengan stereotip; garis lurus tidak pernah berlabel"
+    },
+    {
+     "t": "h",
+     "x": "Asosiasi antara aktor dan use case"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Tiap use case terhubung ke sekurang-kurangnya satu aktor.",
+      "Bila terhubung ke lebih dari satu aktor, aktor pemicunya diperjelas dengan panah.",
+      "Garis asosiasi menyatakan komunikasi: bukan aliran data, bukan urutan waktu."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Diagram use case tidak menyatakan urutan. Urutan ditulis sebagai skenario di [[bab-02]]."
+    },
+    {
+     "t": "h",
+     "x": "include dan extend"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 160\"><title>Arah panah include dan extend berlawanan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"180\" y=\"22\" text-anchor=\"middle\">«include»: dasar menunjuk yang disertakan</text><ellipse class=\"isi-biru\" cx=\"80\" cy=\"90\" rx=\"62\" ry=\"26\"/><text class=\"teks\" x=\"80\" y=\"87.0\" text-anchor=\"middle\">Memasukkan</text><text class=\"teks\" x=\"80\" y=\"103.0\" text-anchor=\"middle\">Barang</text><ellipse class=\"isi-hijau\" cx=\"290\" cy=\"90\" rx=\"62\" ry=\"26\"/><text class=\"teks\" x=\"290\" y=\"87.0\" text-anchor=\"middle\">Mencetak</text><text class=\"teks\" x=\"290\" y=\"103.0\" text-anchor=\"middle\">Struk</text><line class=\"garis-putus\" x1=\"142\" y1=\"90\" x2=\"226\" y2=\"90\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"184\" y=\"80\" text-anchor=\"middle\">«include»</text><text class=\"teks-redup teks-kecil\" x=\"80\" y=\"140\" text-anchor=\"middle\">use case dasar</text><text class=\"teks-redup teks-kecil\" x=\"290\" y=\"140\" text-anchor=\"middle\">yang disertakan</text><text class=\"teks tebal teks-kecil\" x=\"540\" y=\"22\" text-anchor=\"middle\">«extend»: perluasan menunjuk dasar</text><ellipse class=\"isi-oranye\" cx=\"440\" cy=\"90\" rx=\"62\" ry=\"26\"/><text class=\"teks\" x=\"440\" y=\"87.0\" text-anchor=\"middle\">Barang</text><text class=\"teks\" x=\"440\" y=\"103.0\" text-anchor=\"middle\">Terjepit</text><ellipse class=\"isi-biru\" cx=\"650\" cy=\"90\" rx=\"62\" ry=\"26\"/><text class=\"teks\" x=\"650\" y=\"87.0\" text-anchor=\"middle\">Memasukkan</text><text class=\"teks\" x=\"650\" y=\"103.0\" text-anchor=\"middle\">Barang</text><line class=\"garis-putus\" x1=\"502\" y1=\"90\" x2=\"586\" y2=\"90\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"544\" y=\"80\" text-anchor=\"middle\">«extend»</text><text class=\"teks-redup teks-kecil\" x=\"440\" y=\"140\" text-anchor=\"middle\">perluasan (opsional)</text><text class=\"teks-redup teks-kecil\" x=\"650\" y=\"140\" text-anchor=\"middle\">use case dasar</text><line class=\"garis-putus\" x1=\"360\" y1=\"10\" x2=\"360\" y2=\"150\"/></svg>",
+     "caption": "Arah panah: include dari dasar ke yang disertakan, extend dari perluasan ke dasar"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "«include»",
+      "poin": [
+       "Perilaku yang wajib dijalankan tiap kali use case dasar dijalankan",
+       "Dipakai bila perilaku yang sama muncul pada beberapa use case",
+       "Contoh: Memasukkan Barang menyertakan Mencetak Struk; Membuat Laporan Harian juga menyertakan Mencetak Struk"
+      ]
+     },
+     "kanan": {
+      "judul": "«extend»",
+      "poin": [
+       "Perilaku opsional yang berjalan hanya pada kondisi tertentu",
+       "Use case dasar tetap lengkap dan bermakna tanpa perluasan itu",
+       "Contoh: Barang Terjepit memperluas Memasukkan Barang"
+      ]
+     }
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Relasi",
+      "Panah dari",
+      "Panah ke"
+     ],
+     "baris": [
+      [
+       "«include»",
+       "use case dasar",
+       "use case yang disertakan"
+      ],
+      [
+       "«extend»",
+       "use case perluasan",
+       "use case dasar"
+      ]
+     ],
+     "caption": "Ringkasan arah panah"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Arah terbalik tidak ditandai perkakas",
+     "x": "Perkakas UML tidak akan menandai arah yang terbalik; keduanya sah secara sintaksis. Bila menghapus perluasan membuat use case dasar tidak lengkap, seharusnya itu «include»."
+    },
+    {
+     "t": "h",
+     "x": "Generalisasi aktor"
+    },
+    {
+     "t": "p",
+     "x": "Mahasiswa S1 dan Mahasiswa S2 dapat digambar sebagai aktor khusus dari aktor umum Mahasiswa. Aktor khusus mewarisi asosiasi aktor umum, lalu menambahkan miliknya. Pakai hanya bila peran khusus benar-benar memiliki use case tambahan."
+    }
+   ]
+  },
+  {
+   "judul": "Membaca model: enam pertanyaan pada diagram Mesin Daur Ulang",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Cara termudah menguji pemahamanmu adalah membaca diagram yang sudah jadi. Lihat lagi diagram notasi lengkap di atas (Mesin Daur Ulang), lalu jawab enam pertanyaan ini."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "No",
+      "Pertanyaan",
+      "Jawaban"
+     ],
+     "baris": [
+      [
+       "1",
+       "Berapa aktor terhubung ke sistem, dan siapa saja?",
+       "Dua: Pelanggan dan Operator."
+      ],
+      [
+       "2",
+       "Use case mana yang tidak terhubung ke aktor? Mengapa tetap sah?",
+       "Mencetak Struk. Ia disertakan lewat «include», jadi dipicu tidak langsung."
+      ],
+      [
+       "3",
+       "Apa yang terjadi pada Memasukkan Barang bila barang tidak terjepit?",
+       "Jalur perluasan tidak dijalankan; use case dasar tetap lengkap."
+      ],
+      [
+       "4",
+       "Bila Mencetak Struk dihapus, use case mana yang tidak lengkap?",
+       "Memasukkan Barang dan Membuat Laporan Harian; keduanya wajib menyertakannya."
+      ],
+      [
+       "5",
+       "Dapatkah Pelanggan Mengubah Nilai Barang?",
+       "Tidak. Tidak ada garis asosiasi antara Pelanggan dan use case itu."
+      ],
+      [
+       "6",
+       "Sebutkan satu tujuan aktor yang belum tergambar sama sekali.",
+       "Terbuka. Contoh: Operator mengosongkan mesin; Pelanggan menukar struk dengan uang."
+      ]
+     ],
+     "caption": "Latihan 1: membaca model Mesin Daur Ulang"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Jawaban nomor 2 menjebak banyak orang: use case boleh tidak terhubung langsung ke aktor selama ia dipanggil lewat include atau extend dari use case lain."
+    }
+   ]
+  },
+  {
+   "judul": "Tiap pola kalimat EARS punya tempatnya sendiri di model",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kamu tidak mulai dari halaman kosong. Pola kalimat kebutuhan di T2 sudah menunjukkan elemen mana yang harus muncul di diagram."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Pola kalimat (sesi 4)",
+      "Elemen model"
+     ],
+     "baris": [
+      [
+       "Sistem harus …",
+       "Pra-kondisi atau invarian"
+      ],
+      [
+       "Ketika ⟨pemicu⟩, sistem harus …",
+       "Kandidat use case, atau langkah"
+      ],
+      [
+       "Selama ⟨keadaan⟩, sistem harus …",
+       "Pra-kondisi skenario"
+      ],
+      [
+       "Jika tersedia ⟨fitur⟩, sistem harus …",
+       "Relasi «extend»"
+      ],
+      [
+       "Bila ⟨kondisi⟩, maka sistem harus …",
+       "Jalur eksepsi (di [[bab-02]])"
+      ]
+     ],
+     "caption": "Dari pola EARS ke elemen model"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Batasan dan aturan domain tidak menghasilkan use case. Pemetaan ini dipakai kembali pada matriks keterlacakan di [[bab-02]]."
+    },
+    {
+     "t": "p",
+     "x": "Dua hal perlu diingat. **Perilaku tak diinginkan punya dua bentuk sah**: bila cukup besar untuk dinamai sendiri, gambarkan sebagai use case perluasan «extend»; bila kecil, tulis sebagai jalur eksepsi di dalam skenario. Barang Terjepit di Mesin Daur Ulang memilih bentuk pertama. **Satu use case menampung beberapa kebutuhan**: pemetaan bukan hubungan satu lawan satu, dan beberapa pernyataan berpola Ketika kerap menjadi satu use case yang sama. Keduanya diperiksa lewat matriks keterlacakan."
+    },
+    {
+     "t": "contoh",
+     "judul": "Dari lima kebutuhan ke elemen model",
+     "soal": [
+      {
+       "t": "p",
+       "x": "Untuk Mesin Daur Ulang, tentukan elemen model yang dihasilkan tiap kebutuhan:"
+      },
+      {
+       "t": "list",
+       "items": [
+        "Keb-F-01: Ketika pelanggan memasukkan barang, sistem harus menambah jumlah barang diterima.",
+        "Keb-F-02: Bila barang tersangkut, maka sistem harus menghentikan mesin dan memberi peringatan.",
+        "Keb-F-03: Sistem harus mencatat total barang harian.",
+        "Keb-F-04: Jika tersedia pembaca barcode, sistem harus membaca kode barang otomatis.",
+        "Keb-F-05: Selama laci struk kosong, sistem harus menolak permintaan cetak struk."
+       ]
+      }
+     ],
+     "langkah": [
+      {
+       "judul": "Keb-F-01 (Ketika)",
+       "x": "Pemicu satu kejadian, jadi jalur normal use case Memasukkan Barang."
+      },
+      {
+       "judul": "Keb-F-02 (Bila … maka)",
+       "x": "Perilaku tak diinginkan: jalur eksepsi, atau use case perluasan «extend» bila cukup besar."
+      },
+      {
+       "judul": "Keb-F-03 (Sistem harus)",
+       "x": "Tidak ada pemicu, jadi invarian atau pasca-kondisi, bukan use case tersendiri."
+      },
+      {
+       "judul": "Keb-F-04 (Jika tersedia)",
+       "x": "Fitur opsional, jadi relasi «extend» pada Memasukkan Barang."
+      },
+      {
+       "judul": "Keb-F-05 (Selama)",
+       "x": "Keadaan: pra-kondisi Mencetak Struk, ditambah satu jalur eksepsi."
+      }
+     ],
+     "jawaban": "Tidak satu pun dari lima kebutuhan ini menjadi use case baru."
+    }
+   ]
+  },
+  {
+   "judul": "Empat kesalahan pemodelan yang selalu muncul",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Perkakas UML menerima semua kesalahan ini tanpa keluhan, jadi kamu sendiri yang harus menangkapnya. Empat kesalahan umum: langkah antarmuka dijadikan use case, CRUD dipecah menjadi empat use case, «include» dan «extend» dipakai untuk memecah langkah, dan elemen menggantung tanpa pasangan."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Kesalahan 1: langkah antarmuka sebagai use case",
+     "blok": [
+      {
+       "t": "p",
+       "x": "Contoh: aktor Mahasiswa, use case Verifikasi Pengguna dengan skenario tampilkan layar login, masukkan user id, masukkan password, verifikasi. Terapkan uji jeda: mahasiswa tidak berhenti dengan pekerjaan tuntas setelah login."
+      },
+      {
+       "t": "p",
+       "x": "Verifikasi Pengguna berada di tingkat terlalu rendah. Tempat lazimnya adalah pra-kondisi bagi use case lain; bila dipakai bersama dan layak dinamai, bentuknya «include». Yang tidak dilakukan adalah menghapus kebutuhannya dari SKPL. Nama yang menyebut layar hampir selalu menandakan tingkat terlalu rendah."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Kesalahan 2: CRUD sebagai empat use case",
+     "blok": [
+      {
+       "t": "diagram",
+       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 230\"><title>Empat use case CRUD digabung menjadi satu tujuan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><ellipse class=\"isi-merah\" cx=\"100\" cy=\"60\" rx=\"66\" ry=\"26\"/><text class=\"teks\" x=\"100\" y=\"65.0\" text-anchor=\"middle\">Tambah Data</text><ellipse class=\"isi-merah\" cx=\"260\" cy=\"60\" rx=\"66\" ry=\"26\"/><text class=\"teks\" x=\"260\" y=\"65.0\" text-anchor=\"middle\">Lihat Data</text><ellipse class=\"isi-merah\" cx=\"420\" cy=\"60\" rx=\"66\" ry=\"26\"/><text class=\"teks\" x=\"420\" y=\"65.0\" text-anchor=\"middle\">Ubah Data</text><ellipse class=\"isi-merah\" cx=\"580\" cy=\"60\" rx=\"66\" ry=\"26\"/><text class=\"teks\" x=\"580\" y=\"65.0\" text-anchor=\"middle\">Hapus Data</text><line class=\"garis-putus\" x1=\"100\" y1=\"90\" x2=\"320\" y2=\"150\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"260\" y1=\"90\" x2=\"320\" y2=\"150\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"420\" y1=\"90\" x2=\"320\" y2=\"150\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"580\" y1=\"90\" x2=\"320\" y2=\"150\" marker-end=\"url(#pn)\"/><ellipse class=\"isi-hijau\" cx=\"320\" cy=\"180\" rx=\"130\" ry=\"30\"/><text class=\"teks\" x=\"320\" y=\"185.0\" text-anchor=\"middle\">Mengelola Data Mahasiswa</text><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"190\" text-anchor=\"middle\">empat ellips menjadi satu</text></svg>",
+       "caption": "Tambah, lihat, ubah, hapus adalah satu tujuan: Mengelola Data Mahasiswa"
+      },
+      {
+       "t": "list",
+       "items": [
+        "Perbedaan tambah, ubah, dan hapus adalah perbedaan jalur, bukan perbedaan tujuan.",
+        "Sistem dengan sepuluh entitas menghasilkan empat puluh elips.",
+        "Diagram yang terlalu besar gagal menyampaikan apa gunanya sistem."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Kesalahan 3: relasi dipakai untuk memecah langkah",
+     "blok": [
+      {
+       "t": "p",
+       "x": "Mengajukan Usulan yang menyertakan tiga use case Isi Formulir, Cek Kode, dan Simpan Data salah: ketiganya langkah, bukan perilaku yang dipakai bersama. Uji cepat: bila panah relasi lebih banyak daripada asosiasi aktor, diagram sudah menjadi diagram alir."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Kesalahan 4: elemen menggantung",
+     "blok": [
+      {
+       "t": "list",
+       "items": [
+        "**Use case tanpa aktor**: tidak ada yang memicunya. Cari aktornya, termasuk pemicu waktu.",
+        "**Aktor tanpa use case**: tidak berinteraksi dengan sistem, jadi tidak perlu digambar.",
+        "**Keb-F tanpa use case**: kebutuhan tidak termodelkan. Terdeteksi lewat matriks keterlacakan."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Menemukan empat cacat Sistem Pendaftaran Ulang",
+     "soal": "Diagram berisi aktor Mahasiswa dan use case Login (terhubung ke Validasi Kode Kuliah lewat «include»), Tambah Usulan, Ubah Usulan, Hapus Usulan, serta Cetak KSM yang tidak terhubung ke aktor mana pun. Temukan empat cacat dan satu perbaikan tiap cacat.",
+     "langkah": [
+      {
+       "judul": "Login",
+       "x": "Langkah antarmuka. Jadikan pra-kondisi use case lain."
+      },
+      {
+       "judul": "Tambah, Ubah, Hapus Usulan",
+       "x": "Satu tujuan dipecah tiga. Gabung menjadi Mengelola Usulan."
+      },
+      {
+       "judul": "Validasi Kode Kuliah",
+       "x": "Langkah, bukan perilaku bersama. Tulis sebagai langkah skenario."
+      },
+      {
+       "judul": "Cetak KSM",
+       "x": "Menggantung tanpa aktor. Hubungkan ke Mahasiswa."
+      }
+     ],
+     "jawaban": "Empat cacat: Login, pemecahan CRUD, Validasi Kode Kuliah, dan Cetak KSM yang menggantung."
+    }
+   ]
+  },
+  {
+   "judul": "Menyusun diagram dari nol: aktor, use case, gambar, lalu skenario",
+   "blok": [
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Identifikasi aktor",
+       "x": "Siapa yang memakai sistem, siapa yang merawatnya, dan sistem lain apa yang harus dihubungi. Peran yang tumpang tindih digabung atau dinyatakan lewat generalisasi. Sumbernya: peta pemangku kepentingan dari sesi 3 dan kolom Sumber pada tabel T2."
+      },
+      {
+       "judul": "Identifikasi use case",
+       "x": "Untuk tiap aktor, daftarkan pekerjaan yang ingin diselesaikan lewat sistem. Kandidat awal ditarik dari kebutuhan T2 berpola Ketika, satu per satu. Beri nama sesuai aturan penamaan, uji dengan uji jeda dan uji nilai, lalu gabungkan kandidat yang melayani tujuan sama."
+      },
+      {
+       "judul": "Gambarkan diagram",
+       "x": "Aktor primer di kiri, aktor sekunder di kanan. Tarik asosiasi, lalu gambar batas sistem. Tambahkan «include» dan «extend» paling akhir, hanya bila syaratnya terpenuhi. Tata letak kiri-kanan adalah kebiasaan keterbacaan, bukan aturan UML."
+      },
+      {
+       "judul": "Tuliskan skenario tiap use case",
+       "x": "Dikerjakan di [[bab-02]]."
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Kasus pendaftaran ulang daring",
+     "soal": "Mahasiswa mengajukan usulan pengambilan matakuliah secara daring. Dosen wali menyetujui atau menolak usulan tersebut. Usulan yang ditolak dapat direvisi. Status pembayaran diperiksa ke SISKEU. Daftar kelas yang dibuka diambil dari SIKAD. Setelah usulan disetujui dan pembayaran lunas, mahasiswa mencetak KSM.",
+     "langkah": [
+      {
+       "judul": "Aktor",
+       "x": "Mahasiswa, Dosen Wali, SIKAD, dan SISKEU."
+      },
+      {
+       "judul": "Kandidat use case",
+       "x": "Mengajukan Usulan, Melihat Usulan, Menyetujui Usulan, Menolak Usulan, Merevisi Usulan, Memeriksa Status Pembayaran, Melihat Daftar Kelas, Mencetak KSM."
+      },
+      {
+       "judul": "Menggabung dan menurunkan (salah satu penafsiran)",
+       "x": "Menyetujui dan Menolak melayani tujuan yang sama, jadi bergabung menjadi Memutuskan Usulan. Merevisi dan Melihat Usulan turun menjadi jalur. Melihat Daftar Kelas dan Memeriksa Pembayaran disertakan lewat «include» pada hasil di slide, yang menghubungkannya dengan aktor sekunder SIKAD dan SISKEU."
+      }
+     ],
+     "jawaban": "Salah satu hasil yang sah ada pada diagram berikut."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 820 340\"><title>Salah satu hasil sah untuk kasus pendaftaran ulang daring</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"170\" y=\"16\" width=\"500\" height=\"300\" rx=\"14\"/><text class=\"teks-redup teks-kecil\" x=\"190\" y=\"40\" text-anchor=\"start\">Sistem Pendaftaran Ulang</text><circle class=\"garis\" cx=\"60\" cy=\"40\" r=\"9\" fill=\"none\"/><line class=\"garis\" x1=\"60\" y1=\"49\" x2=\"60\" y2=\"74\"/><line class=\"garis\" x1=\"44\" y1=\"58\" x2=\"76\" y2=\"58\"/><line class=\"garis\" x1=\"60\" y1=\"74\" x2=\"46\" y2=\"94\"/><line class=\"garis\" x1=\"60\" y1=\"74\" x2=\"74\" y2=\"94\"/><text class=\"teks tebal teks-kecil\" x=\"60\" y=\"112\" text-anchor=\"middle\">Mahasiswa</text><circle class=\"garis\" cx=\"60\" cy=\"190\" r=\"9\" fill=\"none\"/><line class=\"garis\" x1=\"60\" y1=\"199\" x2=\"60\" y2=\"224\"/><line class=\"garis\" x1=\"44\" y1=\"208\" x2=\"76\" y2=\"208\"/><line class=\"garis\" x1=\"60\" y1=\"224\" x2=\"46\" y2=\"244\"/><line class=\"garis\" x1=\"60\" y1=\"224\" x2=\"74\" y2=\"244\"/><text class=\"teks tebal teks-kecil\" x=\"60\" y=\"262\" text-anchor=\"middle\">Dosen Wali</text><circle class=\"garis\" cx=\"740\" cy=\"40\" r=\"9\" fill=\"none\"/><line class=\"garis\" x1=\"740\" y1=\"49\" x2=\"740\" y2=\"74\"/><line class=\"garis\" x1=\"724\" y1=\"58\" x2=\"756\" y2=\"58\"/><line class=\"garis\" x1=\"740\" y1=\"74\" x2=\"726\" y2=\"94\"/><line class=\"garis\" x1=\"740\" y1=\"74\" x2=\"754\" y2=\"94\"/><text class=\"teks tebal teks-kecil\" x=\"740\" y=\"112\" text-anchor=\"middle\">SIKAD</text><circle class=\"garis\" cx=\"740\" cy=\"190\" r=\"9\" fill=\"none\"/><line class=\"garis\" x1=\"740\" y1=\"199\" x2=\"740\" y2=\"224\"/><line class=\"garis\" x1=\"724\" y1=\"208\" x2=\"756\" y2=\"208\"/><line class=\"garis\" x1=\"740\" y1=\"224\" x2=\"726\" y2=\"244\"/><line class=\"garis\" x1=\"740\" y1=\"224\" x2=\"754\" y2=\"244\"/><text class=\"teks tebal teks-kecil\" x=\"740\" y=\"262\" text-anchor=\"middle\">SISKEU</text><ellipse class=\"isi-biru\" cx=\"300\" cy=\"90\" rx=\"80\" ry=\"28\"/><text class=\"teks\" x=\"300\" y=\"95.0\" text-anchor=\"middle\">Mengajukan Usulan</text><ellipse class=\"isi-biru\" cx=\"300\" cy=\"220\" rx=\"80\" ry=\"28\"/><text class=\"teks\" x=\"300\" y=\"225.0\" text-anchor=\"middle\">Memutuskan Usulan</text><ellipse class=\"isi-biru\" cx=\"300\" cy=\"290\" rx=\"80\" ry=\"28\"/><text class=\"teks\" x=\"300\" y=\"295.0\" text-anchor=\"middle\">Mencetak KSM</text><ellipse class=\"isi-hijau\" cx=\"560\" cy=\"70\" rx=\"70\" ry=\"28\"/><text class=\"teks\" x=\"560\" y=\"67.0\" text-anchor=\"middle\">Melihat Daftar</text><text class=\"teks\" x=\"560\" y=\"83.0\" text-anchor=\"middle\">Kelas</text><ellipse class=\"isi-hijau\" cx=\"560\" cy=\"210\" rx=\"70\" ry=\"28\"/><text class=\"teks\" x=\"560\" y=\"207.0\" text-anchor=\"middle\">Memeriksa</text><text class=\"teks\" x=\"560\" y=\"223.0\" text-anchor=\"middle\">Pembayaran</text><line class=\"garis\" x1=\"76\" y1=\"66\" x2=\"222\" y2=\"88\"/><line class=\"garis\" x1=\"76\" y1=\"226\" x2=\"222\" y2=\"220\"/><line class=\"garis\" x1=\"76\" y1=\"72\" x2=\"222\" y2=\"286\"/><line class=\"garis\" x1=\"722\" y1=\"66\" x2=\"632\" y2=\"70\"/><line class=\"garis\" x1=\"722\" y1=\"216\" x2=\"632\" y2=\"212\"/><line class=\"garis-putus\" x1=\"380\" y1=\"86\" x2=\"490\" y2=\"72\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"440\" y=\"60\" text-anchor=\"middle\">«include»</text><line class=\"garis-putus\" x1=\"360\" y1=\"296\" x2=\"500\" y2=\"228\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"450\" y=\"268\" text-anchor=\"middle\">«include»</text></svg>",
+     "caption": "Satu hasil sah untuk kasus pendaftaran ulang daring. Jawaban lain yang tetap lolos daftar periksa juga sah"
+    },
+    {
+     "t": "h",
+     "x": "Daftar periksa sebelum menyerahkan diagram"
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "items": [
+      "Tiap use case terhubung ke minimal satu aktor.",
+      "Tiap use case lolos uji jeda dan uji nilai.",
+      "Nama tidak menyebut elemen antarmuka.",
+      "Tiap «include» menandai perilaku bersama.",
+      "Tiap «extend» opsional; use case dasarnya tetap lengkap.",
+      "Arah panah include dan extend benar.",
+      "Batas sistem digambar dan semua use case ada di dalamnya.",
+      "Tiap kebutuhan berpola Ketika tercakup use case.",
+      "Tiap kebutuhan berpola Jika tersedia diperiksa.",
+      "Jumlah use case pada T3: 5 sampai 8."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Apakah teknik ini masih dipakai",
+     "x": "UML dipakai selektif dan kontekstual, bukan menyeluruh; subhimpunan yang bertahan adalah use case, kelas, dan sequence (Petre, ICSE 2013, dan ACM TOCE, Desember 2025). Keputusan batas sistem tetap harus diambil, daftar aktor tetap menjadi daftar antarmuka yang dibangun dan diamankan, dan daftar use case tetap menjadi kerangka pengujian penerimaan dan penjadwalan kerja."
+    },
+    {
+     "t": "kode",
+     "bahasa": "text",
+     "x": "@startuml\nleft to right direction\nactor Mahasiswa\nrectangle \"Sistem Pendaftaran Ulang\" {\n  Mahasiswa -- (Mengajukan Usulan)\n}\n@enduml",
+     "caption": "Diagram sebagai kode: PlantUML punya sintaks use case bawaan, Mermaid tidak. Berkas gambar tidak dapat di-diff, sedangkan diagram berbentuk teks ikut masuk riwayat versi dan ikut ditinjau"
+    }
+   ]
+  },
+  {
+   "judul": "Istilah dan contoh yang dipakai versi kuliah sebelumnya",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Slide angkatan sebelumnya membahas materi yang sama dengan istilah sedikit berbeda. Soal ujian bisa memakai gaya mana pun, jadi kenali padanannya."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Istilah di bab ini",
+      "Istilah lain",
+      "Catatan"
+     ],
+     "baris": [
+      [
+       "«include»",
+       "«uses»",
+       "Perilaku wajib; panah dari dasar ke yang disertakan"
+      ],
+      [
+       "«extend»",
+       "«extends», insert",
+       "Perilaku opsional; panah dari perluasan ke dasar"
+      ],
+      [
+       "Jalur normal",
+       "basic path, basic flow, happy path",
+       "Satu per use case"
+      ],
+      [
+       "Pra-kondisi, pasca-kondisi",
+       "kondisi awal, kondisi akhir",
+       "Sama artinya"
+      ],
+      [
+       "Generalisasi",
+       "inheritance",
+       "Dipakai untuk aktor maupun use case"
+      ]
+     ],
+     "caption": "Padanan istilah antar angkatan"
+    },
+    {
+     "t": "h",
+     "x": "Deskripsi use case"
+    },
+    {
+     "t": "p",
+     "x": "Gambar use case perlu disertai keterangan singkat, kira-kira dua baris per use case, tentang langkah yang dikerjakan sistem saat berinteraksi dengan aktor, dan bagaimana use case itu terkait dengan use case lain. Keterangan ini disebut deskripsi use case. Isinya mencakup:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "kondisi awal dan kapan use case dimulai",
+      "urutan aksi",
+      "bagaimana dan kapan use case selesai, termasuk pasca-kondisi alternatif",
+      "jalur alternatif yang diambil dari jalur dasar, dan jalur eksekusi yang tidak diperbolehkan",
+      "interaksi sistem dengan aktor, serta objek dan sumber daya yang dipakai"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Pertanyaan untuk menggali skenario dari sudut pandang aktor"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Siapa aktor utama dan siapa aktor pendukung?",
+      "Apa tujuan aktor?",
+      "Kondisi awal apa yang harus ada sebelum cerita dimulai?",
+      "Apa tugas utama dan tugas tambahan yang dilakukan aktor?",
+      "Variasi apa yang mungkin terjadi dalam interaksi?",
+      "Informasi apa dari sistem yang dibutuhkan, dihasilkan, atau diubah oleh aktor?",
+      "Apakah aktor harus memberi tahu sistem bila lingkungan luar berubah, dan apakah aktor ingin diberi tahu bila ada perubahan di luar rencana?"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Paket pada model use case"
+    },
+    {
+     "t": "p",
+     "x": "Paket mengelompokkan elemen yang terkait secara semantik, supaya model lebih terstruktur. Kegunaannya: menandai batas lingkup satu atau beberapa use case, menunjukkan urutan atau konfigurasi sistem dan unit pengiriman, dan memudahkan pembagian pekerjaan dalam tim."
+    },
+    {
+     "t": "h",
+     "x": "Contoh tambahan untuk Mesin Daur Ulang dan layanan cetak"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Membuat Laporan Bulanan** memperluas Membuat Laporan Harian: laporan bulanan memakai data laporan harian, tetapi hanya dijalankan bila operator memilihnya.",
+      "**Layanan Pencetakan Mahasiswa**: Mencetak File diperluas oleh Memilih Berwarna; Mahasiswa memakai Menambah Kuota dan Melihat Kuota; SIAKAD adalah aktor sekunder yang menyediakan info mahasiswa.",
+      "Pada versi kasus pendaftaran ulang sebelumnya ada aktor Petugas Administrasi yang memproses pencetakan KSM, dan SIKAD juga memberi transkrip nilai untuk dosen wali. Versi tahun ini membiarkan Mahasiswa mencetak KSM. Kerjakan sesuai teks soal."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Kegunaan use case dalam proyek: membantu iterasi untuk memahami masalah, dan membantu menentukan prioritas pengembangan."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Aktor adalah peran di luar batas sistem; use case adalah tujuan pada tingkat kerja.",
+  "Nama use case: kata kerja aktif, sudut pandang aktor, tanpa menyebut layar atau tombol.",
+  "Uji jeda dan uji nilai menentukan tingkat kerja.",
+  "include untuk perilaku wajib yang dipakai bersama (panah dari dasar); extend untuk perilaku opsional (panah dari perluasan).",
+  "Empat kesalahan: langkah layar, CRUD dipecah, relasi memecah langkah, elemen menggantung.",
+  "Batas sistem adalah keputusan lingkup yang menentukan estimasi kerja."
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Aktor",
+   "belakang": "Entitas di luar batas sistem yang berinteraksi dengan sistem; mewakili peran, bukan orang."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Use case",
+   "belakang": "Urutan aksi yang dilakukan sistem dan bernilai bagi aktor; tujuan, bukan langkah."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Skenario",
+   "belakang": "Satu penelusuran konkret melalui sebuah use case."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "UML",
+   "belakang": "Notasi grafis baku (OMG, versi 2.5.1) dengan 14 diagram; IF2150 memakai lima. Notasi, bukan metode."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Aktor primer vs sekunder",
+   "belakang": "Primer memicu use case dan memperoleh nilai; sekunder dipanggil sistem selama use case berjalan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Uji jeda",
+   "belakang": "Setelah use case selesai, apakah aktor bisa berhenti dengan pekerjaan tuntas? (tingkat tujuan Cockburn)"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Uji nilai",
+   "belakang": "Apa yang diperoleh aktor? Kalau jawabannya sebuah layar, belum di tingkat kerja."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Arah panah include dan extend",
+   "belakang": "include: dari use case dasar ke yang disertakan. extend: dari perluasan ke dasar."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kapan include, kapan extend?",
+   "belakang": "Include bila perilaku wajib dan dipakai bersama; extend bila opsional dan dasar tetap lengkap tanpanya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat kesalahan pemodelan",
+   "belakang": "Langkah layar jadi use case; CRUD jadi empat use case; relasi memecah langkah; elemen menggantung."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Pola EARS Jika tersedia menjadi apa?",
+   "belakang": "Relasi extend. Pola Ketika menjadi kandidat use case; Bila maka menjadi jalur eksepsi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Jumlah use case pada T3",
+   "belakang": "5 sampai 8, pada tingkat kerja."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b01-1",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Sebuah sistem kasir punya use case Membayar Pesanan. Use case itu selalu memanggil use case Mencetak Bukti Bayar, tetapi use case Menukar Voucher hanya berjalan bila pelanggan membawa voucher. Pernyataan yang benar tentang arah panah adalah",
+   "pilihan": [
+    "Panah «include» dari Mencetak Bukti Bayar ke Membayar Pesanan",
+    "Panah «include» dari Membayar Pesanan ke Mencetak Bukti Bayar",
+    "Panah «extend» dari Membayar Pesanan ke Menukar Voucher",
+    "Panah «extend» dari Mencetak Bukti Bayar ke Menukar Voucher"
+   ],
+   "jawaban": "Panah «include» dari Membayar Pesanan ke Mencetak Bukti Bayar",
+   "pembahasan": "Include menunjuk dari use case dasar ke yang disertakan, jadi Membayar Pesanan menunjuk Mencetak Bukti Bayar. Menukar Voucher opsional, sehingga berupa extend yang panahnya justru dari Menukar Voucher ke Membayar Pesanan."
+  },
+  {
+   "id": "b01-2",
+   "level": 1,
+   "tipe": "benar-salah",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Tentukan benar atau salah untuk setiap pernyataan tentang diagram use case berikut."
+    },
+    {
+     "t": "list",
+     "items": [
+      "A. Satu orang yang memegang dua tanggung jawab berbeda terhadap sistem digambar sebagai dua aktor.",
+      "B. Garis asosiasi antara aktor dan use case diberi label urutan waktu.",
+      "C. Use case yang berjalan tanpa manusia, misalnya laporan otomatis tiap malam, tetap perlu aktor.",
+      "D. Use case bernama Menampilkan Layar Login berada di tingkat kerja."
+     ]
+    }
+   ],
+   "jawaban": "A benar, B salah, C benar, D salah",
+   "pembahasan": "B salah: asosiasi menyatakan komunikasi dan tidak pernah berlabel; urutan ditulis sebagai skenario. D salah: nama yang menyebut layar menandakan tingkat terlalu rendah. C benar: aktornya adalah pemicu waktu."
+  },
+  {
+   "id": "b01-3",
+   "level": 2,
+   "tipe": "isian",
+   "soal": "Kebutuhan berikut ditulis dengan pola EARS: Jika tersedia pembaca barcode, sistem harus membaca kode barang secara otomatis. Tuliskan nama relasi yang dihasilkan pola Jika tersedia pada use case dasar Memasukkan Barang.",
+   "cek": [
+    {
+     "label": "Relasi",
+     "teks": [
+      "extend",
+      "«extend»"
+     ]
+    }
+   ],
+   "jawaban": "extend",
+   "pembahasan": "Pola Jika tersedia menyatakan fitur opsional. Use case dasar tetap lengkap tanpa pembaca barcode, jadi relasinya extend."
+  },
+  {
+   "id": "b01-4",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Sebuah diagram use case berisi: aktor Pelanggan dan Operator; use case A (terhubung Pelanggan), B (terhubung Operator), C (disertakan oleh A dan B lewat include), D (extend ke A). Hitung berapa use case yang tidak terhubung langsung ke aktor.",
+   "cek": [
+    {
+     "label": "Jumlah use case tanpa asosiasi langsung",
+     "nilai": 2
+    }
+   ],
+   "jawaban": "2 (C dan D)",
+   "pembahasan": "A dan B punya garis asosiasi ke aktor. C dan D hanya terhubung lewat include atau extend, sehingga tidak punya asosiasi langsung. Keduanya tetap sah."
+  }
+ ]
+}

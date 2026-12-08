@@ -1,0 +1,674 @@
+{
+ "id": "bab-04",
+ "nomor": 4,
+ "judul": "Diagram sekuens",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-02",
+  "bab-03"
+ ],
+ "sumber": "Slide 07x01 Diagram Sekuens, hlm. 1–64",
+ "satuKalimat": "Diagram sekuens menjawab siapa meminta apa kepada siapa untuk satu skenario, dengan lifeline berupa kelas dari rancangan dan jalur eksepsi digambar sebagai fragmen.",
+ "jembatan": "Di [[bab-03]] kamu punya kelas, tanggung jawab, dan kontrak, tetapi belum tahu apakah struktur itu sanggup menjalankan sebuah skenario dari awal sampai akhir. Diagram sekuens menjawabnya: tiap langkah skenario menjadi panah dari peminta ke pengerja, dan tiap syarat pakai yang bisa gagal menjadi cabang. Berikutnya, [[bab-05]] memakai skenario yang sama untuk merancang kasus uji.",
+ "bagian": [
+  {
+   "judul": "Diagram yang cocok untuk sistem apa saja tidak berkata apa-apa",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Lihat diagram dengan empat lifeline: Pengguna, Front End, Back End, dan Database. Sistem apa yang digambarkan? Jawabannya: sistem apa saja. Diagram yang sama dapat ditempelkan pada sistem perpustakaan, toko daring, atau sistem akademik tanpa mengubah satu garis pun."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 190\"><title>Diagram dengan lifeline nama golongan: Pengguna, Front End, Back End, Database tidak menyisakan cerita</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-merah\" x=\"53.0\" y=\"10\" width=\"104\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"105.0\" y=\"30\" text-anchor=\"middle\">Pengguna</text><line class=\"garis-putus\" x1=\"105.0\" y1=\"40\" x2=\"105.0\" y2=\"180\"/><rect class=\"isi-merah\" x=\"223.0\" y=\"10\" width=\"104\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"275.0\" y=\"30\" text-anchor=\"middle\">Front End</text><line class=\"garis-putus\" x1=\"275.0\" y1=\"40\" x2=\"275.0\" y2=\"180\"/><rect class=\"isi-merah\" x=\"393.0\" y=\"10\" width=\"104\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"445.0\" y=\"30\" text-anchor=\"middle\">Back End</text><line class=\"garis-putus\" x1=\"445.0\" y1=\"40\" x2=\"445.0\" y2=\"180\"/><rect class=\"isi-merah\" x=\"563.0\" y=\"10\" width=\"104\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"615.0\" y=\"30\" text-anchor=\"middle\">Database</text><line class=\"garis-putus\" x1=\"615.0\" y1=\"40\" x2=\"615.0\" y2=\"180\"/><line class=\"garis\" x1=\"108.0\" y1=\"70\" x2=\"272.0\" y2=\"70\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"190.0\" y=\"65\" text-anchor=\"middle\">kirim data</text><line class=\"garis\" x1=\"278.0\" y1=\"100\" x2=\"442.0\" y2=\"100\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"360.0\" y=\"95\" text-anchor=\"middle\">proses</text><line class=\"garis\" x1=\"448.0\" y1=\"130\" x2=\"612.0\" y2=\"130\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"530.0\" y=\"125\" text-anchor=\"middle\">simpan</text><line class=\"garis-putus\" x1=\"612.0\" y1=\"160\" x2=\"108.0\" y2=\"160\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"155\" text-anchor=\"middle\">hasil</text></svg>",
+     "caption": "Cocok untuk semua sistem, jadi tidak menyisakan cerita apa pun"
+    },
+    {
+     "t": "p",
+     "x": "Penyebabnya, Front End, Back End, dan Database adalah nama golongan. Diagram sekuens membutuhkan nama pihak tertentu. Akibatnya masalah yang diselesaikan tidak terlihat, dan cara menyelesaikannya juga tidak terlihat. Dua pertanyaan menjadi pegangan bab ini: kotak apa yang boleh berdiri di atas sebuah lifeline, dan apa yang dijanjikan sebuah panah?"
+    }
+   ]
+  },
+  {
+   "judul": "Pertanyaan yang dijawab diagram sekuens dan notasinya",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Alurnya: skenario use case masih kotak hitam; objek dan tanggung jawab membuka kotak itu; diagram kelas mencatat hasilnya sebagai struktur, yaitu kelas apa saja dan siapa mengenal siapa. Diagram kelas belum menunjukkan apakah struktur itu sanggup menjalankan satu skenario dari awal sampai akhir. Di sinilah diagram sekuens bekerja."
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Pertanyaan diagram sekuens",
+     "x": "Untuk satu skenario: siapa meminta apa kepada siapa, dan dalam urutan apa. Dalam model tampilan 4+1, diagram sekuens termasuk tampilan proses."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Pertanyaan yang tidak dijawab",
+      "Diagram yang menjawab"
+     ],
+     "baris": [
+      [
+       "Struktur dan isi tiap kelas",
+       "Diagram kelas"
+      ],
+      [
+       "Seluruh riwayat hidup satu objek di semua skenario",
+       "Diagram keadaan (state machine)"
+      ],
+      [
+       "Alur kerja lintas peran dalam organisasi",
+       "Diagram aktivitas"
+      ]
+     ],
+     "caption": "Batas diagram sekuens"
+    },
+    {
+     "t": "h",
+     "x": "Notasi"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Peserta digambar sebagai kotak di atas, dengan garis putus-putus tegak ke bawah yang disebut **lifeline**. Waktu berjalan ke bawah.",
+      "Aktor digambar sebagai peserta pada ujung kiri.",
+      "**Garis penuh dengan panah** berarti meminta: pengirim meminta penerima menjalankan sesuatu.",
+      "**Garis putus-putus dengan panah** berarti balikan: hasil kembali ke peminta.",
+      "Permintaan ke diri sendiri digambar sebagai panah yang berbelok kembali ke lifeline yang sama."
+     ]
+    },
+    {
+     "t": "istilah",
+     "judul": "Istilah diagram sekuens",
+     "items": [
+      {
+       "term": "Lifeline",
+       "en": "lifeline",
+       "arti": "Garis putus-putus tegak di bawah sebuah peserta; mewakili keberadaan peserta itu selama skenario."
+      },
+      {
+       "term": "Fragmen",
+       "en": "combined fragment",
+       "arti": "Bingkai berkata kunci (alt, opt, loop, ref) dan syarat, untuk percabangan, bagian bersyarat, pengulangan, atau rujukan."
+      },
+      {
+       "term": "Balikan",
+       "en": "return message",
+       "arti": "Panah putus-putus yang membawa hasil kembali ke peminta."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Tiga catatan notasi",
+     "x": "UML 2.5.1 menulis nama peserta sebagai nama:Kelas, misalnya :Anggota; di kuliah ini cukup nama kelasnya. Kotak aktivasi pada lifeline boleh digambar, boleh tidak. Yang dinilai adalah makna kotak dan panah; alat gambar bebas, termasuk PlantUML dan Mermaid."
+    }
+   ]
+  },
+  {
+   "judul": "Dua tingkat, dua aturan lifeline",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Diagram sekuens digambar pada dua tingkat, dan keduanya sah asalkan tidak dicampur dalam satu diagram."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Tingkat ranah masalah",
+      "poin": [
+       "Menunjukkan apa yang harus terjadi",
+       "Memakai kosakata pemangku kepentingan",
+       "Lifeline sah: aktor, atau fungsi dari hierarki fungsi di SKPL"
+      ]
+     },
+     "kanan": {
+      "judul": "Tingkat ranah solusi",
+      "poin": [
+       "Menunjukkan bagaimana rancangan mengerjakannya",
+       "Memakai kosakata rancangan",
+       "Lifeline sah: aktor, atau komponen atau objek yang ada di rancangan (tercantum di diagram kelas atau arsitektur)"
+      ]
+     }
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 250\"><title>Peminjaman pada tingkat ranah masalah: aktor dan fungsi sebagai lifeline</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"53.0\" y=\"10\" width=\"104\" height=\"30\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"105.0\" y=\"30\" text-anchor=\"middle\">Petugas</text><line class=\"garis-putus\" x1=\"105.0\" y1=\"40\" x2=\"105.0\" y2=\"240\"/><rect class=\"isi-biru\" x=\"223.0\" y=\"10\" width=\"104\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"275.0\" y=\"30\" text-anchor=\"middle\">Keanggotaan</text><line class=\"garis-putus\" x1=\"275.0\" y1=\"40\" x2=\"275.0\" y2=\"240\"/><rect class=\"isi-biru\" x=\"393.0\" y=\"10\" width=\"104\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"445.0\" y=\"30\" text-anchor=\"middle\">Sirkulasi</text><line class=\"garis-putus\" x1=\"445.0\" y1=\"40\" x2=\"445.0\" y2=\"240\"/><rect class=\"isi-biru\" x=\"563.0\" y=\"10\" width=\"104\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"615.0\" y=\"30\" text-anchor=\"middle\">Katalog</text><line class=\"garis-putus\" x1=\"615.0\" y1=\"40\" x2=\"615.0\" y2=\"240\"/><line class=\"garis\" x1=\"108.0\" y1=\"76\" x2=\"272.0\" y2=\"76\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"190.0\" y=\"71\" text-anchor=\"middle\">kenali anggota</text><line class=\"garis\" x1=\"108.0\" y1=\"112\" x2=\"442.0\" y2=\"112\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"275.0\" y=\"107\" text-anchor=\"middle\">pinjamkan eksemplar</text><line class=\"garis\" x1=\"442.0\" y1=\"148\" x2=\"278.0\" y2=\"148\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"360.0\" y=\"143\" text-anchor=\"middle\">periksa batas pinjam</text><line class=\"garis\" x1=\"448.0\" y1=\"184\" x2=\"612.0\" y2=\"184\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"530.0\" y=\"179\" text-anchor=\"middle\">periksa ketersediaan</text><path class=\"garis\" d=\"M445.0,220 h26 v14 h-26\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"477.0\" y=\"230\" text-anchor=\"start\">catat peminjaman</text></svg>",
+     "caption": "Peminjaman pada ranah masalah: lifeline berupa aktor dan fungsi, tanpa menyebut cara"
+    },
+    {
+     "t": "p",
+     "x": "Gambar itu mengatakan bahwa peminjaman memerlukan anggota yang dikenali, batas pinjam diperiksa, dan ketersediaan eksemplar diperiksa. Gambar itu tidak mengatakan bagaimana anggota dikenali: kartu boleh dipindai atau nomor boleh diketik, diagramnya tetap benar. Satu panah ranah masalah, misalnya pinjamkan eksemplar, diperbesar menjadi satu diagram penuh pada ranah solusi."
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Uji ganti-nama untuk lifeline ranah masalah",
+     "x": "Bila cara pelaksanaannya diganti, apakah namanya harus ikut diganti? Pemindai Kartu gagal: begitu beralih ke aplikasi ponsel namanya harus menjadi Aplikasi Ponsel. Basis Data Anggota dan Server juga gagal. Keanggotaan lulus: namanya bertahan apa pun cara pelaksanaannya."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "",
+      "Ranah masalah",
+      "Ranah solusi"
+     ],
+     "baris": [
+      [
+       "Lifeline yang sah",
+       "aktor; fungsi dari hierarki fungsi",
+       "aktor; komponen atau objek dari rancangan"
+      ],
+      [
+       "Arti panah penuh",
+       "satu pihak memerlukan hasil kerja pihak lain",
+       "permintaan menjalankan satu tanggung jawab; penerimanya punya operasi itu"
+      ],
+      [
+       "Yang dijawab",
+       "apa yang harus terjadi",
+       "bagaimana rancangan mengerjakannya"
+      ],
+      [
+       "Yang tidak sah",
+       "nama alat atau teknologi (pemindai, aplikasi ponsel, basis data); satu kotak Sistem; hanya mengulang skenario",
+       "nama golongan (front end, back end, database); tabel basis data; halaman demi halaman, yaitu alur navigasi"
+      ]
+     ],
+     "caption": "Dua tingkat dibandingkan. Diagram tugas berada pada tingkat ranah solusi"
+    },
+    {
+     "t": "contoh",
+     "judul": "Memilah lifeline pada sistem perpustakaan",
+     "soal": "Untuk tiap nama, tentukan sah pada ranah masalah, sah pada ranah solusi, atau tidak sah pada keduanya: Petugas, Sirkulasi, Pemindai Kartu, LayananSirkulasi, Back End, Tabel peminjaman, Peminjaman, Halaman Bukti Pinjam.",
+     "langkah": [
+      {
+       "judul": "Petugas",
+       "x": "Sah pada keduanya: aktor."
+      },
+      {
+       "judul": "Sirkulasi",
+       "x": "Ranah masalah: fungsi, namanya bertahan bila cara pelaksanaan diganti."
+      },
+      {
+       "judul": "Pemindai Kartu",
+       "x": "Tidak sah di ranah masalah: gagal uji ganti-nama."
+      },
+      {
+       "judul": "LayananSirkulasi",
+       "x": "Ranah solusi: kelas pada diagram kelas, lapisan aplikasi."
+      },
+      {
+       "judul": "Back End",
+       "x": "Tidak sah: nama golongan."
+      },
+      {
+       "judul": "Tabel peminjaman",
+       "x": "Tidak sah: cara penyimpanan; lifeline-nya RepositoriPeminjaman."
+      },
+      {
+       "judul": "Peminjaman",
+       "x": "Ranah solusi: kelas domain."
+      },
+      {
+       "judul": "Halaman Bukti Pinjam",
+       "x": "Tidak sah: urutan halaman; lifeline-nya LayarSirkulasi."
+      }
+     ],
+     "jawaban": "Sah keduanya: Petugas. Ranah masalah: Sirkulasi. Ranah solusi: LayananSirkulasi, Peminjaman. Tidak sah: Pemindai Kartu, Back End, Tabel peminjaman, Halaman Bukti Pinjam."
+    }
+   ]
+  },
+  {
+   "judul": "Dari skenario ke diagram: contoh meminjam buku",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Skenario yang dipakai: UC-02 Meminjam Buku, SK-02-01. Prakondisi: petugas sudah masuk sistem. Langkah: 1 petugas memindai kartu anggota; 2 sistem menampilkan nama anggota dan jumlah pinjaman aktifnya; 3 petugas memindai satu eksemplar; 4 sistem memeriksa eksemplar tersedia dan anggota belum mencapai batas pinjam; 5 sistem mencatat peminjaman dengan tanggal jatuh tempo; 6 sistem menampilkan bukti pinjam. Pasca-kondisi: satu peminjaman aktif tercatat dan status eksemplar menjadi dipinjam."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Lapisan",
+      "Kelas yang sudah tersedia"
+     ],
+     "baris": [
+      [
+       "Penyajian",
+       "LayarSirkulasi"
+      ],
+      [
+       "Aplikasi",
+       "LayananSirkulasi"
+      ],
+      [
+       "Domain",
+       "Katalog, Anggota, Eksemplar, Peminjaman"
+      ],
+      [
+       "Data",
+       "RepositoriPeminjaman"
+      ]
+     ],
+     "caption": "Kelas dari [[bab-03]] dipetakan ke empat lapisan"
+    },
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Salin langkah skenario",
+       "x": "Tulis sebagai daftar bernomor di samping gambar. Daftar ini menjadi alat periksa di akhir."
+      },
+      {
+       "judul": "Tanyakan siapa mengerjakan tiap langkah Sistem",
+       "x": "Jawabannya ada di kartu CRC."
+      },
+      {
+       "judul": "Ubah jawaban menjadi panah",
+       "x": "Dari peminta ke pengerja, dengan nama seperti nama operasi."
+      },
+      {
+       "judul": "Tambahkan balikan",
+       "x": "Di tempat peminta memerlukan hasilnya."
+      }
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 200\"><title>Langkah 3: petugas memindai eksemplar; layanan meminta Katalog mencari eksemplar</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"45.0\" y=\"10\" width=\"120\" height=\"30\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"105.0\" y=\"30\" text-anchor=\"middle\">Petugas</text><line class=\"garis-putus\" x1=\"105.0\" y1=\"40\" x2=\"105.0\" y2=\"190\"/><rect class=\"isi-biru\" x=\"215.0\" y=\"10\" width=\"120\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"275.0\" y=\"30\" text-anchor=\"middle\">LayarSirkulasi</text><line class=\"garis-putus\" x1=\"275.0\" y1=\"40\" x2=\"275.0\" y2=\"190\"/><rect class=\"isi-biru\" x=\"385.0\" y=\"10\" width=\"120\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"445.0\" y=\"30\" text-anchor=\"middle\">LayananSirkulasi</text><line class=\"garis-putus\" x1=\"445.0\" y1=\"40\" x2=\"445.0\" y2=\"190\"/><rect class=\"isi-biru\" x=\"555.0\" y=\"10\" width=\"120\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"615.0\" y=\"30\" text-anchor=\"middle\">Katalog</text><line class=\"garis-putus\" x1=\"615.0\" y1=\"40\" x2=\"615.0\" y2=\"190\"/><line class=\"garis\" x1=\"108.0\" y1=\"76\" x2=\"272.0\" y2=\"76\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"190.0\" y=\"71\" text-anchor=\"middle\">pindai eksemplar</text><line class=\"garis\" x1=\"278.0\" y1=\"110\" x2=\"442.0\" y2=\"110\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"360.0\" y=\"105\" text-anchor=\"middle\">pinjamkan(kode)</text><line class=\"garis\" x1=\"448.0\" y1=\"144\" x2=\"612.0\" y2=\"144\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"530.0\" y=\"139\" text-anchor=\"middle\">cariEksemplar(kode)</text><line class=\"garis-putus\" x1=\"612.0\" y1=\"176\" x2=\"448.0\" y2=\"176\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"530.0\" y=\"171\" text-anchor=\"middle\">eksemplar</text></svg>",
+     "caption": "Langkah 3: layanan memerlukan objek Eksemplar yang sesuai dengan kode, dan memintanya kepada Katalog"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 280\"><title>Langkah 4 dan 5: Anggota memutuskan, memeriksa Eksemplar, lalu membuat Peminjaman</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"45.0\" y=\"10\" width=\"120\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"105.0\" y=\"30\" text-anchor=\"middle\">LayananSirkulasi</text><line class=\"garis-putus\" x1=\"105.0\" y1=\"40\" x2=\"105.0\" y2=\"270\"/><rect class=\"isi-biru\" x=\"215.0\" y=\"10\" width=\"120\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"275.0\" y=\"30\" text-anchor=\"middle\">Anggota</text><line class=\"garis-putus\" x1=\"275.0\" y1=\"40\" x2=\"275.0\" y2=\"270\"/><rect class=\"isi-biru\" x=\"385.0\" y=\"10\" width=\"120\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"445.0\" y=\"30\" text-anchor=\"middle\">Eksemplar</text><line class=\"garis-putus\" x1=\"445.0\" y1=\"40\" x2=\"445.0\" y2=\"270\"/><rect class=\"isi-biru\" x=\"555.0\" y=\"10\" width=\"120\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"615.0\" y=\"30\" text-anchor=\"middle\">Peminjaman</text><line class=\"garis-putus\" x1=\"615.0\" y1=\"40\" x2=\"615.0\" y2=\"270\"/><line class=\"garis\" x1=\"108.0\" y1=\"76\" x2=\"272.0\" y2=\"76\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"190.0\" y=\"71\" text-anchor=\"middle\">pinjam(eksemplar)</text><path class=\"garis\" d=\"M275.0,112 h26 v14 h-26\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"307.0\" y=\"122\" text-anchor=\"start\">bolehPinjam?()</text><line class=\"garis\" x1=\"278.0\" y1=\"160\" x2=\"442.0\" y2=\"160\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"360.0\" y=\"155\" text-anchor=\"middle\">tersedia?()</text><line class=\"garis-putus\" x1=\"442.0\" y1=\"192\" x2=\"278.0\" y2=\"192\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"187\" text-anchor=\"middle\">ya</text><line class=\"garis\" x1=\"278.0\" y1=\"224\" x2=\"612.0\" y2=\"224\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"445.0\" y=\"219\" text-anchor=\"middle\">«create»</text><line class=\"garis\" x1=\"278.0\" y1=\"256\" x2=\"442.0\" y2=\"256\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"360.0\" y=\"251\" text-anchor=\"middle\">tandaiDipinjam()</text></svg>",
+     "caption": "Langkah 4 dan 5: Anggota yang memutuskan boleh tidaknya meminjam, bertanya kepada Eksemplar, membuat Peminjaman, dan mengubah status Eksemplar"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 200\"><title>Langkah 5 dan 6: simpan peminjaman, lalu tampilkan bukti pinjam</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"58.333333333333314\" y=\"10\" width=\"150\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"133.33333333333331\" y=\"30\" text-anchor=\"middle\">LayarSirkulasi</text><line class=\"garis-putus\" x1=\"133.33333333333331\" y1=\"40\" x2=\"133.33333333333331\" y2=\"190\"/><rect class=\"isi-biru\" x=\"285.0\" y=\"10\" width=\"150\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"360.0\" y=\"30\" text-anchor=\"middle\">LayananSirkulasi</text><line class=\"garis-putus\" x1=\"360.0\" y1=\"40\" x2=\"360.0\" y2=\"190\"/><rect class=\"isi-biru\" x=\"511.66666666666663\" y=\"10\" width=\"150\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"586.6666666666666\" y=\"30\" text-anchor=\"middle\">RepositoriPeminjaman</text><line class=\"garis-putus\" x1=\"586.6666666666666\" y1=\"40\" x2=\"586.6666666666666\" y2=\"190\"/><line class=\"garis\" x1=\"363.0\" y1=\"76\" x2=\"583.6666666666666\" y2=\"76\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"473.3333333333333\" y=\"71\" text-anchor=\"middle\">simpan(peminjaman)</text><line class=\"garis-putus\" x1=\"583.6666666666666\" y1=\"108\" x2=\"363.0\" y2=\"108\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"473.3333333333333\" y=\"103\" text-anchor=\"middle\">bukti pinjam</text><line class=\"garis-putus\" x1=\"357.0\" y1=\"144\" x2=\"136.33333333333331\" y2=\"144\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"246.66666666666666\" y=\"139\" text-anchor=\"middle\">tampilkan bukti</text></svg>",
+     "caption": "Langkah 5 dan 6: simpan, lalu tampilkan. Tiga potongan ini satu diagram untuk langkah 3 sampai 6, dipisah supaya terbaca"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "judul": "Gaya kendali didelegasikan",
+     "x": "LayananSirkulasi tidak membaca jumlah pinjaman lalu membandingkannya dengan batas; ia meminta Anggota meminjam, dan Anggota yang memutuskan. Cara mengenali gaya terpusat: hampir semua panah penuh berangkat dari satu lifeline, sedangkan lifeline lain hanya mengirim balikan."
+    },
+    {
+     "t": "h",
+     "x": "Dua aturan konsistensi"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Panah penuh mengikuti kebergantungan.** Untuk tiap panah penuh dari A ke B, diagram struktur memuat kebergantungan dari A ke B. Bila A tidak mengenal B di diagram kelas, salah satu dari kedua diagram itu keliru.",
+      "**Panah penuh tidak melompati lapisan.** Urutkan lifeline menurut lapisan penyajian, aplikasi, domain, data. Panah penuh hanya bergerak di dalam satu lapisan atau ke lapisan di bawahnya, jadi mengarah ke kanan dan balikan ke kiri. Panah dari layar ke aktor adalah keluaran antarmuka dan tidak termasuk aturan ini."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Uji cerita: hapus semua label pesan",
+     "x": "Diagram yang tepat tetap bercerita tanpa label: petugas melakukan sesuatu pada layar, layanan mengambil sesuatu dari katalog lalu meminta anggota berbuat sesuatu, anggota memeriksa dirinya, bertanya ke eksemplar, membuat peminjaman, dan mengubah eksemplar, hasilnya disimpan dan ditampilkan. Diagram Pengguna, Front End, Back End, Database tidak menyisakan cerita. Pakai uji ini sebelum mengumpulkan."
+    },
+    {
+     "t": "contoh",
+     "judul": "Menggambar langkah 1 dan 2",
+     "soal": "Langkah 1: petugas memindai kartu anggota. Langkah 2: sistem menampilkan nama anggota dan jumlah pinjaman aktifnya. Gambarkan diagram sekuens tingkat solusi dan sebutkan kelas atau operasi yang ternyata belum ada di daftar kelas.",
+     "langkah": [
+      {
+       "judul": "Diagram",
+       "x": "Petugas mengirim mulaiPeminjaman(kode) ke LayarSirkulasi, diteruskan ke LayananSirkulasi, yang memanggil cari(kode) pada DaftarAnggota. DaftarAnggota membalas anggota, lalu layanan memanggil ringkasan() pada Anggota yang membalas nama dan jumlah pinjaman; layar menampilkan ringkasan anggota."
+      },
+      {
+       "judul": "Yang ditemukan",
+       "x": "Belum ada kelas yang bertanggung jawab menemukan Anggota dari kode kartu: tambahkan DaftarAnggota sebagai penata (structurer) sejajar dengan Katalog. Tambahkan juga operasi ringkasan() pada Anggota."
+      }
+     ],
+     "jawaban": "DaftarAnggota (kelas baru) dan ringkasan() pada Anggota; jawaban lain diterima selama atribut Anggota tidak dibaca langsung."
+    }
+   ]
+  },
+  {
+   "judul": "Jalur eksepsi: tiap syarat pakai yang dapat gagal adalah satu cabang",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Ketentuan skenario di [[bab-02]] meminta minimal dua jalur eksepsi per use case: satu kegagalan masukan dan satu kegagalan eksternal. Deskriptor tertinggi pada rubrik tugas meminta penanganan kondisi salah dan konsistensi penuh lintas artefak. Sumber jalur eksepsi adalah kontrak objek dari [[bab-03]]."
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Kontrak Anggota.pinjam(eksemplar)",
+     "x": "Syarat pakai: jumlah pinjaman aktif kurang dari batas anggota ini, dan eksemplar berstatus tersedia. Pasca-akibat: satu Peminjaman aktif bertambah dan status eksemplar menjadi dipinjam; bila salah satu syarat pakai tidak terpenuhi, tidak ada perubahan sama sekali. Kriteria penerimaan: anggota yang sedang meminjam 10 buku ditolak saat memindai buku ke-11, dan sistem menampilkan alasannya."
+    },
+    {
+     "t": "h",
+     "x": "Fragmen"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kata kunci",
+      "Dipakai untuk"
+     ],
+     "baris": [
+      [
+       "alt",
+       "Dua cabang atau lebih; tepat satu yang dijalankan"
+      ],
+      [
+       "opt",
+       "Satu bagian yang hanya dijalankan bila syaratnya benar"
+      ],
+      [
+       "loop",
+       "Bagian yang diulang selama syaratnya benar"
+      ],
+      [
+       "ref",
+       "Rujukan ke diagram sekuens lain, supaya diagram tetap muat satu halaman"
+      ]
+     ],
+     "caption": "Fragmen adalah bingkai dengan kata kunci dan syarat"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 300\"><title>Fragmen alt: batas pinjam tercapai menghasilkan cabang penolakan tanpa create dan tandaiDipinjam</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"45.0\" y=\"10\" width=\"120\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"105.0\" y=\"30\" text-anchor=\"middle\">LayananSirkulasi</text><line class=\"garis-putus\" x1=\"105.0\" y1=\"40\" x2=\"105.0\" y2=\"290\"/><rect class=\"isi-biru\" x=\"215.0\" y=\"10\" width=\"120\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"275.0\" y=\"30\" text-anchor=\"middle\">Anggota</text><line class=\"garis-putus\" x1=\"275.0\" y1=\"40\" x2=\"275.0\" y2=\"290\"/><rect class=\"isi-biru\" x=\"385.0\" y=\"10\" width=\"120\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"445.0\" y=\"30\" text-anchor=\"middle\">Eksemplar</text><line class=\"garis-putus\" x1=\"445.0\" y1=\"40\" x2=\"445.0\" y2=\"290\"/><rect class=\"isi-biru\" x=\"555.0\" y=\"10\" width=\"120\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"615.0\" y=\"30\" text-anchor=\"middle\">Peminjaman</text><line class=\"garis-putus\" x1=\"615.0\" y1=\"40\" x2=\"615.0\" y2=\"290\"/><rect class=\"garis\" x=\"51.0\" y=\"84\" width=\"618.0\" height=\"200\" fill=\"none\"/><rect class=\"isi-kuning\" x=\"51.0\" y=\"84\" width=\"36\" height=\"18\" rx=\"2\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal teks-gelap\" x=\"69.0\" y=\"97\" text-anchor=\"middle\">alt</text><text class=\"teks-redup teks-kecil\" x=\"95.0\" y=\"97\" text-anchor=\"start\">[syarat pakai terpenuhi]</text><line class=\"garis-putus\" x1=\"51.0\" y1=\"222\" x2=\"669.0\" y2=\"222\"/><text class=\"teks-redup teks-kecil\" x=\"59.0\" y=\"236\" text-anchor=\"start\">[selain itu]</text><line class=\"garis\" x1=\"108.0\" y1=\"60\" x2=\"272.0\" y2=\"60\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"190.0\" y=\"55\" text-anchor=\"middle\">pinjam(eksemplar)</text><line class=\"garis\" x1=\"278.0\" y1=\"130\" x2=\"612.0\" y2=\"130\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"445.0\" y=\"125\" text-anchor=\"middle\">«create»</text><line class=\"garis\" x1=\"278.0\" y1=\"160\" x2=\"442.0\" y2=\"160\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"360.0\" y=\"155\" text-anchor=\"middle\">tandaiDipinjam()</text><line class=\"garis-putus\" x1=\"272.0\" y1=\"190\" x2=\"108.0\" y2=\"190\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"190.0\" y=\"185\" text-anchor=\"middle\">peminjaman</text><line class=\"garis-putus\" x1=\"272.0\" y1=\"258\" x2=\"108.0\" y2=\"258\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"190.0\" y=\"253\" text-anchor=\"middle\">ditolak(alasan)</text></svg>",
+     "caption": "Batas pinjam tercapai digambar dengan fragmen alt: cabang bawah tidak memuat create maupun tandaiDipinjam"
+    },
+    {
+     "t": "h",
+     "x": "Membaca fragmen itu"
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "items": [
+      "Yang memutuskan penolakan adalah Anggota, karena Anggota pemilik syarat pakainya.",
+      "Pada cabang bawah tidak ada «create» dan tidak ada tandaiDipinjam(), sesuai bunyi kontrak: tidak ada perubahan sama sekali.",
+      "Layar lalu menampilkan alasan penolakan kepada petugas, sesuai kriteria penerimaan."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Eksepsi eksternal dan batas satu diagram",
+     "x": "Contoh kegagalan eksternal: RepositoriPeminjaman tidak berhasil menyimpan, padahal status eksemplar sudah telanjur berubah. Siapa yang mengembalikannya? Jawabannya harus tergambar sebagai pesan. Satu diagram memuat satu skenario, ditambah eksepsi yang mengubah urutannya. Bila bingkai bersarang lebih dari dua tingkat, pisahkan lalu rujuk dengan ref."
+    },
+    {
+     "t": "contoh",
+     "judul": "Pengembalian buku dengan fragmen untuk denda",
+     "soal": "UC-03 Mengembalikan Buku, jalur normal. Petugas memindai eksemplar. Sistem menutup peminjaman, mengembalikan status eksemplar menjadi tersedia, lalu menghitung denda bila terlambat. Denda sama dengan jumlah hari terlambat dikali tarif harian, dan tarif bergantung pada jenis anggota. Gambarkan diagram sekuens tingkat solusi dengan kendali didelegasikan dan satu fragmen untuk denda.",
+     "langkah": [
+      {
+       "judul": "Peminjaman menghitung sendiri",
+       "x": "LayananSirkulasi memanggil tutup(tglKembali) pada Peminjaman. Peminjaman menghitung hariTerlambat sendiri, lalu memanggil kembalikan() pada Eksemplar."
+      },
+      {
+       "judul": "Tarif ditanyakan ke Anggota",
+       "x": "AnggotaMahasiswa dan AnggotaDosen menjawab tarif() berbeda tanpa percabangan di layanan."
+      },
+      {
+       "judul": "Denda hanya di dalam opt",
+       "x": "Dalam fragmen opt dengan syarat hariTerlambat lebih dari 0, Peminjaman membuat Denda lewat create, dan Denda menghitung nilainya sendiri."
+      }
+     ],
+     "jawaban": "Satu diagram dengan fragmen opt di sekitar pembuatan Denda; rancangan lain diterima bila operasi baru dan kebergantungannya diperiksa di diagram kelas."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 290\"><title>Pengembalian buku dengan kendali didelegasikan dan fragmen opt untuk denda</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"33.0\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"88.0\" y=\"30\" text-anchor=\"middle\">LayananSirkulasi</text><line class=\"garis-putus\" x1=\"88.0\" y1=\"40\" x2=\"88.0\" y2=\"280\"/><rect class=\"isi-biru\" x=\"169.0\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"224.0\" y=\"30\" text-anchor=\"middle\">Peminjaman</text><line class=\"garis-putus\" x1=\"224.0\" y1=\"40\" x2=\"224.0\" y2=\"280\"/><rect class=\"isi-biru\" x=\"305.0\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"360.0\" y=\"30\" text-anchor=\"middle\">Eksemplar</text><line class=\"garis-putus\" x1=\"360.0\" y1=\"40\" x2=\"360.0\" y2=\"280\"/><rect class=\"isi-biru\" x=\"441.0\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"496.0\" y=\"30\" text-anchor=\"middle\">Anggota</text><line class=\"garis-putus\" x1=\"496.0\" y1=\"40\" x2=\"496.0\" y2=\"280\"/><rect class=\"isi-biru\" x=\"577.0\" y=\"10\" width=\"110\" height=\"30\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"632.0\" y=\"30\" text-anchor=\"middle\">Denda</text><line class=\"garis-putus\" x1=\"632.0\" y1=\"40\" x2=\"632.0\" y2=\"280\"/><rect class=\"garis\" x=\"39.0\" y=\"168\" width=\"642.0\" height=\"104\" fill=\"none\"/><rect class=\"isi-kuning\" x=\"39.0\" y=\"168\" width=\"36\" height=\"18\" rx=\"2\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal teks-gelap\" x=\"57.0\" y=\"181\" text-anchor=\"middle\">opt</text><text class=\"teks-redup teks-kecil\" x=\"83.0\" y=\"181\" text-anchor=\"start\">[hariTerlambat > 0]</text><line class=\"garis\" x1=\"91.0\" y1=\"70\" x2=\"221.0\" y2=\"70\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"156.0\" y=\"65\" text-anchor=\"middle\">tutup(tglKembali)</text><path class=\"garis\" d=\"M224.0,100 h26 v14 h-26\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"256.0\" y=\"110\" text-anchor=\"start\">hariTerlambat</text><line class=\"garis\" x1=\"227.0\" y1=\"140\" x2=\"357.0\" y2=\"140\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"292.0\" y=\"135\" text-anchor=\"middle\">kembalikan()</text><line class=\"garis\" x1=\"227.0\" y1=\"196\" x2=\"493.0\" y2=\"196\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"360.0\" y=\"191\" text-anchor=\"middle\">tarif()</text><line class=\"garis-putus\" x1=\"493.0\" y1=\"222\" x2=\"227.0\" y2=\"222\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"217\" text-anchor=\"middle\">tarif</text><line class=\"garis\" x1=\"227.0\" y1=\"250\" x2=\"629.0\" y2=\"250\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"428.0\" y=\"245\" text-anchor=\"middle\">«create»</text></svg>",
+     "caption": "Salah satu jawaban untuk pengembalian buku"
+    }
+   ]
+  },
+  {
+   "judul": "Lima pemeriksaan sebelum dikumpulkan dan kesalahan yang berulang",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Letakkan skenario, diagram kelas, dan diagram sekuens berdampingan, lalu jalankan lima pemeriksaan."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "No",
+      "Pemeriksaan",
+      "Pertanyaan"
+     ],
+     "baris": [
+      [
+       "1",
+       "Lifeline",
+       "Tiap lifeline adalah aktor pada use case atau kelas pada diagram kelas?"
+      ],
+      [
+       "2",
+       "Pesan",
+       "Tiap panah penuh yang masuk punya operasi bernama sama pada kelas penerima?"
+      ],
+      [
+       "3",
+       "Kebergantungan",
+       "Tiap panah penuh A ke B punya asosiasi atau dependensi A ke B, tanpa melanggar lapisan?"
+      ],
+      [
+       "4",
+       "Langkah",
+       "Tiap langkah skenario terlihat pada diagram, dalam urutan yang sama?"
+      ],
+      [
+       "5",
+       "Eksepsi",
+       "Tiap jalur eksepsi pada skenario punya cabang pada sebuah fragmen?"
+      ]
+     ],
+     "caption": "Lima pemeriksaan diagram sekuens"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Menggambar diagram sekuens hampir selalu memunculkan operasi yang belum ada di diagram kelas, dan kadang kelas yang belum ada. Itu hasil yang diharapkan: perbarui diagram kelasnya. Diagram kelas yang tidak berubah setelah diagram sekuens digambar patut dicurigai belum diperiksa."
+    },
+    {
+     "t": "h",
+     "x": "Tujuh kesalahan yang berulang"
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "items": [
+      "Lifeline berupa nama golongan: front end, back end, database, sistem.",
+      "Lifeline yang tidak ada di diagram kelas.",
+      "Pesan berupa kalimat (sistem memeriksa lalu mencatat) dan memuat dua pekerjaan.",
+      "Pesan yang membaca atau menulis data objek lain secara langsung (getStatus, setStatus): semua keputusan menumpuk di satu lifeline.",
+      "Balikan tidak digambar padahal hasilnya dipakai pada pesan berikutnya.",
+      "Jalur eksepsi tidak digambar, atau fragmennya berisi kondisi yang tidak ada di skenario.",
+      "Tingkat masalah dan tingkat solusi dicampur: fungsi dan kelas berdampingan sebagai lifeline."
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Menemukan cacat pada diagram peminjaman",
+     "soal": "Sebuah diagram punya lifeline Layar, LayananSirkulasi, Eksemplar, dan Database. Pesannya: LayananSirkulasi ke Database berisi cek jumlah pinjaman; ke Eksemplar getStatus() lalu setStatus(dipinjam); ke Database insert peminjaman; satu pesan berbunyi memeriksa lalu mencatat. Tidak ada fragmen. Temukan minimal empat cacat dan perbaikan terkecilnya.",
+     "langkah": [
+      {
+       "judul": "Database sebagai lifeline",
+       "x": "Tidak ada di diagram kelas dan lapisan domain dilompati. Ganti dengan RepositoriPeminjaman."
+      },
+      {
+       "judul": "Jumlah pinjaman ditanyakan ke Database",
+       "x": "Anggota, pemilik batas pinjam, tidak ikut. Kirim pinjam(eksemplar) kepada Anggota."
+      },
+      {
+       "judul": "getStatus dan setStatus",
+       "x": "Kendali terpusat dan model domain anemik. Ganti dengan tersedia?() dan tandaiDipinjam()."
+      },
+      {
+       "judul": "Pesan berupa kalimat dan dua pekerjaan",
+       "x": "Tidak ada operasi yang dapat dicocokkan. Ganti dengan pinjamkan(kode)."
+      },
+      {
+       "judul": "Peminjaman tidak pernah dibuat",
+       "x": "Langkah 5 tidak dikerjakan. Tambahkan create dari objek domain Anggota."
+      },
+      {
+       "judul": "Tidak ada fragmen",
+       "x": "Batas pinjam tercapai tidak tertangani. Tambahkan alt."
+      }
+     ],
+     "jawaban": "Enam cacat; semuanya lolos pemeriksaan sintaks alat gambar apa pun."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Diagram dari AI belum tentu cocok",
+     "x": "Dua studi tentang diagram sekuens buatan model bahasa menunjukkan pola serupa. Ferrari dkk. (2024), dengan 28 dokumen kebutuhan dan ChatGPT, menemukan istilah dan notasi umumnya rapi tetapi kelengkapan dan kebenaran lemah. MermaidSeqBench (2026), dengan 132 kasus dan model terbuka berukuran kecil sampai menengah, menemukan sintaks bernilai tertinggi sedangkan penanganan galat termasuk yang terendah. Model yang lebih baru mungkin lebih baik; kedua studi tidak mengujinya. Diagram yang rapi belum tentu cocok dengan skenario dan diagram kelasmu; alat yang menggambarnya tidak melihat kedua dokumen itu kecuali kamu memberikannya. Lima pemeriksaan tetap pekerjaanmu, dan pemakaian AI dicatat di AI-USAGE.md seperti tugas lain."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Diagram sekuens menjawab siapa meminta apa kepada siapa dalam urutan apa, untuk satu skenario.",
+  "Ranah masalah: lifeline aktor atau fungsi. Ranah solusi: aktor atau komponen dan objek dari rancangan. Jangan dicampur.",
+  "Panah penuh adalah permintaan menjalankan tanggung jawab dan mengikuti kebergantungan di diagram kelas; tidak melompati lapisan.",
+  "Jalur eksepsi diturunkan dari syarat pakai kontrak dan digambar dengan fragmen alt, opt, loop, ref.",
+  "Lima pemeriksaan: lifeline, pesan, kebergantungan, langkah, eksepsi; diagram kelas diperbarui sesudahnya.",
+  "Diagram yang tepat tetap bercerita setelah label pesan dihapus."
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "Lifeline",
+   "belakang": "Garis putus-putus tegak di bawah peserta (aktor atau kelas); waktu berjalan ke bawah."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Panah penuh dan panah putus-putus",
+   "belakang": "Penuh: permintaan menjalankan tanggung jawab. Putus-putus: balikan hasil."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Fragmen alt",
+   "belakang": "Dua cabang atau lebih; tepat satu yang dijalankan. Dipakai untuk jalur eksepsi."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Fragmen opt",
+   "belakang": "Satu bagian yang hanya dijalankan bila syaratnya benar."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Fragmen loop dan ref",
+   "belakang": "loop: bagian diulang selama syarat benar. ref: rujukan ke diagram sekuens lain."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Dua tingkat diagram sekuens",
+   "belakang": "Ranah masalah (apa yang harus terjadi) dan ranah solusi (bagaimana rancangan mengerjakannya); jangan dicampur."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lifeline sah di ranah solusi",
+   "belakang": "Aktor, serta komponen atau objek yang ada di diagram kelas atau arsitektur."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Uji ganti-nama",
+   "belakang": "Bila cara pelaksanaan diganti, apakah nama lifeline harus ikut berganti? Bila ya, gagal."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Uji cerita",
+   "belakang": "Hapus semua label pesan; diagram yang tepat tetap bercerita."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima pemeriksaan diagram sekuens",
+   "belakang": "Lifeline, pesan, kebergantungan, langkah, eksepsi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Sumber jalur eksepsi",
+   "belakang": "Tiap syarat pakai kontrak objek yang dapat gagal adalah satu jalur eksepsi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Setelah menggambar sekuens",
+   "belakang": "Perbarui diagram kelas: operasi atau kelas baru hampir selalu muncul."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b04-1",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Pada diagram sekuens tingkat ranah solusi untuk sistem toko daring, lifeline manakah yang sah?",
+   "pilihan": [
+    "Front End",
+    "Tabel pesanan",
+    "LayananPemesanan (kelas pada diagram kelas)",
+    "Halaman keranjang"
+   ],
+   "jawaban": "LayananPemesanan (kelas pada diagram kelas)",
+   "pembahasan": "Lifeline ranah solusi adalah aktor atau komponen atau objek dari rancangan. Front End adalah nama golongan, tabel adalah cara penyimpanan, dan halaman adalah alur navigasi."
+  },
+  {
+   "id": "b04-2",
+   "level": 1,
+   "tipe": "benar-salah",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Tentukan benar atau salah:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A. Panah penuh berarti permintaan menjalankan satu tanggung jawab yang operasinya dimiliki penerima.",
+      "B. Panah penuh boleh melompati lapisan domain langsung ke lapisan data tanpa melanggar aturan.",
+      "C. Jalur eksepsi digambar dengan fragmen alt.",
+      "D. Diagram kelas tidak perlu diperbarui setelah diagram sekuens selesai."
+     ]
+    }
+   ],
+   "jawaban": "A benar, B salah, C benar, D salah",
+   "pembahasan": "B salah: panah penuh tidak melompati lapisan. D salah: diagram sekuens hampir selalu memunculkan operasi atau kelas baru sehingga diagram kelas harus diperbarui."
+  },
+  {
+   "id": "b04-3",
+   "level": 2,
+   "tipe": "isian",
+   "soal": "Pada diagram sekuens, sebuah bagian hanya dijalankan bila syarat tertentu benar, misalnya denda hanya dibuat bila hari terlambat lebih dari nol. Tuliskan kata kunci fragmen yang tepat.",
+   "cek": [
+    {
+     "label": "Kata kunci fragmen",
+     "teks": [
+      "opt"
+     ]
+    }
+   ],
+   "jawaban": "opt",
+   "pembahasan": "opt untuk satu bagian yang bersyarat. alt dipakai bila ada dua cabang atau lebih dan tepat satu yang dijalankan."
+  },
+  {
+   "id": "b04-4",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Sebuah sistem punya tiga use case. Ketentuan skenario (bab-02) meminta minimal dua jalur eksepsi per use case. Berapa jalur eksepsi minimal yang harus punya cabang fragmen pada seluruh diagram sekuens sistem itu?",
+   "cek": [
+    {
+     "label": "Jumlah jalur eksepsi minimal",
+     "nilai": 6
+    }
+   ],
+   "jawaban": "6",
+   "pembahasan": "Tiap jalur eksepsi pada skenario harus punya cabang pada sebuah fragmen. Tiga use case dikali dua jalur eksepsi menghasilkan enam."
+  }
+ ]
+}
