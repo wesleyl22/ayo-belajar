@@ -578,6 +578,10 @@
    "judul": "Prosedur membuat diagram kelas dari nol",
    "blok": [
     {
+     "t": "p",
+     "x": "Perancangan berbasis tanggung jawab berjalan dalam tujuh langkah, dari cerita sampai diagram. Empat langkah pertama sudah kamu kerjakan lewat bagian sebelumnya; tiga langkah terakhir memakai stereotipe, gaya kendali, dan notasi relasi."
+    },
+    {
      "t": "langkah",
      "items": [
       {
