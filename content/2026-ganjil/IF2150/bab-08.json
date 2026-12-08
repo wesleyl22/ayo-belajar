@@ -143,8 +143,11 @@
      "caption": "Praktik CI dengan ukurannya (DORA; Fowler, 2024)"
     },
     {
+     "t": "h",
+     "x": "Jebakan yang kerap terjadi"
+    },
+    {
      "t": "list",
-     "judul": "Jebakan yang kerap terjadi",
      "items": [
       "Langkah build masih manual: mudah keliru dan tidak terdokumentasi.",
       "Hanya pengujian end-to-end, tanpa unit test yang cepat.",
@@ -197,8 +200,11 @@
      "caption": "Tiap tahap yang gagal menghentikan pipeline dan memblokir merge"
     },
     {
+     "t": "h",
+     "x": "Pipeline dan aturan merge"
+    },
+    {
      "t": "list",
-     "judul": "Pipeline dan aturan merge",
      "items": [
       "Aturan T9: main dilindungi; perubahan lewat merge request yang ditinjau.",
       "Syarat tambahan: merge hanya bila pipeline berhasil (di GitLab: setelan Pipelines must succeed).",
@@ -224,8 +230,11 @@
      }
     },
     {
+     "t": "h",
+     "x": "Menjaga pipeline tetap cepat"
+    },
+    {
      "t": "list",
-     "judul": "Menjaga pipeline tetap cepat",
      "items": [
       "Hapus test yang menguji hal yang sama berulang kali.",
       "Pastikan unit test tidak menyentuh basis data atau jaringan.",
@@ -418,8 +427,11 @@
      "caption": "Rantai di riwayat versi: git log --oneline --graph"
     },
     {
+     "t": "h",
+     "x": "Mata rantai yang hilang"
+    },
+    {
      "t": "list",
-     "judul": "Mata rantai yang hilang",
      "items": [
       "Commit tanpa Refs: kode tidak terhubung ke laporan.",
       "Perbaikan tanpa test regresi: cacat yang sama dapat kembali.",
@@ -609,8 +621,11 @@
      "caption": "Empat aktivitas SCM menurut Sommerville, dipetakan ke repositori tim"
     },
     {
+     "t": "h",
+     "x": "Proses manajemen perubahan"
+    },
+    {
      "t": "list",
-     "judul": "Proses manajemen perubahan",
      "items": [
       "Dimulai saat pelanggan menyerahkan formulir permintaan perubahan (CRF): laporan bug dengan gejalanya, atau permintaan fungsi tambahan.",
       "Permintaan diperiksa sahih atau tidak; tidak semua perlu tindakan. Lalu modul yang terdampak dinilai dan biayanya ditaksir.",

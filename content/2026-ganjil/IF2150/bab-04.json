@@ -382,8 +382,11 @@
      "caption": "Batas pinjam tercapai digambar dengan fragmen alt: cabang bawah tidak memuat create maupun tandaiDipinjam"
     },
     {
+     "t": "h",
+     "x": "Membaca fragmen itu"
+    },
+    {
      "t": "list",
-     "judul": "Membaca fragmen itu",
      "urut": true,
      "items": [
       "Yang memutuskan penolakan adalah Anggota, karena Anggota pemilik syarat pakainya.",

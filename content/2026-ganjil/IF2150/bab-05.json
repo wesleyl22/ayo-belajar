@@ -290,8 +290,11 @@
      "caption": "Lima tingkat pengujian menurut ISTQB CTFL v4.0"
     },
     {
+     "t": "h",
+     "x": "Tingkat bukan tahap"
+    },
+    {
      "t": "list",
-     "judul": "Tingkat bukan tahap",
      "items": [
       "Tingkat berbeda menurut benda yang diuji dan acuannya, bukan menurut urutan kerja; tim yang menguji otomatis menjalankan beberapa tingkat bersama.",
       "Teknik pada bab ini berlaku juga di tingkat sistem: use case mengembalikan buku memakai partisi keterlambatan yang sama, hanya expected result-nya bertambah menjadi tampilan layar dan data tersimpan.",
@@ -831,8 +834,11 @@
      }
     },
     {
+     "t": "h",
+     "x": "Batas verifikasi formal"
+    },
+    {
      "t": "list",
-     "judul": "Batas verifikasi formal",
      "items": [
       "Bukti hanya sekuat spesifikasinya: pertanyaan 30 hari tetap pertanyaan validasi.",
       "Bergantung pada kompilator, perangkat keras, dan bagian yang tidak diverifikasi.",

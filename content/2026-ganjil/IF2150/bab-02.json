@@ -482,8 +482,11 @@
      "x": "Dalam alur kerja berbantuan agen, urutannya spesifikasi, rencana, tugas, lalu kode. Spesifikasi adalah artefak utama yang dibaca agen, bukan dokumen yang ditulis setelahnya. Perkakas yang mapan pada 2025 sampai 2026 antara lain GitHub Spec Kit, AWS Kiro, dan OpenSpec."
     },
     {
+     "t": "h",
+     "x": "Isi spesifikasi menurut Spec Kit"
+    },
+    {
      "t": "list",
-     "judul": "Isi spesifikasi menurut Spec Kit",
      "items": [
       "User story",
       "Kriteria penerimaan",
@@ -532,8 +535,11 @@
      "caption": "Rantai keterlacakan. Keb-NF menyumbang ukuran dan ambang ke kriteria penerimaan, bukan use case tersendiri"
     },
     {
+     "t": "h",
+     "x": "Tiga pertanyaan yang menuntut keterlacakan"
+    },
+    {
      "t": "list",
-     "judul": "Tiga pertanyaan yang menuntut keterlacakan",
      "urut": true,
      "items": [
       "Keb-F-07 berubah. Kasus uji mana yang harus dijalankan ulang?",

@@ -20,8 +20,11 @@
      "x": "Tabel test case di [[bab-05]] belum memeriksa apa pun. Test harus bisa dijalankan ulang setiap kode berubah, oleh siapa pun, dalam hitungan detik. Itulah pekerjaan unit test otomatis."
     },
     {
+     "t": "h",
+     "x": "Empat komponen kerangka pengujian"
+    },
+    {
      "t": "list",
-     "judul": "Empat komponen kerangka pengujian",
      "items": [
       "**Fungsi uji**: pytest mencari fungsi test_* di berkas test_*.py.",
       "**Assertion**: membandingkan hasil dengan expected result.",
@@ -139,8 +142,11 @@
      "caption": "Lima baris pertama tabel U1 sampai U12; baris lain berpola sama"
     },
     {
+     "t": "h",
+     "x": "Supaya tetap tertelusur ke tabel"
+    },
+    {
      "t": "list",
-     "judul": "Supaya tetap tertelusur ke tabel",
      "items": [
       "Pakai ID dari tabel pada tiap baris, supaya [U5-telat-30] muncul di laporan.",
       "Pakai besaran spesifikasi sebagai masukan: telat, bukan dua tanggal.",
@@ -283,8 +289,11 @@
      "caption": "Verifikasi perilaku dengan mock: bila kembalikan menyimpan dua kali, test gagal dengan pesan dipanggil 2 kali"
     },
     {
+     "t": "h",
+     "x": "Kapan mock tidak dipakai"
+    },
+    {
      "t": "list",
-     "judul": "Kapan mock tidak dipakai",
      "items": [
       "Ganti batas sistem, bukan logika domain: basis data, jam, jaringan, layanan luar.",
       "Utamakan verifikasi keadaan; mock bila interaksinya sendiri yang dispesifikasikan.",
@@ -378,8 +387,11 @@
      "caption": "Stub yang menutupi cacat: lulus dengan urutan argumen apa pun"
     },
     {
+     "t": "h",
+     "x": "Tiga pelajaran"
+    },
+    {
      "t": "list",
-     "judul": "Tiga pelajaran",
      "items": [
       "Test double menutupi cacat pada kontrak yang digantikannya.",
       "Test yang menangkapnya sudah melampaui satu unit: itu pengujian integrasi.",
@@ -489,8 +501,11 @@
      "caption": "Tiga sumber expected result (Barr dkk., 2015)"
     },
     {
+     "t": "h",
+     "x": "Fuzzing"
+    },
+    {
      "t": "list",
-     "judul": "Fuzzing",
      "items": [
       "Masukan acak atau rusak dalam jumlah sangat besar.",
       "Oracle tersirat: crash atau eksepsi yang tidak tertangani.",
@@ -549,8 +564,11 @@
      "caption": "Lima property terhadap lima mutant. Hasil ini sudah dicek dengan menjalankan tiap mutant"
     },
     {
+     "t": "h",
+     "x": "Pembangkit berbasis kode"
+    },
+    {
      "t": "list",
-     "judul": "Pembangkit berbasis kode",
      "items": [
       "Mencari masukan yang memperbesar coverage dan mencatat keluaran saat itu sebagai assertion (contoh: EvoSuite, Randoop, Pynguin).",
       "Tepat untuk mengunci perilaku sebelum merapikan modul lama, dan untuk menemukan eksepsi tak terduga.",

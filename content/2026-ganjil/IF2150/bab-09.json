@@ -51,8 +51,11 @@
      "x": "Dua kejadian yang sering terjadi di tim: Anda mengubah satu bagian program dan berfungsi, rekan mengubah bagian lain dan berfungsi, tetapi setelah digabung program rusak, dan tidak ada yang tahu apa saja yang berubah. Atau Anda dan rekan sama-sama memperbaiki satu kelas, lalu bagaimana menggabungkannya? Kendali versi menjawab keduanya, dan riwayatnya menjadi bukti kerja tim."
     },
     {
+     "t": "h",
+     "x": "Yang dilakukan sistem kendali versi"
+    },
+    {
      "t": "list",
-     "judul": "Yang dilakukan sistem kendali versi",
      "items": [
       "Menyimpan banyak versi lama dan baru dari semua hal, bukan hanya kode sumber.",
       "Meminta komentar pada tiap perubahan.",
@@ -197,8 +200,11 @@
      "caption": "Urutan kerja satu issue; pull sebelum mulai agar bekerja di atas main terbaru"
     },
     {
+     "t": "h",
+     "x": "Konsep kuliah sebelumnya"
+    },
+    {
      "t": "list",
-     "judul": "Konsep kuliah sebelumnya",
      "items": [
       "**Check out**: berkas diambil dari repositori sebelum diubah. Sebagian sistem mengunci berkas (locking) sehingga hanya satu orang menyunting; masalahnya orang lupa membuka kunci atau menyunting salinan pribadi.",
       "**Check in** atau commit: kumpulan berkas yang dicatat beserta beda dengan versi induk, nama pengguna, dan metadata; dapat diekspor sebagai patch.",
@@ -391,8 +397,11 @@
      "caption": "Format pesan commit (Conventional Commits 1.0.0): jenis feat, fix, docs, refactor, test, chore"
     },
     {
+     "t": "h",
+     "x": "Aturan praktis"
+    },
+    {
      "t": "list",
-     "judul": "Aturan praktis",
      "items": [
       "Satu commit sama dengan satu perubahan yang dapat dijelaskan dalam satu kalimat.",
       "Subjek yang memerlukan kata dan: pecah menjadi dua commit.",
@@ -455,8 +464,11 @@
    "judul": "Code review, aturan repositori, dan pengungkapan AI",
    "blok": [
     {
+     "t": "h",
+     "x": "Empat pertanyaan peninjau, dalam urutan ini"
+    },
+    {
      "t": "list",
-     "judul": "Empat pertanyaan peninjau, dalam urutan ini",
      "urut": true,
      "items": [
       "Apakah perubahan ini merealisasikan issue yang disebut, dan hanya itu?",

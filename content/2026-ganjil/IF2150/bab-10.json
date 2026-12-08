@@ -1,0 +1,633 @@
+{
+ "id": "bab-10",
+ "nomor": 10,
+ "judul": "Lini produk perangkat lunak",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-08"
+ ],
+ "sumber": "Deck 2025 15a Software Product Line (hlm. 1–89); slide 2026 belum ada, memakai slide 2025 karena topik ini keluar di UAS tahun lalu",
+ "satuKalimat": "SPLE membangun platform sekali lewat domain engineering lalu menurunkan banyak produk lewat application engineering dengan mengikat variabilitas.",
+ "jembatan": "Pada [[bab-08]] manajemen konfigurasi mengelola versi dan rilis satu produk; bab ini mengelola banyak varian produk dari satu platform. Bab ini memakai slide 2025 karena slide 2026 belum tersedia dan topiknya keluar di UAS tahun lalu.",
+ "bagian": [
+  {
+   "judul": "Mengapa lini produk",
+   "blok": [
+    {
+     "t": "istilah",
+     "judul": "Istilah SPLE",
+     "items": [
+      {
+       "term": "Lini produk perangkat lunak",
+       "en": "software product line (SPL)",
+       "arti": "Keluarga produk yang dibangun dari platform bersama dengan variasi terkendali."
+      },
+      {
+       "term": "Platform",
+       "en": "platform",
+       "arti": "Himpunan subsistem dan antarmuka yang membentuk struktur bersama untuk menurunkan banyak produk."
+      },
+      {
+       "term": "Kustomisasi massal",
+       "en": "mass customization",
+       "arti": "Kemampuan menghasilkan produk yang disesuaikan per pelanggan dengan biaya mendekati produksi massal."
+      },
+      {
+       "term": "Variabilitas",
+       "en": "variability",
+       "arti": "Kemampuan atau kecenderungan artefak untuk berubah menurut produk."
+      },
+      {
+       "term": "Titik variasi",
+       "en": "variation point",
+       "arti": "Representasi subjek variabilitas di artefak domain, lengkap dengan konteksnya."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Dua cara membuat banyak produk: membuatnya satu per satu, atau memakai lini produksi bersama seperti pada Ford Model T. Produksi massal murah dan cepat tetapi sulit disesuaikan; produksi individual mudah disesuaikan tetapi mahal dan lambat. Lini produk perangkat lunak mengambil kelebihan keduanya."
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Rekayasa lini produk perangkat lunak (SPLE)",
+     "x": "Paradigma pengembangan aplikasi (sistem intensif perangkat lunak dan produk perangkat lunak) dengan memakai platform dan kustomisasi massal. Kuncinya adalah penggabungan sistematis keduanya: platform memberi dasar teknologi yang dipakai ulang, kustomisasi massal memberi produk yang sesuai keinginan pelanggan. Variasi perangkat lunak dapat diimplementasikan lebih luwes daripada perangkat keras."
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "judul": "Platform",
+     "x": "Platform adalah dasar teknologi tempat teknologi atau proses lain dibangun. Pada mobil, platform awalnya lantai, suspensi, dan rangka samping, lalu bertambah; bagian termahal untuk dirancang itu dipakai untuk banyak tipe mobil sehingga biaya tiap tipe turun. Pada perangkat lunak, platform adalah himpunan subsistem dan antarmuka yang membentuk struktur bersama (Meyer dan Lehnerd, 1997); contoh Android sebagai platform bagi banyak lini ponsel."
+    },
+    {
+     "t": "h",
+     "x": "Menyiapkan produk yang dikustomisasi"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Membuat platform: umum dulu, perbedaan kemudian.",
+      "Menyiapkan fleksibilitas dan variabilitas, termasuk berbagi platform antarlini produk.",
+      "Menata ulang organisasi: unit baru, proses dan alur kerja baku, didukung manajemen."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Fleksibilitas",
+     "x": "Artefak harus cukup adaptif untuk dipakai di berbagai sistem dalam lini produk. Fleksibilitas datang dengan batasan: sebagian fitur atau kebutuhan tidak dapat dipenuhi. Perlu ditetapkan lebih dulu realisasi yang mungkin dan tempat tepat produk boleh berbeda, supaya yang sama sebanyak mungkin. Fleksibilitas ini disebut variabilitas."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Motivasi",
+      "Catatan"
+     ],
+     "baris": [
+      [
+       "Biaya pengembangan turun",
+       "Butuh investasi awal; biasanya balik modal sekitar tiga sistem"
+      ],
+      [
+       "Mutu naik",
+       "Artefak dipakai dan diuji berulang"
+      ],
+      [
+       "Waktu ke pasar lebih singkat",
+       "Produk baru diturunkan dari platform"
+      ],
+      [
+       "Biaya pemeliharaan turun",
+       "Perbaikan di platform dinikmati semua produk"
+      ],
+      [
+       "Mengelola kerumitan dan evolusi",
+       "Kerumitan dari perangkat keras ke perangkat lunak"
+      ],
+      [
+       "Manfaat bagi pelanggan",
+       "Harga lebih murah, tampilan dan rasa seragam"
+      ]
+     ],
+     "caption": "Alasan memakai SPLE"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Pakai ulang tradisional",
+      "poin": [
+       "Komponen terlalu kaya informasi, kecil peluang cocok",
+       "Kebutuhan pengguna sangat beragam",
+       "Sindrom Not Invented Here",
+       "Arsitektur tidak cocok: komponen lebih dari sekadar fungsi",
+       "Perpustakaan besar akhirnya menganggur"
+      ]
+     },
+     "kanan": {
+      "judul": "Pakai ulang ala lini produk",
+      "poin": [
+       "Khusus domain",
+       "Berpusat pada arsitektur",
+       "Menyimpan pengetahuan domain dan asumsinya",
+       "Bentuk pakai ulang yang diperlancar"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Prasyarat SPLE",
+     "x": "Teknologi pendukung yang memadai: berorientasi objek (enkapsulasi, penyembunyian informasi), teknologi komponen, pengikatan lambat (late binding) yang memungkinkan pilihan konfigurasi ditunda sampai jalan, middleware, dan manajemen konfigurasi. Kematangan proses: model proses seperti CMMI, rekayasa kebutuhan, dan teknik pemodelan seperti UML. Karakteristik dan keahlian domain, serta domain yang stabil."
+    }
+   ]
+  },
+  {
+   "judul": "Dua proses: domain dan aplikasi",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 250\"><title>Dua proses SPLE: domain engineering membangun platform, application engineering menurunkan produk darinya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-ungu\" x=\"20\" y=\"20\" width=\"330\" height=\"190\" rx=\"12\"/><text class=\"teks tebal\" x=\"185\" y=\"44\" text-anchor=\"middle\">Domain engineering</text><rect class=\"isi-biru\" x=\"370\" y=\"20\" width=\"330\" height=\"190\" rx=\"12\"/><text class=\"teks tebal\" x=\"535\" y=\"44\" text-anchor=\"middle\">Application engineering</text><rect class=\"isi-ungu\" x=\"60\" y=\"58\" width=\"250\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"185.0\" y=\"75.0\" text-anchor=\"middle\">Manajemen produk</text><rect class=\"isi-ungu\" x=\"60\" y=\"88\" width=\"250\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"185.0\" y=\"105.0\" text-anchor=\"middle\">Kebutuhan domain</text><rect class=\"isi-ungu\" x=\"60\" y=\"118\" width=\"250\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"185.0\" y=\"135.0\" text-anchor=\"middle\">Rancangan domain</text><rect class=\"isi-ungu\" x=\"60\" y=\"148\" width=\"250\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"185.0\" y=\"165.0\" text-anchor=\"middle\">Realisasi domain</text><rect class=\"isi-ungu\" x=\"60\" y=\"178\" width=\"250\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"185.0\" y=\"195.0\" text-anchor=\"middle\">Pengujian domain</text><rect class=\"isi-biru\" x=\"410\" y=\"58\" width=\"250\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"535.0\" y=\"77.0\" text-anchor=\"middle\">Kebutuhan aplikasi</text><rect class=\"isi-biru\" x=\"410\" y=\"94\" width=\"250\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"535.0\" y=\"113.0\" text-anchor=\"middle\">Rancangan aplikasi</text><rect class=\"isi-biru\" x=\"410\" y=\"130\" width=\"250\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"535.0\" y=\"149.0\" text-anchor=\"middle\">Realisasi aplikasi</text><rect class=\"isi-biru\" x=\"410\" y=\"166\" width=\"250\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"535.0\" y=\"185.0\" text-anchor=\"middle\">Pengujian aplikasi</text><line class=\"garis\" x1=\"350\" y1=\"115\" x2=\"370\" y2=\"115\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"360\" y=\"108\" text-anchor=\"middle\"></text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"232\" text-anchor=\"middle\">artefak domain (platform) mengalir ke application engineering; umpan balik mengalir kembali</text></svg>",
+     "caption": "Domain engineering membangun platform; application engineering menurunkan produk"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Proses",
+      "Definisi",
+      "Hasil"
+     ],
+     "baris": [
+      [
+       "Domain engineering",
+       "Proses SPLE yang mendefinisikan dan merealisasikan keumuman dan variabilitas lini produk",
+       "Platform: artefak domain yang dapat dilacak (kebutuhan, rancangan, realisasi, pengujian)"
+      ],
+      [
+       "Application engineering",
+       "Proses SPLE yang membangun aplikasi dengan memakai ulang artefak domain dan memanfaatkan variabilitas",
+       "Artefak aplikasi, termasuk aplikasi yang sudah dikonfigurasi dan diuji"
+      ]
+     ],
+     "caption": "Dua proses inti SPLE"
+    },
+    {
+     "t": "h",
+     "x": "Tujuan domain engineering"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Mendefinisikan keumuman dan variabilitas lini produk.",
+      "Menetapkan cakupan: aplikasi apa saja yang direncanakan.",
+      "Membangun artefak yang dapat dipakai ulang untuk mencapai variabilitas yang diinginkan."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Tujuan application engineering"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Memakai ulang aset domain setinggi mungkin.",
+      "Memanfaatkan keumuman dan variabilitas lini produk.",
+      "Mendokumentasikan artefak aplikasi dan mengaitkannya dengan artefak domain.",
+      "Mengikat variabilitas sesuai kebutuhan aplikasi dari kebutuhan, arsitektur, komponen, sampai test case.",
+      "Memperkirakan dampak perbedaan antara kebutuhan aplikasi dan kebutuhan domain."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Artefak",
+     "x": "Artefak pengembangan adalah gabungan artefak domain dan artefak aplikasi, mencakup kebutuhan, arsitektur, komponen, dan test. Artefak domain (aset domain) adalah artefak yang dapat dipakai ulang, dibuat di subproses domain engineering, dan disimpan di repositori bersama; ia dihubungkan oleh tautan keterlacakan. Artefak aplikasi adalah artefak aplikasi tertentu, banyak yang berupa instans artefak domain; model variabilitas ortogonal dipakai untuk mengikat variabilitas secara konsisten, dan tautan ke artefak domain memungkinkan melihat aplikasi mana yang terdampak bila artefak domain berubah."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Subproses domain",
+      "Masukan",
+      "Keluaran"
+     ],
+     "baris": [
+      [
+       "Manajemen produk",
+       "Tujuan perusahaan dari manajemen puncak",
+       "Peta jalan produk (product roadmap): fitur umum dan variabel beserta jadwal rilis"
+      ],
+      [
+       "Kebutuhan domain",
+       "Peta jalan produk",
+       "Kebutuhan yang dapat dipakai ulang dan model variabilitas; bukan spesifikasi aplikasi tertentu"
+      ],
+      [
+       "Rancangan domain",
+       "Kebutuhan domain dan model variabilitas",
+       "Arsitektur acuan dan model variabilitas yang diperhalus (termasuk variabilitas internal)"
+      ],
+      [
+       "Realisasi domain",
+       "Arsitektur acuan dan daftar artefak yang dibuat",
+       "Rancangan rinci dan implementasi komponen yang dapat dipakai ulang"
+      ],
+      [
+       "Pengujian domain",
+       "Kebutuhan, arsitektur acuan, rancangan komponen, komponen terimplementasi",
+       "Hasil uji dan artefak uji yang dapat dipakai ulang"
+      ]
+     ],
+     "caption": "Lima subproses domain engineering. Tiap subproses memperhalus variabilitas dari yang sebelumnya dan memberi umpan balik tentang kelayakannya"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Subproses aplikasi",
+      "Masukan",
+      "Keluaran"
+     ],
+     "baris": [
+      [
+       "Kebutuhan aplikasi",
+       "Kebutuhan domain, peta jalan, kebutuhan khusus pelanggan",
+       "Spesifikasi kebutuhan aplikasi; selisih (delta) dengan kemampuan platform dideteksi"
+      ],
+      [
+       "Rancangan aplikasi",
+       "Arsitektur acuan dan kebutuhan aplikasi",
+       "Arsitektur aplikasi, diturunkan dengan mengikat variabilitas"
+      ],
+      [
+       "Realisasi aplikasi",
+       "Arsitektur aplikasi dan artefak realisasi platform",
+       "Aplikasi yang berjalan beserta rancangan rinci"
+      ],
+      [
+       "Pengujian aplikasi",
+       "Artefak aplikasi, aplikasi, artefak uji dari domain testing",
+       "Laporan uji dan laporan masalah"
+      ]
+     ],
+     "caption": "Empat subproses application engineering"
+    },
+    {
+     "t": "h",
+     "x": "Perbedaan terhadap sistem tunggal"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Manajemen produk: platform bermakna strategis; produk berkerabat karena platform sama; memperkirakan perubahan fitur, aturan hukum, dan standar.",
+      "Kebutuhan domain: memilah kebutuhan yang umum dan yang berbeda, pilihan dicatat di model variabilitas.",
+      "Rancangan domain: mekanisme konfigurasi ditanam di arsitektur acuan; menetapkan bagian yang dikembangkan dan diuji di domain engineering serta bagian khusus aplikasi yang diuji di application engineering.",
+      "Realisasi domain: hasilnya komponen yang longgar terikat dan dapat dikonfigurasi, bukan aplikasi yang berjalan; antarmuka harus mendukung banyak konteks.",
+      "Kebutuhan aplikasi: sebagian besar diturunkan, tidak digali ulang; delta dinilai usaha adaptasinya agar keputusan trade-off dapat memperbanyak pakai ulang.",
+      "Rancangan aplikasi: diturunkan dari arsitektur acuan dengan mengikat variabilitas; boleh menolak perubahan struktur yang usahanya setara membangun dari nol.",
+      "Realisasi aplikasi: banyak komponen diturunkan dari platform, variabilitas diikat misalnya dengan nilai parameter konfigurasi."
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Pengujian pada domain dan aplikasi",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Pertanyaan UAS tahun lalu meminta perbedaan pengujian pada domain engineering dan application engineering. Intinya: pengujian domain tidak punya aplikasi yang berjalan, pengujian aplikasi punya."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Pengujian domain",
+      "poin": [
+       "Memvalidasi dan memverifikasi komponen yang dapat dipakai ulang terhadap spesifikasinya (kebutuhan, arsitektur, rancangan)",
+       "Tidak ada aplikasi yang berjalan; aplikasi hanya didefinisikan manajemen produk dan baru tersedia saat pengujian aplikasi",
+       "Hanya komponen tunggal dan gabungan bagian umum yang dapat diuji",
+       "Menghasilkan artefak uji yang dapat dipakai ulang untuk mengurangi usaha pengujian aplikasi"
+      ]
+     },
+     "kanan": {
+      "judul": "Pengujian aplikasi",
+      "poin": [
+       "Memvalidasi dan memverifikasi aplikasi terhadap spesifikasinya",
+       "Aplikasi sudah berjalan dan dikonfigurasi",
+       "Artefak uji sebagian besar diturunkan dari platform dengan memilih variant yang sesuai",
+       "Menambah uji untuk mendeteksi konfigurasi yang cacat dan memastikan hanya variant yang ditetapkan yang terikat",
+       "Menghitung cakupan dengan memperhitungkan bagian umum, bagian variabel yang dipakai ulang, dan bagian khusus aplikasi"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "judul": "Strategi menguji bagian variabel di domain",
+     "x": "Karena gabungan bagian variabel tidak punya aplikasi, pengujian domain dapat memilih: membuat aplikasi contoh (sample application), menyiapkan artefak uji variabel yang dilengkapi saat pengujian aplikasi, atau campuran keduanya."
+    },
+    {
+     "t": "contoh",
+     "judul": "Menjawab perbedaan pengujian domain dan aplikasi",
+     "soal": "Jelaskan perbedaan pengujian pada domain engineering dan application engineering dalam SPLE.",
+     "langkah": [
+      {
+       "judul": "Objek yang diuji",
+       "x": "Domain: komponen yang dapat dipakai ulang dan gabungan bagian umum, tanpa aplikasi berjalan. Aplikasi: aplikasi yang sudah berjalan."
+      },
+      {
+       "judul": "Artefak uji",
+       "x": "Domain menghasilkan artefak uji yang dapat dipakai ulang. Aplikasi menurunkan test dari platform dengan memilih variant."
+      },
+      {
+       "judul": "Fokus tambahan",
+       "x": "Aplikasi menambah uji untuk konfigurasi yang cacat dan memastikan variant yang terikat tepat sama dengan yang ditetapkan."
+      },
+      {
+       "judul": "Cakupan",
+       "x": "Domain menguji terhadap spesifikasi domain; aplikasi menghitung cakupan atas bagian umum, variabel, dan khusus."
+      }
+     ],
+     "jawaban": "Domain menguji komponen dan menyiapkan artefak uji reusable tanpa aplikasi berjalan; aplikasi menguji aplikasi nyata dengan test turunan platform plus uji konfigurasi."
+    }
+   ]
+  },
+  {
+   "judul": "Variabilitas",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 230\"><title>Tiga langkah variabilitas: subjek, titik variasi, variant</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"30\" y=\"70\" width=\"150\" height=\"54\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"105.0\" y=\"94.0\" text-anchor=\"middle\">Variability subject</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"105.0\" y=\"112.0\" text-anchor=\"middle\">apa yang bervariasi</text><rect class=\"isi-ungu\" x=\"285\" y=\"70\" width=\"150\" height=\"54\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"360.0\" y=\"94.0\" text-anchor=\"middle\">Variation point</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"112.0\" text-anchor=\"middle\">titik di artefak</text><rect class=\"isi-hijau\" x=\"540\" y=\"20\" width=\"150\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"615.0\" y=\"45.0\" text-anchor=\"middle\">Variant: LAN berkabel</text><rect class=\"isi-hijau\" x=\"540\" y=\"80\" width=\"150\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"615.0\" y=\"105.0\" text-anchor=\"middle\">Variant: LAN nirkabel</text><rect class=\"isi-merah\" x=\"540\" y=\"140\" width=\"150\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"615.0\" y=\"165.0\" text-anchor=\"middle\">Bukan variant: Bluetooth</text><line class=\"garis\" x1=\"180\" y1=\"97\" x2=\"285\" y2=\"97\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"435\" y1=\"90\" x2=\"540\" y2=\"40\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"435\" y1=\"100\" x2=\"540\" y2=\"100\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"435\" y1=\"110\" x2=\"540\" y2=\"160\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"232\" y=\"90\" text-anchor=\"middle\">1</text><text class=\"teks tebal\" x=\"488\" y=\"62\" text-anchor=\"middle\">3</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"214\" text-anchor=\"middle\">contoh: jenis jaringan, titik variasi Jaringan sistem, dua variant dipilih</text></svg>",
+     "caption": "Subjek, titik variasi, dan variant"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Istilah",
+      "Pertanyaan yang dijawab",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "Variability subject",
+       "Apa yang bervariasi?",
+       "Warna; metode pembayaran; mekanisme identifikasi"
+      ],
+      [
+       "Variability object",
+       "Bagaimana ia bervariasi?",
+       "Merah, hijau, biru; kartu kredit, tunai; keypad, pemindai sidik jari"
+      ],
+      [
+       "Variation point",
+       "Subjek di artefak domain lengkap dengan konteksnya",
+       "Warna mobil (konteks: mobil)"
+      ],
+      [
+       "Variant",
+       "Objek di artefak domain",
+       "Mobil merah, mobil hijau"
+      ]
+     ],
+     "caption": "Subjek dan objek adalah dunia nyata; titik variasi dan variant adalah representasinya di artefak domain"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "judul": "Tidak semua objek menjadi variant",
+     "x": "Pabrik mobil boleh hanya membuat mobil merah dan hijau, sehingga hanya dua variant itu yang didefinisikan; kuning tidak dianggap variant, misalnya karena alasan pasar. Titik variasi tetap berlaku untuk semua jenis artefak: kebutuhan, arsitektur, rancangan, kode, dan test."
+    },
+    {
+     "t": "langkah",
+     "judul": "Tiga langkah mendefinisikan variabilitas",
+     "items": [
+      {
+       "judul": "Identifikasi subjek",
+       "x": "Insinyur otomasi rumah mengusulkan berbagai cara komunikasi (LAN berkabel, LAN nirkabel, Bluetooth, jalur listrik); subjeknya jenis jaringan."
+      },
+      {
+       "judul": "Definisikan titik variasi",
+       "x": "Titik variasi Jaringan sistem otomasi rumah: sistem harus mendukung beberapa jaringan tanpa menyebut yang mana. Ia sudah memengaruhi artefak, misalnya perlu lapisan arsitektur yang menyeragamkan pandangan atas jaringan."
+      },
+      {
+       "judul": "Definisikan variant",
+       "x": "Dipilih LAN berkabel dan LAN nirkabel. Perangkat lunak harus mendukung keduanya, dan tetap siap menambah jenis jaringan lain."
+      }
+     ]
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Variabilitas dalam waktu",
+      "poin": [
+       "Versi artefak berbeda yang berlaku pada waktu berbeda",
+       "Contoh: titik variasi identifikasi kunci pintu hanya satu variant, kartu magnetik; kelak digantikan pemindai sidik jari"
+      ]
+     },
+     "kanan": {
+      "judul": "Variabilitas dalam ruang",
+      "poin": [
+       "Satu artefak berbentuk beda pada waktu yang sama",
+       "Contoh: titik variasi akses sistem memiliki empat variant: peramban web, ponsel (SMS), telepon (suara komputer), klien SSH"
+      ]
+     }
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Variabilitas eksternal",
+      "poin": [
+       "Terlihat oleh pelanggan",
+       "Penyebab: kebutuhan pemangku kepentingan, hukum dan standar",
+       "Contoh: pilihan keypad, kartu magnetik, atau pemindai sidik jari"
+      ]
+     },
+     "kanan": {
+      "judul": "Variabilitas internal",
+      "poin": [
+       "Tersembunyi dari pelanggan",
+       "Penyebab: penyempurnaan teknis, alasan teknis",
+       "Contoh: protokol jaringan dengan dua mode, satu untuk bandwidth tinggi dan satu untuk koreksi galat, dipilih pemasang menurut kualitas medium"
+      ]
+     }
+    },
+    {
+     "t": "h",
+     "x": "Penyebab variabilitas dan pemodelannya"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Penyebab: keinginan pelanggan dan batasan teknis, fungsi dan mutu, kebutuhan pelanggan berbeda, dan perangkat keras.",
+      "Variabilitas harus dapat dilacak di semua artefak; kerumitan dan keterkaitan bertambah ke arah piramida.",
+      "Pemodelan memakai model fitur ditambah pemetaan (feature model + mappings); pemetaan ini bagian dari kebutuhan, arsitektur, dan test."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Contoh domain otomasi rumah",
+     "x": "Tujuan: kenyamanan, keamanan, keselamatan jiwa, dan biaya rendah. Blok bangun: sensor dan aktuator, perangkat kendali pintar, gerbang rumah (server pusat dengan basis data pengguna dan alur kerja), dan jaringan. Variasi: antarmuka pengguna lokal dan jarak jauh, algoritma kendali sensor, tingkat keselamatan kegagalan, dan bantuan bagi lansia atau penyandang disabilitas."
+    },
+    {
+     "t": "contoh",
+     "judul": "Mengenali subjek, titik variasi, variant, internal atau eksternal",
+     "soal": "Sistem otomasi rumah: (a) pelanggan memilih kunci pintu keypad atau sidik jari. (b) pemasang memilih mode protokol berdasarkan hasil pengukuran kualitas jalur. (c) mula-mula hanya kartu magnetik, kelak diganti sidik jari. Tentukan subjek, titik variasi, variant, serta jenis variabilitasnya.",
+     "langkah": [
+      {
+       "judul": "(a)",
+       "x": "Subjek: mekanisme identifikasi. Titik variasi: identifikasi kunci pintu. Variant: keypad, sidik jari. Eksternal: terlihat pelanggan."
+      },
+      {
+       "judul": "(b)",
+       "x": "Subjek: mode protokol. Variant: mode bandwidth tinggi dan mode koreksi galat. Internal: dipilih pemasang karena alasan teknis."
+      },
+      {
+       "judul": "(c)",
+       "x": "Variabilitas dalam waktu: satu variant diganti variant lain pada waktu berbeda."
+      }
+     ],
+     "jawaban": "(a) eksternal; (b) internal; (c) dalam waktu."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "SPLE menggabungkan platform dan kustomisasi massal; biaya awal balik modal sekitar tiga sistem.",
+  "Domain engineering: manajemen produk, kebutuhan, rancangan, realisasi, pengujian domain; keluarannya platform.",
+  "Application engineering: kebutuhan, rancangan, realisasi, pengujian aplikasi; keluarannya produk dengan variabilitas terikat.",
+  "Pengujian domain tanpa aplikasi berjalan dan menghasilkan artefak uji reusable; pengujian aplikasi menurunkan test dan menguji konfigurasi.",
+  "Variabilitas: subjek, titik variasi, variant; dalam waktu atau ruang; eksternal atau internal.",
+  "Variabilitas harus dapat dilacak di semua artefak lewat model variabilitas."
+ ],
+ "flashcard": [
+  {
+   "jenis": "konsep",
+   "depan": "Definisi SPLE",
+   "belakang": "Paradigma mengembangkan aplikasi dengan platform dan kustomisasi massal."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Dua proses SPLE",
+   "belakang": "Domain engineering (membangun platform) dan application engineering (menurunkan produk)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima subproses domain engineering",
+   "belakang": "Manajemen produk, kebutuhan domain, rancangan domain, realisasi domain, pengujian domain."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat subproses application engineering",
+   "belakang": "Kebutuhan, rancangan, realisasi, pengujian aplikasi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Pengujian domain vs aplikasi",
+   "belakang": "Domain: tanpa aplikasi berjalan, hasilkan artefak uji reusable. Aplikasi: aplikasi berjalan, test turunan platform ditambah uji konfigurasi."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Variability subject",
+   "belakang": "Hal di dunia nyata yang bervariasi, misalnya warna."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Variation point",
+   "belakang": "Representasi subjek variabilitas di artefak domain, dengan konteks."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Variant",
+   "belakang": "Representasi objek variabilitas di artefak domain."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga langkah variabilitas",
+   "belakang": "Identifikasi subjek, definisikan titik variasi, definisikan variant."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Variabilitas eksternal vs internal",
+   "belakang": "Eksternal terlihat pelanggan; internal tersembunyi, bersebab teknis."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Variabilitas dalam waktu vs ruang",
+   "belakang": "Waktu: versi berbeda pada waktu berbeda. Ruang: bentuk berbeda pada waktu yang sama."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Keluaran manajemen produk",
+   "belakang": "Peta jalan produk: fitur umum dan variabel beserta jadwal rilis."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b10-1",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Pada SPLE, proses yang menghasilkan platform berisi artefak yang dapat dipakai ulang adalah",
+   "pilihan": [
+    "domain engineering",
+    "application engineering",
+    "system testing",
+    "release management"
+   ],
+   "jawaban": "domain engineering",
+   "pembahasan": "Application engineering justru memakai platform itu untuk menurunkan produk."
+  },
+  {
+   "id": "b10-2",
+   "level": 2,
+   "tipe": "benar-salah",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Tentukan benar atau salah:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A. Pengujian domain menguji aplikasi lengkap yang berjalan.",
+      "B. Pengujian aplikasi memakai ulang artefak uji dari pengujian domain.",
+      "C. Pemilihan mode protokol oleh pemasang adalah variabilitas internal.",
+      "D. Titik variasi sama artinya dengan variant."
+     ]
+    }
+   ],
+   "jawaban": "A salah, B benar, C benar, D salah",
+   "pembahasan": "A: tidak ada aplikasi berjalan di pengujian domain. D: titik variasi mewakili subjek, variant mewakili objek."
+  },
+  {
+   "id": "b10-3",
+   "level": 2,
+   "tipe": "isian",
+   "soal": "Keluaran subproses manajemen produk yang memuat fitur umum dan variabel beserta jadwal rilis disebut peta jalan produk atau product ...",
+   "cek": [
+    {
+     "label": "Istilah",
+     "teks": [
+      "roadmap",
+      "product roadmap"
+     ]
+    }
+   ],
+   "jawaban": "roadmap",
+   "pembahasan": "Peta jalan produk menjadi masukan domain requirements engineering."
+  },
+  {
+   "id": "b10-4",
+   "level": 3,
+   "tipe": "hitungan",
+   "soal": "Titik variasi akses sistem memiliki variant peramban web, SMS, telepon suara, dan klien SSH. Berapa jumlah variant yang harus disiapkan perangkat lunaknya?",
+   "cek": [
+    {
+     "label": "Jumlah variant",
+     "nilai": 4
+    }
+   ],
+   "jawaban": "4",
+   "pembahasan": "Variant adalah objek variabilitas yang dipilih; di sini empat dan semuanya harus didukung."
+  }
+ ]
+}

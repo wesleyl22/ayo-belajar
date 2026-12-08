@@ -78,8 +78,11 @@
      ]
     },
     {
+     "t": "h",
+     "x": "Yang tidak terlihat oleh unit test"
+    },
+    {
      "t": "list",
-     "judul": "Yang tidak terlihat oleh unit test",
      "items": [
       "Test double ditulis dari pemahaman penulis test. Bila pemahamannya keliru, test double keliru dengan cara yang sama, dan test lulus.",
       "kembalikan benar dan hitung_denda benar; cacatnya adalah anggapan pemanggil tentang komponen yang dipanggil.",
@@ -330,8 +333,11 @@
      "x": "Test gagal: jatuh_tempo disimpan sebagai tanggal tetapi dibaca sebagai teks '2026-11-02'. Ini salah paham antarmuka; perbaikannya di cari, yang mengubah teks menjadi tanggal. Tanpa test sempit, kegagalan yang sama muncul sebagai TypeError di hitung_denda, padahal fungsi itu benar. Karena itu bottom-up dimulai dari repositori: test sempit menunjuk repositori."
     },
     {
+     "t": "h",
+     "x": "Basis data uji"
+    },
+    {
      "t": "list",
-     "judul": "Basis data uji",
      "items": [
       "Pakai mesin basis data yang sama dengan lingkungan pakai: tipe data, urutan hasil, dan huruf besar-kecil dapat berbeda antarmesin.",
       "Mesin berbasis server dijalankan di container khusus pengujian; Testcontainers tersedia untuk Java, Python, dan JavaScript.",
