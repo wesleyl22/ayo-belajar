@@ -250,6 +250,11 @@
     {
      "t": "inti",
      "x": "Aktor ditentukan oleh peran dan hak akses, bukan oleh orangnya."
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "x": "Studi kasus UAS hampir selalu dimulai dari use case: muncul di 7 dari 11 UAS, dan UTS 2025/26 menanyakan include dibanding extend."
     }
    ]
   },

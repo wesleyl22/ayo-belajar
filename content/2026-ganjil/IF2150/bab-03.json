@@ -526,6 +526,11 @@
       }
      ],
      "jawaban": "Komposisi terlalu kuat dan multiplicity * melanggar batas sepuluh pinjaman."
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "x": "Diagram kelas ada di 10 dari 11 UAS, hampir selalu sebagai langkah terakhir studi kasus; UTS 2025/26 menanyakan agregasi dibanding pewarisan."
     }
    ]
   },

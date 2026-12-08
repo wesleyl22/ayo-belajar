@@ -133,6 +133,11 @@
      "jenis": "catatan",
      "judul": "Terpusat, tetapi pada tempatnya",
      "x": "Keputusan berada pada pemilik informasinya. Yang dicurigai adalah keputusan tentang data milik objek lain."
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "x": "Statechart muncul di 5 dari 11 UAS, umumnya sebagai tugas ketiga studi kasus untuk satu objek."
     }
    ]
   },
