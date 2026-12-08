@@ -409,6 +409,30 @@
       }
      ],
      "jawaban": "Katalog structurer; LayarSirkulasi user interfacer; Peminjaman information holder; RepositoriPeminjaman internal interfacer; LayananSirkulasi controller dan coordinator."
+    },
+    {
+     "t": "contoh",
+     "judul": "Kartu CRC untuk Mengembalikan Buku (UC-03)",
+     "soal": "Skenario normal: petugas memindai eksemplar yang dikembalikan. Sistem menutup peminjaman yang bersangkutan, mengembalikan status eksemplar menjadi tersedia, lalu menghitung denda bila pengembalian melewati jatuh tempo. Denda sebesar jumlah hari terlambat dikalikan tarif harian. Buat kartu CRC (kelas, tanggung jawab dengan mengetahui dan melakukan, kolaborator) dan satu kontrak untuk tanggung jawab menghitung denda.",
+     "langkah": [
+      {
+       "judul": "Peminjaman",
+       "x": "Mengetahui: jatuh tempo. Melakukan: menutup diri dan menghitung keterlambatan. Kolaborator: Eksemplar, Denda."
+      },
+      {
+       "judul": "Eksemplar",
+       "x": "Melakukan: menandai dirinya tersedia kembali."
+      },
+      {
+       "judul": "Denda",
+       "x": "Mengetahui: jumlah hari terlambat dan tarif. Melakukan: menghitung nilainya sendiri."
+      },
+      {
+       "judul": "Kontrak Peminjaman.hitungDenda(tanggalKembali)",
+       "x": "Syarat pakai: peminjaman masih berstatus aktif, dan tanggalKembali tidak lebih awal dari tanggalPinjam. Pasca-akibat: bila tanggalKembali melewati jatuhTempo, denda sama dengan hari terlambat dikali tarif harian; bila tidak terlambat, nol; perhitungan tidak mengubah data peminjaman selain menandainya sudah dihitung."
+      }
+     ],
+     "jawaban": "Tiga kartu (Peminjaman, Eksemplar, Denda) dan kontrak hitungDenda dengan syarat pakai serta pasca-akibat di atas."
     }
    ]
   },
@@ -417,7 +441,7 @@
    "blok": [
     {
      "t": "p",
-     "x": "Tiap kolaborator pada kartu CRC menjadi satu garis, dan tiap bentuk garis punya makna sendiri. Ada lima bentuk: asosiasi biasa, multiplicity, agregasi dan komposisi, generalisasi, dan dependensi."
+     "x": "Tiap kolaborator pada kartu CRC menjadi satu garis, dan tiap bentuk garis punya makna sendiri. Garis asosiasi biasa menjadi dasarnya, dan slide menyebut empat bentuk di atasnya: multiplicity, agregasi dan komposisi, generalisasi, dan dependensi."
     },
     {
      "t": "diagram",
@@ -470,7 +494,7 @@
        "LayananSirkulasi memakai PenghitungDenda saat menutup peminjaman"
       ]
      ],
-     "caption": "Lima relasi diagram kelas"
+     "caption": "Garis asosiasi dasar dan empat bentuk relasi diagram kelas"
     },
     {
      "t": "box",
@@ -563,7 +587,7 @@
       },
       {
        "judul": "Cacat 1: percabangan jenis anggota di pengendali",
-       "x": "AnggotaMahasiswa dan AnggotaDosen menjawab tarifnya sendiri; late binding memilih yang tepat."
+       "x": "AnggotaMahasiswa dan AnggotaDosen menjawab tarifnya sendiri; late binding memilih yang tepat. Perhitungan denda pindah ke Peminjaman dan perhitungan nilainya ke Denda."
       },
       {
        "judul": "Cacat 2: pengendali menulis status langsung ke Eksemplar",

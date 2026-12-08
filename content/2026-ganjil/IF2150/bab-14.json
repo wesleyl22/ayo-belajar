@@ -12,7 +12,7 @@
  ],
  "sumber": "Slide 11x01 Konstruksi Perangkat Lunak, hlm. 1–41; deck 2025 hlm. 8 dan 33 sebagai kutipan pendukung",
  "satuKalimat": "Konstruksi mengubah DPPL menjadi kode yang tertelusur ke rancangan, memakai standar koding yang ditegakkan alat, dan memeriksa kode buatan AI seperti kode orang lain.",
- "jembatan": "[[bab-13]] menilai rancangan sebelum dibangun, dan bab ini membangunnya menjadi kode. Setelah ini, bab pengujian dan kendali versi ([[bab-08]], [[bab-09]]) menjaga kode itu tetap benar.",
+ "jembatan": "[[bab-13]] menilai rancangan sebelum dibangun, dan bab ini membangunnya menjadi kode. Berikutnya, kendali versi ([[bab-09]]) mengatur bagaimana tim mengubah kode itu bersama, dan pengujian ([[bab-05]], [[bab-06]]) menurunkan kasus uji untuk hitung_denda.",
  "bagian": [
   {
    "judul": "Konstruksi dan rancangan",
@@ -577,7 +577,7 @@
      "langkah": [
       {
        "judul": "Temukan",
-       "x": "Blok try dengan except Exception lalu pass membuang semua kegagalan penyimpanan, namun fungsi tetap mengembalikan Berhasil (E). Tidak ada pemeriksaan kuota, padahal KF-07 mensyaratkannya (C). Tarif 1000 dihitung ulang di sini, padahal hitung_denda sudah ada (B, dan melanggar KNF-04). Tidak ada validasi id_anggota dan id_eksemplar (D). Fungsi memanggil repositori langsung dan mengubah status eksemplar sendiri, sedangkan DPPL memberi tugas itu kepada Peminjaman dan Koleksi (A)."
+       "x": "Kunci slide: blok try dengan except Exception lalu pass membuang semua kegagalan penyimpanan, namun fungsi tetap mengembalikan Berhasil (E); dan tidak ada pemeriksaan kuota padahal KF-07 mensyaratkannya (C). Analisis tambahan: tarif 1000 dihitung ulang di sini padahal hitung_denda sudah ada (B, dan melanggar KNF-04); id_anggota dan id_eksemplar tidak divalidasi (D); fungsi memanggil repositori langsung dan mengubah status eksemplar sendiri, sedangkan DPPL memberi tugas itu kepada Peminjaman dan Koleksi (A)."
       },
       {
        "judul": "Perbaikan minimal",
@@ -606,7 +606,7 @@
     },
     {
      "t": "p",
-     "x": "Topik berikutnya: kendali versi dan riwayat perubahan ([[bab-09]]) menjelaskan bagaimana lima orang mengubah kode yang sama tanpa saling menimpa dan bagaimana T9 dirilis, dan pengujian menurunkan kasus uji untuk hitung_denda, yaitu batas 30 hari dan batas harga buku. Refleksi satu menit: satu berkas di pohon tim yang belum punya asal di DPPL, dan apa yang akan dilakukan."
+     "x": "Topik berikutnya: kendali versi dan riwayat perubahan ([[bab-09]]) menjelaskan bagaimana lima orang mengubah kode yang sama tanpa saling menimpa dan bagaimana T9 dirilis, dan pengujian ([[bab-05]], [[bab-06]]) menurunkan kasus uji untuk hitung_denda, yaitu batas 30 hari dan batas harga buku. Refleksi satu menit: satu berkas di pohon tim yang belum punya asal di DPPL, dan apa yang akan dilakukan."
     }
    ]
   }

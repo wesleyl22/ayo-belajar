@@ -688,7 +688,7 @@
     {
      "t": "contoh",
      "judul": "Menemukan empat cacat Sistem Pendaftaran Ulang",
-     "soal": "Diagram berisi aktor Mahasiswa dan use case Login (di-include oleh Validasi Kode Kuliah), Tambah Usulan Kuliah, Ubah Usulan, Hapus Usulan, serta Cetak KSM yang tidak terhubung ke aktor mana pun. Temukan empat cacat dan satu perbaikan tiap cacat.",
+     "soal": "Diagram berisi aktor Mahasiswa dan use case Login (terhubung ke Validasi Kode Kuliah lewat «include»), Tambah Usulan, Ubah Usulan, Hapus Usulan, serta Cetak KSM yang tidak terhubung ke aktor mana pun. Temukan empat cacat dan satu perbaikan tiap cacat.",
      "langkah": [
       {
        "judul": "Login",
@@ -749,8 +749,8 @@
        "x": "Mengajukan Usulan, Melihat Usulan, Menyetujui Usulan, Menolak Usulan, Merevisi Usulan, Memeriksa Status Pembayaran, Melihat Daftar Kelas, Mencetak KSM."
       },
       {
-       "judul": "Menggabung dan menurunkan",
-       "x": "Menyetujui dan Menolak melayani tujuan yang sama, jadi bergabung menjadi Memutuskan Usulan. Merevisi dan Melihat Usulan turun menjadi jalur. Melihat Daftar Kelas dan Memeriksa Pembayaran disertakan lewat «include» karena dipakai bersama dengan aktor sekunder."
+       "judul": "Menggabung dan menurunkan (salah satu penafsiran)",
+       "x": "Menyetujui dan Menolak melayani tujuan yang sama, jadi bergabung menjadi Memutuskan Usulan. Merevisi dan Melihat Usulan turun menjadi jalur. Melihat Daftar Kelas dan Memeriksa Pembayaran disertakan lewat «include» pada hasil di slide, yang menghubungkannya dengan aktor sekunder SIKAD dan SISKEU."
       }
      ],
      "jawaban": "Salah satu hasil yang sah ada pada diagram berikut."

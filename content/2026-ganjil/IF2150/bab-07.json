@@ -617,7 +617,7 @@
      "langkah": [
       {
        "judul": "(1)",
-       "x": "Antarmuka layanan ke repositori, termasuk penyimpanan dan pembacaan data; seharusnya test integrasi sempit seperti I-6 terhadap basis data uji."
+       "x": "Dua antarmuka: repositori terhadap basis data uji (I-6, langkah 1 urutan integrasi) dan layanan terhadap repositori asli (langkah 2). Seharusnya test integrasi sempit seperti I-6, lalu test layanan dengan repositori asli."
       },
       {
        "judul": "(2)",
@@ -628,7 +628,7 @@
        "x": "Tidak ada yang menjalankannya: KNF-04 diperiksa (dengan menelaah apakah tarif ada di kebijakan), tidak dijalankan."
       }
      ],
-     "jawaban": "(1) antarmuka layanan dan repositori, diuji oleh I-6; (2) sulit menunjuk antarmuka, pilih per irisan bottom-up; (3) diperiksa, tidak dijalankan."
+     "jawaban": "(1) repositori dengan basis data uji (I-6) dan layanan dengan repositori asli; (2) sulit menunjuk antarmuka, pilih per irisan bottom-up; (3) diperiksa, tidak dijalankan."
     }
    ]
   }

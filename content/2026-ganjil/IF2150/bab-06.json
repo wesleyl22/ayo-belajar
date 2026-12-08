@@ -139,7 +139,7 @@
      "t": "kode",
      "bahasa": "python",
      "x": "@pytest.mark.parametrize(\"telat, harga, kebijakan, diharapkan\", [\n    pytest.param(-5, 100000, UMUM, 0, id=\"U1-lebih-awal\"),\n    pytest.param(0, 100000, UMUM, 0, id=\"U2-tepat-jatuh-tempo\"),\n    pytest.param(1, 100000, UMUM, 1000, id=\"U3-telat-1\"),\n    # KF-09b dibaca \"lebih dari 30 hari\"; menunggu pustakawan\n    pytest.param(30, 100000, UMUM, 30000, id=\"U5-telat-30\"),\n    pytest.param(31, 100000, UMUM, 36000, id=\"U6-telat-31\"),\n])\ndef test_hitung_denda(telat, harga, kebijakan, diharapkan):\n    akhir = JATUH_TEMPO + timedelta(days=telat)\n    hasil = hitung_denda(JATUH_TEMPO, akhir, harga, kebijakan)\n    assert hasil == diharapkan",
-     "caption": "Lima baris pertama tabel U1 sampai U12; baris lain berpola sama"
+     "caption": "Lima baris pilihan dari tabel U1 sampai U12 (U4 dan U7 sampai U12 berpola sama)"
     },
     {
      "t": "h",
@@ -405,7 +405,7 @@
    "blok": [
     {
      "t": "p",
-     "x": "Coverage diukur dengan pytest-cov (Java: JaCoCo, JavaScript: jest --coverage) memakai opsi --cov-branch supaya cabang ikut dihitung. Contoh laporan untuk berkas peminjaman.py berbunyi 22 pernyataan, 2 terlewat, 6 cabang dengan 2 sebagian, cakupan 86%, dan baris terlewat 22 dan 25. Laporan itu hanya berkata baris mana yang tidak pernah dijalankan."
+     "x": "Coverage diukur dengan pytest-cov (Java: JaCoCo, JavaScript: jest --coverage) memakai opsi --cov-branch supaya cabang ikut dihitung. Contoh laporan untuk berkas peminjaman.py berbunyi 22 pernyataan, 2 terlewat, 6 cabang dengan 2 sebagian, cakupan 86%, dan baris terlewat 22 dan 25. Laporan itu berasal dari hanya tiga test (seluruh test_kuota.py ditambah satu test hitung_denda), sehingga 86 persen adalah cakupan subset itu, bukan suite penuh. Laporan itu hanya berkata baris mana yang tidak pernah dijalankan."
     },
     {
      "t": "box",
@@ -689,7 +689,7 @@
      "langkah": [
       {
        "judul": "(1)",
-       "x": "Tidak ada test double: jam diteruskan sebagai parameter dari batas sistem."
+       "x": "Jam diganti lewat seam parameter: tanggal diteruskan sebagai argumen dari batas sistem. Bila kode terlanjur membaca jam sistem langsung, pakai stub atau fake jam."
       },
       {
        "judul": "(2)",
@@ -700,7 +700,7 @@
        "x": "Salah tafsir yang sama masuk ke kode dan test, sehingga test membenarkan cacat."
       }
      ],
-     "jawaban": "(1) parameter, bukan test double; (2) assertion lemah dan aturan tidak tertulis; (3) kode dan test salah dengan cara yang sama."
+     "jawaban": "(1) seam parameter; bila tidak bisa, stub atau fake jam; (2) assertion lemah dan aturan tidak tertulis; (3) kode dan test salah dengan cara yang sama."
     }
    ]
   }

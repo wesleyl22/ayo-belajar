@@ -122,7 +122,7 @@
      "t": "box",
      "jenis": "catatan",
      "judul": "Git 3.0 dan temuan DORA",
-     "x": "Hash bawaan Git berganti dari SHA-1 ke SHA-256 dan nama branch awal dari master ke main; konsep isi yang dialamati dengan hash tetap sama. Survei DORA mengaitkan commit yang kerap, rollback yang kerap, dan perubahan kecil dengan hasil yang lebih baik; ini keterkaitan, bukan sebab-akibat."
+     "x": "Hash bawaan Git berganti dari SHA-1 ke SHA-256 dan nama branch awal dari master ke main; konsep isi yang dialamati dengan hash tetap sama. Survei DORA mengaitkan commit yang kerap dengan dampak positif AI yang lebih besar pada efektivitas individu, rollback yang kerap dengan kinerja tim berbantuan AI yang lebih baik, dan perubahan kecil dengan dampak AI yang lebih besar pada kinerja produk; ini keterkaitan, bukan sebab-akibat."
     }
    ]
   },
@@ -358,7 +358,7 @@
       [
        "Kepemilikan",
        "Dua orang mengubah tanggung jawab yang sama",
-       "Batas modul jelas di DPPL"
+       "Batas modul jelas di DPPL; lingkaran seperti T-4 diputus"
       ],
       [
        "Tata letak",
@@ -609,7 +609,7 @@
   {
    "jenis": "konsep",
    "depan": "Prasyarat branch pendek",
-   "belakang": "Test suite otomatis dan feature flag."
+   "belakang": "Test suite otomatis dan feature flag, prasyarat yang sering dilupakan; untuk T9 cukup branch pendek dan merge request yang ditinjau."
   },
   {
    "jenis": "konsep",
@@ -662,12 +662,12 @@
       "A. Pada sistem terdistribusi, tiap salinan kerja adalah repositori lengkap.",
       "B. Squash merge menjaga bukti kontribusi tiap anggota.",
       "C. Merge tanpa conflict di Git menjamin kode hasil gabungan benar.",
-      "D. Branch pendek memerlukan test suite otomatis sebagai prasyarat."
+      "D. Branch pendek tidak boleh dipakai sama sekali bila tim belum punya test suite otomatis."
      ]
     }
    ],
-   "jawaban": "A benar, B salah, C salah, D benar",
-   "pembahasan": "B: squash merge menghapus bukti kontribusi. C: conflict semantik tidak dikenali Git."
+   "jawaban": "A benar, B salah, C salah, D salah",
+   "pembahasan": "B: squash merge menghapus bukti kontribusi. C: conflict semantik tidak dikenali Git. D: test suite otomatis dan feature flag adalah prasyarat yang idealnya ada, tetapi untuk T9 cukup branch pendek dan merge request yang ditinjau."
   },
   {
    "id": "b09-3",

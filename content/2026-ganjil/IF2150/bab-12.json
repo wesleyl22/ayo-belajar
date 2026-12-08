@@ -364,7 +364,7 @@
      "t": "kode",
      "bahasa": "sql",
      "x": "BEGIN;\nUPDATE eksemplar SET status = 'dipinjam' WHERE kode = 'EKS-0001';\nINSERT INTO peminjaman (id_anggota, kode_eksemplar, tanggal_pinjam, jatuh_tempo)\n  VALUES (1, 'EKS-0001', '2026-11-01', '2026-11-15');\nCOMMIT;",
-     "caption": "Bila langkah kedua gagal, langkah pertama dibatalkan sehingga eksemplar tetap tersedia (diuji dengan SQLite)"
+     "caption": "Bila INSERT gagal, UPDATE dibatalkan sehingga eksemplar tetap tersedia (diuji dengan SQLite); pemeriksaan kuota dilakukan di luar SQL ini"
     },
     {
      "t": "box",

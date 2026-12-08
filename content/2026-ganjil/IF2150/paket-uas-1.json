@@ -3,7 +3,7 @@
  "judul": "Simulasi UAS 1: studi kasus",
  "ujian": "uas",
  "durasi": "180 menit",
- "sumberPola": "Pola UAS 2025/2026 (bagian I: SCM, Git, pengujian SPLE; bagian II: studi kasus use case, kelas, sekuens, test case)",
+ "sumberPola": "UAS 2025/2026 (bagian I: SCM, Git, pengujian SPLE; bagian II: studi kasus use case, kelas, sekuens, test case)",
  "pengantar": [
   {
    "t": "p",
@@ -17,7 +17,7 @@
    "level": 1,
    "tipe": "pg",
    "poin": 5,
-   "polaDari": "Pola UAS 2025/2026 Bagian I",
+   "polaDari": "UAS 2025/2026 Bagian I",
    "soal": "Perintah Git yang mengambil perubahan dari repositori jarak jauh lalu menggabungkannya ke branch lokal yang sedang aktif adalah",
    "pilihan": [
     "pull",
@@ -34,7 +34,7 @@
    "level": 2,
    "tipe": "benar-salah",
    "poin": 10,
-   "polaDari": "Pola UAS 2025/2026 Bagian I",
+   "polaDari": "UAS 2025/2026 Bagian I",
    "soal": [
     {
      "t": "p",
@@ -59,7 +59,7 @@
    "level": 3,
    "tipe": "uraian",
    "poin": 20,
-   "polaDari": "Pola UAS 2025/2026 Bagian I No. 1",
+   "polaDari": "UAS 2025/2026 Bagian I No. 1",
    "soal": "Sebutkan empat aktivitas manajemen konfigurasi perangkat lunak (SCM) dan jelaskan bagaimana sebuah kelompok tugas besar dapat menerapkan masing-masing di repositori timnya.",
    "jawaban": "Manajemen perubahan (issue dan merge request yang ditinjau), manajemen versi (branch, commit beralasan, tag), pembangunan sistem (build otomatis lewat pipeline), manajemen rilis (tag, artefak, catatan rilis).",
    "pembahasan": [
@@ -105,7 +105,7 @@
    "level": 3,
    "tipe": "uraian",
    "poin": 15,
-   "polaDari": "Pola UAS 2025/2026 Bagian I No. 3",
+   "polaDari": "UAS 2025/2026 Bagian I No. 3",
    "soal": "Dalam rekayasa lini produk perangkat lunak (SPLE), jelaskan perbedaan pengujian pada domain engineering dan pada application engineering.",
    "jawaban": "Domain: menguji komponen reusable tanpa aplikasi berjalan dan menghasilkan artefak uji yang dapat dipakai ulang. Aplikasi: menguji aplikasi yang sudah berjalan dengan menurunkan uji dari platform sesuai variant yang dipilih, dan menambah uji konfigurasi.",
    "pembahasan": [
@@ -142,7 +142,7 @@
    "level": 3,
    "tipe": "uraian",
    "poin": 20,
-   "polaDari": "Pola UAS 2025/2026 Bagian II",
+   "polaDari": "UAS 2025/2026 Bagian II",
    "soal": [
     {
      "t": "box",
@@ -155,7 +155,7 @@
      "x": "Gambarlah diagram use case (sebutkan aktor, use case, dan relasi) untuk sistem pada kasus. Cukup tulis daftar aktor dan use case beserta relasi include atau extend bila ada."
     }
    ],
-   "jawaban": "Aktor: Pengaju (mahasiswa, dosen), Petugas fakultas. Use case: Lihat ketersediaan ruang, Ajukan peminjaman, Batalkan pengajuan, Setujui atau tolak pengajuan, Kirim pemberitahuan. Ajukan peminjaman include Periksa bentrok jadwal; Setujui atau tolak include Kirim pemberitahuan.",
+   "jawaban": "Aktor: Pengaju (mahasiswa, dosen), Petugas fakultas. Use case: Lihat ketersediaan ruang, Ajukan peminjaman, Batalkan pengajuan, Setujui atau tolak pengajuan, dan Periksa bentrok jadwal (di-include oleh Ajukan peminjaman). Pemberitahuan dikirim sistem sebagai bagian Setujui atau tolak, bukan use case tersendiri.",
    "pembahasan": [
     {
      "t": "tabel",
@@ -178,13 +178,13 @@
       ],
       [
        "Relasi",
-       "Ajukan peminjaman include Periksa bentrok jadwal (selalu dijalankan); Setujui atau tolak pengajuan include Kirim pemberitahuan"
+       "Ajukan peminjaman include Periksa bentrok jadwal (selalu dijalankan); pemberitahuan kepada pengaju dikirim sistem sebagai langkah Setujui atau tolak pengajuan"
       ]
      ]
     },
     {
      "t": "p",
-     "x": "Perbedaan batas hari antara dosen dan mahasiswa bukan use case baru, melainkan aturan di dalam Ajukan peminjaman; masukkan ke skenario atau kriteria penerimaan. Pemberitahuan dikirim sistem, sehingga ia tidak perlu menjadi aktor kecuali ada layanan luar yang dicantumkan."
+     "x": "Perbedaan batas hari antara dosen dan mahasiswa bukan use case baru, melainkan aturan di dalam Ajukan peminjaman; masukkan ke skenario atau kriteria penerimaan. Pemberitahuan dikirim sistem, sehingga tidak perlu menjadi use case atau aktor tersendiri kecuali ada layanan luar yang dicantumkan."
     }
    ]
   },
@@ -194,7 +194,7 @@
    "level": 3,
    "tipe": "uraian",
    "poin": 20,
-   "polaDari": "Pola UAS 2025/2026 Bagian II",
+   "polaDari": "UAS 2025/2026 Bagian II",
    "soal": [
     {
      "t": "box",
@@ -207,7 +207,7 @@
      "x": "Rancanglah diagram kelas untuk kasus: sebutkan kelas, atribut dan operasi pentingnya, serta relasi dengan multiplisitas."
     }
    ],
-   "jawaban": "Kelas: Pengaju (Mahasiswa, Dosen), Ruang, Pengajuan, Petugas, Pemberitahuan. Pengaju 1 ke 0..* Pengajuan; Ruang 1 ke 0..* Pengajuan; Petugas 1 memproses 0..* Pengajuan; Pengajuan 1 ke 0..* Pemberitahuan. Operasi: Pengajuan.bentrokDengan(), Pengaju.batasHari().",
+   "jawaban": "Kelas: Pengaju (Mahasiswa, Dosen), Ruang, Pengajuan, Petugas, Pemberitahuan, RepositoriPengajuan. Pengaju 1 ke 0..* Pengajuan; Ruang 1 ke 0..* Pengajuan; Petugas 1 memproses 0..* Pengajuan; Pengajuan 1 ke 0..* Pemberitahuan. Operasi: Pengajuan.bentrokDengan(), Pengaju.batasHari().",
    "pembahasan": [
     {
      "t": "tabel",
@@ -246,6 +246,11 @@
        "Pemberitahuan",
        "isi, waktuKirim",
        "kirim()"
+      ],
+      [
+       "RepositoriPengajuan",
+       "-",
+       "simpan(pengajuan)"
       ]
      ]
     },
@@ -261,7 +266,7 @@
    "level": 3,
    "tipe": "uraian",
    "poin": 20,
-   "polaDari": "Pola UAS 2025/2026 Bagian II",
+   "polaDari": "UAS 2025/2026 Bagian II",
    "soal": [
     {
      "t": "box",
@@ -274,7 +279,7 @@
      "x": "Buatlah diagram sekuens untuk use case Ajukan peminjaman pada jalur berhasil: dari pengaju memilih ruang sampai pengajuan tersimpan dengan status menunggu. Tuliskan peserta dan pesan berurutan, dan sebutkan satu fragmen alt untuk jalur bentrok."
     }
    ],
-   "jawaban": "Peserta: Pengaju, Layar, LayananPengajuan, Ruang, Pengajuan. Pesan: ajukan(ruang, tanggal, mulai, durasi) ke LayananPengajuan; cekBentrok ke Ruang; hasil tidak bentrok; buat ke Pengajuan; simpan; kembalikan status menunggu. Alt: bila bentrok, kembalikan penolakan dan Pengajuan tidak dibuat.",
+   "jawaban": "Peserta: Pengaju, Layar, LayananPengajuan, Ruang, Pengajuan, RepositoriPengajuan. Pesan: ajukan(ruang, tanggal, mulai, durasi) ke LayananPengajuan; batasHari() ke Pengaju; tersedia(mulai, selesai) ke Ruang; hasil tersedia; create ke Pengajuan; simpan(pengajuan) ke RepositoriPengajuan; kembalikan status menunggu. Alt: bila tidak tersedia, kembalikan penolakan dan Pengajuan tidak dibuat.",
    "pembahasan": [
     {
      "t": "langkah",
@@ -285,7 +290,7 @@
       },
       {
        "judul": "2",
-       "x": "LayananPengajuan memeriksa batas hari dan durasi maksimum, lalu bertanya ke Ruang: tersedia(mulai, selesai)."
+       "x": "LayananPengajuan meminta batasHari() kepada Pengaju untuk memeriksa tanggal dan memeriksa durasi maksimum, lalu bertanya ke Ruang: tersedia(mulai, selesai)."
       },
       {
        "judul": "3",
@@ -293,7 +298,7 @@
       },
       {
        "judul": "4",
-       "x": "LayananPengajuan membuat Pengajuan berstatus menunggu (pesan create), lalu menyimpannya."
+       "x": "LayananPengajuan membuat Pengajuan berstatus menunggu (pesan create), lalu meminta RepositoriPengajuan simpan(pengajuan)."
       },
       {
        "judul": "5",
@@ -313,7 +318,7 @@
    "level": 3,
    "tipe": "uraian",
    "poin": 15,
-   "polaDari": "Pola UAS 2025/2026 Bagian II",
+   "polaDari": "UAS 2025/2026 Bagian II",
    "soal": [
     {
      "t": "box",
@@ -326,62 +331,78 @@
      "x": "Rancanglah test case (masukan, kondisi awal, keluaran yang diharapkan) untuk operasi Ajukan peminjaman. Sedikitnya empat test case yang mencakup kelas ekuivalen dan nilai batas."
     }
    ],
-   "jawaban": "Contoh: (1) mahasiswa, ruang kosong, durasi 3 jam, 10 hari ke depan: disetujui menunggu. (2) durasi 8 jam: diterima; durasi 9 jam: ditolak. (3) durasi 0: ditolak. (4) mahasiswa 14 hari ke depan: diterima; 15 hari: ditolak. (5) dosen 30 hari: diterima; 31 hari: ditolak. (6) jam beririsan dengan pengajuan lain: ditolak.",
+   "jawaban": "Contoh sembilan test case: (1) ruang kosong, mahasiswa, durasi 3 jam, 10 hari ke depan: dibuat berstatus menunggu. (2) durasi 8 jam: diterima; (3) durasi 9 jam: ditolak; (4) durasi 0: ditolak. (5) mahasiswa 14 hari ke depan: diterima; (6) 15 hari: ditolak. (7) dosen 30 hari: diterima; (8) dosen 31 hari: ditolak. (9) jam beririsan dengan pengajuan lain: ditolak.",
    "pembahasan": [
     {
      "t": "tabel",
      "kepala": [
       "No.",
-      "Kondisi awal dan masukan",
+      "Kondisi awal",
+      "Masukan",
       "Keluaran yang diharapkan",
       "Teknik"
      ],
      "baris": [
       [
        "1",
-       "Ruang kosong; mahasiswa; durasi 3; 10 hari ke depan",
+       "Ruang kosong",
+       "Mahasiswa; durasi 3; 10 hari ke depan",
        "Pengajuan dibuat, status menunggu",
        "Kelas valid"
       ],
       [
        "2",
+       "Ruang kosong",
        "Durasi 8",
        "Diterima",
        "Batas atas valid"
       ],
       [
        "3",
+       "Ruang kosong",
        "Durasi 9",
        "Ditolak, durasi tidak valid",
        "Tepat di luar batas atas"
       ],
       [
        "4",
+       "Ruang kosong",
        "Durasi 0",
        "Ditolak, durasi tidak valid",
        "Tepat di luar batas bawah"
       ],
       [
        "5",
+       "Ruang kosong",
        "Mahasiswa; 14 hari ke depan",
        "Diterima",
        "Batas valid"
       ],
       [
        "6",
+       "Ruang kosong",
        "Mahasiswa; 15 hari ke depan",
        "Ditolak, melewati batas",
        "Tepat di luar batas"
       ],
       [
        "7",
-       "Dosen; 30 dan 31 hari ke depan",
-       "Diterima dan ditolak",
-       "Batas per kelas pengaju"
+       "Ruang kosong",
+       "Dosen; 30 hari ke depan",
+       "Diterima",
+       "Batas valid dosen"
       ],
       [
        "8",
-       "Jam beririsan dengan pengajuan yang sudah ada",
+       "Ruang kosong",
+       "Dosen; 31 hari ke depan",
+       "Ditolak, melewati batas",
+       "Tepat di luar batas dosen"
+      ],
+      [
+       "9",
+       "Ruang sudah diajukan jam 09.00–11.00 pada tanggal yang sama",
+       "Pengajuan 10.00–12.00",
        "Ditolak, bentrok",
        "Kelas tidak valid"
       ]
@@ -399,7 +420,7 @@
    "level": 3,
    "tipe": "hitungan",
    "poin": 10,
-   "polaDari": "Pola UAS 2025/2026 Bagian II",
+   "polaDari": "UAS 2025/2026 Bagian II",
    "soal": [
     {
      "t": "p",

@@ -705,7 +705,7 @@
      "langkah": [
       {
        "judul": "V(G)",
-       "x": "Tiga keputusan, jadi V(G) = 3 + 1 = 4."
+       "x": "Tiga keputusan, jadi V(G) = 3 + 1 = 4. Cara kedua: graf alirnya memuat 8 simpul dan 10 sisi, sehingga 10 - 8 + 2 = 4."
       },
       {
        "judul": "Jalur",
@@ -812,7 +812,7 @@
    "blok": [
     {
      "t": "p",
-     "x": "Test suite memeriksa di 12 titik. Verifikasi formal membuktikan untuk semua masukan, misalnya untuk semua masukan 0 ≤ hasil ≤ harga buku, untuk semua akhir ≤ jatuh tempo hasilnya 0, dan untuk kebijakan bertarif 0 dan tambahan 0 hasilnya 0. Atau alat menunjukkan contoh masukan yang melanggar."
+     "x": "Test suite memeriksa di 12 titik. Verifikasi formal membuktikan untuk semua masukan, misalnya untuk semua masukan dengan harga dan kebijakan tidak negatif, 0 ≤ hasil ≤ harga buku, untuk semua akhir ≤ jatuh tempo hasilnya 0, dan untuk kebijakan bertarif 0 dan tambahan 0 hasilnya 0. Atau alat menunjukkan contoh masukan yang melanggar."
     },
     {
      "t": "banding",
@@ -828,8 +828,8 @@
       "judul": "Verifikasi deduktif",
       "poin": [
        "Kode dibuktikan memenuhi spesifikasi",
-       "seL4: sekitar 8.700 baris C, sekitar 200.000 baris bukti",
-       "CompCert: Csmith tidak menemukan kode salah"
+       "seL4: sekitar 8.700 baris C, sekitar 200.000 baris bukti, sekitar 25 tahun-orang",
+       "CompCert: Csmith tidak menemukan kode salah pada bagian yang telah diverifikasi"
       ]
      }
     },
@@ -870,7 +870,7 @@
      "langkah": [
       {
        "judul": "(1)",
-       "x": "Tingkat sistem, acuannya praktik kerja petugas, jadi validasi."
+       "x": "Tingkat penerimaan: acuannya praktik kerja petugas, yaitu kebutuhan nyata, jadi validasi. Bila layar yang sama dibandingkan dengan SKPL, itu pengujian sistem dengan acuan spesifikasi, yaitu verifikasi."
       },
       {
        "judul": "(2)",
@@ -881,7 +881,7 @@
        "x": "Tidak selesai: bukti hanya sekuat spesifikasi, dan pilihan bacaan A tetap harus divalidasi ke pustakawan."
       }
      ],
-     "jawaban": "(1) sistem, validasi; (2) M1, M3, M5; (3) tidak selesai."
+     "jawaban": "(1) penerimaan, validasi; (2) M1, M3, M5; (3) tidak selesai."
     }
    ]
   }
