@@ -1,16 +1,14 @@
 {
  "id": "bab-16",
  "nomor": 16,
- "judul": "Deadlock dan Banker's algorithm",
+ "judul": "Deadlock",
  "ujian": [
-  "uas"
+  "uts"
  ],
- "prasyarat": [
-  "bab-07"
- ],
- "sumber": "Materi UTS (Deadlock), ditulis ulang dengan kata sendiri; contoh Banker memakai angka buku teks Silberschatz",
- "satuKalimat": "Deadlock terjadi ketika beberapa proses saling menunggu sumber daya yang dipegang satu sama lain tanpa ujung; OS bisa mencegahnya, menghindarinya dengan Banker's algorithm, atau mendeteksi lalu memulihkannya.",
- "jembatan": "Di [[bab-07]] kamu melihat bahwa proses berebut sumber daya yang terbatas. Kalau perebutan itu membentuk lingkaran saling tunggu, tidak ada yang bisa maju. Bab ini materi UTS, tetapi tetap muncul di UAS (sekitar 6 kali dalam soal-soal lama), jadi dibahas ringkas dan lengkap di sini.",
+ "prasyarat": [],
+ "sumber": "Deck 2026 Deadlocks (materi UTS), ditulis ulang dengan kata sendiri; contoh Banker memakai angka buku teks Silberschatz",
+ "satuKalimat": "Deadlock terjadi ketika beberapa proses saling menunggu sumber daya yang dipegang satu sama lain tanpa ujung; OS bisa mencegahnya, menghindarinya, atau mendeteksi lalu memulihkannya.",
+ "jembatan": "Di [[bab-07]] kamu melihat bahwa proses berebut sumber daya yang terbatas. Kalau perebutan itu membentuk lingkaran saling tunggu, tidak ada yang bisa maju. Ini materi UTS (deck Deadlocks: karakterisasi, prevention, avoidance, detection), ditaruh paling akhir sebagai ulasan. Banker's algorithm hanya satu bagian dari avoidance.",
  "bagian": [
   {
    "judul": "Deadlock adalah saling tunggu yang tidak berujung",
@@ -159,7 +157,7 @@
    ]
   },
   {
-   "judul": "Banker's algorithm memeriksa apakah ada urutan penyelesaian yang aman",
+   "judul": "Avoidance dengan Banker's algorithm: mencari urutan penyelesaian yang aman",
    "blok": [
     {
      "t": "p",

@@ -254,9 +254,14 @@ export function levels(c: Course) {
     stack.delete(id);
     return (memo[id] = v);
   };
+  const uj = c.k.ujian || [];
+  const akhir = uj.length > 1 ? uj[uj.length - 1].id : null;
+  const lama = (b: Bab) => !!akhir && (b.ujian || []).length > 0 && !b.ujian!.includes(akhir);
   const rows: Bab[][] = [];
-  for (const b of c.bab) (rows[L(b.id)] ||= []).push(b);
-  return rows.filter(Boolean);
+  for (const b of c.bab) if (!lama(b)) (rows[L(b.id)] ||= []).push(b);
+  const out = rows.filter(Boolean);
+  const bawah = c.bab.filter(lama);
+  return bawah.length ? [...out, bawah] : out;
 }
 
 export function filterCss(c: Course) {

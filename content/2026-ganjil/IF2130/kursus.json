@@ -6,6 +6,10 @@
  "ringkas": "Sistem operasi adalah program yang membagi sumber daya satu komputer (CPU, memori, disk, perangkat I/O, file) ke banyak proses secara efisien, adil, dan aman. Materi UAS mengikuti perjalanan data: mula-mula di RAM (manajemen memori dan virtual memory), lalu disimpan di disk dan dipindahkan lewat I/O, diberi nama dan struktur oleh file system, dan akhirnya dijaga oleh proteksi dan keamanan. Hampir setiap bab menjawab pertanyaan yang sama dengan sumber daya berbeda: bagaimana membagi sesuatu yang terbatas tanpa saling mengganggu.",
  "ujian": [
   {
+   "id": "uts",
+   "nama": "UTS"
+  },
+  {
    "id": "uas",
    "nama": "UAS",
    "tanggal": "2026-12-10",
@@ -51,7 +55,7 @@
   {
    "t": "box",
    "jenis": "catatan",
-   "x": "Dasar yang dipakai semua bab ada di [[bab-07]], dan Deadlock / Banker's algorithm (materi UTS yang kadang muncul lagi di UAS) ada di [[bab-16]]."
+   "x": "Dasar yang dipakai semua bab ada di [[bab-07]], sedangkan [[bab-16]] adalah ulasan singkat deadlock dari materi UTS, diletakkan paling akhir."
   }
  ],
  "bobot": [
@@ -85,11 +89,12 @@
    "frekuensi": 6
   },
   {
-   "topik": "Deadlock dan Banker's algorithm (materi UTS)",
+   "topik": "Deadlock (materi UTS)",
    "bab": [
     "bab-16"
    ],
-   "frekuensi": 6
+   "frekuensi": 6,
+   "catatan": "Materi UTS; di UAS lama kadang muncul sebagai satu soal Banker's algorithm"
   },
   {
    "topik": "Implementasi file system: alokasi blok, inode",
