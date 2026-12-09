@@ -13,7 +13,6 @@
   }
  ],
  "bab": [
-  "bab-07",
   "bab-08",
   "bab-09",
   "bab-10",
@@ -46,11 +45,6 @@
    "t": "box",
    "jenis": "intuisi",
    "x": "Tiga ide yang muncul berulang: (1) **lapisan penerjemahan**: alamat logis → fisik, nama file → blok disk, nama pengguna → hak akses; (2) **cache dan locality**: TLB, page di RAM, buffer cache disk semuanya bertaruh bahwa yang baru dipakai akan dipakai lagi; (3) **tukar-menukar**: setiap algoritma (best fit, LRU, SSTF, ACL) menukar kecepatan, keadilan, dan kerumitan."
-  },
-  {
-   "t": "box",
-   "jenis": "catatan",
-   "x": "Dasar yang dipakai semua bab ada di [[bab-07]]."
   }
  ],
  "bobot": [
