@@ -11,7 +11,7 @@
   {
    "t": "list",
    "items": [
-    "Deadlock dan Banker's algorithm (materi UTS) juga sering muncul di UAS, jadi ada satu jam untuk mengulangnya dari slide UTS pada hari ujian.",
+    "Deadlock dan Banker's algorithm (materi UTS) juga sering muncul di UAS, jadi ada satu jam untuk mengulangnya lewat [[bab-16]] pada hari ujian.",
     "Urutan mengikuti prasyarat: memori → virtual memory → mass storage, lalu file system → proteksi → keamanan.",
     "Hari sebelum ujian dipakai untuk mata kuliah lain yang diujikan lebih dulu, sehingga bab 12–15 dipelajari sesudahnya dan pagi hari ujian dipakai untuk review saja."
    ]
@@ -88,7 +88,7 @@
     "bab-08"
    ],
    "tugas": [
-    "Ulangi deadlock dan Banker's algorithm dari slide UTS (60 menit)",
+    "Ulangi deadlock dan Banker's algorithm di [[bab-16]] (60 menit)",
     "Ulangi latihan cepat bab 10, 14, 15 yang dinilai Ragu atau Belum",
     "Flashcard bab 8–15: hanya yang belum hafal",
     "Tidak ada materi baru"

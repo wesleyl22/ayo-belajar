@@ -5,10 +5,12 @@
  "ujian": [
   "uas"
  ],
- "prasyarat": [],
+ "prasyarat": [
+  "bab-07"
+ ],
  "sumber": "Deck Memory Management 2026 (K2) · 8 - Memory Management.pdf 2025 · Silberschatz 10e bab 9",
  "satuKalimat": "OS membagi memori fisik ke banyak proses dengan aman: awalnya dengan memberi tiap proses satu blok berurutan (base/limit), lalu dengan memotong memori menjadi page berukuran sama yang dipetakan lewat page table.",
- "jembatan": "Di bab Process (materi UTS) kamu sudah tahu bahwa banyak proses berjalan bergantian di satu CPU. Semua proses itu juga harus **ada di memori** sekaligus, karena CPU hanya bisa membaca instruksi dan data dari register dan memori utama. Bab ini menjawab dua pertanyaan: bagaimana proses yang satu tidak bisa merusak memori proses lain, dan bagaimana memori dibagi supaya tidak banyak terbuang.",
+ "jembatan": "Di [[bab-07]] kamu sudah melihat bahwa banyak proses berjalan bergantian di satu CPU. Semua proses itu juga harus **ada di memori** sekaligus, karena CPU hanya bisa membaca instruksi dan data dari register dan memori utama. Bab ini menjawab dua pertanyaan: bagaimana proses yang satu tidak bisa merusak memori proses lain, dan bagaimana memori dibagi supaya tidak banyak terbuang.",
  "bagian": [
   {
    "judul": "Memori harus dipagari: base, limit, dan mode kernel",
@@ -177,6 +179,11 @@
      "x": "Dengan satu base dan satu limit, setiap proses harus menempati **satu blok berurutan** (*contiguous allocation*). OS biasanya diletakkan di memori rendah bersama interrupt vector, dan proses user di memori tinggi. Relocation register berisi alamat fisik terkecil proses dan limit register berisi rentang alamat logisnya, sehingga kernel pun bisa berubah ukuran. Proses datang dan pergi dengan ukuran berbeda, sehingga memori lama-lama berisi blok terpakai yang diselingi ruang kosong."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Memarkir mobil di deretan slot kosong dengan panjang berbeda. **First fit**: pakai slot pertama yang cukup. **Best fit**: pakai slot paling pas supaya sisa kecil. **Worst fit**: pakai slot terbesar dengan harapan sisanya masih berguna untuk mobil lain. Ketiganya hanyalah aturan memilih slot, tidak ada yang selalu menang."
+    },
+    {
      "t": "istilah",
      "items": [
       {
@@ -333,6 +340,11 @@
     },
     {
      "t": "box",
+     "jenis": "analogi",
+     "x": "Tempat parkir punya total 10 meter kosong, tetapi terpecah menjadi tiga celah 3, 3, dan 4 meter. Bus 8 meter tidak muat walaupun totalnya cukup: itu **fragmentasi eksternal**. Kalau tempat parkir hanya menyediakan slot tetap 10 meter dan bus 8 meter masuk, 2 meter terbuang di dalam slot: itu **fragmentasi internal**."
+    },
+    {
+     "t": "box",
      "jenis": "intuisi",
      "x": "Eksternal: parkiran punya 3 slot kosong, tetapi terpisah-pisah, sehingga bus yang butuh 3 slot berurutan tidak bisa parkir. Internal: motor diparkir di slot mobil; slotnya terpakai, tetapi sebagian besar ruangnya kosong."
     },
@@ -398,6 +410,11 @@
     {
      "t": "p",
      "x": "Fragmentasi eksternal muncul karena proses harus berurutan. Paging menghapus syarat itu: proses dipotong menjadi potongan kecil berukuran sama, dan setiap potongan boleh ditaruh di slot kosong mana pun."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Pindahan rumah: barang dimasukkan ke kardus berukuran sama (page), gudang punya rak berukuran sama (frame). Kardus boleh ditaruh di rak mana saja, dan buku catatan (page table) mencatat kardus nomor berapa ada di rak nomor berapa. Karena ukurannya sama, tidak ada celah luar yang terbuang; yang mungkin tersisa hanya ruang kosong di kardus terakhir."
     },
     {
      "t": "istilah",
@@ -512,6 +529,11 @@
      "x": "Page table terlalu besar untuk disimpan di register, jadi disimpan di **memori**. Register **PTBR** menunjuk awal tabel, dan **PTLR** menyimpan panjangnya. Akibatnya setiap akses data butuh **dua** akses memori: satu ke page table, satu ke datanya. Kalau dibiarkan, program jadi dua kali lebih lambat."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Kamu butuh nomor telepon teman. Buku telepon tebal (page table di RAM) lambat dibuka, jadi kamu menempel catatan kecil di meja berisi nomor yang baru-baru ini dipakai (TLB). Cek catatan dulu: ada berarti **hit**, langsung selesai. Tidak ada berarti **miss**: buka buku tebal, lalu tulis nomornya di catatan untuk lain kali."
+    },
+    {
      "t": "istilah",
      "items": [
       {
@@ -604,6 +626,11 @@
      "x": "Contoh slide: ruang alamat 32 bit dengan page 1 KB berarti $2^{32}/2^{10} = 2^{22}$ entri. Dengan 4 B per entri, page table **16 MB per proses**, hanya untuk page table, dan sebaiknya tidak dialokasikan berurutan. (Dengan page 4 KB: $2^{20}$ entri, 4 MB.) Ada tiga cara mengecilkannya: hierarchical paging, hashed page table, dan inverted page table."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Alamat surat dibaca bertingkat: provinsi, kota, kecamatan, jalan, nomor rumah. Tidak ada orang yang membuat satu daftar berisi setiap rumah di seluruh negeri; cukup cabang yang ada penghuninya. Page table bertingkat bekerja sama: bagian ruang alamat yang tidak dipakai tidak perlu punya tabel."
+    },
+    {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 270\"><title>Paging dua level: p1 mengindeks outer table, p2 mengindeks inner table, d adalah offset</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"30\" width=\"200\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"120\" y=\"52\" text-anchor=\"middle\">p1 · 10 bit</text><rect class=\"isi-hijau\" x=\"220\" y=\"30\" width=\"200\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"320\" y=\"52\" text-anchor=\"middle\">p2 · 10 bit</text><rect class=\"isi-kuning\" x=\"420\" y=\"30\" width=\"240\" height=\"34\" rx=\"4\"/><text class=\"teks tebal\" x=\"540\" y=\"52\" text-anchor=\"middle\">d · 12 bit</text><rect class=\"isi-biru\" x=\"20\" y=\"120\" width=\"150\" height=\"120\" rx=\"10\"/><text class=\"teks tebal\" x=\"95.0\" y=\"177.0\" text-anchor=\"middle\">Outer table</text><text class=\"teks-redup teks-kecil\" x=\"95.0\" y=\"195.0\" text-anchor=\"middle\">1024 entri = 4 KB</text><rect class=\"isi-hijau\" x=\"260\" y=\"120\" width=\"150\" height=\"120\" rx=\"10\"/><text class=\"teks tebal\" x=\"335.0\" y=\"177.0\" text-anchor=\"middle\">Inner table</text><text class=\"teks-redup teks-kecil\" x=\"335.0\" y=\"195.0\" text-anchor=\"middle\">1024 entri = 4 KB</text><rect class=\"isi-kuning\" x=\"500\" y=\"120\" width=\"180\" height=\"120\" rx=\"10\"/><text class=\"teks tebal\" x=\"590.0\" y=\"177.0\" text-anchor=\"middle\">Frame</text><text class=\"teks-redup teks-kecil\" x=\"590.0\" y=\"195.0\" text-anchor=\"middle\">+ offset d</text><line class=\"garis\" x1=\"120\" y1=\"64\" x2=\"95\" y2=\"118\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"320\" y1=\"64\" x2=\"335\" y2=\"118\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"540\" y1=\"64\" x2=\"590\" y2=\"118\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"170\" y1=\"180\" x2=\"258\" y2=\"180\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"214\" y=\"170\" text-anchor=\"middle\">alamat tabel</text><line class=\"garis\" x1=\"410\" y1=\"180\" x2=\"498\" y2=\"180\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"454\" y=\"170\" text-anchor=\"middle\">frame f</text><text class=\"teks-redup\" x=\"360\" y=\"262\" text-anchor=\"middle\">tanpa TLB: 3 akses memori (outer, inner, data)</text></svg>",
      "caption": "**Hierarchical paging** (two-level, disebut juga *forward-mapped page table*): page table-nya di-page lagi. Contoh slide memakai mesin 32 bit dengan page 1 KB sehingga alamat dipotong 12 | 10 | 10; buku edisi 10 memakai page 4 KB (10 | 10 | 12). Tabel dalam yang tidak dipakai tidak perlu dibuat: proses 12 MB cukup 1 outer table + 3 inner table. Biayanya akses memori bertambah, sehingga TLB makin penting"
@@ -648,6 +675,15 @@
   {
    "judul": "Swapping memindahkan proses ke disk dan kembali",
    "blok": [
+    {
+     "t": "p",
+     "x": "**Swapping** artinya memindahkan seluruh proses yang sedang tidak jalan dari RAM ke disk, supaya RAM bisa dipakai proses lain, lalu memuatnya kembali saat dibutuhkan. Dengan begitu jumlah memori semua proses bisa lebih besar daripada RAM fisik. Harganya mahal: memindah proses berarti menulis dan membaca disk."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Meja kerja kecil dan satu lemari di sampingnya. Proyek yang sedang tidak dikerjakan dimasukkan ke lemari supaya meja lega, dan diambil lagi saat dibutuhkan. Makin sering bolak-balik ke lemari, makin sedikit pekerjaan yang selesai."
+    },
     {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 216\"><title>Swapping memindahkan seluruh proses antara memori utama dan backing store</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><g transform=\"translate(0,-48)\"><rect class=\"kotak\" x=\"20\" y=\"72\" width=\"120\" height=\"56\" rx=\"10\"/><text class=\"teks tebal\" x=\"80.0\" y=\"105.0\" text-anchor=\"middle\">OS</text><rect class=\"kotak\" x=\"20\" y=\"132\" width=\"120\" height=\"76\" rx=\"8\"/><text class=\"teks-redup teks-kecil\" x=\"80\" y=\"156\" text-anchor=\"middle\">user space</text><rect class=\"isi-kuning\" x=\"36\" y=\"168\" width=\"88\" height=\"32\" rx=\"6\"/><text class=\"teks tebal\" x=\"80\" y=\"189\" text-anchor=\"middle\">P1</text><text class=\"teks-redup teks-kecil\" x=\"80\" y=\"232\" text-anchor=\"middle\">memori utama</text><rect class=\"kotak\" x=\"480\" y=\"96\" width=\"200\" height=\"120\" rx=\"10\"/><text class=\"teks tebal\" x=\"580\" y=\"120\" text-anchor=\"middle\">backing store</text><rect class=\"isi-kuning\" x=\"500\" y=\"140\" width=\"72\" height=\"32\" rx=\"6\"/><text class=\"teks tebal\" x=\"536\" y=\"161\" text-anchor=\"middle\">P1</text><rect class=\"kotak\" x=\"588\" y=\"140\" width=\"72\" height=\"32\" rx=\"6\"/><text class=\"teks\" x=\"624\" y=\"161\" text-anchor=\"middle\">P2</text><path class=\"garis-oranye\" d=\"M128,176 C 260,120 380,120 498,150\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-oranye teks-kecil\" x=\"312\" y=\"112\" text-anchor=\"middle\">① swap out</text><path class=\"garis-hijau\" d=\"M586,176 C 470,250 260,250 128,196\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-hijau teks-kecil\" x=\"356\" y=\"246\" text-anchor=\"middle\">② swap in</text></g></svg>",
