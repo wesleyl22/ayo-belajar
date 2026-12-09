@@ -11,7 +11,6 @@
   {
    "t": "list",
    "items": [
-    "Deadlock ([[bab-16]]) adalah materi UTS; ulang sekilas di akhir kalau masih ada waktu.",
     "Urutan mengikuti prasyarat: memori → virtual memory → mass storage, lalu file system → proteksi → keamanan.",
     "Hari sebelum ujian dipakai untuk mata kuliah lain yang diujikan lebih dulu, sehingga bab 12–15 dipelajari sesudahnya dan pagi hari ujian dipakai untuk review saja."
    ]
@@ -90,8 +89,7 @@
    "tugas": [
     "Ulangi latihan cepat bab 10, 14, 15 yang dinilai Ragu atau Belum",
     "Flashcard bab 8–15: hanya yang belum hafal",
-    "Tidak ada materi baru",
-    "Opsional, paling akhir: ulas sekilas deadlock di [[bab-16]] (materi UTS)"
+    "Tidak ada materi baru"
    ]
   }
  ]
