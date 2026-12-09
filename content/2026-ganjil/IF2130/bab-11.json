@@ -234,6 +234,11 @@
      "caption": "Lapisan driver membuat kernel tidak perlu tahu merek kontroler. Perangkat baru cukup membawa driver baru"
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Device driver seperti adaptor colokan. Ada banyak bentuk colokan perangkat, tetapi stopkontak di dinding hanya satu. Adaptor (driver) menerjemahkan, sehingga kernel cukup menyediakan satu jenis stopkontak untuk semua perangkat."
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Dimensi",
@@ -357,6 +362,11 @@
        "Mencegah proses mengacaukan perangkat"
       ]
      ]
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Buffer seperti ember penampung. Air dari kran mengalir pelan-pelan, tetapi kamu menuangkan ember penuh sekaligus ke bak. Ember menutup beda kecepatan dua pihak. Cache berbeda: ia seperti catatan salinan yang kamu simpan di dekatmu supaya tidak perlu bertanya lagi ke sumber aslinya."
     },
     {
      "t": "diagram",

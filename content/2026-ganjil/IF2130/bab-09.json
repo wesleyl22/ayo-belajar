@@ -88,6 +88,11 @@
      "x": "Saat MMU menerjemahkan alamat dan menemukan bit **i**, hardware membuat trap ke OS. OS lalu membedakan dua kasus: referensinya memang ilegal, atau page-nya sah tetapi belum dimuat."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Buku referensi 1.000 halaman tidak perlu disalin semuanya ke mejamu. Kamu hanya membuka halaman yang kamu butuhkan. Kalau halamannya belum ada di meja, kamu mengambilnya dari rak: itulah **page fault**. Demand paging memuat page hanya saat pertama kali diakses."
+    },
+    {
      "t": "banding",
      "kiri": {
       "judul": "Kasus 1: referensi ilegal",
@@ -295,6 +300,11 @@
      "x": "Kalau tidak ada frame kosong, OS harus mengeluarkan satu page (**korban**) untuk diganti page baru. Tujuannya meminimalkan jumlah page fault. Algoritma dinilai dengan menjalankannya pada sebuah **reference string** lalu menghitung fault. Frame dipakai bukan hanya oleh page proses, tetapi juga kernel dan I/O buffer. Ketika **tidak ada frame kosong**, OS bisa mematikan proses, men-swap seluruh proses, atau mengganti satu page; yang terakhir paling umum. Bedakan dua algoritma: **frame-allocation algorithm** memutuskan berapa frame tiap proses, **page-replacement algorithm** memutuskan frame mana yang diganti."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Mejamu hanya muat tiga buku dan kamu butuh buku keempat. Buku mana yang disingkirkan? **FIFO**: yang paling lama ada di meja. **LRU**: yang paling lama tidak kamu sentuh. **OPT**: yang paling lama baru dibutuhkan lagi, tetapi itu butuh tahu masa depan, jadi OPT hanya dipakai sebagai patokan terbaik untuk membandingkan."
+    },
+    {
      "t": "istilah",
      "items": [
       {
@@ -445,6 +455,11 @@
      "x": "Ada m frame yang dibagi ke banyak proses. Berapa jatah tiap proses? Setiap proses punya **jumlah minimum** yang ditentukan arsitektur. Contoh slide: instruksi SS MOVE di IBM 370 sepanjang 6 byte bisa melintasi 2 page, dan dua operannya juga masing-masing bisa melintasi 2 page, sehingga butuh minimal 6 frame."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Mahasiswa dengan meja sangat kecil mengerjakan lima tugas bersamaan. Setiap kali ganti tugas ia harus mengembalikan buku dan mengambil buku lain dari perpustakaan. Seharian ia hanya bolak-balik, tidak ada tugas yang selesai. Itulah **thrashing**: page fault begitu sering sehingga CPU lebih banyak menunggu disk daripada bekerja."
+    },
+    {
      "t": "rumus",
      "nama": "Alokasi proporsional",
      "tex": "a_i = \\frac{s_i}{S}\\times m,\\qquad S = \\sum s_i",
@@ -567,6 +582,10 @@
   {
    "judul": "Pilihan desain lain ikut menentukan jumlah page fault",
    "blok": [
+    {
+     "t": "p",
+     "x": "Selain algoritma pengganti page, beberapa pilihan desain lain ikut menentukan seberapa sering page fault terjadi dan seberapa mahal tiap fault. Tabel dan perbandingan di bawah merangkumnya. Bacalah per baris dengan dua pertanyaan: apa yang diatur, dan kenapa itu menurunkan atau menaikkan jumlah fault."
+    },
     {
      "t": "tabel",
      "kepala": [

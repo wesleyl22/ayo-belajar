@@ -20,6 +20,11 @@
      "x": "Hard disk (HDD) adalah piringan magnetik yang berputar 60–250 kali per detik (3.600–15.000 RPM). Data dibaca oleh **head** di ujung lengan (arm) yang melayang sangat dekat dengan permukaan. Semua head bergerak bersama, jadi pada satu waktu mereka berada di **cylinder** yang sama."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "HDD seperti pemutar piringan hitam. Untuk memutar satu lagu, lengan harus berpindah ke jalur lagu itu (seek), lalu menunggu bagian lagu berputar ke bawah jarum (rotational latency). Kedua gerakan inilah yang lambat; membaca lagunya sendiri cepat. SSD tidak punya lengan atau piringan, tetapi tidak bisa menimpa satu halaman: ia harus menghapus satu blok penuh dulu."
+    },
+    {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 260\"><title>Anatomi HDD: platter, track, cylinder (track sejajar di semua platter), head pada arm</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><ellipse class=\"kotak\" cx=\"170\" cy=\"60\" rx=\"130\" ry=\"26\"/><ellipse class=\"garis-kuning\" cx=\"170\" cy=\"60\" rx=\"80\" ry=\"16\"/><ellipse class=\"garis-putus\" cx=\"170\" cy=\"60\" rx=\"110\" ry=\"22\"/><ellipse class=\"kotak\" cx=\"170\" cy=\"130\" rx=\"130\" ry=\"26\"/><ellipse class=\"garis-kuning\" cx=\"170\" cy=\"130\" rx=\"80\" ry=\"16\"/><ellipse class=\"garis-putus\" cx=\"170\" cy=\"130\" rx=\"110\" ry=\"22\"/><ellipse class=\"kotak\" cx=\"170\" cy=\"200\" rx=\"130\" ry=\"26\"/><ellipse class=\"garis-kuning\" cx=\"170\" cy=\"200\" rx=\"80\" ry=\"16\"/><ellipse class=\"garis-putus\" cx=\"170\" cy=\"200\" rx=\"110\" ry=\"22\"/><rect class=\"isi-ungu\" x=\"162\" y=\"30\" width=\"16\" height=\"200\" rx=\"3\"/><text class=\"teks-redup teks-kecil\" x=\"170\" y=\"250\" text-anchor=\"middle\">spindle</text><line class=\"garis-oranye\" x1=\"330\" y1=\"48\" x2=\"246\" y2=\"48\"/><rect class=\"blok-oranye\" x=\"238\" y=\"44\" width=\"10\" height=\"8\" rx=\"2\"/><line class=\"garis-oranye\" x1=\"330\" y1=\"118\" x2=\"246\" y2=\"118\"/><rect class=\"blok-oranye\" x=\"238\" y=\"114\" width=\"10\" height=\"8\" rx=\"2\"/><line class=\"garis-oranye\" x1=\"330\" y1=\"188\" x2=\"246\" y2=\"188\"/><rect class=\"blok-oranye\" x=\"238\" y=\"184\" width=\"10\" height=\"8\" rx=\"2\"/><rect class=\"isi-oranye\" x=\"330\" y=\"40\" width=\"14\" height=\"170\" rx=\"3\"/><text class=\"teks-oranye teks-kecil\" x=\"337\" y=\"228\" text-anchor=\"middle\">arm assembly</text><text class=\"teks-redup teks-kecil\" x=\"40\" y=\"30\" text-anchor=\"start\">platter</text><line class=\"garis\" x1=\"70\" y1=\"36\" x2=\"90\" y2=\"52\" marker-end=\"url(#pn)\"/><text class=\"teks\" x=\"400\" y=\"60\" text-anchor=\"start\">Track: satu lingkaran di satu permukaan</text><text class=\"teks-kuning\" x=\"400\" y=\"84\" text-anchor=\"start\">Cylinder: track sejajar di semua platter</text><text class=\"teks\" x=\"400\" y=\"108\" text-anchor=\"start\">Sector: potongan track (mis. 512 B)</text><text class=\"teks-oranye\" x=\"400\" y=\"132\" text-anchor=\"start\">Head: baca/tulis, digerakkan arm</text><text class=\"teks-redup teks-kecil\" x=\"400\" y=\"170\" text-anchor=\"start\">Pindah cylinder = seek (lambat, ms)</text><text class=\"teks-redup teks-kecil\" x=\"400\" y=\"192\" text-anchor=\"start\">Tunggu sektor lewat = rotational latency</text></svg>",
      "caption": "Satu cylinder = kumpulan track di posisi yang sama pada semua permukaan. Karena semua head bergerak bersama, membaca satu cylinder penuh tidak butuh seek"
@@ -377,6 +382,11 @@
     {
      "t": "p",
      "x": "Satu disk bisa rusak kapan saja. RAID (*redundant array of inexpensive/independent disks*) memakai beberapa disk sekaligus: **striping** membagi data ke beberapa disk agar bisa dibaca paralel (lebih cepat), dan **redundansi** (mirror atau parity) membuat data selamat saat satu disk rusak."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Dua kakak-beradik menyalin catatan. **Striping (RAID 0)**: masing-masing menyalin setengah, selesai dua kali lebih cepat, tetapi kalau satu catatan hilang separuh materi hilang. **Mirroring (RAID 1)**: dua-duanya menyalin semuanya, aman tetapi boros. **Parity**: kamu mencatat total dari tiga angka; kalau satu angka hilang, kamu menghitungnya dari total dikurangi dua angka lain."
     },
     {
      "t": "diagram",

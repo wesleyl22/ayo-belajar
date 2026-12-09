@@ -21,6 +21,11 @@
      "caption": "Register, cache, dan main memory hilang saat listrik mati (volatile). Disk, optical disk, dan tape menyimpan data permanen (non-volatile), dan bagian inilah yang dikelola file system"
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "File seperti buku di perpustakaan. Buku punya judul, penulis, dan tahun terbit (atribut), isinya berhalaman berurutan 0, 1, 2, dan kamu cukup menyebut halaman tanpa peduli di rak mana buku itu fisiknya. Pustakawan (file system) yang tahu letak aslinya."
+    },
+    {
      "t": "p",
      "x": "**File system** adalah kumpulan layanan OS untuk mengelola file dan direktori milik aplikasi user, program OS, dan apa pun yang menyimpan data, supaya data tertata dan mudah dipakai. **File** adalah satuan dasarnya: dari sudut pandang program, file hanyalah deretan byte, entah itu data user, data OS, program, atau bahkan perangkat. Di mana file disimpan (lokal atau lewat jaringan), bagaimana byte-nya disusun, dan di cylinder/track/sector mana semuanya tersembunyi dari pengguna."
     },
@@ -234,6 +239,11 @@
     {
      "t": "p",
      "x": "Direktori adalah kumpulan entri yang mendeskripsikan semua file. Operasinya: search, create, delete, list, rename, traverse. Tujuannya tiga: **efisien** (cepat mencari file), **penamaan** yang nyaman (dua user boleh memakai nama sama, satu file boleh punya beberapa nama), dan **pengelompokan** (semua program Java, semua game). Direktori dan file-filenya sama-sama disimpan di disk. Satu disk bisa dibagi menjadi beberapa **partisi**, dan satu partisi juga bisa membentang di beberapa disk; setiap partisi punya direktorinya sendiri."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Direktori seperti lorong dan rak di perpustakaan: rak boleh berisi buku dan rak lain. **Mount** seperti memasang rak baru dari gedung lain ke sebuah lorong kosong: isi rak baru muncul sebagai bagian dari lorong itu selama terpasang."
     },
     {
      "t": "diagram",

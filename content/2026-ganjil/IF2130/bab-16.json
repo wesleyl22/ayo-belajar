@@ -1,0 +1,374 @@
+{
+ "id": "bab-16",
+ "nomor": 16,
+ "judul": "Deadlock dan Banker's algorithm",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-07"
+ ],
+ "sumber": "Materi UTS (Deadlock), ditulis ulang dengan kata sendiri; contoh Banker memakai angka buku teks Silberschatz",
+ "satuKalimat": "Deadlock terjadi ketika beberapa proses saling menunggu sumber daya yang dipegang satu sama lain tanpa ujung; OS bisa mencegahnya, menghindarinya dengan Banker's algorithm, atau mendeteksi lalu memulihkannya.",
+ "jembatan": "Di [[bab-07]] kamu melihat bahwa proses berebut sumber daya yang terbatas. Kalau perebutan itu membentuk lingkaran saling tunggu, tidak ada yang bisa maju. Bab ini materi UTS, tetapi tetap muncul di UAS (sekitar 6 kali dalam soal-soal lama), jadi dibahas ringkas dan lengkap di sini.",
+ "bagian": [
+  {
+   "judul": "Deadlock adalah saling tunggu yang tidak berujung",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Dua mobil bertemu di jembatan satu lajur dari arah berlawanan. Masing-masing sudah masuk setengah jalan dan menunggu yang lain mundur. Tidak ada yang mau mundur, tidak ada yang bisa maju. Jembatan itu sumber daya, mobil itu proses."
+    },
+    {
+     "t": "p",
+     "x": "**Deadlock** adalah keadaan ketika sekumpulan proses semuanya menunggu sumber daya yang sedang dipegang oleh anggota lain dari kumpulan yang sama, sehingga tidak satu pun bisa melanjutkan. Deadlock hanya bisa terjadi bila **empat syarat berikut berlaku bersamaan**."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 260\"><title>Empat syarat deadlock harus berlaku bersamaan; mematahkan salah satunya mencegah deadlock</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"30\" width=\"150\" height=\"70\" rx=\"8\"/><text class=\"teks teks-kecil tebal\" x=\"95.0\" y=\"62.0\" text-anchor=\"middle\">Mutual exclusion</text><text class=\"teks-redup teks-kecil\" x=\"95.0\" y=\"79.0\" text-anchor=\"middle\">satu pemakai sekali pakai</text><rect class=\"isi-kuning\" x=\"190\" y=\"30\" width=\"150\" height=\"70\" rx=\"8\"/><text class=\"teks teks-kecil tebal\" x=\"265.0\" y=\"62.0\" text-anchor=\"middle\">Hold and wait</text><text class=\"teks-redup teks-kecil\" x=\"265.0\" y=\"79.0\" text-anchor=\"middle\">pegang satu, minta lagi</text><rect class=\"isi-oranye\" x=\"360\" y=\"30\" width=\"150\" height=\"70\" rx=\"8\"/><text class=\"teks teks-kecil tebal\" x=\"435.0\" y=\"62.0\" text-anchor=\"middle\">No preemption</text><text class=\"teks-redup teks-kecil\" x=\"435.0\" y=\"79.0\" text-anchor=\"middle\">tidak dirampas paksa</text><rect class=\"isi-merah\" x=\"530\" y=\"30\" width=\"170\" height=\"70\" rx=\"8\"/><text class=\"teks teks-kecil tebal\" x=\"615.0\" y=\"62.0\" text-anchor=\"middle\">Circular wait</text><text class=\"teks-redup teks-kecil\" x=\"615.0\" y=\"79.0\" text-anchor=\"middle\">rantai saling menunggu</text><line class=\"garis-putus\" x1=\"360\" y1=\"100\" x2=\"360\" y2=\"130\"/><rect class=\"kotak\" x=\"120\" y=\"130\" width=\"480\" height=\"50\" rx=\"8\"/><text class=\"teks teks-kecil tebal\" x=\"360\" y=\"160\" text-anchor=\"middle\">keempatnya berlaku bersamaan  →  deadlock mungkin terjadi</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"215\" text-anchor=\"middle\">prevention: patahkan satu syarat. Contoh: minta semua sumber daya sekaligus (hold and wait),</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"235\" text-anchor=\"middle\">atau urutkan nomor sumber daya dan minta menurut urutan (circular wait).</text></svg>",
+     "caption": "Cukup patahkan satu syarat dan deadlock tidak mungkin terjadi. Itulah ide deadlock prevention"
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Mutual exclusion",
+       "en": "mutual exclusion",
+       "arti": "Satu sumber daya hanya bisa dipakai satu proses pada satu waktu."
+      },
+      {
+       "term": "Hold and wait",
+       "en": "hold and wait",
+       "arti": "Proses memegang minimal satu sumber daya sambil menunggu sumber daya lain."
+      },
+      {
+       "term": "No preemption",
+       "en": "no preemption",
+       "arti": "Sumber daya hanya dilepas sukarela oleh pemegangnya, tidak bisa dirampas."
+      },
+      {
+       "term": "Circular wait",
+       "en": "circular wait",
+       "arti": "Ada rantai $P_0 \\to P_1 \\to \\dots \\to P_n \\to P_0$ dengan setiap proses menunggu sumber daya milik proses berikutnya."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "x": "Soal uraian klasik meminta **empat syarat deadlock** dan **beda prevention dengan avoidance**. Jawab dengan menyebut keempat syarat lengkap dengan arti satu kalimat. Pembahasan beda prevention dan avoidance ada di bagian berikutnya."
+    }
+   ]
+  },
+  {
+   "judul": "Resource-allocation graph menunjukkan siapa menunggu siapa",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Hubungan proses dan sumber daya bisa digambar sebagai graf. Lingkaran adalah proses, kotak adalah sumber daya. Panah dari sumber daya ke proses berarti **dipegang** (allocation), panah dari proses ke sumber daya berarti **diminta** (request)."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 260\"><title>Resource-allocation graph: P1 memegang R1 dan meminta R2, P2 memegang R2 dan meminta R1, sehingga ada siklus</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"22\" text-anchor=\"start\">lingkaran = proses, kotak = sumber daya (satu instance). Panah ke proses = dipegang; panah dari proses = diminta</text><circle class=\"isi-biru\" cx=\"170\" cy=\"130\" r=\"32\"/><text class=\"teks teks-kecil tebal\" x=\"170\" y=\"135\" text-anchor=\"middle\">P1</text><circle class=\"isi-oranye\" cx=\"550\" cy=\"130\" r=\"32\"/><text class=\"teks teks-kecil tebal\" x=\"550\" y=\"135\" text-anchor=\"middle\">P2</text><rect class=\"isi-kuning\" x=\"335\" y=\"50\" width=\"50\" height=\"44\" rx=\"4\"/><text class=\"teks teks-kecil tebal\" x=\"360\" y=\"77\" text-anchor=\"middle\">R1</text><rect class=\"isi-kuning\" x=\"335\" y=\"166\" width=\"50\" height=\"44\" rx=\"4\"/><text class=\"teks teks-kecil tebal\" x=\"360\" y=\"193\" text-anchor=\"middle\">R2</text><line class=\"garis\" x1=\"335\" y1=\"72\" x2=\"196\" y2=\"112\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"235\" y=\"78\" text-anchor=\"middle\">dipegang P1</text><line class=\"garis-putus\" x1=\"196\" y1=\"148\" x2=\"335\" y2=\"190\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"215\" y=\"185\" text-anchor=\"start\">P1 minta R2</text><line class=\"garis\" x1=\"386\" y1=\"188\" x2=\"526\" y2=\"148\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"520\" y=\"196\" text-anchor=\"middle\">dipegang P2</text><line class=\"garis-putus\" x1=\"526\" y1=\"112\" x2=\"386\" y2=\"72\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"470\" y=\"78\" text-anchor=\"start\">P2 minta R1</text><text class=\"teks teks-kecil tebal\" x=\"360\" y=\"240\" text-anchor=\"middle\">siklus + satu instance per sumber daya = deadlock</text></svg>",
+     "caption": "Contoh siklus: P1 memegang R1 dan meminta R2, sementara P2 memegang R2 dan meminta R1"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Keadaan graf",
+      "Artinya"
+     ],
+     "baris": [
+      [
+       "Tidak ada siklus",
+       "Tidak ada deadlock"
+      ],
+      [
+       "Ada siklus, setiap sumber daya satu instance",
+       "Pasti deadlock"
+      ],
+      [
+       "Ada siklus, sumber daya punya beberapa instance",
+       "Mungkin deadlock, belum tentu: periksa apakah ada proses di luar siklus yang akan melepas instance"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Siklus hanya **cukup** untuk memastikan deadlock jika setiap sumber daya hanya punya satu instance. Dengan banyak instance, siklus hanyalah syarat perlu."
+    }
+   ]
+  },
+  {
+   "judul": "Prevention, avoidance, dan detection menangani deadlock dengan harga berbeda",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Strategi",
+      "Ide",
+      "Contoh",
+      "Harga"
+     ],
+     "baris": [
+      [
+       "Prevention (pencegahan)",
+       "Rancang aturan agar minimal satu dari empat syarat tidak pernah terpenuhi",
+       "Minta semua sumber daya sekaligus (patahkan hold and wait); beri nomor urut sumber daya dan wajibkan meminta berurutan (patahkan circular wait)",
+       "Pemakaian sumber daya rendah, proses bisa lama menunggu"
+      ],
+      [
+       "Avoidance (penghindaran)",
+       "Boleh memenuhi syarat, tetapi setiap permintaan diperiksa agar sistem tetap di safe state",
+       "Banker's algorithm",
+       "Perlu tahu kebutuhan maksimum setiap proses sebelumnya"
+      ],
+      [
+       "Detection dan recovery",
+       "Biarkan deadlock terjadi, periksa berkala, lalu pulihkan",
+       "Cari siklus di graf; matikan atau rollback proses, rampas sumber daya",
+       "Pemeriksaan berkala memakan CPU, pemulihan merusak pekerjaan"
+      ],
+      [
+       "Abaikan (ostrich)",
+       "Anggap deadlock jarang dan biarkan pengguna me-restart",
+       "Dipakai banyak OS umum",
+       "Tidak ada jaminan sama sekali"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "**Prevention** mencegah dengan aturan yang berlaku selalu, tanpa menghitung keadaan saat ini. **Avoidance** mengizinkan semua syarat, tetapi menolak permintaan tertentu setelah menghitung apakah keadaan sesudahnya masih aman. Itu sebabnya avoidance butuh informasi kebutuhan maksimum, sedangkan prevention tidak.",
+     "judul": "Beda prevention dan avoidance"
+    },
+    {
+     "t": "contoh",
+     "judul": "Kapan pasti bebas deadlock",
+     "soal": "Ada 4 instance sumber daya identik dan 3 proses. Setiap proses butuh maksimum 2 instance dan meminta satu per satu. Apakah sistem dijamin bebas deadlock?",
+     "langkah": [
+      "Deadlock terburuk: setiap proses memegang tepat $(\\text{maks} - 1) = 1$ instance dan meminta satu lagi. Total instance terpegang $3 \\times 1 = 3$.",
+      "Tersedia $4 - 3 = 1$ instance. Satu proses mendapatkannya, mencapai kebutuhan maksimum, selesai, lalu melepas 2 instance untuk yang lain.",
+      "Aturan umum: jika jumlah semua kebutuhan maksimum $< m + n$ ($m$ instance, $n$ proses), sistem bebas deadlock. Di sini $6 < 4 + 3 = 7$."
+     ],
+     "jawaban": "Ya, dijamin bebas deadlock"
+    }
+   ]
+  },
+  {
+   "judul": "Banker's algorithm memeriksa apakah ada urutan penyelesaian yang aman",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Sebuah keadaan **safe** jika ada **urutan** semua proses sehingga setiap proses bisa mendapat sisa kebutuhannya dari sumber daya yang tersedia plus yang dilepas proses sebelumnya. Kalau urutan seperti itu ada, ada jaminan semua proses bisa selesai. Kalau tidak ada, keadaan **unsafe**: belum deadlock, tetapi sudah tidak ada jaminan."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "x": "Seorang bankir punya sejumlah uang dan beberapa nasabah dengan plafon pinjaman masing-masing. Ia hanya mau meminjamkan lagi jika setelah itu masih ada urutan nasabah yang semuanya bisa melunasi, sehingga uangnya kembali. Kalau tidak ada urutan seperti itu, permintaan ditolak walaupun uang masih ada."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 240\"><title>Himpunan keadaan: safe state berada di dalam keadaan tanpa deadlock; unsafe state belum deadlock tetapi bisa menuju deadlock</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"30\" y=\"30\" width=\"660\" height=\"175\" rx=\"20\"/><text class=\"teks-redup teks-kecil tebal\" x=\"360\" y=\"52\" text-anchor=\"middle\">semua keadaan sistem</text><rect class=\"isi-hijau\" x=\"60\" y=\"70\" width=\"360\" height=\"110\" rx=\"16\"/><text class=\"teks teks-kecil tebal\" x=\"240\" y=\"100\" text-anchor=\"middle\">safe</text><text class=\"teks-redup teks-kecil\" x=\"240\" y=\"120\" text-anchor=\"middle\">ada urutan penyelesaian aman</text><rect class=\"isi-kuning\" x=\"440\" y=\"70\" width=\"230\" height=\"110\" rx=\"16\"/><text class=\"teks teks-kecil tebal\" x=\"555\" y=\"100\" text-anchor=\"middle\">unsafe</text><text class=\"teks-redup teks-kecil\" x=\"555\" y=\"120\" text-anchor=\"middle\">belum deadlock, tetapi berbahaya</text><rect class=\"isi-merah\" x=\"500\" y=\"138\" width=\"150\" height=\"34\" rx=\"12\"/><text class=\"teks teks-kecil tebal\" x=\"575\" y=\"160\" text-anchor=\"middle\">deadlock</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"222\" text-anchor=\"middle\">Banker's algorithm menjaga sistem tetap di daerah safe</text></svg>",
+     "caption": "Banker's algorithm hanya mengizinkan perpindahan ke keadaan yang masih safe. Unsafe tidak berarti pasti deadlock, tetapi deadlock hanya mungkin terjadi dari unsafe"
+    },
+    {
+     "t": "rumus",
+     "nama": "Sisa kebutuhan",
+     "tex": "\\text{Need}[i][j] = \\text{Max}[i][j] - \\text{Allocation}[i][j]",
+     "simbol": [
+      [
+       "\\text{Max}",
+       "kebutuhan maksimum proses $i$ atas sumber daya $j$"
+      ],
+      [
+       "\\text{Allocation}",
+       "yang sedang dipegang proses $i$"
+      ],
+      [
+       "\\text{Available}",
+       "instance yang masih bebas (vektor per jenis sumber daya)"
+      ]
+     ],
+     "kapan": "Langkah pertama setiap soal Banker: hitung tabel Need."
+    },
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Hitung Need",
+       "x": "Need = Max − Allocation untuk setiap proses."
+      },
+      {
+       "judul": "Cari proses yang bisa selesai",
+       "x": "Pilih proses yang belum selesai dengan Need ≤ Work (di awal Work = Available), semua komponen."
+      },
+      {
+       "judul": "Anggap proses itu selesai",
+       "x": "Work = Work + Allocation proses itu, tandai selesai, catat urutannya."
+      },
+      {
+       "judul": "Ulangi",
+       "x": "Jika semua proses berhasil ditandai, keadaan safe dan urutan yang tercatat adalah safe sequence. Jika tersangkut, unsafe."
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Cek safe state dengan 5 proses dan 3 jenis sumber daya",
+     "soal": "Total A, B, C = 10, 5, 7. Allocation: P0 (0,1,0), P1 (2,0,0), P2 (3,0,2), P3 (2,1,1), P4 (0,0,2). Max: P0 (7,5,3), P1 (3,2,2), P2 (9,0,2), P3 (2,2,2), P4 (4,3,3). Apakah keadaan ini safe? Tentukan satu safe sequence.",
+     "langkah": [
+      "Available = total − jumlah Allocation = $(10,5,7) - (7,2,5) = (3,3,2)$.",
+      "Need = Max − Allocation: P0 (7,4,3), P1 (1,2,2), P2 (6,0,0), P3 (0,1,1), P4 (4,3,1).",
+      "Work (3,3,2): P1 butuh (1,2,2) ≤ Work → selesai, Work = (3,3,2)+(2,0,0) = (5,3,2).",
+      "P3 butuh (0,1,1) ≤ (5,3,2) → Work = (5,3,2)+(2,1,1) = (7,4,3).",
+      "P4 butuh (4,3,1) ≤ (7,4,3) → Work = (7,4,5). P0 butuh (7,4,3) ≤ (7,4,5) → Work = (7,5,5). P2 butuh (6,0,0) ≤ (7,5,5) → selesai."
+     ],
+     "jawaban": "Safe; salah satu safe sequence: P1, P3, P4, P0, P2"
+    },
+    {
+     "t": "contoh",
+     "judul": "Permintaan baru: apakah boleh dikabulkan",
+     "soal": "Dari keadaan di atas, P1 meminta (1,0,2). Kabulkan atau tolak?",
+     "langkah": [
+      "Cek 1: permintaan ≤ Need P1: $(1,0,2) \\le (1,2,2)$, ya.",
+      "Cek 2: permintaan ≤ Available: $(1,0,2) \\le (3,3,2)$, ya.",
+      "Anggap dikabulkan: Available = (2,3,0), Allocation P1 = (3,0,2), Need P1 = (0,2,0).",
+      "Jalankan uji safety dari keadaan baru: P1 (0,2,0) ≤ (2,3,0) → Work (5,3,2); P3 → (7,4,3); P4 → (7,4,5); P0 → (7,5,5); P2 → (10,5,7). Ada safe sequence."
+     ],
+     "jawaban": "Boleh dikabulkan (keadaan setelahnya masih safe)"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Dua pemeriksaan sebelum uji safety sering terlewat: permintaan harus ≤ **Need** (kalau tidak, proses melanggar klaim maksimumnya) dan ≤ **Available** (kalau tidak, proses menunggu). Dan jika sistem menolak permintaan, itu bukan berarti deadlock pasti terjadi; itu hanya berarti keadaan sesudahnya tidak terjamin aman."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Deadlock butuh empat syarat sekaligus: mutual exclusion, hold and wait, no preemption, circular wait.",
+  "Graf alokasi: siklus + satu instance per sumber daya = deadlock; dengan banyak instance, siklus hanya mungkin.",
+  "Prevention mematahkan satu syarat lewat aturan; avoidance memeriksa setiap permintaan agar tetap safe (Banker); detection membiarkan lalu memulihkan.",
+  "Safe = ada safe sequence. Unsafe belum deadlock. Need = Max − Allocation; Work = Work + Allocation saat proses selesai.",
+  "Bebas deadlock pasti jika jumlah kebutuhan maksimum semua proses < m + n."
+ ],
+ "flashcard": [
+  {
+   "jenis": "konsep",
+   "depan": "Empat syarat deadlock",
+   "belakang": "Mutual exclusion, hold and wait, no preemption, circular wait. Semuanya harus berlaku bersamaan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Beda deadlock prevention dan avoidance",
+   "belakang": "Prevention: aturan yang mematahkan salah satu syarat, tanpa melihat keadaan saat ini. Avoidance: memeriksa tiap permintaan dan hanya mengabulkan jika keadaan sesudahnya safe, butuh info kebutuhan maksimum."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Safe state",
+   "belakang": "Keadaan yang punya safe sequence: urutan proses yang semuanya bisa menyelesaikan pekerjaannya."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Need pada Banker's algorithm",
+   "belakang": "Need = Max − Allocation. Proses bisa jalan jika Need ≤ Work (semua komponen)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Unsafe berarti deadlock?",
+   "belakang": "Tidak. Unsafe artinya tidak ada jaminan; deadlock hanya mungkin terjadi dari keadaan unsafe."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kapan siklus di graf alokasi pasti deadlock?",
+   "belakang": "Jika setiap sumber daya hanya punya satu instance. Dengan banyak instance, siklus hanya syarat perlu."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Kapan n proses dengan m instance pasti bebas deadlock?",
+   "belakang": "Jika jumlah kebutuhan maksimum semua proses < m + n."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b16-1",
+   "level": 1,
+   "tipe": "benar-salah",
+   "soal": "Benar atau salah: keadaan unsafe pasti berarti sistem sudah deadlock.",
+   "jawaban": "Salah",
+   "pembahasan": "Unsafe hanya berarti tidak ada safe sequence, jadi tidak ada jaminan. Sistem masih bisa selesai jika proses kebetulan melepas sumber daya lebih awal. Deadlock hanya mungkin terjadi dari keadaan unsafe, bukan sama dengan unsafe."
+  },
+  {
+   "id": "b16-2",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Aturan 'proses harus meminta semua sumber daya sekaligus sebelum mulai' mematahkan syarat deadlock yang mana?",
+   "pilihan": [
+    "Mutual exclusion",
+    "Hold and wait",
+    "No preemption",
+    "Circular wait"
+   ],
+   "jawaban": "Hold and wait",
+   "pembahasan": "Jika semua diminta sekaligus, proses tidak pernah memegang sebagian sambil menunggu sisanya. Itu persis syarat hold and wait."
+  },
+  {
+   "id": "b16-3",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Sistem punya 5 instance sumber daya identik dan 4 proses, masing-masing butuh maksimum 2. Apakah dijamin bebas deadlock? Hitung jumlah kebutuhan maksimum dan m + n untuk memutuskan.",
+   "jawaban": "Jumlah kebutuhan 8 dan m + n = 9, jadi bebas deadlock",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Jumlah kebutuhan maksimum $4 \\times 2 = 8$. Nilai $m + n = 5 + 4 = 9$. Karena $8 < 9$, sistem dijamin bebas deadlock. Cek keadaan terburuk: setiap proses memegang 1 (total 4), tersisa 1 instance, cukup agar satu proses selesai dan melepas 2."
+    }
+   ],
+   "cek": [
+    {
+     "label": "Jumlah kebutuhan maksimum",
+     "nilai": 8
+    },
+    {
+     "label": "m + n",
+     "nilai": 9
+    }
+   ]
+  },
+  {
+   "id": "b16-4",
+   "level": 3,
+   "tipe": "hitungan",
+   "soal": "Total sumber daya A, B, C = 9, 3, 6. Allocation: P0 (1,0,0), P1 (6,1,2), P2 (2,1,1). Max: P0 (3,2,2), P1 (6,1,3), P2 (3,1,4). Tentukan Available, lalu satu safe sequence.",
+   "jawaban": "Available (0,1,3); safe sequence P1, P0, P2",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Jumlah Allocation $= (9,2,3)$, jadi Available $= (9,3,6) - (9,2,3) = (0,1,3)$. Need: P0 (2,2,2), P1 (0,0,1), P2 (1,0,3). Work (0,1,3): P1 butuh (0,0,1) ≤ Work → Work = (6,2,5). P0 butuh (2,2,2) ≤ (6,2,5) → Work = (7,2,5). P2 butuh (1,0,3) ≤ (7,2,5) → selesai."
+    },
+    {
+     "t": "p",
+     "x": "Jadi safe sequence yang valid adalah **P1, P0, P2** (urutan lain bisa ada). Dari awal P2 tidak bisa (butuh 1 unit A padahal Available A = 0), dan P0 juga tidak."
+    }
+   ],
+   "cek": [
+    {
+     "label": "Available A",
+     "nilai": 0
+    },
+    {
+     "label": "Available B",
+     "nilai": 1
+    },
+    {
+     "label": "Available C",
+     "nilai": 3
+    }
+   ]
+  }
+ ]
+}

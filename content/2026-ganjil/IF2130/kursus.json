@@ -13,6 +13,7 @@
   }
  ],
  "bab": [
+  "bab-07",
   "bab-08",
   "bab-09",
   "bab-10",
@@ -20,7 +21,8 @@
   "bab-12",
   "bab-13",
   "bab-14",
-  "bab-15"
+  "bab-15",
+  "bab-16"
  ],
  "gambaranBesar": [
   {
@@ -49,7 +51,7 @@
   {
    "t": "box",
    "jenis": "catatan",
-   "x": "UAS juga kadang memuat Deadlock / Banker's algorithm (materi UTS). Bagian itu tidak dibahas di halaman ini; ulangi dari catatan UTS."
+   "x": "Dasar yang dipakai semua bab ada di [[bab-07]], dan Deadlock / Banker's algorithm (materi UTS yang kadang muncul lagi di UAS) ada di [[bab-16]]."
   }
  ],
  "bobot": [
@@ -84,9 +86,10 @@
   },
   {
    "topik": "Deadlock dan Banker's algorithm (materi UTS)",
-   "bab": [],
-   "frekuensi": 6,
-   "catatan": "Belum ada babnya di halaman ini"
+   "bab": [
+    "bab-16"
+   ],
+   "frekuensi": 6
   },
   {
    "topik": "Implementasi file system: alokasi blok, inode",
