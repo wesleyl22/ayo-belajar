@@ -5,12 +5,10 @@
  "ujian": [
   "uas"
  ],
- "prasyarat": [
-  "bab-07"
- ],
+ "prasyarat": [],
  "sumber": "Deck Memory Management 2026 (K2) · 8 - Memory Management.pdf 2025 · Silberschatz 10e bab 9",
  "satuKalimat": "OS membagi memori fisik ke banyak proses dengan aman: awalnya dengan memberi tiap proses satu blok berurutan (base/limit), lalu dengan memotong memori menjadi page berukuran sama yang dipetakan lewat page table.",
- "jembatan": "Di [[bab-07]] kamu sudah melihat bahwa banyak proses berjalan bergantian di satu CPU. Semua proses itu juga harus **ada di memori** sekaligus, karena CPU hanya bisa membaca instruksi dan data dari register dan memori utama. Bab ini menjawab dua pertanyaan: bagaimana proses yang satu tidak bisa merusak memori proses lain, dan bagaimana memori dibagi supaya tidak banyak terbuang.",
+ "jembatan": "Dari materi UTS kamu sudah tahu bahwa banyak proses berjalan bergantian di satu CPU. Semua proses itu juga harus **ada di memori** sekaligus, karena CPU hanya bisa membaca instruksi dan data dari register dan memori utama. Bab ini menjawab dua pertanyaan: bagaimana proses yang satu tidak bisa merusak memori proses lain, dan bagaimana memori dibagi supaya tidak banyak terbuang.",
  "bagian": [
   {
    "judul": "Memori harus dipagari: base, limit, dan mode kernel",
