@@ -94,7 +94,7 @@
     "bab-16"
    ],
    "frekuensi": 6,
-   "catatan": "Materi UTS; di UAS lama kadang muncul sebagai satu soal Banker's algorithm"
+   "catatan": "Materi UTS: muncul di UTS 2008/09, 2010/11, 2013/14; di UAS juga muncul pada 2011/12, 2019/20, dan 2024/25 (satu soal Banker's)"
   },
   {
    "topik": "Implementasi file system: alokasi blok, inode",
