@@ -1,23 +1,23 @@
 {
- "id": "bab-05",
- "nomor": 5,
- "judul": "Estimasi parameter populasi",
+ "id": "bab-09",
+ "nomor": 9,
+ "judul": "Penaksir: estimasi parameter populasi",
  "ujian": [
   "uas"
  ],
  "prasyarat": [
-  "bab-04"
+  "bab-08"
  ],
  "sumber": "Slide 2025 Bab 9 Estimasi Parameter Populasi (slide 1–56); slide 2026 untuk bab ini belum diunggah",
- "satuKalimat": "Parameter populasi ditaksir dari sampel dengan satu angka (taksiran titik yang tak bias dan efisien) atau dengan selang yang memuat parameter dengan tingkat kepercayaan (1 − α), dan bentuk selangnya ditentukan oleh distribusi sampel dari bab 4: z, t, χ², atau F.",
- "jembatan": "[[bab-04]] bergerak dari populasi ke sampel: bila μ diketahui, seberapa mungkin rataan sampel sekian? Bab ini membalik arahnya: kita hanya punya sampel, lalu ingin tahu di mana kira-kira μ (atau p, σ², selisih rataan) berada. Rumusnya hampir sama, hanya disusun ulang.",
+ "satuKalimat": "Parameter populasi ditaksir dari sampel dengan satu angka (taksiran titik yang tak bias dan efisien) atau dengan selang yang memuat parameter dengan tingkat kepercayaan (1 − α), dan bentuk selangnya ditentukan oleh distribusi sampel dari bab 8: z, t, χ², atau F.",
+ "jembatan": "[[bab-08]] bergerak dari populasi ke sampel: bila μ diketahui, seberapa mungkin rataan sampel sekian? Bab ini membalik arahnya: kita hanya punya sampel, lalu ingin tahu di mana kira-kira μ (atau p, σ², selisih rataan) berada. Rumusnya hampir sama, hanya disusun ulang.",
  "bagian": [
   {
    "judul": "Penaksir yang baik: tak bias dan variansinya kecil",
    "blok": [
     {
      "t": "p",
-     "x": "**Inferensi statistik** adalah proses menyimpulkan sifat populasi dari data sampel, lewat dua cara: menaksir parameter (bab ini) dan menguji hipotesis ([[bab-06]]). Parameter seperti rataan, proporsi, dan variansi ditaksir dari statistik sampel acak dan teori distribusi sampel, dengan dua bentuk: **taksiran titik** dan **taksiran interval**."
+     "x": "**Inferensi statistik** adalah proses menyimpulkan sifat populasi dari data sampel, lewat dua cara: menaksir parameter (bab ini) dan menguji hipotesis ([[bab-10]]). Parameter seperti rataan, proporsi, dan variansi ditaksir dari statistik sampel acak dan teori distribusi sampel, dengan dua bentuk: **taksiran titik** dan **taksiran interval**."
     },
     {
      "t": "tabel",
@@ -109,7 +109,7 @@
     },
     {
      "t": "p",
-     "x": "Mulai dari $Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}$ dari [[bab-04]]. Peluang Z berada di antara $\\pm z_{\\alpha/2}$ adalah $1-\\alpha$. Pindahkan μ ke tengah pertidaksamaan, maka diperoleh selang untuk μ. Syaratnya: populasi normal, atau sampel besar (teorema limit pusat)."
+     "x": "Mulai dari $Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}$ dari [[bab-08]]. Peluang Z berada di antara $\\pm z_{\\alpha/2}$ adalah $1-\\alpha$. Pindahkan μ ke tengah pertidaksamaan, maka diperoleh selang untuk μ. Syaratnya: populasi normal, atau sampel besar (teorema limit pusat)."
     },
     {
      "t": "rumus",
@@ -375,7 +375,7 @@
     },
     {
      "t": "p",
-     "x": "Contoh slide lain memakai data baterai dari [[bab-04]] ($s^2=0{,}815$, $v=4$): selang 95% adalah $0{,}293<\\sigma^2<6{,}736$. Klaim $\\sigma^2=1$ ada di dalam selang, jadi klaim bisa diterima."
+     "x": "Contoh slide lain memakai data baterai dari [[bab-08]] ($s^2=0{,}815$, $v=4$): selang 95% adalah $0{,}293<\\sigma^2<6{,}736$. Klaim $\\sigma^2=1$ ada di dalam selang, jadi klaim bisa diterima."
     },
     {
      "t": "rumus",

@@ -1,426 +1,481 @@
 {
  "id": "bab-08",
  "nomor": 8,
- "judul": "Regresi linier sederhana dan korelasi",
+ "judul": "Distribusi sampel",
  "ujian": [
   "uas"
  ],
- "prasyarat": [
-  "bab-03"
- ],
- "sumber": "Slide 2025 Bab 11 Simple Linear Regression and Correlation (slide 1–33); slide 2026 untuk bab ini belum diunggah",
- "satuKalimat": "Regresi linier sederhana mencari garis $\\hat y=b_0+b_1x$ yang meminimalkan jumlah kuadrat residual (metode kuadrat terkecil), kualitasnya diukur dengan koefisien determinasi $R^2=1-SSE/SST$, dan kekuatan hubungan linear dua variabel diukur dengan koefisien korelasi r antara −1 dan 1.",
- "jembatan": "Bab-bab sebelumnya membahas satu variabel (atau membandingkan dua kelompok). Bab ini bertanya hal lain: bila x naik, apakah y ikut berubah, dan seberapa banyak? Misalnya harga rumah terhadap luasnya. Kovariansi dan korelasi dari Bab 4 (materi UTS, diulang di [[bab-03]]) muncul lagi di sini.",
+ "prasyarat": [],
+ "sumber": "Slide 2026 Bab 8 Distribusi Sampel (slide 1–30)",
+ "satuKalimat": "Statistik yang dihitung dari sampel acak (rataan, variansi) juga variabel random, dan distribusinya sudah diketahui: rataan sampel mendekati normal dengan simpangan baku σ/√n, sedangkan variansi sampel, rataan dengan σ tak diketahui, dan rasio dua variansi masing-masing mengikuti χ², t, dan F.",
+ "jembatan": "Di materi UTS (Bab 6, distribusi normal) kita menghitung peluang satu nilai X. Di UAS, yang ditanya hampir selalu peluang **rataan** sekelompok data: rata-rata umur 16 lampu, selisih rata-rata dua kelas. Bab ini memberi tahu kurva mana yang dipakai untuk statistik semacam itu, dan ini fondasi untuk interval kepercayaan ([[bab-09]]) dan uji hipotesis ([[bab-10]]).",
  "bagian": [
   {
-   "judul": "Model: garis lurus ditambah galat acak",
+   "judul": "Populasi, sampel, dan statistik",
    "blok": [
-    {
-     "t": "p",
-     "x": "Rumah dengan luas sama di daerah yang sama tidak selalu terjual dengan harga sama. Hubungannya **tidak deterministik**: ada garis kecenderungan, tetapi setiap rumah menyimpang sedikit secara acak. Analisis regresi mencari hubungan terbaik antara Y dan x, mengukur kekuatannya, dan memakainya untuk memprediksi Y dari x."
-    },
     {
      "t": "istilah",
      "items": [
       {
-       "term": "Variabel respons",
-       "en": "response, dependent variable",
-       "arti": "Y, yang ingin diprediksi (harga rumah). Variabel random karena mengandung galat."
+       "term": "Populasi",
+       "arti": "Keseluruhan pengamatan yang menjadi perhatian, dimodelkan sebagai variabel random X."
       },
       {
-       "term": "Regresor",
-       "en": "regressor, independent variable",
-       "arti": "x, yang dipakai untuk memprediksi (luas bangunan). Dianggap tidak random dan diukur dengan galat yang dapat diabaikan."
+       "term": "Sampel",
+       "arti": "Himpunan bagian dari populasi; banyaknya data ditulis n."
       },
       {
-       "term": "Residual",
-       "en": "residual",
-       "arti": "$e_i=y_i-\\hat y_i$: jarak tegak antara data dan garis taksiran. Residual kecil tanda model cocok."
+       "term": "Statistik",
+       "en": "statistic",
+       "arti": "Fungsi (ukuran) yang dihitung dari sampel acak, misalnya rataan sampel atau variansi sampel. Karena sampelnya acak, statistik juga variabel random."
       },
       {
-       "term": "Regresi linier sederhana",
-       "arti": "Regresi dengan satu regresor dan hubungan linear antara y dan x."
+       "term": "Parameter",
+       "arti": "Ukuran milik populasi, misalnya μ dan σ². Biasanya tidak diketahui dan ditaksir dari statistik."
+      },
+      {
+       "term": "Distribusi sampel",
+       "en": "sampling distribution",
+       "arti": "Distribusi peluang sebuah statistik."
       }
      ]
     },
     {
-     "t": "rumus",
-     "nama": "Model regresi linier sederhana",
-     "tex": "Y=\\beta_0+\\beta_1x+\\varepsilon,\\qquad E(\\varepsilon)=0,\\ \\operatorname{Var}(\\varepsilon)=\\sigma^2",
-     "simbol": [
-      [
-       "\\beta_0",
-       "intersep (tak diketahui)"
-      ],
-      [
-       "\\beta_1",
-       "kemiringan (tak diketahui)"
-      ],
-      [
-       "\\varepsilon",
-       "galat acak"
-      ]
-     ],
-     "kapan": "Model populasi; garis sebenarnya tidak pernah kita lihat"
-    },
-    {
-     "t": "rumus",
-     "nama": "Garis taksiran",
-     "tex": "\\hat y=b_0+b_1x",
-     "simbol": [
-      [
-       "b_0,\\ b_1",
-       "taksiran untuk β₀ dan β₁ dari data"
-      ],
-      [
-       "\\hat y",
-       "nilai prediksi (fitted value)"
-      ]
-     ],
-     "kapan": "Garis yang dihitung dari sampel; makin banyak data, makin dekat ke garis sebenarnya"
-    }
-   ]
-  },
-  {
-   "judul": "Kuadrat terkecil memilih garis terbaik",
-   "blok": [
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 284\"><title>Garis kuning dipilih agar jumlah kuadrat residual (jarak tegak titik ke garis) sekecil mungkin; di data ini residualnya sangat kecil</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"80\" y1=\"230\" x2=\"660\" y2=\"230\"/><line class=\"garis\" x1=\"80\" y1=\"230\" x2=\"80\" y2=\"20\"/><text class=\"teks-redup teks-kecil\" x=\"80.0\" y=\"248\" text-anchor=\"middle\">0</text><text class=\"teks-redup teks-kecil\" x=\"173.33333333333331\" y=\"248\" text-anchor=\"middle\">2</text><text class=\"teks-redup teks-kecil\" x=\"266.66666666666663\" y=\"248\" text-anchor=\"middle\">4</text><text class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"248\" text-anchor=\"middle\">6</text><text class=\"teks-redup teks-kecil\" x=\"453.3333333333333\" y=\"248\" text-anchor=\"middle\">8</text><text class=\"teks-redup teks-kecil\" x=\"546.6666666666667\" y=\"248\" text-anchor=\"middle\">10</text><text class=\"teks-redup teks-kecil\" x=\"640.0\" y=\"248\" text-anchor=\"middle\">12</text><text class=\"teks-redup teks-kecil\" x=\"64\" y=\"234.0\" text-anchor=\"end\">50</text><text class=\"teks-redup teks-kecil\" x=\"64\" y=\"184.0\" text-anchor=\"end\">60</text><text class=\"teks-redup teks-kecil\" x=\"64\" y=\"134.0\" text-anchor=\"end\">70</text><text class=\"teks-redup teks-kecil\" x=\"64\" y=\"84.0\" text-anchor=\"end\">80</text><text class=\"teks-redup teks-kecil\" x=\"64\" y=\"34.0\" text-anchor=\"end\">90</text><line class=\"garis-kuning\" x1=\"103.3\" y1=\"228.6\" x2=\"630.7\" y2=\"40.7\"/><line class=\"garis-merah\" x1=\"173.3\" y1=\"205.0\" x2=\"173.3\" y2=\"203.7\"/><circle class=\"blok-biru\" cx=\"173.3\" cy=\"205.0\" r=\"5\"/><line class=\"garis-merah\" x1=\"266.7\" y1=\"170.0\" x2=\"266.7\" y2=\"170.4\"/><circle class=\"blok-biru\" cx=\"266.7\" cy=\"170.0\" r=\"5\"/><line class=\"garis-merah\" x1=\"313.3\" y1=\"150.0\" x2=\"313.3\" y2=\"153.8\"/><circle class=\"blok-biru\" cx=\"313.3\" cy=\"150.0\" r=\"5\"/><line class=\"garis-merah\" x1=\"360.0\" y1=\"140.0\" x2=\"360.0\" y2=\"137.1\"/><circle class=\"blok-biru\" cx=\"360.0\" cy=\"140.0\" r=\"5\"/><line class=\"garis-merah\" x1=\"453.3\" y1=\"105.0\" x2=\"453.3\" y2=\"103.9\"/><circle class=\"blok-biru\" cx=\"453.3\" cy=\"105.0\" r=\"5\"/><line class=\"garis-merah\" x1=\"500.0\" y1=\"85.0\" x2=\"500.0\" y2=\"87.2\"/><circle class=\"blok-biru\" cx=\"500.0\" cy=\"85.0\" r=\"5\"/><line class=\"garis-merah\" x1=\"593.3\" y1=\"55.0\" x2=\"593.3\" y2=\"54.0\"/><circle class=\"blok-biru\" cx=\"593.3\" cy=\"55.0\" r=\"5\"/><text class=\"teks tebal teks-kuning\" x=\"560\" y=\"40\" text-anchor=\"middle\">ŷ = 48,61 + 3,33x</text><text class=\"teks-redup teks-kecil\" x=\"370\" y=\"272\" text-anchor=\"middle\">jam belajar per minggu (x)</text></svg>",
-     "caption": "Data contoh di bawah: tujuh mahasiswa, jam belajar dan nilai"
-    },
-    {
      "t": "p",
-     "x": "Garis mana yang \"terbaik\"? Metode kuadrat terkecil memilih $b_0$ dan $b_1$ yang membuat $SSE=\\sum e_i^2=\\sum(y_i-b_0-b_1x_i)^2$ minimum. Turunkan SSE terhadap $b_0$ dan $b_1$, samakan dengan nol, dan diperoleh rumus berikut."
-    },
-    {
-     "t": "rumus",
-     "nama": "Taksiran kuadrat terkecil",
-     "tex": "b_1=\\frac{n\\sum x_iy_i-\\left(\\sum x_i\\right)\\left(\\sum y_i\\right)}{n\\sum x_i^2-\\left(\\sum x_i\\right)^2}=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2},\\qquad b_0=\\bar y-b_1\\bar x",
-     "simbol": [
-      [
-       "n",
-       "banyak pasangan data"
-      ]
-     ],
-     "kapan": "Menghitung garis regresi dari data; bentuk pertama paling cepat dengan tabel jumlah"
-    },
-    {
-     "t": "contoh",
-     "judul": "Jam belajar dan nilai",
-     "soal": "Data (jam belajar per minggu x, nilai y): (2, 55), (4, 62), (5, 66), (6, 68), (8, 75), (9, 79), (11, 85). Hitung garis regresi dan prediksi nilai untuk 7 jam belajar.",
-     "langkah": [
-      "Jumlah: $\\sum x=45$, $\\sum y=490$, $\\sum xy=3342$, $\\sum x^2=347$, $n=7$.",
-      "$b_1=\\frac{7(3342)-45(490)}{7(347)-45^2}=\\frac{1344}{404}=3{,}327$.",
-      "$b_0=\\frac{490}{7}-3{,}327\\cdot\\frac{45}{7}=70-21{,}386=48{,}614$.",
-      "$\\hat y=48{,}61+3{,}33x$; untuk x = 7: $\\hat y=71{,}9$."
-     ],
-     "jawaban": "ŷ = 48,61 + 3,33x; nilai prediksi sekitar 71,9"
-    },
-    {
-     "t": "p",
-     "x": "Contoh slide (studi polusi, 33 sampel limbah, x = % pengurangan padatan, y = % pengurangan kebutuhan oksigen kimia) memakai $\\sum x=1104$, $\\sum y=1124$, $\\sum xy=41355$, $\\sum x^2=41086$, dan menghasilkan $\\hat y=3{,}8296+0{,}9036x$."
-    },
-    {
-     "t": "list",
-     "items": [
-      "$\\sum e_i=0$: residual positif dan negatif saling menghapus.",
-      "$\\varepsilon_i$ dianggap berdistribusi normal dengan rataan 0 dan variansi σ².",
-      "$SSE=\\sum e_i^2$ minimum.",
-      "Taksiran $b_0$ dan $b_1$ tak bias.",
-      "Garis selalu melewati $(\\bar x,\\bar y)$: bila $x=\\bar x$ maka $\\hat y=\\bar y$."
-     ]
-    },
-    {
-     "t": "box",
-     "jenis": "jebakan",
-     "x": "Jangan tertukar urutan: $b_1$ dihitung dulu, baru $b_0=\\bar y-b_1\\bar x$. Dan prediksi di luar rentang x data (ekstrapolasi, misalnya 30 jam belajar) tidak bisa dipercaya karena garis hanya teruji di rentang data."
-    }
-   ]
-  },
-  {
-   "judul": "Koefisien determinasi R²",
-   "blok": [
-    {
-     "t": "rumus",
-     "nama": "Koefisien determinasi",
-     "tex": "R^2=1-\\frac{SSE}{SST},\\qquad SSE=\\sum(y_i-\\hat y_i)^2,\\quad SST=\\sum(y_i-\\bar y)^2",
-     "simbol": [
-      [
-       "SSE",
-       "jumlah kuadrat galat: variasi yang tidak dijelaskan garis"
-      ],
-      [
-       "SST",
-       "jumlah kuadrat total: variasi y di sekitar rataannya"
-      ]
-     ],
-     "kapan": "Mengukur seberapa baik garis regresi cocok dengan data",
-     "catatan": "$0\\le R^2\\le1$. $R^2=1$: cocok sempurna (SSE = 0). $R^2\\approx0$: garis tidak menjelaskan apa-apa (SSE ≈ SST)"
-    },
-    {
-     "t": "box",
-     "jenis": "intuisi",
-     "x": "SST adalah seberapa besar y bervariasi bila kita tidak tahu x sama sekali. SSE adalah sisa variasi setelah memakai garis. $R^2$ = bagian variasi y yang **dijelaskan** oleh x. Slide menyebut SSE \"variansi model fitted\"; lebih tepatnya SSE adalah variasi yang **tidak** dijelaskan model."
-    },
-    {
-     "t": "contoh",
-     "judul": "R² untuk data jam belajar",
-     "soal": "Lanjutkan contoh sebelumnya: hitung R².",
-     "langkah": [
-      "Prediksi: 55,27; 61,92; 65,25; 68,57; 75,23; 78,55; 85,21. Residual: −0,27; 0,08; 0,75; −0,57; −0,23; 0,45; −0,21 (jumlahnya 0).",
-      "$SSE=\\sum e_i^2=1{,}27$.",
-      "$\\bar y=70$; $SST=\\sum(y_i-70)^2=640$.",
-      "$R^2=1-1{,}27/640=0{,}998$."
-     ],
-     "jawaban": "R² ≈ 0,998: 99,8% variasi nilai dijelaskan oleh jam belajar"
-    },
-    {
-     "t": "p",
-     "x": "Rumus cepat yang setara: $SST=S_{yy}=\\sum y^2-\\frac{(\\sum y)^2}{n}$ dan $SSE=S_{yy}-b_1S_{xy}$, dengan $S_{xy}=\\sum xy-\\frac{\\sum x\\sum y}{n}$. Untuk data di atas: $S_{yy}=34940-490^2/7=640$, $S_{xy}=3342-45(490)/7=192$, $SSE=640-3{,}327(192)=1{,}27$."
-    }
-   ]
-  },
-  {
-   "judul": "Transformasi dan regresi berganda",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Kadang plot data jelas melengkung. Daripada membuang regresi linier, ubah x atau y (atau keduanya) agar hubungannya menjadi lurus, lalu pakai rumus kuadrat terkecil biasa pada data yang sudah diubah. Model seperti ini tetap disebut regresi **linier**, karena linear dalam parameternya."
+     "x": "Ukuran statistik dibagi dua kelompok. **Ukuran lokasi tengah**: rataan, median, modus. **Ukuran variasi**: jangkauan, variansi, simpangan baku."
     },
     {
      "t": "tabel",
      "kepala": [
-      "Bentuk hubungan",
-      "Transformasi",
-      "Regresi linier"
+      "Statistik",
+      "Rumus atau cara"
      ],
      "baris": [
       [
-       "Eksponensial $y=\\beta_0e^{\\beta_1x}$",
-       "$y^*=\\ln y$",
-       "$y^*$ terhadap $x$"
+       "Rataan sampel",
+       "$\\bar X=\\frac{1}{n}\\sum_{i=1}^n X_i$"
       ],
       [
-       "Pangkat $y=\\beta_0x^{\\beta_1}$",
-       "$y^*=\\log y$, $x^*=\\log x$",
-       "$y^*$ terhadap $x^*$"
+       "Median",
+       "data diurutkan; nilai tengah bila n ganjil, rata-rata dua nilai tengah bila n genap"
       ],
       [
-       "Resiprokal $y=\\beta_0+\\beta_1\\frac1x$",
-       "$x^*=\\frac1x$",
-       "$y$ terhadap $x^*$"
+       "Modus",
+       "nilai yang paling sering muncul"
       ],
       [
-       "Hiperbolik $y=\\frac{x}{\\beta_0+\\beta_1x}$",
-       "$y^*=\\frac1y$, $x^*=\\frac1x$",
-       "$y^*$ terhadap $x^*$"
-      ]
-     ],
-     "caption": "Tabel 11.6 transformasi yang berguna (slide 17–21 menggambar bentuk kurvanya)"
-    },
-    {
-     "t": "contoh",
-     "judul": "Hukum gas ideal (contoh slide 11.9)",
-     "soal": "Tekanan P untuk volume V: (50; 64,7), (60; 51,3), (70; 40,5), (90; 25,9), (100; 7,8). Model $PV^\\gamma=C$. Taksir C dan γ.",
-     "langkah": [
-      "Ambil logaritma natural: $\\ln P=\\ln C-\\gamma\\ln V$, linear dalam $\\ln V$.",
-      "Regresikan $\\ln P$ terhadap $\\ln V$ dengan kuadrat terkecil.",
-      "Hasil slide: intersep $\\widehat{\\ln C}=14{,}7589$, sehingga $\\hat C=e^{14{,}7589}=2.568.862{,}88$; kemiringan $-\\hat\\gamma$ dengan $\\hat\\gamma=2{,}6535$."
-     ],
-     "jawaban": "Ĉ ≈ 2,57 juta dan γ̂ ≈ 2,65"
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "x": "**Regresi linier berganda** memperluas model menjadi $y_i=\\beta_0+\\beta_1x_{1i}+\\cdots+\\beta_kx_{ki}+\\varepsilon_i$, atau dalam bentuk matriks $\\mathbf y=\\mathbf X\\boldsymbol\\beta+\\boldsymbol\\varepsilon$, dengan baris $\\mathbf X$ berisi $(1, x_{1i},\\dots,x_{ki})$. Slide hanya memperkenalkan bentuknya; hitungan UAS memakai regresi sederhana."
-    }
-   ]
-  },
-  {
-   "judul": "Koefisien korelasi",
-   "blok": [
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 212\"><title>Koefisien korelasi mengukur seberapa rapat titik-titik mengikuti garis lurus</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"10\" width=\"215\" height=\"170\" rx=\"8\"/><circle class=\"blok-biru\" cx=\"94.9\" cy=\"125.1\" r=\"4\"/><circle class=\"blok-biru\" cx=\"155.4\" cy=\"82.3\" r=\"4\"/><circle class=\"blok-biru\" cx=\"134.1\" cy=\"92.6\" r=\"4\"/><circle class=\"blok-biru\" cx=\"45.7\" cy=\"154.5\" r=\"4\"/><circle class=\"blok-biru\" cx=\"41.9\" cy=\"158.6\" r=\"4\"/><circle class=\"blok-biru\" cx=\"47.9\" cy=\"160.4\" r=\"4\"/><circle class=\"blok-biru\" cx=\"113.5\" cy=\"99.3\" r=\"4\"/><circle class=\"blok-biru\" cx=\"57.9\" cy=\"150.8\" r=\"4\"/><circle class=\"blok-biru\" cx=\"151.1\" cy=\"69.7\" r=\"4\"/><circle class=\"blok-biru\" cx=\"141.8\" cy=\"86.5\" r=\"4\"/><circle class=\"blok-biru\" cx=\"215.6\" cy=\"38.9\" r=\"4\"/><circle class=\"blok-biru\" cx=\"193.8\" cy=\"50.4\" r=\"4\"/><circle class=\"blok-biru\" cx=\"61.7\" cy=\"149.9\" r=\"4\"/><circle class=\"blok-biru\" cx=\"92.1\" cy=\"115.2\" r=\"4\"/><text class=\"teks tebal\" x=\"127\" y=\"200\" text-anchor=\"middle\">r ≈ +1</text><rect class=\"kotak\" x=\"255\" y=\"10\" width=\"215\" height=\"170\" rx=\"8\"/><circle class=\"blok-biru\" cx=\"303.4\" cy=\"84.0\" r=\"4\"/><circle class=\"blok-biru\" cx=\"388.2\" cy=\"112.2\" r=\"4\"/><circle class=\"blok-biru\" cx=\"371.3\" cy=\"154.0\" r=\"4\"/><circle class=\"blok-biru\" cx=\"281.0\" cy=\"134.7\" r=\"4\"/><circle class=\"blok-biru\" cx=\"395.9\" cy=\"104.8\" r=\"4\"/><circle class=\"blok-biru\" cx=\"328.1\" cy=\"83.4\" r=\"4\"/><circle class=\"blok-biru\" cx=\"353.8\" cy=\"122.0\" r=\"4\"/><circle class=\"blok-biru\" cx=\"417.0\" cy=\"68.1\" r=\"4\"/><circle class=\"blok-biru\" cx=\"315.2\" cy=\"85.0\" r=\"4\"/><circle class=\"blok-biru\" cx=\"367.2\" cy=\"44.4\" r=\"4\"/><circle class=\"blok-biru\" cx=\"404.9\" cy=\"123.6\" r=\"4\"/><circle class=\"blok-biru\" cx=\"451.3\" cy=\"146.6\" r=\"4\"/><circle class=\"blok-biru\" cx=\"347.4\" cy=\"60.3\" r=\"4\"/><circle class=\"blok-biru\" cx=\"298.1\" cy=\"96.5\" r=\"4\"/><text class=\"teks tebal\" x=\"362\" y=\"200\" text-anchor=\"middle\">r ≈ 0</text><rect class=\"kotak\" x=\"490\" y=\"10\" width=\"215\" height=\"170\" rx=\"8\"/><circle class=\"blok-biru\" cx=\"512.3\" cy=\"29.8\" r=\"4\"/><circle class=\"blok-biru\" cx=\"646.4\" cy=\"129.4\" r=\"4\"/><circle class=\"blok-biru\" cx=\"667.0\" cy=\"149.0\" r=\"4\"/><circle class=\"blok-biru\" cx=\"633.6\" cy=\"119.7\" r=\"4\"/><circle class=\"blok-biru\" cx=\"612.3\" cy=\"106.6\" r=\"4\"/><circle class=\"blok-biru\" cx=\"660.4\" cy=\"132.9\" r=\"4\"/><circle class=\"blok-biru\" cx=\"592.7\" cy=\"88.5\" r=\"4\"/><circle class=\"blok-biru\" cx=\"516.2\" cy=\"32.1\" r=\"4\"/><circle class=\"blok-biru\" cx=\"624.7\" cy=\"106.0\" r=\"4\"/><circle class=\"blok-biru\" cx=\"657.1\" cy=\"142.3\" r=\"4\"/><circle class=\"blok-biru\" cx=\"576.4\" cy=\"76.5\" r=\"4\"/><circle class=\"blok-biru\" cx=\"509.2\" cy=\"31.2\" r=\"4\"/><circle class=\"blok-biru\" cx=\"536.1\" cy=\"57.1\" r=\"4\"/><circle class=\"blok-biru\" cx=\"515.9\" cy=\"30.6\" r=\"4\"/><text class=\"teks tebal\" x=\"597\" y=\"200\" text-anchor=\"middle\">r ≈ −1</text></svg>",
-     "caption": "r = 0 berarti tidak ada hubungan linear, bukan berarti tidak ada hubungan sama sekali"
-    },
-    {
-     "t": "rumus",
-     "nama": "Koefisien korelasi populasi",
-     "tex": "\\rho_{XY}=\\frac{\\sigma_{XY}}{\\sigma_X\\sigma_Y},\\qquad \\sigma_{XY}=E(XY)-\\mu_X\\mu_Y,\\qquad -1\\le\\rho\\le1",
-     "simbol": [
+       "Jangkauan",
+       "$J=X_{(n)}-X_{(1)}$, nilai terbesar dikurangi terkecil"
+      ],
       [
-       "\\sigma_{XY}",
-       "kovariansi X dan Y"
-      ]
-     ],
-     "kapan": "Mengukur kekuatan hubungan linear dua variabel random"
-    },
-    {
-     "t": "rumus",
-     "nama": "Koefisien korelasi sampel",
-     "tex": "r=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum(x_i-\\bar x)^2\\sum(y_i-\\bar y)^2}}=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}=b_1\\sqrt{\\frac{S_{xx}}{S_{yy}}}",
-     "simbol": [
+       "Variansi sampel",
+       "$S^2=\\frac{\\sum(X_i-\\bar X)^2}{n-1}=\\frac{n\\sum X_i^2-(\\sum X_i)^2}{n(n-1)}$"
+      ],
       [
-       "S_{xx},\\ S_{yy},\\ S_{xy}",
-       "jumlah kuadrat dan hasil kali terhadap rataan"
+       "Simpangan baku",
+       "$S=\\sqrt{S^2}$"
+      ],
+      [
+       "Persentil, kuartil",
+       "$P_{10}$: nilai di posisi 10% data terurut; $Q_1,Q_2,Q_3$ di posisi 25%, 50%, 75%; $Q_2$ = median"
+      ],
+      [
+       "Interquartile range",
+       "$IQR=Q_3-Q_1$"
+      ],
+      [
+       "Skor z",
+       "$Z=(X-\\mu)/\\sigma$; positif bila di atas rataan"
+      ],
+      [
+       "Kemiringan (skewness)",
+       "$Sk=\\frac{\\frac1n\\sum(X_i-\\bar X)^3}{(S^2)^{3/2}}$; normal: 0"
+      ],
+      [
+       "Keruncingan (kurtosis)",
+       "$Kur=\\frac{\\frac1n\\sum(X_i-\\bar X)^4}{S^4}$; normal: 3"
       ]
      ],
-     "kapan": "Menaksir ρ dari data"
-    },
-    {
-     "t": "list",
-     "items": [
-      "ρ = 0 ketika $b_1=0$: garis regresi mendatar, x tidak berguna untuk memprediksi Y.",
-      "ρ = +1: hubungan linear sempurna dengan kemiringan positif; ρ = −1: sempurna dengan kemiringan negatif.",
-      "Tanda r selalu sama dengan tanda $b_1$.",
-      "Pada regresi linier sederhana, $R^2=r^2$."
-     ]
-    },
-    {
-     "t": "contoh",
-     "judul": "Korelasi untuk data jam belajar",
-     "soal": "Hitung r untuk data jam belajar dan nilai.",
-     "langkah": [
-      "$S_{xx}=347-45^2/7=57{,}71$; $S_{yy}=640$; $S_{xy}=192$.",
-      "$r=\\frac{192}{\\sqrt{57{,}71\\cdot640}}=0{,}999$.",
-      "Cek: $r^2=0{,}998=R^2$."
-     ],
-     "jawaban": "r ≈ 0,999: hubungan linear positif yang sangat kuat"
-    },
-    {
-     "t": "p",
-     "x": "Contoh slide (11.10, berat jenis kayu dan modulus patah dari 29 pohon pinus) memberi $S_{xx}=0{,}11273$, $S_{yy}=11.807.324.805$, $S_{xy}=34.422{,}27572$, sehingga $r=0{,}9435$."
+     "caption": "Statistik yang penting menurut slide"
     },
     {
      "t": "box",
      "jenis": "jebakan",
-     "x": "Korelasi tinggi tidak berarti sebab-akibat. Jam belajar dan nilai mungkin sama-sama dipengaruhi motivasi. Regresi hanya mengatakan keduanya bergerak bersama secara linear."
+     "x": "Variansi sampel dibagi $n-1$, bukan $n$. Alasannya dibuktikan di [[bab-09]]: pembagi $n-1$ membuat $S^2$ penaksir tak bias untuk $\\sigma^2$. Rumus kedua di tabel (dengan $\\sum X_i^2$) lebih cepat dengan kalkulator."
+    }
+   ]
+  },
+  {
+   "judul": "Rataan sampel berdistribusi normal dengan simpangan baku σ/√n",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Ambil 9 data, hitung rataannya. Ulangi berkali-kali dengan sampel berbeda. Rataan-rataan itu tidak sama, tetapi berkumpul di sekitar μ, dan jauh lebih rapat daripada data aslinya, karena nilai ekstrem di satu sisi cenderung tertutup nilai di sisi lain."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 240\"><title>Rataan sampel berpusat di μ yang sama, tetapi jauh lebih sempit</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><path class=\"isi-kuning\" d=\"M40.0,210.0 L40.0,210.0 L40.0,210.0 L44.0,210.0 L48.0,210.0 L52.0,210.0 L56.0,210.0 L60.0,210.0 L64.0,210.0 L68.0,210.0 L72.0,210.0 L76.0,210.0 L80.0,210.0 L84.0,210.0 L88.0,210.0 L92.0,210.0 L96.0,210.0 L100.0,210.0 L104.0,210.0 L108.0,210.0 L112.0,210.0 L116.0,210.0 L120.0,210.0 L124.0,210.0 L128.0,210.0 L132.0,210.0 L136.0,210.0 L140.0,210.0 L144.0,210.0 L148.0,210.0 L152.0,210.0 L156.0,210.0 L160.0,210.0 L164.0,210.0 L168.0,210.0 L172.0,210.0 L176.0,210.0 L180.0,210.0 L184.0,210.0 L188.0,210.0 L192.0,210.0 L196.0,210.0 L200.0,210.0 L204.0,210.0 L208.0,210.0 L212.0,210.0 L216.0,210.0 L220.0,210.0 L224.0,210.0 L228.0,210.0 L232.0,210.0 L236.0,210.0 L240.0,209.9 L244.0,209.9 L248.0,209.8 L252.0,209.6 L256.0,209.4 L260.0,209.1 L264.0,208.7 L268.0,208.0 L272.0,207.1 L276.0,205.7 L280.0,203.9 L284.0,201.5 L288.0,198.3 L292.0,194.2 L296.0,189.1 L300.0,182.6 L304.0,174.9 L308.0,165.7 L312.0,155.0 L316.0,143.0 L320.0,129.7 L324.0,115.4 L328.0,100.5 L332.0,85.4 L336.0,70.7 L340.0,56.8 L344.0,44.5 L348.0,34.2 L352.0,26.4 L356.0,21.6 L360.0,20.0 L364.0,21.6 L368.0,26.4 L372.0,34.2 L376.0,44.5 L380.0,56.8 L384.0,70.7 L388.0,85.4 L392.0,100.5 L396.0,115.4 L400.0,129.7 L404.0,143.0 L408.0,155.0 L412.0,165.7 L416.0,174.9 L420.0,182.6 L424.0,189.1 L428.0,194.2 L432.0,198.3 L436.0,201.5 L440.0,203.9 L444.0,205.7 L448.0,207.1 L452.0,208.0 L456.0,208.7 L460.0,209.1 L464.0,209.4 L468.0,209.6 L472.0,209.8 L476.0,209.9 L480.0,209.9 L484.0,210.0 L488.0,210.0 L492.0,210.0 L496.0,210.0 L500.0,210.0 L504.0,210.0 L508.0,210.0 L512.0,210.0 L516.0,210.0 L520.0,210.0 L524.0,210.0 L528.0,210.0 L532.0,210.0 L536.0,210.0 L540.0,210.0 L544.0,210.0 L548.0,210.0 L552.0,210.0 L556.0,210.0 L560.0,210.0 L564.0,210.0 L568.0,210.0 L572.0,210.0 L576.0,210.0 L580.0,210.0 L584.0,210.0 L588.0,210.0 L592.0,210.0 L596.0,210.0 L600.0,210.0 L604.0,210.0 L608.0,210.0 L612.0,210.0 L616.0,210.0 L620.0,210.0 L624.0,210.0 L628.0,210.0 L632.0,210.0 L636.0,210.0 L640.0,210.0 L644.0,210.0 L648.0,210.0 L652.0,210.0 L656.0,210.0 L660.0,210.0 L664.0,210.0 L668.0,210.0 L672.0,210.0 L676.0,210.0 L680.0,210.0 L680.0,210.0 L680.0,210.0 Z\"/><line class=\"garis\" x1=\"40\" y1=\"210\" x2=\"680\" y2=\"210\"/><path class=\"garis-kuning\" fill=\"none\" d=\"M40.0,210.0 L44.0,210.0 L48.0,210.0 L52.0,210.0 L56.0,210.0 L60.0,210.0 L64.0,210.0 L68.0,210.0 L72.0,210.0 L76.0,210.0 L80.0,210.0 L84.0,210.0 L88.0,210.0 L92.0,210.0 L96.0,210.0 L100.0,210.0 L104.0,210.0 L108.0,210.0 L112.0,210.0 L116.0,210.0 L120.0,210.0 L124.0,210.0 L128.0,210.0 L132.0,210.0 L136.0,210.0 L140.0,210.0 L144.0,210.0 L148.0,210.0 L152.0,210.0 L156.0,210.0 L160.0,210.0 L164.0,210.0 L168.0,210.0 L172.0,210.0 L176.0,210.0 L180.0,210.0 L184.0,210.0 L188.0,210.0 L192.0,210.0 L196.0,210.0 L200.0,210.0 L204.0,210.0 L208.0,210.0 L212.0,210.0 L216.0,210.0 L220.0,210.0 L224.0,210.0 L228.0,210.0 L232.0,210.0 L236.0,210.0 L240.0,209.9 L244.0,209.9 L248.0,209.8 L252.0,209.6 L256.0,209.4 L260.0,209.1 L264.0,208.7 L268.0,208.0 L272.0,207.1 L276.0,205.7 L280.0,203.9 L284.0,201.5 L288.0,198.3 L292.0,194.2 L296.0,189.1 L300.0,182.6 L304.0,174.9 L308.0,165.7 L312.0,155.0 L316.0,143.0 L320.0,129.7 L324.0,115.4 L328.0,100.5 L332.0,85.4 L336.0,70.7 L340.0,56.8 L344.0,44.5 L348.0,34.2 L352.0,26.4 L356.0,21.6 L360.0,20.0 L364.0,21.6 L368.0,26.4 L372.0,34.2 L376.0,44.5 L380.0,56.8 L384.0,70.7 L388.0,85.4 L392.0,100.5 L396.0,115.4 L400.0,129.7 L404.0,143.0 L408.0,155.0 L412.0,165.7 L416.0,174.9 L420.0,182.6 L424.0,189.1 L428.0,194.2 L432.0,198.3 L436.0,201.5 L440.0,203.9 L444.0,205.7 L448.0,207.1 L452.0,208.0 L456.0,208.7 L460.0,209.1 L464.0,209.4 L468.0,209.6 L472.0,209.8 L476.0,209.9 L480.0,209.9 L484.0,210.0 L488.0,210.0 L492.0,210.0 L496.0,210.0 L500.0,210.0 L504.0,210.0 L508.0,210.0 L512.0,210.0 L516.0,210.0 L520.0,210.0 L524.0,210.0 L528.0,210.0 L532.0,210.0 L536.0,210.0 L540.0,210.0 L544.0,210.0 L548.0,210.0 L552.0,210.0 L556.0,210.0 L560.0,210.0 L564.0,210.0 L568.0,210.0 L572.0,210.0 L576.0,210.0 L580.0,210.0 L584.0,210.0 L588.0,210.0 L592.0,210.0 L596.0,210.0 L600.0,210.0 L604.0,210.0 L608.0,210.0 L612.0,210.0 L616.0,210.0 L620.0,210.0 L624.0,210.0 L628.0,210.0 L632.0,210.0 L636.0,210.0 L640.0,210.0 L644.0,210.0 L648.0,210.0 L652.0,210.0 L656.0,210.0 L660.0,210.0 L664.0,210.0 L668.0,210.0 L672.0,210.0 L676.0,210.0 L680.0,210.0\"/><line class=\"garis\" x1=\"40\" y1=\"210\" x2=\"680\" y2=\"210\"/><path class=\"garis\" fill=\"none\" d=\"M40.0,209.9 L44.0,209.8 L48.0,209.8 L52.0,209.8 L56.0,209.7 L60.0,209.7 L64.0,209.7 L68.0,209.6 L72.0,209.6 L76.0,209.5 L80.0,209.4 L84.0,209.3 L88.0,209.2 L92.0,209.1 L96.0,209.0 L100.0,208.9 L104.0,208.7 L108.0,208.6 L112.0,208.4 L116.0,208.2 L120.0,208.0 L124.0,207.7 L128.0,207.5 L132.0,207.2 L136.0,206.9 L140.0,206.5 L144.0,206.1 L148.0,205.7 L152.0,205.2 L156.0,204.7 L160.0,204.2 L164.0,203.6 L168.0,203.0 L172.0,202.4 L176.0,201.6 L180.0,200.9 L184.0,200.1 L188.0,199.2 L192.0,198.3 L196.0,197.3 L200.0,196.3 L204.0,195.2 L208.0,194.1 L212.0,192.9 L216.0,191.7 L220.0,190.4 L224.0,189.1 L228.0,187.7 L232.0,186.2 L236.0,184.8 L240.0,183.2 L244.0,181.7 L248.0,180.1 L252.0,178.5 L256.0,176.8 L260.0,175.2 L264.0,173.5 L268.0,171.8 L272.0,170.1 L276.0,168.5 L280.0,166.8 L284.0,165.2 L288.0,163.6 L292.0,162.0 L296.0,160.4 L300.0,158.9 L304.0,157.5 L308.0,156.1 L312.0,154.8 L316.0,153.6 L320.0,152.4 L324.0,151.4 L328.0,150.4 L332.0,149.6 L336.0,148.8 L340.0,148.2 L344.0,147.6 L348.0,147.2 L352.0,146.9 L356.0,146.7 L360.0,146.7 L364.0,146.7 L368.0,146.9 L372.0,147.2 L376.0,147.6 L380.0,148.2 L384.0,148.8 L388.0,149.6 L392.0,150.4 L396.0,151.4 L400.0,152.4 L404.0,153.6 L408.0,154.8 L412.0,156.1 L416.0,157.5 L420.0,158.9 L424.0,160.4 L428.0,162.0 L432.0,163.6 L436.0,165.2 L440.0,166.8 L444.0,168.5 L448.0,170.1 L452.0,171.8 L456.0,173.5 L460.0,175.2 L464.0,176.8 L468.0,178.5 L472.0,180.1 L476.0,181.7 L480.0,183.2 L484.0,184.8 L488.0,186.2 L492.0,187.7 L496.0,189.1 L500.0,190.4 L504.0,191.7 L508.0,192.9 L512.0,194.1 L516.0,195.2 L520.0,196.3 L524.0,197.3 L528.0,198.3 L532.0,199.2 L536.0,200.1 L540.0,200.9 L544.0,201.6 L548.0,202.4 L552.0,203.0 L556.0,203.6 L560.0,204.2 L564.0,204.7 L568.0,205.2 L572.0,205.7 L576.0,206.1 L580.0,206.5 L584.0,206.9 L588.0,207.2 L592.0,207.5 L596.0,207.7 L600.0,208.0 L604.0,208.2 L608.0,208.4 L612.0,208.6 L616.0,208.7 L620.0,208.9 L624.0,209.0 L628.0,209.1 L632.0,209.2 L636.0,209.3 L640.0,209.4 L644.0,209.5 L648.0,209.6 L652.0,209.6 L656.0,209.7 L660.0,209.7 L664.0,209.7 L668.0,209.8 L672.0,209.8 L676.0,209.8 L680.0,209.9\"/><line class=\"garis-putus\" x1=\"360.0\" y1=\"146.7\" x2=\"360.0\" y2=\"214\"/><text class=\"teks teks-kecil\" x=\"360.0\" y=\"230\" text-anchor=\"middle\">μ</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"150\" text-anchor=\"middle\">populasi, simpangan baku σ</text><text class=\"teks teks-kecil\" x=\"470\" y=\"60\" text-anchor=\"middle\">rataan sampel (n = 9): σ/√n = σ/3</text></svg>",
+     "caption": "Semakin besar n, semakin sempit kurva rataan sampel"
+    },
+    {
+     "t": "rumus",
+     "nama": "Distribusi sampel rataan",
+     "tex": "\\mu_{\\bar X}=\\mu,\\qquad \\sigma^2_{\\bar X}=\\frac{\\sigma^2}{n},\\qquad Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}",
+     "simbol": [
+      [
+       "\\sigma/\\sqrt n",
+       "galat baku (standard error) rataan"
+      ]
+     ],
+     "kapan": "Peluang rataan sampel, bila σ populasi diketahui",
+     "catatan": "Untuk populasi normal ini eksak; untuk populasi lain berlaku pendekatan bila n besar (teorema limit pusat)"
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Teorema limit pusat",
+     "x": "Bila $\\bar X$ adalah rataan sampel acak berukuran n dari populasi dengan rataan μ dan variansi σ² yang berhingga, maka distribusi $Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}$ menuju normal baku $n(z;0,1)$ ketika $n\\to\\infty$. Bentuk populasinya tidak penting. Aturan praktis yang umum: $n\\ge30$ sudah cukup."
+    },
+    {
+     "t": "contoh",
+     "judul": "Umur bola lampu (contoh slide)",
+     "soal": "Umur bola lampu hampir normal dengan rataan 800 jam dan simpangan baku 40 jam. Berapa peluang sampel acak 16 lampu mempunyai rata-rata umur kurang dari 775 jam?",
+     "langkah": [
+      "$\\mu_{\\bar X}=800$ dan $\\sigma_{\\bar X}=40/\\sqrt{16}=10$.",
+      "$z=(775-800)/10=-2{,}5$.",
+      "$P(\\bar X<775)=P(Z<-2{,}5)=0{,}0062$."
+     ],
+     "jawaban": "0,0062"
+    },
+    {
+     "t": "contoh",
+     "judul": "Data kecil (contoh slide)",
+     "soal": "Data 3, 2, 3, 2, 3, 4, 4, 2, 3, 4. Hitung rataan, median, modus, dan variansinya, lalu bandingkan rataan dan variansi dari rataan dua observasi berturutan dengan teori.",
+     "langkah": [
+      "Rataan = 30/10 = 3; median = 3; modus = 3. Slide menyimpulkan data dianggap normal karena ketiganya sama.",
+      "$\\sum x^2=96$, sehingga $s^2=\\frac{10(96)-30^2}{10\\cdot9}=0{,}67$.",
+      "Rataan berturutan: 2,5; 2,5; 2,5; 2,5; 3,5; 4; 3; 2,5; 3,5. Rataannya 26,5/9 = 2,94 dan variansinya $\\frac{9(80{,}75)-26{,}5^2}{9\\cdot8}=0{,}34$.",
+      "Teori: rataan tetap 3 dan variansi $0{,}67/2\\approx0{,}33$. Hasil hitung dekat dengan teori."
+     ],
+     "jawaban": "Rataan ≈ μ dan variansi ≈ σ²/n, sesuai teori"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Rataan = median = modus hanya menunjukkan data simetris; itu tanda yang konsisten dengan normal, bukan bukti. Untuk benar-benar menguji kenormalan dipakai uji kecocokan di [[bab-10]]."
+    }
+   ]
+  },
+  {
+   "judul": "Selisih dua rataan juga normal",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Distribusi sampel selisih dua rataan",
+     "tex": "\\mu_{\\bar X_1-\\bar X_2}=\\mu_1-\\mu_2,\\qquad \\sigma^2_{\\bar X_1-\\bar X_2}=\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2},\\qquad Z=\\frac{(\\bar X_1-\\bar X_2)-(\\mu_1-\\mu_2)}{\\sqrt{\\sigma_1^2/n_1+\\sigma_2^2/n_2}}",
+     "simbol": [
+      [
+       "n_1,\\ n_2",
+       "ukuran dua sampel yang saling bebas"
+      ]
+     ],
+     "kapan": "Membandingkan rataan dua kelompok yang diambil terpisah; berlaku untuk populasi diskret maupun kontinu bila n cukup besar"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Variansinya **dijumlah** walaupun rataannya dikurangi. Ini aturan kombinasi linear dari Bab 4 (materi UTS): $\\sigma^2_{X-Y}=\\sigma_X^2+\\sigma_Y^2$ untuk variabel bebas. Dua sumber ketidakpastian selalu menambah ketidakpastian."
+    },
+    {
+     "t": "contoh",
+     "judul": "Selisih dua rataan (contoh slide)",
+     "soal": "Sampel $n_1=5$ dari populasi normal dengan $\\mu_1=50$ dan $\\sigma_1^2=9$; sampel bebas $n_2=4$ dari populasi normal dengan $\\mu_2=40$ dan $\\sigma_2^2=4$. Cari $P(\\bar X_1-\\bar X_2<8{,}2)$.",
+     "langkah": [
+      "Rataan selisih $=50-40=10$.",
+      "Variansi selisih $=\\frac95+\\frac44=2{,}8$, simpangan baku $\\sqrt{2{,}8}=1{,}673$.",
+      "$z=(8{,}2-10)/1{,}673=-1{,}08$.",
+      "$P(Z<-1{,}08)=0{,}1401$."
+     ],
+     "jawaban": "0,1401"
+    },
+    {
+     "t": "contoh",
+     "judul": "Dua kelompok dari populasi yang sama",
+     "soal": "Nilai sebuah tes punya rataan 70 dan simpangan baku 12. Dua kelompok acak berukuran 36 dan 48 diambil. Berapa peluang rataan kedua kelompok berbeda lebih dari 5 poin (ke arah mana pun)?",
+     "langkah": [
+      "Karena populasinya sama, $\\mu_1-\\mu_2=0$.",
+      "$\\sigma_{\\bar X_1-\\bar X_2}=\\sqrt{144/36+144/48}=\\sqrt{7}=2{,}646$.",
+      "\"Berbeda lebih dari 5\" berarti $|\\bar X_1-\\bar X_2|>5$: dua ekor.",
+      "$z=5/2{,}646=1{,}89$; peluang $=2\\,P(Z>1{,}89)=2(0{,}0294)=0{,}0588$."
+     ],
+     "jawaban": "Sekitar 0,0588"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "\"Berbeda lebih dari\" tanpa arah berarti dua ekor (kalikan 2). \"Kelompok A lebih tinggi dari B lebih dari\" berarti satu ekor."
+    }
+   ]
+  },
+  {
+   "judul": "Variansi sampel mengikuti χ²",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Distribusi sampel variansi",
+     "tex": "\\chi^2=\\frac{(n-1)S^2}{\\sigma^2},\\qquad v=n-1",
+     "simbol": [
+      [
+       "\\chi^2",
+       "khi-kuadrat dengan derajat kebebasan v"
+      ],
+      [
+       "S^2",
+       "variansi sampel dari populasi normal"
+      ]
+     ],
+     "kapan": "Menghitung peluang variansi sampel, atau menilai apakah σ yang diklaim masuk akal"
+    },
+    {
+     "t": "p",
+     "x": "Distribusi χ² selalu positif dan miring ke kanan. Tabel A.5 memberi $\\chi^2_\\alpha$: nilai dengan luas α di **kanan**. Jadi 95% nilai χ² berada di antara $\\chi^2_{0{,}975}$ dan $\\chi^2_{0{,}025}$."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 220\"><title>χ² dengan v = 4: nilai hitung 3,26 berada di 95% tengah, jadi masih wajar</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><path class=\"isi-kuning\" d=\"M59.4,190.0 L59.4,109.3 L60.0,107.3 L64.0,95.5 L68.0,85.2 L72.0,76.0 L76.0,68.1 L80.0,61.1 L84.0,55.1 L88.0,50.1 L92.0,45.8 L96.0,42.3 L100.0,39.4 L104.0,37.2 L108.0,35.6 L112.0,34.5 L116.0,33.9 L120.0,33.7 L124.0,33.8 L128.0,34.4 L132.0,35.2 L136.0,36.4 L140.0,37.8 L144.0,39.4 L148.0,41.3 L152.0,43.3 L156.0,45.4 L160.0,47.8 L164.0,50.2 L168.0,52.7 L172.0,55.3 L176.0,58.0 L180.0,60.8 L184.0,63.5 L188.0,66.4 L192.0,69.2 L196.0,72.1 L200.0,75.0 L204.0,77.8 L208.0,80.7 L212.0,83.6 L216.0,86.4 L220.0,89.2 L224.0,92.0 L228.0,94.8 L232.0,97.5 L236.0,100.1 L240.0,102.8 L244.0,105.4 L248.0,107.9 L252.0,110.4 L256.0,112.9 L260.0,115.3 L264.0,117.6 L268.0,119.9 L272.0,122.2 L276.0,124.4 L280.0,126.5 L284.0,128.6 L288.0,130.6 L292.0,132.6 L296.0,134.6 L300.0,136.4 L304.0,138.3 L308.0,140.0 L312.0,141.8 L316.0,143.5 L320.0,145.1 L324.0,146.7 L328.0,148.2 L332.0,149.7 L336.0,151.1 L340.0,152.5 L344.0,153.9 L348.0,155.2 L352.0,156.4 L356.0,157.7 L360.0,158.9 L364.0,160.0 L368.0,161.1 L372.0,162.2 L376.0,163.2 L380.0,164.2 L384.0,165.2 L388.0,166.1 L392.0,167.0 L396.0,167.9 L400.0,168.8 L404.0,169.6 L408.0,170.3 L412.0,171.1 L416.0,171.8 L420.0,172.5 L424.0,173.2 L428.0,173.9 L432.0,174.5 L436.0,175.1 L440.0,175.7 L444.0,176.2 L448.0,176.8 L452.0,177.3 L456.0,177.8 L460.0,178.3 L464.0,178.8 L468.0,179.2 L472.0,179.6 L476.0,180.0 L480.0,180.4 L484.0,180.8 L485.7,181.0 L485.7,190.0 Z\"/><line class=\"garis\" x1=\"40\" y1=\"190\" x2=\"680\" y2=\"190\"/><path class=\"garis\" fill=\"none\" d=\"M40.0,190.0 L44.0,169.8 L48.0,151.5 L52.0,135.1 L56.0,120.4 L60.0,107.3 L64.0,95.5 L68.0,85.2 L72.0,76.0 L76.0,68.1 L80.0,61.1 L84.0,55.1 L88.0,50.1 L92.0,45.8 L96.0,42.3 L100.0,39.4 L104.0,37.2 L108.0,35.6 L112.0,34.5 L116.0,33.9 L120.0,33.7 L124.0,33.8 L128.0,34.4 L132.0,35.2 L136.0,36.4 L140.0,37.8 L144.0,39.4 L148.0,41.3 L152.0,43.3 L156.0,45.4 L160.0,47.8 L164.0,50.2 L168.0,52.7 L172.0,55.3 L176.0,58.0 L180.0,60.8 L184.0,63.5 L188.0,66.4 L192.0,69.2 L196.0,72.1 L200.0,75.0 L204.0,77.8 L208.0,80.7 L212.0,83.6 L216.0,86.4 L220.0,89.2 L224.0,92.0 L228.0,94.8 L232.0,97.5 L236.0,100.1 L240.0,102.8 L244.0,105.4 L248.0,107.9 L252.0,110.4 L256.0,112.9 L260.0,115.3 L264.0,117.6 L268.0,119.9 L272.0,122.2 L276.0,124.4 L280.0,126.5 L284.0,128.6 L288.0,130.6 L292.0,132.6 L296.0,134.6 L300.0,136.4 L304.0,138.3 L308.0,140.0 L312.0,141.8 L316.0,143.5 L320.0,145.1 L324.0,146.7 L328.0,148.2 L332.0,149.7 L336.0,151.1 L340.0,152.5 L344.0,153.9 L348.0,155.2 L352.0,156.4 L356.0,157.7 L360.0,158.9 L364.0,160.0 L368.0,161.1 L372.0,162.2 L376.0,163.2 L380.0,164.2 L384.0,165.2 L388.0,166.1 L392.0,167.0 L396.0,167.9 L400.0,168.8 L404.0,169.6 L408.0,170.3 L412.0,171.1 L416.0,171.8 L420.0,172.5 L424.0,173.2 L428.0,173.9 L432.0,174.5 L436.0,175.1 L440.0,175.7 L444.0,176.2 L448.0,176.8 L452.0,177.3 L456.0,177.8 L460.0,178.3 L464.0,178.8 L468.0,179.2 L472.0,179.6 L476.0,180.0 L480.0,180.4 L484.0,180.8 L488.0,181.2 L492.0,181.6 L496.0,181.9 L500.0,182.2 L504.0,182.5 L508.0,182.8 L512.0,183.1 L516.0,183.4 L520.0,183.7 L524.0,183.9 L528.0,184.2 L532.0,184.4 L536.0,184.7 L540.0,184.9 L544.0,185.1 L548.0,185.3 L552.0,185.5 L556.0,185.7 L560.0,185.8 L564.0,186.0 L568.0,186.2 L572.0,186.3 L576.0,186.5 L580.0,186.6 L584.0,186.8 L588.0,186.9 L592.0,187.0 L596.0,187.2 L600.0,187.3 L604.0,187.4 L608.0,187.5 L612.0,187.6 L616.0,187.7 L620.0,187.8 L624.0,187.9 L628.0,188.0 L632.0,188.1 L636.0,188.2 L640.0,188.2 L644.0,188.3 L648.0,188.4 L652.0,188.5 L656.0,188.5 L660.0,188.6 L664.0,188.6 L668.0,188.7 L672.0,188.8 L676.0,188.8 L680.0,188.9\"/><line class=\"garis-putus\" x1=\"59.4\" y1=\"109.3\" x2=\"59.4\" y2=\"194\"/><text class=\"teks teks-kecil\" x=\"59.36\" y=\"210\" text-anchor=\"middle\">0,484</text><line class=\"garis-putus\" x1=\"170.4\" y1=\"54.3\" x2=\"170.4\" y2=\"194\"/><text class=\"teks tebal teks-kecil\" x=\"170.39999999999998\" y=\"210\" text-anchor=\"middle\">3,26</text><line class=\"garis-putus\" x1=\"485.7\" y1=\"181.0\" x2=\"485.7\" y2=\"194\"/><text class=\"teks teks-kecil\" x=\"485.72\" y=\"210\" text-anchor=\"middle\">11,143</text><text class=\"teks tebal\" x=\"260\" y=\"110\" text-anchor=\"middle\">95%</text></svg>",
+     "caption": "Batas 95% untuk v = 4: 0,484 dan 11,143"
+    },
+    {
+     "t": "contoh",
+     "judul": "Klaim simpangan baku baterai (contoh slide)",
+     "soal": "Pabrik menjamin baterai tahan rata-rata 3 tahun dengan simpangan baku 1 tahun. Lima baterai tahan 1,9; 2,4; 3,0; 3,5; 4,2 tahun. Apakah klaim σ = 1 masih masuk akal?",
+     "langkah": [
+      "$s^2=\\frac{5(48{,}26)-15^2}{5\\cdot4}=0{,}815$.",
+      "$\\chi^2=\\frac{4(0{,}815)}{1}=3{,}26$ dengan $v=4$.",
+      "95% nilai χ² dengan v = 4 terletak antara 0,484 dan 11,143.",
+      "3,26 berada di dalamnya, jadi tidak ada alasan mencurigai σ ≠ 1."
+     ],
+     "jawaban": "Klaim masih wajar"
+    }
+   ]
+  },
+  {
+   "judul": "σ tidak diketahui dan sampel kecil: distribusi t",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Statistik T",
+     "tex": "T=\\frac{\\bar X-\\mu}{S/\\sqrt n},\\qquad v=n-1",
+     "simbol": [
+      [
+       "S",
+       "simpangan baku sampel, menggantikan σ yang tidak diketahui"
+      ]
+     ],
+     "kapan": "Peluang atau keputusan tentang rataan bila σ tidak diketahui dan sampel kecil (populasi normal)"
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "x": "Bila Z normal baku dan V khi-kuadrat dengan derajat kebebasan v, keduanya bebas, maka $T=\\frac{Z}{\\sqrt{V/v}}$ berdistribusi t dengan derajat kebebasan v. Dengan $Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}$ dan $V=\\frac{(n-1)S^2}{\\sigma^2}$, σ saling menghapus dan tersisa rumus T di atas."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 220\"><title>Distribusi t mirip normal baku tetapi ekornya lebih tebal; makin besar v, makin mirip</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"40\" y1=\"190\" x2=\"680\" y2=\"190\"/><path class=\"garis-kuning\" fill=\"none\" d=\"M40.0,189.9 L44.0,189.9 L48.0,189.9 L52.0,189.9 L56.0,189.9 L60.0,189.8 L64.0,189.8 L68.0,189.8 L72.0,189.7 L76.0,189.7 L80.0,189.6 L84.0,189.6 L88.0,189.5 L92.0,189.4 L96.0,189.3 L100.0,189.1 L104.0,189.0 L108.0,188.8 L112.0,188.6 L116.0,188.4 L120.0,188.1 L124.0,187.8 L128.0,187.5 L132.0,187.1 L136.0,186.6 L140.0,186.1 L144.0,185.6 L148.0,184.9 L152.0,184.2 L156.0,183.4 L160.0,182.5 L164.0,181.5 L168.0,180.5 L172.0,179.3 L176.0,177.9 L180.0,176.5 L184.0,174.9 L188.0,173.1 L192.0,171.3 L196.0,169.2 L200.0,167.0 L204.0,164.6 L208.0,162.0 L212.0,159.3 L216.0,156.4 L220.0,153.2 L224.0,149.9 L228.0,146.4 L232.0,142.7 L236.0,138.9 L240.0,134.8 L244.0,130.6 L248.0,126.2 L252.0,121.7 L256.0,117.0 L260.0,112.2 L264.0,107.3 L268.0,102.2 L272.0,97.2 L276.0,92.0 L280.0,86.9 L284.0,81.7 L288.0,76.6 L292.0,71.5 L296.0,66.6 L300.0,61.7 L304.0,56.9 L308.0,52.4 L312.0,48.0 L316.0,43.9 L320.0,40.0 L324.0,36.4 L328.0,33.1 L332.0,30.1 L336.0,27.5 L340.0,25.2 L344.0,23.4 L348.0,21.9 L352.0,20.8 L356.0,20.2 L360.0,20.0 L364.0,20.2 L368.0,20.8 L372.0,21.9 L376.0,23.4 L380.0,25.2 L384.0,27.5 L388.0,30.1 L392.0,33.1 L396.0,36.4 L400.0,40.0 L404.0,43.9 L408.0,48.0 L412.0,52.4 L416.0,56.9 L420.0,61.7 L424.0,66.6 L428.0,71.5 L432.0,76.6 L436.0,81.7 L440.0,86.9 L444.0,92.0 L448.0,97.2 L452.0,102.2 L456.0,107.3 L460.0,112.2 L464.0,117.0 L468.0,121.7 L472.0,126.2 L476.0,130.6 L480.0,134.8 L484.0,138.9 L488.0,142.7 L492.0,146.4 L496.0,149.9 L500.0,153.2 L504.0,156.4 L508.0,159.3 L512.0,162.0 L516.0,164.6 L520.0,167.0 L524.0,169.2 L528.0,171.3 L532.0,173.1 L536.0,174.9 L540.0,176.5 L544.0,177.9 L548.0,179.3 L552.0,180.5 L556.0,181.5 L560.0,182.5 L564.0,183.4 L568.0,184.2 L572.0,184.9 L576.0,185.6 L580.0,186.1 L584.0,186.6 L588.0,187.1 L592.0,187.5 L596.0,187.8 L600.0,188.1 L604.0,188.4 L608.0,188.6 L612.0,188.8 L616.0,189.0 L620.0,189.1 L624.0,189.3 L628.0,189.4 L632.0,189.5 L636.0,189.6 L640.0,189.6 L644.0,189.7 L648.0,189.7 L652.0,189.8 L656.0,189.8 L660.0,189.8 L664.0,189.9 L668.0,189.9 L672.0,189.9 L676.0,189.9 L680.0,189.9\"/><line class=\"garis\" x1=\"40\" y1=\"190\" x2=\"680\" y2=\"190\"/><path class=\"garis\" fill=\"none\" d=\"M40.0,186.1 L44.0,185.9 L48.0,185.7 L52.0,185.6 L56.0,185.4 L60.0,185.2 L64.0,184.9 L68.0,184.7 L72.0,184.5 L76.0,184.2 L80.0,183.9 L84.0,183.7 L88.0,183.4 L92.0,183.0 L96.0,182.7 L100.0,182.3 L104.0,182.0 L108.0,181.6 L112.0,181.1 L116.0,180.7 L120.0,180.2 L124.0,179.7 L128.0,179.2 L132.0,178.6 L136.0,178.0 L140.0,177.4 L144.0,176.7 L148.0,176.0 L152.0,175.2 L156.0,174.4 L160.0,173.5 L164.0,172.6 L168.0,171.6 L172.0,170.6 L176.0,169.5 L180.0,168.3 L184.0,167.1 L188.0,165.7 L192.0,164.3 L196.0,162.8 L200.0,161.2 L204.0,159.5 L208.0,157.7 L212.0,155.8 L216.0,153.8 L220.0,151.6 L224.0,149.4 L228.0,147.0 L232.0,144.4 L236.0,141.7 L240.0,138.9 L244.0,135.9 L248.0,132.7 L252.0,129.4 L256.0,125.9 L260.0,122.3 L264.0,118.5 L268.0,114.6 L272.0,110.5 L276.0,106.2 L280.0,101.9 L284.0,97.4 L288.0,92.9 L292.0,88.3 L296.0,83.6 L300.0,78.9 L304.0,74.3 L308.0,69.7 L312.0,65.1 L316.0,60.8 L320.0,56.5 L324.0,52.6 L328.0,48.8 L332.0,45.4 L336.0,42.4 L340.0,39.7 L344.0,37.5 L348.0,35.7 L352.0,34.4 L356.0,33.6 L360.0,33.4 L364.0,33.6 L368.0,34.4 L372.0,35.7 L376.0,37.5 L380.0,39.7 L384.0,42.4 L388.0,45.4 L392.0,48.8 L396.0,52.6 L400.0,56.5 L404.0,60.8 L408.0,65.1 L412.0,69.7 L416.0,74.3 L420.0,78.9 L424.0,83.6 L428.0,88.3 L432.0,92.9 L436.0,97.4 L440.0,101.9 L444.0,106.2 L448.0,110.5 L452.0,114.6 L456.0,118.5 L460.0,122.3 L464.0,125.9 L468.0,129.4 L472.0,132.7 L476.0,135.9 L480.0,138.9 L484.0,141.7 L488.0,144.4 L492.0,147.0 L496.0,149.4 L500.0,151.6 L504.0,153.8 L508.0,155.8 L512.0,157.7 L516.0,159.5 L520.0,161.2 L524.0,162.8 L528.0,164.3 L532.0,165.7 L536.0,167.1 L540.0,168.3 L544.0,169.5 L548.0,170.6 L552.0,171.6 L556.0,172.6 L560.0,173.5 L564.0,174.4 L568.0,175.2 L572.0,176.0 L576.0,176.7 L580.0,177.4 L584.0,178.0 L588.0,178.6 L592.0,179.2 L596.0,179.7 L600.0,180.2 L604.0,180.7 L608.0,181.1 L612.0,181.6 L616.0,182.0 L620.0,182.3 L624.0,182.7 L628.0,183.0 L632.0,183.4 L636.0,183.7 L640.0,183.9 L644.0,184.2 L648.0,184.5 L652.0,184.7 L656.0,184.9 L660.0,185.2 L664.0,185.4 L668.0,185.6 L672.0,185.7 L676.0,185.9 L680.0,186.1\"/><line class=\"garis-putus\" x1=\"360.0\" y1=\"33.4\" x2=\"360.0\" y2=\"194\"/><text class=\"teks teks-kecil\" x=\"360.0\" y=\"210\" text-anchor=\"middle\">0</text><text class=\"teks teks-kecil teks-kuning\" x=\"470\" y=\"60\" text-anchor=\"middle\">normal baku Z</text><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"150\" text-anchor=\"middle\">t dengan v = 3: ekor lebih tebal</text></svg>",
+     "caption": "Mengganti σ dengan S menambah ketidakpastian, terlihat sebagai ekor yang lebih tebal"
+    },
+    {
+     "t": "contoh",
+     "judul": "Membaca tabel t (contoh slide)",
+     "soal": "Cari $P(-t_{0{,}025}<T<t_{0{,}05})$.",
+     "langkah": [
+      "Luas di kanan $t_{0{,}05}$ adalah 0,05; luas di kiri $-t_{0{,}025}$ adalah 0,025 (simetris).",
+      "Luas di antaranya $=1-0{,}05-0{,}025$."
+     ],
+     "jawaban": "0,925"
+    },
+    {
+     "t": "contoh",
+     "judul": "Memeriksa klaim isi botol",
+     "soal": "Produsen mengklaim isi botol rata-rata 250 ml. Ia puas bila nilai t dari 16 botol terletak antara $-t_{0{,}05}$ dan $t_{0{,}05}$. Sampel memberi $\\bar x=246$ ml dan $s=8$ ml. Kesimpulannya?",
+     "langkah": [
+      "$t=\\frac{246-250}{8/\\sqrt{16}}=-2{,}0$ dengan $v=15$.",
+      "Tabel: $t_{0{,}05;15}=1{,}753$.",
+      "$-2{,}0<-1{,}753$, berada di luar selang."
+     ],
+     "jawaban": "Produsen tidak bisa puas; rataan sebenarnya kemungkinan di bawah 250 ml"
+    }
+   ]
+  },
+  {
+   "judul": "Rasio dua variansi: distribusi F",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Statistik F",
+     "tex": "F=\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}=\\frac{S_1^2\\sigma_2^2}{S_2^2\\sigma_1^2},\\qquad v_1=n_1-1,\\ v_2=n_2-1",
+     "simbol": [
+      [
+       "v_1,\\ v_2",
+       "derajat kebebasan pembilang dan penyebut"
+      ]
+     ],
+     "kapan": "Membandingkan variansi dua populasi normal dari dua sampel bebas",
+     "catatan": "Definisi umumnya: $F=\\frac{U/v_1}{V/v_2}$ dengan U, V khi-kuadrat bebas"
+    },
+    {
+     "t": "rumus",
+     "nama": "Membalik tabel F",
+     "tex": "f_{1-\\alpha}(v_1,v_2)=\\frac{1}{f_\\alpha(v_2,v_1)}",
+     "simbol": [
+      [
+       "f_\\alpha",
+       "nilai F dengan luas α di kanan"
+      ]
+     ],
+     "kapan": "Tabel A.6 hanya memuat ekor kanan kecil (0,05 dan 0,01); ekor kiri dicari dengan rumus ini"
+    },
+    {
+     "t": "contoh",
+     "judul": "Ekor kiri F (contoh slide)",
+     "soal": "Hitung $f_{0{,}95}$ untuk $v_1=6$ dan $v_2=10$.",
+     "langkah": [
+      "Tabel: $f_{0{,}05}(10,6)=4{,}06$. Perhatikan urutan derajat kebebasan ditukar.",
+      "$f_{0{,}95}(6,10)=1/4{,}06$."
+     ],
+     "jawaban": "0,246"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Slide menulis $v_2=n_2-2$ di slide terakhir; yang benar $v_2=n_2-1$, sama seperti di Bab 9 dan 10. Ringkasnya: rataan dengan σ diketahui memakai **z**, rataan dengan σ tak diketahui memakai **t**, satu variansi memakai **χ²**, dua variansi memakai **F**."
     }
    ]
   }
  ],
  "ringkasan": [
-  "Model $Y=\\beta_0+\\beta_1x+\\varepsilon$; taksiran $\\hat y=b_0+b_1x$",
-  "Kuadrat terkecil: minimalkan $SSE=\\sum e_i^2$; $b_1=\\frac{n\\sum xy-\\sum x\\sum y}{n\\sum x^2-(\\sum x)^2}$, $b_0=\\bar y-b_1\\bar x$",
-  "Sifat: $\\sum e_i=0$, $b_0,b_1$ tak bias, garis melewati $(\\bar x,\\bar y)$",
-  "$R^2=1-SSE/SST$ antara 0 dan 1; bagian variasi y yang dijelaskan x",
-  "Transformasi (ln, log, 1/x) membuat hubungan lengkung menjadi linear",
-  "$r=S_{xy}/\\sqrt{S_{xx}S_{yy}}$ antara −1 dan 1; tanda r = tanda $b_1$; $R^2=r^2$"
+  "Statistik = fungsi dari sampel acak; distribusinya disebut distribusi sampel",
+  "$S^2=\\frac{n\\sum x^2-(\\sum x)^2}{n(n-1)}$, pembagi $n-1$",
+  "$\\bar X$: rataan μ, simpangan baku $\\sigma/\\sqrt n$; normal untuk populasi normal atau n besar (teorema limit pusat)",
+  "$\\bar X_1-\\bar X_2$: rataan $\\mu_1-\\mu_2$, variansi $\\sigma_1^2/n_1+\\sigma_2^2/n_2$",
+  "$(n-1)S^2/\\sigma^2\\sim\\chi^2_{n-1}$; tabel memberi luas kanan",
+  "$T=(\\bar X-\\mu)/(S/\\sqrt n)$ dengan $v=n-1$ bila σ tak diketahui",
+  "$F=\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}$ dengan $(n_1-1,n_2-1)$; $f_{1-\\alpha}(v_1,v_2)=1/f_\\alpha(v_2,v_1)$"
  ],
  "flashcard": [
   {
-   "jenis": "rumus",
-   "depan": "Kemiringan regresi $b_1$",
-   "belakang": "$\\frac{n\\sum xy-\\sum x\\sum y}{n\\sum x^2-(\\sum x)^2}$"
-  },
-  {
-   "jenis": "rumus",
-   "depan": "Intersep $b_0$",
-   "belakang": "$\\bar y-b_1\\bar x$"
-  },
-  {
    "jenis": "istilah",
-   "depan": "Residual",
-   "belakang": "$e_i=y_i-\\hat y_i$"
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Prinsip kuadrat terkecil",
-   "belakang": "Pilih $b_0,b_1$ yang meminimalkan $\\sum e_i^2$."
+   "depan": "Distribusi sampel",
+   "belakang": "Distribusi peluang sebuah statistik."
   },
   {
    "jenis": "rumus",
-   "depan": "Koefisien determinasi",
-   "belakang": "$R^2=1-\\frac{SSE}{SST}$"
+   "depan": "Galat baku rataan",
+   "belakang": "$\\sigma_{\\bar X}=\\sigma/\\sqrt n$"
   },
   {
    "jenis": "konsep",
-   "depan": "$R^2=0{,}85$ berarti",
-   "belakang": "85% variasi y dijelaskan oleh hubungan linear dengan x."
+   "depan": "Teorema limit pusat",
+   "belakang": "$\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}$ menuju normal baku ketika $n\\to\\infty$, apa pun bentuk populasinya (variansi berhingga)."
   },
   {
    "jenis": "rumus",
-   "depan": "Koefisien korelasi sampel",
-   "belakang": "$r=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$"
+   "depan": "Variansi $\\bar X_1-\\bar X_2$",
+   "belakang": "$\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Statistik variansi sampel",
+   "belakang": "$\\chi^2=\\frac{(n-1)S^2}{\\sigma^2}$, $v=n-1$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Statistik T",
+   "belakang": "$T=\\frac{\\bar X-\\mu}{S/\\sqrt n}$, $v=n-1$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Statistik F dua variansi",
+   "belakang": "$F=\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}$, $v_1=n_1-1$, $v_2=n_2-1$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Ekor kiri F",
+   "belakang": "$f_{1-\\alpha}(v_1,v_2)=\\frac{1}{f_\\alpha(v_2,v_1)}$"
   },
   {
    "jenis": "konsep",
-   "depan": "Hubungan r dan R² (regresi sederhana)",
-   "belakang": "$R^2=r^2$; tanda r sama dengan tanda $b_1$."
+   "depan": "Kapan z, t, χ², F",
+   "belakang": "z: rataan, σ diketahui. t: rataan, σ tak diketahui. χ²: satu variansi. F: rasio dua variansi."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "IQR",
+   "belakang": "$Q_3-Q_1$"
   },
   {
    "jenis": "konsep",
-   "depan": "Transformasi model eksponensial $y=\\beta_0e^{\\beta_1x}$",
-   "belakang": "Regresikan $\\ln y$ terhadap x."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Transformasi model pangkat $y=\\beta_0x^{\\beta_1}$",
-   "belakang": "Regresikan $\\log y$ terhadap $\\log x$."
+   "depan": "Skewness dan kurtosis distribusi normal",
+   "belakang": "Skewness 0, kurtosis 3."
   }
  ],
  "soal": [
   {
-   "id": "b08-1",
-   "level": 2,
+   "id": "b04-1",
+   "level": 1,
    "tipe": "hitungan",
-   "soal": "Data banyak notifikasi per jam (x) dan menit layar menyala (y) dari 5 pengguna: (1, 12), (2, 15), (3, 19), (4, 20), (5, 24). Hitung garis regresi dan R².",
-   "jawaban": "ŷ = 9,3 + 2,9x; R² ≈ 0,978",
+   "soal": "Waktu unduh sebuah berkas punya rataan 4 detik dan simpangan baku 1,5 detik (bentuk distribusi tidak diketahui). Dari 36 unduhan acak, berapa peluang rata-ratanya lebih dari 4,5 detik?",
+   "jawaban": "0,0228",
    "pembahasan": [
     {
      "t": "p",
-     "x": "$\\sum x=15$, $\\sum y=90$, $\\sum xy=299$, $\\sum x^2=55$. $b_1=\\frac{5(299)-15(90)}{5(55)-225}=\\frac{145}{50}=2{,}9$; $b_0=18-2{,}9(3)=9{,}3$. $S_{yy}=86$, $S_{xy}=29$, $SSE=86-2{,}9(29)=1{,}9$, $R^2=1-1{,}9/86=0{,}978$."
+     "x": "n = 36 cukup besar untuk teorema limit pusat. $\\sigma_{\\bar X}=1{,}5/6=0{,}25$; $z=0{,}5/0{,}25=2$; $P(Z>2)=0{,}0228$."
     }
    ],
    "cek": [
     {
-     "label": "b₀ (intersep)",
-     "nilai": 9.3,
-     "tol": 0.01
-    },
-    {
-     "label": "b₁ (kemiringan)",
-     "nilai": 2.9,
-     "tol": 0.01
-    },
-    {
-     "label": "R²",
-     "nilai": 0.978,
-     "tol": 0.002
+     "label": "Peluang",
+     "nilai": 0.0228,
+     "tol": 0.001
     }
    ]
   },
   {
-   "id": "b08-2",
-   "level": 1,
-   "tipe": "benar-salah",
-   "soal": "Benar atau salah: (A) jumlah residual garis kuadrat terkecil selalu nol; (B) R² bisa bernilai negatif; (C) bila $b_1<0$ maka r negatif; (D) r = 0 berarti x dan y sama sekali tidak berhubungan; (E) garis regresi melewati titik $(\\bar x,\\bar y)$.",
-   "jawaban": "A benar, B salah, C benar, D salah, E benar",
-   "pembahasan": [
-    {
-     "t": "p",
-     "x": "R² berada di antara 0 dan 1. r = 0 hanya berarti tidak ada hubungan **linear**; hubungan melengkung masih mungkin."
-    }
-   ]
-  },
-  {
-   "id": "b08-3",
+   "id": "b04-2",
    "level": 2,
-   "tipe": "pg",
-   "soal": "Data tampak mengikuti $y=\\beta_0x^{\\beta_1}$. Agar bisa memakai regresi linier sederhana, kita meregresikan",
-   "pilihan": [
-    "log y terhadap log x",
-    "ln y terhadap x",
-    "y terhadap 1/x",
-    "1/y terhadap 1/x"
-   ],
-   "jawaban": "log y terhadap log x",
+   "tipe": "hitungan",
+   "soal": "Simpangan baku umur sebuah komponen diklaim 1 tahun. Sampel 10 komponen memberi $s=1{,}5$ tahun. Hitung nilai χ² dan bandingkan dengan $\\chi^2_{0{,}05}$ untuk v = 9 (16,919). Apa artinya?",
+   "jawaban": "χ² = 20,25 > 16,919: variansi sampel sebesar ini jarang terjadi bila σ = 1, jadi klaim patut diragukan",
    "pembahasan": [
     {
      "t": "p",
-     "x": "$\\log y=\\log\\beta_0+\\beta_1\\log x$: linear antara $\\log y$ dan $\\log x$."
+     "x": "$\\chi^2=9(1{,}5^2)/1=20{,}25$. Hanya 5% nilai χ² dengan v = 9 yang melebihi 16,919."
+    }
+   ],
+   "cek": [
+    {
+     "label": "χ²",
+     "nilai": 20.25,
+     "tol": 0.01
+    }
+   ]
+  },
+  {
+   "id": "b04-3",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Rataan sampel diambil dari populasi dengan σ = 20. Agar simpangan baku rataan sampel menjadi setengahnya, ukuran sampel harus",
+   "pilihan": [
+    "Dikalikan 4",
+    "Dikalikan 2",
+    "Dikalikan √2",
+    "Ditambah 20"
+   ],
+   "jawaban": "Dikalikan 4",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$\\sigma/\\sqrt n$ menjadi setengah bila $\\sqrt n$ menjadi dua kali, yaitu n empat kali."
     }
    ]
   }

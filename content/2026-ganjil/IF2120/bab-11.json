@@ -1,0 +1,426 @@
+{
+ "id": "bab-11",
+ "nomor": 11,
+ "judul": "Regresi linier sederhana dan korelasi",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [],
+ "sumber": "Slide 2025 Bab 11 Simple Linear Regression and Correlation (slide 1–33); slide 2026 untuk bab ini belum diunggah",
+ "satuKalimat": "Regresi linier sederhana mencari garis $\\hat y=b_0+b_1x$ yang meminimalkan jumlah kuadrat residual (metode kuadrat terkecil), kualitasnya diukur dengan koefisien determinasi $R^2=1-SSE/SST$, dan kekuatan hubungan linear dua variabel diukur dengan koefisien korelasi r antara −1 dan 1.",
+ "jembatan": "Bab-bab sebelumnya membahas satu variabel (atau membandingkan dua kelompok). Bab ini bertanya hal lain: bila x naik, apakah y ikut berubah, dan seberapa banyak? Misalnya harga rumah terhadap luasnya. Kovariansi dan korelasi dari Bab 4 (materi UTS) muncul lagi di sini.",
+ "bagian": [
+  {
+   "judul": "Model: garis lurus ditambah galat acak",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Rumah dengan luas sama di daerah yang sama tidak selalu terjual dengan harga sama. Hubungannya **tidak deterministik**: ada garis kecenderungan, tetapi setiap rumah menyimpang sedikit secara acak. Analisis regresi mencari hubungan terbaik antara Y dan x, mengukur kekuatannya, dan memakainya untuk memprediksi Y dari x."
+    },
+    {
+     "t": "istilah",
+     "items": [
+      {
+       "term": "Variabel respons",
+       "en": "response, dependent variable",
+       "arti": "Y, yang ingin diprediksi (harga rumah). Variabel random karena mengandung galat."
+      },
+      {
+       "term": "Regresor",
+       "en": "regressor, independent variable",
+       "arti": "x, yang dipakai untuk memprediksi (luas bangunan). Dianggap tidak random dan diukur dengan galat yang dapat diabaikan."
+      },
+      {
+       "term": "Residual",
+       "en": "residual",
+       "arti": "$e_i=y_i-\\hat y_i$: jarak tegak antara data dan garis taksiran. Residual kecil tanda model cocok."
+      },
+      {
+       "term": "Regresi linier sederhana",
+       "arti": "Regresi dengan satu regresor dan hubungan linear antara y dan x."
+      }
+     ]
+    },
+    {
+     "t": "rumus",
+     "nama": "Model regresi linier sederhana",
+     "tex": "Y=\\beta_0+\\beta_1x+\\varepsilon,\\qquad E(\\varepsilon)=0,\\ \\operatorname{Var}(\\varepsilon)=\\sigma^2",
+     "simbol": [
+      [
+       "\\beta_0",
+       "intersep (tak diketahui)"
+      ],
+      [
+       "\\beta_1",
+       "kemiringan (tak diketahui)"
+      ],
+      [
+       "\\varepsilon",
+       "galat acak"
+      ]
+     ],
+     "kapan": "Model populasi; garis sebenarnya tidak pernah kita lihat"
+    },
+    {
+     "t": "rumus",
+     "nama": "Garis taksiran",
+     "tex": "\\hat y=b_0+b_1x",
+     "simbol": [
+      [
+       "b_0,\\ b_1",
+       "taksiran untuk β₀ dan β₁ dari data"
+      ],
+      [
+       "\\hat y",
+       "nilai prediksi (fitted value)"
+      ]
+     ],
+     "kapan": "Garis yang dihitung dari sampel; makin banyak data, makin dekat ke garis sebenarnya"
+    }
+   ]
+  },
+  {
+   "judul": "Kuadrat terkecil memilih garis terbaik",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 284\"><title>Garis kuning dipilih agar jumlah kuadrat residual (jarak tegak titik ke garis) sekecil mungkin; di data ini residualnya sangat kecil</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"80\" y1=\"230\" x2=\"660\" y2=\"230\"/><line class=\"garis\" x1=\"80\" y1=\"230\" x2=\"80\" y2=\"20\"/><text class=\"teks-redup teks-kecil\" x=\"80.0\" y=\"248\" text-anchor=\"middle\">0</text><text class=\"teks-redup teks-kecil\" x=\"173.33333333333331\" y=\"248\" text-anchor=\"middle\">2</text><text class=\"teks-redup teks-kecil\" x=\"266.66666666666663\" y=\"248\" text-anchor=\"middle\">4</text><text class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"248\" text-anchor=\"middle\">6</text><text class=\"teks-redup teks-kecil\" x=\"453.3333333333333\" y=\"248\" text-anchor=\"middle\">8</text><text class=\"teks-redup teks-kecil\" x=\"546.6666666666667\" y=\"248\" text-anchor=\"middle\">10</text><text class=\"teks-redup teks-kecil\" x=\"640.0\" y=\"248\" text-anchor=\"middle\">12</text><text class=\"teks-redup teks-kecil\" x=\"64\" y=\"234.0\" text-anchor=\"end\">50</text><text class=\"teks-redup teks-kecil\" x=\"64\" y=\"184.0\" text-anchor=\"end\">60</text><text class=\"teks-redup teks-kecil\" x=\"64\" y=\"134.0\" text-anchor=\"end\">70</text><text class=\"teks-redup teks-kecil\" x=\"64\" y=\"84.0\" text-anchor=\"end\">80</text><text class=\"teks-redup teks-kecil\" x=\"64\" y=\"34.0\" text-anchor=\"end\">90</text><line class=\"garis-kuning\" x1=\"103.3\" y1=\"228.6\" x2=\"630.7\" y2=\"40.7\"/><line class=\"garis-merah\" x1=\"173.3\" y1=\"205.0\" x2=\"173.3\" y2=\"203.7\"/><circle class=\"blok-biru\" cx=\"173.3\" cy=\"205.0\" r=\"5\"/><line class=\"garis-merah\" x1=\"266.7\" y1=\"170.0\" x2=\"266.7\" y2=\"170.4\"/><circle class=\"blok-biru\" cx=\"266.7\" cy=\"170.0\" r=\"5\"/><line class=\"garis-merah\" x1=\"313.3\" y1=\"150.0\" x2=\"313.3\" y2=\"153.8\"/><circle class=\"blok-biru\" cx=\"313.3\" cy=\"150.0\" r=\"5\"/><line class=\"garis-merah\" x1=\"360.0\" y1=\"140.0\" x2=\"360.0\" y2=\"137.1\"/><circle class=\"blok-biru\" cx=\"360.0\" cy=\"140.0\" r=\"5\"/><line class=\"garis-merah\" x1=\"453.3\" y1=\"105.0\" x2=\"453.3\" y2=\"103.9\"/><circle class=\"blok-biru\" cx=\"453.3\" cy=\"105.0\" r=\"5\"/><line class=\"garis-merah\" x1=\"500.0\" y1=\"85.0\" x2=\"500.0\" y2=\"87.2\"/><circle class=\"blok-biru\" cx=\"500.0\" cy=\"85.0\" r=\"5\"/><line class=\"garis-merah\" x1=\"593.3\" y1=\"55.0\" x2=\"593.3\" y2=\"54.0\"/><circle class=\"blok-biru\" cx=\"593.3\" cy=\"55.0\" r=\"5\"/><text class=\"teks tebal teks-kuning\" x=\"560\" y=\"40\" text-anchor=\"middle\">ŷ = 48,61 + 3,33x</text><text class=\"teks-redup teks-kecil\" x=\"370\" y=\"272\" text-anchor=\"middle\">jam belajar per minggu (x)</text></svg>",
+     "caption": "Data contoh di bawah: tujuh mahasiswa, jam belajar dan nilai"
+    },
+    {
+     "t": "p",
+     "x": "Garis mana yang \"terbaik\"? Metode kuadrat terkecil memilih $b_0$ dan $b_1$ yang membuat $SSE=\\sum e_i^2=\\sum(y_i-b_0-b_1x_i)^2$ minimum. Turunkan SSE terhadap $b_0$ dan $b_1$, samakan dengan nol, dan diperoleh rumus berikut."
+    },
+    {
+     "t": "rumus",
+     "nama": "Taksiran kuadrat terkecil",
+     "tex": "b_1=\\frac{n\\sum x_iy_i-\\left(\\sum x_i\\right)\\left(\\sum y_i\\right)}{n\\sum x_i^2-\\left(\\sum x_i\\right)^2}=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2},\\qquad b_0=\\bar y-b_1\\bar x",
+     "simbol": [
+      [
+       "n",
+       "banyak pasangan data"
+      ]
+     ],
+     "kapan": "Menghitung garis regresi dari data; bentuk pertama paling cepat dengan tabel jumlah"
+    },
+    {
+     "t": "contoh",
+     "judul": "Jam belajar dan nilai",
+     "soal": "Data (jam belajar per minggu x, nilai y): (2, 55), (4, 62), (5, 66), (6, 68), (8, 75), (9, 79), (11, 85). Hitung garis regresi dan prediksi nilai untuk 7 jam belajar.",
+     "langkah": [
+      "Jumlah: $\\sum x=45$, $\\sum y=490$, $\\sum xy=3342$, $\\sum x^2=347$, $n=7$.",
+      "$b_1=\\frac{7(3342)-45(490)}{7(347)-45^2}=\\frac{1344}{404}=3{,}327$.",
+      "$b_0=\\frac{490}{7}-3{,}327\\cdot\\frac{45}{7}=70-21{,}386=48{,}614$.",
+      "$\\hat y=48{,}61+3{,}33x$; untuk x = 7: $\\hat y=71{,}9$."
+     ],
+     "jawaban": "ŷ = 48,61 + 3,33x; nilai prediksi sekitar 71,9"
+    },
+    {
+     "t": "p",
+     "x": "Contoh slide (studi polusi, 33 sampel limbah, x = % pengurangan padatan, y = % pengurangan kebutuhan oksigen kimia) memakai $\\sum x=1104$, $\\sum y=1124$, $\\sum xy=41355$, $\\sum x^2=41086$, dan menghasilkan $\\hat y=3{,}8296+0{,}9036x$."
+    },
+    {
+     "t": "list",
+     "items": [
+      "$\\sum e_i=0$: residual positif dan negatif saling menghapus.",
+      "$\\varepsilon_i$ dianggap berdistribusi normal dengan rataan 0 dan variansi σ².",
+      "$SSE=\\sum e_i^2$ minimum.",
+      "Taksiran $b_0$ dan $b_1$ tak bias.",
+      "Garis selalu melewati $(\\bar x,\\bar y)$: bila $x=\\bar x$ maka $\\hat y=\\bar y$."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Jangan tertukar urutan: $b_1$ dihitung dulu, baru $b_0=\\bar y-b_1\\bar x$. Dan prediksi di luar rentang x data (ekstrapolasi, misalnya 30 jam belajar) tidak bisa dipercaya karena garis hanya teruji di rentang data."
+    }
+   ]
+  },
+  {
+   "judul": "Koefisien determinasi R²",
+   "blok": [
+    {
+     "t": "rumus",
+     "nama": "Koefisien determinasi",
+     "tex": "R^2=1-\\frac{SSE}{SST},\\qquad SSE=\\sum(y_i-\\hat y_i)^2,\\quad SST=\\sum(y_i-\\bar y)^2",
+     "simbol": [
+      [
+       "SSE",
+       "jumlah kuadrat galat: variasi yang tidak dijelaskan garis"
+      ],
+      [
+       "SST",
+       "jumlah kuadrat total: variasi y di sekitar rataannya"
+      ]
+     ],
+     "kapan": "Mengukur seberapa baik garis regresi cocok dengan data",
+     "catatan": "$0\\le R^2\\le1$. $R^2=1$: cocok sempurna (SSE = 0). $R^2\\approx0$: garis tidak menjelaskan apa-apa (SSE ≈ SST)"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "SST adalah seberapa besar y bervariasi bila kita tidak tahu x sama sekali. SSE adalah sisa variasi setelah memakai garis. $R^2$ = bagian variasi y yang **dijelaskan** oleh x. Slide menyebut SSE \"variansi model fitted\"; lebih tepatnya SSE adalah variasi yang **tidak** dijelaskan model."
+    },
+    {
+     "t": "contoh",
+     "judul": "R² untuk data jam belajar",
+     "soal": "Lanjutkan contoh sebelumnya: hitung R².",
+     "langkah": [
+      "Prediksi: 55,27; 61,92; 65,25; 68,57; 75,23; 78,55; 85,21. Residual: −0,27; 0,08; 0,75; −0,57; −0,23; 0,45; −0,21 (jumlahnya 0).",
+      "$SSE=\\sum e_i^2=1{,}27$.",
+      "$\\bar y=70$; $SST=\\sum(y_i-70)^2=640$.",
+      "$R^2=1-1{,}27/640=0{,}998$."
+     ],
+     "jawaban": "R² ≈ 0,998: 99,8% variasi nilai dijelaskan oleh jam belajar"
+    },
+    {
+     "t": "p",
+     "x": "Rumus cepat yang setara: $SST=S_{yy}=\\sum y^2-\\frac{(\\sum y)^2}{n}$ dan $SSE=S_{yy}-b_1S_{xy}$, dengan $S_{xy}=\\sum xy-\\frac{\\sum x\\sum y}{n}$. Untuk data di atas: $S_{yy}=34940-490^2/7=640$, $S_{xy}=3342-45(490)/7=192$, $SSE=640-3{,}327(192)=1{,}27$."
+    }
+   ]
+  },
+  {
+   "judul": "Transformasi dan regresi berganda",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kadang plot data jelas melengkung. Daripada membuang regresi linier, ubah x atau y (atau keduanya) agar hubungannya menjadi lurus, lalu pakai rumus kuadrat terkecil biasa pada data yang sudah diubah. Model seperti ini tetap disebut regresi **linier**, karena linear dalam parameternya."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Bentuk hubungan",
+      "Transformasi",
+      "Regresi linier"
+     ],
+     "baris": [
+      [
+       "Eksponensial $y=\\beta_0e^{\\beta_1x}$",
+       "$y^*=\\ln y$",
+       "$y^*$ terhadap $x$"
+      ],
+      [
+       "Pangkat $y=\\beta_0x^{\\beta_1}$",
+       "$y^*=\\log y$, $x^*=\\log x$",
+       "$y^*$ terhadap $x^*$"
+      ],
+      [
+       "Resiprokal $y=\\beta_0+\\beta_1\\frac1x$",
+       "$x^*=\\frac1x$",
+       "$y$ terhadap $x^*$"
+      ],
+      [
+       "Hiperbolik $y=\\frac{x}{\\beta_0+\\beta_1x}$",
+       "$y^*=\\frac1y$, $x^*=\\frac1x$",
+       "$y^*$ terhadap $x^*$"
+      ]
+     ],
+     "caption": "Tabel 11.6 transformasi yang berguna (slide 17–21 menggambar bentuk kurvanya)"
+    },
+    {
+     "t": "contoh",
+     "judul": "Hukum gas ideal (contoh slide 11.9)",
+     "soal": "Tekanan P untuk volume V: (50; 64,7), (60; 51,3), (70; 40,5), (90; 25,9), (100; 7,8). Model $PV^\\gamma=C$. Taksir C dan γ.",
+     "langkah": [
+      "Ambil logaritma natural: $\\ln P=\\ln C-\\gamma\\ln V$, linear dalam $\\ln V$.",
+      "Regresikan $\\ln P$ terhadap $\\ln V$ dengan kuadrat terkecil.",
+      "Hasil slide: intersep $\\widehat{\\ln C}=14{,}7589$, sehingga $\\hat C=e^{14{,}7589}=2.568.862{,}88$; kemiringan $-\\hat\\gamma$ dengan $\\hat\\gamma=2{,}6535$."
+     ],
+     "jawaban": "Ĉ ≈ 2,57 juta dan γ̂ ≈ 2,65"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "**Regresi linier berganda** memperluas model menjadi $y_i=\\beta_0+\\beta_1x_{1i}+\\cdots+\\beta_kx_{ki}+\\varepsilon_i$, atau dalam bentuk matriks $\\mathbf y=\\mathbf X\\boldsymbol\\beta+\\boldsymbol\\varepsilon$, dengan baris $\\mathbf X$ berisi $(1, x_{1i},\\dots,x_{ki})$. Slide hanya memperkenalkan bentuknya; hitungan UAS memakai regresi sederhana."
+    }
+   ]
+  },
+  {
+   "judul": "Koefisien korelasi",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 212\"><title>Koefisien korelasi mengukur seberapa rapat titik-titik mengikuti garis lurus</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"10\" width=\"215\" height=\"170\" rx=\"8\"/><circle class=\"blok-biru\" cx=\"94.9\" cy=\"125.1\" r=\"4\"/><circle class=\"blok-biru\" cx=\"155.4\" cy=\"82.3\" r=\"4\"/><circle class=\"blok-biru\" cx=\"134.1\" cy=\"92.6\" r=\"4\"/><circle class=\"blok-biru\" cx=\"45.7\" cy=\"154.5\" r=\"4\"/><circle class=\"blok-biru\" cx=\"41.9\" cy=\"158.6\" r=\"4\"/><circle class=\"blok-biru\" cx=\"47.9\" cy=\"160.4\" r=\"4\"/><circle class=\"blok-biru\" cx=\"113.5\" cy=\"99.3\" r=\"4\"/><circle class=\"blok-biru\" cx=\"57.9\" cy=\"150.8\" r=\"4\"/><circle class=\"blok-biru\" cx=\"151.1\" cy=\"69.7\" r=\"4\"/><circle class=\"blok-biru\" cx=\"141.8\" cy=\"86.5\" r=\"4\"/><circle class=\"blok-biru\" cx=\"215.6\" cy=\"38.9\" r=\"4\"/><circle class=\"blok-biru\" cx=\"193.8\" cy=\"50.4\" r=\"4\"/><circle class=\"blok-biru\" cx=\"61.7\" cy=\"149.9\" r=\"4\"/><circle class=\"blok-biru\" cx=\"92.1\" cy=\"115.2\" r=\"4\"/><text class=\"teks tebal\" x=\"127\" y=\"200\" text-anchor=\"middle\">r ≈ +1</text><rect class=\"kotak\" x=\"255\" y=\"10\" width=\"215\" height=\"170\" rx=\"8\"/><circle class=\"blok-biru\" cx=\"303.4\" cy=\"84.0\" r=\"4\"/><circle class=\"blok-biru\" cx=\"388.2\" cy=\"112.2\" r=\"4\"/><circle class=\"blok-biru\" cx=\"371.3\" cy=\"154.0\" r=\"4\"/><circle class=\"blok-biru\" cx=\"281.0\" cy=\"134.7\" r=\"4\"/><circle class=\"blok-biru\" cx=\"395.9\" cy=\"104.8\" r=\"4\"/><circle class=\"blok-biru\" cx=\"328.1\" cy=\"83.4\" r=\"4\"/><circle class=\"blok-biru\" cx=\"353.8\" cy=\"122.0\" r=\"4\"/><circle class=\"blok-biru\" cx=\"417.0\" cy=\"68.1\" r=\"4\"/><circle class=\"blok-biru\" cx=\"315.2\" cy=\"85.0\" r=\"4\"/><circle class=\"blok-biru\" cx=\"367.2\" cy=\"44.4\" r=\"4\"/><circle class=\"blok-biru\" cx=\"404.9\" cy=\"123.6\" r=\"4\"/><circle class=\"blok-biru\" cx=\"451.3\" cy=\"146.6\" r=\"4\"/><circle class=\"blok-biru\" cx=\"347.4\" cy=\"60.3\" r=\"4\"/><circle class=\"blok-biru\" cx=\"298.1\" cy=\"96.5\" r=\"4\"/><text class=\"teks tebal\" x=\"362\" y=\"200\" text-anchor=\"middle\">r ≈ 0</text><rect class=\"kotak\" x=\"490\" y=\"10\" width=\"215\" height=\"170\" rx=\"8\"/><circle class=\"blok-biru\" cx=\"512.3\" cy=\"29.8\" r=\"4\"/><circle class=\"blok-biru\" cx=\"646.4\" cy=\"129.4\" r=\"4\"/><circle class=\"blok-biru\" cx=\"667.0\" cy=\"149.0\" r=\"4\"/><circle class=\"blok-biru\" cx=\"633.6\" cy=\"119.7\" r=\"4\"/><circle class=\"blok-biru\" cx=\"612.3\" cy=\"106.6\" r=\"4\"/><circle class=\"blok-biru\" cx=\"660.4\" cy=\"132.9\" r=\"4\"/><circle class=\"blok-biru\" cx=\"592.7\" cy=\"88.5\" r=\"4\"/><circle class=\"blok-biru\" cx=\"516.2\" cy=\"32.1\" r=\"4\"/><circle class=\"blok-biru\" cx=\"624.7\" cy=\"106.0\" r=\"4\"/><circle class=\"blok-biru\" cx=\"657.1\" cy=\"142.3\" r=\"4\"/><circle class=\"blok-biru\" cx=\"576.4\" cy=\"76.5\" r=\"4\"/><circle class=\"blok-biru\" cx=\"509.2\" cy=\"31.2\" r=\"4\"/><circle class=\"blok-biru\" cx=\"536.1\" cy=\"57.1\" r=\"4\"/><circle class=\"blok-biru\" cx=\"515.9\" cy=\"30.6\" r=\"4\"/><text class=\"teks tebal\" x=\"597\" y=\"200\" text-anchor=\"middle\">r ≈ −1</text></svg>",
+     "caption": "r = 0 berarti tidak ada hubungan linear, bukan berarti tidak ada hubungan sama sekali"
+    },
+    {
+     "t": "rumus",
+     "nama": "Koefisien korelasi populasi",
+     "tex": "\\rho_{XY}=\\frac{\\sigma_{XY}}{\\sigma_X\\sigma_Y},\\qquad \\sigma_{XY}=E(XY)-\\mu_X\\mu_Y,\\qquad -1\\le\\rho\\le1",
+     "simbol": [
+      [
+       "\\sigma_{XY}",
+       "kovariansi X dan Y"
+      ]
+     ],
+     "kapan": "Mengukur kekuatan hubungan linear dua variabel random"
+    },
+    {
+     "t": "rumus",
+     "nama": "Koefisien korelasi sampel",
+     "tex": "r=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum(x_i-\\bar x)^2\\sum(y_i-\\bar y)^2}}=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}=b_1\\sqrt{\\frac{S_{xx}}{S_{yy}}}",
+     "simbol": [
+      [
+       "S_{xx},\\ S_{yy},\\ S_{xy}",
+       "jumlah kuadrat dan hasil kali terhadap rataan"
+      ]
+     ],
+     "kapan": "Menaksir ρ dari data"
+    },
+    {
+     "t": "list",
+     "items": [
+      "ρ = 0 ketika $b_1=0$: garis regresi mendatar, x tidak berguna untuk memprediksi Y.",
+      "ρ = +1: hubungan linear sempurna dengan kemiringan positif; ρ = −1: sempurna dengan kemiringan negatif.",
+      "Tanda r selalu sama dengan tanda $b_1$.",
+      "Pada regresi linier sederhana, $R^2=r^2$."
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Korelasi untuk data jam belajar",
+     "soal": "Hitung r untuk data jam belajar dan nilai.",
+     "langkah": [
+      "$S_{xx}=347-45^2/7=57{,}71$; $S_{yy}=640$; $S_{xy}=192$.",
+      "$r=\\frac{192}{\\sqrt{57{,}71\\cdot640}}=0{,}999$.",
+      "Cek: $r^2=0{,}998=R^2$."
+     ],
+     "jawaban": "r ≈ 0,999: hubungan linear positif yang sangat kuat"
+    },
+    {
+     "t": "p",
+     "x": "Contoh slide (11.10, berat jenis kayu dan modulus patah dari 29 pohon pinus) memberi $S_{xx}=0{,}11273$, $S_{yy}=11.807.324.805$, $S_{xy}=34.422{,}27572$, sehingga $r=0{,}9435$."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Korelasi tinggi tidak berarti sebab-akibat. Jam belajar dan nilai mungkin sama-sama dipengaruhi motivasi. Regresi hanya mengatakan keduanya bergerak bersama secara linear."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Model $Y=\\beta_0+\\beta_1x+\\varepsilon$; taksiran $\\hat y=b_0+b_1x$",
+  "Kuadrat terkecil: minimalkan $SSE=\\sum e_i^2$; $b_1=\\frac{n\\sum xy-\\sum x\\sum y}{n\\sum x^2-(\\sum x)^2}$, $b_0=\\bar y-b_1\\bar x$",
+  "Sifat: $\\sum e_i=0$, $b_0,b_1$ tak bias, garis melewati $(\\bar x,\\bar y)$",
+  "$R^2=1-SSE/SST$ antara 0 dan 1; bagian variasi y yang dijelaskan x",
+  "Transformasi (ln, log, 1/x) membuat hubungan lengkung menjadi linear",
+  "$r=S_{xy}/\\sqrt{S_{xx}S_{yy}}$ antara −1 dan 1; tanda r = tanda $b_1$; $R^2=r^2$"
+ ],
+ "flashcard": [
+  {
+   "jenis": "rumus",
+   "depan": "Kemiringan regresi $b_1$",
+   "belakang": "$\\frac{n\\sum xy-\\sum x\\sum y}{n\\sum x^2-(\\sum x)^2}$"
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Intersep $b_0$",
+   "belakang": "$\\bar y-b_1\\bar x$"
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Residual",
+   "belakang": "$e_i=y_i-\\hat y_i$"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Prinsip kuadrat terkecil",
+   "belakang": "Pilih $b_0,b_1$ yang meminimalkan $\\sum e_i^2$."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Koefisien determinasi",
+   "belakang": "$R^2=1-\\frac{SSE}{SST}$"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "$R^2=0{,}85$ berarti",
+   "belakang": "85% variasi y dijelaskan oleh hubungan linear dengan x."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Koefisien korelasi sampel",
+   "belakang": "$r=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Hubungan r dan R² (regresi sederhana)",
+   "belakang": "$R^2=r^2$; tanda r sama dengan tanda $b_1$."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Transformasi model eksponensial $y=\\beta_0e^{\\beta_1x}$",
+   "belakang": "Regresikan $\\ln y$ terhadap x."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Transformasi model pangkat $y=\\beta_0x^{\\beta_1}$",
+   "belakang": "Regresikan $\\log y$ terhadap $\\log x$."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b08-1",
+   "level": 2,
+   "tipe": "hitungan",
+   "soal": "Data banyak notifikasi per jam (x) dan menit layar menyala (y) dari 5 pengguna: (1, 12), (2, 15), (3, 19), (4, 20), (5, 24). Hitung garis regresi dan R².",
+   "jawaban": "ŷ = 9,3 + 2,9x; R² ≈ 0,978",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$\\sum x=15$, $\\sum y=90$, $\\sum xy=299$, $\\sum x^2=55$. $b_1=\\frac{5(299)-15(90)}{5(55)-225}=\\frac{145}{50}=2{,}9$; $b_0=18-2{,}9(3)=9{,}3$. $S_{yy}=86$, $S_{xy}=29$, $SSE=86-2{,}9(29)=1{,}9$, $R^2=1-1{,}9/86=0{,}978$."
+    }
+   ],
+   "cek": [
+    {
+     "label": "b₀ (intersep)",
+     "nilai": 9.3,
+     "tol": 0.01
+    },
+    {
+     "label": "b₁ (kemiringan)",
+     "nilai": 2.9,
+     "tol": 0.01
+    },
+    {
+     "label": "R²",
+     "nilai": 0.978,
+     "tol": 0.002
+    }
+   ]
+  },
+  {
+   "id": "b08-2",
+   "level": 1,
+   "tipe": "benar-salah",
+   "soal": "Benar atau salah: (A) jumlah residual garis kuadrat terkecil selalu nol; (B) R² bisa bernilai negatif; (C) bila $b_1<0$ maka r negatif; (D) r = 0 berarti x dan y sama sekali tidak berhubungan; (E) garis regresi melewati titik $(\\bar x,\\bar y)$.",
+   "jawaban": "A benar, B salah, C benar, D salah, E benar",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "R² berada di antara 0 dan 1. r = 0 hanya berarti tidak ada hubungan **linear**; hubungan melengkung masih mungkin."
+    }
+   ]
+  },
+  {
+   "id": "b08-3",
+   "level": 2,
+   "tipe": "pg",
+   "soal": "Data tampak mengikuti $y=\\beta_0x^{\\beta_1}$. Agar bisa memakai regresi linier sederhana, kita meregresikan",
+   "pilihan": [
+    "log y terhadap log x",
+    "ln y terhadap x",
+    "y terhadap 1/x",
+    "1/y terhadap 1/x"
+   ],
+   "jawaban": "log y terhadap log x",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$\\log y=\\log\\beta_0+\\beta_1\\log x$: linear antara $\\log y$ dan $\\log x$."
+    }
+   ]
+  }
+ ]
+}
