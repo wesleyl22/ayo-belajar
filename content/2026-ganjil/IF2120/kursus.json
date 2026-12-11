@@ -6,10 +6,6 @@
  "ringkas": "Mata kuliah ini mengajarkan cara **berhitung dengan ketidakpastian**: seberapa mungkin sesuatu terjadi (probabilitas), lalu bagaimana menarik kesimpulan dari data yang terbatas (statistika). Hampir semua bab dibangun dari satu ide sederhana, yaitu peluang sebagai ukuran seberapa besar sebuah kejadian dibandingkan semua kemungkinan.",
  "ujian": [
   {
-   "id": "uts",
-   "nama": "UTS"
-  },
-  {
    "id": "uas",
    "nama": "UAS",
    "tanggal": "2026-12-14",
@@ -17,18 +13,12 @@
   }
  ],
  "bab": [
-  "bab-01",
-  "bab-02",
-  "bab-03",
-  "bab-04",
-  "bab-05",
-  "bab-06",
-  "bab-07",
-  "bab-08"
+  "bab-08",
+  "bab-09",
+  "bab-10",
+  "bab-11"
  ],
- "paket": [
-  "paket-uts-1"
- ],
+ "paket": [],
  "rencana": true,
  "gambaranBesar": [
   {
@@ -42,12 +32,12 @@
   },
   {
    "t": "p",
-   "x": "UTS berada di lantai 1: peluang, variabel random, ekspektasi, dan distribusi. UAS naik ke lantai 2. [[bab-04]] menjelaskan bagaimana statistik sampel (rataan, variansi) berperilaku. Dengan bekal itu, [[bab-05]] menebak parameter populasi dalam bentuk selang, [[bab-06]] dan [[bab-07]] memutuskan apakah sebuah klaim tentang populasi masuk akal, dan [[bab-08]] mencari hubungan garis lurus antara dua variabel. [[bab-03]] mengulang alat dari lantai 1 yang dipakai terus: kurva normal."
+   "x": "UTS berada di lantai 1: peluang, variabel random, ekspektasi, dan distribusi. UAS naik ke lantai 2. [[bab-08]] menjelaskan bagaimana statistik sampel (rataan, variansi) berperilaku. Dengan bekal itu, [[bab-09]] menebak parameter populasi dalam bentuk selang, [[bab-10]] memutuskan apakah sebuah klaim tentang populasi masuk akal, dan [[bab-11]] mencari hubungan garis lurus antara dua variabel. Semuanya memakai kurva normal dari materi UTS."
   },
   {
    "t": "box",
    "jenis": "penting",
-   "x": "Kunci UAS: kenali **statistik apa** yang dipakai (z, t, χ², atau F). Pilihannya bergantung pada apa yang ditanya (rataan, proporsi, variansi), apakah σ populasi diketahui, dan berapa besar sampelnya. Tabel ringkasnya ada di awal [[bab-07]]."
+   "x": "Kunci UAS: kenali **statistik apa** yang dipakai (z, t, χ², atau F). Pilihannya bergantung pada apa yang ditanya (rataan, proporsi, variansi), apakah σ populasi diketahui, dan berapa besar sampelnya. Tabel ringkasnya ada di awal [[bab-10]]."
   }
  ],
  "jenis": "wajib-prodi",
@@ -56,36 +46,28 @@
   {
    "topik": "Uji hipotesis (termasuk galat tipe I/II dan chi-kuadrat)",
    "bab": [
-    "bab-06",
-    "bab-07"
+    "bab-10"
    ],
    "frekuensi": 21
   },
   {
    "topik": "Estimasi parameter (interval kepercayaan, ukuran sampel)",
    "bab": [
-    "bab-05"
+    "bab-09"
    ],
    "frekuensi": 13
   },
   {
    "topik": "Distribusi sampel (rataan, selisih rataan, variansi)",
    "bab": [
-    "bab-04"
+    "bab-08"
    ],
    "frekuensi": 12
   },
   {
    "topik": "Regresi linier dan korelasi",
    "bab": [
-    "bab-08"
-   ],
-   "frekuensi": 6
-  },
-  {
-   "topik": "Distribusi normal dan aproksimasi binomial",
-   "bab": [
-    "bab-03"
+    "bab-11"
    ],
    "frekuensi": 6
   }
