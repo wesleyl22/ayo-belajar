@@ -271,6 +271,7 @@ def validate(d, use_katex=False, quiet=False):
         if u.get("tanggal") and not re.match(r"^\d{4}-\d{2}-\d{2}$", u["tanggal"]):
             r.e("kursus.ujian", f"tanggal harus YYYY-MM-DD: {u['tanggal']}")
     blocks("kursus.gambaranBesar", k.get("gambaranBesar") or [], r)
+    blocks("kursus.cheatsheet", k.get("cheatsheet") or [], r)
     bab_ids = list(k.get("bab") or [])
     if len(set(bab_ids)) != len(bab_ids):
         r.e("kursus.bab", "ada id bab ganda")

@@ -1,0 +1,536 @@
+{
+ "id": "paket-uas-1",
+ "judul": "Simulasi UAS 1",
+ "ujian": "uas",
+ "durasi": "120 menit",
+ "sumberPola": "UAS 2024/25 (bundel soal Probstat): enam soal uraian dengan urutan distribusi sampel, selang proporsi, galat tipe I/II, uji χ², dan dua soal regresi",
+ "pengantar": [
+  {
+   "t": "p",
+   "x": "Format sama dengan UAS 2024/25: 6 soal uraian, 120 menit, boleh kalkulator dan 1 lembar cheatsheet, tabel z, t, χ², dan F dibagikan. Kerjakan di kertas dengan langkah lengkap, lalu cek jawaban akhir di sini."
+  },
+  {
+   "t": "box",
+   "jenis": "catatan",
+   "x": "Nilai z dibaca dari tabel dengan 2 desimal, seperti di ujian. Kalau kamu memakai kalkulator statistik, hasilmu bisa sedikit berbeda; toleransi cek sudah memperhitungkannya."
+  }
+ ],
+ "soal": [
+  {
+   "id": "u1-1",
+   "bab": "bab-08",
+   "level": 2,
+   "tipe": "hitungan",
+   "poin": 15,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Waktu respons sebuah layanan web berdistribusi dengan rataan 420 ms dan simpangan baku 60 ms. Dua kelompok permintaan diambil acak dan saling bebas, berukuran 36 dan 64. Berapa peluang rataan waktu respons kedua kelompok berbeda (selisih mutlak):"
+    },
+    {
+     "t": "list",
+     "items": [
+      "(a) lebih dari 25 ms?",
+      "(b) antara 5 dan 10 ms?"
+     ]
+    }
+   ],
+   "jawaban": "(a) 0,0456; (b) 0,2654",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Kedua sampel berasal dari populasi yang sama, jadi $\\mu_{\\bar X_1-\\bar X_2} = 0$ dan $\\sigma_{\\bar X_1-\\bar X_2} = \\sqrt{60^2/36 + 60^2/64} = 12,50$ ms. Kedua n ≥ 30, jadi selisihnya mendekati normal."
+    },
+    {
+     "t": "p",
+     "x": "(a) Kata \"berbeda lebih dari 25\" berarti dua ekor: $P(|D|>25) = 2P(Z > 25/12{,}5) = 2P(Z>2) = 2(1-0{,}9772) = 0{,}0456$."
+    },
+    {
+     "t": "p",
+     "x": "(b) $P(5<|D|<10) = 2P(0{,}4<Z<0{,}8) = 2(0{,}7881-0{,}6554) = 0{,}2654$."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Lupa mengalikan 2. Selisih mutlak mencakup kelompok pertama lebih besar maupun lebih kecil."
+    }
+   ],
+   "cek": [
+    {
+     "label": "(a)",
+     "nilai": 0.0456,
+     "tol": 0.002
+    },
+    {
+     "label": "(b)",
+     "nilai": 0.2654,
+     "tol": 0.003
+    }
+   ],
+   "polaDari": "UAS 2024/25 no. 1"
+  },
+  {
+   "id": "u1-2",
+   "bab": "bab-09",
+   "level": 2,
+   "tipe": "hitungan",
+   "poin": 15,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Survei terhadap 1500 mahasiswa menunjukkan 60% memakai dompet digital setiap hari."
+    },
+    {
+     "t": "list",
+     "items": [
+      "(a) Tentukan selang kepercayaan 95% untuk proporsi mahasiswa yang memakai dompet digital setiap hari.",
+      "(b) Dengan keyakinan 95%, paling besar berapa galat taksiran 0,60 itu?",
+      "(c) Survei lain memperkirakan 28% mahasiswa memakai paylater. Berapa ukuran sampel agar dengan keyakinan 95% taksiran itu berada dalam 3% dari proporsi sebenarnya?"
+     ]
+    }
+   ],
+   "jawaban": "(a) 0,5752 < p < 0,6248; (b) 0,0248; (c) 861",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "(a) $\\hat p = 0{,}6$, $z_{0,025} = 1{,}96$. $\\hat p \\pm 1{,}96\\sqrt{\\hat p\\hat q/n} = 0{,}6 \\pm 1{,}96\\sqrt{0{,}6\\cdot0{,}4/1500} = 0{,}6 \\pm 0,0248$, jadi $0,5752 < p < 0,6248$."
+    },
+    {
+     "t": "p",
+     "x": "(b) Galatnya paling besar sama dengan setengah lebar selang: $e = 0,0248$, sekitar 2,5%."
+    },
+    {
+     "t": "p",
+     "x": "(c) $n = z^2\\hat p\\hat q/e^2 = 1{,}96^2(0{,}28)(0{,}72)/0{,}03^2 = 860,52$, dibulatkan **ke atas** menjadi 861."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Membulatkan 860,52 ke 860. Ukuran sampel selalu dibulatkan ke atas agar galat tidak melebihi batas."
+    }
+   ],
+   "cek": [
+    {
+     "label": "(a) batas bawah",
+     "nilai": 0.5752,
+     "tol": 0.002
+    },
+    {
+     "label": "(a) batas atas",
+     "nilai": 0.6248,
+     "tol": 0.002
+    },
+    {
+     "label": "(b) galat",
+     "nilai": 0.0248,
+     "tol": 0.001
+    },
+    {
+     "label": "(c) n",
+     "nilai": 861,
+     "tol": 1
+    }
+   ],
+   "polaDari": "UAS 2024/25 no. 2"
+  },
+  {
+   "id": "u1-3",
+   "bab": "bab-10",
+   "level": 3,
+   "tipe": "hitungan",
+   "poin": 20,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Sebuah tim membandingkan server baru dengan server standar. Throughput harian kedua jenis server berdistribusi normal dengan simpangan baku 6 MB/s. Diamati 40 server baru dan 40 server standar. $H_0$: rataan throughput sama, ditolak bila $\\bar x_{baru} - \\bar x_{standar} > 2{,}5$ MB/s."
+    },
+    {
+     "t": "list",
+     "items": [
+      "(a) Hitung peluang galat tipe I.",
+      "(b) Hitung peluang galat tipe II bila throughput server baru sebenarnya 4 MB/s lebih tinggi.",
+      "(c) Ulangi (a) dan (b) bila masing-masing diamati 80 server, lalu jelaskan pengaruh ukuran sampel terhadap α dan β."
+     ]
+    }
+   ],
+   "jawaban": "(a) 0,0314; (b) 0,1314; (c) α = 0,0041, β = 0,0571; keduanya turun",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Simpangan baku selisih rataan: $\\sigma_D = 6\\sqrt{1/40+1/40} = 1,3416$."
+    },
+    {
+     "t": "p",
+     "x": "(a) α = P(tolak H₀ | selisih 0) = $P(Z > 2{,}5/1,3416) = P(Z>1{,}86) = 1 - 0{,}9686 = 0{,}0314$."
+    },
+    {
+     "t": "p",
+     "x": "(b) β = P(terima H₀ | selisih 4) = $P(D<2{,}5) = P(Z < (2{,}5-4)/1,3416) = P(Z<-1{,}12) = 0{,}1314$."
+    },
+    {
+     "t": "p",
+     "x": "(c) Dengan n = 80: $\\sigma_D = 0,9487$; α = $P(Z>2{,}64) = 0{,}0041$ dan β = $P(Z<-1{,}58) = 0{,}0571$."
+    },
+    {
+     "t": "p",
+     "x": "Menambah n memperkecil simpangan baku selisih, sehingga kedua kurva (bila H₀ benar dan bila H₁ benar) makin sempit dan makin sedikit tumpang tindih. Dengan batas kritis tetap, α dan β **turun bersamaan**. Pada n tetap, menggeser batas kritis hanya memindahkan galat dari satu jenis ke jenis lain."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Menghitung β dengan rataan H₀. β selalu dihitung memakai rataan alternatif (di sini 4), sedangkan batas kritisnya tetap 2,5."
+    }
+   ],
+   "cek": [
+    {
+     "label": "(a) α, n = 40",
+     "nilai": 0.0314,
+     "tol": 0.002
+    },
+    {
+     "label": "(b) β, n = 40",
+     "nilai": 0.1314,
+     "tol": 0.003
+    },
+    {
+     "label": "(c) α, n = 80",
+     "nilai": 0.0041,
+     "tol": 0.001
+    },
+    {
+     "label": "(c) β, n = 80",
+     "nilai": 0.0571,
+     "tol": 0.002
+    }
+   ],
+   "polaDari": "UAS 2024/25 no. 3"
+  },
+  {
+   "id": "u1-4",
+   "bab": "bab-10",
+   "level": 3,
+   "tipe": "hitungan",
+   "poin": 20,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Sampel acak 240 mahasiswa dikelompokkan menurut angkatan dan format belajar yang paling disukai:"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Angkatan",
+      "Video",
+      "Teks",
+      "Interaktif"
+     ],
+     "baris": [
+      [
+       "2023",
+       "30",
+       "25",
+       "25"
+      ],
+      [
+       "2024",
+       "28",
+       "18",
+       "34"
+      ],
+      [
+       "2025",
+       "20",
+       "12",
+       "48"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Dengan α = 0,05, ujilah apakah format belajar yang disukai bebas dari angkatan."
+    }
+   ],
+   "jawaban": "χ² = 14,30 > 9,488, tolak H₀: format belajar bergantung pada angkatan",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "H₀: format belajar dan angkatan saling bebas. H₁: keduanya tidak saling bebas. Daerah kritis: $\\chi^2 > \\chi^2_{0,05}(v=(3-1)(3-1)=4) = 9{,}488$."
+    },
+    {
+     "t": "p",
+     "x": "Frekuensi harapan $e = (\\text{total baris})(\\text{total kolom})/\\text{total}$. Setiap baris berjumlah 80; total kolom 78, 55, 107."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "",
+      "Video",
+      "Teks",
+      "Interaktif"
+     ],
+     "baris": [
+      [
+       "e (setiap baris)",
+       "26,00",
+       "18,33",
+       "35,67"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "$\\chi^2 = \\sum (o-e)^2/e = 14,30$. Karena 14,30 > 9,488, tolak H₀: preferensi format belajar bergantung pada angkatan (angkatan 2025 jauh lebih menyukai format interaktif)."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Memakai v = 9 − 1 = 8. Untuk tabel kontingensi, derajat kebebasannya (baris − 1)(kolom − 1). Kesimpulan saja tanpa langkah hanya bernilai sebagian."
+    }
+   ],
+   "cek": [
+    {
+     "label": "χ²",
+     "nilai": 14.3,
+     "tol": 0.05
+    },
+    {
+     "label": "Derajat kebebasan",
+     "nilai": 4
+    }
+   ],
+   "polaDari": "UAS 2024/25 no. 4"
+  },
+  {
+   "id": "u1-5",
+   "bab": "bab-11",
+   "level": 2,
+   "tipe": "hitungan",
+   "poin": 15,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Sebuah bootcamp mencatat jam latihan coding per minggu (x) dan skor ujian akhir (y) tujuh peserta:"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "x",
+      "2",
+      "4",
+      "5",
+      "7",
+      "8",
+      "10",
+      "12"
+     ],
+     "baris": [
+      [
+       "y",
+       "52",
+       "60",
+       "63",
+       "70",
+       "74",
+       "80",
+       "88"
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "(a) Hitung persamaan regresi linier $\\hat y = a + bx$.",
+      "(b) Hitung koefisien determinasi $R^2$."
+     ]
+    }
+   ],
+   "jawaban": "(a) ŷ = 45,33 + 3,535x; (b) R² = 0,9988",
+   "pembahasan": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Besaran",
+      "Nilai"
+     ],
+     "baris": [
+      [
+       "n",
+       "7"
+      ],
+      [
+       "Σx, Σy",
+       "48,0; 487,0"
+      ],
+      [
+       "Σx², Σy², Σxy",
+       "402,00; 34793,00; 3597,00"
+      ],
+      [
+       "Sxx = Σx² − (Σx)²/n",
+       "72,8571"
+      ],
+      [
+       "Syy",
+       "911,7143"
+      ],
+      [
+       "Sxy = Σxy − ΣxΣy/n",
+       "257,5714"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "$b = S_{xy}/S_{xx} = 3,5353$ dan $a = \\bar y - b\\bar x = 69,5714 - (3,5353)(6,8571) = 45,3294$, jadi $\\hat y = 45,33 + 3,535x$."
+    },
+    {
+     "t": "p",
+     "x": "$SSE = S_{yy} - bS_{xy} = 1,124$, sehingga $R^2 = 1 - SSE/S_{yy} = 0,9988$: sekitar 99.9% variasi y dijelaskan oleh garis."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Bedakan $S_{xx}$ (jumlah kuadrat terkoreksi) dengan $\\Sigma x^2$. Simpan minimal 4 angka desimal di tengah hitungan; pembulatan dini bisa menggeser a cukup jauh."
+    }
+   ],
+   "cek": [
+    {
+     "label": "b",
+     "nilai": 3.5353,
+     "tol": 0.01
+    },
+    {
+     "label": "a",
+     "nilai": 45.3294,
+     "tol": 0.05
+    },
+    {
+     "label": "R²",
+     "nilai": 0.9988,
+     "tol": 0.002
+    }
+   ],
+   "polaDari": "UAS 2024/25 no. 5"
+  },
+  {
+   "id": "u1-6",
+   "bab": "bab-11",
+   "level": 2,
+   "tipe": "hitungan",
+   "poin": 15,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Data suhu ruang server (x, °C) dan konsumsi daya pendingin (y, kW):"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "x",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26"
+     ],
+     "baris": [
+      [
+       "y",
+       "41,2",
+       "42,0",
+       "43,1",
+       "43,5",
+       "44,8",
+       "45,1",
+       "46,3",
+       "46,9",
+       "48,0"
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "(a) Tentukan persamaan regresi linier, tunjukkan langkahnya.",
+      "(b) Taksirlah konsumsi daya pada suhu 22,5 °C."
+     ]
+    }
+   ],
+   "jawaban": "(a) ŷ = 26,25 + 0,8317x; (b) 44,96 kW",
+   "pembahasan": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Besaran",
+      "Nilai"
+     ],
+     "baris": [
+      [
+       "n",
+       "9"
+      ],
+      [
+       "Σx, Σy",
+       "198,0; 400,9"
+      ],
+      [
+       "Σx², Σy², Σxy",
+       "4416,00; 17899,65; 8869,70"
+      ],
+      [
+       "Sxx = Σx² − (Σx)²/n",
+       "60,0000"
+      ],
+      [
+       "Syy",
+       "41,7822"
+      ],
+      [
+       "Sxy = Σxy − ΣxΣy/n",
+       "49,9000"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "$b = S_{xy}/S_{xx} = 0,8317$ dan $a = \\bar y - b\\bar x = 44,5444 - (0,8317)(22,0000) = 26,2478$, jadi $\\hat y = 26,25 + 0,832x$."
+    },
+    {
+     "t": "p",
+     "x": "$SSE = S_{yy} - bS_{xy} = 0,282$, sehingga $R^2 = 1 - SSE/S_{yy} = 0,9932$: sekitar 99.3% variasi y dijelaskan oleh garis."
+    },
+    {
+     "t": "p",
+     "x": "Prediksi pada $x = 22,5$: $\\hat y = 26,2478 + 0,8317(22,5) = 44,96$."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Bedakan $S_{xx}$ (jumlah kuadrat terkoreksi) dengan $\\Sigma x^2$. Simpan minimal 4 angka desimal di tengah hitungan; pembulatan dini bisa menggeser a cukup jauh."
+    }
+   ],
+   "cek": [
+    {
+     "label": "b",
+     "nilai": 0.8317,
+     "tol": 0.005
+    },
+    {
+     "label": "a",
+     "nilai": 26.248,
+     "tol": 0.1
+    },
+    {
+     "label": "Taksiran pada 22,5",
+     "nilai": 44.96,
+     "tol": 0.05
+    }
+   ],
+   "polaDari": "UAS 2024/25 no. 6"
+  }
+ ]
+}

@@ -1,0 +1,464 @@
+{
+ "id": "paket-uas-2",
+ "judul": "Simulasi UAS 2",
+ "ujian": "uas",
+ "durasi": "120 menit",
+ "sumberPola": "UAS 2011/12 sampai 2021/22: total sampel, selang t dan prediksi, α dan β dua arah, uji dua proporsi, uji kecocokan, regresi dari jumlah-jumlah",
+ "pengantar": [
+  {
+   "t": "p",
+   "x": "Pola diambil dari UAS sebelum 2024/25, ditulis ulang sebagai uraian. Kerjakan dengan langkah lengkap seperti di UAS."
+  },
+  {
+   "t": "box",
+   "jenis": "catatan",
+   "x": "Nilai z dibaca dari tabel dengan 2 desimal; t, χ², dan F dari tabel buku Walpole (luas di kanan)."
+  }
+ ],
+ "soal": [
+  {
+   "id": "u2-1",
+   "bab": "bab-08",
+   "level": 2,
+   "tipe": "hitungan",
+   "poin": 15,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Mesin pengemas mengisi sachet kopi dengan rataan 250 g dan simpangan baku 4 g."
+    },
+    {
+     "t": "list",
+     "items": [
+      "(a) Diambil 36 sachet acak. Berapa peluang berat totalnya kurang dari 8,975 kg?",
+      "(b) Berapa ukuran sampel minimal agar simpangan baku rataan sampel tidak lebih dari 0,5 g?"
+     ]
+    }
+   ],
+   "jawaban": "(a) 0,1492; (b) 64",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "(a) Total < 8975 g sama dengan $\\bar x < 8975/36 = 249,31$ g. $\\sigma_{\\bar x} = 4/\\sqrt{36} = 0{,}667$, $z = (249,31-250)/0{,}667 = -1,04$, jadi $P = P(Z<-1{,}04) = 0{,}1492$."
+    },
+    {
+     "t": "p",
+     "x": "(b) $4/\\sqrt n \\le 0{,}5 \\Rightarrow \\sqrt n \\ge 8 \\Rightarrow n \\ge 64$."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Memakai 8,975 kg langsung sebagai rataan. Ubah dulu total menjadi rataan (atau pakai distribusi total: rataan 36·250, simpangan baku 4√36)."
+    }
+   ],
+   "cek": [
+    {
+     "label": "(a)",
+     "nilai": 0.1492,
+     "tol": 0.003
+    },
+    {
+     "label": "(b) n",
+     "nilai": 64
+    }
+   ],
+   "polaDari": "UAS 2021/22 bagian distribusi sampel no. 1–2"
+  },
+  {
+   "id": "u2-2",
+   "bab": "bab-09",
+   "level": 2,
+   "tipe": "hitungan",
+   "poin": 15,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Durasi build CI sebuah proyek (menit) pada delapan percobaan acak:"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Percobaan",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "baris": [
+      [
+       "Durasi",
+       "12,4",
+       "11,8",
+       "13,1",
+       "12,9",
+       "12,2",
+       "13,5",
+       "11,9",
+       "12,6"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Asumsikan durasi berdistribusi normal."
+    },
+    {
+     "t": "list",
+     "items": [
+      "(a) Tentukan selang kepercayaan 95% untuk rataan durasi build.",
+      "(b) Tentukan selang prediksi 95% untuk durasi satu build berikutnya."
+     ]
+    }
+   ],
+   "jawaban": "(a) 12,05 < μ < 13,05; (b) 11,06 < x₀ < 14,04",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "$\\bar x = 12,55$, $s = 0,5928$, σ tidak diketahui dan n = 8 kecil, jadi pakai t dengan v = 7: $t_{0,025} = 2{,}365$."
+    },
+    {
+     "t": "p",
+     "x": "(a) $\\bar x \\pm t\\,s/\\sqrt n = 12{,}55 \\pm 2{,}365(0,5928)/\\sqrt8$, jadi $12,05 < \\mu < 13,05$."
+    },
+    {
+     "t": "p",
+     "x": "(b) Selang prediksi menambah ketidakpastian satu pengamatan: $\\bar x \\pm t\\,s\\sqrt{1+1/n}$, jadi $11,06 < x_0 < 14,04$. Selang ini jauh lebih lebar dari (a)."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Memakai z = 1,96 karena \"95%\". Dengan σ tidak diketahui dan n < 30, pakai t."
+    }
+   ],
+   "cek": [
+    {
+     "label": "(a) bawah",
+     "nilai": 12.05,
+     "tol": 0.02
+    },
+    {
+     "label": "(a) atas",
+     "nilai": 13.05,
+     "tol": 0.02
+    },
+    {
+     "label": "(b) bawah",
+     "nilai": 11.06,
+     "tol": 0.03
+    },
+    {
+     "label": "(b) atas",
+     "nilai": 14.04,
+     "tol": 0.03
+    }
+   ],
+   "polaDari": "UAS 2021/22 bagian estimasi no. 1–2"
+  },
+  {
+   "id": "u2-3",
+   "bab": "bab-10",
+   "level": 3,
+   "tipe": "hitungan",
+   "poin": 20,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Sebuah toko daring rata-rata menerima 300 pesanan per hari dengan simpangan baku 20 (normal). Diambil 16 hari acak; operasional dianggap normal bila rataan pesanan berada antara 290 dan 310, sebaliknya disimpulkan rataan berubah (H₁: μ ≠ 300)."
+    },
+    {
+     "t": "list",
+     "items": [
+      "(a) Hitung peluang galat tipe I.",
+      "(b) Hitung peluang galat tipe II bila rataan sebenarnya 315.",
+      "(c) Ulangi (a) dan (b) untuk 25 hari."
+     ]
+    }
+   ],
+   "jawaban": "(a) 0,0456; (b) 0,1587; (c) α = 0,0124, β = 0,1056",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "(a) $\\sigma_{\\bar x} = 20/4 = 5$. α = $P(\\bar x<290) + P(\\bar x>310)$ bila μ = 300 $= 2P(Z<-2) = 2(0{,}0228) = 0{,}0456$."
+    },
+    {
+     "t": "p",
+     "x": "(b) β = $P(290<\\bar x<310)$ bila μ = 315 $= P(-5<Z<-1) = 0{,}1587 - 0{,}0000 = 0{,}1587$."
+    },
+    {
+     "t": "p",
+     "x": "(c) $\\sigma_{\\bar x} = 20/5 = 4$: α = $2P(Z<-2{,}5) = 0{,}0124$; β = $P(-6{,}25<Z<-1{,}25) = 0{,}1056$. Sampel lebih besar memperkecil keduanya."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Pada uji dua arah, α menjumlahkan dua ekor, sedangkan β adalah peluang jatuh di daerah penerimaan (di antara dua batas), dihitung dengan μ alternatif."
+    }
+   ],
+   "cek": [
+    {
+     "label": "(a) α",
+     "nilai": 0.0456,
+     "tol": 0.002
+    },
+    {
+     "label": "(b) β",
+     "nilai": 0.1587,
+     "tol": 0.003
+    },
+    {
+     "label": "(c) α",
+     "nilai": 0.0124,
+     "tol": 0.002
+    },
+    {
+     "label": "(c) β",
+     "nilai": 0.1056,
+     "tol": 0.003
+    }
+   ],
+   "polaDari": "UAS 2021/22 bagian uji hipotesis no. 1–2"
+  },
+  {
+   "id": "u2-4",
+   "bab": "bab-10",
+   "level": 2,
+   "tipe": "hitungan",
+   "poin": 15,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Survei kepuasan dua aplikasi: 84 dari 150 pengguna aplikasi A puas, dan 96 dari 200 pengguna aplikasi B puas. Dengan α = 0,05 dan memakai nilai-P, apakah proporsi pengguna puas aplikasi A lebih tinggi daripada aplikasi B?"
+    }
+   ],
+   "jawaban": "z = 1,48, nilai-P = 0,0694 > 0,05: belum cukup bukti A lebih tinggi",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "H₀: $p_A = p_B$; H₁: $p_A > p_B$ (satu arah)."
+    },
+    {
+     "t": "p",
+     "x": "$\\hat p_A = 0{,}56$, $\\hat p_B = 0{,}48$. Karena H₀ menyatakan proporsinya sama, pakai proporsi gabungan $\\hat p = (84+96)/(150+200) = 0,5143$."
+    },
+    {
+     "t": "p",
+     "x": "$z = (0{,}56-0{,}48)/\\sqrt{\\hat p\\hat q(1/150+1/200)} = 1,48$; nilai-P = $P(Z>1{,}48) = 1-0{,}9306 = 0{,}0694$."
+    },
+    {
+     "t": "p",
+     "x": "Nilai-P > 0,05, jadi gagal menolak H₀: data belum cukup menunjukkan aplikasi A lebih memuaskan."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Memakai $\\sqrt{\\hat p_A\\hat q_A/n_A + \\hat p_B\\hat q_B/n_B}$ (rumus selang) untuk uji. Untuk uji H₀: p₁ = p₂, pakai p̂ gabungan."
+    }
+   ],
+   "cek": [
+    {
+     "label": "z",
+     "nilai": 1.48,
+     "tol": 0.02
+    },
+    {
+     "label": "Nilai-P",
+     "nilai": 0.0694,
+     "tol": 0.003
+    }
+   ],
+   "polaDari": "UAS 2011/12 no. 5 dan UAS 2021/22 uji hipotesis no. 3"
+  },
+  {
+   "id": "u2-5",
+   "bab": "bab-10",
+   "level": 2,
+   "tipe": "hitungan",
+   "poin": 15,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Banyak laporan bug yang masuk pada 120 laporan terakhir menurut hari kerja:"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Hari",
+      "Senin",
+      "Selasa",
+      "Rabu",
+      "Kamis",
+      "Jumat"
+     ],
+     "baris": [
+      [
+       "Laporan",
+       "28",
+       "19",
+       "22",
+       "17",
+       "34"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Dengan α = 0,05, ujilah apakah laporan bug tersebar merata (uniform) di lima hari kerja."
+    }
+   ],
+   "jawaban": "χ² = 8,08 < 9,488: gagal tolak H₀, sebaran bisa dianggap merata",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "H₀: setiap hari punya peluang 1/5. Frekuensi harapan setiap hari $e = 120/5 = 24$. Uji kecocokan dengan v = k − 1 = 4, daerah kritis $\\chi^2 > 9{,}488$."
+    },
+    {
+     "t": "p",
+     "x": "$\\chi^2 = [(28-24)^2+(19-24)^2+(22-24)^2+(17-24)^2+(34-24)^2]/24 = 194/24 = 8,08$."
+    },
+    {
+     "t": "p",
+     "x": "8,08 < 9,488, jadi gagal menolak H₀. Walau Jumat paling banyak, perbedaannya masih bisa terjadi karena kebetulan."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Memakai v = n − 1 = 119. Untuk uji kecocokan, v = banyak kategori − 1 (dikurangi lagi bila ada parameter yang ditaksir dari data)."
+    }
+   ],
+   "cek": [
+    {
+     "label": "χ²",
+     "nilai": 8.08,
+     "tol": 0.03
+    }
+   ],
+   "polaDari": "UAS 2020/21 no. 10"
+  },
+  {
+   "id": "u2-6",
+   "bab": "bab-11",
+   "level": 2,
+   "tipe": "hitungan",
+   "poin": 20,
+   "soal": [
+    {
+     "t": "p",
+     "x": "Seorang analis mencatat lama pemakaian aplikasi per hari (x, menit, dalam puluhan) dan skor keterlibatan (y) 10 pengguna. Ringkasan datanya:"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "n",
+      "Σx",
+      "Σy",
+      "Σx²",
+      "Σy²",
+      "Σxy"
+     ],
+     "baris": [
+      [
+       "10",
+       "100",
+       "621",
+       "1190",
+       "40273",
+       "6776"
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "(a) Tentukan persamaan regresi linier.",
+      "(b) Hitung koefisien korelasi r dan tafsirkan.",
+      "(c) Taksirlah skor bila x = 16."
+     ]
+    }
+   ],
+   "jawaban": "(a) ŷ = 32,31 + 2,979x; (b) r = 0,9933; (c) 79,97",
+   "pembahasan": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Besaran",
+      "Nilai"
+     ],
+     "baris": [
+      [
+       "n",
+       "10"
+      ],
+      [
+       "Σx, Σy",
+       "100,0; 621,0"
+      ],
+      [
+       "Σx², Σy², Σxy",
+       "1190,00; 40273,00; 6776,00"
+      ],
+      [
+       "Sxx = Σx² − (Σx)²/n",
+       "190,0000"
+      ],
+      [
+       "Syy",
+       "1708,9000"
+      ],
+      [
+       "Sxy = Σxy − ΣxΣy/n",
+       "566,0000"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "$b = S_{xy}/S_{xx} = 2,9789$ dan $a = \\bar y - b\\bar x = 62,1000 - (2,9789)(10,0000) = 32,3105$, jadi $\\hat y = 32,31 + 2,979x$."
+    },
+    {
+     "t": "p",
+     "x": "$SSE = S_{yy} - bS_{xy} = 22,816$, sehingga $R^2 = 1 - SSE/S_{yy} = 0,9866$: sekitar 98.7% variasi y dijelaskan oleh garis."
+    },
+    {
+     "t": "p",
+     "x": "Prediksi pada $x = 16,0$: $\\hat y = 32,3105 + 2,9789(16,0) = 79,97$."
+    },
+    {
+     "t": "p",
+     "x": "(b) $r = S_{xy}/\\sqrt{S_{xx}S_{yy}} = 566/\\sqrt{190\\cdot1708,9} = 0,9933$: hubungan linier positif yang sangat kuat; makin lama pemakaian, makin tinggi skor."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Bedakan $S_{xx}$ (jumlah kuadrat terkoreksi) dengan $\\Sigma x^2$. Simpan minimal 4 angka desimal di tengah hitungan; pembulatan dini bisa menggeser a cukup jauh."
+    }
+   ],
+   "cek": [
+    {
+     "label": "b",
+     "nilai": 2.9789,
+     "tol": 0.005
+    },
+    {
+     "label": "a",
+     "nilai": 32.311,
+     "tol": 0.05
+    },
+    {
+     "label": "r",
+     "nilai": 0.9933,
+     "tol": 0.002
+    },
+    {
+     "label": "Taksiran x = 16",
+     "nilai": 79.97,
+     "tol": 0.05
+    }
+   ],
+   "polaDari": "UAS 2021/22 bagian regresi no. 3"
+  }
+ ]
+}

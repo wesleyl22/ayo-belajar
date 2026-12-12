@@ -32,6 +32,7 @@ function loadCourse(sem: string, dir: string): Course {
   const where = `${sem}/${path.basename(dir)}`;
   if (!k.kode || !k.nama) fail(where, "kode dan nama wajib");
   checkBlocks(`${where}/kursus.gambaranBesar`, k.gambaranBesar);
+  checkBlocks(`${where}/kursus.cheatsheet`, k.cheatsheet);
   const ids = (k.bab || []).filter((i) => IDRE.test(i) || fail(where, `id bab salah: ${i}`));
   const bab = ids.map((id) => {
     const b = read<Bab>(path.join(dir, `${id}.json`));

@@ -15,6 +15,7 @@ export type Kursus = {
   paket?: string[];
   rencana?: boolean;
   gambaranBesar?: Block[];
+  cheatsheet?: Block[];
   bobot?: { topik: string; bab?: string[]; frekuensi: number; catatan?: string }[];
   bobotSumber?: string;
   polaSoal?: { ujian: string; format?: string; ringkas?: string; tipe?: { nama: string; porsi?: string; contoh?: string }[]; ciri?: string[] }[];
