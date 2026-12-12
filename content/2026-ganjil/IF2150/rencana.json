@@ -7,16 +7,14 @@
   {
    "t": "box",
    "jenis": "penting",
-   "x": "UAS tahun lalu terdiri dari bagian teori terapan (empat aktivitas SCM beserta penerapannya, istilah Git, pengujian pada SPLE) dan satu studi kasus yang meminta use case, kelas, sekuens, dan test case. Karena itu bab 8, 9, dan 10 ([[bab-08]], [[bab-09]], [[bab-10]]) serta rantai use case, kelas, sekuens, dan test case ([[bab-01]], [[bab-03]], [[bab-04]], [[bab-05]]) diprioritaskan; bab 8 sampai 10 dibaca penuh pada 11 dan 12 Des karena 9 sampai 11 Des bertabrakan dengan UAS lain."
+   "x": "Menurut dosen, materi saling menyambung sehingga UAS menyentuh satu semester secara tidak langsung. Pola UAS lama: studi kasus use case, skenario, kelas, sekuens ([[bab-05]], [[bab-06]], [[bab-07]], [[bab-11]]) ada di hampir semua UAS; arsitektur ([[bab-09]], [[bab-10]]) muncul di 5 dari 11 UAS; UAS 2025/26 menambah SCM, Git, SPLE, dan test case ([[bab-21]], [[bab-17]], [[bab-22]], [[bab-18]])."
   },
   {
    "t": "list",
    "items": [
-    "Jadwal harian memperhitungkan UAS lain: AP2 9 Des pukul 09.15, OS 10 Des pukul 12.30, Agama Katolik 11 Des pukul 11.00, dan Probstat 14 Des pukul 12.30. Belajar RPL pada 9 sampai 11 Des dibatasi 2 sampai 3 jam setelah ujian hari itu.",
-    "Cakupan UAS tahun ini belum diumumkan: rencana ini mengikuti pola UAS lalu, ditambah materi minggu 9 sampai 13 yang sudah ada slidenya.",
-    "Bab 6 dan 7 ([[bab-06]], [[bab-07]]) menjadi dasar test case; bab 11 sampai 14 dibaca setelah inti selesai karena paling besar kemungkinan berubah mengikuti pengumuman dosen.",
-    "Tiap hari ditutup dengan latihan cepat bab tersebut tanpa membuka pembahasan; studi kasus dikerjakan di kertas.",
-    "Sehari sebelum ujian: simulasi lengkap, lalu perbaiki hanya yang salah."
+    "Jadwal memperhitungkan UAS Probstat 14 Des pukul 12.30: RPL pada 13 dan 14 Des dibatasi sekitar 3 jam.",
+    "Bab 1–4 dan 8 (disiplin, proses, kebutuhan, SKPL) cukup dibaca lewat ringkasan dan flashcard: jarang ditanya langsung, tetapi menjadi titik awal studi kasus.",
+    "Tiap hari ditutup dengan latihan cepat tanpa membuka pembahasan; studi kasus dikerjakan di kertas."
    ]
   }
  ],
@@ -26,15 +24,15 @@
    "jenis": "belajar",
    "durasi": "2 jam",
    "fokus": [
-    "bab-01",
-    "bab-02",
-    "bab-03"
+    "bab-05",
+    "bab-06",
+    "bab-07"
    ],
    "tugas": [
-    "Bab 1: baca semua, gambar ulang diagram use case perpustakaan tanpa melihat",
-    "Bab 2: baca sekilas skenario dan kriteria penerimaan",
-    "Bab 3: baca dan tulis tanggung jawab tiga kelas sendiri",
-    "Latihan cepat bab 1 dan 3"
+    "Bab 5: baca semua, gambar ulang diagram use case perpustakaan tanpa melihat",
+    "Bab 6: baca sekilas skenario dan kriteria penerimaan",
+    "Bab 7: baca dan tulis tanggung jawab tiga kelas sendiri",
+    "Latihan cepat bab 5 dan 7"
    ]
   },
   {
@@ -42,11 +40,11 @@
    "jenis": "belajar",
    "durasi": "2 jam",
    "fokus": [
-    "bab-04"
+    "bab-11"
    ],
    "tugas": [
-    "Setelah UAS AP2: bab 4, baca lalu gambar sekuens untuk satu use case milik kelompokmu",
-    "Latihan cepat bab 4"
+    "Setelah UAS AP2: bab 11, baca lalu gambar sekuens untuk satu use case milik kelompokmu",
+    "Latihan cepat bab 11"
    ]
   },
   {
@@ -54,11 +52,11 @@
    "jenis": "belajar",
    "durasi": "2 jam",
    "fokus": [
-    "bab-05"
+    "bab-18"
    ],
    "tugas": [
-    "Bab 5: partisi ekuivalen dan nilai batas, buat tabel test case sendiri",
-    "Latihan cepat bab 5",
+    "Bab 18: partisi ekuivalen dan nilai batas, buat tabel test case sendiri",
+    "Latihan cepat bab 18",
     "Kerjakan setelah UAS OS atau pagi sebelumnya bila sudah siap"
    ]
   },
@@ -67,14 +65,14 @@
    "jenis": "belajar",
    "durasi": "3 jam",
    "fokus": [
-    "bab-08",
-    "bab-09"
+    "bab-21",
+    "bab-17"
    ],
    "tugas": [
-    "Bab 8: hafalkan empat aktivitas SCM dan padankan dengan praktik kelompokmu",
-    "Bab 9: tulis arti clone, pull, merge, commit, push dengan kata sendiri",
-    "Latihan cepat bab 8 dan 9",
-    "Flashcard bab 8 dan 9"
+    "Bab 21: hafalkan empat aktivitas SCM dan padankan dengan praktik kelompokmu",
+    "Bab 17: tulis arti clone, pull, merge, commit, push dengan kata sendiri",
+    "Latihan cepat bab 21 dan 17",
+    "Flashcard bab 21 dan 17"
    ]
   },
   {
@@ -82,51 +80,47 @@
    "jenis": "belajar",
    "durasi": "5 jam",
    "fokus": [
-    "bab-10",
-    "bab-06",
-    "bab-07"
+    "bab-22",
+    "bab-19",
+    "bab-20"
    ],
    "tugas": [
-    "Bab 10: bedakan domain dan application engineering; jawab pertanyaan pengujian dengan tabel",
-    "Bab 6 dan 7: pengujian unit, integrasi, dan sistem",
-    "Latihan cepat bab 10, 6, dan 7"
+    "Bab 22: bedakan domain dan application engineering; jawab pertanyaan pengujian dengan tabel",
+    "Bab 19 dan 20: pengujian unit, integrasi, dan sistem",
+    "Latihan cepat bab 22, 19, dan 7"
    ]
   },
   {
    "tanggal": "2026-12-13",
    "jenis": "belajar",
-   "durasi": "5 jam",
+   "durasi": "3 jam",
    "fokus": [
-    "bab-11",
-    "bab-12",
-    "bab-13",
-    "bab-14"
+    "bab-09",
+    "bab-10",
+    "bab-12"
    ],
    "tugas": [
-    "Bab 11: gambar tabel keadaan dan kejadian sendiri",
-    "Bab 12: model data dan hubungan antartabel",
-    "Bab 13: verifikasi dan validasi, tujuh unsur temuan",
-    "Bab 14: pemetaan DPPL ke kode dan standar koding",
-    "Latihan cepat bab 11 sampai 14"
+    "Bab 9: tulis ulang satu skenario atribut mutu enam bagian untuk proyek kelompokmu",
+    "Bab 10: hafalkan tabel enam gaya (naik dan turun) dan lima bagian ADR",
+    "Bab 12: gambar kisi komponen perpustakaan dan periksa aturan lapisan",
+    "Latihan cepat bab 9, 10, dan 12"
    ]
   },
   {
    "tanggal": "2026-12-14",
-   "jenis": "simulasi",
+   "jenis": "belajar",
    "durasi": "3 jam",
    "fokus": [
     "bab-01",
+    "bab-02",
     "bab-03",
     "bab-04",
-    "bab-05",
-    "bab-08",
-    "bab-09",
-    "bab-10"
+    "bab-08"
    ],
    "tugas": [
-    "Pagi sebelum UAS Probstat pukul 12.30: kerjakan Simulasi UAS 1, bagian II di kertas",
-    "Cocokkan dengan pembahasan, catat tiap kesalahan",
-    "Malam: ulangi hanya bab untuk soal yang salah, maksimal 1 jam"
+    "Setelah UAS Probstat: ringkasan dan flashcard bab 1–4 dan 8 (EARS, F/NF, Scrum, model proses)",
+    "Kerjakan Simulasi UAS 1 (studi kasus) di kertas, lalu cek kunci",
+    "Ulangi drill yang dinilai Ragu atau Belum"
    ]
   },
   {
@@ -134,13 +128,15 @@
    "jenis": "review",
    "durasi": "1 jam",
    "fokus": [
-    "bab-08",
-    "bab-09",
-    "bab-10"
+    "bab-10",
+    "bab-12",
+    "bab-17",
+    "bab-21",
+    "bab-22"
    ],
    "tugas": [
-    "Pagi sebelum UAS pukul 09.15: flashcard bab 8, 9, dan 10",
-    "Baca ulang ringkasan bab 1, 4, dan 5"
+    "Pagi sebelum ujian: flashcard gaya arsitektur, komponen, Git, SCM, dan SPLE",
+    "Tidak ada materi baru"
    ]
   }
  ]

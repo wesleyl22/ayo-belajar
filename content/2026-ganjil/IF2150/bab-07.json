@@ -1,706 +1,767 @@
 {
  "id": "bab-07",
  "nomor": 7,
- "judul": "Pengujian integrasi dan sistem",
+ "judul": "Objek, tanggung jawab, dan diagram kelas",
  "ujian": [
   "uas"
  ],
  "prasyarat": [
-  "bab-04",
+  "bab-05",
   "bab-06"
  ],
- "sumber": "Slide 13x01 Pengujian Integrasi dan Sistem, hlm. 1–43; tambahan dari deck 2025 12b (top-down, bottom-up, sandwich, jenis pengujian sistem, mesin tiket)",
- "satuKalimat": "Pengujian integrasi menangkap cacat di antarmuka dengan menjalankan komponen asli bersama, diturunkan dari diagram sekuens dan kontrak, sedangkan pengujian sistem menurunkan test dari skenario, kriteria penerimaan, dan KNF.",
- "jembatan": "[[bab-06]] berakhir dengan stub yang menutupi parameter tertukar. Bab ini mengisi celahnya: test yang menjalankan dua komponen asli, diturunkan dari panah pada diagram sekuens di [[bab-04]], diurutkan dengan strategi integrasi, lalu dilengkapi test sistem dari skenario di [[bab-02]]. Berikutnya, [[bab-08]] menjalankan semua test itu otomatis pada tiap merge.",
+ "sumber": "Slide 04x01 Objek, Tanggung Jawab, dan Kolaborasi (hlm. 1–44) dan 04x02 Stereotipe, Gaya Kendali, dan Lapisan (hlm. 1–41); pelengkap slide 2025 Class-oriented Modeling",
+ "satuKalimat": "Diagram kelas diturunkan dari skenario lewat kartu CRC: tiap kelas punya tanggung jawab, peran, dan relasi yang tepat, dengan keputusan didelegasikan ke pemilik informasinya.",
+ "jembatan": "Di [[bab-06]] sistem masih kotak hitam: skenario berkata sistem memeriksa dan mencatat. Bab ini membuka kotak itu dengan pertanyaan siapa di dalam sistem yang mengerjakan tiap langkah, lalu menggambar jawabannya sebagai diagram kelas. Hasilnya dipakai lagi di [[bab-11]] untuk menggambar urutan pesan antar objek.",
  "bagian": [
   {
-   "judul": "Stub yang lulus padahal denda selalu nol",
+   "judul": "Dari skenario ke objek: siapa mengerjakan tiap langkah di dalam sistem",
    "blok": [
     {
      "t": "p",
-     "x": "Di [[bab-06]], setelah dua perubahan bergabung, test_kembalikan_dengan_stub_denda tetap lulus padahal denda selalu nol. Pertanyaannya: di mana letak cacatnya, test seperti apa yang dapat melihatnya, dan mengapa test dengan stub tetap lulus? Jawabannya adalah isi bab ini. Hanya test yang menjalankan dua komponen asli menangkap parameter yang tertukar, karena test itu memeriksa antarmuka antara kembalikan dan hitung_denda."
+     "x": "Di bab sebelumnya sistem masih kotak hitam: skenario hanya berkata \"sistem menampilkan\", \"sistem memeriksa\", \"sistem mencatat\". Perancangan membuka kotak itu dengan satu pertanyaan: siapa di dalam sistem yang mengerjakan tiap langkah? Jawabannya adalah sekumpulan objek yang berkolaborasi. Pendekatan ini disebut perancangan berbasis tanggung jawab (responsibility-driven design), dan objeknya ditemukan dengan menelusuri cerita skenario."
     },
     {
-     "t": "tabel",
-     "kepala": [
-      "Tingkat",
-      "Yang diuji",
-      "Acuan"
-     ],
-     "baris": [
-      [
-       "Unit",
-       "Satu fungsi atau modul",
-       "Spesifikasi fungsi di DPPL"
-      ],
-      [
-       "Integrasi",
-       "Kerja sama komponen lewat antarmuka",
-       "Diagram sekuens, kontrak, diagram komponen"
-      ],
-      [
-       "Sistem",
-       "Sistem utuh, dijalankan dari luar",
-       "Skenario use case, KF, KNF"
+     "t": "banding",
+     "kiri": {
+      "judul": "Model berbasis skenario",
+      "poin": [
+       "Menjawab: bagaimana sistem dipakai?",
+       "Dibahas di [[bab-05]] dan [[bab-06]]"
       ]
-     ],
-     "caption": "Tiga tingkat yang dibahas di bab ini (ringkasan dari [[bab-05]])"
-    }
-   ]
-  },
-  {
-   "judul": "Cacat di antarmuka",
-   "blok": [
-    {
-     "t": "istilah",
-     "judul": "Istilah antarmuka dan integrasi",
-     "items": [
-      {
-       "term": "Cacat antarmuka",
-       "en": "interface defect",
-       "arti": "Cacat pada anggapan satu komponen tentang komponen lain yang dipanggil."
-      },
-      {
-       "term": "Integrasi inkremental",
-       "en": "incremental integration",
-       "arti": "Menggabungkan komponen satu per satu atau sedikit demi sedikit, dengan test pada tiap langkah."
-      },
-      {
-       "term": "Irisan",
-       "en": "vertical slice",
-       "arti": "Satu atau beberapa skenario yang diimplementasikan utuh dari layar sampai penyimpanan."
-      },
-      {
-       "term": "Cakupan antarmuka",
-       "en": "interface coverage",
-       "arti": "Ukuran bahwa tiap panah lintas komponen dijalankan oleh sedikitnya satu test dengan penerima asli."
-      }
-     ]
+     },
+     "kanan": {
+      "judul": "Model berbasis objek",
+      "poin": [
+       "Menjawab: entitas dan objek apa yang ada di domain, dan bagaimana mereka bekerja sama?"
+      ]
+     }
     },
     {
      "t": "h",
-     "x": "Yang tidak terlihat oleh unit test"
+     "x": "Menemukan kandidat objek dari satu skenario"
     },
     {
-     "t": "list",
-     "items": [
-      "Test double ditulis dari pemahaman penulis test. Bila pemahamannya keliru, test double keliru dengan cara yang sama, dan test lulus.",
-      "kembalikan benar dan hitung_denda benar; cacatnya adalah anggapan pemanggil tentang komponen yang dipanggil.",
-      "Cacat itu hanya terlihat bila kedua komponen asli dijalankan bersama.",
-      "Cacat antarmuka termasuk bentuk cacat yang paling umum pada sistem kompleks (Sommerville, mengutip Lutz)."
-     ]
+     "t": "p",
+     "x": "Ambil skenario UC-02 Meminjam buku: petugas memindai kartu anggota, sistem menampilkan nama dan jumlah pinjaman aktif, petugas memindai satu eksemplar, sistem memeriksa eksemplar tersedia dan anggota belum mencapai batas, sistem mencatat peminjaman dengan tanggal jatuh tempo, lalu menampilkan bukti pinjam. Tiap langkah \"sistem melakukan X\" berarti perlu sesuatu yang mampu Y:"
     },
     {
      "t": "tabel",
      "kepala": [
-      "Golongan",
-      "Artinya",
-      "Contoh di perpustakaan"
+      "Langkah sistem (X)",
+      "Perlu sesuatu yang (Y)",
+      "Kandidat objek"
      ],
      "baris": [
       [
-       "Salah pakai (misuse)",
-       "Urutan, jenis, atau jumlah argumen salah",
-       "Kedua tanggal untuk hitung_denda tertukar"
+       "Cek anggota",
+       "tahu identitas anggota",
+       "Anggota"
       ],
       [
-       "Salah paham (misunderstanding)",
-       "Anggapan keliru tentang perilaku yang dipanggil",
-       "cari mengembalikan tanggal sebagai teks"
+       "Cek jumlah pinjaman aktif",
+       "tahu pinjaman aktif anggota",
+       "Anggota"
       ],
       [
-       "Cacat waktu (timing)",
-       "Data dibaca sebelum diperbarui",
-       "Dua meja memindai eksemplar terakhir bersamaan"
+       "Cek eksemplar",
+       "tahu status sebuah eksemplar",
+       "Eksemplar"
+      ],
+      [
+       "Cek judul, pengarang, ISBN",
+       "tahu data bibliografis",
+       "Buku"
+      ],
+      [
+       "Catat peminjaman",
+       "merepresentasikan satu peristiwa peminjaman",
+       "Peminjaman"
       ]
      ],
-     "caption": "Tiga golongan cacat antarmuka"
-    },
-    {
-     "t": "box",
-     "jenis": "penting",
-     "judul": "Kegagalan yang disengaja",
-     "x": "Rancang test yang sengaja membuat komponen yang dipanggil gagal: eksepsi, nilai kosong, penolakan. Pemanggil sering hanya ditulis untuk jalur normal. Contoh: periksa_kuota melempar KuotaTerlampaui. Apa yang dilakukan pinjamkan, dan apa yang dilihat petugas? Kontrak Anggota.pinjam menyatakan bila ditolak tidak ada perubahan sama sekali. Ini diuji di tingkat integrasi, karena pemanggil mungkin sudah menyimpan sesuatu sebelum ditolak."
-    }
-   ]
-  },
-  {
-   "judul": "Test case integrasi dari DPPL",
-   "blok": [
-    {
-     "t": "langkah",
-     "judul": "Prosedur menurunkan test case integrasi",
-     "items": [
-      {
-       "judul": "Ambil diagram sekuens",
-       "x": "Satu skenario yang sudah diimplementasikan."
-      },
-      {
-       "judul": "Tandai panah lintas komponen",
-       "x": "Panah penuh yang menyeberang batas komponen."
-      },
-      {
-       "judul": "Catat tiga hal per panah",
-       "x": "Yang dikirim, yang dianggap pemanggil, yang dijanjikan kontrak."
-      },
-      {
-       "judul": "Tulis test case",
-       "x": "Gagal bila anggapan dan janji tidak cocok."
-      },
-      {
-       "judul": "Satu test per cabang",
-       "x": "Untuk tiap cabang alt atau opt dan tiap eksepsi bernama."
-      }
-     ]
+     "caption": "Kandidat objek lahir dari langkah pekerjaan nyata, bukan dari kata benda semata"
     },
     {
      "t": "box",
      "jenis": "jebakan",
-     "judul": "Kontrak belum ada",
-     "x": "Bila kontrak belum ada, expected result tidak dapat ditulis. Perbaiki DPPL-nya lebih dulu."
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Panah",
-      "Janji penerima",
-      "Test case"
-     ],
-     "baris": [
-      [
-       "pinjamkan(kode)",
-       "Peminjaman, atau eksepsi bernama",
-       "I-1 bukti tampil; I-2 alasan tampil"
-      ],
-      [
-       "cariEksemplar(kode)",
-       "Eksepsi untuk kode tak dikenal",
-       "I-3 tidak ada peminjaman"
-      ],
-      [
-       "pinjam [terpenuhi]",
-       "Aktif bertambah satu; eksemplar dipinjam",
-       "I-4 anggota di batas dikurangi satu"
-      ],
-      [
-       "pinjam [selain itu]",
-       "Ditolak; tidak ada perubahan",
-       "I-5 anggota tepat di batas"
-      ],
-      [
-       "simpan(peminjaman)",
-       "Dapat dibaca kembali utuh",
-       "I-6 simpan, lalu cari"
-      ]
-     ],
-     "caption": "Test case integrasi UC-02 dari diagram SK-02-01 pada [[bab-04]]"
-    },
-    {
-     "t": "box",
-     "jenis": "definisi",
-     "judul": "Kecukupan pada tingkat integrasi",
-     "x": "Cakupan antarmuka: tiap panah lintas komponen dijalankan oleh sedikitnya satu test dengan penerima asli, termasuk tiap cabang fragmen dan tiap eksepsi bernama. Tabel test case menjadi argumen kecukupan yang dapat diperiksa, misalnya tiap panah lintas komponen pada SK-02-01 dan fragmen alt-nya, yaitu I-1 sampai I-6. Isinya menyatakan apa yang sudah diperiksa, sehingga yang belum dapat ditunjuk."
-    }
-   ]
-  },
-  {
-   "judul": "Urutan integrasi",
-   "blok": [
-    {
-     "t": "banding",
-     "kiri": {
-      "judul": "Big bang",
-      "poin": [
-       "Semua komponen digabung sekaligus",
-       "Test gagal: cacat di antarmuka mana pun",
-       "Mencari penyebab dapat lebih lama daripada menulis test",
-       "Tidak perlu stub atau driver, tetapi tidak disarankan untuk sistem menengah sampai besar"
-      ]
-     },
-     "kanan": {
-      "judul": "Inkremental",
-      "poin": [
-       "Satu atau sedikit komponen per langkah",
-       "Test gagal: tersangka pertama adalah antarmuka yang baru diuji",
-       "Belum digabung: stub; pemanggil belum ada: driver",
-       "Fungsi uji sudah menjadi driver"
-      ]
-     }
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Urutan",
-      "Pengganti",
-      "Terlihat lebih dulu",
-      "Terlambat diuji"
-     ],
-     "baris": [
-      [
-       "Top-down",
-       "Stub lapisan bawah",
-       "Alur layar dan penolakan",
-       "Penyimpanan dan domain"
-      ],
-      [
-       "Bottom-up",
-       "Driver lapisan atas",
-       "Penyimpanan dan domain",
-       "Layar"
-      ],
-      [
-       "Sandwich",
-       "Keduanya",
-       "Kedua ujung",
-       "Lapisan sasaran"
-      ]
-     ],
-     "caption": "Tiga urutan inkremental pada lapisan perpustakaan"
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 280\"><title>Urutan integrasi bottom-up dan top-down pada kolom Sirkulasi; angka menunjukkan langkah</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"170\" y=\"22\" text-anchor=\"middle\">Bottom-up: driver saja</text><rect class=\"isi-ungu\" x=\"30\" y=\"44\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"44\" y=\"68\" text-anchor=\"start\">penyajian</text><circle cx=\"266\" cy=\"63\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"266\" y=\"68\" text-anchor=\"middle\">3</text><rect class=\"isi-biru\" x=\"30\" y=\"96\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"44\" y=\"120\" text-anchor=\"start\">aplikasi</text><circle cx=\"266\" cy=\"115\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"266\" y=\"120\" text-anchor=\"middle\">2</text><rect class=\"isi-hijau\" x=\"30\" y=\"148\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"44\" y=\"172\" text-anchor=\"start\">domain</text><circle cx=\"266\" cy=\"167\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"266\" y=\"172\" text-anchor=\"middle\">2</text><rect class=\"isi-kuning\" x=\"30\" y=\"200\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"44\" y=\"224\" text-anchor=\"start\">data</text><circle cx=\"266\" cy=\"219\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"266\" y=\"224\" text-anchor=\"middle\">1</text><text class=\"teks-redup teks-kecil\" x=\"170\" y=\"262\" text-anchor=\"middle\">mulai dari penyimpanan</text><text class=\"teks tebal\" x=\"530\" y=\"22\" text-anchor=\"middle\">Top-down: stub saja</text><rect class=\"isi-ungu\" x=\"390\" y=\"44\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"404\" y=\"68\" text-anchor=\"start\">penyajian</text><circle cx=\"626\" cy=\"63\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"626\" y=\"68\" text-anchor=\"middle\">1</text><rect class=\"isi-biru\" x=\"390\" y=\"96\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"404\" y=\"120\" text-anchor=\"start\">aplikasi</text><circle cx=\"626\" cy=\"115\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"626\" y=\"120\" text-anchor=\"middle\">2</text><rect class=\"isi-hijau\" x=\"390\" y=\"148\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"404\" y=\"172\" text-anchor=\"start\">domain</text><circle cx=\"626\" cy=\"167\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"626\" y=\"172\" text-anchor=\"middle\">3</text><rect class=\"isi-kuning\" x=\"390\" y=\"200\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"404\" y=\"224\" text-anchor=\"start\">data</text><circle cx=\"626\" cy=\"219\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"626\" y=\"224\" text-anchor=\"middle\">4</text><text class=\"teks-redup teks-kecil\" x=\"530\" y=\"262\" text-anchor=\"middle\">mulai dari layar</text></svg>",
-     "caption": "Angka menunjukkan langkah penggabungan pada kolom Sirkulasi"
+     "judul": "Resep lama: kata benda jadi kelas",
+     "x": "Memungut semua kata benda sebagai kelas menghasilkan banyak kelas yang hanya menyimpan data dan tidak punya alasan ada selain muncul di kalimat. Hasilnya model domain anemik. Menelusuri skenario membuat tiap objek punya pekerjaan."
     },
     {
      "t": "box",
      "jenis": "catatan",
-     "judul": "Kelebihan dan kekurangan pada kuliah sebelumnya",
-     "x": "Top-down dimulai dari komponen level atas, biasanya antarmuka, lalu komponen di bawahnya; hanya butuh stub dan tidak butuh driver. Kelebihannya mudah dimulai karena memakai UI atau program utama; kekurangannya kadang banyak stub dibutuhkan, memakan waktu, dan stub sendiri sering salah. Bottom-up mengintegrasikan komponen lapisan bawah yang sudah lulus unit test dengan lapisan di atasnya; hanya butuh driver. Sandwich menggabungkan keduanya."
+     "x": "Slide versi sebelumnya memang memakai kata benda untuk menemukan kelas (daftar kategori ada di bagian terakhir bab ini). Pakai itu sebagai penyaring awal, lalu uji tiap kandidat dengan pertanyaan: pekerjaan apa yang ia lakukan di skenario?"
+    }
+   ]
+  },
+  {
+   "judul": "Kelas, objek, atribut, dan operasi sebagai notasi diagram kelas",
+   "blok": [
+    {
+     "t": "istilah",
+     "judul": "Istilah dasar",
+     "items": [
+      {
+       "term": "Kelas",
+       "en": "class",
+       "arti": "Jenis objek. Anggota adalah kelas; Budi dan Jeki adalah objek berjenis Anggota. Sebuah kelas punya nama, atribut, dan operasi."
+      },
+      {
+       "term": "Objek",
+       "en": "object",
+       "arti": "Instansiasi sebuah kelas. Punya state (nilai karakteristiknya), perilaku (cara bereaksi dan bertindak), dan identitas (pembeda dari objek lain)."
+      },
+      {
+       "term": "Asosiasi",
+       "en": "association",
+       "arti": "Hubungan antar kelas; objek dua kelas itu saling bertukar pesan."
+      }
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Aspek",
+      "Kelas",
+      "Objek"
+     ],
+     "baris": [
+      [
+       "Definisi",
+       "Mekanisme menggabungkan atribut dan operasi dalam satu unit",
+       "Instansiasi atau variabel dari sebuah kelas"
+      ],
+      [
+       "Keberadaan",
+       "Ada secara logis",
+       "Ada secara fisik di memori"
+      ],
+      [
+       "Alokasi memori",
+       "Tidak ada",
+       "Dialokasikan saat dibuat"
+      ],
+      [
+       "Pendefinisian",
+       "Cukup sekali",
+       "Dibuat sebanyak kebutuhan"
+      ]
+     ],
+     "caption": "Kelas dibandingkan dengan objek. Contoh dalam bahasa C: tipe Integer adalah kelas, variabel X bertipe Integer adalah objek"
     },
     {
      "t": "box",
      "jenis": "intuisi",
-     "judul": "Integrasi per irisan",
-     "x": "Irisan adalah satu atau beberapa skenario, utuh dari layar sampai penyimpanan. Saran kuliah: integrasi per irisan, bottom-up di dalam irisan. Driver hampir tanpa kerja tambahan karena fungsi uji sudah menjadi driver. Stub menyembunyikan cacat pada antarmuka yang digantikannya. Irisan kecil sampai ke layar dalam beberapa hari. Dengan branch pendek, integrasi terjadi pada tiap merge ke main."
+     "x": "Dua pegangan memutuskan kelas atau instans: sesuatu sebaiknya kelas bila ia dapat memiliki instans, dan instans bila jelas satu-satunya anggota himpunan. Rumah sakit tetap kelas walau sistem hanya mengelola satu, karena secara teori bisa ada banyak."
     },
     {
-     "t": "contoh",
-     "judul": "Test case integrasi untuk perpanjang (UC-04)",
-     "soal": "Layar Sirkulasi memanggil perpanjang(id) pada Layanan Sirkulasi. Layanan memanggil cari(id) pada Repositori Peminjaman, ada_pemesanan(buku) pada Gerbang Reservasi, lalu pada fragmen alt [boleh] memanggil perpanjang(dipesan) dan simpan(peminjaman); selain itu ditolak(alasan). Kontrak ada_pemesanan mengembalikan True atau False, atau eksepsi bila layanan kampus tidak menjawab. Panah mana yang menjadi sasaran, tulis empat test case integrasi termasuk satu kegagalan yang disengaja, dan susun urutan bottom-up.",
-     "langkah": [
-      {
-       "judul": "Sasaran",
-       "x": "Panah lintas komponen: perpanjang(id) dari Layar ke Layanan, cari, ada_pemesanan, perpanjang(dipesan), simpan, dan penolakan."
-      },
-      {
-       "judul": "Empat test case",
-       "x": "(1) Layar memanggil perpanjang(id) pada buku yang tidak dipesan, perpanjang berhasil dan simpan dapat dibaca kembali; (2) buku dipesan, ditolak tanpa perubahan; (3) perpanjangan yang sudah dua kali ditolak; (4) kegagalan disengaja: Gerbang Reservasi tidak menjawab, pemanggil tidak boleh menyimpan perpanjangan dan petugas melihat alasan."
-      },
-      {
-       "judul": "Urutan bottom-up",
-       "x": "Langkah 1: Repositori Peminjaman dengan basis data uji. Langkah 2: Layanan, domain, dan repositori. Langkah 3: Layar. Gerbang Reservasi tetap diganti karena milik unit lain dan di luar kendali tim; bungkus dengan modul tim lalu ganti modul itu."
-      }
-     ],
-     "jawaban": "Empat test case di atas; urutan data, aplikasi dan domain, lalu layar; Gerbang Reservasi tetap diganti."
-    }
-   ]
-  },
-  {
-   "judul": "Yang asli dan yang diganti: integrasi sempit dan lebar",
-   "blok": [
-    {
-     "t": "tabel",
-     "kepala": [
-      "Jenis",
-      "Yang asli",
-      "Sifat"
-     ],
-     "baris": [
-      [
-       "Sempit (narrow)",
-       "Unit dan satu tetangga yang antarmukanya diuji",
-       "Kecil dan cepat; memakai kerangka unit test"
-      ],
-      [
-       "Lebar (broad)",
-       "Semua komponen, termasuk basis data",
-       "Seluruh jalur skenario; lambat, perlu lingkungan uji"
-      ]
-     ],
-     "caption": "Dua jenis test integrasi (Fowler)"
-    },
-    {
-     "t": "kode",
-     "bahasa": "python",
-     "x": "@pytest.fixture\ndef repositori(tmp_path):\n    repositori_peminjaman.hubungkan(tmp_path / \"uji.db\")\n    return repositori_peminjaman\n\ndef test_peminjaman_yang_disimpan_dapat_dibaca_utuh(repositori):\n    asli = Peminjaman(\"P-1\", \"A-017\", jatuh_tempo=date(2026, 11, 2), harga_buku=80000)\n    repositori.simpan(asli)\n    assert repositori.cari(\"P-1\") == asli",
-     "caption": "Integrasi sempit: repositori terhadap basis data uji SQLite; tmp_path adalah direktori sementara baru tiap test"
-    },
-    {
-     "t": "box",
-     "jenis": "sering-keluar",
-     "judul": "Tanggal yang kembali sebagai teks",
-     "x": "Test gagal: jatuh_tempo disimpan sebagai tanggal tetapi dibaca sebagai teks '2026-11-02'. Ini salah paham antarmuka; perbaikannya di cari, yang mengubah teks menjadi tanggal. Tanpa test sempit, kegagalan yang sama muncul sebagai TypeError di hitung_denda, padahal fungsi itu benar. Karena itu bottom-up dimulai dari repositori: test sempit menunjuk repositori."
-    },
-    {
-     "t": "h",
-     "x": "Basis data uji"
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 270\"><title>Diagram kelas perpustakaan dengan multiplicity, komposisi, dan generalisasi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"20\" width=\"180\" height=\"114\" rx=\"6\"/><text class=\"teks tebal\" x=\"110.0\" y=\"40\" text-anchor=\"middle\">Anggota</text><line class=\"garis\" x1=\"20\" y1=\"50\" x2=\"200\" y2=\"50\"/><text class=\"teks teks-kecil\" x=\"28\" y=\"66\" text-anchor=\"start\">- nama</text><text class=\"teks teks-kecil\" x=\"28\" y=\"84\" text-anchor=\"start\">- jumlahPinjamanAktif</text><line class=\"garis\" x1=\"20\" y1=\"92\" x2=\"200\" y2=\"92\"/><text class=\"teks teks-kecil\" x=\"28\" y=\"108\" text-anchor=\"start\">+ batasPinjam()</text><text class=\"teks teks-kecil\" x=\"28\" y=\"126\" text-anchor=\"start\">+ pinjam(eksemplar)</text><rect class=\"kotak\" x=\"290\" y=\"20\" width=\"190\" height=\"96\" rx=\"6\"/><text class=\"teks tebal\" x=\"385.0\" y=\"40\" text-anchor=\"middle\">Peminjaman</text><line class=\"garis\" x1=\"290\" y1=\"50\" x2=\"480\" y2=\"50\"/><text class=\"teks teks-kecil\" x=\"298\" y=\"66\" text-anchor=\"start\">- tanggalPinjam</text><text class=\"teks teks-kecil\" x=\"298\" y=\"84\" text-anchor=\"start\">- jatuhTempo</text><line class=\"garis\" x1=\"290\" y1=\"92\" x2=\"480\" y2=\"92\"/><text class=\"teks teks-kecil\" x=\"298\" y=\"108\" text-anchor=\"start\">+ tutup(tglKembali)</text><rect class=\"kotak\" x=\"560\" y=\"20\" width=\"140\" height=\"78\" rx=\"6\"/><text class=\"teks tebal\" x=\"630.0\" y=\"40\" text-anchor=\"middle\">Denda</text><line class=\"garis\" x1=\"560\" y1=\"50\" x2=\"700\" y2=\"50\"/><text class=\"teks teks-kecil\" x=\"568\" y=\"66\" text-anchor=\"start\">- nilai</text><line class=\"garis\" x1=\"560\" y1=\"74\" x2=\"700\" y2=\"74\"/><text class=\"teks teks-kecil\" x=\"568\" y=\"90\" text-anchor=\"start\">+ hitung()</text><line class=\"garis\" x1=\"200\" y1=\"70\" x2=\"290\" y2=\"70\"/><text class=\"teks-redup teks-kecil\" x=\"245\" y=\"62\" text-anchor=\"middle\">mencatat</text><text class=\"teks teks-kecil\" x=\"210\" y=\"88\" text-anchor=\"start\">1</text><text class=\"teks teks-kecil\" x=\"262\" y=\"88\" text-anchor=\"start\">0..10</text><path class=\"panah\" d=\"M480,70 l10,-6 l10,6 l-10,6 z\"/><line class=\"garis\" x1=\"500\" y1=\"70\" x2=\"560\" y2=\"70\"/><text class=\"teks teks-kecil\" x=\"490\" y=\"62\" text-anchor=\"start\">1</text><text class=\"teks teks-kecil\" x=\"526\" y=\"86\" text-anchor=\"start\">0..1</text><rect class=\"kotak\" x=\"20\" y=\"190\" width=\"180\" height=\"60\" rx=\"6\"/><text class=\"teks tebal\" x=\"110.0\" y=\"210\" text-anchor=\"middle\">AnggotaMahasiswa</text><line class=\"garis\" x1=\"20\" y1=\"220\" x2=\"200\" y2=\"220\"/><line class=\"garis\" x1=\"20\" y1=\"226\" x2=\"200\" y2=\"226\"/><text class=\"teks teks-kecil\" x=\"28\" y=\"242\" text-anchor=\"start\">+ batasPinjam()</text><rect class=\"kotak\" x=\"230\" y=\"190\" width=\"170\" height=\"60\" rx=\"6\"/><text class=\"teks tebal\" x=\"315.0\" y=\"210\" text-anchor=\"middle\">AnggotaDosen</text><line class=\"garis\" x1=\"230\" y1=\"220\" x2=\"400\" y2=\"220\"/><line class=\"garis\" x1=\"230\" y1=\"226\" x2=\"400\" y2=\"226\"/><text class=\"teks teks-kecil\" x=\"238\" y=\"242\" text-anchor=\"start\">+ batasPinjam()</text><line class=\"garis\" x1=\"110\" y1=\"190\" x2=\"110\" y2=\"170\"/><line class=\"garis\" x1=\"315\" y1=\"190\" x2=\"315\" y2=\"170\"/><line class=\"garis\" x1=\"110\" y1=\"170\" x2=\"315\" y2=\"170\"/><line class=\"garis\" x1=\"110\" y1=\"170\" x2=\"110\" y2=\"152\"/><path class=\"garis\" d=\"M110,140 l-8,12 l16,0 z\" fill=\"none\"/><text class=\"teks-redup teks-kecil\" x=\"440\" y=\"210\" text-anchor=\"start\">segitiga: generalisasi</text><text class=\"teks-redup teks-kecil\" x=\"440\" y=\"230\" text-anchor=\"start\">belah ketupat penuh: komposisi</text></svg>",
+     "caption": "Kotak kelas berisi nama, atribut, dan operasi. Tanda minus berarti tersembunyi (private), plus berarti terbuka (public), dan pagar (#) berarti protected"
     },
     {
      "t": "list",
      "items": [
-      "Pakai mesin basis data yang sama dengan lingkungan pakai: tipe data, urutan hasil, dan huruf besar-kecil dapat berbeda antarmesin.",
-      "Mesin berbasis server dijalankan di container khusus pengujian; Testcontainers tersedia untuk Java, Python, dan JavaScript.",
-      "Tiap test memakai basis data atau transaksi sendiri."
+      "Kotak teratas: nama kelas. Kotak tengah: atribut. Kotak bawah: operasi.",
+      "Atribut dan operasi bertanda **-** tersembunyi; bertanda **+** terbuka.",
+      "Garis antar kotak adalah asosiasi dan dibaca dari kiri ke kanan atau atas ke bawah, kecuali ada panah arah."
      ]
-    }
-   ]
-  },
-  {
-   "judul": "Pengujian sistem dari skenario",
-   "blok": [
-    {
-     "t": "tabel",
-     "kepala": [
-      "Unsur skenario",
-      "Menjadi unsur test case"
-     ],
-     "baris": [
-      [
-       "Prakondisi",
-       "Data uji yang disiapkan"
-      ],
-      [
-       "Aksi aktor",
-       "Langkah penguji atau skrip uji"
-      ],
-      [
-       "Reaksi sistem",
-       "Expected result di layar"
-      ],
-      [
-       "Kriteria penerimaan",
-       "Expected result yang pasti dan terukur"
-      ],
-      [
-       "Pasca-akibat kontrak",
-       "Expected result pada data tersimpan"
-      ]
-     ],
-     "caption": "Dari skenario ke test case sistem. Pola ID: KP-⟨uc⟩-nn untuk kriteria dan UJI-⟨uc⟩-nn untuk test ([[bab-02]])"
     },
     {
-     "t": "tabel",
-     "kepala": [
-      "ID",
-      "Prakondisi",
-      "Expected result"
-     ],
-     "baris": [
-      [
-       "UJI-02-01",
-       "A-017: 9 aktif; E-0451 tersedia",
-       "Bukti tampil; 10 aktif; E-0451 dipinjam"
-      ],
-      [
-       "UJI-02-02",
-       "A-018: 10 aktif; E-0452 tersedia",
-       "Alasan tampil; tetap 10; E-0452 tersedia"
-      ],
-      [
-       "UJI-02-03",
-       "A-017: 0 aktif; E-0453 sedang dipinjam",
-       "Alasan tampil; tidak ada peminjaman baru"
-      ]
-     ],
-     "caption": "Test case sistem UC-02. Langkah tiap baris: pindai kartu, lalu pindai eksemplar. KP: ditolak saat memindai buku ke-11"
+     "t": "h",
+     "x": "Tiga pilar rancangan berbasis objek"
     },
     {
-     "t": "banding",
-     "kiri": {
-      "judul": "I-5 (integrasi)",
-      "poin": [
-       "Memanggil pinjamkan langsung",
-       "Gagal: cacat di antarmuka layanan dan domain"
-      ]
-     },
-     "kanan": {
-      "judul": "UJI-02-02 (sistem)",
-      "poin": [
-       "Berjalan dari layar",
-       "Juga memeriksa alasan yang dilihat petugas",
-       "Gagal sedangkan I-5 lulus: cacat di antara layar dan layanan"
-      ]
-     }
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 160\"><title>Tiga pilar rancangan berbasis objek dan sifat yang dihasilkannya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"20\" width=\"216\" height=\"120\" rx=\"12\"/><text class=\"teks tebal\" x=\"128\" y=\"52\" text-anchor=\"middle\">Pengiriman pesan</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"128\" y=\"78\" text-anchor=\"middle\">menghasilkan kolaborasi</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"128\" y=\"108\" text-anchor=\"middle\">objek saling meminta</text><rect class=\"isi-hijau\" x=\"252\" y=\"20\" width=\"216\" height=\"120\" rx=\"12\"/><text class=\"teks tebal\" x=\"360\" y=\"52\" text-anchor=\"middle\">Enkapsulasi</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"360\" y=\"78\" text-anchor=\"middle\">menghasilkan abstraksi</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360\" y=\"108\" text-anchor=\"middle\">yang tampak hanya apa</text><rect class=\"isi-kuning\" x=\"484\" y=\"20\" width=\"216\" height=\"120\" rx=\"12\"/><text class=\"teks tebal\" x=\"592\" y=\"52\" text-anchor=\"middle\">Late binding</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"592\" y=\"78\" text-anchor=\"middle\">menghasilkan kendali sederhana</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"592\" y=\"108\" text-anchor=\"middle\">perilaku dipilih saat jalan</text></svg>",
+     "caption": "Tiap pilar menghasilkan satu sifat yang dicari"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Pengiriman pesan** (message passing): objek meminta objek lain memenuhi suatu tanggung jawab dengan menjalankan operasi, lalu menerima hasilnya. Sifat yang muncul adalah kolaborasi; perangkat lunak OO adalah komunitas objek yang saling melayani.",
+      "**Enkapsulasi dan information hiding**: data pribadi dilindungi objek itu sendiri, dan cara sebuah objek memenuhi tanggung jawabnya tidak perlu diketahui objek lain. Pemanggil hanya tahu apa, bukan bagaimana.",
+      "**Late binding**: saat pesan dikirim, objek penerima yang menentukan perilaku yang dijalankan. Karena itu logika pengirim tidak perlu bercabang menurut jenis penerima."
+     ]
+    },
+    {
+     "t": "kode",
+     "bahasa": "c",
+     "x": "/* tanpa OO: percabangan di satu tempat */\nif (jenis == MAHASISWA) batas = 10;\nelse if (jenis == DOSEN) batas = 5;\nreturn jumlahPinjamanAktif < batas;\n\n/* dengan OO: tiap kelas menjawab sendiri */\n/* di AnggotaMahasiswa */ return jumlahPinjamanAktif < 10;\n/* di AnggotaDosen     */ return jumlahPinjamanAktif < 5;",
+     "caption": "Contoh late binding pada operasi bolehPinjam"
     },
     {
      "t": "box",
      "jenis": "penting",
-     "judul": "Kebutuhan non-fungsional di tingkat sistem",
-     "x": "KNF-04 (tarif dapat diubah tanpa mengubah kode) diperiksa, tidak dijalankan. KNF yang terukur saat berjalan diuji di tingkat sistem, misalnya ketika petugas memindai eksemplar dengan 20.000 peminjaman tersimpan dan 10 petugas serentak, bukti pinjam tampil dalam 2 detik pada persentil ke-95. Pemicu menjadi langkah, kondisi menjadi prakondisi, ukuran dan ambang menjadi expected result. Alat uji beban: k6, JMeter, Locust. Lingkungan harus menyerupai lingkungan pakai."
-    },
-    {
-     "t": "banding",
-     "kiri": {
-      "judul": "Manual",
-      "poin": [
-       "Penguji mengikuti langkah dan mencatat hasil",
-       "Murah untuk mulai; lambat bila diulang"
-      ]
-     },
-     "kanan": {
-      "judul": "End-to-end",
-      "poin": [
-       "Skrip menjalankan sistem dari luar: Playwright, Selenium",
-       "Paling dekat dengan cara pengguna; paling mahal, lambat, dan mudah gagal tanpa cacat"
-      ]
-     }
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Jenis pengujian sistem pada kuliah sebelumnya",
-     "x": "Validation testing berfokus pada kebutuhan perangkat lunak. System testing berfokus pada integrasi sistem. Alpha dan beta testing berfokus pada pengguna. Recovery testing membuat sistem gagal untuk melihat pemulihannya, misalnya internet tiba-tiba putus. Security testing memeriksa apakah mekanisme proteksi menahan penetrasi. Stress testing memberi permintaan melebihi jumlah, frekuensi, atau volume normal. Performance testing menguji kinerja pada konteks tertentu. Pengujian fungsional adalah bagian dari pengujian sistem dan bersifat black box, memakai model use case, skenario normal dan alternatif, serta partisi dan nilai batas."
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Pengujian regresi",
-     "x": "Pengujian regresi mengeksekusi ulang sebagian test yang sudah dijalankan untuk meyakinkan bahwa perubahan baru tidak mengubah hasil sebelumnya dan tidak menimbulkan perilaku tak diinginkan di modul lain. Dapat dilakukan manual atau memakai alat otomatis seperti JUnit, NUnit, atau PHPUnit."
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Test case",
-      "Kondisi awal",
-      "Skenario",
-      "Kondisi akhir"
-     ],
-     "baris": [
-      [
-       "TC1 uang pas",
-       "5 koin 1000, 2 koin 500",
-       "Tekan stasiun 3 (2500); masukkan dua koin 1000 dan satu koin 500",
-       "Tiket stasiun 3; tanpa kembalian"
-      ],
-      [
-       "TC2 tombol berbeda",
-       "Sama",
-       "Tekan stasiun 5, 3, 1, 2; masukkan dua koin 1000",
-       "Tiket stasiun 2 (1500); kembalian 500"
-      ],
-      [
-       "TC3 ganti stasiun setelah koin masuk",
-       "Sama",
-       "Tekan stasiun 5 (4000); masukkan dua koin 1000; tekan stasiun 3",
-       "Koin 2000 langsung kembali"
-      ],
-      [
-       "TC4 pengembalian koin",
-       "Sama",
-       "Tekan stasiun 3 (2500); masukkan tiga koin 1000",
-       "Kembalian 500"
-      ]
-     ],
-     "caption": "Contoh dari kuliah sebelumnya: mesin tiket kereta dengan lima stasiun tujuan berharga 1000, 1500, 2500, 3000, dan 4000"
-    },
-    {
-     "t": "contoh",
-     "judul": "Test case sistem untuk perpanjangan (UC-04)",
-     "soal": "Prakondisi: anggota memiliki peminjaman aktif yang belum lewat jatuh tempo. Langkah: 1 petugas memindai eksemplar; 2 sistem menampilkan peminjaman dan jatuh tempo; 3 petugas memilih perpanjang; 4 sistem memeriksa izin perpanjangan; 5 sistem menyimpan dan menampilkan jatuh tempo baru. KP-04-01: jatuh tempo baru adalah jatuh tempo lama ditambah 14 hari. KP-04-02: peminjaman yang sudah diperpanjang dua kali ditolak. KP-04-03: buku yang dipesan anggota lain tidak dapat diperpanjang. Tulis tiga test case UJI-04: satu normal, dua eksepsi; pilih data di batas; sebut yang harus dapat diatur di lingkungan pengujian.",
-     "langkah": [
-      {
-       "judul": "UJI-04-01 (normal)",
-       "x": "Prakondisi: peminjaman diperpanjang 1 kali, jatuh tempo 2 Des 2026, buku tidak dipesan. Langkah: pindai, pilih perpanjang. Expected: jatuh tempo baru 16 Des 2026, dan data tersimpan memuat perpanjangan 2."
-      },
-      {
-       "judul": "UJI-04-02 (eksepsi KP-04-02)",
-       "x": "Prakondisi: peminjaman sudah diperpanjang 2 kali. Expected: alasan tampil, jatuh tempo dan jumlah perpanjangan tidak berubah. Data batas: jumlah perpanjangan 1 (diterima) dan 2 (ditolak)."
-      },
-      {
-       "judul": "UJI-04-03 (eksepsi KP-04-03)",
-       "x": "Prakondisi: buku dipesan anggota lain. Expected: alasan tampil dan data tidak berubah."
-      },
-      {
-       "judul": "Yang harus dapat diatur",
-       "x": "Tanggal hari ini, jumlah perpanjangan, status pemesanan, dan basis data awal yang dapat dikembalikan ke keadaan semula tiap test."
-      }
-     ],
-     "jawaban": "Tiga test case dengan batas jumlah perpanjangan 1 dan 2; lingkungan harus dapat mengatur tanggal, jumlah perpanjangan, pemesanan, dan data awal."
+     "x": "Contoh enkapsulasi: jumlahPinjamanAktif bersifat private sehingga tidak bisa diubah langsung; operasi pinjam(eksemplar) yang berhasil yang mengubahnya. Apakah jumlah itu disimpan sebagai satu angka atau dihitung ulang dari daftar peminjaman aktif adalah urusan dalam Anggota."
     }
    ]
   },
   {
-   "judul": "Porsi tiap tingkat dan rencana pengujian integrasi",
+   "judul": "Tanggung jawab, kolaborasi, dan kontrak objek",
    "blok": [
     {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 238\"><title>Piramida pengujian dan bentuk piala atau sarang lebah</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-merah\" x=\"125.0\" y=\"30\" width=\"150\" height=\"50\" rx=\"8\"/><text class=\"teks tebal\" x=\"200\" y=\"52\" text-anchor=\"middle\">Sistem</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"200\" y=\"70\" text-anchor=\"middle\">sedikit, lewat layar</text><rect class=\"isi-kuning\" x=\"85.0\" y=\"92\" width=\"230\" height=\"50\" rx=\"8\"/><text class=\"teks tebal\" x=\"200\" y=\"114\" text-anchor=\"middle\">Integrasi</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"200\" y=\"132\" text-anchor=\"middle\">lebih banyak</text><rect class=\"isi-hijau\" x=\"45.0\" y=\"154\" width=\"310\" height=\"50\" rx=\"8\"/><text class=\"teks tebal\" x=\"200\" y=\"176\" text-anchor=\"middle\">Unit</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"200\" y=\"194\" text-anchor=\"middle\">paling banyak, cepat</text><text class=\"teks tebal\" x=\"200\" y=\"16\" text-anchor=\"middle\">Piramida (Cohn)</text><rect class=\"isi-merah\" x=\"465.0\" y=\"30\" width=\"150\" height=\"50\" rx=\"8\"/><text class=\"teks tebal\" x=\"540\" y=\"52\" text-anchor=\"middle\">Sistem</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"540\" y=\"70\" text-anchor=\"middle\">sedikit</text><rect class=\"isi-kuning\" x=\"385.0\" y=\"92\" width=\"310\" height=\"50\" rx=\"8\"/><text class=\"teks tebal\" x=\"540\" y=\"114\" text-anchor=\"middle\">Integrasi</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"540\" y=\"132\" text-anchor=\"middle\">porsi terbesar</text><rect class=\"isi-hijau\" x=\"440.0\" y=\"154\" width=\"200\" height=\"50\" rx=\"8\"/><text class=\"teks tebal\" x=\"540\" y=\"176\" text-anchor=\"middle\">Unit</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"540\" y=\"194\" text-anchor=\"middle\">secukupnya</text><text class=\"teks tebal\" x=\"540\" y=\"16\" text-anchor=\"middle\">Piala, sarang lebah</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"222\" text-anchor=\"middle\">makin tinggi tingkat: lebih lambat, lebih mahal, cacat lebih sulit ditunjuk</text></svg>",
-     "caption": "Dua bentuk porsi pengujian"
+     "t": "p",
+     "x": "Objek punya dua jenis tanggung jawab. **Mengetahui** (knowing) adalah informasi yang dipegang objek, misalnya Anggota tahu jumlah pinjaman aktifnya dan Peminjaman tahu tanggal jatuh temponya. **Melakukan** (doing) adalah pekerjaan yang dikerjakan objek, sering dengan meminta bantuan objek lain, misalnya Peminjaman menghitung keterlambatannya sendiri. Tanggung jawab melakukan hampir selalu memerlukan kolaborasi: satu objek memanggil objek lain karena butuh sesuatu yang bukan urusannya."
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "judul": "Mengapa Buku dan Eksemplar dipisah",
+     "x": "Buku memegang judul, pengarang, dan ISBN. Satu buku punya banyak salinan fisik, dan tiap salinan adalah satu Eksemplar dengan kode dan status sendiri. Yang dipinjam anggota adalah eksemplar, bukan buku. Menggabungkan keduanya memaksa satu objek memegang dua tanggung jawab yang berbeda umurnya: keterangan bibliografis yang tetap dan status fisik yang berubah tiap peminjaman."
+    },
+    {
+     "t": "h",
+     "x": "Kontrak objek"
+    },
+    {
+     "t": "p",
+     "x": "Mengetahui siapa berkolaborasi dengan siapa belum berkata apa-apa tentang kapan kolaborasi boleh berhasil. Di situ kontrak masuk. Untuk tiap tanggung jawab, kontrak menyatakan dua hal tanpa menyebut cara pelaksanaannya:"
     },
     {
      "t": "list",
      "items": [
-      "Piramida (Cohn): banyak unit test, lebih sedikit integrasi, sedikit lewat UI. Makin tinggi tingkat, makin lambat, mahal, dan sulit menunjuk cacat.",
-      "Piala atau sarang lebah: porsi terbesar di integrasi, karena banyak kode hanya menyambungkan komponen.",
-      "Fowler: perbedaannya sebagian besar soal definisi unit test."
+      "**Syarat pakai** (pre-conditions): keadaan yang harus benar agar objek menjamin layanannya. Di luar syarat ini objek tidak wajib memenuhi permintaan.",
+      "**Pasca-akibat** (post-conditions): kondisi yang dijamin berlaku setelah layanan selesai."
      ]
     },
     {
      "t": "tabel",
      "kepala": [
-      "Bagian kode",
-      "Contoh",
-      "Porsi terbesar"
+      "Kontrak",
+      "Syarat pakai",
+      "Pasca-akibat"
      ],
      "baris": [
       [
-       "Logika domain",
-       "hitung_denda, periksa_kuota",
-       "Unit: partisi dan batas"
+       "Anggota.pinjam(eksemplar)",
+       "Jumlah pinjaman aktif kurang dari batas anggota dan eksemplar berstatus tersedia",
+       "Satu Peminjaman aktif bertambah untuk anggota ini dan status eksemplar menjadi dipinjam; bila syarat tidak terpenuhi, tidak ada perubahan sama sekali"
       ],
       [
-       "Penyambung komponen",
-       "pinjamkan, repositori",
-       "Integrasi sempit per antarmuka"
-      ],
-      [
-       "Alur pengguna",
-       "Skenario UC-02, UC-03",
-       "Sistem: tiap skenario"
+       "Peminjaman (tanggal jatuh tempo)",
+       "Dibuat dengan jatuhTempo = tanggalPinjam + masa pinjam yang berlaku saat peminjaman",
+       "Jatuh tempo terkunci; bila kebijakan masa pinjam berubah bulan depan, pinjaman yang berjalan tidak berubah"
       ]
      ],
-     "caption": "Porsi untuk proyek. Data DORA: umpan balik pengujian otomatis kurang dari 10 menit, dan test dipelihara pengembang sendiri"
+     "caption": "Dua contoh kontrak. Keduanya menjelaskan apa yang dijamin, bukan bagaimana data disimpan, dan dapat ditelusuri ke kebutuhan"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Aturan yang tertulis sebagai kriteria penerimaan di [[bab-06]], misalnya anggota yang sedang meminjam 10 buku ditolak saat memindai buku ke-11, menjadi syarat pakai bagi tanggung jawab meminjam."
+    },
+    {
+     "t": "contoh",
+     "judul": "Menilai rancangan yang menghitung jatuh tempo tiap diminta",
+     "soal": "Sebuah tim menulis: Peminjaman tidak menyimpan tanggal jatuh tempo, melainkan menghitungnya tiap kali diminta dari kebijakan masa pinjam yang berlaku sekarang. Jawab: apa yang terjadi bila perpustakaan memperpendek masa pinjam bulan ini, di objek mana tanggung jawab mengetahui jatuh tempo seharusnya berada, dan mana yang melanggar penyembunyian informasi: objek lain membaca Anggota.jumlahPinjamanAktif langsung, atau memanggil Anggota.bolehPinjam?()",
+     "langkah": [
+      {
+       "judul": "Dampak perubahan kebijakan",
+       "x": "Jatuh tempo pinjaman lama ikut berubah, dan itu keliru. Kontrak yang benar mengunci jatuh tempo saat peminjaman."
+      },
+      {
+       "judul": "Letak tanggung jawab",
+       "x": "Di Peminjaman, sebagai tanggung jawab mengetahui. Dikunci saat peminjaman supaya denda dan tenggat pinjaman berjalan tidak berubah tiap kebijakan diubah."
+      },
+      {
+       "judul": "Pelanggaran penyembunyian informasi",
+       "x": "Membaca jumlahPinjamanAktif langsung melanggar: menembus batas objek dan mengikat pemanggil pada representasi dalam Anggota. Memanggil bolehPinjam?() benar karena pemanggil meminta apa dan objek memutuskan bagaimana."
+      }
+     ],
+     "jawaban": "Jatuh tempo berubah (keliru); tanggung jawabnya di Peminjaman; yang melanggar adalah membaca atribut langsung."
+    }
+   ]
+  },
+  {
+   "judul": "Kartu CRC dan enam stereotipe peran",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Menulis tanggung jawab langsung ke kotak kelas terlalu dini: kamu terpaku pada bentuk sebelum berpikir. Alat khas perancangan berbasis tanggung jawab adalah kartu CRC (Class, Responsibilities, Collaborators): satu kartu per kandidat kelas, dengan tiga bagian."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 222\"><title>Kartu CRC untuk kelas Anggota dengan kolom tanggung jawab dan kolaborator</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"40\" y=\"16\" width=\"300\" height=\"190\" rx=\"8\"/><text class=\"teks tebal\" x=\"190\" y=\"42\" text-anchor=\"middle\">Kelas: Anggota</text><line class=\"garis\" x1=\"40\" y1=\"54\" x2=\"340\" y2=\"54\"/><line class=\"garis\" x1=\"230\" y1=\"54\" x2=\"230\" y2=\"206\"/><text class=\"teks-redup teks-kecil\" x=\"50\" y=\"74\" text-anchor=\"start\">Tanggung jawab</text><text class=\"teks-redup teks-kecil\" x=\"240\" y=\"74\" text-anchor=\"start\">Kolaborator</text><text class=\"teks teks-kecil\" x=\"50\" y=\"98\" text-anchor=\"start\">Mengetahui identitas dan</text><text class=\"teks teks-kecil\" x=\"50\" y=\"118\" text-anchor=\"start\">jumlah pinjaman aktif</text><text class=\"teks teks-kecil\" x=\"50\" y=\"138\" text-anchor=\"start\">Memutuskan boleh pinjam</text><text class=\"teks teks-kecil\" x=\"50\" y=\"158\" text-anchor=\"start\">Mencatat peminjaman baru</text><text class=\"teks teks-kecil\" x=\"240\" y=\"98\" text-anchor=\"start\">Eksemplar</text><text class=\"teks teks-kecil\" x=\"240\" y=\"118\" text-anchor=\"start\">Peminjaman</text><text class=\"teks-redup teks-kecil\" x=\"380\" y=\"120\" text-anchor=\"start\">satu kartu per kandidat kelas</text><text class=\"teks-redup teks-kecil\" x=\"380\" y=\"140\" text-anchor=\"start\">ukuran kartu pos: bila tidak muat,</text><text class=\"teks-redup teks-kecil\" x=\"380\" y=\"158\" text-anchor=\"start\">kelas memikul terlalu banyak</text></svg>",
+     "caption": "Kartu CRC: nama kelas di atas, tanggung jawab di kiri, kolaborator di kanan"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Class**: nama kandidat kelas.",
+      "**Responsibilities**: himpunan tanggung jawab objek kelas itu.",
+      "**Collaborators**: kandidat kelas lain yang dibutuhkan agar kelas ini dapat memenuhi tanggung jawabnya.",
+      "Kartu fisik seukuran kartu pos sengaja kecil untuk memaksa keringkasan; bila tak muat, kelas kemungkinan memikul terlalu banyak.",
+      "Kolom kolaborator adalah rangka kasar asosiasi. Definisikan tanggung jawab dulu, struktur menyusul."
+     ]
     },
     {
      "t": "tabel",
      "kepala": [
-      "Langkah",
-      "Digabung",
-      "Masih diganti, alasannya",
-      "Test case"
+      "Kelas",
+      "Tanggung jawab",
+      "Kolaborator"
      ],
      "baris": [
       [
-       "1",
-       "Repositori + basis data uji",
-       "Tidak ada",
-       "I-6"
+       "Anggota",
+       "Mengetahui identitas dan jumlah pinjaman aktif; memutuskan masih boleh meminjam; mencatat peminjaman baru",
+       "Eksemplar, Peminjaman"
       ],
       [
-       "2",
-       "Layanan + domain + repositori",
-       "Repositori anggota: fake; sudah diuji di irisan lalu",
-       "I-3, I-4, I-5"
+       "Eksemplar",
+       "Mengetahui kode dan status (tersedia atau dipinjam); mengetahui buku asalnya; menandai dirinya dipinjam atau kembali",
+       "Buku"
       ],
       [
-       "3",
-       "Layar + semua di bawahnya",
-       "Tidak ada",
-       "I-1, I-2, UJI-02"
+       "Peminjaman",
+       "Mengetahui tanggal pinjam dan jatuh tempo; menghitung keterlambatannya sendiri",
+       "Eksemplar, Anggota"
       ]
      ],
-     "caption": "Rencana pengujian integrasi: satu tabel per irisan, sekaligus argumen kecukupan"
+     "caption": "Tiga kartu CRC dari skenario meminjam buku"
     },
     {
      "t": "h",
-     "x": "Kesalahan yang berulang"
+     "x": "Enam stereotipe peran"
+    },
+    {
+     "t": "p",
+     "x": "Stereotipe peran adalah label kasar atas jenis tanggung jawab yang dominan pada sebuah objek. Gunanya memeriksa apakah pekerjaan tersebar wajar dan, nanti, menata objek ke lapisan. Wirfs-Brock memberi enam label:"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Stereotipe",
+      "Peran dominan",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "Information holder",
+       "Menyimpan dan menyediakan informasi",
+       "Buku, Eksemplar, Anggota"
+      ],
+      [
+       "Structurer",
+       "Menjaga hubungan antarobjek",
+       "Katalog"
+      ],
+      [
+       "Service provider",
+       "Mengerjakan komputasi atas permintaan",
+       "PenghitungDenda"
+      ],
+      [
+       "Coordinator",
+       "Meneruskan tugas, sedikit memutuskan",
+       "LayananSirkulasi (kembali)"
+      ],
+      [
+       "Controller",
+       "Mengambil keputusan, mengarahkan",
+       "LayananSirkulasi (pinjam)"
+      ],
+      [
+       "Interfacer",
+       "Menyalurkan informasi dan permintaan",
+       "LayarSirkulasi, GerbangEmail"
+      ]
+     ],
+     "caption": "Satu objek boleh memikul lebih dari satu stereotipe, misalnya Anggota sebagai information holder sekaligus structurer"
     },
     {
      "t": "list",
-     "urut": true,
      "items": [
-      "Semua tetangga diganti stub, tetapi disebut test integrasi.",
-      "Hanya jalur normal antarmuka yang diuji.",
-      "Tampilan diperiksa; data tersimpan tidak.",
-      "Semua komponen digabung sekaligus menjelang tenggat.",
-      "Stub lapisan bawah dibiarkan hidup lama.",
-      "Satu basis data uji dipakai bersama beberapa test.",
-      "Test case sistem disalin dari layar yang sudah jadi.",
-      "KNF diuji di laptop pengembang."
+      "Interfacer punya tiga rupa: **user** (LayarSirkulasi), **internal** (RepositoriPeminjaman), dan **external** (GerbangEmail).",
+      "Penyederhanaan tiga arah: **Boundary** = interfacer; **Controller** = controller dan coordinator; **Entity** = information holder dan structurer. Service provider tidak masuk secara bersih ke skema ini."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "judul": "Padanan di slide versi sebelumnya",
+     "x": "Kelas entitas (entity, model, bisnis) diambil dari masalah dan biasanya disimpan di basis data. Kelas batas (boundary) adalah antarmuka interaksi dengan pengguna. Kelas pengendali (controller) menangani satu unit pekerjaan dari awal hingga selesai: membuat atau mengubah objek entitas, membuat objek batas, mengomunikasikan sekumpulan objek, dan memvalidasi komunikasi data antar aktor."
+    },
+    {
+     "t": "contoh",
+     "judul": "Membebankan stereotipe",
+     "soal": "Beri stereotipe pada Katalog, LayarSirkulasi, Peminjaman, RepositoriPeminjaman, dan LayananSirkulasi.",
+     "langkah": [
+      {
+       "judul": "Katalog",
+       "x": "Structurer: menata dan mengelompokkan Buku."
+      },
+      {
+       "judul": "LayarSirkulasi",
+       "x": "User interfacer."
+      },
+      {
+       "judul": "Peminjaman",
+       "x": "Information holder, ditambah service provider bila ia yang menghitung denda."
+      },
+      {
+       "judul": "RepositoriPeminjaman",
+       "x": "Internal interfacer."
+      },
+      {
+       "judul": "LayananSirkulasi",
+       "x": "Controller untuk alur pinjam, coordinator untuk alur kembali."
+      }
+     ],
+     "jawaban": "Katalog structurer; LayarSirkulasi user interfacer; Peminjaman information holder; RepositoriPeminjaman internal interfacer; LayananSirkulasi controller dan coordinator."
+    },
+    {
+     "t": "contoh",
+     "judul": "Kartu CRC untuk Mengembalikan Buku (UC-03)",
+     "soal": "Skenario normal: petugas memindai eksemplar yang dikembalikan. Sistem menutup peminjaman yang bersangkutan, mengembalikan status eksemplar menjadi tersedia, lalu menghitung denda bila pengembalian melewati jatuh tempo. Denda sebesar jumlah hari terlambat dikalikan tarif harian. Buat kartu CRC (kelas, tanggung jawab dengan mengetahui dan melakukan, kolaborator) dan satu kontrak untuk tanggung jawab menghitung denda.",
+     "langkah": [
+      {
+       "judul": "Peminjaman",
+       "x": "Mengetahui: jatuh tempo. Melakukan: menutup diri dan menghitung keterlambatan. Kolaborator: Eksemplar, Denda."
+      },
+      {
+       "judul": "Eksemplar",
+       "x": "Melakukan: menandai dirinya tersedia kembali."
+      },
+      {
+       "judul": "Denda",
+       "x": "Mengetahui: jumlah hari terlambat dan tarif. Melakukan: menghitung nilainya sendiri."
+      },
+      {
+       "judul": "Kontrak Peminjaman.hitungDenda(tanggalKembali)",
+       "x": "Syarat pakai: peminjaman masih berstatus aktif, dan tanggalKembali tidak lebih awal dari tanggalPinjam. Pasca-akibat: bila tanggalKembali melewati jatuhTempo, denda sama dengan hari terlambat dikali tarif harian; bila tidak terlambat, nol; perhitungan tidak mengubah data peminjaman selain menandainya sudah dihitung."
+      }
+     ],
+     "jawaban": "Tiga kartu (Peminjaman, Eksemplar, Denda) dan kontrak hitungDenda dengan syarat pakai serta pasca-akibat di atas."
+    }
+   ]
+  },
+  {
+   "judul": "Relasi diagram kelas: jangan pasang bentuk yang lebih kuat dari maksudmu",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Tiap kolaborator pada kartu CRC menjadi satu garis, dan tiap bentuk garis punya makna sendiri. Garis asosiasi biasa menjadi dasarnya, dan slide menyebut empat bentuk di atasnya: multiplicity, agregasi dan komposisi, generalisasi, dan dependensi."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 270\"><title>Diagram kelas perpustakaan dengan multiplicity, komposisi, dan generalisasi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"20\" width=\"180\" height=\"114\" rx=\"6\"/><text class=\"teks tebal\" x=\"110.0\" y=\"40\" text-anchor=\"middle\">Anggota</text><line class=\"garis\" x1=\"20\" y1=\"50\" x2=\"200\" y2=\"50\"/><text class=\"teks teks-kecil\" x=\"28\" y=\"66\" text-anchor=\"start\">- nama</text><text class=\"teks teks-kecil\" x=\"28\" y=\"84\" text-anchor=\"start\">- jumlahPinjamanAktif</text><line class=\"garis\" x1=\"20\" y1=\"92\" x2=\"200\" y2=\"92\"/><text class=\"teks teks-kecil\" x=\"28\" y=\"108\" text-anchor=\"start\">+ batasPinjam()</text><text class=\"teks teks-kecil\" x=\"28\" y=\"126\" text-anchor=\"start\">+ pinjam(eksemplar)</text><rect class=\"kotak\" x=\"290\" y=\"20\" width=\"190\" height=\"96\" rx=\"6\"/><text class=\"teks tebal\" x=\"385.0\" y=\"40\" text-anchor=\"middle\">Peminjaman</text><line class=\"garis\" x1=\"290\" y1=\"50\" x2=\"480\" y2=\"50\"/><text class=\"teks teks-kecil\" x=\"298\" y=\"66\" text-anchor=\"start\">- tanggalPinjam</text><text class=\"teks teks-kecil\" x=\"298\" y=\"84\" text-anchor=\"start\">- jatuhTempo</text><line class=\"garis\" x1=\"290\" y1=\"92\" x2=\"480\" y2=\"92\"/><text class=\"teks teks-kecil\" x=\"298\" y=\"108\" text-anchor=\"start\">+ tutup(tglKembali)</text><rect class=\"kotak\" x=\"560\" y=\"20\" width=\"140\" height=\"78\" rx=\"6\"/><text class=\"teks tebal\" x=\"630.0\" y=\"40\" text-anchor=\"middle\">Denda</text><line class=\"garis\" x1=\"560\" y1=\"50\" x2=\"700\" y2=\"50\"/><text class=\"teks teks-kecil\" x=\"568\" y=\"66\" text-anchor=\"start\">- nilai</text><line class=\"garis\" x1=\"560\" y1=\"74\" x2=\"700\" y2=\"74\"/><text class=\"teks teks-kecil\" x=\"568\" y=\"90\" text-anchor=\"start\">+ hitung()</text><line class=\"garis\" x1=\"200\" y1=\"70\" x2=\"290\" y2=\"70\"/><text class=\"teks-redup teks-kecil\" x=\"245\" y=\"62\" text-anchor=\"middle\">mencatat</text><text class=\"teks teks-kecil\" x=\"210\" y=\"88\" text-anchor=\"start\">1</text><text class=\"teks teks-kecil\" x=\"262\" y=\"88\" text-anchor=\"start\">0..10</text><path class=\"panah\" d=\"M480,70 l10,-6 l10,6 l-10,6 z\"/><line class=\"garis\" x1=\"500\" y1=\"70\" x2=\"560\" y2=\"70\"/><text class=\"teks teks-kecil\" x=\"490\" y=\"62\" text-anchor=\"start\">1</text><text class=\"teks teks-kecil\" x=\"526\" y=\"86\" text-anchor=\"start\">0..1</text><rect class=\"kotak\" x=\"20\" y=\"190\" width=\"180\" height=\"60\" rx=\"6\"/><text class=\"teks tebal\" x=\"110.0\" y=\"210\" text-anchor=\"middle\">AnggotaMahasiswa</text><line class=\"garis\" x1=\"20\" y1=\"220\" x2=\"200\" y2=\"220\"/><line class=\"garis\" x1=\"20\" y1=\"226\" x2=\"200\" y2=\"226\"/><text class=\"teks teks-kecil\" x=\"28\" y=\"242\" text-anchor=\"start\">+ batasPinjam()</text><rect class=\"kotak\" x=\"230\" y=\"190\" width=\"170\" height=\"60\" rx=\"6\"/><text class=\"teks tebal\" x=\"315.0\" y=\"210\" text-anchor=\"middle\">AnggotaDosen</text><line class=\"garis\" x1=\"230\" y1=\"220\" x2=\"400\" y2=\"220\"/><line class=\"garis\" x1=\"230\" y1=\"226\" x2=\"400\" y2=\"226\"/><text class=\"teks teks-kecil\" x=\"238\" y=\"242\" text-anchor=\"start\">+ batasPinjam()</text><line class=\"garis\" x1=\"110\" y1=\"190\" x2=\"110\" y2=\"170\"/><line class=\"garis\" x1=\"315\" y1=\"190\" x2=\"315\" y2=\"170\"/><line class=\"garis\" x1=\"110\" y1=\"170\" x2=\"315\" y2=\"170\"/><line class=\"garis\" x1=\"110\" y1=\"170\" x2=\"110\" y2=\"152\"/><path class=\"garis\" d=\"M110,140 l-8,12 l16,0 z\" fill=\"none\"/><text class=\"teks-redup teks-kecil\" x=\"440\" y=\"210\" text-anchor=\"start\">segitiga: generalisasi</text><text class=\"teks-redup teks-kecil\" x=\"440\" y=\"230\" text-anchor=\"start\">belah ketupat penuh: komposisi</text></svg>",
+     "caption": "Contoh lengkap: tiap garis bersandar pada satu tanggung jawab. Batas sepuluh pinjaman tertulis sebagai 0..10, komposisi untuk Denda, dan generalisasi untuk jenis anggota"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Relasi",
+      "Gambar",
+      "Makna",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "Asosiasi",
+       "Garis lurus",
+       "Dua kelas bertukar pesan; objek terhubung lewat link",
+       "Dosen mengajar untuk Program Studi"
+      ],
+      [
+       "Multiplicity",
+       "Angka di ujung garis",
+       "Berapa banyak objek boleh terhubung; menyandikan aturan yang sudah ditulis",
+       "Batas sepuluh pinjaman menjadi 0..10; satu buku punya satu atau lebih eksemplar menjadi 1..*"
+      ],
+      [
+       "Komposisi",
+       "Belah ketupat penuh",
+       "Bagian mati bersama keseluruhan",
+       "Denda melekat pada satu Peminjaman; Bingkai pada Jendela"
+      ],
+      [
+       "Agregasi",
+       "Belah ketupat kosong",
+       "Hubungan whole-part; bagian tetap hidup sendiri",
+       "Katalog mengelompokkan Buku; Mahasiswa bagian dari Program Studi"
+      ],
+      [
+       "Generalisasi",
+       "Segitiga",
+       "Satu peran umum dengan bentuk khusus (is-a, inheritance)",
+       "Anggota menjadi AnggotaMahasiswa dan AnggotaDosen"
+      ],
+      [
+       "Dependensi",
+       "Panah putus-putus",
+       "Pemakaian sementara, tidak disimpan sebagai bagian tetap",
+       "LayananSirkulasi memakai PenghitungDenda saat menutup peminjaman"
+      ]
+     ],
+     "caption": "Garis asosiasi dasar dan empat bentuk relasi diagram kelas"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Agregasi vs komposisi, dan generalisasi",
+     "x": "Tanyakan: apakah bagian masih bermakna tanpa keseluruhan? Bila tidak, komposisi; bila ya, agregasi atau asosiasi biasa. Pada generalisasi, nilai tambahnya adalah late binding: tiap bentuk khusus menjawab operasi yang sama dengan caranya sendiri."
+    },
+    {
+     "t": "list",
+     "items": [
+      "Asosiasi punya nama dan dibaca dari kiri ke kanan atau atas ke bawah; sekumpulan link dengan struktur dan semantik sama membentuk satu asosiasi.",
+      "Asosiasi n-ary (tiga kelas atau lebih) membingungkan, hindari bila bisa; bila perlu, sertakan penjelasan tertulis.",
+      "Sebuah asosiasi boleh punya atribut sendiri, misalnya gaji pada hubungan Dosen mengajar untuk Program Studi.",
+      "Dependensi dapat diberi stereotip, misalnya «access» ketika sebuah kelas memerlukan kata sandi untuk mengakses kelas lain."
      ]
     },
     {
      "t": "contoh",
-     "judul": "Tiga pertanyaan penutup",
-     "soal": "(1) Semua test integrasi mengganti RepositoriPeminjaman dengan stub. Antarmuka apa yang belum diuji dan oleh test apa seharusnya? (2) Tim menggabungkan lima komponen sekaligus, lalu satu test gagal. Mengapa sulit dan urutan apa yang dipilih lain kali? (3) Pengujian sistem apa yang memverifikasi KNF-04?",
+     "judul": "Membaca dua relasi yang keliru",
+     "soal": "Sebuah tim menggambar: Buku 1 ◆—— 1..* Eksemplar (belah ketupat penuh) dan Anggota 1 —— * Peminjaman (tanpa batas atas). Sebutkan dua hal yang salah dan perbaikannya.",
      "langkah": [
       {
-       "judul": "(1)",
-       "x": "Dua antarmuka: repositori terhadap basis data uji (I-6, langkah 1 urutan integrasi) dan layanan terhadap repositori asli (langkah 2). Seharusnya test integrasi sempit seperti I-6, lalu test layanan dengan repositori asli."
+       "judul": "Bentuk terlalu kuat",
+       "x": "Belah ketupat penuh berarti komposisi: eksemplar mati bersama buku. Perbaiki menjadi asosiasi biasa 1 ke 1..*, atau agregasi."
       },
       {
-       "judul": "(2)",
-       "x": "Penyebab dapat berada di antarmuka mana pun dan mencarinya dapat lebih lama daripada menulis test. Pilih inkremental, per irisan, bottom-up."
-      },
-      {
-       "judul": "(3)",
-       "x": "Tidak ada yang menjalankannya: KNF-04 diperiksa (dengan menelaah apakah tarif ada di kebijakan), tidak dijalankan."
+       "judul": "Multiplicity tidak sesuai aturan",
+       "x": "Tanda * melanggar batas sepuluh di kontrak. Tulis 0..10 agar aturan terbaca dari diagram."
       }
      ],
-     "jawaban": "(1) repositori dengan basis data uji (I-6) dan layanan dengan repositori asli; (2) sulit menunjuk antarmuka, pilih per irisan bottom-up; (3) diperiksa, tidak dijalankan."
+     "jawaban": "Komposisi terlalu kuat dan multiplicity * melanggar batas sepuluh pinjaman."
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "x": "Diagram kelas ada di 10 dari 11 UAS, hampir selalu sebagai langkah terakhir studi kasus; UTS 2025/26 menanyakan agregasi dibanding pewarisan."
+    }
+   ]
+  },
+  {
+   "judul": "Gaya kendali dan empat lapisan",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Gaya kendali menjawab: di mana keputusan diambil? Ada tiga pilihan."
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Terpusat**: satu pengendali mengambil hampir semua keputusan.",
+      "**Didelegasikan**: keputusan diserahkan ke pemilik informasinya.",
+      "**Tersebar**: kendali terpecah tipis tanpa pusat, alur sulit diikuti. Hindari."
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 270\"><title>Gaya kendali terpusat dibandingkan dengan didelegasikan pada pengembalian buku</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"180\" y=\"20\" text-anchor=\"middle\">Terpusat</text><text class=\"teks tebal teks-kecil\" x=\"540\" y=\"20\" text-anchor=\"middle\">Didelegasikan</text><rect class=\"isi-merah\" x=\"110\" y=\"40\" width=\"140\" height=\"60\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"180\" y=\"66\" text-anchor=\"middle\">LayananSirkulasi</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"180\" y=\"84\" text-anchor=\"middle\">semua keputusan</text><rect class=\"kotak\" x=\"20\" y=\"150\" width=\"120\" height=\"40\" rx=\"8\"/><text class=\"teks teks-kecil\" x=\"80\" y=\"175\" text-anchor=\"middle\">Peminjaman (data)</text><rect class=\"kotak\" x=\"220\" y=\"150\" width=\"130\" height=\"40\" rx=\"8\"/><text class=\"teks teks-kecil\" x=\"285\" y=\"175\" text-anchor=\"middle\">Eksemplar (data)</text><line class=\"garis\" x1=\"150\" y1=\"100\" x2=\"90\" y2=\"150\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"210\" y1=\"100\" x2=\"270\" y2=\"150\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"440\" y=\"40\" width=\"140\" height=\"44\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"510\" y=\"67\" text-anchor=\"middle\">LayananSirkulasi</text><rect class=\"isi-hijau\" x=\"400\" y=\"130\" width=\"110\" height=\"44\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"455\" y=\"157\" text-anchor=\"middle\">Peminjaman</text><rect class=\"isi-hijau\" x=\"560\" y=\"130\" width=\"110\" height=\"44\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"615\" y=\"157\" text-anchor=\"middle\">Eksemplar</text><rect class=\"isi-hijau\" x=\"480\" y=\"210\" width=\"150\" height=\"40\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"555\" y=\"235\" text-anchor=\"middle\">Anggota (subtipe)</text><line class=\"garis\" x1=\"490\" y1=\"84\" x2=\"455\" y2=\"130\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"450\" y=\"108\" text-anchor=\"end\">1 tutup()</text><line class=\"garis\" x1=\"455\" y1=\"174\" x2=\"530\" y2=\"210\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"520\" y=\"196\" text-anchor=\"end\">3 tarif()</text><line class=\"garis\" x1=\"430\" y1=\"130\" x2=\"410\" y2=\"130\"/><line class=\"garis\" x1=\"510\" y1=\"152\" x2=\"560\" y2=\"152\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"535\" y=\"144\" text-anchor=\"middle\">2</text><text class=\"teks-merah teks-kecil\" x=\"180\" y=\"240\" text-anchor=\"middle\">objek domain jadi kantong data</text></svg>",
+     "caption": "Pada pengembalian buku: terpusat menumpuk semua keputusan di LayananSirkulasi dan menjadikan objek domain kantong data; didelegasikan memindahkan tiap keputusan ke pemiliknya, dan late binding memilih tarif yang tepat tanpa percabangan"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Pilihan gaya adalah pertimbangan, bukan aturan mati. Untuk alur sederhana sekali jalan, terpusat kadang lebih jernih. Untuk T4, didelegasikan adalah pilihan awal yang baik."
+    },
+    {
+     "t": "h",
+     "x": "Dari peran ke lapisan"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 276\"><title>Empat lapisan beserta stereotipe dan contoh objek di tiap lapisan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-ungu\" x=\"20\" y=\"14\" width=\"680\" height=\"54\" rx=\"8\"/><text class=\"teks tebal\" x=\"36\" y=\"38\" text-anchor=\"start\">Presentation</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"36\" y=\"58\" text-anchor=\"start\">user interfacer</text><text class=\"teks\" x=\"690\" y=\"48\" text-anchor=\"end\">LayarSirkulasi</text><rect class=\"isi-biru\" x=\"20\" y=\"78\" width=\"680\" height=\"54\" rx=\"8\"/><text class=\"teks tebal\" x=\"36\" y=\"102\" text-anchor=\"start\">Application services</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"36\" y=\"122\" text-anchor=\"start\">controller, coordinator</text><text class=\"teks\" x=\"690\" y=\"112\" text-anchor=\"end\">LayananSirkulasi</text><rect class=\"isi-hijau\" x=\"20\" y=\"142\" width=\"680\" height=\"54\" rx=\"8\"/><text class=\"teks tebal\" x=\"36\" y=\"166\" text-anchor=\"start\">Domain services</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"36\" y=\"186\" text-anchor=\"start\">information holder, structurer, service provider</text><text class=\"teks\" x=\"690\" y=\"176\" text-anchor=\"end\">Anggota, Peminjaman, Eksemplar, PenghitungDenda</text><rect class=\"isi-kuning\" x=\"20\" y=\"206\" width=\"680\" height=\"54\" rx=\"8\"/><text class=\"teks tebal\" x=\"36\" y=\"230\" text-anchor=\"start\">Technical services</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"36\" y=\"250\" text-anchor=\"start\">internal dan external interfacer</text><text class=\"teks\" x=\"690\" y=\"240\" text-anchor=\"end\">RepositoriPeminjaman, GerbangEmail</text></svg>",
+     "caption": "Objek berperan sejenis menempati lapisan yang sama. Pusat kendali tinggal di lapisan application services"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Presentation**: menampilkan informasi dan menangani permintaan pengguna.",
+      "**Application services**: memutuskan logika domain mana yang dijalankan dan tampilan mana yang dipakai.",
+      "**Domain services**: logika inti sistem.",
+      "**Technical services**: komunikasi dengan penyimpanan data dan sistem lain."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Manfaatnya perawatan murah: mengubah aturan denda hanya menyentuh lapisan domain, mengganti tampilan hanya lapisan presentation, mengganti basis data hanya lapisan technical. Boundary, controller, dan entity adalah pandangan tiga lapisan dari hal yang sama. Gaya arsitektur seperti berlapis dan MVC dibahas utuh di minggu 6."
+    },
+    {
+     "t": "contoh",
+     "judul": "Dua cacat rancangan pada pengembalian buku",
+     "soal": "Rancangan: LayananSirkulasi membaca jatuh tempo, menghitung hari terlambat, memeriksa jenis anggota dengan percabangan, mengalikan tarif, membuat Denda, lalu menulis status langsung ke Eksemplar. Objek domain hanya menyimpan data. Sebutkan gaya kendali, dua cacat, dan bagaimana late binding memperbaiki salah satunya.",
+     "langkah": [
+      {
+       "judul": "Gaya kendali",
+       "x": "Terpusat, yang melahirkan model domain anemik: perilaku menumpuk di pengendali dan objek domain hanya kantong data."
+      },
+      {
+       "judul": "Cacat 1: percabangan jenis anggota di pengendali",
+       "x": "AnggotaMahasiswa dan AnggotaDosen menjawab tarifnya sendiri; late binding memilih yang tepat. Perhitungan denda pindah ke Peminjaman dan perhitungan nilainya ke Denda."
+      },
+      {
+       "judul": "Cacat 2: pengendali menulis status langsung ke Eksemplar",
+       "x": "Eksemplar mengekspos operasi kembalikan() dan menjaga statusnya sendiri; pengendali cukup mengirim pesan itu."
+      }
+     ],
+     "jawaban": "Terpusat (anemik); percabangan jenis anggota diperbaiki dengan late binding; penulisan langsung status diperbaiki dengan operasi kembalikan()."
+    }
+   ]
+  },
+  {
+   "judul": "Prosedur membuat diagram kelas dari nol",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Perancangan berbasis tanggung jawab berjalan dalam tujuh langkah, dari cerita sampai diagram. Empat langkah pertama sudah kamu kerjakan lewat bagian sebelumnya; tiga langkah terakhir memakai stereotipe, gaya kendali, dan notasi relasi."
+    },
+    {
+     "t": "langkah",
+     "items": [
+      {
+       "judul": "Ceritakan skenario",
+       "x": "Mulai dari skenario use case dan tabel keterlacakannya."
+      },
+      {
+       "judul": "Temukan kandidat objek dan peran",
+       "x": "Telusuri tiap langkah: siapa mengerjakannya? Saring kata benda dengan kriteria kelas di bawah."
+      },
+      {
+       "judul": "Bebankan tanggung jawab lewat kartu CRC",
+       "x": "Satu kartu per kandidat; bedakan mengetahui dan melakukan."
+      },
+      {
+       "judul": "Temukan kolaborasi",
+       "x": "Isi kolom kolaborator."
+      },
+      {
+       "judul": "Beri stereotipe peran",
+       "x": "Periksa apakah ada objek yang terlalu penuh."
+      },
+      {
+       "judul": "Pilih gaya kendali",
+       "x": "Tulis satu kalimat alasannya."
+      },
+      {
+       "judul": "Perhalus, lalu gambar diagram kelas",
+       "x": "Kolaborator menjadi garis dengan multiplicity dan bentuk relasi yang tepat; tempatkan tiap objek pada satu lapisan."
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "x": "Menyaring kandidat kelas"
+    },
+    {
+     "t": "p",
+     "x": "Versi sebelumnya mencari kata benda yang terkait masuk dan keluar informasi: entitas eksternal (sistem, alat, orang), benda seperti laporan, layar, surat, dan sinyal, kejadian selama sistem berjalan, peran (manajer, sales), unit organisasi, tempat, dan struktur. Kandidat dipertahankan bila memenuhi sebagian besar kriteria berikut:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Berisi informasi yang harus dijaga atau disimpan.",
+      "Memberikan suatu bentuk layanan.",
+      "Punya beberapa atribut.",
+      "Atribut dan operasinya sama dipakai di semua instans.",
+      "Mewakili entitas eksternal yang menghasilkan atau memakai informasi."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Atribut dicari dari cerita pemrosesan atau skenario: karakteristik yang mendefinisikan kelas menurut konteks masalah, sederhana (elementary) atau gabungan (composite). Operasi dicari dari kata kerja: manipulasi data, komputasi, pertanyaan tentang state, dan pemantauan kejadian; pecah operasi bila terlalu besar."
+    },
+    {
+     "t": "contoh",
+     "judul": "Kandidat kelas dari kasus pendaftaran ulang",
+     "soal": "Teks kasus: Mahasiswa mengajukan usulan pengambilan matakuliah secara daring. Dosen wali menyetujui atau menolak. Petugas administrasi mencetak KSM bila pembayaran SPP beres, status pembayaran dari SISKEU. Daftar kelas dibuka dan transkrip nilai dari SIKAD. Pilih kandidat kelas dan sebutkan yang disisihkan.",
+     "langkah": [
+      {
+       "judul": "Dipertahankan sebagai kelas entitas",
+       "x": "Mahasiswa, Wali, Matakuliah, Kelas dibuka, Usulan (FRS), KSM, dan Transkrip sebagai kumpulan nilai."
+      },
+      {
+       "judul": "Disisihkan atau digabung",
+       "x": "Pendaftaran menjadi bagian dari Mahasiswa; Status Pembayaran menjadi atribut; KSM mirip FRS dengan status berbeda; Petugas Administrasi, SIKAD, dan SISKEU di luar sistem (aktor)."
+      },
+      {
+       "judul": "Kelas pengendali dan batas",
+       "x": "Pengendali: PendaftaranController, TranskripManager. Batas: FormEntriFRS, TranskripDisplay."
+      }
+     ],
+     "jawaban": "Entitas, pengendali, dan batas seperti di atas; hasil iterasi awal bisa berubah saat desain dan implementasi."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Tiap kelas harus tertelusur",
+     "x": "Untuk tiap kelas, tulis satu langkah use case yang membenarkannya: Anggota ke UC-02 langkah 2, Eksemplar ke UC-02 langkah 3, Peminjaman ke UC-02 langkah 5, Denda ke UC-03 saat terlambat. Kelas tanpa langkah pembenar adalah kandidat dihapus, persis seperti use case yang menggantung."
     }
    ]
   }
  ],
  "ringkasan": [
-  "Cacat antarmuka tidak terlihat oleh unit test dengan test double: salah pakai, salah paham, dan cacat waktu.",
-  "Test integrasi diturunkan dari panah lintas komponen: satu test per panah, per cabang fragmen, dan per eksepsi bernama; tabelnya menjadi argumen kecukupan.",
-  "Big bang menyulitkan mencari cacat; urutan inkremental: top-down (stub), bottom-up (driver), sandwich; disarankan per irisan, bottom-up di dalam irisan.",
-  "Integrasi sempit (satu tetangga asli, cepat) dan lebar (semua komponen termasuk basis data, lambat).",
-  "Test sistem diturunkan dari skenario: prakondisi jadi data uji, reaksi jadi expected result di layar, pasca-akibat jadi data tersimpan; KNF terukur diuji di tingkat sistem.",
-  "Porsi: logika domain di unit, penyambung di integrasi sempit, alur pengguna di sistem."
+  "Objek ditemukan dengan menelusuri skenario, bukan memungut kata benda.",
+  "Tiga pilar: pengiriman pesan, enkapsulasi dan information hiding, late binding.",
+  "Tanggung jawab ada dua jenis (mengetahui, melakukan) dan tiap tanggung jawab punya kontrak: syarat pakai dan pasca-akibat.",
+  "Kartu CRC mendahului kotak kelas; kolom kolaborator menjadi garis relasi.",
+  "Relasi: pilih bentuk yang tidak lebih kuat dari maksud (asosiasi, agregasi, komposisi, generalisasi, dependensi).",
+  "Gaya kendali didelegasikan menghindari model domain anemik; objek menempati empat lapisan menurut stereotipenya."
  ],
  "flashcard": [
   {
-   "jenis": "konsep",
-   "depan": "Tiga golongan cacat antarmuka",
-   "belakang": "Salah pakai (misuse), salah paham (misunderstanding), cacat waktu (timing)."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Mengapa unit test dengan stub tidak melihat cacat antarmuka",
-   "belakang": "Test double ditulis dari pemahaman penulis test; pemahaman keliru membuat test double keliru dengan cara yang sama."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Kegagalan yang disengaja",
-   "belakang": "Test yang membuat komponen yang dipanggil gagal: eksepsi, nilai kosong, penolakan."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Prosedur test integrasi dari DPPL",
-   "belakang": "Diagram sekuens, tandai panah lintas komponen, catat kirim/anggap/janji, tulis test, satu test per cabang."
+   "jenis": "istilah",
+   "depan": "Kartu CRC",
+   "belakang": "Class, Responsibilities, Collaborators: satu kartu per kandidat kelas untuk menemukan tanggung jawab sebelum menggambar kotak kelas."
   },
   {
    "jenis": "istilah",
-   "depan": "Cakupan antarmuka",
-   "belakang": "Tiap panah lintas komponen dijalankan sedikitnya satu test dengan penerima asli, termasuk cabang dan eksepsi."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Big bang",
-   "belakang": "Semua komponen digabung sekaligus; cacat sulit dilacak; tidak disarankan untuk sistem menengah sampai besar."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Top-down dan bottom-up",
-   "belakang": "Top-down butuh stub, tidak butuh driver. Bottom-up butuh driver, tidak butuh stub. Sandwich menggabungkan keduanya."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Integrasi per irisan",
-   "belakang": "Satu atau beberapa skenario utuh dari layar sampai penyimpanan; bottom-up di dalam irisan."
+   "depan": "Tanggung jawab mengetahui vs melakukan",
+   "belakang": "Mengetahui: informasi yang dipegang objek. Melakukan: pekerjaan yang dikerjakan, sering dengan bantuan objek lain."
   },
   {
    "jenis": "istilah",
-   "depan": "Integrasi sempit dan lebar",
-   "belakang": "Sempit: unit dan satu tetangga asli, cepat. Lebar: semua komponen termasuk basis data, lambat."
+   "depan": "Kontrak objek",
+   "belakang": "Untuk tiap tanggung jawab: syarat pakai (pre-condition) dan pasca-akibat (post-condition), tanpa menyebut cara."
   },
   {
    "jenis": "konsep",
-   "depan": "Skenario ke test sistem",
-   "belakang": "Prakondisi: data uji. Aksi: langkah. Reaksi: expected di layar. Pasca-akibat: expected pada data."
+   "depan": "Tiga pilar OO",
+   "belakang": "Pengiriman pesan (kolaborasi), enkapsulasi dan information hiding (abstraksi), late binding (kendali sederhana)."
   },
   {
    "jenis": "konsep",
-   "depan": "Pengujian regresi",
-   "belakang": "Mengeksekusi ulang test yang sudah ada untuk memastikan perubahan baru tidak merusak yang lama."
+   "depan": "Late binding",
+   "belakang": "Objek penerima yang menentukan perilaku yang dijalankan, sehingga pengirim tidak perlu bercabang menurut jenis penerima."
   },
   {
    "jenis": "konsep",
-   "depan": "Piramida dan piala",
-   "belakang": "Piramida: banyak unit. Piala atau sarang lebah: porsi terbesar di integrasi."
+   "depan": "Enam stereotipe peran",
+   "belakang": "Information holder, structurer, service provider, coordinator, controller, interfacer."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Boundary, controller, entity",
+   "belakang": "Interfacer; controller dan coordinator; information holder dan structurer. Service provider tidak masuk bersih."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Komposisi vs agregasi",
+   "belakang": "Komposisi (belah ketupat penuh): bagian mati bersama keseluruhan. Agregasi (kosong): bagian tetap hidup sendiri."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga gaya kendali",
+   "belakang": "Terpusat, didelegasikan, tersebar. Didelegasikan adalah pilihan awal untuk T4; tersebar dihindari."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat lapisan",
+   "belakang": "Presentation, application services, domain services, technical services."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Model domain anemik",
+   "belakang": "Semua perilaku menumpuk di pengendali; objek domain hanya kantong data, sehingga kolaborasi dan abstraksi tidak berlaku."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tanda visibility di diagram kelas",
+   "belakang": "Minus tersembunyi (private), plus terbuka (public), pagar protected."
   }
  ],
  "soal": [
@@ -708,19 +769,19 @@
    "id": "b07-1",
    "level": 1,
    "tipe": "pg",
-   "soal": "Strategi integrasi yang hanya membutuhkan stub dan tidak membutuhkan driver adalah",
+   "soal": "Pada diagram kelas toko daring, sebuah Pesanan memuat banyak ItemPesanan, dan ItemPesanan tidak punya makna bila Pesanan dihapus. Relasi yang paling tepat dari Pesanan ke ItemPesanan adalah",
    "pilihan": [
-    "bottom-up",
-    "top-down",
-    "big bang",
-    "sandwich"
+    "Komposisi",
+    "Agregasi",
+    "Generalisasi",
+    "Dependensi"
    ],
-   "jawaban": "top-down",
-   "pembahasan": "Top-down dimulai dari lapisan atas sehingga lapisan bawah yang belum digabung diganti stub. Bottom-up butuh driver."
+   "jawaban": "Komposisi",
+   "pembahasan": "Bagian yang tidak bermakna tanpa keseluruhannya digambar dengan komposisi (belah ketupat penuh). Agregasi dipakai bila bagian tetap hidup sendiri."
   },
   {
    "id": "b07-2",
-   "level": 2,
+   "level": 1,
    "tipe": "benar-salah",
    "soal": [
     {
@@ -730,47 +791,50 @@
     {
      "t": "list",
      "items": [
-      "A. Test integrasi yang mengganti semua tetangga dengan stub tetap menangkap cacat antarmuka.",
-      "B. Cacat waktu mencakup data yang dibaca sebelum diperbarui.",
-      "C. Test sistem untuk KNF terukur dijalankan di lingkungan yang menyerupai lingkungan pakai.",
-      "D. Test integrasi cukup menguji jalur normal antarmuka."
+      "A. Enkapsulasi berarti objek lain boleh membaca atribut private lewat tanda minus.",
+      "B. Late binding memungkinkan pengirim pesan tidak bercabang menurut jenis penerima.",
+      "C. Kontrak objek menjelaskan cara data disimpan.",
+      "D. Gaya kendali tersebar dianjurkan karena alurnya mudah diikuti."
      ]
     }
    ],
-   "jawaban": "A salah, B benar, C benar, D salah",
-   "pembahasan": "A: stub menutupi cacat. D: kegagalan yang disengaja dan cabang fragmen juga perlu diuji."
+   "jawaban": "A salah, B benar, C salah, D salah",
+   "pembahasan": "A salah: atribut private dilindungi objek. C salah: kontrak menyatakan syarat pakai dan pasca-akibat tanpa cara. D salah: tersebar justru menyulitkan penelusuran."
   },
   {
    "id": "b07-3",
    "level": 2,
    "tipe": "isian",
-   "soal": "Repositori menyimpan jatuh_tempo sebagai tanggal tetapi cari mengembalikannya sebagai teks. Sebutkan golongan cacat antarmuka ini.",
+   "soal": "Sebuah kelas Toko hanya menyimpan data dan semua logika perhitungan diskon ditaruh di satu kelas pengendali. Rancangan seperti ini disebut model domain apa? Jawab dengan satu kata sifat.",
    "cek": [
     {
-     "label": "Golongan",
+     "label": "Jenis model domain",
      "teks": [
-      "salah paham",
-      "misunderstanding"
+      "anemik",
+      "anemic"
      ]
     }
    ],
-   "jawaban": "salah paham",
-   "pembahasan": "Pemanggil menganggap cari mengembalikan tanggal, padahal mengembalikan teks: anggapan keliru tentang perilaku yang dipanggil."
+   "jawaban": "anemik",
+   "pembahasan": "Perilaku menumpuk di pengendali sementara objek domain hanya menyimpan data: model domain anemik."
   },
   {
    "id": "b07-4",
-   "level": 3,
-   "tipe": "hitungan",
-   "soal": "Pada mesin tiket dengan koin 1000 dan 500, penumpang menekan stasiun 4 (Rp3.000), lalu memasukkan empat koin 1000. Berapa rupiah kembalian yang diharapkan?",
+   "level": 2,
+   "tipe": "isian",
+   "soal": "Dalam kartu CRC, kelas Kasir butuh bantuan kelas Struk dan kelas Pembayaran untuk memenuhi tanggung jawabnya. Kolom kartu mana yang berisi Struk dan Pembayaran? Jawab dengan nama kolom.",
    "cek": [
     {
-     "label": "Kembalian",
-     "nilai": 1000,
-     "satuan": "rupiah"
+     "label": "Nama kolom",
+     "teks": [
+      "kolaborator",
+      "collaborators",
+      "collaborator"
+     ]
     }
    ],
-   "jawaban": "1000",
-   "pembahasan": "Koin yang masuk 4 × 1.000 = 4.000; harga 3.000; kembalian 4.000 − 3.000 = 1.000."
+   "jawaban": "Kolaborator",
+   "pembahasan": "Kolom Collaborators berisi kandidat kelas lain yang diperlukan kelas ini."
   }
  ]
 }

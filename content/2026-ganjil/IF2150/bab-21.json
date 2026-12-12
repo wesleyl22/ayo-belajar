@@ -1,0 +1,884 @@
+{
+ "id": "bab-21",
+ "nomor": 21,
+ "judul": "Otomasi pengujian dan manajemen konfigurasi",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-17",
+  "bab-18",
+  "bab-20"
+ ],
+ "sumber": "Slide 13x02 Otomasi Pengujian dan Manajemen Konfigurasi, hlm. 1–48; tambahan dari deck 2025 13a (empat aktivitas SCM, perubahan, build, rilis)",
+ "satuKalimat": "Test dijalankan ulang otomatis oleh pipeline CI pada tiap merge, sedangkan manajemen konfigurasi menjaga butir, baseline, perubahan, dan rilis dapat ditelusuri dan diaudit.",
+ "jembatan": "Test dari [[bab-18]] sampai [[bab-20]] baru berguna bila berjalan lagi pada tiap perubahan. Bab ini mengotomasikannya lewat pipeline CI, menangani flaky test, menelusuri cacat sampai rilis, lalu menaruhnya dalam kerangka manajemen konfigurasi. Kendali versi dari [[bab-17]] menjadi bahan dasar manajemen perubahan dan versi di sini. Berikutnya, [[bab-22]] mengelola banyak varian produk dari satu platform.",
+ "bagian": [
+  {
+   "judul": "Pengujian regresi",
+   "blok": [
+    {
+     "t": "istilah",
+     "judul": "Istilah otomasi dan konfigurasi",
+     "items": [
+      {
+       "term": "Continuous integration",
+       "en": "continuous integration (CI)",
+       "arti": "Praktik menggabungkan perubahan ke cabang utama sering-sering dengan build dan test otomatis pada tiap commit."
+      },
+      {
+       "term": "Flaky test",
+       "en": "flaky test",
+       "arti": "Test yang hasilnya berubah-ubah tanpa perubahan kode."
+      },
+      {
+       "term": "Butir konfigurasi",
+       "en": "software configuration item (SCI)",
+       "arti": "Segala hasil kerja yang dikelola versinya: kode, dokumen, test, data, konfigurasi."
+      },
+      {
+       "term": "Baseline",
+       "en": "baseline",
+       "arti": "Tonggak yang ditandai butir konfigurasi yang sudah ditinjau dan disetujui; perubahan sesudahnya lewat prosedur formal."
+      },
+      {
+       "term": "Komite kendali perubahan",
+       "en": "change control board (CCB)",
+       "arti": "Pihak yang menimbang dampak dan memutuskan apakah suatu perubahan dikerjakan."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Test yang ditulis sekali harus berjalan lagi pada tiap perubahan, juga ketika tidak ada anggota tim yang ingat menjalankannya. Pertanyaan pembuka: siapa yang menjalankan test I-6 minggu depan, dan kapan? Jawabannya adalah otomasi."
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Pengujian regresi",
+     "x": "Menjalankan ulang test case setelah perubahan, untuk memeriksa bahwa yang sebelumnya benar tetap benar. Pemicunya: fitur baru, perbaikan cacat (misalnya cari yang kini mengembalikan tanggal), dan perubahan lingkungan seperti versi Python, pustaka, atau basis data. Regresi bukan tingkat pengujian tersendiri."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Cara",
+      "Yang dijalankan",
+      "Kapan masuk akal"
+     ],
+     "baris": [
+      [
+       "Semua (retest all)",
+       "Seluruh test suite",
+       "Selesai dalam beberapa menit"
+      ],
+      [
+       "Terpilih (selection)",
+       "Test yang berkaitan dengan kode yang berubah",
+       "Test suite terlalu lama untuk tiap perubahan"
+      ],
+      [
+       "Terurut (prioritization)",
+       "Semua; yang paling mungkin gagal lebih dulu",
+       "Umpan balik pertama perlu cepat"
+      ]
+     ],
+     "caption": "Tiga cara menjalankan ulang (pemilihan dan pengurutan di Google: Leong dkk., 2019)"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Risiko pemilihan",
+     "x": "Bila berkas yang berubah adalah repositori_peminjaman.py, pemilihan menjalankan test repositori dan mungkin melewatkan test kembalikan, tempat cacat antarmuka muncul. Di mesin sendiri boleh menjalankan sebagian test, misalnya pytest -k kembalikan, atau --lf untuk test yang gagal terakhir. Pada tiap merge: semua."
+    },
+    {
+     "t": "langkah",
+     "judul": "Tiap cacat mendapat test",
+     "items": [
+      {
+       "judul": "Tulis test",
+       "x": "Test yang menangkap cacat itu tinggal di test suite selamanya."
+      },
+      {
+       "judul": "Lihat gagal",
+       "x": "Jalankan terhadap kode yang masih cacat. Bila lulus, test itu tidak menguji cacat tersebut."
+      },
+      {
+       "judul": "Perbaiki",
+       "x": "Ubah kodenya."
+      },
+      {
+       "judul": "Lihat lulus",
+       "x": "Test yang sama kini lulus."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Continuous integration",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Praktik",
+      "Ukuran menurut DORA"
+     ],
+     "baris": [
+      [
+       "Penggabungan ke cabang utama",
+       "Sedikitnya sekali sehari"
+      ],
+      [
+       "Build dan test otomatis",
+       "Pada tiap commit; status terlihat oleh seluruh tim"
+      ],
+      [
+       "Lama pengujian",
+       "Beberapa menit; batas atas sekitar 10 menit"
+      ],
+      [
+       "Build yang rusak",
+       "Diperbaiki dalam beberapa menit, atau perubahannya dibatalkan"
+      ]
+     ],
+     "caption": "Praktik CI dengan ukurannya (DORA; Fowler, 2024)"
+    },
+    {
+     "t": "h",
+     "x": "Jebakan yang kerap terjadi"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Langkah build masih manual: mudah keliru dan tidak terdokumentasi.",
+      "Hanya pengujian end-to-end, tanpa unit test yang cepat.",
+      "Build rusak dibiarkan, bukan perubahannya dibatalkan.",
+      "Waktu pengujian dibiarkan makin lama.",
+      "Tanpa test suite otomatis, branch pendek kehilangan prasyaratnya."
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Keputusan",
+      "Pertanyaan"
+     ],
+     "baris": [
+      [
+       "Kapan berjalan",
+       "Pada tiap merge request? Pada push ke main? Pada tag?"
+      ],
+      [
+       "Lingkungan",
+       "Versi bahasa dan pustaka apa? Di mana dicatat?"
+      ],
+      [
+       "Urutan tahap",
+       "Pemeriksaan apa lebih dulu? Kapan berhenti?"
+      ],
+      [
+       "Laporan",
+       "Apa yang disimpan supaya peninjau melihat test yang gagal?"
+      ]
+     ],
+     "caption": "Empat keputusan dalam pipeline; berlaku di platform mana pun"
+    },
+    {
+     "t": "kode",
+     "bahasa": "yaml",
+     "x": "workflow:\n  rules:\n    - if: $CI_PIPELINE_SOURCE == \"merge_request_event\"\n    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH\n    - if: $CI_COMMIT_TAG\n\ndefault:\n  image: python:3.13-slim\n  before_script:\n    - pip install -r requirements-dev.txt\n\nstages: [periksa, uji-unit, uji-integrasi]",
+     "caption": "Kapan dan di lingkungan apa (ilustrasi GitLab CI, bukan templat wajib; berkas ini diberi versi dan ditinjau seperti kode)"
+    },
+    {
+     "t": "kode",
+     "bahasa": "yaml",
+     "x": "format-dan-lint:\n  stage: periksa\n  script:\n    - ruff format --check .\n    - ruff check .\n\nunit:\n  stage: uji-unit\n  script:\n    - pytest tests/unit --junitxml=laporan-unit.xml\n  artifacts:\n    when: always\n    reports: {junit: laporan-unit.xml}",
+     "caption": "Tahap dan laporan; job integrasi serupa dengan tests/integrasi"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 214\"><title>Jalur sebuah merge request melewati tiga tahap pipeline dan hanya digabung bila semuanya berhasil</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-ungu\" x=\"20\" y=\"30\" width=\"120\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"80.0\" y=\"57.0\" text-anchor=\"middle\">Merge request</text><rect class=\"isi-biru\" x=\"170\" y=\"30\" width=\"110\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"225.0\" y=\"57.0\" text-anchor=\"middle\">periksa</text><rect class=\"isi-biru\" x=\"320\" y=\"30\" width=\"110\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"375.0\" y=\"57.0\" text-anchor=\"middle\">uji-unit</text><rect class=\"isi-biru\" x=\"470\" y=\"30\" width=\"110\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"525.0\" y=\"57.0\" text-anchor=\"middle\">uji-integrasi</text><rect class=\"isi-hijau\" x=\"600\" y=\"30\" width=\"100\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"650.0\" y=\"57.0\" text-anchor=\"middle\">merge ke main</text><line class=\"garis\" x1=\"140\" y1=\"52\" x2=\"170\" y2=\"52\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"280\" y1=\"52\" x2=\"320\" y2=\"52\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"430\" y1=\"52\" x2=\"470\" y2=\"52\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"580\" y1=\"52\" x2=\"600\" y2=\"52\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"225.0\" y1=\"74\" x2=\"225.0\" y2=\"124\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"170\" y=\"124\" width=\"110\" height=\"34\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"225.0\" y=\"146\" text-anchor=\"middle\">gagal: berhenti</text><line class=\"garis-putus\" x1=\"375.0\" y1=\"74\" x2=\"375.0\" y2=\"124\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"320\" y=\"124\" width=\"110\" height=\"34\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"375.0\" y=\"146\" text-anchor=\"middle\">gagal: berhenti</text><line class=\"garis-putus\" x1=\"525.0\" y1=\"74\" x2=\"525.0\" y2=\"124\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"470\" y=\"124\" width=\"110\" height=\"34\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"525.0\" y=\"146\" text-anchor=\"middle\">gagal: berhenti</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"196\" text-anchor=\"middle\">syarat merge: pipeline berhasil; tanpa pipeline yang berhasil, merge ditolak</text></svg>",
+     "caption": "Tiap tahap yang gagal menghentikan pipeline dan memblokir merge"
+    },
+    {
+     "t": "h",
+     "x": "Pipeline dan aturan merge"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Aturan T9: main dilindungi; perubahan lewat merge request yang ditinjau.",
+      "Syarat tambahan: merge hanya bila pipeline berhasil (di GitLab: setelan Pipelines must succeed).",
+      "Peninjau tidak perlu menjalankan test sendiri dan dapat fokus pada pertanyaan yang tidak dapat dijawab mesin."
+     ]
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Perbaiki dalam menit",
+      "poin": [
+       "Didahulukan atas pekerjaan lain",
+       "Pegangan Fowler dan DORA"
+      ]
+     },
+     "kanan": {
+      "judul": "Atau batalkan",
+      "poin": [
+       "git revert: commit baru yang membalik isi commit penyebab",
+       "Riwayat tidak ditulis ulang",
+       "Perbaikan dilanjutkan di branch sendiri"
+      ]
+     }
+    },
+    {
+     "t": "h",
+     "x": "Menjaga pipeline tetap cepat"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Hapus test yang menguji hal yang sama berulang kali.",
+      "Pastikan unit test tidak menyentuh basis data atau jaringan.",
+      "Jalankan job secara paralel.",
+      "Pindahkan test yang lambat ke pipeline pada main atau terjadwal. Pertukarannya: cacat baru terlihat setelah merge, jadi siap membatalkan."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Langkah CI dan daily build pada kuliah sebelumnya",
+     "x": "Tujuh langkah CI: (1) ambil mainline ke ruang kerja pribadi; (2) build dan jalankan test; (3) ubah komponen; (4) build ulang dan jalankan test di ruang kerja pribadi, bila gagal lanjut menyunting; (5) setelah lulus, masukkan ke build system tanpa menetapkannya sebagai baseline baru; (6) build di build server dan jalankan test; (7) bila lulus, commit sebagai baseline baru pada mainline. Pada sistem besar atau bila platform eksekusi berbeda, dapat dipakai daily build pada waktu tetap, lalu tim penguji menjalankan test sistem terdefinisi. Keuntungan build sering: masalah interaksi komponen ditemukan awal, unit test didorong teliti, dan pengembang enggan merusak build."
+    }
+   ]
+  },
+  {
+   "judul": "Flaky test",
+   "blok": [
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Google",
+      "poin": [
+       "84% transisi lulus ke gagal disebabkan flaky test",
+       "16% test menunjukkan perilaku flaky"
+      ]
+     },
+     "kanan": {
+      "judul": "Proyek Java sumber terbuka dengan CI",
+      "poin": [
+       "18% eksekusi test suite gagal",
+       "13% dari kegagalan itu flaky",
+       "Akibat lain: warna merah tidak lagi dipercaya"
+      ]
+     }
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Penyebab",
+      "Porsi",
+      "Artinya"
+     ],
+     "baris": [
+      [
+       "Menunggu proses asinkron",
+       "45%",
+       "Hasil diperiksa sebelum prosesnya selesai"
+      ],
+      [
+       "Konkurensi",
+       "20%",
+       "Urutan antar-thread tidak dijamin"
+      ],
+      [
+       "Urutan test",
+       "12%",
+       "Hasil bergantung pada test sebelumnya"
+      ]
+     ],
+     "caption": "Penyebab flaky test (Luo dkk., 2014: 201 commit perbaikan). Pada proyek Python urutan test penyebab terbanyak (Gruber dkk., 2021)"
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "# repo (fake) menyimpan data di variabel modul\n_aktif = {}\n\n# test_a_pinjam.py\nrepo.tambah(\"A-017\", \"P-1\")\nassert repo.jumlah_aktif(\"A-017\") == 1\n\n# test_b_anggota_baru.py\nassert repo.jumlah_aktif(\"A-017\") == 0",
+     "caption": "Fake menyimpan data di variabel modul, dua test di dua berkas memakainya"
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "judul": "Hasil yang bergantung pada urutan",
+     "x": "Dijalankan dalam urutan b lalu a, keduanya lulus. Dalam urutan a lalu b, test b gagal dengan assert 1 == 0. Tidak ada kode yang berubah; yang berubah adalah urutan. Cacatnya di persiapan test."
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "# tests/conftest.py\n@pytest.fixture(autouse=True)\ndef repositori_kosong():\n    repo._aktif.clear()",
+     "caption": "Perbaikan: tiap test mulai dari fake kosong. Cari ketergantungan dengan urutan acak (contoh: pytest-randomly); JUnit dan Jest punya padanan @BeforeEach dan beforeEach"
+    },
+    {
+     "t": "langkah",
+     "judul": "Penanganan flaky test",
+     "items": [
+      {
+       "judul": "Pastikan gejalanya",
+       "x": "Jalankan ulang dengan kode yang sama."
+      },
+      {
+       "judul": "Catat sebagai issue",
+       "x": "Test, pipeline, dan dugaan penyebab."
+      },
+      {
+       "judul": "Karantina bila perlu",
+       "x": "Skip yang menyebut nomor issue. Tanpa issue dan penanggung jawab, itu sama dengan menghapus test."
+      },
+      {
+       "judul": "Perbaiki penyebabnya",
+       "x": "Bukan jeda lebih lama atau ulang otomatis."
+      }
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Menggolongkan kegagalan pipeline",
+     "soal": "Riwayat pipeline: (1) integrasi test_simpan_lalu_cari gagal hanya bila dua pipeline berjalan bersamaan; (2) unit semua test gagal sejak MR 25 mengubah requirements-dev.txt, tiap diulang; (3) unit test_jatuh_tempo_akhir_bulan gagal hanya pada pipeline tanggal 31; (4) e2e terjadwal test_bukti_tampil gagal 1 dari 10 putaran, elemen belum muncul setelah jeda 2 detik; (5) integrasi test_kembalikan_terlambat gagal tiap diulang sejak MR 27 mengubah hitung_denda; (6) periksa di main gagal karena MR 26 digabung tanpa menunggu pipeline. Golongkan tiap kegagalan, tentukan mana yang dibatalkan, dikarantina, atau diperbaiki segera.",
+     "langkah": [
+      {
+       "judul": "(1)",
+       "x": "Flaky, konkurensi atau data bersama basis data uji. Karantina dengan issue, lalu beri basis data atau transaksi sendiri tiap test."
+      },
+      {
+       "judul": "(2)",
+       "x": "Perubahan konfigurasi: MR 25 dibatalkan, perbaikan di branch sendiri."
+      },
+      {
+       "judul": "(3)",
+       "x": "Cacat kode: kegagalannya konsisten pada tanggal tertentu, jadi bukan acak, dan kodenya tidak menangani akhir bulan. Perbaiki segera."
+      },
+      {
+       "judul": "(4)",
+       "x": "Flaky, menunggu proses asinkron. Karantina dengan issue, lalu tunggu kondisi nyata, bukan jeda tetap."
+      },
+      {
+       "judul": "(5)",
+       "x": "Cacat kode dari MR 27: batalkan MR 27 atau perbaiki dalam menit."
+      },
+      {
+       "judul": "(6)",
+       "x": "Proses: merge tanpa menunggu pipeline. Aktifkan syarat pipeline berhasil lalu perbaiki main."
+      }
+     ],
+     "jawaban": "Cacat kode: 3 dan 5. Flaky: 1 (data bersama) dan 4 (asinkron). Perubahan konfigurasi atau proses: 2 dan 6. Batalkan 2 dan 5; karantina 1 dan 4; perbaiki segera 3 dan 6."
+    }
+   ]
+  },
+  {
+   "judul": "Menelusuri cacat sampai rilis",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 168\"><title>Rantai dari kegagalan di pipeline sampai tag rilis</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-merah\" x=\"14\" y=\"40\" width=\"104\" height=\"70\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"66\" y=\"68\" text-anchor=\"middle\">Kegagalan</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"66\" y=\"90\" text-anchor=\"middle\">pipeline MR 17 gagal</text><line class=\"garis\" x1=\"118\" y1=\"75\" x2=\"131\" y2=\"75\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"131\" y=\"40\" width=\"104\" height=\"70\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"183\" y=\"68\" text-anchor=\"middle\">Issue #31</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"183\" y=\"90\" text-anchor=\"middle\">cacat dan dampak</text><line class=\"garis\" x1=\"235\" y1=\"75\" x2=\"248\" y2=\"75\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"248\" y=\"40\" width=\"104\" height=\"70\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"300\" y=\"68\" text-anchor=\"middle\">Commit test</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"300\" y=\"90\" text-anchor=\"middle\">test merah</text><line class=\"garis\" x1=\"352\" y1=\"75\" x2=\"365\" y2=\"75\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"365\" y=\"40\" width=\"104\" height=\"70\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"417\" y=\"68\" text-anchor=\"middle\">Commit perbaikan</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"417\" y=\"90\" text-anchor=\"middle\">pipeline hijau</text><line class=\"garis\" x1=\"469\" y1=\"75\" x2=\"482\" y2=\"75\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"482\" y=\"40\" width=\"104\" height=\"70\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"534\" y=\"68\" text-anchor=\"middle\">MR 18</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"534\" y=\"90\" text-anchor=\"middle\">ditinjau, merge</text><line class=\"garis\" x1=\"586\" y1=\"75\" x2=\"599\" y2=\"75\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"599\" y=\"40\" width=\"104\" height=\"70\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"651\" y=\"68\" text-anchor=\"middle\">Tag v0.3.0</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"651\" y=\"90\" text-anchor=\"middle\">catatan rilis #31</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"150\" text-anchor=\"middle\">tiap mata rantai menjawab satu pertanyaan; satu yang hilang memutus penelusuran</text></svg>",
+     "caption": "Rantai dari kegagalan sampai tag"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Mata rantai",
+      "Isi",
+      "Menjawab"
+     ],
+     "baris": [
+      [
+       "Kegagalan",
+       "Pipeline MR 17 gagal pada test baca-ulang",
+       "Di mana pertama terlihat?"
+      ],
+      [
+       "Issue #31",
+       "Reproduksi, harapan dan hasil, KF-09",
+       "Apa cacatnya, apa dampaknya?"
+      ],
+      [
+       "Commit test",
+       "test(repositori): ...; pipeline merah",
+       "Test menangkap cacat?"
+      ],
+      [
+       "Commit perbaikan",
+       "fix(repositori): ...; pipeline hijau",
+       "Perbaikan berhasil?"
+      ],
+      [
+       "MR 18",
+       "Ditinjau; merge commit",
+       "Siapa meninjau?"
+      ],
+      [
+       "Tag v0.3.0",
+       "Catatan rilis menyebut #31",
+       "Versi mana memuat perbaikan?"
+      ]
+     ],
+     "caption": "Rantai penelusuran. Nomor issue, MR, dan tag adalah contoh"
+    },
+    {
+     "t": "kode",
+     "bahasa": "text",
+     "x": "*   e41c0a2 Merge branch 'perbaikan/31-tanggal-repositori'\n|\\\n| * 9b7d215 fix(repositori): ubah jatuh_tempo menjadi tanggal\n| * 3fa8c90 test(repositori): baca kembali peminjaman\n|/\n* 7c22e19 feat(sirkulasi): pengembalian dengan denda (#24)",
+     "caption": "Rantai di riwayat versi: git log --oneline --graph"
+    },
+    {
+     "t": "h",
+     "x": "Mata rantai yang hilang"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Commit tanpa Refs: kode tidak terhubung ke laporan.",
+      "Perbaikan tanpa test regresi: cacat yang sama dapat kembali.",
+      "Issue ditutup tanpa menyebut MR: letak perbaikan ditebak.",
+      "Squash merge: bukti test dulu dan kontribusi tiap anggota hilang."
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Manajemen konfigurasi",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Perangkat lunak sering berubah, sehingga sistem dapat dianggap sebagai kumpulan versi yang masing-masing harus dirawat dan dikelola. Versi mewujudkan usulan perubahan, perbaikan cacat, dan adaptasi untuk perangkat keras dan sistem operasi berbeda. Manajemen konfigurasi (CM) menyangkut kebijakan, proses, dan alat untuk mengelola sistem perangkat lunak yang berubah; tanpanya mudah kehilangan jejak perubahan dan versi komponen yang termasuk dalam tiap versi sistem."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kegiatan",
+      "Wujud di repositori tim"
+     ],
+     "baris": [
+      [
+       "Identifikasi",
+       "Isi repositori, .gitignore, penomoran versi"
+      ],
+      [
+       "Kendali",
+       "Issue, MR yang ditinjau, main dilindungi, syarat pipeline berhasil"
+      ],
+      [
+       "Pencatatan status",
+       "Riwayat pipeline, papan issue, catatan rilis"
+      ],
+      [
+       "Audit",
+       "Fungsional dan fisik"
+      ],
+      [
+       "Rilis dan pengiriman",
+       "Tag, artefak build, catatan rilis"
+      ]
+     ],
+     "caption": "Lima kegiatan SCM di repositori tim (SWEBOK V4.0, bab 8; IEEE 828-2012 tidak aktif sejak 30 Maret 2023)"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Butir",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "Kode sumber",
+       "perpustakaan/"
+      ],
+      [
+       "Dokumen",
+       "SKPL, DPPL (Markdown)"
+      ],
+      [
+       "Test suite",
+       "tests/unit, tests/integrasi, tabel test case sistem"
+      ],
+      [
+       "Konfigurasi pipeline",
+       "Berkas pipeline, misalnya .gitlab-ci.yml"
+      ],
+      [
+       "Versi ketergantungan",
+       "Berkas versi pasti seperti requirements-dev.txt, serta versi lingkungan pipeline"
+      ],
+      [
+       "Konfigurasi aplikasi",
+       "Kebijakan denda awal sebagai data (KNF-04)"
+      ]
+     ],
+     "caption": "Butir konfigurasi (SCI). Pada kuliah sebelumnya: program (sumber dan eksekutabel), dokumentasi (teknis dan pengguna), dan data"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Baseline",
+      "Isi",
+      "Di mata kuliah ini"
+     ],
+     "baris": [
+      [
+       "Fungsional",
+       "Kebutuhan yang disetujui",
+       "SKPL yang ditinjau (T5)"
+      ],
+      [
+       "Alokasi",
+       "Kebutuhan yang dialokasikan ke elemen",
+       "DPPL yang dievaluasi (T8)"
+      ],
+      [
+       "Produk",
+       "Wujud produk yang diserahkan",
+       "Versi ber-tag, pipeline berhasil"
+      ]
+     ],
+     "caption": "Tiga baseline formal (SEBoK)"
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Baseline pada kuliah sebelumnya",
+     "x": "Baseline adalah tonggak pengembangan yang ditandai penyerahan satu atau lebih butir konfigurasi. Hasil kerja baru menjadi baseline setelah ditinjau dan disetujui. Setelah baseline ditetapkan, tiap permintaan perubahan harus dievaluasi dan diverifikasi dengan prosedur formal sebelum diproses."
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "judul": "Perubahan setelah baseline",
+     "x": "Kebutuhan boleh berubah, tetapi tidak diam-diam. Contoh: pustakawan memastikan bacaan setelah 30 hari pada KF-09b. Lalu ada satu issue dan satu MR yang mengubah SKPL, matriks keterlacakan, dan test case. Baris U5 sudah ditandai bergantung pada bacaan itu."
+    },
+    {
+     "t": "kode",
+     "bahasa": "text",
+     "x": "v0.3.0 (2026-11-27)\n\nPerbaikan\n- Denda dihitung benar untuk peminjaman yang dibaca dari basis data (#31)\n\nFitur\n- Perpanjangan peminjaman, paling banyak dua kali (#28)",
+     "caption": "Catatan rilis: pencatatan status yang ditulis manusia, disusun dari commit feat dan fix di antara dua tag"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Audit fungsional (FCA)",
+      "poin": [
+       "Versi memenuhi kebutuhan yang diklaim?",
+       "Tiap KF yang diklaim: ada test yang menelusur dan lulus pada tag",
+       "Bukti: matriks, laporan pipeline, hasil test sistem"
+      ]
+     },
+     "kanan": {
+      "judul": "Audit fisik (PCA)",
+      "poin": [
+       "Yang terpasang sama dengan yang tercatat?",
+       "Dibangun dari tag v0.3.0",
+       "Versi ketergantungan sesuai berkas"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Build yang dapat diulang",
+     "x": "Tag yang sama, versi pasti, dan lingkungan tercatat menghasilkan produk yang sama. Karena itu versi pasti tiap ketergantungan dicatat dalam berkas, misalnya requirements-dev.txt, dan versi lingkungan pipeline juga ditetapkan. Memasang dari laptop anggota membuat audit fisik tidak dapat dijawab."
+    },
+    {
+     "t": "h",
+     "x": "Empat aktivitas dan lima tugas SCM pada kuliah sebelumnya"
+    },
+    {
+     "t": "p",
+     "x": "Ada dua pembagian yang dipakai di kuliah sebelumnya. Pertama, empat aktivitas SCM: manajemen perubahan, manajemen versi, pembangunan sistem, dan manajemen rilis. Kedua, lima tugas: identifikasi, kendali versi, kendali perubahan, audit konfigurasi, dan pelaporan. Soal UAS tahun lalu meminta empat aktivitas SCM beserta cara kelompok menerapkannya."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Aktivitas",
+      "Artinya",
+      "Wujud di repositori tim"
+     ],
+     "baris": [
+      [
+       "Manajemen perubahan (change management)",
+       "Mencatat permintaan perubahan dari pelanggan dan pengembang, menaksir biaya dan dampak, memutuskan apakah dan kapan dikerjakan",
+       "Issue dan merge request yang ditinjau; komite kendali perubahan atau tim produk yang memutuskan"
+      ],
+      [
+       "Manajemen versi (version management)",
+       "Melacak banyak versi komponen dan memastikan perubahan pengembang berbeda tidak saling mengganggu",
+       "Git: branch pendek, merge request, riwayat commit"
+      ],
+      [
+       "Pembangunan sistem (system building)",
+       "Merakit komponen, data, dan pustaka, lalu mengompilasi dan menautkannya menjadi sistem yang dapat dijalankan",
+       "Pipeline CI dan build dari tag dengan versi ketergantungan tertentu"
+      ],
+      [
+       "Manajemen rilis (release management)",
+       "Menyiapkan perangkat lunak untuk rilis eksternal dan mencatat versi yang dirilis",
+       "Tag, artefak build, dan catatan rilis"
+      ]
+     ],
+     "caption": "Empat aktivitas SCM menurut Sommerville, dipetakan ke repositori tim"
+    },
+    {
+     "t": "h",
+     "x": "Proses manajemen perubahan"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Dimulai saat pelanggan menyerahkan formulir permintaan perubahan (CRF): laporan bug dengan gejalanya, atau permintaan fungsi tambahan.",
+      "Permintaan diperiksa sahih atau tidak; tidak semua perlu tindakan. Lalu modul yang terdampak dinilai dan biayanya ditaksir.",
+      "Komite kendali perubahan (CCB) atau kelompok pengembangan produk menimbang akibat tidak mengubah, manfaat, jumlah pengguna terdampak, biaya, dan siklus rilis produk.",
+      "Pada metode agile, pelanggan terlibat langsung memutuskan; perubahan perbaikan perangkat lunak seperti refactoring diserahkan kepada pemrogram.",
+      "Riwayat perubahan tiap komponen disebut derivation history."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Pembangunan sistem dan rilis pada kuliah sebelumnya",
+     "x": "Pembangunan melibatkan tiga platform: sistem pengembangan, build server, dan lingkungan target; alat build berbicara dengan manajemen versi karena komponen diambil dari repositori. Fitur alat build: pembuatan skrip build, integrasi manajemen versi, kompilasi ulang seminimal mungkin (dengan tanda tangan berupa timestamp atau checksum sumber), pembuatan sistem eksekutabel, otomasi test, laporan, dan dokumentasi catatan rilis. Rilis mayor membawa fungsi baru, rilis minor memperbaiki bug. Isi rilis: berkas konfigurasi, berkas data, program instalasi, dokumentasi, dan kemasan. Pelanggan tidak selalu memasang tiap rilis, jadi rilis baru tidak boleh mengandalkan rilis sebelumnya. Rilis harus terdokumentasi supaya dapat dibuat ulang persis, termasuk versi sistem operasi, pustaka, dan kompilator."
+    },
+    {
+     "t": "contoh",
+     "judul": "Menjawab empat aktivitas SCM dan penerapan oleh kelompok",
+     "soal": "Sebutkan empat aktivitas SCM dan jelaskan bagaimana kelompokmu menerapkannya pada proyek.",
+     "langkah": [
+      {
+       "judul": "Sebut keempatnya",
+       "x": "Manajemen perubahan, manajemen versi, pembangunan sistem, manajemen rilis."
+      },
+      {
+       "judul": "Kaitkan tiap aktivitas dengan bukti",
+       "x": "Perubahan: issue dan MR yang ditinjau. Versi: Git dengan branch pendek. Pembangunan: pipeline CI. Rilis: tag dan catatan rilis."
+      },
+      {
+       "judul": "Tunjuk artefak nyata",
+       "x": "Sebut nomor issue, nama branch, nama job pipeline, dan tag dari repositori kelompok, bukan jawaban umum."
+      }
+     ],
+     "jawaban": "Empat aktivitas beserta bukti nyata di repositori kelompok untuk masing-masing."
+    },
+    {
+     "t": "contoh",
+     "judul": "Menelusuri cacat perpanjangan",
+     "soal": "Laporan pustakawan: peminjaman P-7 jatuh tempo 20 November, diperpanjang pada 18 November, jatuh tempo barunya 2 Desember. KP-04-01: jatuh tempo baru adalah jatuh tempo lama ditambah 14 hari. Versi terpasang v0.3.0. Tulis issue, tentukan tingkat test regresi, susun commit, MR, tag, dan baris catatan rilis, dan tentukan baseline yang terdampak.",
+     "langkah": [
+      {
+       "judul": "Cacat",
+       "x": "20 Nov + 14 hari adalah 4 Des, bukan 2 Des. Angka 2 Des sama dengan tanggal perpanjangan 18 Nov + 14 hari: jatuh tempo dihitung dari tanggal perpanjangan, bukan dari jatuh tempo lama."
+      },
+      {
+       "judul": "Issue",
+       "x": "Judul: jatuh tempo baru salah pada perpanjangan. Langkah: perpanjang P-7 pada 18 Nov. Harapan: 4 Des. Hasil: 2 Des. Terdampak: KP-04-01."
+      },
+      {
+       "judul": "Test regresi",
+       "x": "Unit pada fungsi hitung jatuh tempo, data jatuh tempo 20 Nov dan tanggal perpanjangan 18 Nov, diharapkan 4 Des. Jalankan dulu terhadap kode yang masih cacat; harus gagal."
+      },
+      {
+       "judul": "Commit, MR, tag, catatan rilis",
+       "x": "test(perpanjangan) lalu fix(perpanjangan) dengan Refs ke issue, satu MR ditinjau, tag v0.3.1, baris catatan rilis: jatuh tempo baru dihitung dari jatuh tempo lama (#nomor)."
+      },
+      {
+       "judul": "Baseline",
+       "x": "Baseline produk (versi ber-tag) terdampak. SKPL tidak berubah karena KP-04-01 sudah benar."
+      }
+     ],
+     "jawaban": "Jatuh tempo benar 4 Des; test unit gagal dulu; baseline produk berubah menjadi v0.3.1."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Tugas 10",
+     "x": "Unit test dari tabel partisi dan batas termasuk jalur eksepsi; test integrasi dengan rencana per irisan; test case sistem per skenario yang dijalankan dengan hasil tercatat; pipeline CI yang menjalankan test pada tiap merge request dengan merge disyaratkan pipeline berhasil; argumen kecukupan; dan sedikitnya satu cacat yang ditelusuri sampai tag. Dikumpulkan minggu 16; rincian dan rubrik ada di dokumen tugas."
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "x": "Manajemen konfigurasi keluar di UAS 2005/06, 2006/07, dan 2025/26 (empat aktivitas SCM dan penerapannya pada proyek kelompok)."
+    }
+   ]
+  },
+  {
+   "judul": "Kesalahan yang berulang dan pertanyaan penutup",
+   "blok": [
+    {
+     "t": "list",
+     "urut": true,
+     "items": [
+      "Pipeline hanya berjalan pada main.",
+      "Gagal lalu diulang sampai hijau.",
+      "Test regresi tidak pernah dilihat gagal.",
+      "Versi ketergantungan tidak ditetapkan.",
+      "Build rusak dibiarkan berhari-hari.",
+      "Fake atau basis data uji dipakai bersama tanpa dikosongkan.",
+      "SKPL disunting tanpa issue dan MR.",
+      "Aplikasi dipasang dari laptop anggota."
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Tiga pertanyaan penutup",
+     "soal": "(1) Dua MR masing-masing lulus pipeline. Setelah keduanya digabung, main gagal. Bagaimana mungkin? (2) Test regresi Anda lulus pada commit sebelum perbaikan. Apa artinya? (3) Server menjalankan kode yang tidak cocok dengan tag mana pun. Audit apa yang gagal dan kebiasaan apa yang mencegahnya?",
+     "langkah": [
+      {
+       "judul": "(1)",
+       "x": "Keduanya diuji terhadap main yang lama; kombinasinya belum pernah diuji. Cegah dengan mewajibkan MR mutakhir terhadap main atau antrean merge."
+      },
+      {
+       "judul": "(2)",
+       "x": "Test itu tidak menguji cacatnya, jadi belum melindungi dari kemunculan ulang."
+      },
+      {
+       "judul": "(3)",
+       "x": "Audit fisik gagal. Cegah dengan hanya memasang artefak yang dibangun pipeline dari tag, tidak dari laptop anggota."
+      }
+     ],
+     "jawaban": "(1) kombinasi belum diuji; (2) test tidak menangkap cacat; (3) audit fisik, pasang hanya dari tag."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Regresi: semua, terpilih, atau terurut; tiap cacat mendapat test yang terlebih dulu dilihat gagal.",
+  "CI: build dan test otomatis tiap commit, pipeline bertahap, merge hanya bila pipeline berhasil, build rusak diperbaiki dalam menit atau dibatalkan dengan revert.",
+  "Flaky test dinilai dari penyebab (asinkron, konkurensi, urutan); tangani dengan issue, karantina bernomor, dan perbaikan penyebab.",
+  "Penelusuran cacat: kegagalan, issue, commit test, commit perbaikan, MR, tag; tiap mata rantai wajib ada.",
+  "SCM: lima kegiatan 2026 dan empat aktivitas Sommerville (perubahan, versi, pembangunan, rilis); butir, tiga baseline, audit fungsional dan fisik.",
+  "Build dapat diulang: tag, versi pasti, lingkungan tercatat; pemasangan dari laptop anggota membuat audit fisik tak terjawab."
+ ],
+ "flashcard": [
+  {
+   "jenis": "konsep",
+   "depan": "Tiga cara menjalankan ulang test",
+   "belakang": "Semua (retest all), terpilih (selection), terurut (prioritization)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Urutan memperbaiki cacat",
+   "belakang": "Tulis test, lihat gagal, perbaiki, lihat lulus."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Praktik CI menurut DORA",
+   "belakang": "Merge sedikitnya sekali sehari; build dan test tiap commit; pengujian beberapa menit; build rusak diperbaiki dalam menit atau dibatalkan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat keputusan pipeline",
+   "belakang": "Kapan berjalan, lingkungan, urutan tahap, laporan."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "git revert",
+   "belakang": "Commit baru yang membalik isi commit penyebab; riwayat tidak ditulis ulang."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga penyebab flaky test terbanyak",
+   "belakang": "Menunggu proses asinkron (45%), konkurensi (20%), urutan test (12%)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Penanganan flaky test",
+   "belakang": "Pastikan gejala, catat issue, karantina bernomor, perbaiki penyebab."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Rantai penelusuran cacat",
+   "belakang": "Kegagalan, issue, commit test, commit perbaikan, MR, tag."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat aktivitas SCM (Sommerville)",
+   "belakang": "Manajemen perubahan, manajemen versi, pembangunan sistem, manajemen rilis."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima tugas SCM (kuliah sebelumnya)",
+   "belakang": "Identifikasi, kendali versi, kendali perubahan, audit konfigurasi, pelaporan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga baseline formal",
+   "belakang": "Fungsional (SKPL), alokasi (DPPL), produk (versi ber-tag)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Audit fungsional dan fisik",
+   "belakang": "Fungsional: versi memenuhi kebutuhan yang diklaim. Fisik: yang terpasang sama dengan yang tercatat."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b21-1",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Empat aktivitas SCM menurut Sommerville adalah",
+   "pilihan": [
+    "manajemen perubahan, manajemen versi, pembangunan sistem, manajemen rilis",
+    "identifikasi, kendali, pencatatan status, audit",
+    "unit, integrasi, sistem, penerimaan",
+    "commit, push, pull, merge"
+   ],
+   "jawaban": "manajemen perubahan, manajemen versi, pembangunan sistem, manajemen rilis",
+   "pembahasan": "Pilihan kedua adalah sebagian dari lima kegiatan 2026, ketiga tingkat pengujian, keempat istilah Git."
+  },
+  {
+   "id": "b21-2",
+   "level": 2,
+   "tipe": "benar-salah",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Tentukan benar atau salah:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A. Test regresi baru perlu dilihat gagal terhadap kode yang masih cacat.",
+      "B. Flaky test yang dikarantina tanpa issue dan penanggung jawab sama dengan menghapus test.",
+      "C. Aplikasi boleh dipasang dari laptop anggota selama kodenya sama.",
+      "D. Build rusak sebaiknya dibiarkan sampai ada waktu memperbaikinya."
+     ]
+    }
+   ],
+   "jawaban": "A benar, B benar, C salah, D salah",
+   "pembahasan": "C: audit fisik tidak dapat dijawab. D: perbaiki dalam menit atau batalkan."
+  },
+  {
+   "id": "b21-3",
+   "level": 2,
+   "tipe": "isian",
+   "soal": "Perintah Git yang membuat commit baru yang membalik isi commit penyebab, tanpa menulis ulang riwayat, adalah git ...",
+   "cek": [
+    {
+     "label": "Perintah",
+     "teks": [
+      "revert",
+      "git revert"
+     ]
+    }
+   ],
+   "jawaban": "revert",
+   "pembahasan": "git revert menambah commit pembalik. Reset menulis ulang riwayat."
+  },
+  {
+   "id": "b21-4",
+   "level": 3,
+   "tipe": "hitungan",
+   "soal": "KP-04-01 menyatakan jatuh tempo baru sama dengan jatuh tempo lama ditambah 14 hari. Peminjaman jatuh tempo 20 November 2026 diperpanjang pada 18 November. Pada tanggal berapa di bulan Desember seharusnya jatuh tempo barunya?",
+   "cek": [
+    {
+     "label": "Tanggal di Desember",
+     "nilai": 4
+    }
+   ],
+   "jawaban": "4",
+   "pembahasan": "20 November ditambah 14 hari: 10 hari sampai 30 November, sisa 4 hari, jadi 4 Desember."
+  }
+ ]
+}

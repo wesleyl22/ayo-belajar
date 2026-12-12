@@ -13,7 +13,7 @@
  "soal": [
   {
    "id": "uas2-1",
-   "bab": "bab-01",
+   "bab": "bab-05",
    "level": 1,
    "tipe": "pg",
    "poin": 5,
@@ -35,7 +35,7 @@
   },
   {
    "id": "uas2-2",
-   "bab": "bab-03",
+   "bab": "bab-07",
    "level": 2,
    "tipe": "benar-salah",
    "poin": 8,
@@ -65,7 +65,7 @@
   },
   {
    "id": "uas2-3",
-   "bab": "bab-02",
+   "bab": "bab-06",
    "level": 1,
    "tipe": "pg",
    "poin": 5,
@@ -87,7 +87,7 @@
   },
   {
    "id": "uas2-4",
-   "bab": "bab-03",
+   "bab": "bab-07",
    "level": 2,
    "tipe": "benar-salah",
    "poin": 8,
@@ -117,7 +117,7 @@
   },
   {
    "id": "uas2-5",
-   "bab": "bab-11",
+   "bab": "bab-13",
    "level": 2,
    "tipe": "hitungan",
    "poin": 8,
@@ -143,7 +143,7 @@
   },
   {
    "id": "uas2-6",
-   "bab": "bab-11",
+   "bab": "bab-13",
    "level": 3,
    "tipe": "uraian",
    "poin": 15,
@@ -199,7 +199,7 @@
   },
   {
    "id": "uas2-7",
-   "bab": "bab-05",
+   "bab": "bab-18",
    "level": 2,
    "tipe": "hitungan",
    "poin": 8,
@@ -221,7 +221,7 @@
   },
   {
    "id": "uas2-8",
-   "bab": "bab-13",
+   "bab": "bab-15",
    "level": 1,
    "tipe": "pg",
    "poin": 5,
@@ -243,7 +243,7 @@
   },
   {
    "id": "uas2-9",
-   "bab": "bab-09",
+   "bab": "bab-17",
    "level": 1,
    "tipe": "pg",
    "poin": 5,
@@ -265,7 +265,7 @@
   },
   {
    "id": "uas2-10",
-   "bab": "bab-08",
+   "bab": "bab-21",
    "level": 2,
    "tipe": "pg",
    "poin": 5,
@@ -287,7 +287,7 @@
   },
   {
    "id": "uas2-11",
-   "bab": "bab-01",
+   "bab": "bab-05",
    "level": 3,
    "tipe": "uraian",
    "poin": 20,

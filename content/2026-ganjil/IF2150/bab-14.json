@@ -1,684 +1,542 @@
 {
  "id": "bab-14",
  "nomor": 14,
- "judul": "Konstruksi perangkat lunak",
+ "judul": "Model data",
  "ujian": [
   "uas"
  ],
  "prasyarat": [
-  "bab-09",
-  "bab-12",
+  "bab-11",
   "bab-13"
  ],
- "sumber": "Slide 11x01 Konstruksi Perangkat Lunak, hlm. 1–41; deck 2025 hlm. 8 dan 33 sebagai kutipan pendukung",
- "satuKalimat": "Konstruksi mengubah DPPL menjadi kode yang tertelusur ke rancangan, memakai standar koding yang ditegakkan alat, dan memeriksa kode buatan AI seperti kode orang lain.",
- "jembatan": "[[bab-13]] menilai rancangan sebelum dibangun, dan bab ini membangunnya menjadi kode. Berikutnya, kendali versi ([[bab-09]]) mengatur bagaimana tim mengubah kode itu bersama, dan pengujian ([[bab-05]], [[bab-06]]) menurunkan kasus uji untuk hitung_denda.",
+ "sumber": "Slide 09x02 Model Data, hlm. 1–42",
+ "satuKalimat": "Model data memetakan kelas entitas ke tabel dengan satu fakta di satu tempat, menjaga aturan lewat batasan dan transaksi, dan menuliskan keputusan simpan atau hitung beserta alasannya.",
+ "jembatan": "[[bab-13]] menunjukkan bahwa keadaan Peminjaman harus bertahan setelah sistem mati; bab ini menyimpannya. Berikutnya, [[bab-15]] memeriksa arsitektur, model struktural, perilaku, dan data sebagai satu DPPL.",
  "bagian": [
   {
-   "judul": "Konstruksi dan rancangan",
+   "judul": "Data yang harus bertahan",
    "blok": [
     {
      "t": "istilah",
-     "judul": "Istilah konstruksi",
+     "judul": "Istilah model data",
      "items": [
       {
-       "term": "Konstruksi",
-       "en": "software construction",
-       "arti": "Pembuatan rinci perangkat lunak yang berjalan lewat coding, verifikasi, pengujian unit, pengujian integrasi, dan debugging."
+       "term": "Data persisten",
+       "en": "persistent data",
+       "arti": "Data yang bertahan melewati penyalaan ulang; memori program tidak memenuhi syarat."
       },
       {
-       "term": "Build",
-       "en": "build",
-       "arti": "Proses menyusun sistem yang dapat dijalankan dengan mengompilasi dan menautkan komponen, pustaka luar, dan berkas konfigurasi."
+       "term": "Basis data",
+       "en": "database",
+       "arti": "Kumpulan data terkelola yang dijaga oleh perangkat lunak khusus."
       },
       {
-       "term": "Penyembunyian informasi",
-       "en": "information hiding",
-       "arti": "Satu keputusan rancangan dijadikan rahasia di balik antarmuka modul."
+       "term": "Kunci primer",
+       "en": "primary key (PK)",
+       "arti": "Kolom yang mengidentifikasi satu baris."
       },
       {
-       "term": "Standar koding",
-       "en": "coding standard",
-       "arti": "Keputusan tim tentang penamaan, tata letak, struktur, eksepsi, komentar, dan bahasa nama, yang diambil sekali lalu ditegakkan alat."
+       "term": "Kunci asing",
+       "en": "foreign key (FK)",
+       "arti": "Kolom yang merujuk kunci primer di tabel lain."
       },
       {
-       "term": "Pre-commit hook",
-       "en": "pre-commit hook",
-       "arti": "Pemeriksaan otomatis yang menggagalkan commit bila ada yang gagal."
+       "term": "Normalisasi",
+       "en": "normalization",
+       "arti": "Teknik menguraikan tabel agar satu fakta ada di satu tempat."
       },
       {
-       "term": "Definition of Done",
-       "en": "definition of done",
-       "arti": "Daftar syarat yang harus terpenuhi sebelum sebuah modul dinyatakan selesai."
+       "term": "Batasan",
+       "en": "constraint",
+       "arti": "Aturan domain yang ditulis sekali dan ditegakkan bagi semua program yang mengakses basis data."
       },
       {
-       "term": "Refactoring",
-       "en": "refactoring",
-       "arti": "Mengubah struktur dalam kode tanpa mengubah perilakunya yang tampak dari luar."
+       "term": "Transaksi",
+       "en": "transaction",
+       "arti": "Beberapa langkah yang berhasil semua atau dibatalkan semua."
       }
      ]
     },
     {
      "t": "p",
-     "x": "Pertanyaan pemanasan: bisakah tim lain mulai menulis kode dari DPPL kita hari ini, tanpa penjelasan lisan? Pertanyaan yang akan mereka ajukan lebih dulu menjadi agenda bab ini: dari mana tiap berkas berasal, aturan apa yang berlaku di tim, dan bagaimana kita tahu kodenya benar."
+     "x": "Keadaan gerbang imigrasi hidup di memori: saat program dimatikan keadaannya hilang dan penumpang berikutnya dilayani dari Siaga. Peminjaman berbeda. Senin Budi meminjam buku dan membawanya pulang; Selasa pagi server dinyalakan ulang dan sistem masih harus tahu siapa memegangnya. Pertanyaan bab ini: di mana keadaan Peminjaman disimpan, dan dalam bentuk apa?"
     },
     {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 124\"><title>Rantai artefak dari SKPL sampai kode, makin rinci ke kanan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"10\" y=\"40\" width=\"110\" height=\"40\" rx=\"10\"/><text class=\"teks tebal\" x=\"65.0\" y=\"65.0\" text-anchor=\"middle\">SKPL</text><line class=\"garis\" x1=\"120\" y1=\"60\" x2=\"150\" y2=\"60\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"150\" y=\"40\" width=\"110\" height=\"40\" rx=\"10\"/><text class=\"teks tebal\" x=\"205.0\" y=\"65.0\" text-anchor=\"middle\">Model</text><line class=\"garis\" x1=\"260\" y1=\"60\" x2=\"290\" y2=\"60\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"290\" y=\"40\" width=\"110\" height=\"40\" rx=\"10\"/><text class=\"teks tebal\" x=\"345.0\" y=\"65.0\" text-anchor=\"middle\">Arsitektur</text><line class=\"garis\" x1=\"400\" y1=\"60\" x2=\"430\" y2=\"60\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"430\" y=\"40\" width=\"110\" height=\"40\" rx=\"10\"/><text class=\"teks tebal\" x=\"485.0\" y=\"65.0\" text-anchor=\"middle\">DPPL</text><line class=\"garis\" x1=\"540\" y1=\"60\" x2=\"570\" y2=\"60\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"570\" y=\"40\" width=\"110\" height=\"40\" rx=\"10\"/><text class=\"teks tebal\" x=\"625.0\" y=\"65.0\" text-anchor=\"middle\">Kode</text><text class=\"teks-redup teks-kecil\" x=\"10\" y=\"18\" text-anchor=\"start\">lebih abstrak</text><text class=\"teks-redup teks-kecil\" x=\"710\" y=\"18\" text-anchor=\"end\">lebih rinci</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"108\" text-anchor=\"middle\">Tiap kotak adalah rancangan; yang berbeda hanya tingkat abstraksinya</text></svg>",
-     "caption": "Kode adalah tingkat rancangan yang cukup tepat untuk dikompilasi dan dijalankan"
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Data persisten, basis data, DBMS",
+     "x": "Data persisten bertahan melewati penyalaan ulang. Basis data adalah kumpulan data terkelola yang dijaga perangkat lunak khusus, yaitu sistem pengelola basis data (DBMS, database management system), misalnya PostgreSQL atau SQLite."
     },
     {
      "t": "box",
      "jenis": "intuisi",
-     "judul": "Kode adalah rancangan, build adalah kompilasi",
-     "x": "Menurut Reeves (1992), kode sumber adalah bagian dari rancangan, dan menulis kode adalah kegiatan rancangan yang terakhir. Build dikerjakan alat, murah, dan dapat diulang; yang mahal adalah menulis kode yang benar dan memeriksanya. Cacat dapat menyeberang dari tingkat mana pun: pada Mariner I (1962), rumus yang ditulis tangan diterjemahkan keliru oleh pemrogram dan wahana dihancurkan beberapa menit setelah peluncuran."
-    },
-    {
-     "t": "list",
-     "urut": true,
-     "judul": "Dua akibat",
-     "items": [
-      "Keputusan saat menulis kode adalah keputusan rancangan, sehingga harus dapat ditelusuri ke kebutuhan.",
-      "Cacat pada kode dapat berasal dari tingkat rancangan mana pun, termasuk SKPL."
-     ]
-    },
-    {
-     "t": "box",
-     "jenis": "definisi",
-     "judul": "Konstruksi (SWEBOK V4.0, Bab 4)",
-     "x": "Pembuatan rinci perangkat lunak yang berjalan melalui gabungan coding, verifikasi, pengujian unit, pengujian integrasi, dan debugging. Perancangan tingkat fungsi (struktur data, urutan pemeriksaan, nama) terjadi di dalam konstruksi. Mudah atau sulitnya kode diuji ditentukan saat kode ditulis. Dua keluarannya: program yang berjalan dan riwayat perubahannya, dinilai pada tugas T9."
-    },
-    {
-     "t": "banding",
-     "kiri": {
-      "judul": "Testing",
-      "poin": [
-       "Tujuannya menunjukkan bahwa ada cacat",
-       "Kasus uji yang berhasil adalah yang menemukan cacat",
-       "Dirancang sebelum atau sesudah kode ditulis"
-      ]
-     },
-     "kanan": {
-      "judul": "Debugging",
-      "poin": [
-       "Dimulai setelah ada kegagalan",
-       "Tujuannya menemukan penyebab cacat",
-       "Dua langkah: menemukan cacat, lalu memperbaikinya"
-      ]
-     }
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Fondasi",
-      "Pertanyaan pemeriksa"
-     ],
-     "baris": [
-      [
-       "Meminimalkan kerumitan",
-       "Dapatkah anggota lain memahami modul ini tanpa bertanya kepada penulisnya?"
-      ],
-      [
-       "Mengantisipasi perubahan",
-       "Bagian mana yang paling mungkin berubah?"
-      ],
-      [
-       "Konstruksi untuk verifikasi",
-       "Bagaimana cacat pada unit ini akan ditemukan?"
-      ],
-      [
-       "Penggunaan ulang aset",
-       "Apa yang sudah tersedia?"
-      ],
-      [
-       "Penerapan standar",
-       "Aturan mana yang berlaku di tim ini?"
-      ]
-     ],
-     "caption": "Lima fondasi konstruksi (SWEBOK V4.0)"
+     "judul": "Letak basis data pada rancangan",
+     "x": "Meja sirkulasi memakai server aplikasi (LayananSirkulasi, LayarSirkulasi, kelas domain Peminjaman dan Anggota), yang berbicara dengan server basis data berisi tabel peminjaman, anggota, dan lainnya lewat RepositoriPeminjaman. Kelas domain tidak menyebut basis data; repositori yang menerjemahkan antara objek dan baris tabel."
     },
     {
      "t": "box",
      "jenis": "catatan",
-     "judul": "Modularitas dan biaya",
-     "x": "Biaya per modul turun saat modul makin banyak, tetapi biaya integrasi naik. Biaya total punya wilayah minimum di antara keduanya, sehingga jumlah modul yang tepat bukan yang terbanyak. Pada penyembunyian informasi, satu keputusan rancangan (algoritma, struktur data, detail antarmuka eksternal, kebijakan alokasi sumber daya) dijadikan rahasia modul, dan klien hanya melihat antarmuka. Pada kasus perpustakaan, tarif denda adalah rahasia di balik KebijakanDenda; pemanggil hitung_denda tidak tahu dari mana tarif berasal (KNF-04)."
+     "judul": "Basis data relasional",
+     "x": "Data disimpan sebagai tabel: baris adalah satu fakta, kolom adalah satu ciri. Model relasional dirumuskan E. F. Codd pada 1970, dan bahasa aksesnya, SQL, kini standar ISO/IEC 9075. Basis data diajarkan semester depan, jadi di sini cukup tabel, baris, kolom, dan kunci."
     }
    ]
   },
   {
-   "judul": "Dari DPPL ke kode",
+   "judul": "Anomali pada satu tabel besar",
    "blok": [
+    {
+     "t": "p",
+     "x": "Percobaan pertama: semua hal dalam satu baris, yaitu id, anggota, surel, kode eksemplar, judul, dan pengarang. Budi muncul pada beberapa baris, begitu pula buku dan pengarangnya. Tiga masalah muncul."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 190\"><title>Fakta anggota yang sama muncul di tiga baris tabel besar</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-toska\" x=\"20\" y=\"20\" width=\"50\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"45.0\" y=\"39.0\" text-anchor=\"middle\">id</text><rect class=\"isi-toska\" x=\"70\" y=\"20\" width=\"120\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"130.0\" y=\"39.0\" text-anchor=\"middle\">anggota</text><rect class=\"isi-toska\" x=\"190\" y=\"20\" width=\"130\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"255.0\" y=\"39.0\" text-anchor=\"middle\">surel</text><rect class=\"isi-toska\" x=\"320\" y=\"20\" width=\"120\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"380.0\" y=\"39.0\" text-anchor=\"middle\">kode</text><rect class=\"isi-toska\" x=\"440\" y=\"20\" width=\"160\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"520.0\" y=\"39.0\" text-anchor=\"middle\">judul</text><rect class=\"kotak\" x=\"20\" y=\"52\" width=\"50\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"45.0\" y=\"70.0\" text-anchor=\"middle\">1</text><rect class=\"isi-biru\" x=\"70\" y=\"52\" width=\"120\" height=\"26\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"130.0\" y=\"70.0\" text-anchor=\"middle\">Budi</text><rect class=\"isi-biru\" x=\"190\" y=\"52\" width=\"130\" height=\"26\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"255.0\" y=\"70.0\" text-anchor=\"middle\">budi@std</text><rect class=\"kotak\" x=\"320\" y=\"52\" width=\"120\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"380.0\" y=\"70.0\" text-anchor=\"middle\">EKS-0001</text><rect class=\"kotak\" x=\"440\" y=\"52\" width=\"160\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"520.0\" y=\"70.0\" text-anchor=\"middle\">Basis Data</text><rect class=\"kotak\" x=\"20\" y=\"82\" width=\"50\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"45.0\" y=\"100.0\" text-anchor=\"middle\">2</text><rect class=\"isi-biru\" x=\"70\" y=\"82\" width=\"120\" height=\"26\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"130.0\" y=\"100.0\" text-anchor=\"middle\">Budi</text><rect class=\"isi-biru\" x=\"190\" y=\"82\" width=\"130\" height=\"26\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"255.0\" y=\"100.0\" text-anchor=\"middle\">budi@std</text><rect class=\"kotak\" x=\"320\" y=\"82\" width=\"120\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"380.0\" y=\"100.0\" text-anchor=\"middle\">EKS-0107</text><rect class=\"kotak\" x=\"440\" y=\"82\" width=\"160\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"520.0\" y=\"100.0\" text-anchor=\"middle\">Soft. Eng.</text><rect class=\"kotak\" x=\"20\" y=\"112\" width=\"50\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"45.0\" y=\"130.0\" text-anchor=\"middle\">5</text><rect class=\"isi-biru\" x=\"70\" y=\"112\" width=\"120\" height=\"26\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"130.0\" y=\"130.0\" text-anchor=\"middle\">Budi</text><rect class=\"isi-biru\" x=\"190\" y=\"112\" width=\"130\" height=\"26\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"255.0\" y=\"130.0\" text-anchor=\"middle\">budi@std</text><rect class=\"kotak\" x=\"320\" y=\"112\" width=\"120\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"380.0\" y=\"130.0\" text-anchor=\"middle\">EKS-0230</text><rect class=\"kotak\" x=\"440\" y=\"112\" width=\"160\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"520.0\" y=\"130.0\" text-anchor=\"middle\">Object Design</text><rect class=\"garis-putus\" x=\"65\" y=\"48\" width=\"260\" height=\"96\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"195\" y=\"168\" text-anchor=\"middle\">satu fakta (surel Budi) di tiga baris</text></svg>",
+     "caption": "Budi muncul pada tiga baris; surelnya tersimpan tiga kali"
+    },
     {
      "t": "tabel",
      "kepala": [
-      "Artefak DPPL",
-      "Wujud di kode",
-      "Yang diperiksa"
+      "Anomali",
+      "Kejadian",
+      "Akibat"
      ],
      "baris": [
       [
-       "Diagram komponen dan lapisan",
-       "Satu direktori per lapisan, satu modul per komponen",
-       "Arah import sama dengan arah kebergantungan"
+       "Anomali ubah",
+       "Budi mengganti surelnya; petugas memperbaiki satu baris padahal Budi muncul pada tiga baris",
+       "Dua surel untuk satu orang, dan tidak ada yang tahu mana yang benar"
       ],
       [
-       "Tanggung jawab dan model kelas",
-       "Fungsi publik pada modul; kelas bila bahasa tim berorientasi objek",
-       "Tiap fungsi publik tertelusur ke satu tanggung jawab"
+       "Anomali sisip",
+       "Perpustakaan membeli buku baru dan ingin mencatat eksemplarnya sebelum ada yang meminjam",
+       "Buku tidak dapat dicatat tanpa peminjaman; jalan keluarnya data sampah"
       ],
       [
-       "Model data",
-       "Definisi data, misalnya struktur record",
-       "Pendalaman ada di mata kuliah Basis Data"
-      ],
-      [
-       "Kebutuhan nonfungsional",
-       "Konfigurasi, data kebijakan, pilihan pustaka",
-       "Tiap KNF tertelusur ke keputusan konstruksi"
-      ],
-      [
-       "Diagram sekuens",
-       "Urutan pemanggilan di dalam operasi; fragmen alt dan opt menjadi cabang; jalur eksepsi menjadi penanganan eksepsi",
-       "Tiap pesan menjadi pemanggilan"
-      ],
-      [
-       "Mesin keadaan",
-       "Satu objek menerima kejadian; listener untuk reaksi masuk dan keluar keadaan",
-       "Status hanya diubah objek itu; tiap aksi punya listener"
+       "Anomali hapus",
+       "Dewi mengembalikan buku dan petugas menghapus barisnya karena peminjaman selesai",
+       "Sistem kehilangan pengetahuan bahwa buku itu ada: eksemplar dan ketiga pengarangnya"
       ]
      ],
-     "caption": "Pemetaan artefak DPPL ke kode"
+     "caption": "Anomali ubah, sisip, dan hapus"
     },
     {
      "t": "box",
      "jenis": "penting",
-     "judul": "Periksa dari dua arah",
-     "x": "Berkas tanpa asal di DPPL berarti keputusan yang belum tercatat. Artefak DPPL tanpa wujud di kode berarti pekerjaan yang belum dikerjakan, atau rancangan yang tidak dapat dikonstruksi."
+     "judul": "Sumber ketiganya",
+     "x": "Satu baris memuat tiga jenis fakta: fakta peminjaman, fakta anggota, dan fakta buku. Ubah berarti banyak tempat; sisip dan hapus saling terikat. Perbaikannya: satu fakta di satu tempat, bagian lain merujuknya. Tekniknya disebut normalisasi; teorinya di kuliah basis data."
     },
     {
-     "t": "h",
-     "x": "Sekuens ke kode"
+     "t": "box",
+     "jenis": "intuisi",
+     "judul": "Siapa menentukan siapa",
+     "x": "Jika A diketahui, apakah B pasti? Bila ya, B bergantung pada A. Contoh: id_anggota menentukan surel; kode_eksemplar menentukan buku, dan buku menentukan judul; id_pinjam menentukan anggota, eksemplar, tanggal, dan jatuh tempo."
     },
     {
-     "t": "kode",
-     "bahasa": "java",
-     "x": "public class Selection {\n    private Purchase myPurchase = new Purchase();\n    private Payment myPayment;\n    public void purchase() {\n        myPurchase.buyMajor();\n        myPurchase.buyMinor();\n        myPayment = new Payment(cashTender);\n    }\n}",
-     "caption": "Diagram sekuens dengan objek Selection, Purchase, dan Payment menjadi satu operasi: tiap pesan menjadi satu pemanggilan, dan pesan create menjadi pembuatan objek"
-    },
-    {
-     "t": "h",
-     "x": "Mesin keadaan ke kode"
-    },
-    {
-     "t": "kode",
-     "bahasa": "python",
-     "x": "def terima(self, kejadian):\n    dari, ke = self.saat_ini, self._tujuan(kejadian)\n    if ke is None:\n        return\n    self.saat_ini = ke\n    for p in self.pendengar:\n        p.pada_transisi(dari, ke, kejadian)",
-     "caption": "Satu objek menerima semua kejadian dan menyimpan keadaan; syarat jaga dihitung di _tujuan yang hanya membaca; reaksi ada di listener"
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 290\"><title>Hasil penguraian: anggota, peminjaman, eksemplar, buku, penulisan, pengarang, satu fakta di satu tempat</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"10\" y=\"20\" width=\"150\" height=\"90\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"85.0\" y=\"38\" text-anchor=\"middle\">anggota</text><line class=\"garis\" x1=\"10\" y1=\"46\" x2=\"160\" y2=\"46\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"18\" y=\"64\" text-anchor=\"start\">id  PK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"18\" y=\"82\" text-anchor=\"start\">nama</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"18\" y=\"100\" text-anchor=\"start\">surel</text><rect class=\"isi-kuning\" x=\"210\" y=\"20\" width=\"170\" height=\"162\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"295.0\" y=\"38\" text-anchor=\"middle\">peminjaman</text><line class=\"garis\" x1=\"210\" y1=\"46\" x2=\"380\" y2=\"46\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"218\" y=\"64\" text-anchor=\"start\">id  PK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"218\" y=\"82\" text-anchor=\"start\">id_anggota  FK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"218\" y=\"100\" text-anchor=\"start\">kode_eksemplar  FK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"218\" y=\"118\" text-anchor=\"start\">tanggal_pinjam</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"218\" y=\"136\" text-anchor=\"start\">jatuh_tempo</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"218\" y=\"154\" text-anchor=\"start\">tanggal_kembali  NULL</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"218\" y=\"172\" text-anchor=\"start\">status</text><rect class=\"isi-hijau\" x=\"430\" y=\"20\" width=\"130\" height=\"90\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"495.0\" y=\"38\" text-anchor=\"middle\">eksemplar</text><line class=\"garis\" x1=\"430\" y1=\"46\" x2=\"560\" y2=\"46\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"438\" y=\"64\" text-anchor=\"start\">kode  PK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"438\" y=\"82\" text-anchor=\"start\">isbn  FK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"438\" y=\"100\" text-anchor=\"start\">status</text><rect class=\"isi-ungu\" x=\"580\" y=\"20\" width=\"130\" height=\"72\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"645.0\" y=\"38\" text-anchor=\"middle\">buku</text><line class=\"garis\" x1=\"580\" y1=\"46\" x2=\"710\" y2=\"46\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"588\" y=\"64\" text-anchor=\"start\">isbn  PK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"588\" y=\"82\" text-anchor=\"start\">judul</text><rect class=\"isi-toska\" x=\"520\" y=\"150\" width=\"190\" height=\"90\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"615.0\" y=\"168\" text-anchor=\"middle\">penulisan</text><line class=\"garis\" x1=\"520\" y1=\"176\" x2=\"710\" y2=\"176\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"528\" y=\"194\" text-anchor=\"start\">isbn  PK, FK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"528\" y=\"212\" text-anchor=\"start\">id_pengarang  PK, FK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"528\" y=\"230\" text-anchor=\"start\">urutan</text><rect class=\"isi-ungu\" x=\"340\" y=\"190\" width=\"130\" height=\"72\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"405.0\" y=\"208\" text-anchor=\"middle\">pengarang</text><line class=\"garis\" x1=\"340\" y1=\"216\" x2=\"470\" y2=\"216\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"348\" y=\"234\" text-anchor=\"start\">id  PK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"348\" y=\"252\" text-anchor=\"start\">nama</text><line class=\"garis\" x1=\"210\" y1=\"60\" x2=\"160\" y2=\"60\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"380\" y1=\"60\" x2=\"430\" y2=\"60\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"560\" y1=\"60\" x2=\"580\" y2=\"60\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"185\" y=\"52\" text-anchor=\"middle\">1:*</text><text class=\"teks-redup teks-kecil\" x=\"405\" y=\"52\" text-anchor=\"middle\">*:1</text><text class=\"teks-redup teks-kecil\" x=\"570\" y=\"52\" text-anchor=\"middle\">*:1</text><line class=\"garis\" x1=\"645\" y1=\"150\" x2=\"645\" y2=\"100\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"520\" y1=\"220\" x2=\"470\" y2=\"220\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"10\" y=\"235\" text-anchor=\"start\">Panah: dari kunci asing (FK) ke kunci primer (PK)</text><text class=\"teks-redup teks-kecil\" x=\"10\" y=\"255\" text-anchor=\"start\">yang dirujuk. Sisi banyak memegang kunci asing.</text></svg>",
+     "caption": "Hasil penguraian; membaca siapa meminjam apa kini butuh penggabungan (join)"
     },
     {
      "t": "p",
-     "x": "Pada kasus perpustakaan, Koleksi menerima kejadian tentang eksemplar dan LayananKatalog adalah listener-nya (perbaikan T-5 pada [[bab-13]]). Status tidak diubah di luar terima()."
+     "x": "Tiga anomali hilang. Harganya: membaca siapa meminjam apa memerlukan penggabungan (join) beberapa tabel."
     },
     {
-     "t": "box",
-     "jenis": "jebakan",
-     "judul": "Aksi di dalam rantai if",
-     "x": "Pada contoh jam digital, satu loop berisi rantai if yang memeriksa pasangan keadaan dan kejadian lalu langsung menjalankan aksinya, misalnya TampilkanJam atau TambahkanMenit. Penentuan transisi dan reaksi bercampur, sehingga menambah satu reaksi berarti mengubah rantai if. Pisahkan penentuan transisi dari reaksi, seperti pada terima() di atas."
+     "t": "contoh",
+     "judul": "Menguraikan tabel peminjaman alat",
+     "soal": "peminjaman_alat(id_pinjam, nim, nama_mahasiswa, prodi, kode_alat, nama_alat, lokasi_lab, tanggal_pinjam). Satu NIM menentukan nama dan prodi; satu kode alat menentukan nama alat dan lokasi lab. (a) Beri satu contoh tiap anomali. (b) Uraikan, dan tulis kunci primer dan kunci asing tiap tabel.",
+     "langkah": [
+      {
+       "judul": "(a) Anomali",
+       "x": "Ubah: prodi seorang mahasiswa berganti, harus diubah di semua barisnya. Sisip: alat baru tidak dapat dicatat sebelum ada yang meminjam. Hapus: bila satu-satunya peminjaman alat dihapus, nama dan lokasi alat hilang."
+      },
+      {
+       "judul": "(b) Ketergantungan",
+       "x": "nim menentukan nama dan prodi; kode_alat menentukan nama alat dan lokasi lab."
+      },
+      {
+       "judul": "(b) Hasil",
+       "x": "mahasiswa(nim PK, nama, prodi); alat(kode_alat PK, nama_alat, lokasi_lab); peminjaman_alat(id_pinjam PK, nim FK, kode_alat FK, tanggal_pinjam). Bila satu alat punya beberapa unit fisik, pisahkan jenis alat dan unit alat, seperti eksemplar dan buku."
+      }
+     ],
+     "jawaban": "Tiga tabel: mahasiswa, alat, dan peminjaman_alat dengan nim dan kode_alat sebagai kunci asing."
     }
    ]
   },
   {
-   "judul": "Kasus perpustakaan: dari temuan ke kode",
+   "judul": "Dari kelas ke tabel",
    "blok": [
     {
      "t": "tabel",
      "kepala": [
-      "Temuan",
-      "Perbaikan yang dipakai"
+      "Jenis kelas",
+      "Tugasnya",
+      "Dipetakan?"
      ],
      "baris": [
       [
-       "T-1",
-       "Tarif dan ambang denda dibaca dari kebijakan denda yang disimpan sebagai data (KNF-04)"
+       "Entitas (entity)",
+       "Memegang data yang harus bertahan",
+       "Menjadi tabel: Anggota, Eksemplar, Peminjaman"
       ],
       [
-       "T-2",
-       "Pustakawan membenarkan kedua aturan: KF-09a (dosen bebas denda) dan KF-09b (tambahan Rp5.000 setelah 30 hari)"
+       "Batas (boundary)",
+       "Antarmuka dengan pengguna",
+       "Tidak: LayarSirkulasi"
       ],
       [
-       "T-3",
-       "Penyimpanan peminjaman melalui Peminjaman, tidak langsung dari LayananSirkulasi"
-      ],
-      [
-       "T-4",
-       "LayananSirkulasi memperoleh kuota dari Anggota; Anggota tidak lagi memakai Peminjaman"
-      ],
-      [
-       "T-5",
-       "Perubahan ketersediaan Koleksi diteruskan melalui antarmuka listener"
+       "Pengendali (controller)",
+       "Layanan yang mengatur alur",
+       "Tidak: LayananSirkulasi"
       ]
      ],
-     "caption": "Rancangan sirkulasi setelah evaluasi ([[bab-13]])"
+     "caption": "Tiap kelas entitas punya tabel, atau alasan tertulis mengapa tidak disimpan ([[bab-11]])"
     },
     {
-     "t": "kode",
-     "bahasa": "text",
-     "x": "perpustakaan/\n|-- penyajian/\n|   |-- layar_sirkulasi.py\n|   `-- layar_katalog.py\n|-- aplikasi/\n|   |-- layanan_sirkulasi.py\n|   `-- layanan_katalog.py\n|-- domain/\n|   |-- peminjaman.py\n|   |-- anggota.py\n|   |-- koleksi.py\n|   `-- kebijakan.py\n`-- data/\n    |-- repositori_peminjaman.py\n    `-- repositori_kebijakan.py",
-     "caption": "Struktur awal repositori: delapan berkas tertelusur ke komponen pada daftar kebergantungan; kebijakan.py dan repositori_kebijakan.py berasal dari entitas kebijakan pada perbaikan T-1, sehingga asalnya dicatat di DPPL; hitung_denda tetap di peminjaman.py sesuai DPPL"
+     "t": "p",
+     "x": "Kelas entitas perpustakaan: Anggota (nama, surel, status, bolehPinjam(), hitungKeterlambatan()) dengan subkelas Mahasiswa (nim), Dosen (nip), dan Staf (nip); Peminjaman (tanggalPinjam, jatuhTempo, tanggalKembali, status); Eksemplar (kode, status); Buku (isbn, judul); Pengarang (nama); Denda (hariTerlambat, tarifPerHari, jumlah, tanggalLunas). Anggota 1 ke banyak Peminjaman; Eksemplar 1 ke banyak Peminjaman; Buku 1 ke banyak Eksemplar; Peminjaman 1 ke 0..1 Denda; Buku banyak ke banyak Pengarang."
     },
     {
      "t": "list",
-     "urut": true,
-     "judul": "Kegiatan: turunkan struktur repositori tim",
+     "judul": "Tiga catatan pada diagram kelas",
      "items": [
-      "Buka DPPL yang baru dikumpulkan.",
-      "Tulis pohon direktori awal proyek, maksimal dua tingkat.",
-      "Di sebelah tiap direktori dan berkas, tulis artefak DPPL asalnya.",
-      "Tandai dengan ? tiap berkas tanpa asal dan tiap artefak DPPL tanpa berkas.",
-      "Tanda ? adalah daftar pekerjaan tim."
+      "Atribut turunan jumlahPinjamanAktif tidak digambar ulang. Disimpan atau dihitung adalah keputusan data, dibahas nanti.",
+      "Terlambat bukan kelas. Ia salah satu nilai status pada Peminjaman, dengan daur hidup dari mesin keadaan ([[bab-13]]).",
+      "Pengarang dulu atribut Buku. Karena bernilai banyak, ia menjadi tabel tersendiri. Model kelas dan model data harus tetap sepakat tentang nama dan isinya."
      ]
     },
     {
-     "t": "kode",
-     "bahasa": "python",
-     "x": "@dataclass(frozen=True)\nclass KebijakanDenda:  # KNF-04\n    tarif_harian: int  # KF-09; 0 untuk dosen (KF-09a)\n    ambang_tambahan: int  # KF-09b\n    tambahan: int  # KF-09b; 0 untuk dosen\n\ndef hitung_denda(jatuh_tempo, akhir, harga_buku, kebijakan):\n    telat = (akhir - jatuh_tempo).days\n    if telat <= 0:\n        return 0\n    denda = telat * kebijakan.tarif_harian\n    if telat > kebijakan.ambang_tambahan:\n        denda += kebijakan.tambahan\n    return min(denda, harga_buku)",
-     "caption": "hitung_denda setelah perbaikan: pengecualian dosen adalah nilai kebijakan (tarif 0 dan tambahan 0), bukan pernyataan if"
-    },
-    {
      "t": "tabel",
      "kepala": [
-      "Perubahan dari pseudokode",
-      "Fondasi"
-     ],
-     "baris": [
-      [
-       "Angka pindah ke data; KNF-04 terpenuhi dan T-1 tertutup",
-       "Mengantisipasi perubahan"
-      ],
-      [
-       "Pengecualian dosen menjadi nilai kebijakan, bukan pernyataan if",
-       "Mengantisipasi perubahan"
-      ],
-      [
-       "Tanggal akhir ditentukan pemanggil; fungsi tidak membaca jam sistem",
-       "Konstruksi untuk verifikasi"
-      ],
-      [
-       "V(G) turun dari 5 ke 3; batas min dan batas 30 hari tetap perlu diuji",
-       "Meminimalkan kerumitan"
-      ],
-      [
-       "Tiap baris tertelusur: komentar ke KF/KNF, commit ke T-1 dan T-2",
-       "Penerapan standar"
-      ]
-     ],
-     "caption": "Lima perubahan dan fondasi yang dilayani"
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Mengapa V(G) menjadi 3",
-     "x": "Keputusan tinggal dua: telat <= 0 dan telat > ambang. Pemeriksaan dosen dan pemeriksaan tanggal kembali pindah keluar dari fungsi. Angka contoh tetap sama: telat 40 hari, tarif 1.000, ambang 30, tambahan 5.000, harga buku 100.000 menghasilkan 45.000; dengan harga buku 30.000 menghasilkan 30.000; dengan kebijakan dosen (0 dan 0) menghasilkan 0."
-    }
-   ]
-  },
-  {
-   "judul": "Standar koding dan penegakannya",
-   "blok": [
-    {
-     "t": "tabel",
-     "kepala": [
-      "Keputusan",
-      "Contoh isi"
-     ],
-     "baris": [
-      [
-       "Penamaan",
-       "Berkas, fungsi, tipe, variabel, konstanta, branch"
-      ],
-      [
-       "Tata letak",
-       "Indentasi, panjang baris, urutan import"
-      ],
-      [
-       "Struktur",
-       "Lapisan tempat logika domain boleh berada; arah import"
-      ],
-      [
-       "Penanganan eksepsi",
-       "Di mana masukan divalidasi; eksepsi apa yang dilempar"
-      ],
-      [
-       "Komentar",
-       "Alasan dan rujukan KF/KNF, bukan pengulangan kode"
-      ],
-      [
-       "Bahasa nama",
-       "Nama domain mengikuti istilah SKPL dan DPPL"
-      ]
-     ],
-     "caption": "Standar koding: enam keputusan. Penamaan perlu ditetapkan untuk komponen pada model arsitektur lalu dirinci pada model tingkat komponen (deck 2025, 09 hlm. 8)"
-    },
-    {
-     "t": "kode",
-     "bahasa": "markdown",
-     "x": "## Standar koding tim\n- Nama domain mengikuti istilah SKPL dan DPPL.\n- Modul dan fungsi: snake_case; tipe: PascalCase; konstanta: HURUF_BESAR.\n- Lapisan: penyajian, aplikasi, domain, data. Tidak ada import ke arah sebaliknya.\n- Masukan divalidasi di lapisan aplikasi. Domain melempar eksepsi bernama.\n- Tidak ada except yang mengabaikan eksepsi.\n- Komentar menjelaskan alasan dan merujuk KF/KNF.\n- Tata letak ditentukan formatter, tidak dibahas dalam code review.",
-     "caption": "Contoh CONTRIBUTING.md; wajib ada di akar repositori T9"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Alat",
-      "Yang diperiksa",
-      "Kapan",
+      "Pada model kelas",
+      "Menjadi",
       "Contoh"
      ],
      "baris": [
       [
-       "EditorConfig",
-       "Indentasi, akhir baris",
-       "Saat mengetik",
-       ".editorconfig"
+       "Kelas entitas",
+       "Satu tabel",
+       "Eksemplar menjadi eksemplar"
       ],
       [
-       "Formatter",
-       "Tata letak",
-       "Saat menyimpan",
-       "Ruff, Black, Prettier"
+       "Atribut",
+       "Satu kolom (tipe, wajib isi)",
+       "jatuhTempo menjadi jatuh_tempo (tanggal, wajib)"
       ],
       [
-       "Linter",
-       "Pola berisiko, batas kerumitan",
-       "Sebelum commit",
-       "Ruff, ESLint"
+       "Identitas objek",
+       "Kunci primer",
+       "kode pada eksemplar"
       ],
       [
-       "Type checker",
-       "Ketidakcocokan tipe",
-       "Sebelum commit",
-       "mypy, TypeScript"
+       "Asosiasi 1 ke banyak",
+       "Kunci asing di sisi banyak",
+       "peminjaman.id_anggota"
       ],
       [
-       "Pemeriksa arsitektur",
-       "Arah import antarlapisan",
-       "Sebelum commit",
-       "import-linter, ArchUnit"
+       "Multiplisitas 0..1",
+       "Kolom boleh kosong (NULL)",
+       "tanggal_kembali"
       ],
       [
-       "Pre-commit hook",
-       "Menggagalkan commit bila pemeriksaan gagal",
-       "Sebelum commit",
-       "pre-commit"
+       "Banyak ke banyak",
+       "Tabel penghubung, dua kunci asing",
+       "penulisan(isbn, id_pengarang)"
+      ],
+      [
+       "Atribut asosiasi",
+       "Kolom pada tabel penghubung",
+       "urutan pada penulisan"
+      ],
+      [
+       "Asosiasi 1 ke 0..1",
+       "Kunci asing sekaligus kunci primer",
+       "denda.id_peminjaman"
+      ],
+      [
+       "Generalisasi",
+       "Satu tabel, kolom jenis",
+       "anggota.jenis"
+      ],
+      [
+       "Kelas batas, pengendali, operasi",
+       "Tidak dipetakan",
+       "bolehPinjam() menjadi kode"
       ]
      ],
-     "caption": "Penegakan otomatis"
+     "caption": "Aturan pemetaan model kelas ke model data"
     },
     {
      "t": "banding",
      "kiri": {
-      "judul": "Dapat diserahkan ke alat",
+      "judul": "Benar",
       "poin": [
-       "V(G): linter menggagalkan fungsi dengan V(G) di atas batas (McCabe, 1976: batas atas wajar 10)",
-       "Lapisan: pemeriksa arsitektur menolak import yang melanggar aturan, seperti T-3"
+       "peminjaman.kode_eksemplar",
+       "Satu eksemplar, banyak peminjaman sepanjang umurnya"
       ]
      },
      "kanan": {
-      "judul": "Tetap pekerjaan manusia",
+      "judul": "Salah",
       "poin": [
-       "T-1 dan T-2 berasal dari perbandingan dengan SKPL",
-       "Tidak ada alat yang melakukannya; itu tugas peninjau"
+       "eksemplar.id_peminjaman",
+       "Eksemplar hanya dapat punya satu peminjaman seumur hidupnya",
+       "Di sisi satu, sebuah sel harus memuat daftar: kembali ke tabel besar"
       ]
      }
     },
     {
-     "t": "tabel",
-     "kepala": [
-      "Kelas alat",
-      "Fondasi yang dilayani"
-     ],
-     "baris": [
-      [
-       "Editor atau IDE (navigasi, refactoring)",
-       "Meminimalkan kerumitan"
-      ],
-      [
-       "Package manager dan build tool (lock file)",
-       "Penggunaan ulang aset; build yang dapat diulang"
-      ],
-      [
-       "Formatter dan linter",
-       "Penerapan standar"
-      ],
-      [
-       "Type checker dan pemeriksa arsitektur",
-       "Konstruksi untuk verifikasi"
-      ],
-      [
-       "Debugger dan profiler",
-       "Konstruksi untuk verifikasi"
-      ],
-      [
-       "Testing framework",
-       "Konstruksi untuk verifikasi (topik Pengujian)"
-      ],
-      [
-       "Version control, GitLab atau GitHub",
-       "Semua fondasi"
-      ]
-     ],
-     "caption": "Alat bantu konstruksi"
+     "t": "box",
+     "jenis": "intuisi",
+     "judul": "Banyak ke banyak: buku dan pengarang",
+     "x": "Satu buku punya beberapa pengarang dan satu pengarang menulis beberapa buku, sehingga dibutuhkan tabel penghubung penulisan(isbn, id_pengarang, urutan). Satu baris penulisan adalah satu pasangan buku dan pengarang; urutan milik asosiasi, bukan milik buku atau pengarang."
     },
-    {
-     "t": "banding",
-     "kiri": {
-      "judul": "API dan eksepsi",
-      "poin": [
-       "API adalah kontrak antarmodul: mengubah signature fungsi publik mengubah kontrak bagi semua pemanggil",
-       "Masukan divalidasi di batas sistem; domain melempar eksepsi bernama bila prasyarat dilanggar"
-      ]
-     },
-     "kanan": {
-      "judul": "Konkurensi dan pustaka pihak ketiga",
-      "poin": [
-       "Konkurensi hanya bila KNF menuntutnya; kode konkuren jauh lebih sulit diuji",
-       "Pustaka pihak ketiga membawa soal lisensi, kebergantungan pada pemelihara lain, dan risiko software supply chain"
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "judul": "Konstruksi dengan asisten AI",
-   "blok": [
     {
      "t": "box",
      "jenis": "catatan",
-     "judul": "Data lapangan, dibaca hati-hati",
-     "x": "Semua angka di bagian ini berasal dari survei atau analisis repositori; hasilnya keterkaitan, bukan sebab-akibat. DORA 2025 (survei hampir 5.000 profesional): AI memperbesar kekuatan tim berkinerja tinggi dan juga memperbesar masalah tim yang bermasalah. Tiga dari tujuh kapabilitas dalam model DORA menjadi isi minggu ini: sikap terhadap AI yang jelas dan dikomunikasikan, praktik version control yang matang, dan bekerja dengan perubahan kecil (small batches)."
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Sumber",
-      "Temuan"
-     ],
-     "baris": [
-      [
-       "Stack Overflow Developer Survey 2026 (lebih dari 30.000 responden, pengembang manusia saja)",
-       "73 persen pengguna asisten atau agen AI memakainya tiap hari; 66 persen pengguna AI memakai coding agent; 93 persen responden menginginkan atribusi sumber agar dapat memercayai keluaran AI"
-      ],
-      [
-       "Veracode, Spring 2026",
-       "Kode lolos pemeriksaan sintaks naik dari sekitar 50 ke 95 persen (2023 sampai 2026), sedangkan lolos pemeriksaan keamanan tetap 45 sampai 55 persen; untuk Java hanya 29 persen"
-      ],
-      [
-       "GitClear 2026",
-       "Blok kode duplikat per sejuta baris berubah naik dari 40 ke 73 (2023 ke 2026); baris yang dipindahkan sebagai tanda refactoring turun dari 21 ke 3,8 persen dan baris hasil copy-paste naik dari 9 ke 16 persen (2022 ke 2026)"
-      ]
-     ],
-     "caption": "Pemakaian dan mutu kode buatan AI. Lolos sintaks kini hampir tidak membawa informasi tentang kebenaran"
-    },
-    {
-     "t": "box",
-     "jenis": "definisi",
-     "judul": "Refactoring (Fowler)",
-     "x": "Mengubah sistem perangkat lunak tanpa mengubah perilaku luar kode, sambil memperbaiki struktur dalamnya. Turunnya baris yang dipindahkan menunjukkan kode makin jarang dirapikan setelah ditulis."
-    },
-    {
-     "t": "list",
-     "urut": true,
-     "judul": "Aturan pemakaian asisten AI di IF2150",
-     "items": [
-      "Spesifikasi lebih dulu: minta kode hanya untuk unit yang tanggung jawabnya tertulis di DPPL, dan sertakan teks KF/KNF di prompt.",
-      "Tinjau seperti kode orang lain: pakai kategori temuan A sampai E; satu tugas coding agent sama dengan satu issue, supaya perubahannya cukup kecil untuk ditinjau.",
-      "Ungkapkan: catat tiap pemakaian bermakna di AI-USAGE.md. Saat memeriksa T9, pertanyaan asisten pengajar: jelaskan mengapa baris ini ada."
-     ]
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Kode",
-      "Kategori temuan"
-     ],
-     "baris": [
-      [
-       "A",
-       "Menyimpang dari rancangan"
-      ],
-      [
-       "B",
-       "Duplikasi"
-      ],
-      [
-       "C",
-       "Aturan bisnis yang hilang"
-      ],
-      [
-       "D",
-       "Masukan yang tidak divalidasi"
-      ],
-      [
-       "E",
-       "Eksepsi yang diabaikan tanpa pemberitahuan"
-      ]
-     ],
-     "caption": "Kategori A sampai E untuk audit kode buatan asisten"
-    },
-    {
-     "t": "kode",
-     "bahasa": "python",
-     "x": "def pinjamkan(id_anggota, id_eksemplar, hari_ini):\n    anggota = repo_anggota.cari(id_anggota)\n    eksemplar = repo_koleksi.cari(id_eksemplar)\n    tunggakan = 0\n    for p in repo_peminjaman.milik(id_anggota):\n        if p.tanggal_kembali is None and hari_ini > p.jatuh_tempo:\n            tunggakan += (hari_ini - p.jatuh_tempo).days * 1000\n    if tunggakan > 0:\n        return \"Anggota masih memiliki denda\"\n    try:\n        p = Peminjaman(anggota, eksemplar, hari_ini,\n                       hari_ini + timedelta(days=14))\n        repo_peminjaman.simpan(p)\n        eksemplar.status = \"dipinjam\"\n        repo_koleksi.simpan(eksemplar)\n    except Exception:\n        pass\n    return \"Berhasil\"",
-     "caption": "Kode di aplikasi/layanan_sirkulasi.py hasil prompt: buatkan fungsi pinjamkan(id_anggota, id_eksemplar, hari_ini) untuk sistem perpustakaan"
-    },
-    {
-     "t": "contoh",
-     "judul": "Audit pinjamkan",
-     "soal": "Tandai temuan pada kode di atas dengan kategori A sampai E, dan tulis perbaikan minimal untuk yang terberat.",
-     "langkah": [
-      {
-       "judul": "Temukan",
-       "x": "Kunci slide: blok try dengan except Exception lalu pass membuang semua kegagalan penyimpanan, namun fungsi tetap mengembalikan Berhasil (E); dan tidak ada pemeriksaan kuota padahal KF-07 mensyaratkannya (C). Analisis tambahan: tarif 1000 dihitung ulang di sini padahal hitung_denda sudah ada (B, dan melanggar KNF-04); id_anggota dan id_eksemplar tidak divalidasi (D); fungsi memanggil repositori langsung dan mengubah status eksemplar sendiri, sedangkan DPPL memberi tugas itu kepada Peminjaman dan Koleksi (A)."
-      },
-      {
-       "judul": "Perbaikan minimal",
-       "x": "Hapus blok try dan except sehingga eksepsi dari lapisan bawah sampai ke lapisan aplikasi dan ditangani sesuai standar (E). Tambahkan if jumlah_aktif >= anggota.kuota(): raise KuotaTerlampaui(id_anggota), dengan kuota dari Anggota sesuai T-4 (C, KF-07)."
-      }
-     ],
-     "jawaban": "Terberat: E, eksepsi ditelan sehingga kegagalan dilaporkan sebagai Berhasil; kuota (C) menyusul."
+     "judul": "Generalisasi",
+     "x": "Basis data relasional tidak mengenal pewarisan. Di sini dipakai satu tabel anggota dengan kolom jenis; nim atau nip dibiarkan kosong bila tidak berlaku."
     },
     {
      "t": "box",
      "jenis": "penting",
-     "judul": "Prosedurnya sama dengan evaluasi rancangan",
-     "x": "Yang berbeda hanya produk kerja yang ditinjau: temuan tetap bertujuh unsur, dengan kriteria dan bukti pada kode."
+     "judul": "Aturan sebagai data",
+     "x": "Kode yang menulis if jenis sama dengan MAHASISWA maka batas 10 membuat setiap perubahan kebijakan berarti mengubah dan menyebar ulang program. Sebagai data, cukup ubah satu baris tabel kebijakan_pinjam (jenis, kuota, masa_pinjam_hari: mahasiswa 10 dan 14, dosen 5 dan 30, staf 5 dan 14) atau tarif_denda (berlaku_mulai, tarif_per_hari: 2026-01-01 dan 1000). Nilai-nilai ini asumsi contoh."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Skema perpustakaan: sembilan tabel",
+     "x": "kebijakan_pinjam, tarif_denda, anggota, peminjaman, eksemplar, buku, pengarang, penulisan, dan denda. Kebijakan dan tarif tanpa kunci asing dan dibaca menurut tanggal. Tiap tabel berasal dari kelas, asosiasi, atau aturan domain; tabel tanpa asal perlu dipertanyakan."
+    },
+    {
+     "t": "contoh",
+     "judul": "Memetakan model kelas pesanan",
+     "soal": "Pelanggan (nama, surel) memiliki banyak Pesanan (tanggal, status). Satu pesanan memuat banyak Produk; tiap kemunculan punya jumlah dan harga satuan saat dipesan. Tiap pesanan memiliki paling banyak satu Pembayaran (tanggal, jumlah). Petakan ke tabel dengan kunci primer dan kunci asing.",
+     "langkah": [
+      {
+       "judul": "Entitas dan 1 ke banyak",
+       "x": "pelanggan(id PK, nama, surel); pesanan(id PK, id_pelanggan FK, tanggal, status); produk(id PK, nama, ...)."
+      },
+      {
+       "judul": "Banyak ke banyak dengan atribut asosiasi",
+       "x": "item_pesanan(id_pesanan FK, id_produk FK, jumlah, harga_satuan, PK (id_pesanan, id_produk)). harga_satuan disalin saat dipesan karena harga produk dapat berubah."
+      },
+      {
+       "judul": "1 ke 0..1",
+       "x": "pembayaran(id PK, id_pesanan FK, tanggal, jumlah). Paling banyak satu pembayaran: id_pesanan pada pembayaran tidak boleh kembar."
+      }
+     ],
+     "jawaban": "Lima tabel: pelanggan, pesanan, produk, item_pesanan, pembayaran."
+    }
+   ]
+  },
+  {
+   "judul": "Batasan, keadaan, dan transaksi",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Batasan (constraint)",
+     "x": "Aturan domain yang ditulis sekali dan ditegakkan untuk semua program yang mengakses basis data. Jenisnya: PRIMARY KEY (identitas baris), FOREIGN KEY (rujukan harus ada), NOT NULL (wajib terisi), UNIQUE (tidak boleh kembar), dan CHECK (syarat atas nilai)."
+    },
+    {
+     "t": "kode",
+     "bahasa": "sql",
+     "x": "CREATE TABLE peminjaman (\n  id              INTEGER PRIMARY KEY,\n  id_anggota      INTEGER NOT NULL REFERENCES anggota(id),\n  kode_eksemplar  TEXT    NOT NULL REFERENCES eksemplar(kode),\n  tanggal_pinjam  DATE    NOT NULL,\n  jatuh_tempo     DATE    NOT NULL,\n  tanggal_kembali DATE,\n  status          TEXT    NOT NULL DEFAULT 'berjalan'\n    CHECK (status IN ('berjalan', 'terlambat', 'selesai', 'hilang'))\n);",
+     "caption": "Ilustrasi saja; SQL belum diajarkan. Daur hidup Peminjaman menjadi kolom status dengan nilai awal berjalan, dan CHECK menolak nilai yang bukan keadaan. Larangan kembali dari Selesai ke Berjalan tetap tugas kode"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "judul": "Keadaan yang harus bertahan menjadi kolom",
+     "x": "Daur hidup Peminjaman dari [[bab-13]]: berjalan, terlambat, selesai, hilang menjadi nilai kolom status pada peminjaman dengan nilai awal berjalan. Basis data hanya menolak nilai yang bukan keadaan; aturan transisi antarkeadaan tetap dijaga program."
     },
     {
      "t": "list",
      "urut": true,
-     "judul": "Definition of Done untuk modul IF2150",
+     "judul": "Transaksi meminjam buku",
      "items": [
-      "Berjalan dan merealisasikan tanggung jawab yang tertulis di DPPL.",
-      "Lulus formatter, linter, type checker, dan pemeriksa arsitektur tanpa pengecualian manual.",
-      "Tercatat di riwayat versi dengan pesan commit yang menjelaskan alasan dan merujuk issue.",
-      "Ditinjau sedikitnya oleh satu anggota lain melalui merge request.",
-      "Pemakaian AI-nya tercatat."
+      "Memeriksa kuota anggota.",
+      "Mengubah eksemplar.status dari tersedia menjadi dipinjam.",
+      "Menambah satu baris pada peminjaman."
      ]
     },
     {
-     "t": "p",
-     "x": "Topik berikutnya: kendali versi dan riwayat perubahan ([[bab-09]]) menjelaskan bagaimana lima orang mengubah kode yang sama tanpa saling menimpa dan bagaimana T9 dirilis, dan pengujian ([[bab-05]], [[bab-06]]) menurunkan kasus uji untuk hitung_denda, yaitu batas 30 hari dan batas harga buku. Refleksi satu menit: satu berkas di pohon tim yang belum punya asal di DPPL, dan apa yang akan dilakukan."
+     "t": "kode",
+     "bahasa": "sql",
+     "x": "BEGIN;\nUPDATE eksemplar SET status = 'dipinjam' WHERE kode = 'EKS-0001';\nINSERT INTO peminjaman (id_anggota, kode_eksemplar, tanggal_pinjam, jatuh_tempo)\n  VALUES (1, 'EKS-0001', '2026-11-01', '2026-11-15');\nCOMMIT;",
+     "caption": "Bila INSERT gagal, UPDATE dibatalkan sehingga eksemplar tetap tersedia (diuji dengan SQLite); pemeriksaan kuota dilakukan di luar SQL ini"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Server mati di tengah langkah",
+     "x": "Bila server mati setelah langkah 2 tanpa transaksi, eksemplar tercatat dipinjam tanpa ada peminjamnya. Transaksi (transaction) membuat ketiga langkah berhasil semua atau dibatalkan semua."
+    }
+   ]
+  },
+  {
+   "judul": "Keputusan data",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kandidat",
+      "Letak",
+      "Pertanyaan"
+     ],
+     "baris": [
+      [
+       "jumlahPinjamanAktif",
+       "Anggota",
+       "Disimpan atau dihitung dari peminjaman aktif"
+      ],
+      [
+       "Terlambat",
+       "Peminjaman",
+       "Nilai status, atau dihitung dari jatuh tempo"
+      ],
+      [
+       "Jumlah denda",
+       "Denda",
+       "Dapat dihitung dari hari dan tarif"
+      ]
+     ],
+     "caption": "Simpan atau hitung? Menyimpan menciptakan dua sumber kebenaran"
+    },
+    {
+     "t": "kode",
+     "bahasa": "sql",
+     "x": "SELECT count(*) FROM peminjaman\nWHERE id_anggota = 1 AND status IN ('berjalan', 'terlambat');",
+     "caption": "Jumlah pinjaman aktif dihitung saat dibutuhkan (hasil 1 pada contoh uji)"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Bagian",
+      "Isi"
+     ],
+     "baris": [
+      [
+       "Keputusan",
+       "Jumlah pinjaman aktif dihitung dari peminjaman, tidak disimpan"
+      ],
+      [
+       "Alternatif ditolak",
+       "Kolom penghitung pada anggota"
+      ],
+      [
+       "Kriteria",
+       "Integritas: penghitung dapat berselisih; kinerja dan volume: kuota kecil, menghitung tetap cepat"
+      ],
+      [
+       "Risiko diterima",
+       "Bila kelak volume peminjaman jauh lebih besar, ditinjau ulang"
+      ]
+     ],
+     "caption": "Contoh catatan keputusan data, ditulis di DPPL"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Data pribadi",
+     "x": "Pada skema perpustakaan, anggota memuat nama, surel, dan NIM atau NIP, yang merupakan data pribadi; riwayat peminjaman juga sensitif karena judul buku dapat mengungkap minat, keyakinan, atau kondisi hidup. UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) menuntut menyimpan hanya data pribadi yang dibutuhkan SKPL dan menetapkan perlakuannya saat anggota keluar."
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "judul": "Repositori: dari tabel ke kode",
+     "x": "Kelas domain Peminjaman berbicara dengan RepositoriPeminjaman, yang berbicara dengan tabel peminjaman. Mengganti PostgreSQL dengan SQLite atau mengubah nama kolom hanya mengubah repositori. ORM menjembatani objek dan baris tetapi tidak menggantikan model data: model yang buruk menghasilkan basis data yang buruk."
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "judul": "Daftar periksa model data",
+     "items": [
+      "Tiap kelas entitas punya tabel, atau alasan tertulis.",
+      "Tiap tabel tertelusur ke kelas, asosiasi, atau aturan domain; tiap kebutuhan penyimpanan di SKPL terlayani.",
+      "Tiap tabel punya kunci primer; kunci asing di sisi yang benar.",
+      "Tidak ada daftar dalam satu sel; tidak ada fakta di dua tempat tanpa alasan.",
+      "Aturan domain menjadi batasan; langkah yang harus berhasil bersama ditandai satu transaksi.",
+      "Satu keputusan data ditulis dengan alasannya; data pribadi dibatasi pada yang dibutuhkan."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Penilaian model data pada T8",
+     "x": "Tertelusur ke model kelas dan SKPL, tanpa fakta ganda yang tak disengaja, aturan utama dijaga batasan, dan satu keputusan data beralasan."
     }
    ]
   }
  ],
  "ringkasan": [
-  "Kode adalah tingkat rancangan terakhir; keputusan saat coding harus tertelusur ke kebutuhan.",
-  "Lima fondasi: minimalkan kerumitan, antisipasi perubahan, konstruksi untuk verifikasi, gunakan ulang aset, terapkan standar.",
-  "Tiap artefak DPPL punya wujud di kode, dan pemeriksaan berjalan dua arah: berkas tanpa asal dan artefak tanpa berkas.",
-  "Standar koding punya enam keputusan, ditegakkan EditorConfig, formatter, linter, type checker, pemeriksa arsitektur, dan pre-commit hook; yang manusiawi tetap perbandingan dengan SKPL.",
-  "Kode buatan AI lolos sintaks tetapi tidak membaik pada keamanan dan maintainability: tinjau dengan kategori A sampai E dan catat di AI-USAGE.md.",
-  "Definition of Done: berjalan sesuai DPPL, lolos alat, commit beralasan, ditinjau, pemakaian AI tercatat."
+  "Data yang harus bertahan melewati penyalaan ulang disimpan di basis data lewat repositori; kelas domain tidak menyebut basis data.",
+  "Satu tabel besar menimbulkan anomali ubah, sisip, dan hapus; penguraian membuat satu fakta di satu tempat.",
+  "Kelas entitas menjadi tabel; asosiasi 1 ke banyak jadi kunci asing di sisi banyak; banyak ke banyak jadi tabel penghubung; generalisasi jadi satu tabel dengan kolom jenis.",
+  "Aturan domain sebaiknya menjadi data atau batasan, bukan if di kode; keadaan yang bertahan menjadi kolom ber-CHECK.",
+  "Beberapa langkah yang harus berhasil bersama dijadikan satu transaksi.",
+  "Simpan atau hitung adalah keputusan yang dicatat dengan alasan; data pribadi dibatasi sesuai UU PDP."
  ],
  "flashcard": [
   {
    "jenis": "istilah",
-   "depan": "Konstruksi",
-   "belakang": "Pembuatan rinci perangkat lunak: coding, verifikasi, pengujian unit dan integrasi, debugging."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Kode sebagai rancangan",
-   "belakang": "Kode sumber adalah rancangan paling rinci; build hanya kompilasi oleh alat."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Testing vs debugging",
-   "belakang": "Testing menunjukkan ada cacat; debugging dimulai setelah gagal dan mencari penyebabnya."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Lima fondasi konstruksi",
-   "belakang": "Minimalkan kerumitan, antisipasi perubahan, konstruksi untuk verifikasi, penggunaan ulang aset, penerapan standar."
+   "depan": "Data persisten",
+   "belakang": "Data yang bertahan melewati penyalaan ulang; memori program tidak memenuhi syarat."
   },
   {
    "jenis": "istilah",
-   "depan": "Penyembunyian informasi",
-   "belakang": "Satu keputusan rancangan dijadikan rahasia modul di balik antarmuka."
+   "depan": "Kunci primer dan kunci asing",
+   "belakang": "Kunci primer mengidentifikasi satu baris; kunci asing merujuk kunci primer tabel lain."
   },
   {
    "jenis": "konsep",
-   "depan": "Dua arah pemeriksaan pemetaan",
-   "belakang": "Berkas tanpa asal di DPPL (keputusan belum tercatat) dan artefak DPPL tanpa berkas (belum dikerjakan)."
+   "depan": "Tiga anomali tabel besar",
+   "belakang": "Anomali ubah, sisip, dan hapus."
   },
   {
    "jenis": "konsep",
-   "depan": "Enam keputusan standar koding",
-   "belakang": "Penamaan, tata letak, struktur, penanganan eksepsi, komentar, bahasa nama."
+   "depan": "Sumber ketiga anomali",
+   "belakang": "Satu baris memuat beberapa jenis fakta; perbaikannya satu fakta satu tempat (normalisasi)."
   },
   {
    "jenis": "konsep",
-   "depan": "Penegakan otomatis",
-   "belakang": "EditorConfig, formatter, linter, type checker, pemeriksa arsitektur, pre-commit hook."
+   "depan": "Kelas yang dipetakan ke tabel",
+   "belakang": "Kelas entitas; kelas batas dan pengendali tidak dipetakan."
   },
   {
    "jenis": "konsep",
-   "depan": "Yang tidak dapat diserahkan ke alat",
-   "belakang": "Membandingkan rancangan atau kode dengan SKPL, seperti T-1 dan T-2."
+   "depan": "Letak kunci asing pada 1 ke banyak",
+   "belakang": "Di sisi banyak."
   },
   {
    "jenis": "konsep",
-   "depan": "Tiga aturan AI di IF2150",
-   "belakang": "Spesifikasi lebih dulu, tinjau seperti kode orang lain (A sampai E), ungkapkan di AI-USAGE.md."
+   "depan": "Pemetaan banyak ke banyak",
+   "belakang": "Tabel penghubung dengan dua kunci asing; atribut asosiasi menjadi kolomnya."
   },
   {
    "jenis": "konsep",
-   "depan": "Kategori temuan A sampai E",
-   "belakang": "A menyimpang dari rancangan, B duplikasi, C aturan bisnis hilang, D masukan tak divalidasi, E eksepsi diabaikan."
+   "depan": "Pemetaan generalisasi",
+   "belakang": "Satu tabel dengan kolom jenis; kolom subkelas boleh kosong."
   },
   {
    "jenis": "konsep",
-   "depan": "Definition of Done modul",
-   "belakang": "Sesuai DPPL, lolos alat, commit beralasan, ditinjau satu anggota lain, pemakaian AI tercatat."
+   "depan": "Lima jenis batasan",
+   "belakang": "PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Transaksi",
+   "belakang": "Beberapa langkah yang berhasil semua atau dibatalkan semua."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Simpan atau hitung",
+   "belakang": "Menyimpan nilai turunan menciptakan dua sumber kebenaran; catat keputusan, alternatif ditolak, kriteria, dan risiko."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Data pribadi pada skema",
+   "belakang": "Simpan hanya yang dibutuhkan SKPL dan tetapkan perlakuannya saat anggota keluar (UU PDP)."
   }
  ],
  "soal": [
@@ -686,15 +544,15 @@
    "id": "b14-1",
    "level": 1,
    "tipe": "pg",
-   "soal": "Pelanggaran aturan lapisan seperti T-3 dapat ditahan sebelum commit oleh alat bernama",
+   "soal": "Pada asosiasi Anggota 1 ke banyak Peminjaman, kunci asing diletakkan di",
    "pilihan": [
-    "pemeriksa arsitektur",
-    "formatter",
-    "EditorConfig",
-    "debugger"
+    "tabel peminjaman, di sisi banyak",
+    "tabel anggota, di sisi satu",
+    "kedua tabel",
+    "tabel baru khusus"
    ],
-   "jawaban": "pemeriksa arsitektur",
-   "pembahasan": "Pemeriksa arsitektur (import-linter, ArchUnit) menolak import yang melanggar arah lapisan."
+   "jawaban": "tabel peminjaman, di sisi banyak",
+   "pembahasan": "Di sisi satu sebuah sel harus memuat daftar, yang mengembalikan masalah tabel besar."
   },
   {
    "id": "b14-2",
@@ -708,44 +566,46 @@
     {
      "t": "list",
      "items": [
-      "A. Kode yang lolos pemeriksaan sintaks pasti aman.",
-      "B. Pengecualian dosen pada hitung_denda sebaiknya berupa nilai kebijakan, bukan pernyataan if.",
-      "C. Perbedaan antara T-1 dan T-2 dapat ditemukan oleh linter.",
-      "D. Satu tugas coding agent sebaiknya satu issue."
+      "A. Surel anggota yang tersimpan di tiga baris menimbulkan anomali ubah.",
+      "B. Kelas batas seperti LayarSirkulasi menjadi tabel.",
+      "C. Hubungan banyak ke banyak dipetakan dengan tabel penghubung.",
+      "D. Menyimpan penghitung pinjaman aktif di anggota tidak menambah sumber kebenaran."
      ]
     }
    ],
-   "jawaban": "A salah, B benar, C salah, D benar",
-   "pembahasan": "A: lolos sintaks hampir tidak membawa informasi tentang keamanan. C: T-1 dan T-2 berasal dari perbandingan dengan SKPL, tugas peninjau."
+   "jawaban": "A benar, B salah, C benar, D salah",
+   "pembahasan": "B: kelas batas tidak dipetakan. D: penghitung dapat berselisih dari data peminjaman."
   },
   {
    "id": "b14-3",
    "level": 2,
-   "tipe": "hitungan",
-   "soal": "Dengan kebijakan tarif 1.000, ambang 30 hari, tambahan 5.000, dan harga buku 100.000, berapa denda mahasiswa yang telat 40 hari (rupiah)?",
+   "tipe": "isian",
+   "soal": "Batasan yang menolak nilai kolom status yang bukan salah satu dari berjalan, terlambat, selesai, hilang adalah batasan ...",
    "cek": [
     {
-     "label": "Denda",
-     "nilai": 45000,
-     "satuan": "rupiah"
+     "label": "Jenis batasan",
+     "teks": [
+      "CHECK",
+      "check"
+     ]
     }
    ],
-   "jawaban": "45000",
-   "pembahasan": "40 x 1.000 = 40.000, ditambah 5.000 karena melewati 30 hari menjadi 45.000, di bawah harga buku."
+   "jawaban": "CHECK",
+   "pembahasan": "CHECK menyatakan syarat atas nilai, sehingga nilai di luar daftar ditolak."
   },
   {
    "id": "b14-4",
    "level": 3,
    "tipe": "hitungan",
-   "soal": "Setelah kebijakan dipindah ke data, hitung_denda hanya memiliki dua keputusan (telat <= 0 dan telat > ambang). Berapa V(G)-nya?",
+   "soal": "Tabel penulisan menghubungkan buku dan pengarang (banyak ke banyak). Berapa kunci asing yang dimilikinya?",
    "cek": [
     {
-     "label": "V(G)",
-     "nilai": 3
+     "label": "Jumlah kunci asing",
+     "nilai": 2
     }
    ],
-   "jawaban": "3",
-   "pembahasan": "Dua titik keputusan ditambah satu menghasilkan 3."
+   "jawaban": "2",
+   "pembahasan": "Tabel penghubung memegang dua kunci asing, isbn ke buku dan id_pengarang ke pengarang, yang bersama menjadi kunci primer."
   }
  ]
 }

@@ -1,564 +1,890 @@
 {
  "id": "bab-10",
  "nomor": 10,
- "judul": "Lini produk perangkat lunak",
+ "judul": "Arsitektur: memilih gaya, menimbang, dan mencatat keputusan",
  "ujian": [
   "uas"
  ],
  "prasyarat": [
-  "bab-08"
+  "bab-09"
  ],
- "sumber": "Deck 2025 15a Software Product Line (hlm. 1–89); slide 2026 belum ada, memakai slide 2025 karena topik ini keluar di UAS tahun lalu",
- "satuKalimat": "SPLE membangun platform sekali lewat domain engineering lalu menurunkan banyak produk lewat application engineering dengan mengikat variabilitas.",
- "jembatan": "Pada [[bab-08]] manajemen konfigurasi mengelola versi dan rilis satu produk; bab ini mengelola banyak varian produk dari satu platform. Bab ini memakai slide 2025 karena slide 2026 belum tersedia dan topiknya keluar di UAS tahun lalu.",
+ "sumber": "Slide 06x02 Arsitektur: Memilih Gaya, Menimbang Pilihan, dan Mencatat Keputusan, hlm. 1–112",
+ "satuKalimat": "Atribut mutu dominan dipetakan ke kepedulian, ukuran, dan taktik; taktik membentuk pola dan gaya dengan trade-off yang diketahui; keputusan dicatat dalam ADR yang mengutip skenario, dan tiap diagram menjawab satu keputusan.",
+ "jembatan": "[[bab-09]] berhenti di skenario atribut mutu. Bab ini menjawab langkah berikutnya: keputusan rancangan apa yang memenuhi skenario itu, berapa harganya, dan bagaimana mencatatnya. Keputusan arsitektur ini membatasi DPPL: komponen dan deployment di [[bab-12]], serta pemeriksaan rancangan di [[bab-15]].",
  "bagian": [
   {
-   "judul": "Mengapa lini produk",
+   "judul": "Atribut mutu dicapai lewat taktik yang dipilih dengan sengaja",
    "blok": [
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Dapur modular",
+     "x": "Dapur modular dibagi menjadi lima zona menurut fungsi (persediaan bahan, peralatan, pencucian, persiapan, memasak) dengan unit berukuran dan bersambungan baku. Hasilnya empat sifat: mudah disesuaikan, mudah diganti, kerusakan terkurung (pemeliharaan), dan mudah dirangkai (keandalan). Semua sifat itu akibat dua keputusan: bagi menurut fungsi, dan standarisasi ukuran serta sambungan. Pada perangkat lunak pun atribut mutu dicapai lewat keputusan rancangan yang dipilih dengan sengaja."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 730 112\"><title>Urutan bernalar dari atribut mutu ke pola dan trade-off</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"8\" y=\"30\" width=\"92\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"54.0\" y=\"55.0\" text-anchor=\"middle\">Atribut mutu</text><line class=\"garis\" x1=\"100\" y1=\"50\" x2=\"110\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"110\" y=\"30\" width=\"92\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"156.0\" y=\"55.0\" text-anchor=\"middle\">Skenario</text><line class=\"garis\" x1=\"202\" y1=\"50\" x2=\"212\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"212\" y=\"30\" width=\"92\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"258.0\" y=\"55.0\" text-anchor=\"middle\">Kepedulian</text><line class=\"garis\" x1=\"304\" y1=\"50\" x2=\"314\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"314\" y=\"30\" width=\"92\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"360.0\" y=\"55.0\" text-anchor=\"middle\">Ukuran</text><line class=\"garis\" x1=\"406\" y1=\"50\" x2=\"416\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"416\" y=\"30\" width=\"92\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"462.0\" y=\"55.0\" text-anchor=\"middle\">Taktik</text><line class=\"garis\" x1=\"508\" y1=\"50\" x2=\"518\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"518\" y=\"30\" width=\"92\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"564.0\" y=\"55.0\" text-anchor=\"middle\">Pola</text><line class=\"garis\" x1=\"610\" y1=\"50\" x2=\"620\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"620\" y=\"30\" width=\"92\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"666.0\" y=\"55.0\" text-anchor=\"middle\">Trade-off</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"100\" text-anchor=\"middle\">Urutan bernalar yang sama untuk atribut mutu apa pun (Kazman dkk., SEI)</text></svg>",
+     "caption": "Urutan bernalar"
+    },
     {
      "t": "istilah",
-     "judul": "Istilah SPLE",
+     "judul": "Istilah",
      "items": [
       {
-       "term": "Lini produk perangkat lunak",
-       "en": "software product line (SPL)",
-       "arti": "Keluarga produk yang dibangun dari platform bersama dengan variasi terkendali."
+       "term": "Kepedulian",
+       "en": "concern",
+       "arti": "Aspek atribut mutu yang dirancang dan dinilai secara terpisah, misalnya pengelolaan kebergantungan."
       },
       {
-       "term": "Platform",
-       "en": "platform",
-       "arti": "Himpunan subsistem dan antarmuka yang membentuk struktur bersama untuk menurunkan banyak produk."
+       "term": "Ukuran",
+       "en": "measure",
+       "arti": "Besaran yang menunjukkan seberapa baik sebuah kepedulian terpenuhi; ukuran respons skenario adalah salah satunya."
       },
       {
-       "term": "Kustomisasi massal",
-       "en": "mass customization",
-       "arti": "Kemampuan menghasilkan produk yang diindividualkan bagi tiap pelanggan."
+       "term": "Taktik",
+       "en": "tactic",
+       "arti": "Keputusan rancangan yang menyasar satu kepedulian; ibarat atom. Contoh: caching untuk kinerja."
       },
       {
-       "term": "Variabilitas",
-       "en": "variability",
-       "arti": "Kemampuan atau kecenderungan artefak untuk berubah menurut produk."
+       "term": "Pola",
+       "en": "pattern",
+       "arti": "Himpunan taktik yang diberi nama dan terbukti dapat dipakai ulang; ibarat molekul. Menganalisis pola berarti menguraikannya kembali menjadi taktik."
       },
       {
-       "term": "Titik variasi",
-       "en": "variation point",
-       "arti": "Representasi subjek variabilitas di artefak domain, lengkap dengan konteksnya."
+       "term": "Trade-off",
+       "arti": "Taktik membantu satu ukuran tetapi menghambat ukuran lain."
+      },
+      {
+       "term": "Gaya arsitektur",
+       "en": "architecture style",
+       "arti": "Himpunan taktik bernama pada skala seluruh sistem dengan profil trade-off yang sudah diketahui."
       }
      ]
     },
     {
-     "t": "p",
-     "x": "Dua cara membuat banyak produk: membuatnya satu per satu, atau memakai lini produksi bersama seperti pada Ford Model T. Produksi massal murah dan cepat tetapi sulit disesuaikan; produksi individual mudah disesuaikan tetapi mahal dan lambat. Lini produk perangkat lunak mengambil kelebihan keduanya."
-    },
-    {
-     "t": "box",
-     "jenis": "definisi",
-     "judul": "Rekayasa lini produk perangkat lunak (SPLE)",
-     "x": "Paradigma pengembangan aplikasi (sistem intensif perangkat lunak dan produk perangkat lunak) dengan memakai platform dan kustomisasi massal. Kuncinya adalah penggabungan sistematis keduanya: platform memberi dasar teknologi yang dipakai ulang, kustomisasi massal memberi produk yang sesuai keinginan pelanggan. Variasi perangkat lunak dapat diimplementasikan lebih luwes daripada perangkat keras."
-    },
-    {
-     "t": "box",
-     "jenis": "intuisi",
-     "judul": "Platform",
-     "x": "Platform adalah dasar teknologi tempat teknologi atau proses lain dibangun. Pada mobil, platform awalnya lantai, suspensi, dan rangka samping, lalu bertambah; bagian termahal untuk dirancang itu dipakai untuk banyak tipe mobil sehingga biaya tiap tipe turun. Pada perangkat lunak, platform adalah himpunan subsistem dan antarmuka yang membentuk struktur bersama (Meyer dan Lehnerd, 1997); contoh Android sebagai platform bagi banyak lini ponsel."
-    },
-    {
-     "t": "h",
-     "x": "Menyiapkan produk yang dikustomisasi"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Membuat platform: umum dulu, perbedaan kemudian.",
-      "Menyiapkan fleksibilitas dan variabilitas, termasuk berbagi platform antarlini produk.",
-      "Menata ulang organisasi: unit baru, proses dan alur kerja baku, didukung manajemen."
-     ]
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Fleksibilitas",
-     "x": "Artefak harus cukup adaptif untuk dipakai di berbagai sistem dalam lini produk. Fleksibilitas datang dengan batasan: sebagian fitur atau kebutuhan tidak dapat dipenuhi. Perlu ditetapkan lebih dulu realisasi yang mungkin dan tempat tepat produk boleh berbeda, supaya yang sama sebanyak mungkin. Fleksibilitas ini disebut variabilitas."
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Motivasi",
-      "Catatan"
-     ],
-     "baris": [
-      [
-       "Biaya pengembangan turun",
-       "Butuh investasi awal; biasanya balik modal sekitar tiga sistem"
-      ],
-      [
-       "Mutu naik",
-       "Artefak dipakai dan diuji berulang"
-      ],
-      [
-       "Waktu ke pasar lebih singkat",
-       "Produk baru diturunkan dari platform"
-      ],
-      [
-       "Biaya pemeliharaan turun",
-       "Perbaikan di platform dinikmati semua produk"
-      ],
-      [
-       "Mengelola kerumitan dan evolusi",
-       "Kerumitan dari perangkat keras ke perangkat lunak"
-      ],
-      [
-       "Manfaat bagi pelanggan",
-       "Harga lebih murah, tampilan dan rasa seragam"
-      ]
-     ],
-     "caption": "Alasan memakai SPLE"
-    },
-    {
      "t": "banding",
      "kiri": {
-      "judul": "Pakai ulang tradisional",
+      "judul": "Caching: yang naik",
       "poin": [
-       "Komponen terlalu kaya informasi, kecil peluang cocok",
-       "Kebutuhan pengguna sangat beragam",
-       "Sindrom Not Invented Here",
-       "Arsitektur tidak cocok: komponen lebih dari sekadar fungsi",
-       "Perpustakaan besar akhirnya menganggur"
+       "Latensi turun",
+       "Hasil tidak perlu dihitung ulang"
       ]
      },
      "kanan": {
-      "judul": "Pakai ulang ala lini produk",
+      "judul": "Caching: yang turun",
       "poin": [
-       "Khusus domain",
-       "Berpusat pada arsitektur",
-       "Menyimpan pengetahuan domain dan asumsinya",
-       "Bentuk pakai ulang yang diperlancar"
+       "Kesegaran data turun",
+       "Hasil yang tersimpan dapat sudah basi"
       ]
      }
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Prasyarat SPLE",
-     "x": "Teknologi pendukung yang memadai: berorientasi objek (enkapsulasi, penyembunyian informasi), teknologi komponen, pengikatan lambat (late binding) yang memungkinkan pilihan konfigurasi ditunda sampai jalan, middleware, dan manajemen konfigurasi. Kematangan proses: model proses seperti CMMI, rekayasa kebutuhan, dan teknik pemodelan seperti UML. Karakteristik dan keahlian domain, serta domain yang stabil."
     }
    ]
   },
   {
-   "judul": "Dua proses: domain dan aplikasi",
+   "judul": "Contoh 1, kemampuan pemeliharaan: sembunyikan keputusan yang mungkin berubah",
    "blok": [
     {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 250\"><title>Dua proses SPLE: domain engineering membangun platform, application engineering menurunkan produk darinya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-ungu\" x=\"20\" y=\"20\" width=\"330\" height=\"190\" rx=\"12\"/><text class=\"teks tebal\" x=\"185\" y=\"44\" text-anchor=\"middle\">Domain engineering</text><rect class=\"isi-biru\" x=\"370\" y=\"20\" width=\"330\" height=\"190\" rx=\"12\"/><text class=\"teks tebal\" x=\"535\" y=\"44\" text-anchor=\"middle\">Application engineering</text><rect class=\"isi-ungu\" x=\"60\" y=\"58\" width=\"250\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"185.0\" y=\"75.0\" text-anchor=\"middle\">Manajemen produk</text><rect class=\"isi-ungu\" x=\"60\" y=\"88\" width=\"250\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"185.0\" y=\"105.0\" text-anchor=\"middle\">Kebutuhan domain</text><rect class=\"isi-ungu\" x=\"60\" y=\"118\" width=\"250\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"185.0\" y=\"135.0\" text-anchor=\"middle\">Rancangan domain</text><rect class=\"isi-ungu\" x=\"60\" y=\"148\" width=\"250\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"185.0\" y=\"165.0\" text-anchor=\"middle\">Realisasi domain</text><rect class=\"isi-ungu\" x=\"60\" y=\"178\" width=\"250\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"185.0\" y=\"195.0\" text-anchor=\"middle\">Pengujian domain</text><rect class=\"isi-biru\" x=\"410\" y=\"58\" width=\"250\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"535.0\" y=\"77.0\" text-anchor=\"middle\">Kebutuhan aplikasi</text><rect class=\"isi-biru\" x=\"410\" y=\"94\" width=\"250\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"535.0\" y=\"113.0\" text-anchor=\"middle\">Rancangan aplikasi</text><rect class=\"isi-biru\" x=\"410\" y=\"130\" width=\"250\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"535.0\" y=\"149.0\" text-anchor=\"middle\">Realisasi aplikasi</text><rect class=\"isi-biru\" x=\"410\" y=\"166\" width=\"250\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"535.0\" y=\"185.0\" text-anchor=\"middle\">Pengujian aplikasi</text><line class=\"garis\" x1=\"350\" y1=\"115\" x2=\"370\" y2=\"115\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"360\" y=\"108\" text-anchor=\"middle\"></text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"232\" text-anchor=\"middle\">artefak domain (platform) mengalir ke application engineering; umpan balik mengalir kembali</text></svg>",
-     "caption": "Domain engineering membangun platform; application engineering menurunkan produk"
+     "t": "tabel",
+     "kepala": [
+      "Bagian skenario",
+      "Isi"
+     ],
+     "baris": [
+      [
+       "Sumber",
+       "Pengurus himpunan periode berikutnya"
+      ],
+      [
+       "Stimulus",
+       "Permintaan mengganti kanal notifikasi dari surel ke WhatsApp"
+      ],
+      [
+       "Artefak",
+       "Modul notifikasi"
+      ],
+      [
+       "Lingkungan",
+       "Sistem sudah berjalan; pemelihara bukan tim pengembang asli"
+      ],
+      [
+       "Respons",
+       "Kode diubah, diuji, dan di-deploy"
+      ],
+      [
+       "Ukuran respons",
+       "Selesai dalam 3 hari kerja; tidak ada perubahan kode di luar modul notifikasi"
+      ]
+     ],
+     "caption": "Skenario: Sistem Pendaftaran Acara Himpunan"
     },
     {
      "t": "tabel",
      "kepala": [
-      "Proses",
-      "Definisi",
-      "Hasil"
+      "Kepedulian",
+      "Pertanyaannya",
+      "Contoh ukuran"
      ],
      "baris": [
       [
-       "Domain engineering",
-       "Proses SPLE yang mendefinisikan dan merealisasikan keumuman dan variabilitas lini produk",
-       "Platform: artefak domain yang dapat dilacak (kebutuhan, rancangan, realisasi, pengujian)"
+       "Pengelolaan kebergantungan",
+       "Seberapa jauh perubahan merambat ke modul lain?",
+       "Keterikatan antarmodul, kohesi, fan-in dan fan-out, jumlah modul yang ikut berubah per perubahan"
       ],
       [
-       "Application engineering",
-       "Proses SPLE yang membangun aplikasi dengan memakai ulang artefak domain dan memanfaatkan variabilitas",
-       "Artefak aplikasi, termasuk aplikasi yang sudah dikonfigurasi dan diuji"
+       "Pengelolaan keadaan sistem",
+       "Seberapa mudah sistem dibawa ke keadaan tertentu untuk diuji, lalu diamati?",
+       "Persentase komponen yang keadaannya dapat diamati dan dikendalikan; waktu dari commit sampai pengujian selesai"
+      ],
+      [
+       "Pengelolaan deployment",
+       "Dapatkah sebagian sistem di-deploy dan dibatalkan terpisah?",
+       "Waktu dari commit sampai deploy; persentase deploy yang perlu campur tangan manusia"
       ]
      ],
-     "caption": "Dua proses inti SPLE"
+     "caption": "Tiga kepedulian kemampuan pemeliharaan"
     },
     {
-     "t": "h",
-     "x": "Tujuan domain engineering"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Mendefinisikan keumuman dan variabilitas lini produk.",
-      "Menetapkan cakupan: aplikasi apa saja yang direncanakan.",
-      "Membangun artefak yang dapat dipakai ulang untuk mencapai variabilitas yang diinginkan."
-     ]
-    },
-    {
-     "t": "h",
-     "x": "Tujuan application engineering"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Memakai ulang aset domain setinggi mungkin.",
-      "Memanfaatkan keumuman dan variabilitas lini produk.",
-      "Mendokumentasikan artefak aplikasi dan mengaitkannya dengan artefak domain.",
-      "Mengikat variabilitas sesuai kebutuhan aplikasi dari kebutuhan, arsitektur, komponen, sampai test case.",
-      "Memperkirakan dampak perbedaan antara kebutuhan aplikasi dan kebutuhan domain."
+     "t": "tabel",
+     "kepala": [
+      "Taktik pengelolaan kebergantungan",
+      "Artinya"
+     ],
+     "baris": [
+      [
+       "Koherensi semantik",
+       "Yang berkaitan dikumpulkan dalam satu modul"
+      ],
+      [
+       "Abstraksi layanan bersama",
+       "Layanan yang dipakai banyak modul ada di satu tempat"
+      ],
+      [
+       "Enkapsulasi",
+       "Keputusan yang mungkin berubah disembunyikan di balik antarmuka"
+      ],
+      [
+       "Perantara",
+       "Pemanggil dan yang dipanggil tidak berhubungan langsung"
+      ],
+      [
+       "Pembatasan kebergantungan",
+       "Modul hanya boleh bergantung pada modul tertentu"
+      ],
+      [
+       "Penundaan pengikatan",
+       "Implementasi dipilih belakangan, misalnya lewat konfigurasi"
+      ]
      ]
     },
     {
      "t": "box",
      "jenis": "definisi",
-     "judul": "Artefak",
-     "x": "Artefak pengembangan adalah gabungan artefak domain dan artefak aplikasi, mencakup kebutuhan, arsitektur, komponen, dan test. Artefak domain (aset domain) adalah artefak yang dapat dipakai ulang, dibuat di subproses domain engineering, dan disimpan di repositori bersama; ia dihubungkan oleh tautan keterlacakan. Artefak aplikasi adalah artefak aplikasi tertentu, banyak yang berupa instans artefak domain; model variabilitas ortogonal dipakai untuk mengikat variabilitas secara konsisten, dan tautan ke artefak domain memungkinkan melihat aplikasi mana yang terdampak bila artefak domain berubah."
+     "judul": "Penyembunyian informasi (Parnas, 1972)",
+     "x": "Mulailah dengan daftar keputusan rancangan yang sulit atau yang kemungkinan besar berubah. Tiap modul lalu dirancang untuk menyembunyikan satu keputusan semacam itu dari modul lain. Kaitannya dengan arsitektur: keputusan yang mahal untuk diubah justru yang paling perlu disembunyikan."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 238\"><title>Fan-in dan fan-out modul M</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"200\" y=\"14\" width=\"80\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"240.0\" y=\"36.0\" text-anchor=\"middle\">A1</text><line class=\"garis\" x1=\"240\" y1=\"48\" x2=\"350\" y2=\"100\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"310\" y=\"14\" width=\"80\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"350.0\" y=\"36.0\" text-anchor=\"middle\">A2</text><line class=\"garis\" x1=\"350\" y1=\"48\" x2=\"350\" y2=\"100\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"420\" y=\"14\" width=\"80\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"460.0\" y=\"36.0\" text-anchor=\"middle\">A3</text><line class=\"garis\" x1=\"460\" y1=\"48\" x2=\"350\" y2=\"100\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"310\" y=\"100\" width=\"80\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"350.0\" y=\"125.0\" text-anchor=\"middle\">M</text><rect class=\"kotak\" x=\"255\" y=\"192\" width=\"80\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"295.0\" y=\"214.0\" text-anchor=\"middle\">B1</text><line class=\"garis\" x1=\"350\" y1=\"140\" x2=\"295\" y2=\"192\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"365\" y=\"192\" width=\"80\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"405.0\" y=\"214.0\" text-anchor=\"middle\">B2</text><line class=\"garis\" x1=\"350\" y1=\"140\" x2=\"405\" y2=\"192\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"560\" y=\"70\" text-anchor=\"start\">fan-in M = 3</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"90\" text-anchor=\"start\">modul yang bergantung pada M</text><text class=\"teks tebal teks-kecil\" x=\"560\" y=\"168\" text-anchor=\"start\">fan-out M = 2</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"188\" text-anchor=\"start\">modul tempat M bergantung</text></svg>",
+     "caption": "Fan-in dan fan-out sebagai ukuran kebergantungan"
     },
     {
      "t": "tabel",
      "kepala": [
-      "Subproses domain",
-      "Masukan",
-      "Keluaran"
+      "Pola",
+      "Taktik penyusun",
+      "Harga yang dibayar"
      ],
      "baris": [
       [
-       "Manajemen produk",
-       "Tujuan perusahaan dari manajemen puncak",
-       "Peta jalan produk (product roadmap): fitur umum dan variabel beserta jadwal rilis"
+       "Berlapis (layered)",
+       "Koherensi semantik, enkapsulasi, pembatasan kebergantungan",
+       "Kinerja: permintaan melewati banyak lapisan"
       ],
       [
-       "Kebutuhan domain",
-       "Peta jalan produk",
-       "Kebutuhan yang dapat dipakai ulang dan model variabilitas; bukan spesifikasi aplikasi tertentu"
+       "Publish–subscribe",
+       "Perantara, enkapsulasi, penundaan pengikatan",
+       "Latensi; urutan kejadian sukar diramalkan"
       ],
       [
-       "Rancangan domain",
-       "Kebutuhan domain dan model variabilitas",
-       "Arsitektur acuan dan model variabilitas yang diperhalus (termasuk variabilitas internal)"
+       "Strategy",
+       "Penundaan pengikatan, enkapsulasi",
+       "Perilaku sebenarnya baru diketahui saat berjalan"
       ],
       [
-       "Realisasi domain",
-       "Arsitektur acuan dan daftar artefak yang dibuat",
-       "Rancangan rinci dan implementasi komponen yang dapat dipakai ulang"
-      ],
-      [
-       "Pengujian domain",
-       "Kebutuhan, arsitektur acuan, rancangan komponen, komponen terimplementasi",
-       "Hasil uji dan artefak uji yang dapat dipakai ulang"
+       "Blue–green",
+       "Deployment bertahap, rollback",
+       "Biaya dua lingkungan"
       ]
      ],
-     "caption": "Lima subproses domain engineering. Tiap subproses memperhalus variabilitas dari yang sebelumnya dan memberi umpan balik tentang kelayakannya"
+     "caption": "Pola untuk kemampuan pemeliharaan"
     },
     {
-     "t": "tabel",
-     "kepala": [
-      "Subproses aplikasi",
-      "Masukan",
-      "Keluaran"
-     ],
-     "baris": [
-      [
-       "Kebutuhan aplikasi",
-       "Kebutuhan domain, peta jalan, kebutuhan khusus pelanggan",
-       "Spesifikasi kebutuhan aplikasi; selisih (delta) dengan kemampuan platform dideteksi"
-      ],
-      [
-       "Rancangan aplikasi",
-       "Arsitektur acuan dan kebutuhan aplikasi",
-       "Arsitektur aplikasi, diturunkan dengan mengikat variabilitas"
-      ],
-      [
-       "Realisasi aplikasi",
-       "Arsitektur aplikasi dan artefak realisasi platform",
-       "Aplikasi yang berjalan beserta rancangan rinci"
-      ],
-      [
-       "Pengujian aplikasi",
-       "Artefak aplikasi, aplikasi, artefak uji dari domain testing",
-       "Laporan uji dan laporan masalah"
-      ]
-     ],
-     "caption": "Empat subproses application engineering"
-    },
-    {
-     "t": "h",
-     "x": "Perbedaan terhadap sistem tunggal"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Manajemen produk: platform bermakna strategis; produk berkerabat karena platform sama; memperkirakan perubahan fitur, aturan hukum, dan standar.",
-      "Kebutuhan domain: memilah kebutuhan yang umum dan yang berbeda, pilihan dicatat di model variabilitas.",
-      "Rancangan domain: mekanisme konfigurasi ditanam di arsitektur acuan; menetapkan bagian yang dikembangkan dan diuji di domain engineering serta bagian khusus aplikasi yang diuji di application engineering.",
-      "Realisasi domain: hasilnya komponen yang longgar terikat dan dapat dikonfigurasi, bukan aplikasi yang berjalan; antarmuka harus mendukung banyak konteks.",
-      "Kebutuhan aplikasi: sebagian besar diturunkan, tidak digali ulang; delta dinilai usaha adaptasinya agar keputusan trade-off dapat memperbanyak pakai ulang.",
-      "Rancangan aplikasi: diturunkan dari arsitektur acuan dengan mengikat variabilitas; boleh menolak perubahan struktur yang usahanya setara membangun dari nol.",
-      "Realisasi aplikasi: banyak komponen diturunkan dari platform, variabilitas diikat misalnya dengan nilai parameter konfigurasi."
-     ]
-    }
-   ]
-  },
-  {
-   "judul": "Pengujian pada domain dan aplikasi",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Pertanyaan UAS tahun lalu meminta perbedaan pengujian pada domain engineering dan application engineering. Intinya: pengujian domain tidak punya aplikasi yang berjalan, pengujian aplikasi punya."
-    },
-    {
-     "t": "banding",
-     "kiri": {
-      "judul": "Pengujian domain",
-      "poin": [
-       "Memvalidasi dan memverifikasi komponen yang dapat dipakai ulang terhadap spesifikasinya (kebutuhan, arsitektur, rancangan)",
-       "Tidak ada aplikasi yang berjalan; aplikasi hanya didefinisikan manajemen produk dan baru tersedia saat pengujian aplikasi",
-       "Hanya komponen tunggal dan gabungan bagian umum yang dapat diuji",
-       "Menghasilkan artefak uji yang dapat dipakai ulang untuk mengurangi usaha pengujian aplikasi"
-      ]
-     },
-     "kanan": {
-      "judul": "Pengujian aplikasi",
-      "poin": [
-       "Memvalidasi dan memverifikasi aplikasi terhadap spesifikasinya",
-       "Aplikasi sudah berjalan dan dikonfigurasi",
-       "Artefak uji sebagian besar diturunkan dari platform dengan memilih variant yang sesuai",
-       "Menambah uji untuk mendeteksi konfigurasi yang cacat dan memastikan hanya variant yang ditetapkan yang terikat",
-       "Menghitung cakupan dengan memperhitungkan bagian umum, bagian variabel yang dipakai ulang, dan bagian khusus aplikasi"
-      ]
-     }
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 256\"><title>Pola Strategy untuk kanal notifikasi: ganti kanal cukup di modul notifikasi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"70\" width=\"180\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"110.0\" y=\"95.0\" text-anchor=\"middle\">LayananPendaftaran</text><rect class=\"isi-ungu\" x=\"270\" y=\"50\" width=\"220\" height=\"80\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"380\" y=\"72\" text-anchor=\"middle\">«interface»</text><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"380\" y=\"92\" text-anchor=\"middle\">PengirimNotifikasi</text><line class=\"garis\" x1=\"270\" y1=\"102\" x2=\"490\" y2=\"102\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"380\" y=\"120\" text-anchor=\"middle\">kirim(penerima, pesan)</text><rect class=\"isi-hijau\" x=\"200\" y=\"200\" width=\"170\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"285.0\" y=\"225.0\" text-anchor=\"middle\">PengirimSurel</text><rect class=\"isi-hijau\" x=\"400\" y=\"200\" width=\"190\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"495.0\" y=\"225.0\" text-anchor=\"middle\">PengirimWhatsApp</text><line class=\"garis\" x1=\"200\" y1=\"90\" x2=\"270\" y2=\"90\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M285,200 V160 H350 V132\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M495,200 V160 H410 V132\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"620\" y=\"92\" text-anchor=\"middle\">konfigurasi memilih</text><text class=\"teks-redup teks-kecil\" x=\"620\" y=\"110\" text-anchor=\"middle\">implementasi yang dipakai</text></svg>",
+     "caption": "Pilihan untuk skenario notifikasi: pola Strategy"
     },
     {
      "t": "box",
-     "jenis": "sering-keluar",
-     "judul": "Strategi menguji bagian variabel di domain",
-     "x": "Karena gabungan bagian variabel tidak punya aplikasi, pengujian domain dapat memilih: membuat aplikasi contoh (sample application), menyiapkan artefak uji variabel yang dilengkapi saat pengujian aplikasi, atau campuran keduanya."
-    },
-    {
-     "t": "contoh",
-     "judul": "Menjawab perbedaan pengujian domain dan aplikasi",
-     "soal": "Jelaskan perbedaan pengujian pada domain engineering dan application engineering dalam SPLE.",
-     "langkah": [
-      {
-       "judul": "Objek yang diuji",
-       "x": "Domain: komponen yang dapat dipakai ulang dan gabungan bagian umum, tanpa aplikasi berjalan. Aplikasi: aplikasi yang sudah berjalan."
-      },
-      {
-       "judul": "Artefak uji",
-       "x": "Domain menghasilkan artefak uji yang dapat dipakai ulang. Aplikasi menurunkan test dari platform dengan memilih variant."
-      },
-      {
-       "judul": "Fokus tambahan",
-       "x": "Aplikasi menambah uji untuk konfigurasi yang cacat dan memastikan variant yang terikat tepat sama dengan yang ditetapkan."
-      },
-      {
-       "judul": "Cakupan",
-       "x": "Domain menguji terhadap spesifikasi domain; aplikasi menghitung cakupan atas bagian umum, variabel, dan khusus."
-      }
-     ],
-     "jawaban": "Domain menguji komponen dan menyiapkan artefak uji reusable tanpa aplikasi berjalan; aplikasi menguji aplikasi nyata dengan test turunan platform plus uji konfigurasi."
+     "jenis": "jebakan",
+     "judul": "Satu keputusan, dua arah",
+     "x": "Penundaan pengikatan dan enkapsulasi menurunkan keterikatan (baik), tetapi efisiensi pengujian ikut turun karena kombinasi yang harus diuji bertambah. Hubungan seperti ini dicatat di bagian Konsekuensi sebuah ADR."
     }
    ]
   },
   {
-   "judul": "Variabilitas",
+   "judul": "Contoh 2, keandalan: deteksi, pulihkan, cegah",
    "blok": [
     {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 230\"><title>Tiga langkah variabilitas: subjek, titik variasi, variant</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"30\" y=\"70\" width=\"150\" height=\"54\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"105.0\" y=\"94.0\" text-anchor=\"middle\">Variability subject</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"105.0\" y=\"112.0\" text-anchor=\"middle\">apa yang bervariasi</text><rect class=\"isi-ungu\" x=\"285\" y=\"70\" width=\"150\" height=\"54\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"360.0\" y=\"94.0\" text-anchor=\"middle\">Variation point</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"112.0\" text-anchor=\"middle\">titik di artefak</text><rect class=\"isi-hijau\" x=\"540\" y=\"20\" width=\"150\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"615.0\" y=\"45.0\" text-anchor=\"middle\">Variant: LAN berkabel</text><rect class=\"isi-hijau\" x=\"540\" y=\"80\" width=\"150\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"615.0\" y=\"105.0\" text-anchor=\"middle\">Variant: LAN nirkabel</text><rect class=\"isi-merah\" x=\"540\" y=\"140\" width=\"150\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"615.0\" y=\"165.0\" text-anchor=\"middle\">Bukan variant: Bluetooth</text><line class=\"garis\" x1=\"180\" y1=\"97\" x2=\"285\" y2=\"97\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"435\" y1=\"90\" x2=\"540\" y2=\"40\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"435\" y1=\"100\" x2=\"540\" y2=\"100\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"435\" y1=\"110\" x2=\"540\" y2=\"160\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"232\" y=\"90\" text-anchor=\"middle\">1</text><text class=\"teks tebal\" x=\"488\" y=\"62\" text-anchor=\"middle\">3</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"214\" text-anchor=\"middle\">contoh: jenis jaringan, titik variasi Jaringan sistem, dua variant dipilih</text></svg>",
-     "caption": "Subjek, titik variasi, dan variant"
+     "t": "p",
+     "x": "Laporan SEI memakai istilah robustness; dalam ISO/IEC 25010:2023 padanannya keandalan (reliability) dengan subkarakteristik ketersediaan, toleransi terhadap cacat, dan kemampuan pemulihan."
     },
     {
      "t": "tabel",
      "kepala": [
       "Istilah",
-      "Pertanyaan yang dijawab",
+      "Artinya",
       "Contoh"
      ],
      "baris": [
       [
-       "Variability subject",
-       "Apa yang bervariasi?",
-       "Warna; metode pembayaran; mekanisme identifikasi"
+       "Kekeliruan (error)",
+       "Tindakan manusia",
+       "Salah menulis syarat perulangan"
       ],
       [
-       "Variability object",
-       "Bagaimana ia bervariasi?",
-       "Merah, hijau, biru; kartu kredit, tunai; keypad, pemindai sidik jari"
+       "Cacat (fault, defect)",
+       "Kekurangan dalam kode, rancangan, atau konfigurasi",
+       "Syarat perulangan yang salah tersimpan di kode"
       ],
       [
-       "Variation point",
-       "Subjek di artefak domain lengkap dengan konteksnya",
-       "Warna mobil (konteks: mobil)"
-      ],
-      [
-       "Variant",
-       "Objek di artefak domain",
-       "Mobil merah, mobil hijau"
+       "Kegagalan (failure)",
+       "Perilaku sistem menyimpang saat dijalankan",
+       "Program berhenti saat batas data tercapai"
       ]
      ],
-     "caption": "Subjek dan objek adalah dunia nyata; titik variasi dan variant adalah representasinya di artefak domain"
+     "caption": "Cacat tidak selalu menjadi kegagalan: ia harus dieksekusi dulu, dan sistem dapat menanganinya (toleransi terhadap cacat)"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Bagian skenario",
+      "Isi"
+     ],
+     "baris": [
+      [
+       "Sumber",
+       "Layanan pembayaran pihak ketiga"
+      ],
+      [
+       "Stimulus",
+       "Layanan pembayaran tidak menjawab dalam 5 detik"
+      ],
+      [
+       "Artefak",
+       "Modul pembayaran"
+      ],
+      [
+       "Lingkungan",
+       "Operasi normal, 30 menit pertama pembukaan pendaftaran"
+      ],
+      [
+       "Respons",
+       "Kegagalan dideteksi; dicatat \"menunggu pembayaran\"; dicoba ulang; halaman lain tetap berfungsi"
+      ],
+      [
+       "Ukuran respons",
+       "Terdeteksi ≤ 5 detik; tidak ada pendaftaran hilang; halaman lain menjawab ≤ 3 detik"
+      ]
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kelompok taktik",
+      "Contoh taktik",
+      "Contoh ukuran (diambil saat sistem berjalan)"
+     ],
+     "baris": [
+      [
+       "Mendeteksi cacat",
+       "Ping/echo, heartbeat, batas waktu (timeout), pemeriksaan kewajaran, pemungutan suara",
+       "Rerata waktu sampai cacat terdeteksi; persentase cacat terdeteksi"
+      ],
+      [
+       "Memulihkan diri",
+       "Redundansi aktif, pasif, dingin; coba ulang (retry); rollback; degradasi anggun",
+       "MTTR (mean time to recovery); waktu failover"
+      ],
+      [
+       "Mencegah kegagalan",
+       "Transaksi, menarik komponen dari layanan, model prediktif",
+       "MTBF (mean time between failures); persentase waktu aktif"
+      ]
+     ]
     },
     {
      "t": "box",
      "jenis": "intuisi",
-     "judul": "Tidak semua objek menjadi variant",
-     "x": "Pabrik mobil boleh hanya membuat mobil merah dan hijau, sehingga hanya dua variant itu yang didefinisikan; kuning tidak dianggap variant, misalnya karena alasan pasar. Titik variasi tetap berlaku untuk semua jenis artefak: kebutuhan, arsitektur, rancangan, kode, dan test."
+     "judul": "Perancangan defensif",
+     "x": "Periksa prasyarat dan tolak masukan tidak sah di pintu komponen, sehingga cacat terkurung di tempatnya dan tidak menimbulkan efek domino. Ini termasuk taktik pemeriksaan kewajaran (sanity checking)."
     },
     {
-     "t": "langkah",
-     "judul": "Tiga langkah mendefinisikan variabilitas",
-     "items": [
-      {
-       "judul": "Identifikasi subjek",
-       "x": "Insinyur otomasi rumah mengusulkan berbagai cara komunikasi (LAN berkabel, LAN nirkabel, Bluetooth, jalur listrik); subjeknya jenis jaringan."
-      },
-      {
-       "judul": "Definisikan titik variasi",
-       "x": "Titik variasi Jaringan sistem otomasi rumah: sistem harus mendukung beberapa jaringan tanpa menyebut yang mana. Ia sudah memengaruhi artefak, misalnya perlu lapisan arsitektur yang menyeragamkan pandangan atas jaringan."
-      },
-      {
-       "judul": "Definisikan variant",
-       "x": "Dipilih LAN berkabel dan LAN nirkabel. Perangkat lunak harus mendukung keduanya, dan tetap siap menambah jenis jaringan lain."
-      }
+     "t": "tabel",
+     "kepala": [
+      "Pola keandalan",
+      "Taktik penyusun",
+      "Harga"
+     ],
+     "baris": [
+      [
+       "Circuit breaker",
+       "Batas waktu, pemantauan",
+       "Sedikit tambahan latensi"
+      ],
+      [
+       "Redundansi N+1",
+       "Redundansi aktif, pasif, atau dingin",
+       "Biaya sumber daya; kerumitan failover"
+      ],
+      [
+       "Pemantauan kesehatan",
+       "Ping/echo, pemantauan",
+       "Pemakaian CPU dan jaringan"
+      ],
+      [
+       "Throttling",
+       "Pengendalian permintaan",
+       "Fungsi yang kurang penting dikorbankan saat beban tinggi"
+      ]
      ]
-    },
+    }
+   ]
+  },
+  {
+   "judul": "Taktik untuk satu atribut mengenai atribut lain",
+   "blok": [
     {
      "t": "banding",
      "kiri": {
-      "judul": "Variabilitas dalam waktu",
+      "judul": "Kemampuan pemeliharaan",
       "poin": [
-       "Versi artefak berbeda yang berlaku pada waktu berbeda",
-       "Contoh: titik variasi identifikasi kunci pintu hanya satu variant, kartu magnetik; kelak digantikan pemindai sidik jari"
+       "Diukur saat sistem dikembangkan",
+       "Keterikatan, fan-out",
+       "Jumlah modul yang ikut berubah",
+       "Waktu deploy"
       ]
      },
      "kanan": {
-      "judul": "Variabilitas dalam ruang",
+      "judul": "Keandalan",
       "poin": [
-       "Satu artefak berbentuk beda pada waktu yang sama",
-       "Contoh: titik variasi akses sistem memiliki empat variant: peramban web, ponsel (SMS), telepon (suara komputer), klien SSH"
+       "Diukur saat sistem berjalan",
+       "MTBF, MTTR",
+       "Persentase waktu aktif"
       ]
      }
     },
     {
-     "t": "banding",
-     "kiri": {
-      "judul": "Variabilitas eksternal",
-      "poin": [
-       "Terlihat oleh pelanggan",
-       "Penyebab: kebutuhan pemangku kepentingan, hukum dan standar",
-       "Contoh: pilihan keypad, kartu magnetik, atau pemindai sidik jari"
+     "t": "tabel",
+     "kepala": [
+      "Taktik",
+      "Menaikkan",
+      "Menurunkan"
+     ],
+     "baris": [
+      [
+       "Redundansi",
+       "Keandalan",
+       "Kemampuan pemeliharaan"
+      ],
+      [
+       "Penundaan pengikatan",
+       "Kemampuan pemeliharaan",
+       "Efisiensi pengujian"
+      ],
+      [
+       "Circuit breaker",
+       "Keandalan",
+       "Kinerja (sedikit latensi)"
+      ],
+      [
+       "Penyeimbang beban",
+       "Kinerja dan ketersediaan",
+       "Menjadi titik kegagalan tunggal yang baru"
+      ],
+      [
+       "Redundansi data di beberapa simpul",
+       "Ketersediaan",
+       "Konsistensi; bila dipaksakan lewat sinkronisasi, kinerja dikorbankan"
       ]
-     },
-     "kanan": {
-      "judul": "Variabilitas internal",
-      "poin": [
-       "Tersembunyi dari pelanggan",
-       "Penyebab: penyempurnaan teknis, alasan teknis",
-       "Contoh: protokol jaringan dengan dua mode, satu untuk bandwidth tinggi dan satu untuk koreksi galat, dipilih pemasang menurut kualitas medium"
-      ]
-     }
-    },
-    {
-     "t": "h",
-     "x": "Penyebab variabilitas dan pemodelannya"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Penyebab: keinginan pelanggan dan batasan teknis, fungsi dan mutu, kebutuhan pelanggan berbeda, dan perangkat keras.",
-      "Variabilitas harus dapat dilacak di semua artefak; kerumitan dan keterkaitan bertambah ke arah piramida.",
-      "Pemodelan memakai model fitur ditambah pemetaan (feature model + mappings); pemetaan ini bagian dari kebutuhan, arsitektur, dan test."
-     ]
+     ],
+     "caption": "Keputusan ditimbang terhadap semua atribut mutu dominan, tidak hanya yang sedang dikejar"
     },
     {
      "t": "box",
      "jenis": "catatan",
-     "judul": "Contoh domain otomasi rumah",
-     "x": "Tujuan: kenyamanan, keamanan, keselamatan jiwa, dan biaya rendah. Blok bangun: sensor dan aktuator, perangkat kendali pintar, gerbang rumah (server pusat dengan basis data pengguna dan alur kerja), dan jaringan. Variasi: antarmuka pengguna lokal dan jarak jauh, algoritma kendali sensor, tingkat keselamatan kegagalan, dan bantuan bagi lansia atau penyandang disabilitas."
+     "judul": "Kuesioner taktik",
+     "x": "Pertanyaan seperti \"Apakah sistem ini menunda pengikatan untuk fungsi yang kemungkinan besar akan diganti?\" membantu mengidentifikasi taktik yang cocok. Jawaban tidak belum tentu salah, tetapi harus dapat dipertanggungjawabkan dengan merujuk skenario. Katalog lengkap: Bass, Clements, Kazman, Software Architecture in Practice (ed. 4, 2021)."
+    }
+   ]
+  },
+  {
+   "judul": "Katalog gaya: tiap gaya menaikkan sesuatu dan menurunkan sesuatu",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Gaya",
+      "Dipakai bila",
+      "Taktik penyusun utama",
+      "Meningkatkan",
+      "Menurunkan"
+     ],
+     "baris": [
+      [
+       "Berlapis",
+       "Kebanyakan aplikasi bisnis dan web",
+       "Koherensi semantik, enkapsulasi, pembatasan kebergantungan",
+       "Pemeliharaan, keamanan (aset kritis di lapisan terdalam), penggantian teknologi per lapisan",
+       "Kinerja"
+      ],
+      [
+       "Klien–server (N-tier)",
+       "Diakses dari banyak tempat, server perlu direplikasi",
+       "Perantara (jaringan), replikasi server",
+       "Penskalaan, akses banyak lokasi",
+       "Ketersediaan (tiap layanan titik kegagalan tunggal), keteramalan kinerja"
+      ],
+      [
+       "Repositori (shared data)",
+       "Pengelolaan data persoalan utama, data berumur panjang",
+       "Perantara (data bersama), penyimpanan keadaan terpusat",
+       "Konsistensi data, kemandirian komponen",
+       "Ketersediaan (titik kegagalan tunggal), kinerja"
+      ],
+      [
+       "Publish–subscribe",
+       "Data kerap dan berumur pendek, banyak konsumen yang berubah-ubah",
+       "Perantara, penundaan pengikatan",
+       "Keluwesan: konsumen baru tanpa mengubah penerbit",
+       "Latensi, keteramalan urutan, kemudahan pengujian"
+      ],
+      [
+       "MVC",
+       "Data sama ditampilkan dalam beberapa bentuk",
+       "Enkapsulasi, pembatasan kebergantungan, koherensi semantik",
+       "Tampilan majemuk; tampilan tipis yang mudah diuji",
+       "Kesederhanaan bila modelnya sederhana"
+      ],
+      [
+       "Microservices",
+       "Bagian diskalakan dan dirilis terpisah; tim sanggup menanggung sistem terdistribusi",
+       "Enkapsulasi per layanan, penundaan pengikatan, deployment bertahap",
+       "Skalabilitas, deploy, ketangkasan tim",
+       "Kinerja (lompatan jaringan), kesederhanaan operasional"
+      ]
+     ],
+     "caption": "Enam gaya yang paling sering dijumpai"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Dua kesalahan berulang di T6",
+     "x": "Pertama, lapisan dilompati: lapisan atas memanggil lapisan bawah secara langsung, sehingga perubahan di lapisan data merambat ke penyajian. Kedua, \"arsitektur kami adalah MVC\": MVC adalah pola lapisan antarmuka, bukan arsitektur sistem; jawaban arsitektur menerangkan keseluruhan sistem (gaya apa, di atas apa, dan mengapa), bukan struktur folder bawaan kerangka kerja web."
+    },
+    {
+     "t": "list",
+     "judul": "Repositori: pasif dan aktif",
+     "items": [
+      "Pasif: menunggu diakses, misalnya basis data; hampir semua proyek kelas memakai repositori data bersama.",
+      "Aktif (blackboard): memberi tahu komponen bila ada data yang menarik baginya.",
+      "Bila direplikasi, persoalan konsistensi muncul lagi."
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Skala",
+      "Contoh solusi bernama"
+     ],
+     "baris": [
+      [
+       "Sistem",
+       "Gaya arsitektur: berlapis, microservices, publish–subscribe"
+      ],
+      [
+       "Di dalam lapisan",
+       "Pola aplikasi (Fowler, Patterns of Enterprise Application Architecture)"
+      ],
+      [
+       "Kelas",
+       "Pola rancangan GoF, misalnya Strategy"
+      ]
+     ],
+     "caption": "\"MVC atau microservices?\" membandingkan jawaban dari skala yang berbeda"
+    },
+    {
+     "t": "list",
+     "judul": "Sistem jarang memakai satu gaya",
+     "items": [
+      "Paduan ruang: bagian berbeda memakai gaya berbeda (MVC hanya di sebagian sistem armada truk).",
+      "Paduan berjenjang: komponen satu gaya tersusun atas subkomponen gaya lain (MVC di dalam lapisan antarmuka).",
+      "Paduan waktu: gaya berbeda pada saat berbeda (saat dinyalakan atau diperbarui).",
+      "Contoh paling umum: lapisan di atas repositori, yaitu empat lapisan di atas satu basis data bersama."
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Atribut mutu dominan",
+      "Taktik khas",
+      "Gaya atau pola",
+      "Contoh ukuran"
+     ],
+     "baris": [
+      [
+       "Keandalan, ketersediaan",
+       "Replikasi server, redundansi, heartbeat, failover, batas waktu",
+       "N+1, circuit breaker",
+       "MTBF, MTTR, waktu aktif"
+      ],
+      [
+       "Kemampuan pemeliharaan",
+       "Enkapsulasi, pembatasan kebergantungan, penundaan pengikatan",
+       "Berlapis, Strategy",
+       "Keterikatan, fan-out"
+      ],
+      [
+       "Kemampuan interaksi",
+       "Pemisahan penyajian dari data",
+       "MVC (lapisan antarmuka)",
+       "Waktu penyelesaian tugas"
+      ],
+      [
+       "Keluwesan, adaptabilitas",
+       "Penundaan pengikatan, plugin",
+       "Microkernel",
+       "Upaya menambah fitur tanpa mengubah inti"
+      ],
+      [
+       "Keluwesan, skalabilitas beban berubah",
+       "Data di memori, unit dinyalakan sesuai beban",
+       "Space-based, event-driven",
+       "Throughput pada beban puncak"
+      ],
+      [
+       "Efisiensi kinerja",
+       "Caching, konkurensi, penyeimbangan beban",
+       "Space-based",
+       "Latensi persentil ke-95"
+      ]
+     ],
+     "caption": "Peta yang lebih luas untuk menemukan pola di luar katalog"
+    },
+    {
+     "t": "langkah",
+     "judul": "Metode sampai ke pola yang belum dikenal",
+     "items": [
+      {
+       "judul": "Masalah",
+       "x": "Uraikan masalahnya."
+      },
+      {
+       "judul": "Skenario",
+       "x": "Tulis skenario dan tetapkan 1–2 atribut mutu dominan."
+      },
+      {
+       "judul": "Wilayah solusi",
+       "x": "Tentukan wilayah solusi yang dicari."
+      },
+      {
+       "judul": "Pola bernama",
+       "x": "Cari pola bernama di wilayah itu, misalnya lewat kata kunci \"fitur pasang-copot\" menuju microkernel."
+      },
+      {
+       "judul": "Urai",
+       "x": "Urai menjadi taktik; baca trade-off dan ukurannya."
+      },
+      {
+       "judul": "Catat",
+       "x": "Ambil keputusan dan catat dalam ADR."
+      }
+     ]
     },
     {
      "t": "contoh",
-     "judul": "Mengenali subjek, titik variasi, variant, internal atau eksternal",
-     "soal": "Sistem otomasi rumah: (a) pelanggan memilih kunci pintu keypad atau sidik jari. (b) pemasang memilih mode protokol berdasarkan hasil pengukuran kualitas jalur. (c) mula-mula hanya kartu magnetik, kelak diganti sidik jari. Tentukan subjek, titik variasi, variant, serta jenis variabilitasnya.",
+     "judul": "Memilih gaya dari atribut mutu dominan",
+     "soal": "Pilih gaya untuk: (a) sistem yang bagian-bagiannya dirilis dan diskalakan terpisah, dikerjakan tim besar; (b) aplikasi web internal sederhana, tim kecil, beban sedang, satu basis data; (c) editor yang penggunanya dapat memasang dan mencopot plugin sendiri; (d) pemantauan tinggi muka air: data sensor tiap menit, dipakai beberapa dasbor dan layanan peringatan dini yang dapat bertambah.",
      "langkah": [
       {
        "judul": "(a)",
-       "x": "Subjek: mekanisme identifikasi. Titik variasi: identifikasi kunci pintu. Variant: keypad, sidik jari. Eksternal: terlihat pelanggan."
+       "x": "Skalabilitas dan deploy terpisah dominan, dan kerumitan operasional sepadan untuk tim besar: microservices."
       },
       {
        "judul": "(b)",
-       "x": "Subjek: mode protokol. Variant: mode bandwidth tinggi dan mode koreksi galat. Internal: dipilih pemasang karena alasan teknis."
+       "x": "Kemampuan pemeliharaan dengan beban sedang: monolit berlapis di atas repositori; microservices hanya menambah biaya."
       },
       {
        "judul": "(c)",
-       "x": "Variabilitas dalam waktu: satu variant diganti variant lain pada waktu berbeda."
+       "x": "Keluwesan fitur; di luar katalog enam gaya, ditemukan lewat kata kunci fitur pasang-copot: microkernel."
+      },
+      {
+       "judul": "(d)",
+       "x": "Data kerap dan berumur pendek, pemakai berubah-ubah: publish–subscribe, ditambah heartbeat per sensor demi keandalan."
       }
      ],
-     "jawaban": "(a) eksternal; (b) internal; (c) dalam waktu."
+     "jawaban": "(a) microservices; (b) monolit berlapis + repositori; (c) microkernel; (d) publish–subscribe + heartbeat"
+    }
+   ]
+  },
+  {
+   "judul": "ADR mencatat keputusan beserta harganya",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Bagian ADR",
+      "Isi"
+     ],
+     "baris": [
+      [
+       "Judul",
+       "Keputusan dalam satu frasa"
+      ],
+      [
+       "Status",
+       "Diusulkan, Diterima, atau Digantikan"
+      ],
+      [
+       "Konteks",
+       "Atribut mutu dominan dengan mengutip skenarionya; kendala tim dan waktu"
+      ],
+      [
+       "Keputusan",
+       "Gaya atau pola yang dipilih beserta taktik penyusunnya"
+      ],
+      [
+       "Konsekuensi",
+       "Yang diperoleh dan yang dilepaskan, sebisa mungkin sebagai ukuran yang naik atau turun"
+      ]
+     ],
+     "caption": "Architecture Decision Record (Nygard, 2011; MADR)"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Dua aspek penilaian ADR",
+     "x": "Konteks dan Keputusan mengutip skenario atribut mutu, karena kutipan itulah bukti penelusuran ke kebutuhan nonfungsional. Konsekuensi menyebut harga yang dibayar; ADR yang konsekuensinya hanya berisi hal baik belum mencatat trade-off apa pun. Konsekuensi paling berguna ditulis sebagai ukuran: \"keterikatan antarmodul turun, tetapi efisiensi pengujian menurun karena perilaku baru ditentukan saat program berjalan\"."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Bagian",
+      "Contoh ADR Sistem Pendaftaran Acara Himpunan"
+     ],
+     "baris": [
+      [
+       "Judul",
+       "Monolit berlapis di atas satu basis data, dan bukan microservices"
+      ],
+      [
+       "Status",
+       "Diterima"
+      ],
+      [
+       "Konteks",
+       "Hingga 500 pendaftar dalam 30 menit pertama; 95% konfirmasi ≤ 3 detik; tidak ada pendaftaran hilang; ganti kanal notifikasi ≤ 3 hari kerja tanpa perubahan di luar modul notifikasi; dominan kemampuan pemeliharaan, efisiensi kinerja sedang; tim tiga orang"
+      ],
+      [
+       "Keputusan",
+       "Satu unit deploy, paduan dua gaya: empat lapisan (penyajian, aplikasi, domain, data) di atas satu basis data relasional; taktik koherensi semantik dan pembatasan kebergantungan; kanal notifikasi dienkapsulasi dengan Strategy di lapisan aplikasi"
+      ],
+      [
+       "Konsekuensi +",
+       "Keterikatan rendah, ganti kanal = satu modul; sederhana, cepat dibangun dan diuji; penelusuran kebutuhan ke kode mudah"
+      ],
+      [
+       "Konsekuensi −",
+       "Tidak dapat diskalakan per bagian (diterima karena beban sedang); basis data titik kegagalan tunggal; bila beban melonjak perlu rancang ulang, risiko diterima secara sadar"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Memperbaiki ADR yang lemah",
+     "x": "ADR \"Memakai microservices. Konteks: microservices itu modern dan dipakai perusahaan besar. Konsekuensi: sistem jadi modern, mudah diskalakan, dan keren.\" Kesalahannya: konteks tanpa atribut mutu atau skenario sehingga tidak tertelusur; keputusan hanya mengikuti tren tanpa taktik; konsekuensi hanya keuntungan, padahal kinerja dan kesederhanaan operasional turun. Pilih jawaban paling sederhana yang sudah mencukupi tuntutan, bukan yang paling canggih hanya karena tersedia."
+    }
+   ]
+  },
+  {
+   "judul": "Satu diagram menjawab satu keputusan",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Keputusan mengenai",
+      "Diagram",
+      "Tampilan 4+1"
+     ],
+     "baris": [
+      [
+       "Urutan sebuah interaksi",
+       "Sekuens",
+       "Proses"
+      ],
+      [
+       "Daur hidup atau keadaan entitas",
+       "Keadaan (state)",
+       "Proses"
+      ],
+      [
+       "Kebergantungan antarmodul, unit build",
+       "Paket (asiklik)",
+       "Pengembangan"
+      ],
+      [
+       "Tempat bagian sistem dijalankan",
+       "Deployment",
+       "Fisik"
+      ],
+      [
+       "Komponen dan antarmukanya",
+       "Komponen",
+       "Pengembangan"
+      ],
+      [
+       "Struktur domain yang statis",
+       "Kelas",
+       "Logis"
+      ]
+     ],
+     "caption": "Keputusan menentukan jenis diagram"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 246\"><title>Model 4+1 Kruchten (1995): empat tampilan disatukan skenario</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"270\" y=\"100\" width=\"180\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"360.0\" y=\"122.0\" text-anchor=\"middle\">Skenario</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"140.0\" text-anchor=\"middle\">use case</text><rect class=\"isi-biru\" x=\"40\" y=\"20\" width=\"200\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"140.0\" y=\"42.0\" text-anchor=\"middle\">Logis</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"140.0\" y=\"60.0\" text-anchor=\"middle\">kelas</text><rect class=\"isi-biru\" x=\"480\" y=\"20\" width=\"200\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"580.0\" y=\"42.0\" text-anchor=\"middle\">Proses</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"580.0\" y=\"60.0\" text-anchor=\"middle\">aktivitas, sekuens, keadaan</text><rect class=\"isi-hijau\" x=\"40\" y=\"180\" width=\"200\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"140.0\" y=\"202.0\" text-anchor=\"middle\">Pengembangan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"140.0\" y=\"220.0\" text-anchor=\"middle\">paket, komponen</text><rect class=\"isi-hijau\" x=\"480\" y=\"180\" width=\"200\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"580.0\" y=\"202.0\" text-anchor=\"middle\">Fisik</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"580.0\" y=\"220.0\" text-anchor=\"middle\">deployment</text><line class=\"garis\" x1=\"270\" y1=\"115\" x2=\"240\" y2=\"60\"/><line class=\"garis\" x1=\"450\" y1=\"115\" x2=\"480\" y2=\"60\"/><line class=\"garis\" x1=\"270\" y1=\"135\" x2=\"240\" y2=\"190\"/><line class=\"garis\" x1=\"450\" y1=\"135\" x2=\"480\" y2=\"190\"/></svg>",
+     "caption": "Model 4+1"
+    },
+    {
+     "t": "list",
+     "judul": "Aturan menggambar",
+     "items": [
+      "Jangan menggambar seluruh sistem serinci mungkin dalam satu diagram; gambar untuk menjawab satu keputusan.",
+      "Diagram paket harus asiklik: lingkaran A → B → C → A berarti paket-paket itu tidak dapat diubah, diuji, atau dirilis terpisah.",
+      "Pada gaya berlapis semua panah mengarah ke bawah; panah ke atas segera terlihat dan hampir selalu menandakan pelanggaran lapisan atau kebergantungan melingkar.",
+      "Tata letak (Bergström dkk., 2022): kelas dan garis pada kisi mendatar dan tegak, kurangi persilangan (bila terpaksa, bersilang dengan sudut besar), kurangi tekukan, kelas dan garis tidak saling menutupi, superkelas di atas subkelas."
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Rahasia di balik antarmuka lampu lalu lintas",
+     "soal": "Tiga antarmuka komponen lampu lalu lintas: Lampu1 {Reset(), Run(), SetIntervalDuration(t)}; Lampu2 {SetRed(on/off), SetOrange(on/off), SetGreen(on/off), GetState()}, awal merah; Lampu3 {Halt(), Warn(), Drive()}. (a) Keputusan mana yang disembunyikan masing-masing (warna, keadaan awal, urutan)? (b) Bila urutan diganti menjadi merah, merah+kuning, hijau, pemanggil mana yang ikut berubah? (c) Mana yang paling abstrak, dan apa harganya?",
+     "langkah": [
+      {
+       "judul": "Lampu1",
+       "x": "Menyembunyikan warna, keadaan awal, dan urutan; urutan baru cukup diubah di dalam komponen."
+      },
+      {
+       "judul": "Lampu2",
+       "x": "Menyembunyikan keadaan awal dan urutan, tetapi warna terbuka di antarmuka; urutan diatur pemanggil, jadi pemanggil ikut berubah."
+      },
+      {
+       "judul": "Lampu3",
+       "x": "Menyembunyikan warna, keadaan awal, dan urutan; cukup diubah di dalam komponen."
+      },
+      {
+       "judul": "Paling abstrak",
+       "x": "Lampu3. Harganya: kebutuhan baru seperti lampu kuning berkedip saat perbaikan jalan memerlukan operasi baru. Lampu2 lebih umum, tetapi lebih banyak membocorkan rahasia."
+      }
+     ],
+     "jawaban": "Pemanggil Lampu2 ikut berubah; Lampu3 paling abstrak dengan harga perlu operasi baru untuk perilaku baru"
     }
    ]
   }
  ],
  "ringkasan": [
-  "SPLE menggabungkan platform dan kustomisasi massal; biaya awal balik modal sekitar tiga sistem.",
-  "Domain engineering: manajemen produk, kebutuhan, rancangan, realisasi, pengujian domain; keluarannya platform.",
-  "Application engineering: kebutuhan, rancangan, realisasi, pengujian aplikasi; keluarannya produk dengan variabilitas terikat.",
-  "Pengujian domain tanpa aplikasi berjalan dan menghasilkan artefak uji reusable; pengujian aplikasi menurunkan test dan menguji konfigurasi.",
-  "Variabilitas: subjek, titik variasi, variant; dalam waktu atau ruang; eksternal atau internal.",
-  "Variabilitas harus dapat dilacak di semua artefak lewat model variabilitas."
+  "Urutan bernalar: atribut mutu, skenario, kepedulian, ukuran, taktik, pola, trade-off.",
+  "Taktik = atom (satu kepedulian); pola = molekul (taktik bernama); gaya = pola pada skala sistem.",
+  "Pemeliharaan: kepedulian kebergantungan, keadaan, deployment; taktik enkapsulasi, penundaan pengikatan; Parnas: sembunyikan keputusan yang mungkin berubah.",
+  "Keandalan: deteksi (heartbeat, timeout), pulihkan (redundansi, retry), cegah (transaksi); ukuran MTBF, MTTR.",
+  "Enam gaya: berlapis, klien–server, repositori, publish–subscribe, MVC (lapisan antarmuka), microservices; tiap gaya menaikkan dan menurunkan sesuatu.",
+  "ADR: judul, status, konteks (kutip skenario), keputusan, konsekuensi (termasuk harga); satu diagram untuk satu keputusan, paket asiklik."
  ],
  "flashcard": [
   {
-   "jenis": "konsep",
-   "depan": "Definisi SPLE",
-   "belakang": "Paradigma mengembangkan aplikasi dengan platform dan kustomisasi massal."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Dua proses SPLE",
-   "belakang": "Domain engineering (membangun platform) dan application engineering (menurunkan produk)."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Lima subproses domain engineering",
-   "belakang": "Manajemen produk, kebutuhan domain, rancangan domain, realisasi domain, pengujian domain."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Empat subproses application engineering",
-   "belakang": "Kebutuhan, rancangan, realisasi, pengujian aplikasi."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Pengujian domain vs aplikasi",
-   "belakang": "Domain: tanpa aplikasi berjalan, hasilkan artefak uji reusable. Aplikasi: aplikasi berjalan, test turunan platform ditambah uji konfigurasi."
+   "jenis": "istilah",
+   "depan": "Taktik",
+   "belakang": "Keputusan rancangan yang menyasar satu kepedulian atribut mutu, misalnya caching."
   },
   {
    "jenis": "istilah",
-   "depan": "Variability subject",
-   "belakang": "Hal di dunia nyata yang bervariasi, misalnya warna."
+   "depan": "Pola",
+   "belakang": "Himpunan taktik bernama yang terbukti dapat dipakai ulang."
   },
   {
    "jenis": "istilah",
-   "depan": "Variation point",
-   "belakang": "Representasi subjek variabilitas di artefak domain, dengan konteks."
-  },
-  {
-   "jenis": "istilah",
-   "depan": "Variant",
-   "belakang": "Representasi objek variabilitas di artefak domain."
+   "depan": "Gaya arsitektur",
+   "belakang": "Himpunan taktik bernama pada skala seluruh sistem dengan profil trade-off yang diketahui."
   },
   {
    "jenis": "konsep",
-   "depan": "Tiga langkah variabilitas",
-   "belakang": "Identifikasi subjek, definisikan titik variasi, definisikan variant."
+   "depan": "Tiga kepedulian kemampuan pemeliharaan",
+   "belakang": "Pengelolaan kebergantungan, keadaan sistem, deployment."
   },
   {
    "jenis": "konsep",
-   "depan": "Variabilitas eksternal vs internal",
-   "belakang": "Eksternal terlihat pelanggan; internal tersembunyi, bersebab teknis."
+   "depan": "Prinsip Parnas (1972)",
+   "belakang": "Tiap modul menyembunyikan satu keputusan rancangan yang sulit atau kemungkinan besar berubah."
   },
   {
    "jenis": "konsep",
-   "depan": "Variabilitas dalam waktu vs ruang",
-   "belakang": "Waktu: versi berbeda pada waktu berbeda. Ruang: bentuk berbeda pada waktu yang sama."
+   "depan": "Fan-in dan fan-out",
+   "belakang": "Fan-in: jumlah modul yang bergantung pada sebuah modul. Fan-out: jumlah modul tempat ia bergantung."
   },
   {
    "jenis": "konsep",
-   "depan": "Keluaran manajemen produk",
-   "belakang": "Peta jalan produk: fitur umum dan variabel beserta jadwal rilis."
+   "depan": "Error, fault, failure",
+   "belakang": "Kekeliruan manusia, cacat di kode/rancangan/konfigurasi, perilaku sistem yang menyimpang saat berjalan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga kelompok taktik keandalan",
+   "belakang": "Mendeteksi cacat, memulihkan diri, mencegah kegagalan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "MTBF dan MTTR",
+   "belakang": "Rerata waktu antarkegagalan dan rerata waktu pemulihan; diukur saat sistem berjalan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Berlapis: naik dan turun",
+   "belakang": "Naik pemeliharaan dan keamanan; turun kinerja."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Publish–subscribe: naik dan turun",
+   "belakang": "Naik keluwesan (konsumen baru tanpa mengubah penerbit); turun latensi, keteramalan urutan, kemudahan pengujian."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Microservices: naik dan turun",
+   "belakang": "Naik skalabilitas, deploy, ketangkasan tim; turun kinerja dan kesederhanaan operasional."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Mengapa \"arsitektur kami MVC\" keliru",
+   "belakang": "MVC pola lapisan antarmuka, hanya menerangkan satu bagian sistem."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima bagian ADR",
+   "belakang": "Judul, status, konteks, keputusan, konsekuensi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Model 4+1",
+   "belakang": "Logis (kelas), proses (aktivitas, sekuens, keadaan), pengembangan (paket, komponen), fisik (deployment), disatukan skenario (use case)."
   }
  ],
  "soal": [
@@ -566,15 +892,15 @@
    "id": "b10-1",
    "level": 1,
    "tipe": "pg",
-   "soal": "Pada SPLE, proses yang menghasilkan platform berisi artefak yang dapat dipakai ulang adalah",
+   "soal": "Keputusan \"di server mana tiap bagian sistem dijalankan\" paling tepat digambar dengan diagram",
    "pilihan": [
-    "domain engineering",
-    "application engineering",
-    "system testing",
-    "release management"
+    "deployment",
+    "sekuens",
+    "kelas",
+    "keadaan"
    ],
-   "jawaban": "domain engineering",
-   "pembahasan": "Application engineering justru memakai platform itu untuk menurunkan produk."
+   "jawaban": "deployment",
+   "pembahasan": "Tampilan fisik pada model 4+1."
   },
   {
    "id": "b10-2",
@@ -588,46 +914,29 @@
     {
      "t": "list",
      "items": [
-      "A. Pengujian domain menguji aplikasi lengkap yang berjalan.",
-      "B. Pengujian aplikasi memakai ulang artefak uji dari pengujian domain.",
-      "C. Pemilihan mode protokol oleh pemasang adalah variabilitas internal.",
-      "D. Titik variasi sama artinya dengan variant."
+      "A. Circuit breaker menaikkan keandalan dengan harga sedikit tambahan latensi.",
+      "B. ADR yang konsekuensinya hanya berisi keuntungan sudah mencatat trade-off.",
+      "C. Penyeimbang beban dapat menjadi titik kegagalan tunggal yang baru.",
+      "D. Gaya repositori menaikkan ketersediaan karena data ada di satu tempat."
      ]
     }
    ],
-   "jawaban": "A salah, B benar, C benar, D salah",
-   "pembahasan": "A: tidak ada aplikasi berjalan di pengujian domain. D: titik variasi mewakili subjek, variant mewakili objek."
+   "jawaban": "A benar, B salah, C benar, D salah",
+   "pembahasan": "B: konsekuensi wajib menyebut harga. D: repositori adalah titik kegagalan tunggal sehingga ketersediaan turun."
   },
   {
    "id": "b10-3",
    "level": 2,
-   "tipe": "isian",
-   "soal": "Keluaran subproses manajemen produk yang memuat fitur umum dan variabel beserta jadwal rilis disebut peta jalan produk atau product ...",
-   "cek": [
-    {
-     "label": "Istilah",
-     "teks": [
-      "roadmap",
-      "product roadmap"
-     ]
-    }
+   "tipe": "pg",
+   "soal": "Pengurus himpunan ingin kanal notifikasi bisa diganti dari surel ke WhatsApp tanpa mengubah kode di luar modul notifikasi. Pola yang paling sesuai",
+   "pilihan": [
+    "Strategy",
+    "Circuit breaker",
+    "Redundansi N+1",
+    "Throttling"
    ],
-   "jawaban": "roadmap",
-   "pembahasan": "Peta jalan produk menjadi masukan domain requirements engineering."
-  },
-  {
-   "id": "b10-4",
-   "level": 3,
-   "tipe": "hitungan",
-   "soal": "Titik variasi akses sistem memiliki variant peramban web, SMS, telepon suara, dan klien SSH. Berapa jumlah variant yang harus disiapkan perangkat lunaknya?",
-   "cek": [
-    {
-     "label": "Jumlah variant",
-     "nilai": 4
-    }
-   ],
-   "jawaban": "4",
-   "pembahasan": "Variant adalah objek variabilitas yang dipilih; di sini empat dan semuanya harus didukung."
+   "jawaban": "Strategy",
+   "pembahasan": "Strategy memakai penundaan pengikatan dan enkapsulasi: implementasi kanal dipilih lewat konfigurasi di balik satu antarmuka."
   }
  ]
 }

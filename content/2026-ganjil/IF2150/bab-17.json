@@ -1,0 +1,704 @@
+{
+ "id": "bab-17",
+ "nomor": 17,
+ "judul": "Kendali versi dan riwayat perubahan",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-16"
+ ],
+ "sumber": "Slide 11x02 Kendali Versi dan Riwayat Perubahan, hlm. 1–39; tambahan dari deck 2025 13b (istilah Git, terpusat dan terdistribusi, locking, labelling)",
+ "satuKalimat": "Kendali versi menjadikan riwayat sebagai bukti kerja tim lewat branch pendek, merge request yang ditinjau, dan commit yang tertelusur ke issue dan tag.",
+ "jembatan": "[[bab-16]] menghasilkan kode; bab ini mengatur bagaimana tim mengubah kode itu bersama: istilah Git, strategi branching, merge conflict, pesan commit, dan aturan repositori yang dinilai pada Tugas 9. Manajemen versi ini kelak menjadi salah satu aktivitas SCM di [[bab-21]]. Berikutnya, [[bab-18]] mulai merancang pengujian.",
+ "bagian": [
+  {
+   "judul": "Riwayat sebagai bukti",
+   "blok": [
+    {
+     "t": "istilah",
+     "judul": "Istilah kendali versi",
+     "items": [
+      {
+       "term": "Repositori",
+       "en": "repository",
+       "arti": "Tempat menyimpan semua versi berkas beserta riwayat perubahannya."
+      },
+      {
+       "term": "Merge conflict",
+       "en": "merge conflict",
+       "arti": "Dua branch mengubah baris yang sama dari leluhur bersama sehingga tidak dapat digabung otomatis."
+      },
+      {
+       "term": "Feature flag",
+       "en": "feature flag",
+       "arti": "Syarat di dalam kode yang menyembunyikan fitur yang belum selesai."
+      },
+      {
+       "term": "Tag",
+       "en": "tag / label",
+       "arti": "Nama penanda pada satu titik riwayat, dipakai untuk versi rilis."
+      },
+      {
+       "term": "Merge request",
+       "en": "merge request",
+       "arti": "Usulan menggabungkan satu branch ke main yang ditinjau lebih dulu."
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Dua kejadian yang sering terjadi di tim: Anda mengubah satu bagian program dan berfungsi, rekan mengubah bagian lain dan berfungsi, tetapi setelah digabung program rusak, dan tidak ada yang tahu apa saja yang berubah. Atau Anda dan rekan sama-sama memperbaiki satu kelas, lalu bagaimana menggabungkannya? Kendali versi menjawab keduanya, dan riwayatnya menjadi bukti kerja tim."
+    },
+    {
+     "t": "h",
+     "x": "Yang dilakukan sistem kendali versi"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Menyimpan banyak versi lama dan baru dari semua hal, bukan hanya kode sumber.",
+      "Meminta komentar pada tiap perubahan.",
+      "Mengizinkan check in dan check out berkas, sehingga terlihat berkas yang sedang dikerjakan orang lain.",
+      "Menampilkan perbedaan antarversi, mengarsipkan berkas pengembangan, dan menjadi satu pintu masuk dan keluar berkas.",
+      "Tiga fitur esensial: locking, merging, labelling."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Bukan hanya kode",
+     "x": "Basis kode mencakup dokumentasi, alat build, dan berkas konfigurasi. Yang masuk repositori: kode, SKPL dan DPPL (Markdown), konfigurasi formatter dan linter, CONTRIBUTING.md, AI-USAGE.md. Yang tidak masuk: berkas hasil build (misalnya __pycache__/, .venv/, .idea/, .vscode/ di .gitignore). Kendali versi bukan pengganti manajemen proyek dan bukan pengganti komunikasi antarpengembang."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Pertanyaan",
+      "Bukti di repositori"
+     ],
+     "baris": [
+      [
+       "Apakah tiap anggota berkontribusi sepanjang waktu pengerjaan?",
+       "Penulis commit tersebar sepanjang periode, tidak menumpuk menjelang tenggat"
+      ],
+      [
+       "Kebutuhan mana yang direalisasikan oleh kode ini?",
+       "Pesan commit dan tautan ke issue"
+      ],
+      [
+       "Apakah perubahan ini pernah ditinjau?",
+       "Riwayat merge request"
+      ]
+     ],
+     "caption": "Tiga pertanyaan yang hanya dijawab repositori"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Tingkat",
+      "Deskriptor T9"
+     ],
+     "baris": [
+      [
+       "Unsatisfactory",
+       "Tidak berjalan, atau tidak merealisasikan rancangan"
+      ],
+      [
+       "Developing",
+       "Sebagian berjalan tetapi menyimpang dari rancangan; riwayat versi mati (commit tunggal atau satu penulis)"
+      ],
+      [
+       "Satisfactory",
+       "Modul berjalan sesuai rancangan; riwayat versi menunjukkan kontribusi seluruh anggota"
+      ],
+      [
+       "Exemplary",
+       "Ditambah disiplin branching dan merge, serta commit tertelusur ke kebutuhan atau issue"
+      ]
+     ],
+     "caption": "Rubrik Tugas 9"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Git 3.0 dan temuan DORA",
+     "x": "Hash bawaan Git berganti dari SHA-1 ke SHA-256 dan nama branch awal dari master ke main; konsep isi yang dialamati dengan hash tetap sama. Survei DORA mengaitkan commit yang kerap dengan dampak positif AI yang lebih besar pada efektivitas individu, rollback yang kerap dengan kinerja tim berbantuan AI yang lebih baik, dan perubahan kecil dengan dampak AI yang lebih besar pada kinerja produk; ini keterkaitan, bukan sebab-akibat."
+    }
+   ]
+  },
+  {
+   "judul": "Istilah Git dan model terdistribusi",
+   "blok": [
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Terpusat",
+      "poin": [
+       "Satu server menyimpan basis kode; klien lewat check-in dan check-out",
+       "Contoh: CVS, Subversion, Visual Source Safe",
+       "Kelebihan: mudah merawat satu server",
+       "Kekurangan: satu titik kegagalan"
+      ]
+     },
+     "kanan": {
+      "judul": "Terdistribusi",
+      "poin": [
+       "Server resmi hanya karena kesepakatan; tiap salinan kerja adalah repositori",
+       "Contoh: Git, Mercurial, BitKeeper, Darcs, Bazaar",
+       "Kelebihan: banyak operasi murah, tanpa satu titik kegagalan, cadangan mudah",
+       "Kekurangan: sedikit lebih rumit"
+      ]
+     }
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 244\"><title>Model terdistribusi: tiap anggota memegang repositori lengkap dan bertukar lewat repositori tim dengan push dan pull</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-ungu\" x=\"280\" y=\"90\" width=\"160\" height=\"54\" rx=\"10\"/><text class=\"teks tebal\" x=\"360.0\" y=\"114.0\" text-anchor=\"middle\">Repositori tim</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"132.0\" text-anchor=\"middle\">GitLab</text><rect class=\"isi-biru\" x=\"40\" y=\"20\" width=\"160\" height=\"52\" rx=\"10\"/><text class=\"teks tebal\" x=\"120.0\" y=\"43.0\" text-anchor=\"middle\">Anggota 1</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"120.0\" y=\"61.0\" text-anchor=\"middle\">repositori lengkap</text><line class=\"garis\" x1=\"200\" y1=\"46\" x2=\"280\" y2=\"117\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"40\" y=\"170\" width=\"160\" height=\"52\" rx=\"10\"/><text class=\"teks tebal\" x=\"120.0\" y=\"193.0\" text-anchor=\"middle\">Anggota 2</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"120.0\" y=\"211.0\" text-anchor=\"middle\">repositori lengkap</text><line class=\"garis\" x1=\"200\" y1=\"196\" x2=\"280\" y2=\"117\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"520\" y=\"20\" width=\"160\" height=\"52\" rx=\"10\"/><text class=\"teks tebal\" x=\"600.0\" y=\"43.0\" text-anchor=\"middle\">Anggota 3</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"600.0\" y=\"61.0\" text-anchor=\"middle\">repositori lengkap</text><line class=\"garis\" x1=\"520\" y1=\"46\" x2=\"440\" y2=\"117\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"520\" y=\"170\" width=\"160\" height=\"52\" rx=\"10\"/><text class=\"teks tebal\" x=\"600.0\" y=\"193.0\" text-anchor=\"middle\">Anggota 4</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"600.0\" y=\"211.0\" text-anchor=\"middle\">repositori lengkap</text><line class=\"garis\" x1=\"520\" y1=\"196\" x2=\"440\" y2=\"117\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"360\" y=\"200\" text-anchor=\"middle\">push dan pull</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"226\" text-anchor=\"middle\">salinan lokal berdiri sendiri; repositori tim jadi acuan hanya karena kesepakatan</text></svg>",
+     "caption": "Setiap salinan adalah repositori lengkap (digambar ulang dari deck 13b)"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Istilah",
+      "Artinya"
+     ],
+     "baris": [
+      [
+       "clone",
+       "Membuat salinan lokal dari repositori utama, beserta seluruh riwayatnya"
+      ],
+      [
+       "add dan commit",
+       "Menandai perubahan lalu mencatatnya sebagai satu commit di repositori lokal"
+      ],
+      [
+       "push",
+       "Mengirim commit dari repositori lokal ke repositori utama"
+      ],
+      [
+       "pull",
+       "Mengambil perubahan dari repositori utama ke repositori lokal dan menggabungkannya"
+      ],
+      [
+       "merge",
+       "Menyatukan beberapa versi menjadi satu, misalnya fitur dari satu branch ke branch lain"
+      ],
+      [
+       "branch",
+       "Jalur pengembangan terpisah, murah dibuat di Git"
+      ],
+      [
+       "tag (label)",
+       "Penanda versi pada tonggak, misalnya saat versi baru dikirim"
+      ]
+     ],
+     "caption": "Istilah Git yang ditanyakan pada UAS tahun lalu: clone, pull, merge, commit, push"
+    },
+    {
+     "t": "kode",
+     "bahasa": "bash",
+     "x": "git clone <alamat-repositori-tim>      # salin repositori tim beserta riwayatnya\ngit switch -c fitur/12-kuota-peminjaman   # branch baru untuk satu issue\ngit add peminjaman.py                  # tandai perubahan yang akan dicatat\ngit commit -m \"feat(sirkulasi): tolak bila kuota tercapai\"   # catat di repositori lokal\ngit pull                               # ambil perubahan terbaru dari repositori tim\ngit push -u origin fitur/12-kuota-peminjaman   # kirim branch ke repositori tim\ngit merge main                         # gabungkan main ke branch ini",
+     "caption": "Urutan kerja satu issue; pull sebelum mulai agar bekerja di atas main terbaru"
+    },
+    {
+     "t": "h",
+     "x": "Konsep kuliah sebelumnya"
+    },
+    {
+     "t": "list",
+     "items": [
+      "**Check out**: berkas diambil dari repositori sebelum diubah. Sebagian sistem mengunci berkas (locking) sehingga hanya satu orang menyunting; masalahnya orang lupa membuka kunci atau menyunting salinan pribadi.",
+      "**Check in** atau commit: kumpulan berkas yang dicatat beserta beda dengan versi induk, nama pengguna, dan metadata; dapat diekspor sebagai patch.",
+      "**Merging**: sebelum commit, tiap pengguna menggabungkan salinannya dengan salinan terbaru. Biasanya otomatis dan berhasil, tetapi hasilnya jangan diterima begitu saja. Sulit dan berbahaya di CVS, mudah dan murah di Git.",
+      "**Labelling**: beri label semua berkas penyusun produk pada tiap tonggak, sebelum dan sesudah perubahan besar, dan saat versi baru dikirim.",
+      "**Branching dan version tree**: saat versi baru dikirim, buat cabang pemeliharaan; perbaikan dilakukan di versi terbaru lalu digabung (double update) ke versi pemeliharaan. Jalur utama (trunk) untuk versi mayor berikutnya."
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Strategi branching",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 222\"><title>Perbandingan alur branch pendek dan GitFlow</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"180\" y=\"18\" text-anchor=\"middle\">Branch pendek</text><text class=\"teks tebal\" x=\"540\" y=\"18\" text-anchor=\"middle\">GitFlow</text><line class=\"garis\" x1=\"30\" y1=\"60\" x2=\"330\" y2=\"60\"/><text class=\"teks teks-kecil\" x=\"18\" y=\"64\" text-anchor=\"end\">main</text><path class=\"garis\" d=\"M70,60 L85,100 H135 L150,60\" fill=\"none\"/><path class=\"garis\" d=\"M190,60 L205,100 H255 L270,60\" fill=\"none\"/><text class=\"teks-redup teks-kecil\" x=\"110\" y=\"120\" text-anchor=\"middle\">fitur-a</text><text class=\"teks-redup teks-kecil\" x=\"230\" y=\"120\" text-anchor=\"middle\">fitur-b</text><text class=\"teks-redup teks-kecil\" x=\"180\" y=\"150\" text-anchor=\"middle\">umur pendek, kembali ke main tiap hari</text><line class=\"garis\" x1=\"400\" y1=\"50\" x2=\"690\" y2=\"50\"/><text class=\"teks teks-kecil\" x=\"392\" y=\"54\" text-anchor=\"end\">main</text><line class=\"garis\" x1=\"400\" y1=\"90\" x2=\"690\" y2=\"90\"/><text class=\"teks teks-kecil\" x=\"392\" y=\"94\" text-anchor=\"end\">rilis</text><line class=\"garis\" x1=\"400\" y1=\"130\" x2=\"690\" y2=\"130\"/><text class=\"teks teks-kecil\" x=\"392\" y=\"134\" text-anchor=\"end\">develop</text><line class=\"garis\" x1=\"400\" y1=\"170\" x2=\"690\" y2=\"170\"/><text class=\"teks teks-kecil\" x=\"392\" y=\"174\" text-anchor=\"end\">fitur</text><path class=\"garis\" d=\"M430,130 L440,170 H500 L510,130\" fill=\"none\"/><path class=\"garis\" d=\"M530,130 L545,90 H600 L610,130\" fill=\"none\"/><path class=\"garis\" d=\"M610,90 L620,50\" fill=\"none\"/><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"205\" text-anchor=\"middle\">perubahan ke main hanya lewat branch rilis</text></svg>",
+     "caption": "Branch pendek kembali ke main tiap hari; GitFlow memakai develop dan branch rilis"
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Branch berumur pendek (trunk-based development)",
+     "x": "Praktik menurut DORA: tidak lebih dari tiga branch aktif (satu branch per issue, segera dihapus setelah merge); merge ke main sedikitnya sekali sehari (merge request kecil, ditinjau, lalu merge); tidak ada code freeze atau fase integrasi (main dijaga selalu dapat dijalankan). Feature flag adalah syarat di dalam kode yang menyembunyikan fitur yang belum selesai, sehingga kodenya boleh masuk ke main."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Prasyarat yang sering dilupakan",
+      "Artinya"
+     ],
+     "baris": [
+      [
+       "Test suite otomatis",
+       "Kebenaran kode di main dapat diperiksa tanpa manusia"
+      ],
+      [
+       "Feature flag",
+       "Pekerjaan yang belum selesai disembunyikan di kode, tidak di branch yang hidup lama"
+      ]
+     ],
+     "caption": "Tanpa keduanya, klaim main selalu siap dirilis tidak dapat diperiksa. Untuk T9, branch pendek dan merge request yang ditinjau sudah cukup"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "judul": "GitFlow bersyarat",
+     "x": "GitFlow memakai main, develop, feature branch yang hidup lebih lama, dan release branch; perubahan masuk ke main hanya lewat release branch (Driessen, 2010). Pada Maret 2020 penulisnya mencatat bahwa perangkat lunak dominan telah bergeser ke aplikasi web yang dikirim berkelanjutan dan tidak dikembalikan ke versi lama, dan untuknya ia menyarankan alur lebih sederhana. GitFlow masih cocok bila perangkat lunaknya berversi eksplisit dan beberapa versi dipakai bersamaan. GitFlow tidak salah; ia bersyarat."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kriteria",
+      "Condong ke branch pendek",
+      "Condong ke GitFlow"
+     ],
+     "baris": [
+      [
+       "Frekuensi rilis",
+       "Sering atau berkelanjutan",
+       "Terjadwal, bernomor versi"
+      ],
+      [
+       "Versi yang hidup bersamaan",
+       "Satu",
+       "Beberapa harus ditopang"
+      ],
+      [
+       "Rollback",
+       "Mudah dan cepat",
+       "Sulit, misalnya aplikasi di toko aplikasi"
+      ],
+      [
+       "Uji otomatis",
+       "Test suite sudah matang",
+       "Test suite belum ada"
+      ],
+      [
+       "Ukuran dan kedekatan tim",
+       "Kecil, komunikasi lancar",
+       "Besar atau tersebar"
+      ]
+     ],
+     "caption": "Lima kriteria pemilihan strategi"
+    },
+    {
+     "t": "contoh",
+     "judul": "Tim perpustakaan: strategi, aturan, risiko",
+     "soal": "Lima mahasiswa, dua inkremen, dipasang di server kampus, belum ada uji otomatis, dan dua anggota sama-sama mengubah peminjaman.py. Tulis strategi, aturan operasional, dan satu risiko beserta mitigasinya.",
+     "langkah": [
+      {
+       "judul": "Strategi",
+       "x": "Branch pendek dengan merge request yang ditinjau. Satu versi hidup, dapat dipasang ulang kapan saja."
+      },
+      {
+       "judul": "Aturan operasional",
+       "x": "main protected, tanpa push langsung. Satu branch per issue, misalnya fitur/12-kuota-peminjaman. Merge paling lama tiga hari setelah branch dibuat. Merge dilakukan peninjau, bukan penulis. Merge commit, tanpa rebase pada branch bersama. Satu tag per inkremen."
+      },
+      {
+       "judul": "Risiko 1: conflict di peminjaman.py",
+       "x": "Bagi tanggung jawab di dalam modul menurut DPPL, buat merge request kecil, dan pull dari main terbaru sebelum mulai."
+      },
+      {
+       "judul": "Risiko 2: main rusak tanpa uji otomatis",
+       "x": "Daftar pemeriksaan manual di tiap merge request, jalankan program dan coba skenario utama use case, ganti dengan test suite setelah topik pengujian."
+      }
+     ],
+     "jawaban": "Branch pendek dengan MR ditinjau, aturan seperti di atas, dan mitigasi untuk conflict dan main yang rusak."
+    },
+    {
+     "t": "contoh",
+     "judul": "Pilih dan pertahankan untuk tiga skenario",
+     "soal": "(1) 4 orang, sistem antrean klinik kampus di satu server, rilis tiap sprint dua minggu, uji unit baru sebagian. (2) 6 orang, perangkat lunak kios terpasang di 30 lokasi, diperbarui manual tiap triwulan, versi lama tetap berjalan paralel selama sebulan. (3) 8 orang di dua kota, layanan web dirilis beberapa kali sehari, test suite lengkap, dua fitur besar dikerjakan paralel. Tulis strategi, aturan operasional, dan satu risiko untuk tiap skenario.",
+     "langkah": [
+      {
+       "judul": "Skenario 1",
+       "x": "Branch pendek dengan MR ditinjau; main protected, merge paling lama tiga hari, tag per sprint. Risiko: main rusak karena uji baru sebagian, mitigasi: daftar periksa manual sambil melengkapi test."
+      },
+      {
+       "judul": "Skenario 2",
+       "x": "Condong ke GitFlow karena beberapa versi hidup bersamaan dan rollback sulit: release branch per versi yang ditopang. Aturan: perbaikan cacat dibuat di versi terbaru lalu digabung ke branch rilis lama. Risiko: perbaikan terlewat di versi lama, mitigasi: test dijalankan pada tiap branch rilis."
+      },
+      {
+       "judul": "Skenario 3",
+       "x": "Branch pendek dengan feature flag karena rilis berkelanjutan dan test matang. Aturan: merge ke main sedikitnya sekali sehari, fitur besar disembunyikan flag. Risiko: tim tersebar saling menunggu tinjauan, mitigasi: merge request kecil dan batas waktu peninjauan."
+      }
+     ],
+     "jawaban": "(1) branch pendek; (2) GitFlow dengan branch rilis; (3) branch pendek dengan feature flag. Jawaban lain diterima bila konsisten dengan lima kriteria."
+    }
+   ]
+  },
+  {
+   "judul": "Merge conflict",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Three-way merge membandingkan dua branch dengan common ancestor keduanya. Conflict terjadi bila kedua branch mengubah baris yang sama dari leluhur itu. Merge biasanya otomatis, tetapi jangan diterima begitu saja."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Sumber",
+      "Keterangan",
+      "Mitigasi"
+     ],
+     "baris": [
+      [
+       "Waktu",
+       "Branch hidup terlalu lama, perubahan menumpuk",
+       "Merge lebih sering; merge request kecil"
+      ],
+      [
+       "Kepemilikan",
+       "Dua orang mengubah tanggung jawab yang sama",
+       "Batas modul jelas di DPPL; lingkaran seperti T-4 diputus"
+      ],
+      [
+       "Tata letak",
+       "Anggota memakai formatter berbeda",
+       "Satu formatter, ditegakkan pre-commit hook"
+      ],
+      [
+       "Berkas hasil build",
+       "Tidak dapat di-merge secara bermakna",
+       ".gitignore yang benar"
+      ]
+     ],
+     "caption": "Sumber merge conflict dan mitigasinya"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Conflict dan bug berikutnya",
+     "x": "Penelitian pada 143 proyek Java sumber terbuka (556.911 commit, 6.979 merge conflict) menemukan baris yang terlibat conflict 2,38 kali lebih mungkin diperbaiki kemudian karena bug (Brindescu dkk., 2020). Ini keterkaitan, bukan sebab-akibat."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Conflict yang tidak dikenali Git",
+     "x": "Anggota A mengubah urutan parameter menjadi hitung_denda(akhir, jatuh_tempo, ...). Pada waktu yang sama anggota B menambah pemanggilan dengan urutan lama. Git merge tanpa conflict karena baris yang diubah berbeda, type checker diam karena kedua parameter bertipe date, dan denda dihitung salah tanpa pemberitahuan. Hanya test yang menjalankan kedua komponen yang menangkapnya ([[bab-19]], [[bab-20]])."
+    }
+   ]
+  },
+  {
+   "judul": "Commit dan keterlacakan",
+   "blok": [
+    {
+     "t": "kode",
+     "bahasa": "text",
+     "x": "<jenis>[(cakupan)]: <deskripsi>\n\n[body: alasan perubahan]\n\n[footer: Refs: #nomor-issue]",
+     "caption": "Format pesan commit (Conventional Commits 1.0.0): jenis feat, fix, docs, refactor, test, chore"
+    },
+    {
+     "t": "h",
+     "x": "Aturan praktis"
+    },
+    {
+     "t": "list",
+     "items": [
+      "Satu commit sama dengan satu perubahan yang dapat dijelaskan dalam satu kalimat.",
+      "Subjek yang memerlukan kata dan: pecah menjadi dua commit.",
+      "Body menjelaskan alasan; isi perubahan sudah terlihat di diff."
+     ]
+    },
+    {
+     "t": "kode",
+     "bahasa": "text",
+     "x": "fix(peminjaman): baca tarif denda dari kebijakan\n\nTarif, ambang tambahan, dan nilai tambahan sebelumnya\ntertanam dalam kode, sehingga perubahan tarif menuntut\nredeploy. Pengecualian dosen kini dinyatakan sebagai\ntarif 0 pada kebijakan untuk jenis anggota dosen.\n\nRefs: #21 (temuan T-1, T-2; KNF-04, KF-09a, KF-09b)",
+     "caption": "Contoh dari kasus perpustakaan. Pesan yang tidak memberi tahu apa pun: update, fix bug, final, tambah semua fitur"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "KF-07",
+      "Issue #12",
+      "Branch",
+      "Commit",
+      "Merge request 15",
+      "Tag"
+     ],
+     "baris": [
+      [
+       "SKPL",
+       "papan tugas",
+       "fitur/12-kuota",
+       "feat(sirkulasi)",
+       "ditinjau",
+       "v0.2.0"
+      ]
+     ],
+     "caption": "Rantai keterlacakan sampai kode. Dari kebutuhan ke kode: cari issue yang menyebut KF-07, lalu ikuti MR dan commit. Dari baris kode ke alasannya: git blame menunjukkan commit terakhir yang mengubah baris itu"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "MAYOR",
+      "MINOR",
+      "PATCH"
+     ],
+     "baris": [
+      [
+       "Kompatibilitas rusak",
+       "Fitur bertambah, tetap kompatibel",
+       "Cacat diperbaiki"
+      ]
+     ],
+     "caption": "Penomoran versi. MAYOR 0 berarti pengembangan awal; inkremen T9: v0.1.0 dan v0.2.0"
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Baseline dan label",
+     "x": "Hasil kerja menjadi baseline hanya setelah ditinjau dan disetujui. Label (tag) memberi nama pada semua berkas pada tiap tonggak atau saat versi baru dikirim ([[bab-21]])."
+    }
+   ]
+  },
+  {
+   "judul": "Code review, aturan repositori, dan pengungkapan AI",
+   "blok": [
+    {
+     "t": "h",
+     "x": "Empat pertanyaan peninjau, dalam urutan ini"
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "items": [
+      "Apakah perubahan ini merealisasikan issue yang disebut, dan hanya itu?",
+      "Apakah konsisten dengan DPPL, atau diam-diam mengubah rancangan?",
+      "Dalam keadaan apa kode ini gagal?",
+      "Dapatkah saya menjelaskannya enam bulan lagi?"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Deskripsi merge request memuat issue yang dirujuk, ringkasan perubahan, cara memeriksanya, dan pemakaian AI bila ada."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Aturan",
+      "Alasan"
+     ],
+     "baris": [
+      [
+       "main adalah protected branch; tidak ada push langsung",
+       "Semua perubahan lewat merge request yang ditinjau"
+      ],
+      [
+       "Merge commit; tanpa squash merge",
+       "Squash merge menghapus bukti kontribusi tiap anggota"
+      ],
+      [
+       "Riwayat branch bersama tidak ditulis ulang (rebase)",
+       "Sama dengan aturan responsi Git"
+      ],
+      [
+       "Sedikitnya dua tag, satu per inkremen",
+       "Baseline tiap inkremen"
+      ],
+      [
+       "CONTRIBUTING.md, AI-USAGE.md, konfigurasi formatter dan linter, .gitignore",
+       "Standar tertulis dan ditegakkan"
+      ]
+     ],
+     "caption": "Aturan repositori T9"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Pengungkapan AI: pelajaran dari kernel Linux",
+     "x": "Pada Januari 2026 diminta baris Assisted-by pada patch berbantuan AI dan agent AI dilarang menambah Signed-off-by. Pada Oktober 2026 Maintainers Summit sepakat menghentikan baris itu karena dipakai tidak merata dan tujuannya tidak jelas. Yang tetap: manusia yang mengirim kode bertanggung jawab atas kode itu. IF2150 tetap mewajibkan pengungkapan karena mata kuliah ini menilai pemahaman dan kontribusi Anda."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Tanggal",
+      "Bagian",
+      "Alat",
+      "Untuk apa",
+      "Yang diubah manusia"
+     ],
+     "baris": [
+      [
+       "2026-11-10",
+       "pinjamkan",
+       "(nama asisten)",
+       "Draf alur peminjaman",
+       "Kuota KF-07 ditambahkan; try/except dihapus"
+      ]
+     ],
+     "caption": "Contoh baris AI-USAGE.md. Kolom terakhir adalah bukti pemahaman; kosong berarti keluaran asisten tidak ditinjau. Diungkapkan tidak mengurangi nilai; tidak diungkapkan adalah masalah integritas akademik"
+    },
+    {
+     "t": "contoh",
+     "judul": "Bedah dua riwayat",
+     "soal": "Riwayat P: 4 Nov rina initial commit; 5 Nov budi docs: README; 16 Nov rina feat: peminjaman, pengembalian, denda, katalog; 17 Nov rina fix conflict; 17 Nov rina merge branch fitur/semua (merge request 3). Riwayat Q: sari chore formatter, linter, pre-commit hook (6 Nov); budi feat(katalog) Refs #11 lalu merge MR 6 bertag v0.1.0 (9 sampai 10 Nov); andi feat(sirkulasi) Refs #18 dan satu commit wip, merge MR 8 (13 sampai 14 Nov); dewi fix(peminjaman) Refs #24, merge MR 9 bertag v0.2.0 (16 Nov). Tentukan tingkat rubrik T9 dan satu perubahan kebiasaan yang paling menaikkan nilai.",
+     "langkah": [
+      {
+       "judul": "Riwayat P",
+       "x": "Developing: hampir semua commit dari satu penulis, satu commit besar berisi semua fitur, dan satu branch fitur/semua. Perubahan: branch per issue dan commit kecil dari semua anggota."
+      },
+      {
+       "judul": "Riwayat Q",
+       "x": "Exemplary: kontribusi tersebar di lima anggota, branch per issue, merge request ditinjau, commit tertelusur lewat Refs, dua tag. Cacat kecil: commit wip tanpa Refs. Perubahan: beri pesan bermakna dan Refs pada semua commit."
+      }
+     ],
+     "jawaban": "P Developing; Q Exemplary dengan catatan commit wip."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Tugas 9",
+     "x": "Dua inkremen yang berjalan dan merealisasikan bagian DPPL Anda, dengan riwayat versi lengkap di repositori tim. Wajib ada CONTRIBUTING.md, AI-USAGE.md, konfigurasi formatter dan linter, .gitignore yang benar, dan sedikitnya dua tag. Dikumpulkan minggu 13."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Riwayat repositori menjawab tiga pertanyaan: kontribusi sepanjang waktu, kebutuhan yang direalisasikan, dan peninjauan.",
+  "Git terdistribusi: clone, add dan commit, push, pull, merge; tiap salinan adalah repositori lengkap.",
+  "Branch pendek butuh test suite otomatis dan feature flag; GitFlow bersyarat pada versi bernomor dan banyak versi hidup.",
+  "Merge conflict bersumber dari waktu, kepemilikan, tata letak, berkas build; conflict semantik tidak dikenali Git.",
+  "Commit: jenis, deskripsi, alasan, Refs; versi MAYOR.MINOR.PATCH; tag sebagai baseline.",
+  "Code review empat pertanyaan; main protected, merge commit tanpa squash, AI-USAGE.md diungkapkan."
+ ],
+ "flashcard": [
+  {
+   "jenis": "istilah",
+   "depan": "clone",
+   "belakang": "Membuat salinan lokal dari repositori utama beserta riwayatnya."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "commit",
+   "belakang": "Mencatat perubahan yang sudah ditandai (add) sebagai satu commit di repositori lokal."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "push",
+   "belakang": "Mengirim commit dari repositori lokal ke repositori utama."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "pull",
+   "belakang": "Mengambil perubahan dari repositori utama ke repositori lokal dan menggabungkannya."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "merge",
+   "belakang": "Menyatukan beberapa versi menjadi satu."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Terpusat vs terdistribusi",
+   "belakang": "Terpusat: satu server, satu titik kegagalan. Terdistribusi: tiap salinan repositori lengkap, push dan pull."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga fitur esensial VCS",
+   "belakang": "Locking, merging, labelling."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Prasyarat branch pendek",
+   "belakang": "Test suite otomatis dan feature flag, prasyarat yang sering dilupakan; untuk T9 cukup branch pendek dan merge request yang ditinjau."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kapan GitFlow cocok",
+   "belakang": "Perangkat lunak berversi eksplisit dengan beberapa versi dipakai bersamaan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Sumber merge conflict",
+   "belakang": "Waktu, kepemilikan, tata letak, berkas hasil build."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Format commit",
+   "belakang": "jenis(cakupan): deskripsi, body alasan, footer Refs: #issue."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Versi MAYOR.MINOR.PATCH",
+   "belakang": "Mayor: kompatibilitas rusak. Minor: fitur kompatibel. Patch: cacat diperbaiki."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b17-1",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Perintah Git yang mengirim commit dari repositori lokal ke repositori utama adalah",
+   "pilihan": [
+    "clone",
+    "pull",
+    "push",
+    "merge"
+   ],
+   "jawaban": "push",
+   "pembahasan": "clone menyalin, pull mengambil dan menggabungkan, merge menyatukan versi, push mengirim."
+  },
+  {
+   "id": "b17-2",
+   "level": 2,
+   "tipe": "benar-salah",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Tentukan benar atau salah:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A. Pada sistem terdistribusi, tiap salinan kerja adalah repositori lengkap.",
+      "B. Squash merge menjaga bukti kontribusi tiap anggota.",
+      "C. Merge tanpa conflict di Git menjamin kode hasil gabungan benar.",
+      "D. Branch pendek tidak boleh dipakai sama sekali bila tim belum punya test suite otomatis."
+     ]
+    }
+   ],
+   "jawaban": "A benar, B salah, C salah, D salah",
+   "pembahasan": "B: squash merge menghapus bukti kontribusi. C: conflict semantik tidak dikenali Git. D: test suite otomatis dan feature flag adalah prasyarat yang idealnya ada, tetapi untuk T9 cukup branch pendek dan merge request yang ditinjau."
+  },
+  {
+   "id": "b17-3",
+   "level": 2,
+   "tipe": "isian",
+   "soal": "Perintah Git yang membuat salinan lokal dari repositori tim beserta riwayatnya adalah git ...",
+   "cek": [
+    {
+     "label": "Perintah",
+     "teks": [
+      "clone",
+      "git clone"
+     ]
+    }
+   ],
+   "jawaban": "clone",
+   "pembahasan": "git clone menyalin repositori lengkap ke mesin lokal."
+  },
+  {
+   "id": "b17-4",
+   "level": 3,
+   "tipe": "hitungan",
+   "soal": "Versi saat ini 1.4.2. Setelah satu fitur baru yang tetap kompatibel dirilis, versinya menjadi 1.X.0. Berapa nilai X?",
+   "cek": [
+    {
+     "label": "Angka MINOR",
+     "nilai": 5
+    }
+   ],
+   "jawaban": "5",
+   "pembahasan": "Fitur kompatibel menaikkan MINOR dari 4 menjadi 5 dan PATCH kembali ke 0."
+  }
+ ]
+}
