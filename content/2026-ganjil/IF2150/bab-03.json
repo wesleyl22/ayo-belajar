@@ -1,767 +1,496 @@
 {
  "id": "bab-03",
  "nomor": 3,
- "judul": "Objek, tanggung jawab, dan diagram kelas",
+ "judul": "Elisitasi kebutuhan",
  "ujian": [
   "uas"
  ],
  "prasyarat": [
-  "bab-01",
   "bab-02"
  ],
- "sumber": "Slide 04x01 Objek, Tanggung Jawab, dan Kolaborasi (hlm. 1–44) dan 04x02 Stereotipe, Gaya Kendali, dan Lapisan (hlm. 1–41); pelengkap slide 2025 Class-oriented Modeling",
- "satuKalimat": "Diagram kelas diturunkan dari skenario lewat kartu CRC: tiap kelas punya tanggung jawab, peran, dan relasi yang tepat, dengan keputusan didelegasikan ke pemilik informasinya.",
- "jembatan": "Di [[bab-02]] sistem masih kotak hitam: skenario berkata sistem memeriksa dan mencatat. Bab ini membuka kotak itu dengan pertanyaan siapa di dalam sistem yang mengerjakan tiap langkah, lalu menggambar jawabannya sebagai diagram kelas. Hasilnya dipakai lagi di [[bab-04]] untuk menggambar urutan pesan antar objek.",
+ "sumber": "Slide 02x01 Elisitasi Kebutuhan (Sesi 3), hlm. 1–34",
+ "satuKalimat": "Elisitasi menggali pernyataan kebutuhan mentah dari pemangku kepentingan dengan teknik yang dipilih menurut jenis pengetahuannya, sambil mencatat sumber, asumsi, dan pertentangan.",
+ "jembatan": "Activity diagram di [[bab-02]] menggambarkan proses klien, tetapi isinya harus datang dari orang-orang di proses itu. Bab ini menjawab dari siapa dan dengan teknik apa; [[bab-04]] mengubah pernyataan mentahnya menjadi kebutuhan yang dapat diverifikasi.",
  "bagian": [
   {
-   "judul": "Dari skenario ke objek: siapa mengerjakan tiap langkah di dalam sistem",
+   "judul": "Kebutuhan datang dari pemangku kepentingan, bukan dari tim",
    "blok": [
     {
      "t": "p",
-     "x": "Di bab sebelumnya sistem masih kotak hitam: skenario hanya berkata \"sistem menampilkan\", \"sistem memeriksa\", \"sistem mencatat\". Perancangan membuka kotak itu dengan satu pertanyaan: siapa di dalam sistem yang mengerjakan tiap langkah? Jawabannya adalah sekumpulan objek yang berkolaborasi. Pendekatan ini disebut perancangan berbasis tanggung jawab (responsibility-driven design), dan objeknya ditemukan dengan menelusuri cerita skenario."
+     "x": "Kebutuhan sering meleset karena tiap orang menafsirkan permintaan yang sama secara masuk akal menurut dirinya sendiri. Latihan pertamanya sederhana: di samping tiap baris kebutuhan, tulis siapa yang menyampaikannya. Kalau kolom itu kosong, kebutuhan itu mungkin karangan tim."
+    },
+    {
+     "t": "istilah",
+     "judul": "Istilah elisitasi",
+     "items": [
+      {
+       "term": "Kebutuhan",
+       "en": "requirement",
+       "arti": "Pernyataan tentang apa yang harus dilakukan atau dipenuhi sistem; berasal dari pihak berkepentingan; dapat diperiksa terpenuhi atau tidak."
+      },
+      {
+       "term": "Elisitasi",
+       "en": "elicitation",
+       "arti": "Bekerja bersama pemangku kepentingan untuk mempelajari domain, layanan yang dituntut, kinerja yang diharapkan, dan kendala; berjalan dua arah; keluarannya pernyataan mentah."
+      },
+      {
+       "term": "Pemangku kepentingan",
+       "en": "stakeholder",
+       "arti": "Siapa pun yang terpengaruh sistem, atau dapat memengaruhi keputusan tentangnya."
+      },
+      {
+       "term": "Pengetahuan tacit",
+       "en": "tacit knowledge",
+       "arti": "Pengetahuan yang dikuasai tetapi sulit dinyatakan dengan kata-kata."
+      },
+      {
+       "term": "Asumsi",
+       "arti": "Pernyataan yang disimpulkan tim, belum dikonfirmasi siapa pun."
+      }
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kesulitan khas",
+      "Artinya"
+     ],
+     "baris": [
+      [
+       "Tidak tahu",
+       "Pemangku kepentingan belum tentu tahu apa yang dibutuhkan"
+      ],
+      [
+       "Bahasa sendiri",
+       "Tiap orang memakai istilahnya sendiri"
+      ],
+      [
+       "Bertentangan",
+       "Antarperan bisa berbeda tuntutan"
+      ],
+      [
+       "Politik",
+       "Kepentingan organisasi ikut berperan"
+      ],
+      [
+       "Berubah",
+       "Kebutuhan bergeser selama analisis"
+      ]
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Golongan pemangku kepentingan",
+      "Contoh pada sistem perpustakaan kampus"
+     ],
+     "baris": [
+      [
+       "Pengguna langsung",
+       "Anggota, petugas sirkulasi"
+      ],
+      [
+       "Pengguna tidak langsung",
+       "Kepala perpustakaan"
+      ],
+      [
+       "Pemilik proses bisnis",
+       "Bagian keanggotaan"
+      ],
+      [
+       "Operator dan pemelihara",
+       "Staf TI pemulih basis data"
+      ],
+      [
+       "Pemberi aturan",
+       "Aturan universitas, aturan data pribadi"
+      ],
+      [
+       "Terdampak tanpa memakai",
+       "Mahasiswa yang tertunda (misalnya kelulusannya menunggu bebas pinjam)"
+      ]
+     ],
+     "caption": "Enam golongan pemangku kepentingan"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Daftar pemangku kepentingan adalah keluaran pertama analisis. Pemangku kepentingan tidak selalu pengguna, tidak selalu berwenang, dan tidak selalu hadir. Melewatkan satu peran berarti melewatkan kebutuhan yang hanya diketahui peran itu."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 248\"><title>Pengaruh dan kepentingan pemangku kepentingan menentukan cara melibatkannya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"80\" y=\"120\" text-anchor=\"middle\">Kepentingan</text><text class=\"teks tebal teks-kecil\" x=\"390\" y=\"22\" text-anchor=\"middle\">Pengaruh besar</text><text class=\"teks tebal teks-kecil\" x=\"600\" y=\"22\" text-anchor=\"middle\">Pengaruh kecil</text><text class=\"teks-redup teks-kecil\" x=\"150\" y=\"92\" text-anchor=\"middle\">besar</text><text class=\"teks-redup teks-kecil\" x=\"150\" y=\"182\" text-anchor=\"middle\">kecil</text><rect class=\"isi-merah\" x=\"285\" y=\"40\" width=\"210\" height=\"80\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"390.0\" y=\"77.0\" text-anchor=\"middle\">Wawancarai mendalam</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"390.0\" y=\"95.0\" text-anchor=\"middle\">libatkan saat validasi</text><rect class=\"isi-kuning\" x=\"495\" y=\"40\" width=\"210\" height=\"80\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"600.0\" y=\"77.0\" text-anchor=\"middle\">Sumber terbaik</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"600.0\" y=\"95.0\" text-anchor=\"middle\">paling sulit ditemui</text><rect class=\"isi-biru\" x=\"285\" y=\"130\" width=\"210\" height=\"80\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"390.0\" y=\"167.0\" text-anchor=\"middle\">Beri informasi berkala</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"390.0\" y=\"185.0\" text-anchor=\"middle\">contoh: kepala perpustakaan</text><rect class=\"kotak\" x=\"495\" y=\"130\" width=\"210\" height=\"80\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"600.0\" y=\"175.0\" text-anchor=\"middle\">Cukup dicatat</text><text class=\"teks-redup teks-kecil\" x=\"495\" y=\"236\" text-anchor=\"middle\">Pertentangan biasanya muncul antar sel yang berbeda</text></svg>",
+     "caption": "Matriks pengaruh (authority) dan kepentingan (stake)"
+    }
+   ]
+  },
+  {
+   "judul": "Elisitasi adalah putaran pertama dari empat aktivitas rekayasa kebutuhan",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Aktivitas",
+      "Kapan dibahas"
+     ],
+     "baris": [
+      [
+       "Elisitasi",
+       "Sesi ini (minggu 2)"
+      ],
+      [
+       "Analisis dan spesifikasi",
+       "Minggu 5"
+      ],
+      [
+       "Validasi",
+       "Minggu 5"
+      ],
+      [
+       "Manajemen",
+       "Sepanjang semester"
+      ]
+     ],
+     "caption": "Empat aktivitas rekayasa kebutuhan"
+    },
+    {
+     "t": "p",
+     "x": "Rekayasa kebutuhan berjalan berputar, bukan sekali jalan: tiap putaran (studi kelayakan, elisitasi, spesifikasi, validasi) menghasilkan dokumen kebutuhan yang lebih lengkap, dari kebutuhan bisnis ke kebutuhan pengguna lalu kebutuhan sistem. Di dalam elisitasi sendiri ada empat langkah yang juga berputar."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 236\"><title>Empat langkah elisitasi dan analisis yang berputar (Sommerville)</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"250\" y=\"20\" width=\"220\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"360.0\" y=\"45.0\" text-anchor=\"middle\">1. Penemuan dan pemahaman</text><rect class=\"isi-hijau\" x=\"450\" y=\"100\" width=\"220\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"560.0\" y=\"125.0\" text-anchor=\"middle\">2. Klasifikasi dan pengelompokan</text><rect class=\"isi-kuning\" x=\"250\" y=\"180\" width=\"220\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"360.0\" y=\"205.0\" text-anchor=\"middle\">3. Prioritas dan negosiasi</text><rect class=\"isi-ungu\" x=\"50\" y=\"100\" width=\"220\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"160.0\" y=\"125.0\" text-anchor=\"middle\">4. Dokumentasi</text><path class=\"garis\" d=\"M470,40 Q560,40 560,100\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M560,140 Q560,200 470,200\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M250,200 Q160,200 160,140\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M160,100 Q160,40 250,40\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"125\" text-anchor=\"middle\">berulang, tiap putaran</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"142\" text-anchor=\"middle\">makin lengkap</text></svg>",
+     "caption": "Sesi ini membahas langkah pertama"
+    }
+   ]
+  },
+  {
+   "judul": "Teknik elisitasi dipilih menurut jenis pengetahuan narasumber",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Teknik",
+      "Sesuai untuk",
+      "Kurang untuk"
+     ],
+     "baris": [
+      [
+       "Wawancara terbuka",
+       "Hal yang tak terduga",
+       "Cakupan merata"
+      ],
+      [
+       "Wawancara tertutup",
+       "Melengkapi daftar",
+       "Hal tak terduga"
+      ],
+      [
+       "Observasi kerja",
+       "Pengetahuan tacit",
+       "Kejadian langka"
+      ],
+      [
+       "Analisis dokumen",
+       "Aturan domain",
+       "Maksud pengguna"
+      ],
+      [
+       "Log dan tiket",
+       "Frekuensi keluhan",
+       "Sistem yang belum ada"
+      ],
+      [
+       "Kuesioner",
+       "Menguji dugaan",
+       "Membentuk dugaan"
+      ],
+      [
+       "Workshop",
+       "Menyelesaikan konflik",
+       "Suara minoritas"
+      ],
+      [
+       "Prototipe",
+       "Kebutuhan baru disadari",
+       "Kebutuhan nonfungsional"
+      ]
+     ],
+     "caption": "Delapan teknik elisitasi"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Jenis pengetahuan",
+      "Ciri",
+      "Teknik yang cocok"
+     ],
+     "baris": [
+      [
+       "Eksplisit",
+       "Tahu dan bisa disampaikan (aturan denda, prosedur)",
+       "Wawancara, kuesioner"
+      ],
+      [
+       "Tacit",
+       "Tahu tetapi sulit disampaikan",
+       "Observasi, prototipe"
+      ],
+      [
+       "Terlupakan",
+       "Tahu tetapi tak teringat saat ditanya",
+       "Artefak, log, tiket"
+      ],
+      [
+       "Belum ada",
+       "Belum ada yang tahu",
+       "Prototipe, percobaan"
+      ]
+     ],
+     "caption": "Dasar pemilihan teknik"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Uji cepat pengetahuan tacit: minta narasumber menuliskan caranya. Kalau tulisannya keliru dibanding yang ia kerjakan, pengetahuan itu tacit, dan wawancara saja tidak akan menangkapnya."
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Bentuk justifikasi yang diharapkan",
+     "x": "\"Teknik X dipilih karena pengetahuan yang dicari bersifat Y, sedangkan narasumber Z hanya dapat ditemui dalam kondisi W.\" Menyebut tekniknya saja hanya bernilai Satisfactory; alasannya harus menautkan teknik ke jenis pengetahuan. T2 menuntut minimal dua teknik, masing-masing dengan alasan."
+    },
+    {
+     "t": "contoh",
+     "judul": "Dari artefak ke pernyataan kebutuhan",
+     "soal": "Analisis dokumen aturan perpustakaan menemukan: kuota 10 buku per mahasiswa, denda Rp1.000 per buku per hari, koleksi TPB hanya boleh dipinjam 1 minggu. Ubah menjadi pernyataan kebutuhan.",
+     "langkah": [
+      {
+       "judul": "Kuota",
+       "x": "Sistem membatasi jumlah pinjaman aktif tiap anggota."
+      },
+      {
+       "judul": "Denda",
+       "x": "Sistem menghitung denda keterlambatan."
+      },
+      {
+       "judul": "Koleksi TPB",
+       "x": "Lama pinjam dapat berbeda untuk tiap koleksi."
+      },
+      {
+       "judul": "Catat sumbernya",
+       "x": "Kolom Sumber diisi nama dokumen dan tanggal terbitnya. Aturan ini tidak muncul dari wawancara karena bagi petugas ia latar belakang, bukan kebutuhan."
+      }
+     ],
+     "jawaban": "Tiga pernyataan kebutuhan; angkanya (10, Rp1.000, 1 minggu) adalah aturan domain yang ditegakkan sistem"
+    }
+   ]
+  },
+  {
+   "judul": "Wawancara yang baik meminta diperlihatkan, bukan menggiring",
+   "blok": [
+    {
+     "t": "langkah",
+     "judul": "Struktur wawancara 30 menit",
+     "items": [
+      {
+       "judul": "Pembuka (5 menit)",
+       "x": "Sebutkan yang sudah kamu ketahui, minta koreksi."
+      },
+      {
+       "judul": "Alur kerja (10 menit)",
+       "x": "Minta diperagakan langkah demi langkah."
+      },
+      {
+       "judul": "Kasus sulit (10 menit)",
+       "x": "Tanyakan kejadian terakhir yang bermasalah."
+      },
+      {
+       "judul": "Baca ulang (5 menit)",
+       "x": "Bacakan temuan, minta narasumber membenarkan."
+      }
+     ]
+    },
+    {
+     "t": "list",
+     "judul": "Sikap dasar dan empat kebiasaan",
+     "items": [
+      "Wawancara terbuka atau tertutup sama-sama sah, tetapi pilih sebelum masuk ruangan.",
+      "Datang tanpa prasangka tentang kebutuhan yang akan ditemukan (open-minded); buka diskusi dengan pertanyaan awal, usulan kebutuhan, atau prototipe.",
+      "Tunjukkan: minta narasumber memperlihatkan pekerjaannya.",
+      "Kejadian nyata: tanyakan kasus terakhir yang bermasalah.",
+      "Tiga lapis: mengapa penting, lalu apa akibatnya bila gagal.",
+      "Jangan menggiring: hindari \"Bapak perlu notifikasi, kan?\""
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Ucapan narasumber (mentah)",
+      "Pernyataan kebutuhan"
+     ],
+     "baris": [
+      [
+       "\"Kalau antre panjang, verifikasi saya lewati\"",
+       "Verifikasi harus cepat diselesaikan"
+      ],
+      [
+       "\"Saya tak pernah tahu buku sudah kembali\"",
+       "Petugas perlu status pengembalian terkini"
+      ],
+      [
+       "\"Kadang dendanya saya bulatkan\"",
+       "Pertanyaan terbuka: bolehkah denda dibulatkan?"
+      ],
+      [
+       "\"Tiap Jumat saya ekspor ke Excel lalu paste manual\"",
+       "Kalimat proses yang menyembunyikan satu kebutuhan; rumuskan sebagai kapabilitas, lalu konfirmasi"
+      ]
+     ],
+     "caption": "Dari transkrip ke pernyataan; pertanyaan terbuka juga dicatat"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Kebutuhan yang tidak diucapkan",
+     "x": "Dengar kalimat proses, rumuskan kalimat kapabilitas, lalu konfirmasi ke narasumber. Tanpa konfirmasi, statusnya tetap asumsi dan ditandai begitu di T2."
+    }
+   ]
+  },
+  {
+   "judul": "Catat sumber, asumsi, dan pertentangan secara terpisah",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "ID",
+      "Pernyataan mentah",
+      "Sumber (nama, peran)",
+      "Teknik",
+      "Tanggal",
+      "Prioritas"
+     ],
+     "baris": [
+      [
+       "P-01",
+       "Petugas perlu status pengembalian terkini",
+       "Bu Rina, petugas sirkulasi",
+       "Observasi",
+       "9 Sep",
+       "Must"
+      ]
+     ],
+     "caption": "Kolom wajib catatan elisitasi; tanpa kolom Sumber validasi tidak punya pijakan"
     },
     {
      "t": "banding",
      "kiri": {
-      "judul": "Model berbasis skenario",
+      "judul": "Kebutuhan",
       "poin": [
-       "Menjawab: bagaimana sistem dipakai?",
-       "Dibahas di [[bab-01]] dan [[bab-02]]"
+       "Ada narasumber yang menyatakan atau membenarkannya",
+       "Dapat ditelusuri ke orangnya"
       ]
      },
      "kanan": {
-      "judul": "Model berbasis objek",
+      "judul": "Asumsi",
       "poin": [
-       "Menjawab: entitas dan objek apa yang ada di domain, dan bagaimana mereka bekerja sama?"
+       "Disimpulkan tim, belum dikonfirmasi siapa pun",
+       "Diberi tanda dan dicatat siapa yang akan mengonfirmasi",
+       "Bila belum terkonfirmasi di minggu 5, menjadi risiko proyek"
       ]
      }
     },
     {
-     "t": "h",
-     "x": "Menemukan kandidat objek dari satu skenario"
-    },
-    {
-     "t": "p",
-     "x": "Ambil skenario UC-02 Meminjam buku: petugas memindai kartu anggota, sistem menampilkan nama dan jumlah pinjaman aktif, petugas memindai satu eksemplar, sistem memeriksa eksemplar tersedia dan anggota belum mencapai batas, sistem mencatat peminjaman dengan tanggal jatuh tempo, lalu menampilkan bukti pinjam. Tiap langkah \"sistem melakukan X\" berarti perlu sesuatu yang mampu Y:"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Langkah sistem (X)",
-      "Perlu sesuatu yang (Y)",
-      "Kandidat objek"
-     ],
-     "baris": [
-      [
-       "Cek anggota",
-       "tahu identitas anggota",
-       "Anggota"
-      ],
-      [
-       "Cek jumlah pinjaman aktif",
-       "tahu pinjaman aktif anggota",
-       "Anggota"
-      ],
-      [
-       "Cek eksemplar",
-       "tahu status sebuah eksemplar",
-       "Eksemplar"
-      ],
-      [
-       "Cek judul, pengarang, ISBN",
-       "tahu data bibliografis",
-       "Buku"
-      ],
-      [
-       "Catat peminjaman",
-       "merepresentasikan satu peristiwa peminjaman",
-       "Peminjaman"
-      ]
-     ],
-     "caption": "Kandidat objek lahir dari langkah pekerjaan nyata, bukan dari kata benda semata"
-    },
-    {
-     "t": "box",
-     "jenis": "jebakan",
-     "judul": "Resep lama: kata benda jadi kelas",
-     "x": "Memungut semua kata benda sebagai kelas menghasilkan banyak kelas yang hanya menyimpan data dan tidak punya alasan ada selain muncul di kalimat. Hasilnya model domain anemik. Menelusuri skenario membuat tiap objek punya pekerjaan."
-    },
-    {
      "t": "box",
      "jenis": "catatan",
-     "x": "Slide versi sebelumnya memang memakai kata benda untuk menemukan kelas (daftar kategori ada di bagian terakhir bab ini). Pakai itu sebagai penyaring awal, lalu uji tiap kandidat dengan pertanyaan: pekerjaan apa yang ia lakukan di skenario?"
-    }
-   ]
-  },
-  {
-   "judul": "Kelas, objek, atribut, dan operasi sebagai notasi diagram kelas",
-   "blok": [
-    {
-     "t": "istilah",
-     "judul": "Istilah dasar",
-     "items": [
-      {
-       "term": "Kelas",
-       "en": "class",
-       "arti": "Jenis objek. Anggota adalah kelas; Budi dan Jeki adalah objek berjenis Anggota. Sebuah kelas punya nama, atribut, dan operasi."
-      },
-      {
-       "term": "Objek",
-       "en": "object",
-       "arti": "Instansiasi sebuah kelas. Punya state (nilai karakteristiknya), perilaku (cara bereaksi dan bertindak), dan identitas (pembeda dari objek lain)."
-      },
-      {
-       "term": "Asosiasi",
-       "en": "association",
-       "arti": "Hubungan antar kelas; objek dua kelas itu saling bertukar pesan."
-      }
-     ]
+     "judul": "Pertentangan antarkebutuhan",
+     "x": "Bagian peminjaman menyatakan maksimum 10 buku per anggota; bagian pengembalian menyatakan maksimum 5 buku per proses. Keduanya wajar sampai diletakkan berdampingan. Log pertentangan mencatat pernyataan A, pernyataan B, pemangku kepentingan, dan status; keputusannya ada pada pemilik proses bisnis, bukan tim."
     },
     {
-     "t": "tabel",
-     "kepala": [
-      "Aspek",
-      "Kelas",
-      "Objek"
-     ],
-     "baris": [
-      [
-       "Definisi",
-       "Mekanisme menggabungkan atribut dan operasi dalam satu unit",
-       "Instansiasi atau variabel dari sebuah kelas"
-      ],
-      [
-       "Keberadaan",
-       "Ada secara logis",
-       "Ada secara fisik di memori"
-      ],
-      [
-       "Alokasi memori",
-       "Tidak ada",
-       "Dialokasikan saat dibuat"
-      ],
-      [
-       "Pendefinisian",
-       "Cukup sekali",
-       "Dibuat sebanyak kebutuhan"
+     "t": "banding",
+     "kiri": {
+      "judul": "AI terbukti membantu",
+      "poin": [
+       "Merangkum transkrip panjang dan mengelompokkan pernyataan serupa",
+       "Mengusulkan pertanyaan lanjutan",
+       "Menyimulasikan persona untuk latihan wawancara"
       ]
-     ],
-     "caption": "Kelas dibandingkan dengan objek. Contoh dalam bahasa C: tipe Integer adalah kelas, variabel X bertipe Integer adalah objek"
-    },
-    {
-     "t": "box",
-     "jenis": "intuisi",
-     "x": "Dua pegangan memutuskan kelas atau instans: sesuatu sebaiknya kelas bila ia dapat memiliki instans, dan instans bila jelas satu-satunya anggota himpunan. Rumah sakit tetap kelas walau sistem hanya mengelola satu, karena secara teori bisa ada banyak."
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 270\"><title>Diagram kelas perpustakaan dengan multiplicity, komposisi, dan generalisasi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"20\" width=\"180\" height=\"114\" rx=\"6\"/><text class=\"teks tebal\" x=\"110.0\" y=\"40\" text-anchor=\"middle\">Anggota</text><line class=\"garis\" x1=\"20\" y1=\"50\" x2=\"200\" y2=\"50\"/><text class=\"teks teks-kecil\" x=\"28\" y=\"66\" text-anchor=\"start\">- nama</text><text class=\"teks teks-kecil\" x=\"28\" y=\"84\" text-anchor=\"start\">- jumlahPinjamanAktif</text><line class=\"garis\" x1=\"20\" y1=\"92\" x2=\"200\" y2=\"92\"/><text class=\"teks teks-kecil\" x=\"28\" y=\"108\" text-anchor=\"start\">+ batasPinjam()</text><text class=\"teks teks-kecil\" x=\"28\" y=\"126\" text-anchor=\"start\">+ pinjam(eksemplar)</text><rect class=\"kotak\" x=\"290\" y=\"20\" width=\"190\" height=\"96\" rx=\"6\"/><text class=\"teks tebal\" x=\"385.0\" y=\"40\" text-anchor=\"middle\">Peminjaman</text><line class=\"garis\" x1=\"290\" y1=\"50\" x2=\"480\" y2=\"50\"/><text class=\"teks teks-kecil\" x=\"298\" y=\"66\" text-anchor=\"start\">- tanggalPinjam</text><text class=\"teks teks-kecil\" x=\"298\" y=\"84\" text-anchor=\"start\">- jatuhTempo</text><line class=\"garis\" x1=\"290\" y1=\"92\" x2=\"480\" y2=\"92\"/><text class=\"teks teks-kecil\" x=\"298\" y=\"108\" text-anchor=\"start\">+ tutup(tglKembali)</text><rect class=\"kotak\" x=\"560\" y=\"20\" width=\"140\" height=\"78\" rx=\"6\"/><text class=\"teks tebal\" x=\"630.0\" y=\"40\" text-anchor=\"middle\">Denda</text><line class=\"garis\" x1=\"560\" y1=\"50\" x2=\"700\" y2=\"50\"/><text class=\"teks teks-kecil\" x=\"568\" y=\"66\" text-anchor=\"start\">- nilai</text><line class=\"garis\" x1=\"560\" y1=\"74\" x2=\"700\" y2=\"74\"/><text class=\"teks teks-kecil\" x=\"568\" y=\"90\" text-anchor=\"start\">+ hitung()</text><line class=\"garis\" x1=\"200\" y1=\"70\" x2=\"290\" y2=\"70\"/><text class=\"teks-redup teks-kecil\" x=\"245\" y=\"62\" text-anchor=\"middle\">mencatat</text><text class=\"teks teks-kecil\" x=\"210\" y=\"88\" text-anchor=\"start\">1</text><text class=\"teks teks-kecil\" x=\"262\" y=\"88\" text-anchor=\"start\">0..10</text><path class=\"panah\" d=\"M480,70 l10,-6 l10,6 l-10,6 z\"/><line class=\"garis\" x1=\"500\" y1=\"70\" x2=\"560\" y2=\"70\"/><text class=\"teks teks-kecil\" x=\"490\" y=\"62\" text-anchor=\"start\">1</text><text class=\"teks teks-kecil\" x=\"526\" y=\"86\" text-anchor=\"start\">0..1</text><rect class=\"kotak\" x=\"20\" y=\"190\" width=\"180\" height=\"60\" rx=\"6\"/><text class=\"teks tebal\" x=\"110.0\" y=\"210\" text-anchor=\"middle\">AnggotaMahasiswa</text><line class=\"garis\" x1=\"20\" y1=\"220\" x2=\"200\" y2=\"220\"/><line class=\"garis\" x1=\"20\" y1=\"226\" x2=\"200\" y2=\"226\"/><text class=\"teks teks-kecil\" x=\"28\" y=\"242\" text-anchor=\"start\">+ batasPinjam()</text><rect class=\"kotak\" x=\"230\" y=\"190\" width=\"170\" height=\"60\" rx=\"6\"/><text class=\"teks tebal\" x=\"315.0\" y=\"210\" text-anchor=\"middle\">AnggotaDosen</text><line class=\"garis\" x1=\"230\" y1=\"220\" x2=\"400\" y2=\"220\"/><line class=\"garis\" x1=\"230\" y1=\"226\" x2=\"400\" y2=\"226\"/><text class=\"teks teks-kecil\" x=\"238\" y=\"242\" text-anchor=\"start\">+ batasPinjam()</text><line class=\"garis\" x1=\"110\" y1=\"190\" x2=\"110\" y2=\"170\"/><line class=\"garis\" x1=\"315\" y1=\"190\" x2=\"315\" y2=\"170\"/><line class=\"garis\" x1=\"110\" y1=\"170\" x2=\"315\" y2=\"170\"/><line class=\"garis\" x1=\"110\" y1=\"170\" x2=\"110\" y2=\"152\"/><path class=\"garis\" d=\"M110,140 l-8,12 l16,0 z\" fill=\"none\"/><text class=\"teks-redup teks-kecil\" x=\"440\" y=\"210\" text-anchor=\"start\">segitiga: generalisasi</text><text class=\"teks-redup teks-kecil\" x=\"440\" y=\"230\" text-anchor=\"start\">belah ketupat penuh: komposisi</text></svg>",
-     "caption": "Kotak kelas berisi nama, atribut, dan operasi. Tanda minus berarti tersembunyi (private), plus berarti terbuka (public), dan pagar (#) berarti protected"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Kotak teratas: nama kelas. Kotak tengah: atribut. Kotak bawah: operasi.",
-      "Atribut dan operasi bertanda **-** tersembunyi; bertanda **+** terbuka.",
-      "Garis antar kotak adalah asosiasi dan dibaca dari kiri ke kanan atau atas ke bawah, kecuali ada panah arah."
-     ]
-    },
-    {
-     "t": "h",
-     "x": "Tiga pilar rancangan berbasis objek"
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 160\"><title>Tiga pilar rancangan berbasis objek dan sifat yang dihasilkannya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"20\" width=\"216\" height=\"120\" rx=\"12\"/><text class=\"teks tebal\" x=\"128\" y=\"52\" text-anchor=\"middle\">Pengiriman pesan</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"128\" y=\"78\" text-anchor=\"middle\">menghasilkan kolaborasi</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"128\" y=\"108\" text-anchor=\"middle\">objek saling meminta</text><rect class=\"isi-hijau\" x=\"252\" y=\"20\" width=\"216\" height=\"120\" rx=\"12\"/><text class=\"teks tebal\" x=\"360\" y=\"52\" text-anchor=\"middle\">Enkapsulasi</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"360\" y=\"78\" text-anchor=\"middle\">menghasilkan abstraksi</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360\" y=\"108\" text-anchor=\"middle\">yang tampak hanya apa</text><rect class=\"isi-kuning\" x=\"484\" y=\"20\" width=\"216\" height=\"120\" rx=\"12\"/><text class=\"teks tebal\" x=\"592\" y=\"52\" text-anchor=\"middle\">Late binding</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"592\" y=\"78\" text-anchor=\"middle\">menghasilkan kendali sederhana</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"592\" y=\"108\" text-anchor=\"middle\">perilaku dipilih saat jalan</text></svg>",
-     "caption": "Tiap pilar menghasilkan satu sifat yang dicari"
-    },
-    {
-     "t": "list",
-     "items": [
-      "**Pengiriman pesan** (message passing): objek meminta objek lain memenuhi suatu tanggung jawab dengan menjalankan operasi, lalu menerima hasilnya. Sifat yang muncul adalah kolaborasi; perangkat lunak OO adalah komunitas objek yang saling melayani.",
-      "**Enkapsulasi dan information hiding**: data pribadi dilindungi objek itu sendiri, dan cara sebuah objek memenuhi tanggung jawabnya tidak perlu diketahui objek lain. Pemanggil hanya tahu apa, bukan bagaimana.",
-      "**Late binding**: saat pesan dikirim, objek penerima yang menentukan perilaku yang dijalankan. Karena itu logika pengirim tidak perlu bercabang menurut jenis penerima."
-     ]
-    },
-    {
-     "t": "kode",
-     "bahasa": "c",
-     "x": "/* tanpa OO: percabangan di satu tempat */\nif (jenis == MAHASISWA) batas = 10;\nelse if (jenis == DOSEN) batas = 5;\nreturn jumlahPinjamanAktif < batas;\n\n/* dengan OO: tiap kelas menjawab sendiri */\n/* di AnggotaMahasiswa */ return jumlahPinjamanAktif < 10;\n/* di AnggotaDosen     */ return jumlahPinjamanAktif < 5;",
-     "caption": "Contoh late binding pada operasi bolehPinjam"
-    },
-    {
-     "t": "box",
-     "jenis": "penting",
-     "x": "Contoh enkapsulasi: jumlahPinjamanAktif bersifat private sehingga tidak bisa diubah langsung; operasi pinjam(eksemplar) yang berhasil yang mengubahnya. Apakah jumlah itu disimpan sebagai satu angka atau dihitung ulang dari daftar peminjaman aktif adalah urusan dalam Anggota."
-    }
-   ]
-  },
-  {
-   "judul": "Tanggung jawab, kolaborasi, dan kontrak objek",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Objek punya dua jenis tanggung jawab. **Mengetahui** (knowing) adalah informasi yang dipegang objek, misalnya Anggota tahu jumlah pinjaman aktifnya dan Peminjaman tahu tanggal jatuh temponya. **Melakukan** (doing) adalah pekerjaan yang dikerjakan objek, sering dengan meminta bantuan objek lain, misalnya Peminjaman menghitung keterlambatannya sendiri. Tanggung jawab melakukan hampir selalu memerlukan kolaborasi: satu objek memanggil objek lain karena butuh sesuatu yang bukan urusannya."
-    },
-    {
-     "t": "box",
-     "jenis": "intuisi",
-     "judul": "Mengapa Buku dan Eksemplar dipisah",
-     "x": "Buku memegang judul, pengarang, dan ISBN. Satu buku punya banyak salinan fisik, dan tiap salinan adalah satu Eksemplar dengan kode dan status sendiri. Yang dipinjam anggota adalah eksemplar, bukan buku. Menggabungkan keduanya memaksa satu objek memegang dua tanggung jawab yang berbeda umurnya: keterangan bibliografis yang tetap dan status fisik yang berubah tiap peminjaman."
-    },
-    {
-     "t": "h",
-     "x": "Kontrak objek"
-    },
-    {
-     "t": "p",
-     "x": "Mengetahui siapa berkolaborasi dengan siapa belum berkata apa-apa tentang kapan kolaborasi boleh berhasil. Di situ kontrak masuk. Untuk tiap tanggung jawab, kontrak menyatakan dua hal tanpa menyebut cara pelaksanaannya:"
-    },
-    {
-     "t": "list",
-     "items": [
-      "**Syarat pakai** (pre-conditions): keadaan yang harus benar agar objek menjamin layanannya. Di luar syarat ini objek tidak wajib memenuhi permintaan.",
-      "**Pasca-akibat** (post-conditions): kondisi yang dijamin berlaku setelah layanan selesai."
-     ]
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Kontrak",
-      "Syarat pakai",
-      "Pasca-akibat"
-     ],
-     "baris": [
-      [
-       "Anggota.pinjam(eksemplar)",
-       "Jumlah pinjaman aktif kurang dari batas anggota dan eksemplar berstatus tersedia",
-       "Satu Peminjaman aktif bertambah untuk anggota ini dan status eksemplar menjadi dipinjam; bila syarat tidak terpenuhi, tidak ada perubahan sama sekali"
-      ],
-      [
-       "Peminjaman (tanggal jatuh tempo)",
-       "Dibuat dengan jatuhTempo = tanggalPinjam + masa pinjam yang berlaku saat peminjaman",
-       "Jatuh tempo terkunci; bila kebijakan masa pinjam berubah bulan depan, pinjaman yang berjalan tidak berubah"
+     },
+     "kanan": {
+      "judul": "AI terbukti gagal",
+      "poin": [
+       "Menangani ambiguitas: memilih satu tafsir lalu jalan terus",
+       "Mengklasifikasikan F dan NF secara konsisten",
+       "Membedakan aturan domain nyata dari yang terdengar masuk akal"
       ]
-     ],
-     "caption": "Dua contoh kontrak. Keduanya menjelaskan apa yang dijamin, bukan bagaimana data disimpan, dan dapat ditelusuri ke kebutuhan"
-    },
-    {
-     "t": "box",
-     "jenis": "penting",
-     "x": "Aturan yang tertulis sebagai kriteria penerimaan di [[bab-02]], misalnya anggota yang sedang meminjam 10 buku ditolak saat memindai buku ke-11, menjadi syarat pakai bagi tanggung jawab meminjam."
-    },
-    {
-     "t": "contoh",
-     "judul": "Menilai rancangan yang menghitung jatuh tempo tiap diminta",
-     "soal": "Sebuah tim menulis: Peminjaman tidak menyimpan tanggal jatuh tempo, melainkan menghitungnya tiap kali diminta dari kebijakan masa pinjam yang berlaku sekarang. Jawab: apa yang terjadi bila perpustakaan memperpendek masa pinjam bulan ini, di objek mana tanggung jawab mengetahui jatuh tempo seharusnya berada, dan mana yang melanggar penyembunyian informasi: objek lain membaca Anggota.jumlahPinjamanAktif langsung, atau memanggil Anggota.bolehPinjam?()",
-     "langkah": [
-      {
-       "judul": "Dampak perubahan kebijakan",
-       "x": "Jatuh tempo pinjaman lama ikut berubah, dan itu keliru. Kontrak yang benar mengunci jatuh tempo saat peminjaman."
-      },
-      {
-       "judul": "Letak tanggung jawab",
-       "x": "Di Peminjaman, sebagai tanggung jawab mengetahui. Dikunci saat peminjaman supaya denda dan tenggat pinjaman berjalan tidak berubah tiap kebijakan diubah."
-      },
-      {
-       "judul": "Pelanggaran penyembunyian informasi",
-       "x": "Membaca jumlahPinjamanAktif langsung melanggar: menembus batas objek dan mengikat pemanggil pada representasi dalam Anggota. Memanggil bolehPinjam?() benar karena pemanggil meminta apa dan objek memutuskan bagaimana."
-      }
-     ],
-     "jawaban": "Jatuh tempo berubah (keliru); tanggung jawabnya di Peminjaman; yang melanggar adalah membaca atribut langsung."
-    }
-   ]
-  },
-  {
-   "judul": "Kartu CRC dan enam stereotipe peran",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Menulis tanggung jawab langsung ke kotak kelas terlalu dini: kamu terpaku pada bentuk sebelum berpikir. Alat khas perancangan berbasis tanggung jawab adalah kartu CRC (Class, Responsibilities, Collaborators): satu kartu per kandidat kelas, dengan tiga bagian."
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 222\"><title>Kartu CRC untuk kelas Anggota dengan kolom tanggung jawab dan kolaborator</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"40\" y=\"16\" width=\"300\" height=\"190\" rx=\"8\"/><text class=\"teks tebal\" x=\"190\" y=\"42\" text-anchor=\"middle\">Kelas: Anggota</text><line class=\"garis\" x1=\"40\" y1=\"54\" x2=\"340\" y2=\"54\"/><line class=\"garis\" x1=\"230\" y1=\"54\" x2=\"230\" y2=\"206\"/><text class=\"teks-redup teks-kecil\" x=\"50\" y=\"74\" text-anchor=\"start\">Tanggung jawab</text><text class=\"teks-redup teks-kecil\" x=\"240\" y=\"74\" text-anchor=\"start\">Kolaborator</text><text class=\"teks teks-kecil\" x=\"50\" y=\"98\" text-anchor=\"start\">Mengetahui identitas dan</text><text class=\"teks teks-kecil\" x=\"50\" y=\"118\" text-anchor=\"start\">jumlah pinjaman aktif</text><text class=\"teks teks-kecil\" x=\"50\" y=\"138\" text-anchor=\"start\">Memutuskan boleh pinjam</text><text class=\"teks teks-kecil\" x=\"50\" y=\"158\" text-anchor=\"start\">Mencatat peminjaman baru</text><text class=\"teks teks-kecil\" x=\"240\" y=\"98\" text-anchor=\"start\">Eksemplar</text><text class=\"teks teks-kecil\" x=\"240\" y=\"118\" text-anchor=\"start\">Peminjaman</text><text class=\"teks-redup teks-kecil\" x=\"380\" y=\"120\" text-anchor=\"start\">satu kartu per kandidat kelas</text><text class=\"teks-redup teks-kecil\" x=\"380\" y=\"140\" text-anchor=\"start\">ukuran kartu pos: bila tidak muat,</text><text class=\"teks-redup teks-kecil\" x=\"380\" y=\"158\" text-anchor=\"start\">kelas memikul terlalu banyak</text></svg>",
-     "caption": "Kartu CRC: nama kelas di atas, tanggung jawab di kiri, kolaborator di kanan"
-    },
-    {
-     "t": "list",
-     "items": [
-      "**Class**: nama kandidat kelas.",
-      "**Responsibilities**: himpunan tanggung jawab objek kelas itu.",
-      "**Collaborators**: kandidat kelas lain yang dibutuhkan agar kelas ini dapat memenuhi tanggung jawabnya.",
-      "Kartu fisik seukuran kartu pos sengaja kecil untuk memaksa keringkasan; bila tak muat, kelas kemungkinan memikul terlalu banyak.",
-      "Kolom kolaborator adalah rangka kasar asosiasi. Definisikan tanggung jawab dulu, struktur menyusul."
-     ]
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Kelas",
-      "Tanggung jawab",
-      "Kolaborator"
-     ],
-     "baris": [
-      [
-       "Anggota",
-       "Mengetahui identitas dan jumlah pinjaman aktif; memutuskan masih boleh meminjam; mencatat peminjaman baru",
-       "Eksemplar, Peminjaman"
-      ],
-      [
-       "Eksemplar",
-       "Mengetahui kode dan status (tersedia atau dipinjam); mengetahui buku asalnya; menandai dirinya dipinjam atau kembali",
-       "Buku"
-      ],
-      [
-       "Peminjaman",
-       "Mengetahui tanggal pinjam dan jatuh tempo; menghitung keterlambatannya sendiri",
-       "Eksemplar, Anggota"
-      ]
-     ],
-     "caption": "Tiga kartu CRC dari skenario meminjam buku"
-    },
-    {
-     "t": "h",
-     "x": "Enam stereotipe peran"
-    },
-    {
-     "t": "p",
-     "x": "Stereotipe peran adalah label kasar atas jenis tanggung jawab yang dominan pada sebuah objek. Gunanya memeriksa apakah pekerjaan tersebar wajar dan, nanti, menata objek ke lapisan. Wirfs-Brock memberi enam label:"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Stereotipe",
-      "Peran dominan",
-      "Contoh"
-     ],
-     "baris": [
-      [
-       "Information holder",
-       "Menyimpan dan menyediakan informasi",
-       "Buku, Eksemplar, Anggota"
-      ],
-      [
-       "Structurer",
-       "Menjaga hubungan antarobjek",
-       "Katalog"
-      ],
-      [
-       "Service provider",
-       "Mengerjakan komputasi atas permintaan",
-       "PenghitungDenda"
-      ],
-      [
-       "Coordinator",
-       "Meneruskan tugas, sedikit memutuskan",
-       "LayananSirkulasi (kembali)"
-      ],
-      [
-       "Controller",
-       "Mengambil keputusan, mengarahkan",
-       "LayananSirkulasi (pinjam)"
-      ],
-      [
-       "Interfacer",
-       "Menyalurkan informasi dan permintaan",
-       "LayarSirkulasi, GerbangEmail"
-      ]
-     ],
-     "caption": "Satu objek boleh memikul lebih dari satu stereotipe, misalnya Anggota sebagai information holder sekaligus structurer"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Interfacer punya tiga rupa: **user** (LayarSirkulasi), **internal** (RepositoriPeminjaman), dan **external** (GerbangEmail).",
-      "Penyederhanaan tiga arah: **Boundary** = interfacer; **Controller** = controller dan coordinator; **Entity** = information holder dan structurer. Service provider tidak masuk secara bersih ke skema ini."
-     ]
-    },
-    {
-     "t": "box",
-     "jenis": "sering-keluar",
-     "judul": "Padanan di slide versi sebelumnya",
-     "x": "Kelas entitas (entity, model, bisnis) diambil dari masalah dan biasanya disimpan di basis data. Kelas batas (boundary) adalah antarmuka interaksi dengan pengguna. Kelas pengendali (controller) menangani satu unit pekerjaan dari awal hingga selesai: membuat atau mengubah objek entitas, membuat objek batas, mengomunikasikan sekumpulan objek, dan memvalidasi komunikasi data antar aktor."
-    },
-    {
-     "t": "contoh",
-     "judul": "Membebankan stereotipe",
-     "soal": "Beri stereotipe pada Katalog, LayarSirkulasi, Peminjaman, RepositoriPeminjaman, dan LayananSirkulasi.",
-     "langkah": [
-      {
-       "judul": "Katalog",
-       "x": "Structurer: menata dan mengelompokkan Buku."
-      },
-      {
-       "judul": "LayarSirkulasi",
-       "x": "User interfacer."
-      },
-      {
-       "judul": "Peminjaman",
-       "x": "Information holder, ditambah service provider bila ia yang menghitung denda."
-      },
-      {
-       "judul": "RepositoriPeminjaman",
-       "x": "Internal interfacer."
-      },
-      {
-       "judul": "LayananSirkulasi",
-       "x": "Controller untuk alur pinjam, coordinator untuk alur kembali."
-      }
-     ],
-     "jawaban": "Katalog structurer; LayarSirkulasi user interfacer; Peminjaman information holder; RepositoriPeminjaman internal interfacer; LayananSirkulasi controller dan coordinator."
-    },
-    {
-     "t": "contoh",
-     "judul": "Kartu CRC untuk Mengembalikan Buku (UC-03)",
-     "soal": "Skenario normal: petugas memindai eksemplar yang dikembalikan. Sistem menutup peminjaman yang bersangkutan, mengembalikan status eksemplar menjadi tersedia, lalu menghitung denda bila pengembalian melewati jatuh tempo. Denda sebesar jumlah hari terlambat dikalikan tarif harian. Buat kartu CRC (kelas, tanggung jawab dengan mengetahui dan melakukan, kolaborator) dan satu kontrak untuk tanggung jawab menghitung denda.",
-     "langkah": [
-      {
-       "judul": "Peminjaman",
-       "x": "Mengetahui: jatuh tempo. Melakukan: menutup diri dan menghitung keterlambatan. Kolaborator: Eksemplar, Denda."
-      },
-      {
-       "judul": "Eksemplar",
-       "x": "Melakukan: menandai dirinya tersedia kembali."
-      },
-      {
-       "judul": "Denda",
-       "x": "Mengetahui: jumlah hari terlambat dan tarif. Melakukan: menghitung nilainya sendiri."
-      },
-      {
-       "judul": "Kontrak Peminjaman.hitungDenda(tanggalKembali)",
-       "x": "Syarat pakai: peminjaman masih berstatus aktif, dan tanggalKembali tidak lebih awal dari tanggalPinjam. Pasca-akibat: bila tanggalKembali melewati jatuhTempo, denda sama dengan hari terlambat dikali tarif harian; bila tidak terlambat, nol; perhitungan tidak mengubah data peminjaman selain menandainya sudah dihitung."
-      }
-     ],
-     "jawaban": "Tiga kartu (Peminjaman, Eksemplar, Denda) dan kontrak hitungDenda dengan syarat pakai serta pasca-akibat di atas."
-    }
-   ]
-  },
-  {
-   "judul": "Relasi diagram kelas: jangan pasang bentuk yang lebih kuat dari maksudmu",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Tiap kolaborator pada kartu CRC menjadi satu garis, dan tiap bentuk garis punya makna sendiri. Garis asosiasi biasa menjadi dasarnya, dan slide menyebut empat bentuk di atasnya: multiplicity, agregasi dan komposisi, generalisasi, dan dependensi."
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 270\"><title>Diagram kelas perpustakaan dengan multiplicity, komposisi, dan generalisasi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"20\" width=\"180\" height=\"114\" rx=\"6\"/><text class=\"teks tebal\" x=\"110.0\" y=\"40\" text-anchor=\"middle\">Anggota</text><line class=\"garis\" x1=\"20\" y1=\"50\" x2=\"200\" y2=\"50\"/><text class=\"teks teks-kecil\" x=\"28\" y=\"66\" text-anchor=\"start\">- nama</text><text class=\"teks teks-kecil\" x=\"28\" y=\"84\" text-anchor=\"start\">- jumlahPinjamanAktif</text><line class=\"garis\" x1=\"20\" y1=\"92\" x2=\"200\" y2=\"92\"/><text class=\"teks teks-kecil\" x=\"28\" y=\"108\" text-anchor=\"start\">+ batasPinjam()</text><text class=\"teks teks-kecil\" x=\"28\" y=\"126\" text-anchor=\"start\">+ pinjam(eksemplar)</text><rect class=\"kotak\" x=\"290\" y=\"20\" width=\"190\" height=\"96\" rx=\"6\"/><text class=\"teks tebal\" x=\"385.0\" y=\"40\" text-anchor=\"middle\">Peminjaman</text><line class=\"garis\" x1=\"290\" y1=\"50\" x2=\"480\" y2=\"50\"/><text class=\"teks teks-kecil\" x=\"298\" y=\"66\" text-anchor=\"start\">- tanggalPinjam</text><text class=\"teks teks-kecil\" x=\"298\" y=\"84\" text-anchor=\"start\">- jatuhTempo</text><line class=\"garis\" x1=\"290\" y1=\"92\" x2=\"480\" y2=\"92\"/><text class=\"teks teks-kecil\" x=\"298\" y=\"108\" text-anchor=\"start\">+ tutup(tglKembali)</text><rect class=\"kotak\" x=\"560\" y=\"20\" width=\"140\" height=\"78\" rx=\"6\"/><text class=\"teks tebal\" x=\"630.0\" y=\"40\" text-anchor=\"middle\">Denda</text><line class=\"garis\" x1=\"560\" y1=\"50\" x2=\"700\" y2=\"50\"/><text class=\"teks teks-kecil\" x=\"568\" y=\"66\" text-anchor=\"start\">- nilai</text><line class=\"garis\" x1=\"560\" y1=\"74\" x2=\"700\" y2=\"74\"/><text class=\"teks teks-kecil\" x=\"568\" y=\"90\" text-anchor=\"start\">+ hitung()</text><line class=\"garis\" x1=\"200\" y1=\"70\" x2=\"290\" y2=\"70\"/><text class=\"teks-redup teks-kecil\" x=\"245\" y=\"62\" text-anchor=\"middle\">mencatat</text><text class=\"teks teks-kecil\" x=\"210\" y=\"88\" text-anchor=\"start\">1</text><text class=\"teks teks-kecil\" x=\"262\" y=\"88\" text-anchor=\"start\">0..10</text><path class=\"panah\" d=\"M480,70 l10,-6 l10,6 l-10,6 z\"/><line class=\"garis\" x1=\"500\" y1=\"70\" x2=\"560\" y2=\"70\"/><text class=\"teks teks-kecil\" x=\"490\" y=\"62\" text-anchor=\"start\">1</text><text class=\"teks teks-kecil\" x=\"526\" y=\"86\" text-anchor=\"start\">0..1</text><rect class=\"kotak\" x=\"20\" y=\"190\" width=\"180\" height=\"60\" rx=\"6\"/><text class=\"teks tebal\" x=\"110.0\" y=\"210\" text-anchor=\"middle\">AnggotaMahasiswa</text><line class=\"garis\" x1=\"20\" y1=\"220\" x2=\"200\" y2=\"220\"/><line class=\"garis\" x1=\"20\" y1=\"226\" x2=\"200\" y2=\"226\"/><text class=\"teks teks-kecil\" x=\"28\" y=\"242\" text-anchor=\"start\">+ batasPinjam()</text><rect class=\"kotak\" x=\"230\" y=\"190\" width=\"170\" height=\"60\" rx=\"6\"/><text class=\"teks tebal\" x=\"315.0\" y=\"210\" text-anchor=\"middle\">AnggotaDosen</text><line class=\"garis\" x1=\"230\" y1=\"220\" x2=\"400\" y2=\"220\"/><line class=\"garis\" x1=\"230\" y1=\"226\" x2=\"400\" y2=\"226\"/><text class=\"teks teks-kecil\" x=\"238\" y=\"242\" text-anchor=\"start\">+ batasPinjam()</text><line class=\"garis\" x1=\"110\" y1=\"190\" x2=\"110\" y2=\"170\"/><line class=\"garis\" x1=\"315\" y1=\"190\" x2=\"315\" y2=\"170\"/><line class=\"garis\" x1=\"110\" y1=\"170\" x2=\"315\" y2=\"170\"/><line class=\"garis\" x1=\"110\" y1=\"170\" x2=\"110\" y2=\"152\"/><path class=\"garis\" d=\"M110,140 l-8,12 l16,0 z\" fill=\"none\"/><text class=\"teks-redup teks-kecil\" x=\"440\" y=\"210\" text-anchor=\"start\">segitiga: generalisasi</text><text class=\"teks-redup teks-kecil\" x=\"440\" y=\"230\" text-anchor=\"start\">belah ketupat penuh: komposisi</text></svg>",
-     "caption": "Contoh lengkap: tiap garis bersandar pada satu tanggung jawab. Batas sepuluh pinjaman tertulis sebagai 0..10, komposisi untuk Denda, dan generalisasi untuk jenis anggota"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Relasi",
-      "Gambar",
-      "Makna",
-      "Contoh"
-     ],
-     "baris": [
-      [
-       "Asosiasi",
-       "Garis lurus",
-       "Dua kelas bertukar pesan; objek terhubung lewat link",
-       "Dosen mengajar untuk Program Studi"
-      ],
-      [
-       "Multiplicity",
-       "Angka di ujung garis",
-       "Berapa banyak objek boleh terhubung; menyandikan aturan yang sudah ditulis",
-       "Batas sepuluh pinjaman menjadi 0..10; satu buku punya satu atau lebih eksemplar menjadi 1..*"
-      ],
-      [
-       "Komposisi",
-       "Belah ketupat penuh",
-       "Bagian mati bersama keseluruhan",
-       "Denda melekat pada satu Peminjaman; Bingkai pada Jendela"
-      ],
-      [
-       "Agregasi",
-       "Belah ketupat kosong",
-       "Hubungan whole-part; bagian tetap hidup sendiri",
-       "Katalog mengelompokkan Buku; Mahasiswa bagian dari Program Studi"
-      ],
-      [
-       "Generalisasi",
-       "Segitiga",
-       "Satu peran umum dengan bentuk khusus (is-a, inheritance)",
-       "Anggota menjadi AnggotaMahasiswa dan AnggotaDosen"
-      ],
-      [
-       "Dependensi",
-       "Panah putus-putus",
-       "Pemakaian sementara, tidak disimpan sebagai bagian tetap",
-       "LayananSirkulasi memakai PenghitungDenda saat menutup peminjaman"
-      ]
-     ],
-     "caption": "Garis asosiasi dasar dan empat bentuk relasi diagram kelas"
-    },
-    {
-     "t": "box",
-     "jenis": "jebakan",
-     "judul": "Agregasi vs komposisi, dan generalisasi",
-     "x": "Tanyakan: apakah bagian masih bermakna tanpa keseluruhan? Bila tidak, komposisi; bila ya, agregasi atau asosiasi biasa. Pada generalisasi, nilai tambahnya adalah late binding: tiap bentuk khusus menjawab operasi yang sama dengan caranya sendiri."
-    },
-    {
-     "t": "list",
-     "items": [
-      "Asosiasi punya nama dan dibaca dari kiri ke kanan atau atas ke bawah; sekumpulan link dengan struktur dan semantik sama membentuk satu asosiasi.",
-      "Asosiasi n-ary (tiga kelas atau lebih) membingungkan, hindari bila bisa; bila perlu, sertakan penjelasan tertulis.",
-      "Sebuah asosiasi boleh punya atribut sendiri, misalnya gaji pada hubungan Dosen mengajar untuk Program Studi.",
-      "Dependensi dapat diberi stereotip, misalnya «access» ketika sebuah kelas memerlukan kata sandi untuk mengakses kelas lain."
-     ]
-    },
-    {
-     "t": "contoh",
-     "judul": "Membaca dua relasi yang keliru",
-     "soal": "Sebuah tim menggambar: Buku 1 ◆—— 1..* Eksemplar (belah ketupat penuh) dan Anggota 1 —— * Peminjaman (tanpa batas atas). Sebutkan dua hal yang salah dan perbaikannya.",
-     "langkah": [
-      {
-       "judul": "Bentuk terlalu kuat",
-       "x": "Belah ketupat penuh berarti komposisi: eksemplar mati bersama buku. Perbaiki menjadi asosiasi biasa 1 ke 1..*, atau agregasi."
-      },
-      {
-       "judul": "Multiplicity tidak sesuai aturan",
-       "x": "Tanda * melanggar batas sepuluh di kontrak. Tulis 0..10 agar aturan terbaca dari diagram."
-      }
-     ],
-     "jawaban": "Komposisi terlalu kuat dan multiplicity * melanggar batas sepuluh pinjaman."
-    },
-    {
-     "t": "box",
-     "jenis": "sering-keluar",
-     "x": "Diagram kelas ada di 10 dari 11 UAS, hampir selalu sebagai langkah terakhir studi kasus; UTS 2025/26 menanyakan agregasi dibanding pewarisan."
-    }
-   ]
-  },
-  {
-   "judul": "Gaya kendali dan empat lapisan",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Gaya kendali menjawab: di mana keputusan diambil? Ada tiga pilihan."
-    },
-    {
-     "t": "list",
-     "items": [
-      "**Terpusat**: satu pengendali mengambil hampir semua keputusan.",
-      "**Didelegasikan**: keputusan diserahkan ke pemilik informasinya.",
-      "**Tersebar**: kendali terpecah tipis tanpa pusat, alur sulit diikuti. Hindari."
-     ]
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 270\"><title>Gaya kendali terpusat dibandingkan dengan didelegasikan pada pengembalian buku</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"180\" y=\"20\" text-anchor=\"middle\">Terpusat</text><text class=\"teks tebal teks-kecil\" x=\"540\" y=\"20\" text-anchor=\"middle\">Didelegasikan</text><rect class=\"isi-merah\" x=\"110\" y=\"40\" width=\"140\" height=\"60\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"180\" y=\"66\" text-anchor=\"middle\">LayananSirkulasi</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"180\" y=\"84\" text-anchor=\"middle\">semua keputusan</text><rect class=\"kotak\" x=\"20\" y=\"150\" width=\"120\" height=\"40\" rx=\"8\"/><text class=\"teks teks-kecil\" x=\"80\" y=\"175\" text-anchor=\"middle\">Peminjaman (data)</text><rect class=\"kotak\" x=\"220\" y=\"150\" width=\"130\" height=\"40\" rx=\"8\"/><text class=\"teks teks-kecil\" x=\"285\" y=\"175\" text-anchor=\"middle\">Eksemplar (data)</text><line class=\"garis\" x1=\"150\" y1=\"100\" x2=\"90\" y2=\"150\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"210\" y1=\"100\" x2=\"270\" y2=\"150\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"440\" y=\"40\" width=\"140\" height=\"44\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"510\" y=\"67\" text-anchor=\"middle\">LayananSirkulasi</text><rect class=\"isi-hijau\" x=\"400\" y=\"130\" width=\"110\" height=\"44\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"455\" y=\"157\" text-anchor=\"middle\">Peminjaman</text><rect class=\"isi-hijau\" x=\"560\" y=\"130\" width=\"110\" height=\"44\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"615\" y=\"157\" text-anchor=\"middle\">Eksemplar</text><rect class=\"isi-hijau\" x=\"480\" y=\"210\" width=\"150\" height=\"40\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"555\" y=\"235\" text-anchor=\"middle\">Anggota (subtipe)</text><line class=\"garis\" x1=\"490\" y1=\"84\" x2=\"455\" y2=\"130\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"450\" y=\"108\" text-anchor=\"end\">1 tutup()</text><line class=\"garis\" x1=\"455\" y1=\"174\" x2=\"530\" y2=\"210\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"520\" y=\"196\" text-anchor=\"end\">3 tarif()</text><line class=\"garis\" x1=\"430\" y1=\"130\" x2=\"410\" y2=\"130\"/><line class=\"garis\" x1=\"510\" y1=\"152\" x2=\"560\" y2=\"152\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"535\" y=\"144\" text-anchor=\"middle\">2</text><text class=\"teks-merah teks-kecil\" x=\"180\" y=\"240\" text-anchor=\"middle\">objek domain jadi kantong data</text></svg>",
-     "caption": "Pada pengembalian buku: terpusat menumpuk semua keputusan di LayananSirkulasi dan menjadikan objek domain kantong data; didelegasikan memindahkan tiap keputusan ke pemiliknya, dan late binding memilih tarif yang tepat tanpa percabangan"
-    },
-    {
-     "t": "box",
-     "jenis": "penting",
-     "x": "Pilihan gaya adalah pertimbangan, bukan aturan mati. Untuk alur sederhana sekali jalan, terpusat kadang lebih jernih. Untuk T4, didelegasikan adalah pilihan awal yang baik."
-    },
-    {
-     "t": "h",
-     "x": "Dari peran ke lapisan"
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 276\"><title>Empat lapisan beserta stereotipe dan contoh objek di tiap lapisan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-ungu\" x=\"20\" y=\"14\" width=\"680\" height=\"54\" rx=\"8\"/><text class=\"teks tebal\" x=\"36\" y=\"38\" text-anchor=\"start\">Presentation</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"36\" y=\"58\" text-anchor=\"start\">user interfacer</text><text class=\"teks\" x=\"690\" y=\"48\" text-anchor=\"end\">LayarSirkulasi</text><rect class=\"isi-biru\" x=\"20\" y=\"78\" width=\"680\" height=\"54\" rx=\"8\"/><text class=\"teks tebal\" x=\"36\" y=\"102\" text-anchor=\"start\">Application services</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"36\" y=\"122\" text-anchor=\"start\">controller, coordinator</text><text class=\"teks\" x=\"690\" y=\"112\" text-anchor=\"end\">LayananSirkulasi</text><rect class=\"isi-hijau\" x=\"20\" y=\"142\" width=\"680\" height=\"54\" rx=\"8\"/><text class=\"teks tebal\" x=\"36\" y=\"166\" text-anchor=\"start\">Domain services</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"36\" y=\"186\" text-anchor=\"start\">information holder, structurer, service provider</text><text class=\"teks\" x=\"690\" y=\"176\" text-anchor=\"end\">Anggota, Peminjaman, Eksemplar, PenghitungDenda</text><rect class=\"isi-kuning\" x=\"20\" y=\"206\" width=\"680\" height=\"54\" rx=\"8\"/><text class=\"teks tebal\" x=\"36\" y=\"230\" text-anchor=\"start\">Technical services</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"36\" y=\"250\" text-anchor=\"start\">internal dan external interfacer</text><text class=\"teks\" x=\"690\" y=\"240\" text-anchor=\"end\">RepositoriPeminjaman, GerbangEmail</text></svg>",
-     "caption": "Objek berperan sejenis menempati lapisan yang sama. Pusat kendali tinggal di lapisan application services"
-    },
-    {
-     "t": "list",
-     "items": [
-      "**Presentation**: menampilkan informasi dan menangani permintaan pengguna.",
-      "**Application services**: memutuskan logika domain mana yang dijalankan dan tampilan mana yang dipakai.",
-      "**Domain services**: logika inti sistem.",
-      "**Technical services**: komunikasi dengan penyimpanan data dan sistem lain."
-     ]
-    },
-    {
-     "t": "p",
-     "x": "Manfaatnya perawatan murah: mengubah aturan denda hanya menyentuh lapisan domain, mengganti tampilan hanya lapisan presentation, mengganti basis data hanya lapisan technical. Boundary, controller, dan entity adalah pandangan tiga lapisan dari hal yang sama. Gaya arsitektur seperti berlapis dan MVC dibahas utuh di minggu 6."
-    },
-    {
-     "t": "contoh",
-     "judul": "Dua cacat rancangan pada pengembalian buku",
-     "soal": "Rancangan: LayananSirkulasi membaca jatuh tempo, menghitung hari terlambat, memeriksa jenis anggota dengan percabangan, mengalikan tarif, membuat Denda, lalu menulis status langsung ke Eksemplar. Objek domain hanya menyimpan data. Sebutkan gaya kendali, dua cacat, dan bagaimana late binding memperbaiki salah satunya.",
-     "langkah": [
-      {
-       "judul": "Gaya kendali",
-       "x": "Terpusat, yang melahirkan model domain anemik: perilaku menumpuk di pengendali dan objek domain hanya kantong data."
-      },
-      {
-       "judul": "Cacat 1: percabangan jenis anggota di pengendali",
-       "x": "AnggotaMahasiswa dan AnggotaDosen menjawab tarifnya sendiri; late binding memilih yang tepat. Perhitungan denda pindah ke Peminjaman dan perhitungan nilainya ke Denda."
-      },
-      {
-       "judul": "Cacat 2: pengendali menulis status langsung ke Eksemplar",
-       "x": "Eksemplar mengekspos operasi kembalikan() dan menjaga statusnya sendiri; pengendali cukup mengirim pesan itu."
-      }
-     ],
-     "jawaban": "Terpusat (anemik); percabangan jenis anggota diperbaiki dengan late binding; penulisan langsung status diperbaiki dengan operasi kembalikan()."
-    }
-   ]
-  },
-  {
-   "judul": "Prosedur membuat diagram kelas dari nol",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Perancangan berbasis tanggung jawab berjalan dalam tujuh langkah, dari cerita sampai diagram. Empat langkah pertama sudah kamu kerjakan lewat bagian sebelumnya; tiga langkah terakhir memakai stereotipe, gaya kendali, dan notasi relasi."
-    },
-    {
-     "t": "langkah",
-     "items": [
-      {
-       "judul": "Ceritakan skenario",
-       "x": "Mulai dari skenario use case dan tabel keterlacakannya."
-      },
-      {
-       "judul": "Temukan kandidat objek dan peran",
-       "x": "Telusuri tiap langkah: siapa mengerjakannya? Saring kata benda dengan kriteria kelas di bawah."
-      },
-      {
-       "judul": "Bebankan tanggung jawab lewat kartu CRC",
-       "x": "Satu kartu per kandidat; bedakan mengetahui dan melakukan."
-      },
-      {
-       "judul": "Temukan kolaborasi",
-       "x": "Isi kolom kolaborator."
-      },
-      {
-       "judul": "Beri stereotipe peran",
-       "x": "Periksa apakah ada objek yang terlalu penuh."
-      },
-      {
-       "judul": "Pilih gaya kendali",
-       "x": "Tulis satu kalimat alasannya."
-      },
-      {
-       "judul": "Perhalus, lalu gambar diagram kelas",
-       "x": "Kolaborator menjadi garis dengan multiplicity dan bentuk relasi yang tepat; tempatkan tiap objek pada satu lapisan."
-      }
-     ]
-    },
-    {
-     "t": "h",
-     "x": "Menyaring kandidat kelas"
-    },
-    {
-     "t": "p",
-     "x": "Versi sebelumnya mencari kata benda yang terkait masuk dan keluar informasi: entitas eksternal (sistem, alat, orang), benda seperti laporan, layar, surat, dan sinyal, kejadian selama sistem berjalan, peran (manajer, sales), unit organisasi, tempat, dan struktur. Kandidat dipertahankan bila memenuhi sebagian besar kriteria berikut:"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Berisi informasi yang harus dijaga atau disimpan.",
-      "Memberikan suatu bentuk layanan.",
-      "Punya beberapa atribut.",
-      "Atribut dan operasinya sama dipakai di semua instans.",
-      "Mewakili entitas eksternal yang menghasilkan atau memakai informasi."
-     ]
-    },
-    {
-     "t": "p",
-     "x": "Atribut dicari dari cerita pemrosesan atau skenario: karakteristik yang mendefinisikan kelas menurut konteks masalah, sederhana (elementary) atau gabungan (composite). Operasi dicari dari kata kerja: manipulasi data, komputasi, pertanyaan tentang state, dan pemantauan kejadian; pecah operasi bila terlalu besar."
-    },
-    {
-     "t": "contoh",
-     "judul": "Kandidat kelas dari kasus pendaftaran ulang",
-     "soal": "Teks kasus: Mahasiswa mengajukan usulan pengambilan matakuliah secara daring. Dosen wali menyetujui atau menolak. Petugas administrasi mencetak KSM bila pembayaran SPP beres, status pembayaran dari SISKEU. Daftar kelas dibuka dan transkrip nilai dari SIKAD. Pilih kandidat kelas dan sebutkan yang disisihkan.",
-     "langkah": [
-      {
-       "judul": "Dipertahankan sebagai kelas entitas",
-       "x": "Mahasiswa, Wali, Matakuliah, Kelas dibuka, Usulan (FRS), KSM, dan Transkrip sebagai kumpulan nilai."
-      },
-      {
-       "judul": "Disisihkan atau digabung",
-       "x": "Pendaftaran menjadi bagian dari Mahasiswa; Status Pembayaran menjadi atribut; KSM mirip FRS dengan status berbeda; Petugas Administrasi, SIKAD, dan SISKEU di luar sistem (aktor)."
-      },
-      {
-       "judul": "Kelas pengendali dan batas",
-       "x": "Pengendali: PendaftaranController, TranskripManager. Batas: FormEntriFRS, TranskripDisplay."
-      }
-     ],
-     "jawaban": "Entitas, pengendali, dan batas seperti di atas; hasil iterasi awal bisa berubah saat desain dan implementasi."
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Tiap kelas harus tertelusur",
-     "x": "Untuk tiap kelas, tulis satu langkah use case yang membenarkannya: Anggota ke UC-02 langkah 2, Eksemplar ke UC-02 langkah 3, Peminjaman ke UC-02 langkah 5, Denda ke UC-03 saat terlambat. Kelas tanpa langkah pembenar adalah kandidat dihapus, persis seperti use case yang menggantung."
+     }
     }
    ]
   }
  ],
  "ringkasan": [
-  "Objek ditemukan dengan menelusuri skenario, bukan memungut kata benda.",
-  "Tiga pilar: pengiriman pesan, enkapsulasi dan information hiding, late binding.",
-  "Tanggung jawab ada dua jenis (mengetahui, melakukan) dan tiap tanggung jawab punya kontrak: syarat pakai dan pasca-akibat.",
-  "Kartu CRC mendahului kotak kelas; kolom kolaborator menjadi garis relasi.",
-  "Relasi: pilih bentuk yang tidak lebih kuat dari maksud (asosiasi, agregasi, komposisi, generalisasi, dependensi).",
-  "Gaya kendali didelegasikan menghindari model domain anemik; objek menempati empat lapisan menurut stereotipenya."
+  "Kebutuhan berasal dari pemangku kepentingan dan dapat diperiksa; elisitasi menghasilkan pernyataan mentah.",
+  "Enam golongan pemangku kepentingan; daftarnya adalah keluaran pertama analisis; petakan pengaruh dan kepentingan.",
+  "Empat aktivitas RE: elisitasi, analisis dan spesifikasi, validasi, manajemen; berjalan berputar.",
+  "Pilih teknik menurut jenis pengetahuan: eksplisit, tacit, terlupakan, belum ada; tulis alasannya.",
+  "Wawancara: pembuka, alur kerja, kasus sulit, baca ulang; minta diperlihatkan, jangan menggiring.",
+  "Tiap kebutuhan punya sumber; asumsi dan pertentangan dicatat terpisah; konflik diputuskan pemilik proses bisnis."
  ],
  "flashcard": [
   {
    "jenis": "istilah",
-   "depan": "Kartu CRC",
-   "belakang": "Class, Responsibilities, Collaborators: satu kartu per kandidat kelas untuk menemukan tanggung jawab sebelum menggambar kotak kelas."
+   "depan": "Elisitasi kebutuhan",
+   "belakang": "Bekerja bersama pemangku kepentingan mempelajari domain, layanan, kinerja, dan kendala; dua arah; keluarannya pernyataan mentah."
   },
   {
    "jenis": "istilah",
-   "depan": "Tanggung jawab mengetahui vs melakukan",
-   "belakang": "Mengetahui: informasi yang dipegang objek. Melakukan: pekerjaan yang dikerjakan, sering dengan bantuan objek lain."
-  },
-  {
-   "jenis": "istilah",
-   "depan": "Kontrak objek",
-   "belakang": "Untuk tiap tanggung jawab: syarat pakai (pre-condition) dan pasca-akibat (post-condition), tanpa menyebut cara."
+   "depan": "Pemangku kepentingan",
+   "belakang": "Siapa pun yang terpengaruh sistem atau dapat memengaruhi keputusan tentangnya."
   },
   {
    "jenis": "konsep",
-   "depan": "Tiga pilar OO",
-   "belakang": "Pengiriman pesan (kolaborasi), enkapsulasi dan information hiding (abstraksi), late binding (kendali sederhana)."
+   "depan": "Enam golongan pemangku kepentingan",
+   "belakang": "Pengguna langsung, pengguna tidak langsung, pemilik proses bisnis, operator dan pemelihara, pemberi aturan, terdampak tanpa memakai."
   },
   {
    "jenis": "konsep",
-   "depan": "Late binding",
-   "belakang": "Objek penerima yang menentukan perilaku yang dijalankan, sehingga pengirim tidak perlu bercabang menurut jenis penerima."
+   "depan": "Empat aktivitas rekayasa kebutuhan",
+   "belakang": "Elisitasi, analisis dan spesifikasi, validasi, manajemen."
   },
   {
    "jenis": "konsep",
-   "depan": "Enam stereotipe peran",
-   "belakang": "Information holder, structurer, service provider, coordinator, controller, interfacer."
+   "depan": "Empat jenis pengetahuan narasumber",
+   "belakang": "Eksplisit, tacit, terlupakan, belum ada."
   },
   {
    "jenis": "konsep",
-   "depan": "Boundary, controller, entity",
-   "belakang": "Interfacer; controller dan coordinator; information holder dan structurer. Service provider tidak masuk bersih."
+   "depan": "Teknik untuk pengetahuan tacit",
+   "belakang": "Observasi kerja dan prototipe."
   },
   {
    "jenis": "konsep",
-   "depan": "Komposisi vs agregasi",
-   "belakang": "Komposisi (belah ketupat penuh): bagian mati bersama keseluruhan. Agregasi (kosong): bagian tetap hidup sendiri."
+   "depan": "Teknik untuk pengetahuan terlupakan",
+   "belakang": "Artefak (dokumen), log, dan tiket."
   },
   {
    "jenis": "konsep",
-   "depan": "Tiga gaya kendali",
-   "belakang": "Terpusat, didelegasikan, tersebar. Didelegasikan adalah pilihan awal untuk T4; tersebar dihindari."
+   "depan": "Struktur wawancara 30 menit",
+   "belakang": "Pembuka 5, alur kerja 10, kasus sulit 10, baca ulang 5."
   },
   {
    "jenis": "konsep",
-   "depan": "Empat lapisan",
-   "belakang": "Presentation, application services, domain services, technical services."
+   "depan": "Beda kebutuhan dan asumsi",
+   "belakang": "Kebutuhan dinyatakan atau dibenarkan narasumber; asumsi disimpulkan tim dan belum dikonfirmasi."
   },
   {
    "jenis": "konsep",
-   "depan": "Model domain anemik",
-   "belakang": "Semua perilaku menumpuk di pengendali; objek domain hanya kantong data, sehingga kolaborasi dan abstraksi tidak berlaku."
+   "depan": "Siapa memutuskan konflik kebutuhan",
+   "belakang": "Pemilik proses bisnis; tim mencatatnya di log pertentangan."
   },
   {
    "jenis": "konsep",
-   "depan": "Tanda visibility di diagram kelas",
-   "belakang": "Minus tersembunyi (private), plus terbuka (public), pagar protected."
+   "depan": "Kelemahan AI dalam elisitasi",
+   "belakang": "Memilih satu tafsir ambiguitas tanpa bertanya, klasifikasi F/NF tidak konsisten, tidak bisa membedakan aturan domain nyata."
   }
  ],
  "soal": [
@@ -769,19 +498,19 @@
    "id": "b03-1",
    "level": 1,
    "tipe": "pg",
-   "soal": "Pada diagram kelas toko daring, sebuah Pesanan memuat banyak ItemPesanan, dan ItemPesanan tidak punya makna bila Pesanan dihapus. Relasi yang paling tepat dari Pesanan ke ItemPesanan adalah",
+   "soal": "Petugas sirkulasi selalu bisa menemukan buku salah rak dengan cepat, tetapi tidak bisa menjelaskan caranya. Teknik elisitasi yang paling tepat adalah",
    "pilihan": [
-    "Komposisi",
-    "Agregasi",
-    "Generalisasi",
-    "Dependensi"
+    "observasi kerja",
+    "kuesioner",
+    "wawancara tertutup",
+    "analisis log"
    ],
-   "jawaban": "Komposisi",
-   "pembahasan": "Bagian yang tidak bermakna tanpa keseluruhannya digambar dengan komposisi (belah ketupat penuh). Agregasi dipakai bila bagian tetap hidup sendiri."
+   "jawaban": "observasi kerja",
+   "pembahasan": "Pengetahuan tacit: dikuasai tetapi sulit dinyatakan, jadi diamati langsung."
   },
   {
    "id": "b03-2",
-   "level": 1,
+   "level": 2,
    "tipe": "benar-salah",
    "soal": [
     {
@@ -791,50 +520,29 @@
     {
      "t": "list",
      "items": [
-      "A. Enkapsulasi berarti objek lain boleh membaca atribut private lewat tanda minus.",
-      "B. Late binding memungkinkan pengirim pesan tidak bercabang menurut jenis penerima.",
-      "C. Kontrak objek menjelaskan cara data disimpan.",
-      "D. Gaya kendali tersebar dianjurkan karena alurnya mudah diikuti."
+      "A. Pertanyaan \"Bapak perlu notifikasi, kan?\" adalah pertanyaan yang baik karena langsung ke inti.",
+      "B. Asumsi boleh ada di dokumen kebutuhan asal diberi tanda.",
+      "C. Pemangku kepentingan selalu pengguna sistem.",
+      "D. Konflik antara dua bagian diputuskan oleh pemilik proses bisnis."
      ]
     }
    ],
-   "jawaban": "A salah, B benar, C salah, D salah",
-   "pembahasan": "A salah: atribut private dilindungi objek. C salah: kontrak menyatakan syarat pakai dan pasca-akibat tanpa cara. D salah: tersebar justru menyulitkan penelusuran."
+   "jawaban": "A salah, B benar, C salah, D benar",
+   "pembahasan": "A menggiring narasumber. C: ada golongan yang terdampak tanpa memakai, dan pemberi aturan."
   },
   {
    "id": "b03-3",
    "level": 2,
-   "tipe": "isian",
-   "soal": "Sebuah kelas Toko hanya menyimpan data dan semua logika perhitungan diskon ditaruh di satu kelas pengendali. Rancangan seperti ini disebut model domain apa? Jawab dengan satu kata sifat.",
-   "cek": [
-    {
-     "label": "Jenis model domain",
-     "teks": [
-      "anemik",
-      "anemic"
-     ]
-    }
+   "tipe": "pg",
+   "soal": "Ingin diketahui seberapa sering mahasiswa mengeluh soal antrean peminjaman pada sistem yang sudah berjalan. Teknik yang paling sesuai",
+   "pilihan": [
+    "log dan tiket",
+    "prototipe",
+    "workshop",
+    "observasi kerja"
    ],
-   "jawaban": "anemik",
-   "pembahasan": "Perilaku menumpuk di pengendali sementara objek domain hanya menyimpan data: model domain anemik."
-  },
-  {
-   "id": "b03-4",
-   "level": 2,
-   "tipe": "isian",
-   "soal": "Dalam kartu CRC, kelas Kasir butuh bantuan kelas Struk dan kelas Pembayaran untuk memenuhi tanggung jawabnya. Kolom kartu mana yang berisi Struk dan Pembayaran? Jawab dengan nama kolom.",
-   "cek": [
-    {
-     "label": "Nama kolom",
-     "teks": [
-      "kolaborator",
-      "collaborators",
-      "collaborator"
-     ]
-    }
-   ],
-   "jawaban": "Kolaborator",
-   "pembahasan": "Kolom Collaborators berisi kandidat kelas lain yang diperlukan kelas ini."
+   "jawaban": "log dan tiket",
+   "pembahasan": "Log dan tiket sesuai untuk frekuensi keluhan, asalkan sistemnya sudah ada."
   }
  ]
 }

@@ -1,635 +1,642 @@
 {
  "id": "bab-09",
  "nomor": 9,
- "judul": "Kendali versi dan riwayat perubahan",
+ "judul": "Arsitektur: keputusan yang mahal untuk diubah",
  "ujian": [
   "uas"
  ],
  "prasyarat": [
+  "bab-04",
   "bab-08"
  ],
- "sumber": "Slide 11x02 Kendali Versi dan Riwayat Perubahan, hlm. 1–39; tambahan dari deck 2025 13b (istilah Git, terpusat dan terdistribusi, locking, labelling)",
- "satuKalimat": "Kendali versi menjadikan riwayat sebagai bukti kerja tim lewat branch pendek, merge request yang ditinjau, dan commit yang tertelusur ke issue dan tag.",
- "jembatan": "[[bab-08]] menyebut manajemen versi sebagai salah satu aktivitas SCM. Bab ini mengisinya: istilah Git, strategi branching, merge conflict, pesan commit, dan aturan repositori yang dinilai pada Tugas 9. Berikutnya, [[bab-10]] melihat cara mengelola banyak varian produk sekaligus dengan SPLE.",
+ "sumber": "Slide 06x01 Arsitektur: Keputusan yang Mahal untuk Diubah, hlm. 1–83",
+ "satuKalimat": "Arsitektur adalah sekumpulan keputusan rancangan yang mahal untuk diubah, dan keputusan itu ditentukan oleh satu atau dua atribut mutu dominan yang dipertajam menjadi skenario enam bagian.",
+ "jembatan": "[[bab-04]] dan [[bab-08]] menghasilkan SKPL berisi kebutuhan nonfungsional yang terukur. Bab ini menjelaskan mengapa NF itulah, bukan fungsi, yang menentukan bentuk sistem. [[bab-10]] melanjutkan dengan memilih taktik, pola, dan gaya, lalu mencatatnya dalam ADR.",
  "bagian": [
   {
-   "judul": "Riwayat sebagai bukti",
+   "judul": "Perangkat keras memungkinkan, perangkat lunak memutuskan",
    "blok": [
-    {
-     "t": "istilah",
-     "judul": "Istilah kendali versi",
-     "items": [
-      {
-       "term": "Repositori",
-       "en": "repository",
-       "arti": "Tempat menyimpan semua versi berkas beserta riwayat perubahannya."
-      },
-      {
-       "term": "Merge conflict",
-       "en": "merge conflict",
-       "arti": "Dua branch mengubah baris yang sama dari leluhur bersama sehingga tidak dapat digabung otomatis."
-      },
-      {
-       "term": "Feature flag",
-       "en": "feature flag",
-       "arti": "Syarat di dalam kode yang menyembunyikan fitur yang belum selesai."
-      },
-      {
-       "term": "Tag",
-       "en": "tag / label",
-       "arti": "Nama penanda pada satu titik riwayat, dipakai untuk versi rilis."
-      },
-      {
-       "term": "Merge request",
-       "en": "merge request",
-       "arti": "Usulan menggabungkan satu branch ke main yang ditinjau lebih dulu."
-      }
-     ]
-    },
     {
      "t": "p",
-     "x": "Dua kejadian yang sering terjadi di tim: Anda mengubah satu bagian program dan berfungsi, rekan mengubah bagian lain dan berfungsi, tetapi setelah digabung program rusak, dan tidak ada yang tahu apa saja yang berubah. Atau Anda dan rekan sama-sama memperbaiki satu kelas, lalu bagaimana menggabungkannya? Kendali versi menjawab keduanya, dan riwayatnya menjadi bukti kerja tim."
+     "x": "Mark Weiser (1991) menulis bahwa teknologi yang paling dalam pengaruhnya menyatu dengan kehidupan sampai tidak lagi terlihat, seperti tulisan dan listrik. Perangkat lunak sudah sampai di tahap itu: kita baru menyadarinya ketika ia gagal. Bagi perancang ini masalah, karena kita tidak dapat merancang dengan baik sesuatu yang tidak kita sadari keberadaannya."
     },
-    {
-     "t": "h",
-     "x": "Yang dilakukan sistem kendali versi"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Menyimpan banyak versi lama dan baru dari semua hal, bukan hanya kode sumber.",
-      "Meminta komentar pada tiap perubahan.",
-      "Mengizinkan check in dan check out berkas, sehingga terlihat berkas yang sedang dikerjakan orang lain.",
-      "Menampilkan perbedaan antarversi, mengarsipkan berkas pengembangan, dan menjadi satu pintu masuk dan keluar berkas.",
-      "Tiga fitur esensial: locking, merging, labelling."
-     ]
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Bukan hanya kode",
-     "x": "Basis kode mencakup dokumentasi, alat build, dan berkas konfigurasi. Yang masuk repositori: kode, SKPL dan DPPL (Markdown), konfigurasi formatter dan linter, CONTRIBUTING.md, AI-USAGE.md. Yang tidak masuk: berkas hasil build (misalnya __pycache__/, .venv/, .idea/, .vscode/ di .gitignore). Kendali versi bukan pengganti manajemen proyek dan bukan pengganti komunikasi antarpengembang."
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Pertanyaan",
-      "Bukti di repositori"
-     ],
-     "baris": [
-      [
-       "Apakah tiap anggota berkontribusi sepanjang waktu pengerjaan?",
-       "Penulis commit tersebar sepanjang periode, tidak menumpuk menjelang tenggat"
-      ],
-      [
-       "Kebutuhan mana yang direalisasikan oleh kode ini?",
-       "Pesan commit dan tautan ke issue"
-      ],
-      [
-       "Apakah perubahan ini pernah ditinjau?",
-       "Riwayat merge request"
-      ]
-     ],
-     "caption": "Tiga pertanyaan yang hanya dijawab repositori"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Tingkat",
-      "Deskriptor T9"
-     ],
-     "baris": [
-      [
-       "Unsatisfactory",
-       "Tidak berjalan, atau tidak merealisasikan rancangan"
-      ],
-      [
-       "Developing",
-       "Sebagian berjalan tetapi menyimpang dari rancangan; riwayat versi mati (commit tunggal atau satu penulis)"
-      ],
-      [
-       "Satisfactory",
-       "Modul berjalan sesuai rancangan; riwayat versi menunjukkan kontribusi seluruh anggota"
-      ],
-      [
-       "Exemplary",
-       "Ditambah disiplin branching dan merge, serta commit tertelusur ke kebutuhan atau issue"
-      ]
-     ],
-     "caption": "Rubrik Tugas 9"
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Git 3.0 dan temuan DORA",
-     "x": "Hash bawaan Git berganti dari SHA-1 ke SHA-256 dan nama branch awal dari master ke main; konsep isi yang dialamati dengan hash tetap sama. Survei DORA mengaitkan commit yang kerap dengan dampak positif AI yang lebih besar pada efektivitas individu, rollback yang kerap dengan kinerja tim berbantuan AI yang lebih baik, dan perubahan kecil dengan dampak AI yang lebih besar pada kinerja produk; ini keterkaitan, bukan sebab-akibat."
-    }
-   ]
-  },
-  {
-   "judul": "Istilah Git dan model terdistribusi",
-   "blok": [
     {
      "t": "banding",
      "kiri": {
-      "judul": "Terpusat",
+      "judul": "Rice cooker sederhana",
       "poin": [
-       "Satu server menyimpan basis kode; klien lewat check-in dan check-out",
-       "Contoh: CVS, Subversion, Visual Source Safe",
-       "Kelebihan: mudah merawat satu server",
-       "Kekurangan: satu titik kegagalan"
+       "Yang memutuskan: pegas dan magnet",
+       "Termostat tertekan panci; selama ada air suhu tertahan di titik didih",
+       "Air habis, suhu naik, termostat memutus pemanas",
+       "Perilaku baru berarti mengganti komponen fisik"
       ]
      },
      "kanan": {
-      "judul": "Terdistribusi",
+      "judul": "Rice cooker digital",
       "poin": [
-       "Server resmi hanya karena kesepakatan; tiap salinan kerja adalah repositori",
-       "Contoh: Git, Mercurial, BitKeeper, Darcs, Bazaar",
-       "Kelebihan: banyak operasi murah, tanpa satu titik kegagalan, cadangan mudah",
-       "Kekurangan: sedikit lebih rumit"
+       "Yang memutuskan: program",
+       "Mikrokomputer membaca sensor dan menyesuaikan suhu serta lama pemanasan",
+       "Program berbeda untuk beras putih, ketan, beras merah, bubur (Zojirushi, 1983)",
+       "Perilaku baru berarti mengganti program"
       ]
      }
     },
     {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 244\"><title>Model terdistribusi: tiap anggota memegang repositori lengkap dan bertukar lewat repositori tim dengan push dan pull</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-ungu\" x=\"280\" y=\"90\" width=\"160\" height=\"54\" rx=\"10\"/><text class=\"teks tebal\" x=\"360.0\" y=\"114.0\" text-anchor=\"middle\">Repositori tim</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"132.0\" text-anchor=\"middle\">GitLab</text><rect class=\"isi-biru\" x=\"40\" y=\"20\" width=\"160\" height=\"52\" rx=\"10\"/><text class=\"teks tebal\" x=\"120.0\" y=\"43.0\" text-anchor=\"middle\">Anggota 1</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"120.0\" y=\"61.0\" text-anchor=\"middle\">repositori lengkap</text><line class=\"garis\" x1=\"200\" y1=\"46\" x2=\"280\" y2=\"117\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"40\" y=\"170\" width=\"160\" height=\"52\" rx=\"10\"/><text class=\"teks tebal\" x=\"120.0\" y=\"193.0\" text-anchor=\"middle\">Anggota 2</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"120.0\" y=\"211.0\" text-anchor=\"middle\">repositori lengkap</text><line class=\"garis\" x1=\"200\" y1=\"196\" x2=\"280\" y2=\"117\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"520\" y=\"20\" width=\"160\" height=\"52\" rx=\"10\"/><text class=\"teks tebal\" x=\"600.0\" y=\"43.0\" text-anchor=\"middle\">Anggota 3</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"600.0\" y=\"61.0\" text-anchor=\"middle\">repositori lengkap</text><line class=\"garis\" x1=\"520\" y1=\"46\" x2=\"440\" y2=\"117\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"520\" y=\"170\" width=\"160\" height=\"52\" rx=\"10\"/><text class=\"teks tebal\" x=\"600.0\" y=\"193.0\" text-anchor=\"middle\">Anggota 4</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"600.0\" y=\"211.0\" text-anchor=\"middle\">repositori lengkap</text><line class=\"garis\" x1=\"520\" y1=\"196\" x2=\"440\" y2=\"117\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"360\" y=\"200\" text-anchor=\"middle\">push dan pull</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"226\" text-anchor=\"middle\">salinan lokal berdiri sendiri; repositori tim jadi acuan hanya karena kesepakatan</text></svg>",
-     "caption": "Setiap salinan adalah repositori lengkap (digambar ulang dari deck 13b)"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Istilah",
-      "Artinya"
-     ],
-     "baris": [
-      [
-       "clone",
-       "Membuat salinan lokal dari repositori utama, beserta seluruh riwayatnya"
-      ],
-      [
-       "add dan commit",
-       "Menandai perubahan lalu mencatatnya sebagai satu commit di repositori lokal"
-      ],
-      [
-       "push",
-       "Mengirim commit dari repositori lokal ke repositori utama"
-      ],
-      [
-       "pull",
-       "Mengambil perubahan dari repositori utama ke repositori lokal dan menggabungkannya"
-      ],
-      [
-       "merge",
-       "Menyatukan beberapa versi menjadi satu, misalnya fitur dari satu branch ke branch lain"
-      ],
-      [
-       "branch",
-       "Jalur pengembangan terpisah, murah dibuat di Git"
-      ],
-      [
-       "tag (label)",
-       "Penanda versi pada tonggak, misalnya saat versi baru dikirim"
-      ]
-     ],
-     "caption": "Istilah Git yang ditanyakan pada UAS tahun lalu: clone, pull, merge, commit, push"
-    },
-    {
-     "t": "kode",
-     "bahasa": "bash",
-     "x": "git clone <alamat-repositori-tim>      # salin repositori tim beserta riwayatnya\ngit switch -c fitur/12-kuota-peminjaman   # branch baru untuk satu issue\ngit add peminjaman.py                  # tandai perubahan yang akan dicatat\ngit commit -m \"feat(sirkulasi): tolak bila kuota tercapai\"   # catat di repositori lokal\ngit pull                               # ambil perubahan terbaru dari repositori tim\ngit push -u origin fitur/12-kuota-peminjaman   # kirim branch ke repositori tim\ngit merge main                         # gabungkan main ke branch ini",
-     "caption": "Urutan kerja satu issue; pull sebelum mulai agar bekerja di atas main terbaru"
-    },
-    {
-     "t": "h",
-     "x": "Konsep kuliah sebelumnya"
-    },
-    {
-     "t": "list",
-     "items": [
-      "**Check out**: berkas diambil dari repositori sebelum diubah. Sebagian sistem mengunci berkas (locking) sehingga hanya satu orang menyunting; masalahnya orang lupa membuka kunci atau menyunting salinan pribadi.",
-      "**Check in** atau commit: kumpulan berkas yang dicatat beserta beda dengan versi induk, nama pengguna, dan metadata; dapat diekspor sebagai patch.",
-      "**Merging**: sebelum commit, tiap pengguna menggabungkan salinannya dengan salinan terbaru. Biasanya otomatis dan berhasil, tetapi hasilnya jangan diterima begitu saja. Sulit dan berbahaya di CVS, mudah dan murah di Git.",
-      "**Labelling**: beri label semua berkas penyusun produk pada tiap tonggak, sebelum dan sesudah perubahan besar, dan saat versi baru dikirim.",
-      "**Branching dan version tree**: saat versi baru dikirim, buat cabang pemeliharaan; perbaikan dilakukan di versi terbaru lalu digabung (double update) ke versi pemeliharaan. Jalur utama (trunk) untuk versi mayor berikutnya."
-     ]
-    }
-   ]
-  },
-  {
-   "judul": "Strategi branching",
-   "blok": [
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 222\"><title>Perbandingan alur branch pendek dan GitFlow</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"180\" y=\"18\" text-anchor=\"middle\">Branch pendek</text><text class=\"teks tebal\" x=\"540\" y=\"18\" text-anchor=\"middle\">GitFlow</text><line class=\"garis\" x1=\"30\" y1=\"60\" x2=\"330\" y2=\"60\"/><text class=\"teks teks-kecil\" x=\"18\" y=\"64\" text-anchor=\"end\">main</text><path class=\"garis\" d=\"M70,60 L85,100 H135 L150,60\" fill=\"none\"/><path class=\"garis\" d=\"M190,60 L205,100 H255 L270,60\" fill=\"none\"/><text class=\"teks-redup teks-kecil\" x=\"110\" y=\"120\" text-anchor=\"middle\">fitur-a</text><text class=\"teks-redup teks-kecil\" x=\"230\" y=\"120\" text-anchor=\"middle\">fitur-b</text><text class=\"teks-redup teks-kecil\" x=\"180\" y=\"150\" text-anchor=\"middle\">umur pendek, kembali ke main tiap hari</text><line class=\"garis\" x1=\"400\" y1=\"50\" x2=\"690\" y2=\"50\"/><text class=\"teks teks-kecil\" x=\"392\" y=\"54\" text-anchor=\"end\">main</text><line class=\"garis\" x1=\"400\" y1=\"90\" x2=\"690\" y2=\"90\"/><text class=\"teks teks-kecil\" x=\"392\" y=\"94\" text-anchor=\"end\">rilis</text><line class=\"garis\" x1=\"400\" y1=\"130\" x2=\"690\" y2=\"130\"/><text class=\"teks teks-kecil\" x=\"392\" y=\"134\" text-anchor=\"end\">develop</text><line class=\"garis\" x1=\"400\" y1=\"170\" x2=\"690\" y2=\"170\"/><text class=\"teks teks-kecil\" x=\"392\" y=\"174\" text-anchor=\"end\">fitur</text><path class=\"garis\" d=\"M430,130 L440,170 H500 L510,130\" fill=\"none\"/><path class=\"garis\" d=\"M530,130 L545,90 H600 L610,130\" fill=\"none\"/><path class=\"garis\" d=\"M610,90 L620,50\" fill=\"none\"/><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"205\" text-anchor=\"middle\">perubahan ke main hanya lewat branch rilis</text></svg>",
-     "caption": "Branch pendek kembali ke main tiap hari; GitFlow memakai develop dan branch rilis"
-    },
-    {
-     "t": "box",
-     "jenis": "definisi",
-     "judul": "Branch berumur pendek (trunk-based development)",
-     "x": "Praktik menurut DORA: tidak lebih dari tiga branch aktif (satu branch per issue, segera dihapus setelah merge); merge ke main sedikitnya sekali sehari (merge request kecil, ditinjau, lalu merge); tidak ada code freeze atau fase integrasi (main dijaga selalu dapat dijalankan). Feature flag adalah syarat di dalam kode yang menyembunyikan fitur yang belum selesai, sehingga kodenya boleh masuk ke main."
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Prasyarat yang sering dilupakan",
-      "Artinya"
-     ],
-     "baris": [
-      [
-       "Test suite otomatis",
-       "Kebenaran kode di main dapat diperiksa tanpa manusia"
-      ],
-      [
-       "Feature flag",
-       "Pekerjaan yang belum selesai disembunyikan di kode, tidak di branch yang hidup lama"
-      ]
-     ],
-     "caption": "Tanpa keduanya, klaim main selalu siap dirilis tidak dapat diperiksa. Untuk T9, branch pendek dan merge request yang ditinjau sudah cukup"
-    },
-    {
      "t": "box",
      "jenis": "intuisi",
-     "judul": "GitFlow bersyarat",
-     "x": "GitFlow memakai main, develop, feature branch yang hidup lebih lama, dan release branch; perubahan masuk ke main hanya lewat release branch (Driessen, 2010). Pada Maret 2020 penulisnya mencatat bahwa perangkat lunak dominan telah bergeser ke aplikasi web yang dikirim berkelanjutan dan tidak dikembalikan ke versi lama, dan untuknya ia menyarankan alur lebih sederhana. GitFlow masih cocok bila perangkat lunaknya berversi eksplisit dan beberapa versi dipakai bersamaan. GitFlow tidak salah; ia bersyarat."
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Kriteria",
-      "Condong ke branch pendek",
-      "Condong ke GitFlow"
-     ],
-     "baris": [
-      [
-       "Frekuensi rilis",
-       "Sering atau berkelanjutan",
-       "Terjadwal, bernomor versi"
-      ],
-      [
-       "Versi yang hidup bersamaan",
-       "Satu",
-       "Beberapa harus ditopang"
-      ],
-      [
-       "Rollback",
-       "Mudah dan cepat",
-       "Sulit, misalnya aplikasi di toko aplikasi"
-      ],
-      [
-       "Uji otomatis",
-       "Test suite sudah matang",
-       "Test suite belum ada"
-      ],
-      [
-       "Ukuran dan kedekatan tim",
-       "Kecil, komunikasi lancar",
-       "Besar atau tersebar"
-      ]
-     ],
-     "caption": "Lima kriteria pemilihan strategi"
-    },
-    {
-     "t": "contoh",
-     "judul": "Tim perpustakaan: strategi, aturan, risiko",
-     "soal": "Lima mahasiswa, dua inkremen, dipasang di server kampus, belum ada uji otomatis, dan dua anggota sama-sama mengubah peminjaman.py. Tulis strategi, aturan operasional, dan satu risiko beserta mitigasinya.",
-     "langkah": [
-      {
-       "judul": "Strategi",
-       "x": "Branch pendek dengan merge request yang ditinjau. Satu versi hidup, dapat dipasang ulang kapan saja."
-      },
-      {
-       "judul": "Aturan operasional",
-       "x": "main protected, tanpa push langsung. Satu branch per issue, misalnya fitur/12-kuota-peminjaman. Merge paling lama tiga hari setelah branch dibuat. Merge dilakukan peninjau, bukan penulis. Merge commit, tanpa rebase pada branch bersama. Satu tag per inkremen."
-      },
-      {
-       "judul": "Risiko 1: conflict di peminjaman.py",
-       "x": "Bagi tanggung jawab di dalam modul menurut DPPL, buat merge request kecil, dan pull dari main terbaru sebelum mulai."
-      },
-      {
-       "judul": "Risiko 2: main rusak tanpa uji otomatis",
-       "x": "Daftar pemeriksaan manual di tiap merge request, jalankan program dan coba skenario utama use case, ganti dengan test suite setelah topik pengujian."
-      }
-     ],
-     "jawaban": "Branch pendek dengan MR ditinjau, aturan seperti di atas, dan mitigasi untuk conflict dan main yang rusak."
-    },
-    {
-     "t": "contoh",
-     "judul": "Pilih dan pertahankan untuk tiga skenario",
-     "soal": "(1) 4 orang, sistem antrean klinik kampus di satu server, rilis tiap sprint dua minggu, uji unit baru sebagian. (2) 6 orang, perangkat lunak kios terpasang di 30 lokasi, diperbarui manual tiap triwulan, versi lama tetap berjalan paralel selama sebulan. (3) 8 orang di dua kota, layanan web dirilis beberapa kali sehari, test suite lengkap, dua fitur besar dikerjakan paralel. Tulis strategi, aturan operasional, dan satu risiko untuk tiap skenario.",
-     "langkah": [
-      {
-       "judul": "Skenario 1",
-       "x": "Branch pendek dengan MR ditinjau; main protected, merge paling lama tiga hari, tag per sprint. Risiko: main rusak karena uji baru sebagian, mitigasi: daftar periksa manual sambil melengkapi test."
-      },
-      {
-       "judul": "Skenario 2",
-       "x": "Condong ke GitFlow karena beberapa versi hidup bersamaan dan rollback sulit: release branch per versi yang ditopang. Aturan: perbaikan cacat dibuat di versi terbaru lalu digabung ke branch rilis lama. Risiko: perbaikan terlewat di versi lama, mitigasi: test dijalankan pada tiap branch rilis."
-      },
-      {
-       "judul": "Skenario 3",
-       "x": "Branch pendek dengan feature flag karena rilis berkelanjutan dan test matang. Aturan: merge ke main sedikitnya sekali sehari, fitur besar disembunyikan flag. Risiko: tim tersebar saling menunggu tinjauan, mitigasi: merge request kecil dan batas waktu peninjauan."
-      }
-     ],
-     "jawaban": "(1) branch pendek; (2) GitFlow dengan branch rilis; (3) branch pendek dengan feature flag. Jawaban lain diterima bila konsisten dengan lima kriteria."
-    }
-   ]
-  },
-  {
-   "judul": "Merge conflict",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Three-way merge membandingkan dua branch dengan common ancestor keduanya. Conflict terjadi bila kedua branch mengubah baris yang sama dari leluhur itu. Merge biasanya otomatis, tetapi jangan diterima begitu saja."
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Sumber",
-      "Keterangan",
-      "Mitigasi"
-     ],
-     "baris": [
-      [
-       "Waktu",
-       "Branch hidup terlalu lama, perubahan menumpuk",
-       "Merge lebih sering; merge request kecil"
-      ],
-      [
-       "Kepemilikan",
-       "Dua orang mengubah tanggung jawab yang sama",
-       "Batas modul jelas di DPPL; lingkaran seperti T-4 diputus"
-      ],
-      [
-       "Tata letak",
-       "Anggota memakai formatter berbeda",
-       "Satu formatter, ditegakkan pre-commit hook"
-      ],
-      [
-       "Berkas hasil build",
-       "Tidak dapat di-merge secara bermakna",
-       ".gitignore yang benar"
-      ]
-     ],
-     "caption": "Sumber merge conflict dan mitigasinya"
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Conflict dan bug berikutnya",
-     "x": "Penelitian pada 143 proyek Java sumber terbuka (556.911 commit, 6.979 merge conflict) menemukan baris yang terlibat conflict 2,38 kali lebih mungkin diperbaiki kemudian karena bug (Brindescu dkk., 2020). Ini keterkaitan, bukan sebab-akibat."
-    },
-    {
-     "t": "box",
-     "jenis": "jebakan",
-     "judul": "Conflict yang tidak dikenali Git",
-     "x": "Anggota A mengubah urutan parameter menjadi hitung_denda(akhir, jatuh_tempo, ...). Pada waktu yang sama anggota B menambah pemanggilan dengan urutan lama. Git merge tanpa conflict karena baris yang diubah berbeda, type checker diam karena kedua parameter bertipe date, dan denda dihitung salah tanpa pemberitahuan. Hanya test yang menjalankan kedua komponen yang menangkapnya ([[bab-06]], [[bab-07]])."
-    }
-   ]
-  },
-  {
-   "judul": "Commit dan keterlacakan",
-   "blok": [
-    {
-     "t": "kode",
-     "bahasa": "text",
-     "x": "<jenis>[(cakupan)]: <deskripsi>\n\n[body: alasan perubahan]\n\n[footer: Refs: #nomor-issue]",
-     "caption": "Format pesan commit (Conventional Commits 1.0.0): jenis feat, fix, docs, refactor, test, chore"
-    },
-    {
-     "t": "h",
-     "x": "Aturan praktis"
+     "x": "Pemanasnya sama; yang memutuskan berbeda. Perangkat keras (pemanas, pompa bensin, palang besi, relai) menyediakan kemampuan; perangkat lunak memutuskan kapan dan bagaimana kemampuan itu dipakai. Contoh lain: karburator diganti ECU yang menghitung banyaknya bensin, dan Tesla Model 3 memperpendek jarak pengereman hampir 6 m lewat pembaruan jarak jauh (Mei 2018) tanpa mengganti rem, cakram, atau ban."
     },
     {
      "t": "list",
+     "judul": "Jam weker radio: yang disentuh berbeda dari yang memutuskan",
      "items": [
-      "Satu commit sama dengan satu perubahan yang dapat dijelaskan dalam satu kalimat.",
-      "Subjek yang memerlukan kata dan: pecah menjadi dua commit.",
-      "Body menjelaskan alasan; isi perubahan sudah terlihat di diff."
+      "Komponen fisik: radio, jam, pengatur waktu, pengeras suara, tombol, layar.",
+      "Tanggung jawab: penyedia waktu, penyedia bunyi, penyimpan waktu alarm, penangan masukan, pengatur keluaran.",
+      "Penyedia bunyi tidak harus radio: bisa rekaman atau siaran internet. Membagi sistem menurut tanggung jawab adalah inti arsitektur."
      ]
     },
     {
-     "t": "kode",
-     "bahasa": "text",
-     "x": "fix(peminjaman): baca tarif denda dari kebijakan\n\nTarif, ambang tambahan, dan nilai tambahan sebelumnya\ntertanam dalam kode, sehingga perubahan tarif menuntut\nredeploy. Pengecualian dosen kini dinyatakan sebagai\ntarif 0 pada kebijakan untuk jenis anggota dosen.\n\nRefs: #21 (temuan T-1, T-2; KNF-04, KF-09a, KF-09b)",
-     "caption": "Contoh dari kasus perpustakaan. Pesan yang tidak memberi tahu apa pun: update, fix bug, final, tambah semua fitur"
+     "t": "tabel",
+     "kepala": [
+      "Peristiwa",
+      "Sifat kegagalan",
+      "Yang paling ditakuti"
+     ],
+     "baris": [
+      [
+       "BSI, Mei 2023",
+       "Serangan ransomware dari luar (LockBit mengaku)",
+       "Kebocoran, layanan lumpuh"
+      ],
+      [
+       "Pusat Data Nasional Sementara, Juni 2024",
+       "Serangan ransomware Brain Cipher; 210 instansi terdampak",
+       "Layanan publik lumpuh"
+      ],
+      [
+       "CrowdStrike, 19 Juli 2024",
+       "Pembaruan cacat dari pemasok; 8,5 juta komputer Windows berhenti (kurang dari 1% perangkat Windows)",
+       "Layanan lumpuh"
+      ],
+      [
+       "Lion Air JT610, 29 Oktober 2018",
+       "Keputusan rancangan perangkat lunak kendali: MCAS menurunkan hidung pesawat berdasarkan satu sensor keliru",
+       "Hilangnya nyawa (189 orang)"
+      ]
+     ],
+     "caption": "Perangkat lunak terlihat ketika gagal; tiap kegagalan bersifat berbeda"
+    }
+   ]
+  },
+  {
+   "judul": "Tuntutan yang menonjol, bukan ukuran kode, yang membedakan sistem",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Sistem",
+      "Perkiraan baris kode (orde besaran)"
+     ],
+     "baris": [
+      [
+       "Alat pacu jantung",
+       "Puluhan ribu"
+      ],
+      [
+       "Pesawat tempur F-22",
+       "~1,7 juta"
+      ],
+      [
+       "Boeing 787",
+       "~14 juta"
+      ],
+      [
+       "Windows Vista",
+       "~50 juta"
+      ],
+      [
+       "Mobil premium modern",
+       "~100 juta"
+      ],
+      [
+       "Seluruh layanan Google",
+       "~2 miliar"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Lebih banyak kode tidak berarti lebih rumit atau lebih baik. Mobil premium berisi kode warisan dan komponen dari banyak pemasok yang dipakai ulang apa adanya; F-22 direncanakan jauh lebih ketat. Baris kode hanya mengukur satu dimensi kerumitan."
     },
     {
      "t": "tabel",
      "kepala": [
-      "KF-07",
-      "Issue #12",
-      "Branch",
-      "Commit",
-      "Merge request 15",
-      "Tag"
+      "Dimensi kerumitan (Wilander, 2011)",
+      "Makin rumit bila"
      ],
      "baris": [
       [
-       "SKPL",
-       "papan tugas",
-       "fitur/12-kuota",
-       "feat(sirkulasi)",
-       "ditinjau",
-       "v0.2.0"
+       "Skala",
+       "Sistem makin besar"
+      ],
+      [
+       "Keragaman",
+       "Makin banyak kerangka kerja, bahasa, alat, platform"
+      ],
+      [
+       "Keterhubungan",
+       "Makin banyak hubungan antarbagian"
+      ],
+      [
+       "Dinamika",
+       "Makin banyak keadaan (state) yang dapat dimasuki"
+      ],
+      [
+       "Penghalusan",
+       "Kasus khusus ditangani dan uji regresi bertambah"
       ]
      ],
-     "caption": "Rantai keterlacakan sampai kode. Dari kebutuhan ke kode: cari issue yang menyebut KF-07, lalu ikuti MR dan commit. Dari baris kode ke alasannya: git blame menunjukkan commit terakhir yang mengubah baris itu"
+     "caption": "Kerumitan = kesulitan manusia memahami sistem dan ikut mengerjakannya"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Gim yang tumbuh (Blow, 2004)",
+     "x": "Gim 2D sederhana punya enam bagian. Beralih ke 3D menambah perenderan dan deteksi tabrakan beserta hubungannya. Gim pemain tunggal punya puluhan bagian dengan garis rapat. Gim daring multipemain masif terbagi menjadi server, bagian bersama, dan klien; pembagian itu diputuskan karena gim dimainkan banyak orang sekaligus lewat jaringan. Di tengah garis yang rapat selalu ada sebuah keputusan."
     },
     {
      "t": "tabel",
      "kepala": [
-      "MAYOR",
-      "MINOR",
-      "PATCH"
+      "Sistem",
+      "Yang sama sekali tidak boleh terjadi"
      ],
      "baris": [
       [
-       "Kompatibilitas rusak",
-       "Fitur bertambah, tetap kompatibel",
-       "Cacat diperbaiki"
+       "Alat pacu jantung",
+       "Berhenti bekerja (lambat masih dapat diterima)"
+      ],
+      [
+       "Meteran listrik prabayar",
+       "Salah menghitung kWh, atau menerima token yang sama dua kali"
+      ],
+      [
+       "Gerbang KRL jam sibuk",
+       "Lambat membuka palang sampai antrean menumpuk ke peron"
+      ],
+      [
+       "Pembayaran QRIS",
+       "Saldo pembeli terpotong, tetapi tidak tercatat pada penjual"
+      ],
+      [
+       "Rice cooker digital",
+       "Terus memanaskan setelah air habis"
+      ],
+      [
+       "Ojek daring",
+       "Lumpuh pada jam pulang kerja"
+      ],
+      [
+       "Aplikasi rintisan",
+       "Tertahan berminggu-minggu sebelum dapat dirilis"
       ]
      ],
-     "caption": "Penomoran versi. MAYOR 0 berarti pengembangan awal; inkremen T9: v0.1.0 dan v0.2.0"
+     "caption": "Fungsinya dapat mirip, tetapi tuntutan yang menonjol berbeda, dan tuntutan itulah yang menentukan bentuk sistem"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 270\"><title>Gaya-gaya yang menekan bentuk sistem menurut Booch (2009)</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"290\" y=\"110\" width=\"140\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"360.0\" y=\"140.0\" text-anchor=\"middle\">Bentuk sistem</text><rect class=\"isi-biru\" x=\"70\" y=\"20\" width=\"170\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"155.0\" y=\"42.0\" text-anchor=\"middle\">Bisnis</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"155.0\" y=\"60.0\" text-anchor=\"middle\">biaya, jadwal, misi, inovasi</text><rect class=\"isi-biru\" x=\"500\" y=\"20\" width=\"170\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"585.0\" y=\"42.0\" text-anchor=\"middle\">Mutu</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"585.0\" y=\"60.0\" text-anchor=\"middle\">keandalan, kinerja, kompatibilitas</text><rect class=\"isi-biru\" x=\"40\" y=\"190\" width=\"170\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"125.0\" y=\"212.0\" text-anchor=\"middle\">Aturan dan nilai</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"125.0\" y=\"230.0\" text-anchor=\"middle\">hukum, etika</text><rect class=\"isi-biru\" x=\"290\" y=\"210\" width=\"170\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"375.0\" y=\"232.0\" text-anchor=\"middle\">Siklus hidup</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"375.0\" y=\"250.0\" text-anchor=\"middle\">pengembangan, operasi, kerumitan</text><rect class=\"isi-biru\" x=\"520\" y=\"190\" width=\"170\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"605.0\" y=\"212.0\" text-anchor=\"middle\">Fungsi</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"605.0\" y=\"230.0\" text-anchor=\"middle\">apa yang dikerjakan</text><line class=\"garis\" x1=\"220\" y1=\"60\" x2=\"300\" y2=\"110\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"520\" y1=\"60\" x2=\"420\" y2=\"110\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"190\" y1=\"200\" x2=\"300\" y2=\"160\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"360\" y1=\"210\" x2=\"360\" y2=\"160\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"540\" y1=\"200\" x2=\"420\" y2=\"160\" marker-end=\"url(#pn)\"/></svg>",
+     "caption": "Lima gaya yang menekan bentuk sistem"
+    },
+    {
+     "t": "list",
+     "judul": "Empat pelajaran dari gambaran Booch",
+     "items": [
+      "Pemangku kepentingan sangat beragam.",
+      "Banyak tujuan sekaligus, dan kerap saling bertentangan.",
+      "Sedikit resep yang dapat dipakai ulang.",
+      "Tidak ada satu jawaban yang benar: bentuk yang tepat bagi satu sistem belum tentu tepat bagi sistem lain. Sistem perpustakaan kampus yang bertuntutan sedang sebaiknya berarsitektur sederhana."
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Arsitektur adalah keputusan rancangan yang mahal untuk diubah",
+   "blok": [
+    {
+     "t": "istilah",
+     "judul": "Istilah arsitektur",
+     "items": [
+      {
+       "term": "Arsitektur perangkat lunak",
+       "en": "software architecture",
+       "arti": "Sekumpulan keputusan rancangan yang mahal untuk diubah."
+      },
+      {
+       "term": "Atribut mutu",
+       "en": "quality attribute",
+       "arti": "Nama bagi tuntutan seberapa baik sistem harus bekerja, misalnya keandalan atau kemampuan pemeliharaan."
+      },
+      {
+       "term": "Skenario atribut mutu",
+       "arti": "Rumusan tuntutan mutu dalam enam bagian sehingga dapat diuji."
+      },
+      {
+       "term": "Batasan",
+       "en": "constraint",
+       "arti": "Ruang gerak perancang yang ditetapkan dari luar: biaya, jadwal, hukum, platform, bahasa."
+      },
+      {
+       "term": "Bola lumpur raksasa",
+       "en": "big ball of mud",
+       "arti": "Sistem yang tumbuh tanpa bentuk jelas karena tidak ada keputusan arsitektur yang sadar."
+      }
+     ]
     },
     {
      "t": "box",
      "jenis": "definisi",
-     "judul": "Baseline dan label",
-     "x": "Hasil kerja menjadi baseline hanya setelah ditinjau dan disetujui. Label (tag) memberi nama pada semua berkas pada tiap tonggak atau saat versi baru dikirim ([[bab-08]])."
-    }
-   ]
-  },
-  {
-   "judul": "Code review, aturan repositori, dan pengungkapan AI",
-   "blok": [
-    {
-     "t": "h",
-     "x": "Empat pertanyaan peninjau, dalam urutan ini"
+     "judul": "Arsitektur (batasan mata kuliah ini)",
+     "x": "Sekumpulan keputusan rancangan yang mahal untuk diubah. Booch: arsitektur ialah keputusan rancangan yang penting, dengan biaya mengubahnya sebagai ukuran kepentingan itu."
     },
     {
      "t": "list",
      "urut": true,
+     "judul": "Yang diputuskan (Booch, Rumbaugh, Jacobson, 1999)",
      "items": [
-      "Apakah perubahan ini merealisasikan issue yang disebut, dan hanya itu?",
-      "Apakah konsisten dengan DPPL, atau diam-diam mengubah rancangan?",
-      "Dalam keadaan apa kode ini gagal?",
-      "Dapatkah saya menjelaskannya enam bulan lagi?"
+      "Pembagian sistem atas unsur-unsur struktural beserta antarmukanya.",
+      "Perilaku unsur-unsur itu dan pola interaksi di antara mereka.",
+      "Prinsip-prinsip yang menuntun perancangan dan perkembangan pengorganisasian itu."
      ]
     },
     {
-     "t": "p",
-     "x": "Deskripsi merge request memuat issue yang dirujuk, ringkasan perubahan, cara memeriksanya, dan pemakaian AI bila ada."
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Aturan",
-      "Alasan"
-     ],
-     "baris": [
-      [
-       "main adalah protected branch; tidak ada push langsung",
-       "Semua perubahan lewat merge request yang ditinjau"
-      ],
-      [
-       "Merge commit; tanpa squash merge",
-       "Squash merge menghapus bukti kontribusi tiap anggota"
-      ],
-      [
-       "Riwayat branch bersama tidak ditulis ulang (rebase)",
-       "Sama dengan aturan responsi Git"
-      ],
-      [
-       "Sedikitnya dua tag, satu per inkremen",
-       "Baseline tiap inkremen"
-      ],
-      [
-       "CONTRIBUTING.md, AI-USAGE.md, konfigurasi formatter dan linter, .gitignore",
-       "Standar tertulis dan ditegakkan"
+     "t": "banding",
+     "kiri": {
+      "judul": "Murah untuk diubah",
+      "poin": [
+       "Nama variabel, tata letak tombol",
+       "Isi sebuah fungsi",
+       "Pesan galat di layar"
       ]
-     ],
-     "caption": "Aturan repositori T9"
+     },
+     "kanan": {
+      "judul": "Keputusan arsitektur: mahal untuk diubah",
+      "poin": [
+       "Satu kesatuan utuh atau banyak layanan terpisah",
+       "Basis data yang dipakai dan cara data dibagi",
+       "Pembagian atas lapisan beserta aturan pemanggilan antarlapisan",
+       "Sukar dibatalkan bila sudah banyak kode yang bergantung; diambil dan dicatat sejak awal"
+      ]
+     }
     },
     {
      "t": "box",
      "jenis": "catatan",
-     "judul": "Pengungkapan AI: pelajaran dari kernel Linux",
-     "x": "Pada Januari 2026 diminta baris Assisted-by pada patch berbantuan AI dan agent AI dilarang menambah Signed-off-by. Pada Oktober 2026 Maintainers Summit sepakat menghentikan baris itu karena dipakai tidak merata dan tujuannya tidak jelas. Yang tetap: manusia yang mengirim kode bertanggung jawab atas kode itu. IF2150 tetap mewajibkan pengungkapan karena mata kuliah ini menilai pemahaman dan kontribusi Anda."
+     "judul": "Kruchten (1999)",
+     "x": "Kehidupan arsitek perangkat lunak adalah rangkaian panjang keputusan yang kurang optimal, sebagian diambil dalam gelap. Artinya: keterangan tidak akan pernah lengkap, kamu akan membuat kesalahan dan yang dapat dilakukan adalah belajar darinya, dan tidak ada ukuran mutlak baik-buruknya arsitektur. Yang ada hanya rancangan yang lebih atau kurang cocok dengan tuntutan sistem."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Bola lumpur raksasa",
+     "x": "Tanpa keputusan yang sadar, sistem tumbuh tanpa bentuk jelas dan tiap bagian bergantung pada bagian lain tanpa aturan (big ball of mud): kodenya tampak berjalan baik, tetapi tidak dapat dijelaskan, diuji, atau diubah tanpa akibat yang merembet. Seperti taman tanpa rencana: tidak buruk dan bisa subur, tetapi masalah muncul ketika harus dirawat, diperluas, atau diubah. Denah taman istana menetapkan keteraturan sehingga taman dapat dirawat; arsitektur berperan sama."
     },
     {
      "t": "tabel",
      "kepala": [
-      "Tanggal",
-      "Bagian",
-      "Alat",
-      "Untuk apa",
-      "Yang diubah manusia"
+      "Kegunaan arsitektur",
+      "Isinya"
      ],
      "baris": [
       [
-       "2026-11-10",
-       "pinjamkan",
-       "(nama asisten)",
-       "Draf alur peminjaman",
-       "Kuota KF-07 ditambahkan; try/except dihapus"
+       "Mengendalikan kerumitan",
+       "Menstrukturkan sistem; membagi pekerjaan sehingga banyak orang bekerja bersamaan"
+      ],
+      [
+       "Sarana komunikasi",
+       "Tempat pengetahuan terkumpul; pemahaman bersama; acuan menjelaskan dan membangun"
+      ],
+      [
+       "Menjamin mutu",
+       "Sarana menalar dan menganalisis apakah sistem akan memenuhi tuntutannya"
       ]
      ],
-     "caption": "Contoh baris AI-USAGE.md. Kolom terakhir adalah bukti pemahaman; kosong berarti keluaran asisten tidak ditinjau. Diungkapkan tidak mengurangi nilai; tidak diungkapkan adalah masalah integritas akademik"
+     "caption": "Manfaat hanya terwujud bila arsitektur dirujuk ketika sistem dibangun dan diubah"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Arsitektur bukan diagram",
+     "x": "Diagram adalah sarana untuk menggambarkan keputusan; arsitektur adalah keputusan itu sendiri."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 96\"><title>Kedudukan arsitektur di antara SKPL dan DPPL</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"20\" width=\"190\" height=\"56\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"115.0\" y=\"45.0\" text-anchor=\"middle\">SKPL</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"115.0\" y=\"63.0\" text-anchor=\"middle\">menyatakan tuntutan</text><rect class=\"isi-kuning\" x=\"265\" y=\"20\" width=\"190\" height=\"56\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"360.0\" y=\"45.0\" text-anchor=\"middle\">Arsitektur</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"63.0\" text-anchor=\"middle\">menetapkan bentuk</text><rect class=\"isi-hijau\" x=\"510\" y=\"20\" width=\"190\" height=\"56\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"605.0\" y=\"45.0\" text-anchor=\"middle\">DPPL</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"605.0\" y=\"63.0\" text-anchor=\"middle\">merinci bentuk itu</text><line class=\"garis\" x1=\"210\" y1=\"48\" x2=\"265\" y2=\"48\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"455\" y1=\"48\" x2=\"510\" y2=\"48\" marker-end=\"url(#pn)\"/></svg>",
+     "caption": "Minggu ini berada pada tahap menetapkan bentuk"
+    }
+   ]
+  },
+  {
+   "judul": "Atribut mutu dominan, bukan fungsi, yang menentukan arsitektur",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Fitur \"meminjam buku\" dapat diwujudkan dengan bentuk A, B, atau C. Yang memilih di antaranya adalah tuntutan mutu, dan pada sistem besar juga kebutuhan membagi pekerjaan."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Karakteristik ISO/IEC 25010:2023",
+      "Pertanyaan penuntun"
+     ],
+     "baris": [
+      [
+       "Kesesuaian fungsional",
+       "Fungsinya benar dan lengkap?"
+      ],
+      [
+       "Efisiensi kinerja",
+       "Seberapa cepat dan hemat sumber daya?"
+      ],
+      [
+       "Kompatibilitas",
+       "Dapat berdampingan dan bertukar data dengan sistem lain?"
+      ],
+      [
+       "Kemampuan interaksi",
+       "Mudah dipakai, dapat dipakai semua orang?"
+      ],
+      [
+       "Keandalan",
+       "Tetap bekerja ketika dibutuhkan?"
+      ],
+      [
+       "Keamanan",
+       "Data dan akses terlindungi?"
+      ],
+      [
+       "Kemampuan pemeliharaan",
+       "Seberapa mudah diubah dengan aman?"
+      ],
+      [
+       "Keluwesan",
+       "Dapat menyesuaikan diri, diperbesar, dipindahkan?"
+      ],
+      [
+       "Keselamatan",
+       "Aman bagi manusia, harta benda, lingkungan?"
+      ]
+     ],
+     "caption": "Revisi 2023: keselamatan ditambahkan; skalabilitas masuk ke keluwesan"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Daftar ini pengingat, bukan template",
+     "x": "Tidak ada daftar atribut mutu yang baku, dan boleh menamai atribut lain bila memang penting. Yang dicari adalah kepekaan: satu atau dua atribut yang benar-benar dominan pada tiap sistem, karena itulah yang menentukan arsitekturnya. Contoh: dompet digital (keamanan, keandalan), portal layanan publik (keandalan, khususnya ketersediaan), gim daring (efisiensi kinerja)."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Atribut mutu",
+      "poin": [
+       "Seberapa baik sistem harus bekerja",
+       "Dirumuskan sebagai skenario"
+      ]
+     },
+     "kanan": {
+      "judul": "Batasan (constraint)",
+      "poin": [
+       "Ruang gerak perancang: biaya, jadwal, hukum, platform, bahasa pemrograman",
+       "Cukup dicatat dan dipatuhi",
+       "Tetap memengaruhi arsitektur karena mempersempit pilihan"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "judul": "Skenario atribut mutu mengubah tuntutan kabur menjadi dapat diuji",
+   "blok": [
+    {
+     "t": "p",
+     "x": "\"Sistem harus andal\" dan \"sistem harus cepat\" belum dapat dijadikan pegangan: seberapa cepat, bagi siapa, dalam keadaan apa? Selama masih kabur, tuntutan tidak dapat menjadi dasar keputusan arsitektur dan tidak dapat diuji apakah sudah terpenuhi."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 730 178\"><title>Skenario atribut mutu enam bagian: sumber, stimulus, artefak, lingkungan, respons, ukuran respons</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"250\" y=\"8\" width=\"220\" height=\"40\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"360.0\" y=\"25.0\" text-anchor=\"middle\">Lingkungan</text><text class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"43.0\" text-anchor=\"middle\">keadaan saat itu</text><rect class=\"garis-putus\" x=\"220\" y=\"58\" width=\"280\" height=\"110\" rx=\"10\"/><rect class=\"isi-biru\" x=\"10\" y=\"90\" width=\"118\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"69.0\" y=\"112.0\" text-anchor=\"middle\">Sumber</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"69.0\" y=\"130.0\" text-anchor=\"middle\">siapa/apa pemicunya</text><rect class=\"isi-biru\" x=\"150\" y=\"90\" width=\"118\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"209.0\" y=\"112.0\" text-anchor=\"middle\">Stimulus</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"209.0\" y=\"130.0\" text-anchor=\"middle\">kejadian yang datang</text><rect class=\"isi-ungu\" x=\"300\" y=\"90\" width=\"120\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"360.0\" y=\"112.0\" text-anchor=\"middle\">Artefak</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"130.0\" text-anchor=\"middle\">bagian yang terkena</text><rect class=\"isi-hijau\" x=\"450\" y=\"90\" width=\"118\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"509.0\" y=\"112.0\" text-anchor=\"middle\">Respons</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"509.0\" y=\"130.0\" text-anchor=\"middle\">tindakan sistem</text><rect class=\"isi-kuning\" x=\"600\" y=\"90\" width=\"118\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"659.0\" y=\"112.0\" text-anchor=\"middle\">Ukuran respons</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"659.0\" y=\"130.0\" text-anchor=\"middle\">dapat diperiksa</text><line class=\"garis\" x1=\"128\" y1=\"115\" x2=\"150\" y2=\"115\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"268\" y1=\"115\" x2=\"300\" y2=\"115\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"420\" y1=\"115\" x2=\"450\" y2=\"115\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"568\" y1=\"115\" x2=\"600\" y2=\"115\" marker-end=\"url(#pn)\"/></svg>",
+     "caption": "Enam bagian skenario atribut mutu"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Bagian",
+      "Isi",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "Sumber stimulus",
+       "Siapa atau apa pemicunya",
+       "Mahasiswa, penyerang, operator, pengembang"
+      ],
+      [
+       "Stimulus",
+       "Kejadian yang datang",
+       "Tekan Simpan, komponen mati, permintaan perubahan"
+      ],
+      [
+       "Artefak",
+       "Bagian sistem yang terkena",
+       "Layanan pencatatan, basis data"
+      ],
+      [
+       "Lingkungan",
+       "Keadaan saat itu",
+       "Beban puncak, normal, gagal, masa pengembangan"
+      ],
+      [
+       "Respons",
+       "Tindakan yang seharusnya dilakukan sistem",
+       "Tiap pengajuan tercatat"
+      ],
+      [
+       "Ukuran respons",
+       "Dapat diperiksa",
+       "95% ≤ 3 detik; tidak ada data hilang"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Hubungan dengan anatomi NF di T2",
+     "x": "Lingkungan sepadan dengan kondisi/beban; sumber dan stimulus dengan pemicu; respons dengan respons; ukuran respons dengan ukuran, ambang, dan cara ukur. Artefak tidak punya slot khusus di T2. Bedanya, skenario sekarang dipakai untuk mengarahkan keputusan arsitektur, dan pemetaannya tidak perlu satu lawan satu."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Bagian",
+      "Menyimpan DRS",
+      "Jam weker radio: perubahan"
+     ],
+     "baris": [
+      [
+       "Sumber",
+       "Ribuan mahasiswa",
+       "Tim pengembang produk"
+      ],
+      [
+       "Stimulus",
+       "Menekan Simpan DRS dalam rentang menit yang sama",
+       "Permintaan menambah siaran radio internet sebagai sumber bunyi"
+      ],
+      [
+       "Artefak",
+       "Layanan pencatatan DRS",
+       "Bagian penyedia bunyi"
+      ],
+      [
+       "Lingkungan",
+       "Menit pertama masa pengisian (beban puncak)",
+       "Masa pengembangan versi berikutnya; versi lama sudah dipakai"
+      ],
+      [
+       "Respons",
+       "Tiap pengajuan tercatat, tidak hilang, tiap mahasiswa menerima konfirmasi",
+       "Sumber baru ditambahkan tanpa mengubah penyedia waktu, penyimpan alarm, pengatur tampilan"
+      ],
+      [
+       "Ukuran respons",
+       "95% konfirmasi ≤ 3 detik; tidak ada pengajuan hilang",
+       "≤ 3 hari kerja oleh satu pengembang; hanya penyedia bunyi dan konfigurasi berubah; uji regresi lama tetap lulus"
+      ],
+      [
+       "Atribut dominan",
+       "Efisiensi kinerja dan keandalan (integritas data)",
+       "Kemampuan pemeliharaan"
+      ]
+     ],
+     "caption": "Dua contoh skenario dari slide"
     },
     {
      "t": "contoh",
-     "judul": "Bedah dua riwayat",
-     "soal": "Riwayat P: 4 Nov rina initial commit; 5 Nov budi docs: README; 16 Nov rina feat: peminjaman, pengembalian, denda, katalog; 17 Nov rina fix conflict; 17 Nov rina merge branch fitur/semua (merge request 3). Riwayat Q: sari chore formatter, linter, pre-commit hook (6 Nov); budi feat(katalog) Refs #11 lalu merge MR 6 bertag v0.1.0 (9 sampai 10 Nov); andi feat(sirkulasi) Refs #18 dan satu commit wip, merge MR 8 (13 sampai 14 Nov); dewi fix(peminjaman) Refs #24, merge MR 9 bertag v0.2.0 (16 Nov). Tentukan tingkat rubrik T9 dan satu perubahan kebiasaan yang paling menaikkan nilai.",
+     "judul": "Memperbaiki skenario yang cacat",
+     "soal": "Seorang rekan menulis skenario untuk portal pendaftaran wisuda: \"Ketika banyak mahasiswa mendaftar, sistem harus tetap cepat dan tidak crash.\" Bagian mana yang hilang atau kabur? Tulis ulang dalam enam bagian.",
      "langkah": [
       {
-       "judul": "Riwayat P",
-       "x": "Developing: hampir semua commit dari satu penulis, satu commit besar berisi semua fitur, dan satu branch fitur/semua. Perubahan: branch per issue dan commit kecil dari semua anggota."
+       "judul": "Periksa tiap bagian",
+       "x": "Sumber dan stimulus kabur (berapa mahasiswa, dalam rentang berapa lama?); lingkungan tidak dinyatakan; artefak tidak disebut; respons \"tetap cepat dan tidak crash\" belum konkret; ukuran respons tidak ada."
       },
       {
-       "judul": "Riwayat Q",
-       "x": "Exemplary: kontribusi tersebar di lima anggota, branch per issue, merge request ditinjau, commit tertelusur lewat Refs, dua tag. Cacat kecil: commit wip tanpa Refs. Perubahan: beri pesan bermakna dan Refs pada semua commit."
+       "judul": "Isi sumber dan stimulus",
+       "x": "Hingga 5.000 mahasiswa mengirim formulir pendaftaran dalam rentang 10 menit yang sama."
+      },
+      {
+       "judul": "Isi artefak dan lingkungan",
+       "x": "Layanan pendaftaran wisuda, pada hari pembukaan pendaftaran (beban puncak)."
+      },
+      {
+       "judul": "Isi respons dan ukurannya",
+       "x": "Tiap formulir tersimpan dan dikonfirmasi; 99% tersimpan ≤ 5 detik, tidak ada formulir hilang, layanan tidak terputus selama periode itu."
       }
      ],
-     "jawaban": "P Developing; Q Exemplary dengan catatan commit wip."
+     "jawaban": "Skenario enam bagian lengkap; atribut dominan efisiensi kinerja dan keandalan"
     },
     {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Tugas 9",
-     "x": "Dua inkremen yang berjalan dan merealisasikan bagian DPPL Anda, dengan riwayat versi lengkap di repositori tim. Wajib ada CONTRIBUTING.md, AI-USAGE.md, konfigurasi formatter dan linter, .gitignore yang benar, dan sedikitnya dua tag. Dikumpulkan minggu 13."
+     "t": "contoh",
+     "judul": "Memilah pernyataan klien",
+     "soal": "Aplikasi ponsel pemantau lari. Golongkan sebagai atribut mutu, batasan, atau keputusan proses: (a) bahasa antarmuka Inggris, kelak bahasa lain dapat ditambahkan; (b) tampilan modern sesuai gaya ponsel; (c) kelak alat ukur jenis baru dapat ditambahkan; (d) alat ukur tersambung lewat Bluetooth; (e) versi pertama hanya Android 5–9 karena dana terbatas; (f) aplikasi ditulis dalam Java; (g) tim memakai Scrum.",
+     "langkah": [
+      {
+       "judul": "Atribut mutu (masih kabur)",
+       "x": "(a) kemampuan pemeliharaan dan keluwesan; (b) kemampuan interaksi; (c) kemampuan pemeliharaan dan keluwesan."
+      },
+      {
+       "judul": "Batasan",
+       "x": "(d) Bluetooth, (e) Android 5–9, (f) Java: ruang gerak yang cukup dipatuhi."
+      },
+      {
+       "judul": "Keputusan proses",
+       "x": "(g) Scrum tidak menuntut apa pun dari produk."
+      },
+      {
+       "judul": "Pertajam (c) menjadi skenario",
+       "x": "Sumber tim pengembang; stimulus permintaan mendukung oksimeter Bluetooth; artefak bagian penerima data alat ukur; lingkungan masa pengembangan versi berikutnya; respons alat baru didukung tanpa mengubah bagian yang menampilkan dan mengirim data kesehatan; ukuran ≤ 5 hari kerja, hanya penerima data dan konfigurasinya berubah, seluruh uji lama tetap lulus."
+      }
+     ],
+     "jawaban": "Atribut mutu: a, b, c; batasan: d, e, f; keputusan proses: g"
     }
    ]
   }
  ],
  "ringkasan": [
-  "Riwayat repositori menjawab tiga pertanyaan: kontribusi sepanjang waktu, kebutuhan yang direalisasikan, dan peninjauan.",
-  "Git terdistribusi: clone, add dan commit, push, pull, merge; tiap salinan adalah repositori lengkap.",
-  "Branch pendek butuh test suite otomatis dan feature flag; GitFlow bersyarat pada versi bernomor dan banyak versi hidup.",
-  "Merge conflict bersumber dari waktu, kepemilikan, tata letak, berkas build; conflict semantik tidak dikenali Git.",
-  "Commit: jenis, deskripsi, alasan, Refs; versi MAYOR.MINOR.PATCH; tag sebagai baseline.",
-  "Code review empat pertanyaan; main protected, merge commit tanpa squash, AI-USAGE.md diungkapkan."
+  "Perangkat keras memungkinkan, perangkat lunak memutuskan; perangkat lunak terlihat ketika gagal.",
+  "Ukuran kode hanya satu dari lima dimensi kerumitan (skala, keragaman, keterhubungan, dinamika, penghalusan).",
+  "Arsitektur = keputusan rancangan yang mahal untuk diubah; tanpa keputusan sadar lahir bola lumpur raksasa; arsitektur bukan diagram.",
+  "Tiga kegunaan: mengendalikan kerumitan, sarana komunikasi, menjamin mutu.",
+  "Atribut mutu dominan (1–2) menentukan arsitektur; batasan cukup dipatuhi.",
+  "Skenario enam bagian: sumber, stimulus, artefak, lingkungan, respons, ukuran respons."
  ],
  "flashcard": [
   {
    "jenis": "istilah",
-   "depan": "clone",
-   "belakang": "Membuat salinan lokal dari repositori utama beserta riwayatnya."
+   "depan": "Arsitektur perangkat lunak (batasan IF2150)",
+   "belakang": "Sekumpulan keputusan rancangan yang mahal untuk diubah."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga hal yang diputuskan arsitektur (Booch dkk. 1999)",
+   "belakang": "Pembagian atas unsur struktural dan antarmukanya; perilaku dan pola interaksinya; prinsip yang menuntun perancangan dan perkembangannya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima dimensi kerumitan (Wilander)",
+   "belakang": "Skala, keragaman, keterhubungan, dinamika, penghalusan."
   },
   {
    "jenis": "istilah",
-   "depan": "commit",
-   "belakang": "Mencatat perubahan yang sudah ditandai (add) sebagai satu commit di repositori lokal."
-  },
-  {
-   "jenis": "istilah",
-   "depan": "push",
-   "belakang": "Mengirim commit dari repositori lokal ke repositori utama."
-  },
-  {
-   "jenis": "istilah",
-   "depan": "pull",
-   "belakang": "Mengambil perubahan dari repositori utama ke repositori lokal dan menggabungkannya."
-  },
-  {
-   "jenis": "istilah",
-   "depan": "merge",
-   "belakang": "Menyatukan beberapa versi menjadi satu."
+   "depan": "Bola lumpur raksasa",
+   "belakang": "Sistem tanpa bentuk jelas, tiap bagian bergantung tanpa aturan; tidak dapat dijelaskan, diuji, atau diubah tanpa efek merembet."
   },
   {
    "jenis": "konsep",
-   "depan": "Terpusat vs terdistribusi",
-   "belakang": "Terpusat: satu server, satu titik kegagalan. Terdistribusi: tiap salinan repositori lengkap, push dan pull."
+   "depan": "Tiga kegunaan arsitektur",
+   "belakang": "Mengendalikan kerumitan, sarana komunikasi, menjamin mutu."
   },
   {
    "jenis": "konsep",
-   "depan": "Tiga fitur esensial VCS",
-   "belakang": "Locking, merging, labelling."
+   "depan": "Apa yang menentukan arsitektur",
+   "belakang": "Atribut mutu dominan (dan pada sistem besar, pembagian pekerjaan), bukan fungsi."
   },
   {
    "jenis": "konsep",
-   "depan": "Prasyarat branch pendek",
-   "belakang": "Test suite otomatis dan feature flag, prasyarat yang sering dilupakan; untuk T9 cukup branch pendek dan merge request yang ditinjau."
+   "depan": "Atribut mutu vs batasan",
+   "belakang": "Atribut mutu: seberapa baik, ditulis sebagai skenario. Batasan: ruang gerak (biaya, platform, bahasa), cukup dipatuhi."
   },
   {
    "jenis": "konsep",
-   "depan": "Kapan GitFlow cocok",
-   "belakang": "Perangkat lunak berversi eksplisit dengan beberapa versi dipakai bersamaan."
+   "depan": "Enam bagian skenario atribut mutu",
+   "belakang": "Sumber stimulus, stimulus, artefak, lingkungan, respons, ukuran respons."
   },
   {
    "jenis": "konsep",
-   "depan": "Sumber merge conflict",
-   "belakang": "Waktu, kepemilikan, tata letak, berkas hasil build."
+   "depan": "Atribut dominan skenario simpan DRS",
+   "belakang": "Efisiensi kinerja dan keandalan (integritas data)."
   },
   {
    "jenis": "konsep",
-   "depan": "Format commit",
-   "belakang": "jenis(cakupan): deskripsi, body alasan, footer Refs: #issue."
+   "depan": "Atribut dominan skenario jam weker radio",
+   "belakang": "Kemampuan pemeliharaan: menambah sumber bunyi hanya mengubah penyedia bunyi."
   },
   {
    "jenis": "konsep",
-   "depan": "Versi MAYOR.MINOR.PATCH",
-   "belakang": "Mayor: kompatibilitas rusak. Minor: fitur kompatibel. Patch: cacat diperbaiki."
+   "depan": "Kegagalan JT610 dibanding CrowdStrike",
+   "belakang": "JT610: keputusan rancangan perangkat lunak kendali (satu sensor keliru); CrowdStrike: pembaruan cacat dari pemasok."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Arsitektur vs diagram",
+   "belakang": "Diagram menggambarkan keputusan; arsitektur adalah keputusan itu sendiri."
   }
  ],
  "soal": [
@@ -637,15 +644,15 @@
    "id": "b09-1",
    "level": 1,
    "tipe": "pg",
-   "soal": "Perintah Git yang mengirim commit dari repositori lokal ke repositori utama adalah",
+   "soal": "Pada skenario atribut mutu, \"menit-menit pertama masa pengisian DRS (beban puncak)\" mengisi bagian",
    "pilihan": [
-    "clone",
-    "pull",
-    "push",
-    "merge"
+    "lingkungan",
+    "stimulus",
+    "artefak",
+    "ukuran respons"
    ],
-   "jawaban": "push",
-   "pembahasan": "clone menyalin, pull mengambil dan menggabungkan, merge menyatukan versi, push mengirim."
+   "jawaban": "lingkungan",
+   "pembahasan": "Lingkungan adalah keadaan sistem saat stimulus datang."
   },
   {
    "id": "b09-2",
@@ -659,46 +666,29 @@
     {
      "t": "list",
      "items": [
-      "A. Pada sistem terdistribusi, tiap salinan kerja adalah repositori lengkap.",
-      "B. Squash merge menjaga bukti kontribusi tiap anggota.",
-      "C. Merge tanpa conflict di Git menjamin kode hasil gabungan benar.",
-      "D. Branch pendek tidak boleh dipakai sama sekali bila tim belum punya test suite otomatis."
+      "A. Mengganti tata letak tombol adalah keputusan arsitektur.",
+      "B. Memilih satu monolit atau banyak layanan terpisah adalah keputusan arsitektur.",
+      "C. Sistem dengan lebih banyak baris kode pasti lebih rumit.",
+      "D. \"Aplikasi ditulis dalam Java\" adalah batasan, bukan atribut mutu."
      ]
     }
    ],
-   "jawaban": "A benar, B salah, C salah, D salah",
-   "pembahasan": "B: squash merge menghapus bukti kontribusi. C: conflict semantik tidak dikenali Git. D: test suite otomatis dan feature flag adalah prasyarat yang idealnya ada, tetapi untuk T9 cukup branch pendek dan merge request yang ditinjau."
+   "jawaban": "A salah, B benar, C salah, D benar",
+   "pembahasan": "A murah diubah. C: ukuran hanya satu dimensi kerumitan."
   },
   {
    "id": "b09-3",
    "level": 2,
-   "tipe": "isian",
-   "soal": "Perintah Git yang membuat salinan lokal dari repositori tim beserta riwayatnya adalah git ...",
-   "cek": [
-    {
-     "label": "Perintah",
-     "teks": [
-      "clone",
-      "git clone"
-     ]
-    }
+   "tipe": "pg",
+   "soal": "Atribut mutu yang paling dominan untuk perangkat lunak pengendali rem mobil adalah",
+   "pilihan": [
+    "keselamatan dan keandalan",
+    "kemampuan interaksi",
+    "kompatibilitas",
+    "keluwesan"
    ],
-   "jawaban": "clone",
-   "pembahasan": "git clone menyalin repositori lengkap ke mesin lokal."
-  },
-  {
-   "id": "b09-4",
-   "level": 3,
-   "tipe": "hitungan",
-   "soal": "Versi saat ini 1.4.2. Setelah satu fitur baru yang tetap kompatibel dirilis, versinya menjadi 1.X.0. Berapa nilai X?",
-   "cek": [
-    {
-     "label": "Angka MINOR",
-     "nilai": 5
-    }
-   ],
-   "jawaban": "5",
-   "pembahasan": "Fitur kompatibel menaikkan MINOR dari 4 menjadi 5 dan PATCH kembali ke 0."
+   "jawaban": "keselamatan dan keandalan",
+   "pembahasan": "Kegagalan dapat membahayakan nyawa."
   }
  ]
 }

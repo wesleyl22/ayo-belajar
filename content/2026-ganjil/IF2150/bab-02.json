@@ -1,859 +1,460 @@
 {
  "id": "bab-02",
  "nomor": 2,
- "judul": "Skenario, kriteria penerimaan, dan keterlacakan",
+ "judul": "Model proses dan cara kerja tim",
  "ujian": [
   "uas"
  ],
  "prasyarat": [
   "bab-01"
  ],
- "sumber": "Slide 03x02 Skenario dan Keterlacakan, hlm. 1–52",
- "satuKalimat": "Tiap use case dijabarkan menjadi skenario berjalur normal, alternatif, dan eksepsi, tiap jalur diberi kriteria penerimaan yang bisa diuji, dan semuanya dicatat dalam matriks keterlacakan.",
- "jembatan": "Di [[bab-01]] kamu menggambar peta: siapa, tujuan apa, di dalam batas mana. Peta itu belum memberi tahu apa yang terjadi di dalam tiap use case. Bab ini mengisinya dengan skenario, menurunkan kriteria penerimaan dari tiap jalur, lalu mengikat semuanya ke kebutuhan lewat matriks keterlacakan.",
+ "sumber": "Slide 01x02 Model Proses dan Cara Kerja Tim: Agile First, hlm. 1–33",
+ "satuKalimat": "Model proses berbeda bukan pada apakah enam persoalan dikerjakan, melainkan kapan dan seberapa sering, yang terbaca dari empat sumbu: kadens, unit komitmen, cara ketidakpastian diselesaikan, dan bukti kemajuan.",
+ "jembatan": "[[bab-01]] menunjukkan bahwa yang mahal adalah memutuskan dan membuktikan. Bab ini menjawab bagaimana tim mengatur kapan keputusan diambil, lalu memperkenalkan model pertama yang kamu gambar untuk klien: activity diagram berswimlane. Isi diagram itu datang dari elisitasi di [[bab-03]].",
  "bagian": [
   {
-   "judul": "Satu use case menghasilkan banyak skenario, tiap skenario satu penelusuran",
+   "judul": "Proses adalah keputusan yang disepakati beserta buktinya",
    "blok": [
     {
-     "t": "p",
-     "x": "Diagram use case di [[bab-01]] menyatakan use case apa yang ada. Skenario menyatakan apa yang terjadi di dalamnya. Sebuah use case memuat sekumpulan **aliran kejadian**, dan sebuah skenario adalah satu instansiasi: satu penelusuran konkret. Karena itu satu use case menghasilkan beberapa skenario."
-    },
-    {
-     "t": "istilah",
-     "judul": "Istilah skenario",
-     "items": [
-      {
-       "term": "Aliran kejadian",
-       "en": "flow of events",
-       "arti": "Uraian langkah demi langkah pelaksanaan use case. Satu use case punya satu aliran dasar dan sejumlah aliran lain; aliran yang terlalu panjang dipecah menjadi sub-aliran."
-      },
-      {
-       "term": "Skenario",
-       "en": "scenario",
-       "arti": "Satu penelusuran yang sudah dipilih. Aliran adalah kemungkinan; skenario adalah satu jalur yang konkret."
-      }
-     ]
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 250\"><title>Satu use case menghasilkan beberapa skenario dari jenis jalur berbeda</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-ungu\" x=\"260\" y=\"14\" width=\"200\" height=\"44\" rx=\"12\"/><text class=\"teks tebal\" x=\"360\" y=\"42\" text-anchor=\"middle\">UC-05 Mengajukan Usulan</text><line class=\"garis\" x1=\"360\" y1=\"58\" x2=\"100\" y2=\"108\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"20\" y=\"108\" width=\"160\" height=\"96\" rx=\"12\"/><text class=\"teks tebal\" x=\"100\" y=\"134\" text-anchor=\"middle\">SK-05-01</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"100\" y=\"156\" text-anchor=\"middle\">Normal</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"100\" y=\"182\" text-anchor=\"middle\">kode diketik, tersimpan</text><line class=\"garis\" x1=\"360\" y1=\"58\" x2=\"274\" y2=\"108\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"194\" y=\"108\" width=\"160\" height=\"96\" rx=\"12\"/><text class=\"teks tebal\" x=\"274\" y=\"134\" text-anchor=\"middle\">SK-05-02</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"274\" y=\"156\" text-anchor=\"middle\">Alternatif</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"274\" y=\"182\" text-anchor=\"middle\">dipilih dari daftar SIKAD</text><line class=\"garis\" x1=\"360\" y1=\"58\" x2=\"448\" y2=\"108\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"368\" y=\"108\" width=\"160\" height=\"96\" rx=\"12\"/><text class=\"teks tebal\" x=\"448\" y=\"134\" text-anchor=\"middle\">SK-05-03</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"448\" y=\"156\" text-anchor=\"middle\">Eksepsi (masukan)</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"448\" y=\"182\" text-anchor=\"middle\">kode tidak dikenal, ditolak</text><line class=\"garis\" x1=\"360\" y1=\"58\" x2=\"622\" y2=\"108\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"542\" y=\"108\" width=\"160\" height=\"96\" rx=\"12\"/><text class=\"teks tebal\" x=\"622\" y=\"134\" text-anchor=\"middle\">SK-05-04</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"622\" y=\"156\" text-anchor=\"middle\">Eksepsi (eksternal)</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"622\" y=\"182\" text-anchor=\"middle\">SIKAD diam 5 detik, ditolak</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"236\" text-anchor=\"middle\">satu use case, banyak jalur, satu skenario per penelusuran</text></svg>",
-     "caption": "UC-05 Mengajukan Usulan Matakuliah punya empat skenario: satu normal, satu alternatif, dua eksepsi"
-    },
-    {
-     "t": "h",
-     "x": "Anatomi skenario"
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 190\"><title>Anatomi skenario: pemicu, pra-kondisi, langkah, pasca-kondisi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"20\" y=\"40\" width=\"160\" height=\"90\" rx=\"12\"/><text class=\"teks tebal\" x=\"100\" y=\"76\" text-anchor=\"middle\">Pemicu</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"100\" y=\"102\" text-anchor=\"middle\">kejadian yang memulai</text><line class=\"garis\" x1=\"180\" y1=\"85\" x2=\"196\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"196\" y=\"40\" width=\"160\" height=\"90\" rx=\"12\"/><text class=\"teks tebal\" x=\"276\" y=\"76\" text-anchor=\"middle\">Pra-kondisi</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"276\" y=\"102\" text-anchor=\"middle\">keadaan sebelum mulai</text><line class=\"garis\" x1=\"356\" y1=\"85\" x2=\"372\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-toska\" x=\"372\" y=\"40\" width=\"160\" height=\"90\" rx=\"12\"/><text class=\"teks tebal\" x=\"452\" y=\"76\" text-anchor=\"middle\">Langkah</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"452\" y=\"102\" text-anchor=\"middle\">aksi aktor dan reaksi sistem</text><line class=\"garis\" x1=\"532\" y1=\"85\" x2=\"548\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"548\" y=\"40\" width=\"160\" height=\"90\" rx=\"12\"/><text class=\"teks tebal\" x=\"628\" y=\"76\" text-anchor=\"middle\">Pasca-kondisi</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"628\" y=\"102\" text-anchor=\"middle\">hasil yang dapat diuji</text><text class=\"teks-merah teks-kecil\" x=\"360\" y=\"164\" text-anchor=\"middle\">tanpa pasca-kondisi, tidak ada yang dapat diperiksa setelah langkah terakhir</text></svg>",
-     "caption": "Empat unsur skenario"
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Proses",
+     "x": "Urutan keputusan yang disepakati, beserta artefak yang menjadi buktinya. Bukan diagram di dinding, dan bukan sekadar nama metodologi di proposal. Uji sederhananya: kalau seorang anggota baru masuk hari ini, dari artefak apa ia tahu apa yang sedang dikerjakan dan mengapa?"
     },
     {
      "t": "tabel",
      "kepala": [
-      "Unsur skenario",
-      "Padanan pada kalimat EARS"
+      "Persoalan",
+      "Pertanyaannya",
+      "Knowledge area SWEBOK v4"
      ],
      "baris": [
       [
-       "Pemicu",
-       "pemicu, setelah kata kunci"
+       "Memahami masalah",
+       "Apa yang dibutuhkan, oleh siapa?",
+       "Software Requirements"
       ],
       [
-       "Pra-kondisi",
-       "keadaan pada pola Selama"
+       "Memutuskan bentuk",
+       "Bentuk seperti apa yang memenuhinya?",
+       "Software Architecture, Software Design"
       ],
       [
-       "Langkah",
-       "respons yang teramati, diurai"
+       "Mewujudkan",
+       "Bagaimana bentuk itu dibuat?",
+       "Software Construction"
       ],
       [
-       "Pasca-kondisi",
-       "respons yang teramati, hasil akhirnya"
+       "Membuktikan",
+       "Dari mana kita tahu itu benar?",
+       "Software Testing, Software Quality"
+      ],
+      [
+       "Menyerahkan dan mengoperasikan",
+       "Bagaimana perangkat lunak sampai dan tetap hidup?",
+       "Software Engineering Operations"
+      ],
+      [
+       "Mengoordinasikan",
+       "Siapa memutuskan apa, dan tercatat di mana?",
+       "SE Management, Software Configuration Management"
       ]
      ],
-     "caption": "Dari kalimat EARS ke unsur skenario"
+     "caption": "Enam persoalan yang selalu hidup; urutan baris bukan urutan pengerjaan"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Sumbu",
+      "Pertanyaannya"
+     ],
+     "baris": [
+      [
+       "Kadens",
+       "Berapa lama satu putaran penuh keenam persoalan?"
+      ],
+      [
+       "Unit komitmen",
+       "Apa yang dibekukan, dan kapan? (seluruh lingkup, satu sprint, atau tidak ada)"
+      ],
+      [
+       "Cara ketidakpastian diselesaikan",
+       "Lewat analisis di depan, atau lewat umpan balik dari artefak yang berjalan?"
+      ],
+      [
+       "Bukti kemajuan",
+       "Dokumen yang disetujui, atau increment yang berjalan?"
+      ]
+     ],
+     "caption": "Empat sumbu pembeda model proses"
     },
     {
      "t": "box",
-     "jenis": "jebakan",
-     "x": "Skenario tanpa pasca-kondisi tidak dapat diuji."
+     "jenis": "intuisi",
+     "x": "Semua model proses mengerjakan keenam persoalan. Yang berbeda hanya **kapan** dan **seberapa sering**. Jadi untuk membandingkan model, jangan hafalkan gambarnya; tanyakan empat sumbu itu."
     },
     {
-     "t": "h",
-     "x": "Tiga format penulisan"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Format",
-      "Dipakai untuk"
-     ],
-     "baris": [
-      [
-       "Naratif bernomor",
-       "Skenario pendek dan jalur eksepsi; cepat ditulis"
-      ],
-      [
-       "Dua kolom (aksi aktor, reaksi sistem)",
-       "Bila tanggung jawab aktor dan sistem perlu terlihat; reaksi yang hilang meninggalkan sel kosong yang terlihat"
-      ],
-      [
-       "Tiga kolom",
-       "Bila ada aktor sekunder, misalnya SIKAD"
-      ]
-     ],
-     "caption": "Memilih format. Pilih satu format untuk seluruh berkas T3"
-    },
-    {
-     "t": "contoh",
-     "judul": "Format naratif dan dua kolom untuk skenario yang sama",
-     "soal": "Skenario Mahasiswa mengisi usulan kuliah di formulir FRS.",
-     "langkah": [
-      {
-       "judul": "Naratif bernomor",
-       "x": "1. Mahasiswa memilih menu entri usulan kuliah. 2. Sistem menampilkan formulir entri FRS. 3. Mahasiswa mengisikan kode kuliah. 4. Sistem menampilkan nama matakuliah dan jumlah SKS. 5. Mahasiswa menekan tombol SIMPAN. 6. Sistem menyimpan data usulan."
-      },
-      {
-       "judul": "Dua kolom",
-       "x": "Aktor: memilih menu (1), mengisikan kode kuliah (3), menekan SIMPAN (5). Sistem: menampilkan formulir (2), menampilkan nama dan SKS (4), menyimpan data usulan (6). Tiap aksi aktor punya reaksi sistem di sebelahnya."
-      }
-     ],
-     "jawaban": "Isi sama, bentuk beda: pilih satu format konsisten untuk seluruh berkas."
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Kosakata Pressman",
+     "x": "Banyak buku membagi proses menjadi komunikasi, perencanaan, pemodelan, konstruksi, penyerahan (Pressman). Kenali istilahnya, tetapi itu kosakata, bukan taksonomi: kelimanya tidak sejenis dan tidak saling lepas, misalnya komunikasi terjadi di dalam konstruksi dan perencanaan tidak pernah berhenti. Kuliah ini memakai enam persoalan dan empat sumbu karena itulah yang dituntut ketika kamu harus menjustifikasi pilihan."
     }
    ]
   },
   {
-   "judul": "Tiga jenis jalur dibedakan oleh satu pertanyaan: tujuan aktor tercapai atau tidak",
+   "judul": "Katalog model: tiap model menjawab empat sumbu dengan cara berbeda",
    "blok": [
     {
+     "t": "tabel",
+     "kepala": [
+      "Model",
+      "Ciri utama",
+      "Kadens",
+      "Unit komitmen",
+      "Ketidakpastian",
+      "Bukti kemajuan"
+     ],
+     "baris": [
+      [
+       "Waterfall",
+       "Fase terpisah dan berurutan; lingkup dibekukan di gerbang spesifikasi",
+       "Satu putaran untuk seluruh proyek",
+       "Seluruh lingkup, di awal",
+       "Analisis di depan",
+       "Dokumen yang disetujui"
+      ],
+      [
+       "Inkremental",
+       "Fungsionalitas diserahkan bertahap: inti dulu, lalu tambahan",
+       "Per increment",
+       "Seluruh lingkup, di awal",
+       "Analisis di depan",
+       "Increment yang berjalan"
+      ],
+      [
+       "Prototyping",
+       "Kebutuhan samar dijajaki lewat artefak nyata yang sengaja dibuang",
+       "Pendek, per prototipe",
+       "Tidak ada",
+       "Umpan balik dari artefak",
+       "Pertanyaan yang terjawab"
+      ],
+      [
+       "Spiral",
+       "Tiap putaran diawali analisis risiko; iterasi diurutkan menurut risiko",
+       "Per putaran risiko",
+       "Per putaran",
+       "Analisis risiko tiap putaran",
+       "Risiko yang terselesaikan"
+      ],
+      [
+       "Scrum",
+       "Sprint satu bulan atau kurang; Product Goal, Sprint Goal, Definition of Done",
+       "Sprint, maksimal satu bulan",
+       "Sprint Goal",
+       "Umpan balik dari increment",
+       "Increment yang memenuhi DoD"
+      ]
+     ],
+     "caption": "Profil model pada empat sumbu, disusun dari penjelasan tiap model di slide (tabel ringkasan slide berupa gambar); pakai sebagai alat justifikasi, bukan hafalan"
+    },
+    {
      "t": "list",
+     "judul": "Catatan per model",
      "items": [
-      "**Jalur normal (basic flow)** menguraikan apa yang terjadi bila semua berjalan sesuai harapan, sering disebut happy path. Tiap use case memiliki tepat satu jalur normal, dan itu irisan pertama yang akan dikerjakan tim.",
-      "**Jalur alternatif (alternative flow)** adalah cara sah lain untuk mencapai tujuan yang sama. Tujuan aktor tetap tercapai pada akhir jalur.",
-      "**Jalur eksepsi (exception flow)**: tujuan tidak tercapai. Sistem tetap harus berperilaku terdefinisi: menolak, memberi alasan, dan menjaga data."
+      "Waterfall tidak menghapus persoalan memahami masalah, tetapi melarangnya setelah gerbang spesifikasi; persoalan itu membalas lewat permintaan perubahan (change request).",
+      "Waterfall masih hidup pada kontrak berlingkup terkunci dengan pembayaran per tahap, dan domain teregulasi yang menuntut jejak audit per fase (avionik, medis, sebagian sektor publik).",
+      "V-model: pada keempat sumbu identik dengan waterfall; yang ditambahkannya adalah aturan pemasangan tiap tingkat pengujian dengan tiap tingkat spesifikasi, sehingga ia aturan, bukan model, dan dapat dipasang pada kadens mana pun.",
+      "ISO/IEC/IEEE 12207 bersifat netral-model: ia mendaftar proses, tidak mengharuskan urutan.",
+      "Inkremental mencicil penyerahan (delivery), bukan pemahaman masalah.",
+      "Prototyping bukan daur hidup: ia proses memahami masalah yang meminjam alat dari proses mewujudkan, unit komitmennya nol, dan hampir tidak pernah dipakai sendirian.",
+      "Spiral adalah satu-satunya model dengan gerbang \"hentikan proyek\" sebagai keluaran yang sah."
      ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 222\"><title>Waterfall, inkremental, dan iteratif</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"42\" text-anchor=\"end\">Waterfall</text><rect class=\"isi-biru\" x=\"124\" y=\"18\" width=\"154\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"201.0\" y=\"41.0\" text-anchor=\"middle\">kebutuhan</text><rect class=\"isi-biru\" x=\"284\" y=\"18\" width=\"134\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"351.0\" y=\"41.0\" text-anchor=\"middle\">rancangan</text><rect class=\"isi-biru\" x=\"424\" y=\"18\" width=\"134\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"491.0\" y=\"41.0\" text-anchor=\"middle\">kode</text><rect class=\"isi-biru\" x=\"564\" y=\"18\" width=\"114\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"621.0\" y=\"41.0\" text-anchor=\"middle\">uji</text><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"104\" text-anchor=\"end\">Inkremental</text><rect class=\"isi-hijau\" x=\"124\" y=\"80\" width=\"104\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"176.0\" y=\"103.0\" text-anchor=\"middle\">inti</text><rect class=\"isi-hijau\" x=\"234\" y=\"80\" width=\"104\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"286.0\" y=\"103.0\" text-anchor=\"middle\">tambahan 1</text><rect class=\"isi-hijau\" x=\"344\" y=\"80\" width=\"104\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"396.0\" y=\"103.0\" text-anchor=\"middle\">tambahan 2</text><rect class=\"isi-hijau\" x=\"454\" y=\"80\" width=\"104\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"506.0\" y=\"103.0\" text-anchor=\"middle\">tambahan 3</text><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"166\" text-anchor=\"end\">Iteratif</text><rect class=\"isi-ungu\" x=\"124\" y=\"142\" width=\"134\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"191.0\" y=\"165.0\" text-anchor=\"middle\">versi kasar</text><rect class=\"isi-ungu\" x=\"264\" y=\"142\" width=\"134\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"331.0\" y=\"165.0\" text-anchor=\"middle\">lebih baik</text><rect class=\"isi-ungu\" x=\"404\" y=\"142\" width=\"154\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"481.0\" y=\"165.0\" text-anchor=\"middle\">lebih baik lagi</text><text class=\"teks-redup teks-kecil\" x=\"380\" y=\"210\" text-anchor=\"middle\">Inkremental menambah potongan; iteratif menyempurnakan keseluruhan berulang kali</text></svg>",
+     "caption": "Tiga cara memotong pekerjaan (gagasan George Fairbanks)"
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Agile Manifesto",
+     "x": "Individu dan interaksi di atas proses dan kakas; perangkat lunak yang berjalan di atas dokumentasi menyeluruh; kolaborasi pelanggan di atas negosiasi kontrak; tanggap terhadap perubahan di atas mengikuti rencana. Kalimat yang paling sering dilewatkan: sisi kanan tetap bernilai, hanya sisi kiri dinilai lebih tinggi."
+    }
+   ]
+  },
+  {
+   "judul": "Scrum Guide 2020: tiga akuntabilitas, lima event, tiga artefak berkomitmen",
+   "blok": [
+    {
+     "t": "istilah",
+     "judul": "Istilah Scrum",
+     "items": [
+      {
+       "term": "Product Owner",
+       "arti": "Akuntabel atas nilai produk dan isi Product Backlog."
+      },
+      {
+       "term": "Scrum Master",
+       "arti": "Akuntabel atas efektivitas Scrum Team."
+      },
+      {
+       "term": "Developers",
+       "arti": "Akuntabilitas dalam Scrum Team yang membuat increment; bukan tim terpisah di dalam tim."
+      },
+      {
+       "term": "Definition of Done",
+       "en": "DoD",
+       "arti": "Syarat yang harus dipenuhi increment agar dianggap selesai; komitmen artefak Increment."
+      }
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Unsur",
+      "Isi menurut Scrum Guide 2020"
+     ],
+     "baris": [
+      [
+       "Akuntabilitas (bukan lagi roles)",
+       "Product Owner, Scrum Master, Developers dalam satu Scrum Team"
+      ],
+      [
+       "Event (bukan lagi ceremonies)",
+       "Sprint (wadahnya), Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective"
+      ],
+      [
+       "Artefak dan komitmennya",
+       "Product Backlog dengan Product Goal; Sprint Backlog dengan Sprint Goal; Increment dengan Definition of Done"
+      ],
+      [
+       "Durasi sprint",
+       "Satu bulan atau kurang"
+      ]
+     ],
+     "caption": "Kerangka Scrum"
     },
     {
      "t": "banding",
      "kiri": {
-      "judul": "Jalur alternatif",
+      "judul": "Istilah lama yang keliru",
       "poin": [
-       "Tercapai lewat cara lain",
-       "Contoh: mahasiswa memilih matakuliah dari daftar kelas SIKAD alih-alih mengetikkan kode kuliah; usulan tetap tersimpan"
+       "Roles dan ceremonies",
+       "Development Team sebagai tim di dalam tim",
+       "Daily Scrum wajib menjawab tiga pertanyaan",
+       "Tidak ada yang boleh berubah selama sprint",
+       "Burndown chart adalah artefak Scrum"
       ]
      },
      "kanan": {
-      "judul": "Jalur eksepsi",
+      "judul": "Menurut Scrum Guide 2020",
       "poin": [
-       "Tujuan tidak tercapai",
-       "Contoh: kelas untuk kode kuliah itu tidak dibuka; sistem menampilkan alasan penolakan dan data usulan tidak berubah"
+       "Accountabilities dan events",
+       "Satu Scrum Team; Developers adalah akuntabilitas",
+       "Tiga pertanyaan tidak lagi diwajibkan",
+       "Yang dilindungi Sprint Goal; lingkup dapat dijernihkan ulang bersama PO",
+       "Bukan artefak, hanya konvensi"
       ]
      }
     },
     {
      "t": "box",
-     "jenis": "catatan",
-     "x": "Sesi 4 menyebutnya jalur kesalahan; istilah mata kuliah ini adalah jalur eksepsi. Nilai batas pada sesi 4 bukan jenis jalur, melainkan teknik memilih data uji (minggu 12, lihat [[bab-05]])."
+     "jenis": "jebakan",
+     "judul": "Lubang di profil Scrum",
+     "x": "Scrum tidak punya event, artefak, atau akuntabilitas untuk persoalan memutuskan bentuk (arsitektur). Dengan pelaksana agen kode, kecepatan menghasilkan increment naik, tetapi siapa memiliki Product Goal dan apa arti selesai tidak berubah. DoD menjadi pengaman paling penting karena di situlah syarat \"sudah ditinjau manusia\" dapat dituliskan, dan lubang memutuskan bentuk menjadi lebih berbahaya."
     },
     {
-     "t": "h",
-     "x": "Berapa skenario yang cukup"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Jenis jalur",
-      "Ketentuan T3 per use case"
-     ],
-     "baris": [
-      [
-       "Jalur normal",
-       "Satu"
-      ],
-      [
-       "Jalur alternatif",
-       "Sebanyak yang ada; jangan mengarang"
-      ],
-      [
-       "Jalur eksepsi",
-       "Minimal dua: satu kegagalan masukan, satu kegagalan eksternal"
-      ]
-     ],
-     "caption": "Tiap kebutuhan T2 berpola Bila … maka harus muncul sebagai jalur eksepsi"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "ID",
-      "Jenis jalur",
-      "Ringkasan"
-     ],
-     "baris": [
-      [
-       "SK-05-01",
-       "Normal",
-       "Kode kuliah diketik, usulan tersimpan"
-      ],
-      [
-       "SK-05-02",
-       "Alternatif",
-       "Dipilih dari daftar kelas SIKAD, usulan tersimpan"
-      ],
-      [
-       "SK-05-03",
-       "Eksepsi (masukan)",
-       "Kode kuliah tidak dikenal, usulan ditolak"
-      ],
-      [
-       "SK-05-04",
-       "Eksepsi (eksternal)",
-       "SIKAD tidak menjawab dalam 5 detik, usulan ditolak"
-      ]
-     ],
-     "caption": "Contoh satu use case, empat skenario (UC-05 Mengajukan Usulan Matakuliah)"
-    },
-    {
-     "t": "inti",
-     "x": "Jalur alternatif mencapai tujuan; jalur eksepsi tidak."
-    },
-    {
-     "t": "contoh",
-     "judul": "Membaca skenario SK-05-01 yang cacat",
-     "soal": [
-      {
-       "t": "p",
-       "x": "Pra-kondisi: mahasiswa sudah masuk dan masa pengisian FRS dibuka. Aksi aktor: 1 memilih menu entri usulan kuliah; 3 mengisikan kode kuliah; 5 menekan SIMPAN; 7 menutup formulir. Reaksi sistem: 2 menampilkan formulir entri FRS; 4 menampilkan nama dan jumlah SKS; 6 menyimpan data usulan. Pasca-kondisi: kosong."
-      }
-     ],
-     "langkah": [
-      {
-       "judul": "Pemicu",
-       "x": "Mahasiswa memilih menu entri usulan kuliah."
-      },
-      {
-       "judul": "Pasca-kondisi",
-       "x": "Tidak ada, sehingga tidak ada yang dapat diperiksa setelah langkah terakhir."
-      },
-      {
-       "judul": "Langkah tanpa reaksi sistem",
-       "x": "Langkah 7. Sel reaksi sistem kosong."
-      },
-      {
-       "judul": "Jenis jalur",
-       "x": "Normal: tujuan tercapai dan tidak ada kondisi khusus."
-      },
-      {
-       "judul": "Kebutuhan asal",
-       "x": "Berpola Ketika: kebutuhan yang dipicu satu kejadian."
-      },
-      {
-       "judul": "Eksepsi yang belum ada",
-       "x": "Terbuka. Contoh: kode kuliah tidak dikenal; kuota kelas penuh."
-      }
-     ],
-     "jawaban": "Pasca-kondisi hilang, langkah 7 tanpa reaksi, dan jalur eksepsi belum ditulis."
-    }
-   ]
-  },
-  {
-   "judul": "Irisan membuat use case yang besar muat dalam satu sprint",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Sejak minggu 1 tim bekerja dalam sprint, dengan Product Backlog berisi butir yang selesai dalam satu sprint. Satu use case utuh kerap terlalu besar untuk satu sprint, sementara satu user story terlalu kecil untuk memperlihatkan gambaran keseluruhan. Yang dibutuhkan adalah unit yang lebih kecil dari use case, tetapi tetap terhubung ke petanya."
-    },
-    {
-     "t": "box",
-     "jenis": "definisi",
-     "judul": "Irisan (slice) dalam Use-Case 2.0",
-     "x": "Use case tetap dipakai sebagai peta; irisan menjadi unit kerja. Irisan adalah potongan vertikal: satu atau beberapa skenario yang dapat diimplementasi dan diuji utuh. Vertikal berarti menembus dari antarmuka sampai penyimpanan, bukan mendatar per lapisan (Jacobson, Spence & Kerr, ACM Queue)."
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 256\"><title>Irisan vertikal menembus antarmuka sampai penyimpanan, bukan satu lapisan mendatar</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"180\" y=\"24\" text-anchor=\"middle\">Irisan horizontal (salah)</text><text class=\"teks tebal teks-kecil\" x=\"540\" y=\"24\" text-anchor=\"middle\">Irisan vertikal (benar)</text><rect class=\"isi-merah\" x=\"40\" y=\"44\" width=\"280\" height=\"52\" rx=\"8\"/><text class=\"teks\" x=\"180\" y=\"75\" text-anchor=\"middle\">Antarmuka (satu sprint penuh)</text><rect class=\"kotak\" x=\"400\" y=\"44\" width=\"280\" height=\"52\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks-redup\" x=\"540\" y=\"75\" text-anchor=\"middle\">Antarmuka</text><rect class=\"kotak\" x=\"40\" y=\"108\" width=\"280\" height=\"52\" rx=\"8\"/><text class=\"teks\" x=\"180\" y=\"139\" text-anchor=\"middle\">Logika</text><rect class=\"kotak\" x=\"400\" y=\"108\" width=\"280\" height=\"52\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks-redup\" x=\"540\" y=\"139\" text-anchor=\"middle\">Logika</text><rect class=\"kotak\" x=\"40\" y=\"172\" width=\"280\" height=\"52\" rx=\"8\"/><text class=\"teks\" x=\"180\" y=\"203\" text-anchor=\"middle\">Penyimpanan</text><rect class=\"kotak\" x=\"400\" y=\"172\" width=\"280\" height=\"52\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks-redup\" x=\"540\" y=\"203\" text-anchor=\"middle\">Penyimpanan</text><rect class=\"isi-hijau\" x=\"520\" y=\"44\" width=\"40\" height=\"180\" rx=\"8\"/><text class=\"teks-hijau teks-kecil\" x=\"540\" y=\"240\" text-anchor=\"middle\">SK-05-01</text><text class=\"teks-redup teks-kecil\" x=\"180\" y=\"240\" text-anchor=\"middle\">belum ada yang bisa diuji utuh</text></svg>",
-     "caption": "Irisan vertikal menghasilkan sesuatu yang bisa diuji utuh; irisan satu lapisan tidak"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Irisan",
-      "Skenario",
-      "Sprint"
-     ],
-     "baris": [
-      [
-       "Irisan 1",
-       "SK-05-01 jalur normal",
-       "Sprint 1"
-      ],
-      [
-       "Irisan 2",
-       "SK-05-03 kode tidak dikenal",
-       "Sprint 1"
-      ],
-      [
-       "Irisan 3",
-       "SK-05-02 pilih dari daftar SIKAD",
-       "Sprint 2"
-      ],
-      [
-       "Irisan 4",
-       "SK-05-04 SIKAD tidak menjawab",
-       "Sprint 2"
-      ]
-     ],
-     "caption": "Mengiris UC-05 Mengajukan Usulan Matakuliah"
-    },
-    {
-     "t": "p",
-     "x": "Tiap irisan menjadi satu butir Product Backlog dan memiliki kriteria penerimaannya sendiri; peta use case tetap menjelaskan hubungan antarbutir. Backlog menjawab \"apa berikutnya\", use case menjawab \"apa keseluruhannya\"."
+     "t": "list",
+     "judul": "Proses yang diukur: empat ukuran DORA",
+     "items": [
+      "Frekuensi deployment",
+      "Lead time perubahan",
+      "Tingkat kegagalan perubahan",
+      "Waktu pemulihan",
+      "Ditambah rework rate. Versi kelas: kadens commit, umur PR, dan bagian tugas yang lolos DoD pada percobaan pertama."
+     ]
     },
     {
      "t": "banding",
      "kiri": {
-      "judul": "User story",
+      "judul": "Agile sebagai alasan",
       "poin": [
-       "Bentuk: satu kalimat plus percakapan",
-       "Kuat untuk butir backlog",
-       "Lemah untuk kebutuhan non-fungsional dan presisi"
+       "Tidak ada dokumen, backlog, atau DoD",
+       "Hanya kecepatan",
+       "Manifesto tidak pernah memerintahkan ini"
       ]
      },
      "kanan": {
-      "judul": "Use case",
+      "judul": "Waterfall yang menyamar",
       "poin": [
-       "Bentuk: aktor, tujuan, seluruh aliran",
-       "Kuat untuk gambaran besar dan jalur eksplisit",
-       "Lemah: berat bila ditulis lengkap di muka"
+       "Semua analisis di sprint 1–3, konstruksi di sprint 4–6, integrasi di sprint terakhir",
+       "Namanya sprint, perilakunya waterfall",
+       "Risiko tetap tertumpuk di akhir"
       ]
      }
     },
     {
      "t": "box",
      "jenis": "penting",
-     "x": "T3 tidak menerima daftar user story sebagai pengganti skenario."
+     "judul": "Uji pembeda anti-pola",
+     "x": "Pada akhir sprint mana pun, apakah ada sesuatu yang berjalan dan dapat diperlihatkan? Kalau tidak, itu bukan Scrum. IF2150 memakai tujuh sprint dua-mingguan yang masing-masing berakhir dengan sesuatu yang dapat diperlihatkan; DoD kelas: ada di repositori, ditinjau minimal satu anggota lain, tertelusur ke kebutuhan bernomor, dan penggunaan AI diungkapkan."
+    },
+    {
+     "t": "contoh",
+     "judul": "Memilih dan mempertahankan model proses",
+     "soal": "Pilih model untuk tiga kasus dan sebutkan sumbu yang menentukan: (A) sistem pelaporan wajib ke regulator, format keluaran ditetapkan undang-undang, tenggat kaku 9 bulan, klien tidak tersedia untuk pertemuan rutin; (B) aplikasi layanan baru untuk pasar yang belum terbukti, pemilik produk belum yakin fitur mana yang dipakai, anggaran 4 bulan; (C) modul kendali perangkat medis, kegagalan berakibat cedera, kebutuhan stabil tetapi bukti verifikasi harus lengkap dan tertelusur.",
+     "langkah": [
+      {
+       "judul": "Kasus A",
+       "x": "Lingkup dibekukan oleh undang-undang dan klien tidak tersedia untuk umpan balik: sumbu unit komitmen (seluruh lingkup) dan cara ketidakpastian (analisis di depan). Waterfall, atau inkremental bila ingin mencicil penyerahan. Bukan Scrum, karena umpan balik rutin dari PO tidak tersedia."
+      },
+      {
+       "judul": "Kasus B",
+       "x": "Ketidakpastian tinggi tentang fitur: sumbu cara ketidakpastian diselesaikan (umpan balik dari artefak berjalan) dan bukti kemajuan (increment). Scrum, mungkin dengan prototyping di awal. Bukan waterfall, karena membekukan lingkup yang belum dipahami."
+      },
+      {
+       "judul": "Kasus C",
+       "x": "Kebutuhan stabil tetapi bukti verifikasi harus lengkap: sumbu bukti kemajuan (dokumen dan jejak audit). Waterfall dengan V-model untuk memasangkan tingkat pengujian dengan tingkat spesifikasi; V-model juga dapat dipasang pada kadens inkremental."
+      }
+     ],
+     "jawaban": "A: waterfall atau inkremental; B: Scrum (dengan prototyping); C: waterfall + V-model. Yang dinilai adalah sumbu yang disebut, bukan nama modelnya."
     }
    ]
   },
   {
-   "judul": "Kriteria penerimaan menempel pada jalur, dan non-fungsional berpindah utuh ke dalamnya",
+   "judul": "Memodelkan proses kerja klien dengan activity diagram berswimlane",
    "blok": [
     {
-     "t": "box",
-     "jenis": "definisi",
-     "judul": "Bentuk baku kriteria penerimaan",
-     "x": "Diberikan ⟨keadaan awal⟩, ketika ⟨aksi⟩, maka ⟨hasil yang teramati⟩."
+     "t": "p",
+     "x": "Setelah memodelkan proses kerjamu sendiri, pekerjaan pertamamu di proyek adalah memodelkan proses kerja klien. Model adalah abstraksi yang disepakati bersama: ia membuang detail agar satu pertanyaan bisa dijawab. Satu sistem butuh beberapa model karena ada beberapa pertanyaan: siapa melakukan apa, apa berhubungan dengan apa, apa terjadi kapan."
     },
     {
-     "t": "p",
-     "x": "Contoh: Diberikan anggota yang sedang meminjam 10 buku, ketika ia memindai buku ke-11, maka sistem menolak peminjaman dan menampilkan alasan penolakannya. Kolom terakhir tabel T2 sudah berisi kriteria penerimaan tiap kebutuhan."
+     "t": "istilah",
+     "judul": "Notasi activity diagram",
+     "items": [
+      {
+       "term": "Aksi",
+       "en": "action",
+       "arti": "Satu langkah kerja, digambar sebagai kotak bersudut bulat."
+      },
+      {
+       "term": "Keputusan",
+       "en": "decision",
+       "arti": "Belah ketupat tempat alur bercabang; tiap cabang diberi syarat dalam kurung siku."
+      },
+      {
+       "term": "Fork dan join",
+       "arti": "Batang tebal tempat alur dipecah menjadi beberapa alur paralel dan digabung lagi; inilah yang tidak dimiliki flowchart."
+      },
+      {
+       "term": "Swimlane",
+       "arti": "Lajur yang menunjukkan siapa bertanggung jawab atas tiap aksi."
+      }
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 750 420\"><title>Activity diagram berswimlane pendaftaran ulang: mahasiswa, dosen wali, petugas akademik</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"10\" width=\"230\" height=\"400\" rx=\"0\"/><text class=\"teks tebal teks-kecil\" x=\"135\" y=\"32\" text-anchor=\"middle\">Mahasiswa</text><rect class=\"kotak\" x=\"260\" y=\"10\" width=\"230\" height=\"400\" rx=\"0\"/><text class=\"teks tebal teks-kecil\" x=\"375\" y=\"32\" text-anchor=\"middle\">Dosen wali</text><rect class=\"kotak\" x=\"500\" y=\"10\" width=\"230\" height=\"400\" rx=\"0\"/><text class=\"teks tebal teks-kecil\" x=\"615\" y=\"32\" text-anchor=\"middle\">Petugas akademik</text><circle class=\"isi-teks\" cx=\"135\" cy=\"62\" r=\"8\"/><rect class=\"isi-biru\" x=\"50.0\" y=\"84\" width=\"170\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"135.0\" y=\"106.0\" text-anchor=\"middle\">Ajukan rencana studi</text><rect class=\"isi-biru\" x=\"290.0\" y=\"150\" width=\"170\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"375.0\" y=\"172.0\" text-anchor=\"middle\">Periksa rencana studi</text><polygon class=\"isi-kuning\" points=\"375,206 395,224 375,242 355,224\"/><rect class=\"isi-biru\" x=\"50.0\" y=\"210\" width=\"170\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"135.0\" y=\"232.0\" text-anchor=\"middle\">Revisi rencana studi</text><rect class=\"isi-biru\" x=\"530.0\" y=\"270\" width=\"170\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"615.0\" y=\"292.0\" text-anchor=\"middle\">Periksa pembayaran</text><polygon class=\"isi-kuning\" points=\"615,322 635,340 615,358 595,340\"/><rect class=\"isi-biru\" x=\"555.0\" y=\"372\" width=\"120\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"615.0\" y=\"394.0\" text-anchor=\"middle\">Cetak KSM</text><line class=\"garis\" x1=\"135\" y1=\"70\" x2=\"135\" y2=\"84\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M135,118 V134 H375 V150\" fill=\"none\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"375\" y1=\"184\" x2=\"375\" y2=\"206\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M355,224 H220\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"290\" y=\"216\" text-anchor=\"middle\">[ditolak]</text><path class=\"garis\" d=\"M135,210 V176 Q135,166 145,166 H288\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M395,224 H615 V270\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"500\" y=\"216\" text-anchor=\"middle\">[disetujui]</text><line class=\"garis\" x1=\"615\" y1=\"304\" x2=\"615\" y2=\"322\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"615\" y1=\"358\" x2=\"615\" y2=\"372\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"628\" y=\"368\" text-anchor=\"start\">[lunas]</text><path class=\"garis\" d=\"M595,340 H545\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"344\" text-anchor=\"end\">tunggu</text></svg>",
+     "caption": "Pendaftaran ulang: rencana studi diajukan, disetujui atau ditolak lalu direvisi, KSM dicetak setelah pembayaran lunas"
     },
     {
      "t": "banding",
      "kiri": {
-      "judul": "Pada T2",
+      "judul": "Model domain masalah",
       "poin": [
-       "Kriteria penerimaan melekat pada satu kebutuhan"
+       "Memakai istilah bidangnya: rencana studi, mahasiswa, pasien, diagnosis, triase",
+       "Harus tetap valid ketika solusinya berubah",
+       "Yang diminta di T1"
       ]
      },
      "kanan": {
-      "judul": "Pada T3",
+      "judul": "Model domain solusi",
       "poin": [
-       "Kriteria penerimaan melekat pada satu jalur sebuah use case",
-       "Satu kebutuhan dapat menghasilkan beberapa kriteria penerimaan",
-       "Skenario memperlihatkan jalur mana saja yang ada"
+       "Memakai istilah teknologi: sensor, peramban, basis data",
+       "Berubah bila teknologi berganti",
+       "Datang belakangan, saat merancang"
       ]
      }
     },
     {
      "t": "box",
      "jenis": "jebakan",
-     "judul": "Tabrakan istilah: kata ketika",
-     "x": "Sebagai kata kunci EARS: Ketika ⟨pemicu⟩, sistem harus … (huruf besar, di awal kalimat). Sebagai klausa kriteria penerimaan: Diberikan ⟨…⟩, ketika ⟨aksi⟩, maka ⟨…⟩ (huruf kecil, di tengah kalimat). Perannya berbeda; penulisannya yang membedakan."
-    },
-    {
-     "t": "h",
-     "x": "Menurunkan kriteria dari jalur"
-    },
-    {
-     "t": "p",
-     "x": "Dari SK-05-04, jalur eksepsi eksternal: Diberikan mahasiswa sudah masuk dan sedang mengisi usulan, ketika mahasiswa menekan SIMPAN dan SIKAD tidak menjawab dalam 5 detik, maka sistem menolak usulan, menampilkan alasan penolakan, dan data usulan tidak berubah. Tiga hal diperiksa pada bagian maka: keluaran, pesan, dan keadaan penyimpanan."
-    },
-    {
-     "t": "h",
-     "x": "Kebutuhan non-fungsional pada kriteria penerimaan"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Slot NF (sesi 4)",
-      "Tempatnya di kriteria penerimaan"
-     ],
-     "baris": [
-      [
-       "Kondisi atau beban",
-       "Diberikan"
-      ],
-      [
-       "Pemicu",
-       "ketika"
-      ],
-      [
-       "Respons + ukuran + ambang",
-       "maka"
-      ],
-      [
-       "Cara pengukuran",
-       "Prosedur kasus uji (minggu 12)"
-      ]
-     ],
-     "caption": "Anatomi enam slot sesi 4 tidak perlu ditulis ulang; hanya dipindahkan"
-    },
-    {
-     "t": "contoh",
-     "judul": "Dari Keb-NF-02 ke KP-05-01",
-     "soal": "Keb-NF-02 (enam slot di T2): Ketika mahasiswa menekan SIMPAN pada usulan, dengan kondisi 5.000 usulan tersimpan dan 200 pengguna serentak, sistem harus menyimpan usulan dan menampilkan konfirmasi dalam waktu tidak lebih dari 2 detik pada persentil ke-95.",
-     "langkah": [
-      {
-       "judul": "Kondisi menjadi Diberikan",
-       "x": "5.000 usulan tersimpan dan 200 pengguna serentak."
-      },
-      {
-       "judul": "Pemicu menjadi ketika",
-       "x": "Mahasiswa menekan SIMPAN pada usulan yang sah."
-      },
-      {
-       "judul": "Respons, ukuran, ambang menjadi maka",
-       "x": "Sistem menyimpan usulan, menampilkan konfirmasi, dan waktu tanggap tidak lebih dari 2 detik pada persentil ke-95."
-      }
-     ],
-     "jawaban": "KP-05-01, jalur normal UC-05. Ambang bertanda belum ditetapkan dibawa apa adanya ke T3, beserta penanggung jawab dan tenggatnya."
-    },
-    {
-     "t": "kode",
-     "bahasa": "text",
-     "x": "Feature: Pengajuan usulan\n  Scenario: SIKAD tidak menjawab\n    Given mahasiswa sudah masuk dan sedang mengisi usulan\n    When mahasiswa menekan SIMPAN dan SIKAD tidak menjawab dalam 5 detik\n    Then usulan ditolak dan data usulan tidak berubah",
-     "caption": "Bentuk Diberikan/ketika/maka berpadanan dengan Gherkin: Given, When, Then. Disimpan sebagai berkas .feature dan dijalankan kerangka pengujian"
-    },
-    {
-     "t": "box",
-     "jenis": "intuisi",
-     "x": "Manfaat utama bentuk ini bukan otomatisasi, melainkan kalimat yang bernilai benar atau salah. Dijalankan pada responsi R5 dan minggu 12 sampai 13; minggu ini cukup menuliskannya."
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Kriteria",
-      "Dapat diuji?",
-      "Alasan"
-     ],
-     "baris": [
-      [
-       "KP-a: Diberikan pengguna sudah masuk, ketika menekan SIMPAN, maka sistem menyimpan usulan",
-       "Ya",
-       "Lengkap untuk kebutuhan fungsional"
-      ],
-      [
-       "KP-b: Sistem harus cepat ketika penggunanya banyak",
-       "Tidak",
-       "Bukan kriteria penerimaan; seluruh slot hilang"
-      ],
-      [
-       "KP-c: Diberikan 200 pengguna serentak, ketika menekan SIMPAN, maka sistem menanggapi dengan cepat",
-       "Tidak",
-       "Bentuk benar, tetapi ukuran dan ambang tidak ada"
-      ],
-      [
-       "KP-d: Ketika SIKAD tidak menjawab, maka usulan ditolak",
-       "Sebagian",
-       "Pra-kondisi tidak ada, dan nasib data tidak dinyatakan"
-      ]
-     ],
-     "caption": "Latihan 2: menilai empat kriteria. Bentuk yang benar tidak menjamin dapat diuji"
-    }
-   ]
-  },
-  {
-   "judul": "Agen AI menulis jalur normal dengan baik, jalur eksepsi harus kamu periksa",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Dalam alur kerja berbantuan agen, urutannya spesifikasi, rencana, tugas, lalu kode. Spesifikasi adalah artefak utama yang dibaca agen, bukan dokumen yang ditulis setelahnya. Perkakas yang mapan pada 2025 sampai 2026 antara lain GitHub Spec Kit, AWS Kiro, dan OpenSpec."
-    },
-    {
-     "t": "h",
-     "x": "Isi spesifikasi menurut Spec Kit"
-    },
-    {
-     "t": "list",
-     "items": [
-      "User story",
-      "Kriteria penerimaan",
-      "Kasus tepi dan kondisi kegagalan",
-      "Kebutuhan non-fungsional",
-      "Catatan di luar lingkup, untuk membatasi agen"
-     ]
-    },
-    {
-     "t": "p",
-     "x": "Skenario penerimaan menjadi tes, bukan sebaliknya."
-    },
-    {
-     "t": "box",
-     "jenis": "jebakan",
-     "judul": "Di mana agen berhenti membantu",
-     "blok": [
-      {
-       "t": "list",
-       "items": [
-        "Jalur normal umumnya dihasilkan dengan baik karena polanya sangat teratur.",
-        "Jalur eksepsi dihasilkan dalam bentuk masuk akal tetapi tidak diverifikasi terhadap domain, dan tidak ditandai sebagai dugaan.",
-        "Yang paling kerap hilang: kegagalan sistem eksternal, keadaan bersamaan, pembatalan di tengah jalan."
-       ]
-      }
-     ]
-    },
-    {
-     "t": "p",
-     "x": "Pekerjaan yang tersisa bagimu: menentukan jalur mana yang belum ada. Saat menelaah hasil agen, cari empat hal: satu use case yang bukan tujuan tingkat kerja (empat kesalahan di [[bab-01]] adalah daftar tersangkanya), satu aktor yang hilang, satu jalur eksepsi yang hilang lalu tuliskan, dan satu asumsi yang tidak pernah dinyatakan."
-    }
-   ]
-  },
-  {
-   "judul": "Keterlacakan menghubungkan kebutuhan ke kasus uji, maju dan mundur",
-   "blok": [
-    {
-     "t": "box",
-     "jenis": "definisi",
-     "judul": "Keterlacakan (traceability)",
-     "x": "Kemampuan menghubungkan sebuah artefak ke artefak asal dan artefak turunannya. Maju: kebutuhan, use case, skenario, kriteria penerimaan, kasus uji, kode. Mundur: kasus uji kembali ke kebutuhan dan pemangku kepentingan. ISO/IEC/IEEE 29148:2018 mensyaratkan keterlacakan dua arah."
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 190\"><title>Rantai keterlacakan dari kebutuhan sampai kasus uji, dua arah</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-ungu\" x=\"16\" y=\"70\" width=\"118\" height=\"56\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"75\" y=\"94\" text-anchor=\"middle\">Keb-F</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"75\" y=\"112\" text-anchor=\"middle\">T2</text><line class=\"garis\" x1=\"134\" y1=\"90\" x2=\"156\" y2=\"90\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"156\" y1=\"106\" x2=\"134\" y2=\"106\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"156\" y=\"70\" width=\"118\" height=\"56\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"215\" y=\"94\" text-anchor=\"middle\">Use case</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"215\" y=\"112\" text-anchor=\"middle\">T3</text><line class=\"garis\" x1=\"274\" y1=\"90\" x2=\"296\" y2=\"90\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"296\" y1=\"106\" x2=\"274\" y2=\"106\" marker-end=\"url(#pn)\"/><rect class=\"isi-toska\" x=\"296\" y=\"70\" width=\"118\" height=\"56\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"355\" y=\"94\" text-anchor=\"middle\">Skenario</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"355\" y=\"112\" text-anchor=\"middle\">T3</text><line class=\"garis\" x1=\"414\" y1=\"90\" x2=\"436\" y2=\"90\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"436\" y1=\"106\" x2=\"414\" y2=\"106\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"436\" y=\"70\" width=\"118\" height=\"56\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"495\" y=\"94\" text-anchor=\"middle\">Kriteria</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"495\" y=\"112\" text-anchor=\"middle\">penerimaan · T3</text><line class=\"garis\" x1=\"554\" y1=\"90\" x2=\"576\" y2=\"90\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"576\" y1=\"106\" x2=\"554\" y2=\"106\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"576\" y=\"70\" width=\"118\" height=\"56\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"635\" y=\"94\" text-anchor=\"middle\">Kasus uji</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"635\" y=\"112\" text-anchor=\"middle\">T10</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"164\" text-anchor=\"middle\">maju: dari kebutuhan sampai kasus uji   ·   mundur: dari kasus uji kembali ke kebutuhan</text><rect class=\"isi-oranye\" x=\"436\" y=\"10\" width=\"150\" height=\"34\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"511\" y=\"32\" text-anchor=\"middle\">Keb-NF-nn</text><line class=\"garis\" x1=\"511\" y1=\"44\" x2=\"511\" y2=\"68\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"30\" text-anchor=\"start\">memberi ukuran dan ambang</text></svg>",
-     "caption": "Rantai keterlacakan. Keb-NF menyumbang ukuran dan ambang ke kriteria penerimaan, bukan use case tersendiri"
-    },
-    {
-     "t": "h",
-     "x": "Tiga pertanyaan yang menuntut keterlacakan"
-    },
-    {
-     "t": "list",
-     "urut": true,
-     "items": [
-      "Keb-F-07 berubah. Kasus uji mana yang harus dijalankan ulang?",
-      "UJI-05-04 gagal. Kebutuhan mana yang terdampak, dan siapa yang diberi tahu?",
-      "UC-11 sudah diimplementasi. Kebutuhan mana yang membenarkan keberadaannya?"
-     ]
-    },
-    {
-     "t": "p",
-     "x": "Tanpa matriks, ketiganya dijawab dengan menelusuri dokumen satu per satu."
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Tipe (T2)",
-      "Ditelusuri ke"
-     ],
-     "baris": [
-      [
-       "Fungsional",
-       "Use case, skenario, kriteria penerimaan, kasus uji"
-      ],
-      [
-       "Non-fungsional",
-       "Kriteria penerimaan jalur, dan keputusan arsitektur (minggu 6)"
-      ],
-      [
-       "Batasan",
-       "Keputusan rancangan pada DPPL"
-      ],
-      [
-       "Aturan domain",
-       "Invarian yang diperiksa di dalam skenario"
-      ]
-     ],
-     "caption": "Tipe kebutuhan menentukan tujuan penelusurannya. Hanya baris bertipe Fungsional yang wajib muncul pada matriks T3"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Artefak",
-      "Pola ID",
-      "Contoh"
-     ],
-     "baris": [
-      [
-       "Kebutuhan fungsional",
-       "Keb-F-nn",
-       "Keb-F-03"
-      ],
-      [
-       "Kebutuhan non-fungsional",
-       "Keb-NF-nn",
-       "Keb-NF-02"
-      ],
-      [
-       "Use case",
-       "UC-nn",
-       "UC-05"
-      ],
-      [
-       "Skenario",
-       "SK-⟨uc⟩-nn",
-       "SK-05-04"
-      ],
-      [
-       "Kriteria penerimaan",
-       "KP-⟨uc⟩-nn",
-       "KP-05-04"
-      ],
-      [
-       "Kasus uji",
-       "UJI-⟨uc⟩-nn",
-       "UJI-05-04"
-      ]
-     ],
-     "caption": "Konvensi penomoran, berlaku dari T3 sampai T10 dan sama dengan templat SKPL di responsi R3"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Keb-F",
-      "Use case",
-      "Skenario",
-      "Jenis jalur",
-      "KP"
-     ],
-     "baris": [
-      [
-       "Keb-F-03",
-       "UC-05",
-       "SK-05-01",
-       "Normal",
-       "KP-05-01"
-      ],
-      [
-       "Keb-F-03",
-       "UC-05",
-       "SK-05-03",
-       "Eksepsi (masukan)",
-       "KP-05-03"
-      ],
-      [
-       "Keb-F-03",
-       "UC-05",
-       "SK-05-04",
-       "Eksepsi (eksternal)",
-       "KP-05-04"
-      ],
-      [
-       "Keb-F-07",
-       "UC-08",
-       "SK-08-01",
-       "Normal",
-       "KP-08-01"
-      ]
-     ],
-     "caption": "Bentuk matriks T3. Tiap Keb-F muncul minimal sekali; tiap use case minimal tiga kali"
-    },
-    {
-     "t": "h",
-     "x": "Membaca baris yang kosong"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Pola",
-      "Artinya"
-     ],
-     "baris": [
-      [
-       "Keb-F tanpa baris",
-       "Tidak termodelkan"
-      ],
-      [
-       "Use case tanpa Keb-F",
-       "Lingkup bertambah tanpa dasar"
-      ],
-      [
-       "Use case dengan kurang dari tiga baris",
-       "Jalur eksepsi belum ditulis"
-      ],
-      [
-       "Bila … maka tanpa baris eksepsi",
-       "Perilaku tak diinginkan tidak dirancang"
-      ]
-     ],
-     "caption": "Baris kosong adalah temuan yang ditindaklanjuti, bukan kolom yang belum sempat diisi"
-    },
-    {
-     "t": "contoh",
-     "judul": "Menemukan empat temuan pada matriks",
-     "soal": [
-      {
-       "t": "p",
-       "x": "Cuplikan T2: Keb-F-06 (Ketika mahasiswa menekan SIMPAN, sistem harus …), Keb-F-08 (Bila SIKAD tidak menjawab, maka sistem harus …), Keb-F-09 (Ketika dosen wali membuka daftar usulan, sistem harus …), semuanya tipe F. Matriks kelompok: Keb-F-06 ke UC-06 SK-06-01 normal; Keb-F-08 ke UC-06 SK-06-02 alternatif; baris tanpa Keb-F ke UC-09 SK-09-01 normal."
-      }
-     ],
-     "langkah": [
-      {
-       "judul": "Keb-F-09 tidak muncul",
-       "x": "Kebutuhan yatim. Tambahkan use case, atau nyatakan alasan pengecualiannya."
-      },
-      {
-       "judul": "UC-09 tanpa Keb-F",
-       "x": "Lingkup bertambah tanpa dasar. Tambahkan kebutuhannya, atau keluarkan use case-nya."
-      },
-      {
-       "judul": "UC-06 hanya dua baris",
-       "x": "Jalur eksepsi belum ditulis. Minimal dua diperlukan."
-      },
-      {
-       "judul": "Keb-F-08 berpola Bila … maka",
-       "x": "Dipetakan ke jalur alternatif, seharusnya jalur eksepsi."
-      }
-     ],
-     "jawaban": "Empat temuan: kebutuhan yatim, use case tanpa dasar, eksepsi kurang, dan Bila … maka salah jenis jalur."
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Dekomposisi fungsional punya tempat sendiri",
-     "x": "Pemecahan fungsi sistem menjadi sub-fungsi berjenjang bukan di dalam diagram use case (itu kesalahan 3 di [[bab-01]]). Tempatnya: hierarki fungsi pada SKPL (minggu 5) dan pemecahan komponen pada DPPL (minggu 7 dan 9). Use case menjawab untuk siapa dan mengapa; dekomposisi menjawab terdiri atas apa."
-    },
-    {
-     "t": "p",
-     "x": "Yang dirilis pada T3: diagram use case yang dinilai dengan daftar periksa sepuluh butir, skenario lengkap (satu normal, dua eksepsi per use case), dan matriks keterlacakan dari tabel T2 sampai kriteria penerimaan. Kata benda pada skenariomu menjadi kandidat kelas analisis di [[bab-03]]."
-    }
-   ]
-  },
-  {
-   "judul": "Penulisan lain: kondisi awal dan kondisi akhir, serta diagram aktivitas berpartisi",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Slide angkatan sebelumnya menulis skenario dengan kerangka kondisi awal, aksi, aksi alternatif, dan kondisi akhir. Isinya setara dengan pemicu, pra-kondisi, langkah, dan pasca-kondisi di atas."
-    },
-    {
-     "t": "contoh",
-     "judul": "Skenario Memasukkan Barang dalam kerangka kondisi awal dan akhir",
-     "soal": "Mesin daur ulang menerima botol dan kaleng. Tuliskan skenario use case Memasukkan Barang.",
-     "langkah": [
-      {
-       "judul": "Kondisi awal",
-       "x": "Pelanggan hendak meletakkan botol atau kaleng ke mesin."
-      },
-      {
-       "judul": "Aksi",
-       "x": "Pelanggan meletakkan tiap barang. Sistem menaikkan jumlah barang diterima dan mencatat total keseluruhan. Pelanggan menekan tombol selesai. Sistem mencetak tanda terima berisi jumlah barang."
-      },
-      {
-       "judul": "Aksi alternatif",
-       "x": "Barang terjepit di slot. Pelanggan diberi informasi, operator diberi notifikasi, dan mesin tetap mencetak tanda terima untuk barang yang berhasil masuk."
-      },
-      {
-       "judul": "Kondisi akhir",
-       "x": "Use case selesai setelah tombol selesai ditekan."
-      }
-     ],
-     "jawaban": "Skenario dengan empat bagian: kondisi awal, aksi, aksi alternatif, kondisi akhir."
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "x": "Dua versi jumlah skenario. Slide sebelumnya menganjurkan sebanyak mungkin, terutama untuk use case berisiko tinggi atau menarik. Aturan T3 tahun ini lebih ketat: satu normal, minimal dua eksepsi. Skenario juga mempermudah penyusunan kasus uji."
-    },
-    {
-     "t": "h",
-     "x": "Diagram untuk use case yang rumit"
-    },
-    {
-     "t": "p",
-     "x": "Bila use case banyak dan punya banyak alternatif, skenario dalam teks menjadi tidak praktis. Tiga diagram dapat membantu: diagram statechart (state dan transisi di dalam use case), diagram aktivitas (urutan aksi, bentuk yang lebih umum dari diagram transisi state), dan diagram interaksi (interaksi antar instansiasi aktor dan use case)."
-    },
-    {
-     "t": "p",
-     "x": "Diagram aktivitas menggambarkan urutan proses prosedural, proses bisnis, atau alur kerja. Mirip diagram alir, tetapi dapat menyatakan perilaku paralel atau konkuren, yang tidak dikenal diagram alir. Satu aksi dapat didekomposisi menjadi diagram aktivitas bagian (subsidiary), dan diagram dapat dipartisi menurut siapa yang melakukan apa."
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 220\"><title>Diagram aktivitas dengan partisi: aksi Mahasiswa di jalur atas, reaksi Sistem di jalur bawah</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"10\" y=\"20\" width=\"700\" height=\"90\" rx=\"6\"/><rect class=\"kotak\" x=\"10\" y=\"110\" width=\"700\" height=\"90\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"28\" y=\"44\" text-anchor=\"start\">Mahasiswa</text><text class=\"teks tebal teks-kecil\" x=\"28\" y=\"134\" text-anchor=\"start\">Sistem</text><rect class=\"isi-biru\" x=\"40\" y=\"52\" width=\"100\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"90\" y=\"77\" text-anchor=\"middle\">Memilih menu</text><rect class=\"isi-toska\" x=\"152\" y=\"142\" width=\"100\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"202\" y=\"167\" text-anchor=\"middle\">Menampilkan form</text><rect class=\"isi-biru\" x=\"264\" y=\"52\" width=\"100\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"314\" y=\"77\" text-anchor=\"middle\">Mengisi kode</text><rect class=\"isi-toska\" x=\"376\" y=\"142\" width=\"100\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"426\" y=\"167\" text-anchor=\"middle\">Menampilkan detail</text><rect class=\"isi-biru\" x=\"488\" y=\"52\" width=\"100\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"538\" y=\"77\" text-anchor=\"middle\">Menekan SIMPAN</text><rect class=\"isi-toska\" x=\"600\" y=\"142\" width=\"100\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"650\" y=\"167\" text-anchor=\"middle\">Menyimpan usulan</text><line class=\"garis\" x1=\"140\" y1=\"72\" x2=\"152\" y2=\"162\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"252\" y1=\"162\" x2=\"264\" y2=\"72\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"364\" y1=\"72\" x2=\"376\" y2=\"162\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"476\" y1=\"162\" x2=\"488\" y2=\"72\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"588\" y1=\"72\" x2=\"600\" y2=\"162\" marker-end=\"url(#pn)\"/></svg>",
-     "caption": "Skenario Mengajukan Usulan sebagai diagram aktivitas berpartisi. Tiap jalur menunjukkan pelaku aksi"
-    },
-    {
-     "t": "box",
-     "jenis": "intuisi",
-     "x": "Partisi sama gunanya dengan tabel dua kolom aksi aktor dan reaksi sistem: keduanya memperlihatkan siapa melakukan apa."
+     "judul": "Kesalahan yang dicari saat tukar diagram",
+     "x": "Aktor yang tidak punya lajur, percabangan tanpa jalur kegagalan (misalnya rencana studi ditolak tetapi tidak ada jalan kembali), dan istilah solusi seperti \"basis data\" yang masuk ke model masalah. Jangan mencampur model masalah dan model solusi dalam satu diagram."
     }
    ]
   }
  ],
  "ringkasan": [
-  "Jalur alternatif mencapai tujuan; jalur eksepsi tidak.",
-  "Tiap use case: satu jalur normal, minimal dua jalur eksepsi (masukan dan eksternal), alternatif sebanyak yang ada.",
-  "Tiap jalur menghasilkan minimal satu kriteria penerimaan berbentuk Diberikan, ketika, maka.",
-  "Slot non-fungsional pindah utuh ke Diberikan, ketika, dan maka.",
-  "Irisan vertikal adalah unit kerja sprint; use case tetap menjadi peta.",
-  "Baris kosong pada matriks keterlacakan adalah temuan yang harus ditindaklanjuti."
+  "Proses = urutan keputusan yang disepakati beserta artefak buktinya.",
+  "Enam persoalan: memahami masalah, memutuskan bentuk, mewujudkan, membuktikan, menyerahkan, mengoordinasikan.",
+  "Empat sumbu: kadens, unit komitmen, cara ketidakpastian diselesaikan, bukti kemajuan.",
+  "Waterfall membekukan lingkup; V-model adalah aturan pemasangan; inkremental mencicil penyerahan; prototyping membuang artefak; spiral digerakkan risiko.",
+  "Scrum 2020: PO, Scrum Master, Developers; lima event; tiga artefak dengan Product Goal, Sprint Goal, DoD.",
+  "Activity diagram berswimlane memodelkan siapa melakukan apa; jangan campur domain masalah dan solusi."
  ],
  "flashcard": [
   {
    "jenis": "istilah",
-   "depan": "Skenario",
-   "belakang": "Satu penelusuran konkret melalui sebuah use case, dengan pemicu, pra-kondisi, langkah, dan pasca-kondisi."
+   "depan": "Proses",
+   "belakang": "Urutan keputusan yang disepakati beserta artefak yang menjadi buktinya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat sumbu pembeda model proses",
+   "belakang": "Kadens, unit komitmen, cara ketidakpastian diselesaikan, bukti kemajuan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Enam persoalan yang selalu hidup",
+   "belakang": "Memahami masalah, memutuskan bentuk, mewujudkan, membuktikan, menyerahkan dan mengoperasikan, mengoordinasikan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Mengapa V-model disebut aturan, bukan model",
+   "belakang": "Pada empat sumbu identik dengan waterfall; ia hanya menambah aturan pemasangan tingkat uji dengan tingkat spesifikasi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Ciri khas spiral",
+   "belakang": "Tiap putaran diawali analisis risiko; satu-satunya model dengan keluaran sah \"hentikan proyek\"."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Prototyping dan unit komitmen",
+   "belakang": "Unit komitmen nol; prototipe sengaja dibuang; keluarannya pertanyaan yang terjawab."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga akuntabilitas Scrum",
+   "belakang": "Product Owner, Scrum Master, Developers dalam satu Scrum Team."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga artefak Scrum dan komitmennya",
+   "belakang": "Product Backlog–Product Goal; Sprint Backlog–Sprint Goal; Increment–Definition of Done."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima event Scrum",
+   "belakang": "Sprint, Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat ukuran DORA",
+   "belakang": "Frekuensi deployment, lead time perubahan, tingkat kegagalan perubahan, waktu pemulihan (ditambah rework rate)."
   },
   {
    "jenis": "istilah",
-   "depan": "Aliran kejadian",
-   "belakang": "Uraian langkah demi langkah pelaksanaan use case; satu aliran dasar plus aliran lain."
-  },
-  {
-   "jenis": "istilah",
-   "depan": "Irisan (slice)",
-   "belakang": "Potongan vertikal berisi satu atau beberapa skenario yang bisa diimplementasi dan diuji utuh; menembus antarmuka sampai penyimpanan."
-  },
-  {
-   "jenis": "istilah",
-   "depan": "Keterlacakan",
-   "belakang": "Kemampuan menghubungkan artefak ke asal dan turunannya, maju dan mundur (ISO/IEC/IEEE 29148:2018)."
-  },
-  {
-   "jenis": "rumus",
-   "depan": "Bentuk kriteria penerimaan",
-   "belakang": "Diberikan ⟨keadaan awal⟩, ketika ⟨aksi⟩, maka ⟨hasil teramati⟩."
+   "depan": "Swimlane",
+   "belakang": "Lajur pada activity diagram yang menunjukkan siapa bertanggung jawab atas tiap aksi."
   },
   {
    "jenis": "konsep",
-   "depan": "Apa beda alternatif dan eksepsi?",
-   "belakang": "Alternatif: tujuan tercapai lewat cara lain. Eksepsi: tujuan tidak tercapai, sistem tetap berperilaku terdefinisi."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Berapa skenario minimal per use case (T3)?",
-   "belakang": "Satu normal, sebanyak yang ada untuk alternatif, minimal dua eksepsi (masukan dan eksternal)."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Mengapa skenario harus punya pasca-kondisi?",
-   "belakang": "Tanpa pasca-kondisi tidak ada yang bisa diperiksa setelah langkah terakhir, jadi tidak dapat diuji."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Pola ID artefak",
-   "belakang": "Keb-F-nn, Keb-NF-nn, UC-nn, SK-uc-nn, KP-uc-nn, UJI-uc-nn."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Apa arti use case tanpa Keb-F di matriks?",
-   "belakang": "Lingkup bertambah tanpa dasar: tambahkan kebutuhannya atau keluarkan use case."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Slot NF ke kriteria penerimaan",
-   "belakang": "Kondisi atau beban ke Diberikan; pemicu ke ketika; respons, ukuran, ambang ke maka."
+   "depan": "Uji pembeda waterfall yang menyamar",
+   "belakang": "Di akhir sprint mana pun, adakah sesuatu yang berjalan dan dapat diperlihatkan?"
   }
  ],
  "soal": [
@@ -861,19 +462,19 @@
    "id": "b02-1",
    "level": 1,
    "tipe": "pg",
-   "soal": "Pada use case Mengunduh Laporan, pengguna biasanya memilih periode lalu menekan Unduh. Jalur lain: pengguna memilih periode lewat kalender, bukan mengetik, dan laporan tetap terunduh. Jalur ini termasuk",
+   "soal": "Menurut Scrum Guide 2020, komitmen artefak Increment adalah",
    "pilihan": [
-    "Jalur normal",
-    "Jalur alternatif",
-    "Jalur eksepsi",
-    "Pra-kondisi"
+    "Definition of Done",
+    "Sprint Goal",
+    "Product Goal",
+    "Burndown chart"
    ],
-   "jawaban": "Jalur alternatif",
-   "pembahasan": "Tujuan aktor tetap tercapai lewat cara lain, jadi jalur alternatif. Jalur eksepsi baru muncul bila tujuan tidak tercapai."
+   "jawaban": "Definition of Done",
+   "pembahasan": "Product Backlog–Product Goal, Sprint Backlog–Sprint Goal, Increment–Definition of Done. Burndown chart bukan artefak Scrum."
   },
   {
    "id": "b02-2",
-   "level": 1,
+   "level": 2,
    "tipe": "benar-salah",
    "soal": [
     {
@@ -883,46 +484,29 @@
     {
      "t": "list",
      "items": [
-      "A. Satu use case menghasilkan tepat satu skenario.",
-      "B. Tiap use case wajib punya minimal dua jalur eksepsi pada T3.",
-      "C. Kebutuhan berpola Bila … maka sebaiknya muncul sebagai jalur eksepsi.",
-      "D. Kriteria penerimaan non-fungsional memerlukan ukuran dan ambang."
+      "A. Daily Scrum wajib menjawab tiga pertanyaan menurut Scrum Guide 2020.",
+      "B. Prototyping hampir tidak pernah dipakai sendirian.",
+      "C. Inkremental mencicil pemahaman masalah.",
+      "D. Agile Manifesto menyatakan sisi kanan (misalnya dokumentasi) tetap bernilai."
      ]
     }
    ],
-   "jawaban": "A salah, B benar, C benar, D benar",
-   "pembahasan": "A salah: satu use case menghasilkan beberapa skenario. B sesuai ketentuan T3: satu kegagalan masukan dan satu kegagalan eksternal."
+   "jawaban": "A salah, B benar, C salah, D benar",
+   "pembahasan": "A: tiga pertanyaan tidak lagi diwajibkan. C: inkremental mencicil penyerahan; lingkupnya dikomitmenkan di awal."
   },
   {
    "id": "b02-3",
    "level": 2,
-   "tipe": "hitungan",
-   "soal": "Sebuah matriks keterlacakan memuat use case UC-02 dengan baris: SK-02-01 (normal), SK-02-02 (alternatif), SK-02-03 (eksepsi masukan). Aturan T3: tiap use case punya satu normal dan minimal dua eksepsi. Berapa jalur eksepsi minimal yang masih harus ditambahkan?",
-   "cek": [
-    {
-     "label": "Eksepsi tambahan minimal",
-     "nilai": 1
-    }
+   "tipe": "pg",
+   "soal": "Sebuah tim menamai kegiatannya sprint, tetapi sprint 1–3 hanya analisis, sprint 4–6 konstruksi, dan integrasi baru di sprint terakhir. Ini contoh",
+   "pilihan": [
+    "waterfall yang menyamar",
+    "agile sebagai alasan",
+    "spiral",
+    "V-model"
    ],
-   "jawaban": "1",
-   "pembahasan": "Baru ada satu eksepsi (masukan). Dibutuhkan dua, termasuk satu kegagalan eksternal, jadi tambahkan satu."
-  },
-  {
-   "id": "b02-4",
-   "level": 2,
-   "tipe": "isian",
-   "soal": "Kebutuhan: pelanggan menekan Bayar saat saldo kurang, lalu sistem menolak dan menampilkan alasan. Kalimat itu akan ditulis sebagai kriteria penerimaan berbentuk Diberikan ..., ... , maka .... Kata apa yang membuka klausa untuk aksi pelanggan (menekan Bayar)?",
-   "cek": [
-    {
-     "label": "Kata pembuka klausa pemicu",
-     "teks": [
-      "ketika",
-      "when"
-     ]
-    }
-   ],
-   "jawaban": "Diberikan saldo kurang, ketika pelanggan menekan Bayar, maka sistem menolak pembayaran dan menampilkan alasan.",
-   "pembahasan": "Bentuk baku: Diberikan keadaan awal, ketika aksi, maka hasil teramati. Pemicu ada di klausa ketika."
+   "jawaban": "waterfall yang menyamar",
+   "pembahasan": "Namanya sprint, perilakunya waterfall; tidak ada increment yang dapat diperlihatkan di akhir sprint awal."
   }
  ]
 }

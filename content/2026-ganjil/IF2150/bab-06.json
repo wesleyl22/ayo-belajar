@@ -1,778 +1,859 @@
 {
  "id": "bab-06",
  "nomor": 6,
- "judul": "Pengujian unit",
+ "judul": "Skenario, kriteria penerimaan, dan keterlacakan",
  "ujian": [
   "uas"
  ],
  "prasyarat": [
   "bab-05"
  ],
- "sumber": "Slide 12x02 Teknik Pengujian Unit, hlm. 1–52; tambahan dari deck 2025 12b (driver, stub, scaffolding)",
- "satuKalimat": "Pengujian unit mengubah tabel test case menjadi test otomatis yang cepat, terisolasi, dan dapat diulang, memakai test double untuk batas sistem dan property untuk aturan yang berlaku bagi semua masukan.",
- "jembatan": "[[bab-05]] menghasilkan tabel test case dan argumen kecukupan di atas kertas. Bab ini menjalankannya sebagai kode: fungsi uji berparameter, test double untuk ketergantungan, property, dan mutant. Berikutnya, [[bab-07]] menguji komponen yang bekerja bersama.",
+ "sumber": "Slide 03x02 Skenario dan Keterlacakan, hlm. 1–52",
+ "satuKalimat": "Tiap use case dijabarkan menjadi skenario berjalur normal, alternatif, dan eksepsi, tiap jalur diberi kriteria penerimaan yang bisa diuji, dan semuanya dicatat dalam matriks keterlacakan.",
+ "jembatan": "Di [[bab-05]] kamu menggambar peta: siapa, tujuan apa, di dalam batas mana. Peta itu belum memberi tahu apa yang terjadi di dalam tiap use case. Bab ini mengisinya dengan skenario, menurunkan kriteria penerimaan dari tiap jalur, lalu mengikat semuanya ke kebutuhan lewat matriks keterlacakan.",
  "bagian": [
   {
-   "judul": "Dari tabel di kertas ke test yang berjalan",
+   "judul": "Satu use case menghasilkan banyak skenario, tiap skenario satu penelusuran",
    "blok": [
     {
      "t": "p",
-     "x": "Tabel test case di [[bab-05]] belum memeriksa apa pun. Test harus bisa dijalankan ulang setiap kode berubah, oleh siapa pun, dalam hitungan detik. Itulah pekerjaan unit test otomatis."
-    },
-    {
-     "t": "h",
-     "x": "Empat komponen kerangka pengujian"
-    },
-    {
-     "t": "list",
-     "items": [
-      "**Fungsi uji**: pytest mencari fungsi test_* di berkas test_*.py.",
-      "**Assertion**: membandingkan hasil dengan expected result.",
-      "**Test runner**: menemukan, menjalankan, dan mencatat tanpa fungsi uji perlu didaftarkan.",
-      "**Laporan**: fungsi uji yang gagal beserta nilai yang dibandingkan. Direktori tests/ berada di repositori yang sama dengan kode."
-     ]
+     "x": "Diagram use case di [[bab-05]] menyatakan use case apa yang ada. Skenario menyatakan apa yang terjadi di dalamnya. Sebuah use case memuat sekumpulan **aliran kejadian**, dan sebuah skenario adalah satu instansiasi: satu penelusuran konkret. Karena itu satu use case menghasilkan beberapa skenario."
     },
     {
      "t": "istilah",
-     "judul": "Istilah pengujian unit",
+     "judul": "Istilah skenario",
      "items": [
       {
-       "term": "Assertion",
-       "en": "assertion",
-       "arti": "Pernyataan dalam test yang membandingkan hasil dengan expected result dan menentukan lulus atau gagal."
+       "term": "Aliran kejadian",
+       "en": "flow of events",
+       "arti": "Uraian langkah demi langkah pelaksanaan use case. Satu use case punya satu aliran dasar dan sejumlah aliran lain; aliran yang terlalu panjang dipecah menjadi sub-aliran."
       },
       {
-       "term": "Test double",
-       "en": "test double",
-       "arti": "Pengganti komponen asli selama pengujian: dummy, stub, spy, mock, atau fake."
-      },
-      {
-       "term": "Seam",
-       "en": "seam",
-       "arti": "Tempat sebuah ketergantungan dapat diganti tanpa mengubah kode unit yang diuji."
-      },
-      {
-       "term": "Property",
-       "en": "property",
-       "arti": "Pernyataan dari spesifikasi yang benar untuk semua masukan; diperiksa pada masukan bangkitan."
+       "term": "Skenario",
+       "en": "scenario",
+       "arti": "Satu penelusuran yang sudah dipilih. Aliran adalah kemungkinan; skenario adalah satu jalur yang konkret."
       }
      ]
     },
     {
-     "t": "kode",
-     "bahasa": "python",
-     "x": "JATUH_TEMPO = date(2026, 11, 2)\nUMUM = KebijakanDenda(tarif_harian=1000, ambang_tambahan=30, tambahan=5000)\n\ndef test_telat_tiga_hari_kena_denda_harian():\n    # Arrange\n    akhir = JATUH_TEMPO + timedelta(days=3)\n    # Act\n    denda = hitung_denda(JATUH_TEMPO, akhir, 50000, UMUM)\n    # Assert\n    assert denda == 3000",
-     "caption": "Arrange, Act, Assert: siapkan keadaan, jalankan unit, bandingkan"
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 250\"><title>Satu use case menghasilkan beberapa skenario dari jenis jalur berbeda</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-ungu\" x=\"260\" y=\"14\" width=\"200\" height=\"44\" rx=\"12\"/><text class=\"teks tebal\" x=\"360\" y=\"42\" text-anchor=\"middle\">UC-05 Mengajukan Usulan</text><line class=\"garis\" x1=\"360\" y1=\"58\" x2=\"100\" y2=\"108\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"20\" y=\"108\" width=\"160\" height=\"96\" rx=\"12\"/><text class=\"teks tebal\" x=\"100\" y=\"134\" text-anchor=\"middle\">SK-05-01</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"100\" y=\"156\" text-anchor=\"middle\">Normal</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"100\" y=\"182\" text-anchor=\"middle\">kode diketik, tersimpan</text><line class=\"garis\" x1=\"360\" y1=\"58\" x2=\"274\" y2=\"108\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"194\" y=\"108\" width=\"160\" height=\"96\" rx=\"12\"/><text class=\"teks tebal\" x=\"274\" y=\"134\" text-anchor=\"middle\">SK-05-02</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"274\" y=\"156\" text-anchor=\"middle\">Alternatif</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"274\" y=\"182\" text-anchor=\"middle\">dipilih dari daftar SIKAD</text><line class=\"garis\" x1=\"360\" y1=\"58\" x2=\"448\" y2=\"108\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"368\" y=\"108\" width=\"160\" height=\"96\" rx=\"12\"/><text class=\"teks tebal\" x=\"448\" y=\"134\" text-anchor=\"middle\">SK-05-03</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"448\" y=\"156\" text-anchor=\"middle\">Eksepsi (masukan)</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"448\" y=\"182\" text-anchor=\"middle\">kode tidak dikenal, ditolak</text><line class=\"garis\" x1=\"360\" y1=\"58\" x2=\"622\" y2=\"108\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"542\" y=\"108\" width=\"160\" height=\"96\" rx=\"12\"/><text class=\"teks tebal\" x=\"622\" y=\"134\" text-anchor=\"middle\">SK-05-04</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"622\" y=\"156\" text-anchor=\"middle\">Eksepsi (eksternal)</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"622\" y=\"182\" text-anchor=\"middle\">SIKAD diam 5 detik, ditolak</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"236\" text-anchor=\"middle\">satu use case, banyak jalur, satu skenario per penelusuran</text></svg>",
+     "caption": "UC-05 Mengajukan Usulan Matakuliah punya empat skenario: satu normal, satu alternatif, dua eksepsi"
     },
     {
-     "t": "box",
-     "jenis": "intuisi",
-     "judul": "Membaca laporan kegagalan",
-     "x": "Bila laporan berbunyi assert 3000 == 4000, hasil kode 3000 sedangkan harapan 4000. Dalam contoh ini cacatnya di test case, karena tiga hari kali Rp1.000 adalah 3.000. Karena itu periksa expected result dulu, baru kodenya."
+     "t": "h",
+     "x": "Anatomi skenario"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 190\"><title>Anatomi skenario: pemicu, pra-kondisi, langkah, pasca-kondisi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"20\" y=\"40\" width=\"160\" height=\"90\" rx=\"12\"/><text class=\"teks tebal\" x=\"100\" y=\"76\" text-anchor=\"middle\">Pemicu</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"100\" y=\"102\" text-anchor=\"middle\">kejadian yang memulai</text><line class=\"garis\" x1=\"180\" y1=\"85\" x2=\"196\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"196\" y=\"40\" width=\"160\" height=\"90\" rx=\"12\"/><text class=\"teks tebal\" x=\"276\" y=\"76\" text-anchor=\"middle\">Pra-kondisi</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"276\" y=\"102\" text-anchor=\"middle\">keadaan sebelum mulai</text><line class=\"garis\" x1=\"356\" y1=\"85\" x2=\"372\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-toska\" x=\"372\" y=\"40\" width=\"160\" height=\"90\" rx=\"12\"/><text class=\"teks tebal\" x=\"452\" y=\"76\" text-anchor=\"middle\">Langkah</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"452\" y=\"102\" text-anchor=\"middle\">aksi aktor dan reaksi sistem</text><line class=\"garis\" x1=\"532\" y1=\"85\" x2=\"548\" y2=\"85\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"548\" y=\"40\" width=\"160\" height=\"90\" rx=\"12\"/><text class=\"teks tebal\" x=\"628\" y=\"76\" text-anchor=\"middle\">Pasca-kondisi</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"628\" y=\"102\" text-anchor=\"middle\">hasil yang dapat diuji</text><text class=\"teks-merah teks-kecil\" x=\"360\" y=\"164\" text-anchor=\"middle\">tanpa pasca-kondisi, tidak ada yang dapat diperiksa setelah langkah terakhir</text></svg>",
+     "caption": "Empat unsur skenario"
     },
     {
      "t": "tabel",
      "kepala": [
-      "Sifat",
-      "Artinya",
-      "Yang merusaknya"
+      "Unsur skenario",
+      "Padanan pada kalimat EARS"
      ],
      "baris": [
       [
-       "Cepat",
-       "Seluruh test suite unit selesai dalam detik",
-       "Basis data, jaringan"
+       "Pemicu",
+       "pemicu, setelah kata kunci"
       ],
       [
-       "Terisolasi",
-       "Tidak bergantung pada test lain atau urutan",
-       "Data bersama yang diubah"
+       "Pra-kondisi",
+       "keadaan pada pola Selama"
       ],
       [
-       "Dapat diulang",
-       "Hasil sama tiap kali, di mesin siapa pun",
-       "Jam sistem, acak, layanan luar"
+       "Langkah",
+       "respons yang teramati, diurai"
       ],
       [
-       "Memeriksa sendiri",
-       "Lulus atau gagal ditentukan assertion",
-       "print yang dibaca orang"
+       "Pasca-kondisi",
+       "respons yang teramati, hasil akhirnya"
       ]
      ],
-     "caption": "Sifat unit test yang baik"
+     "caption": "Dari kalimat EARS ke unsur skenario"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Skenario tanpa pasca-kondisi tidak dapat diuji."
+    },
+    {
+     "t": "h",
+     "x": "Tiga format penulisan"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Format",
+      "Dipakai untuk"
+     ],
+     "baris": [
+      [
+       "Naratif bernomor",
+       "Skenario pendek dan jalur eksepsi; cepat ditulis"
+      ],
+      [
+       "Dua kolom (aksi aktor, reaksi sistem)",
+       "Bila tanggung jawab aktor dan sistem perlu terlihat; reaksi yang hilang meninggalkan sel kosong yang terlihat"
+      ],
+      [
+       "Tiga kolom",
+       "Bila ada aktor sekunder, misalnya SIKAD"
+      ]
+     ],
+     "caption": "Memilih format. Pilih satu format untuk seluruh berkas T3"
+    },
+    {
+     "t": "contoh",
+     "judul": "Format naratif dan dua kolom untuk skenario yang sama",
+     "soal": "Skenario Mahasiswa mengisi usulan kuliah di formulir FRS.",
+     "langkah": [
+      {
+       "judul": "Naratif bernomor",
+       "x": "1. Mahasiswa memilih menu entri usulan kuliah. 2. Sistem menampilkan formulir entri FRS. 3. Mahasiswa mengisikan kode kuliah. 4. Sistem menampilkan nama matakuliah dan jumlah SKS. 5. Mahasiswa menekan tombol SIMPAN. 6. Sistem menyimpan data usulan."
+      },
+      {
+       "judul": "Dua kolom",
+       "x": "Aktor: memilih menu (1), mengisikan kode kuliah (3), menekan SIMPAN (5). Sistem: menampilkan formulir (2), menampilkan nama dan SKS (4), menyimpan data usulan (6). Tiap aksi aktor punya reaksi sistem di sebelahnya."
+      }
+     ],
+     "jawaban": "Isi sama, bentuk beda: pilih satu format konsisten untuk seluruh berkas."
+    }
+   ]
+  },
+  {
+   "judul": "Tiga jenis jalur dibedakan oleh satu pertanyaan: tujuan aktor tercapai atau tidak",
+   "blok": [
+    {
+     "t": "list",
+     "items": [
+      "**Jalur normal (basic flow)** menguraikan apa yang terjadi bila semua berjalan sesuai harapan, sering disebut happy path. Tiap use case memiliki tepat satu jalur normal, dan itu irisan pertama yang akan dikerjakan tim.",
+      "**Jalur alternatif (alternative flow)** adalah cara sah lain untuk mencapai tujuan yang sama. Tujuan aktor tetap tercapai pada akhir jalur.",
+      "**Jalur eksepsi (exception flow)**: tujuan tidak tercapai. Sistem tetap harus berperilaku terdefinisi: menolak, memberi alasan, dan menjaga data."
+     ]
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Jalur alternatif",
+      "poin": [
+       "Tercapai lewat cara lain",
+       "Contoh: mahasiswa memilih matakuliah dari daftar kelas SIKAD alih-alih mengetikkan kode kuliah; usulan tetap tersimpan"
+      ]
+     },
+     "kanan": {
+      "judul": "Jalur eksepsi",
+      "poin": [
+       "Tujuan tidak tercapai",
+       "Contoh: kelas untuk kode kuliah itu tidak dibuka; sistem menampilkan alasan penolakan dan data usulan tidak berubah"
+      ]
+     }
     },
     {
      "t": "box",
      "jenis": "catatan",
-     "judul": "Test driver, stub, dan scaffolding pada kuliah sebelumnya",
-     "x": "Kuliah sebelumnya menyebut test driver sebagai program yang memanggil unit yang diuji, memberi masukan, dan memeriksa hasil. Stub meniru unit lain yang dipanggil tetapi belum selesai (program dummy), misalnya fungsi pembaca gaji yang langsung mengembalikan angka tetap. Driver dan stub bersama-sama disebut scaffolding. Pada kuliah ini, driver adalah fungsi uji dan stub adalah salah satu dari lima jenis test double."
-    },
-    {
-     "t": "banding",
-     "kiri": {
-      "judul": "Driver",
-      "poin": [
-       "Memanggil unit yang diuji",
-       "Memberi masukan dan memeriksa hasil",
-       "Sekarang: fungsi uji"
-      ]
-     },
-     "kanan": {
-      "judul": "Stub",
-      "poin": [
-       "Dipanggil oleh unit yang diuji",
-       "Mengembalikan jawaban tetap",
-       "Sekarang: salah satu jenis test double"
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "judul": "Fungsi uji berparameter, jalur eksepsi, dan fixture",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Satu tabel test case menjadi satu fungsi uji berparameter, dengan satu baris per test case."
-    },
-    {
-     "t": "kode",
-     "bahasa": "python",
-     "x": "@pytest.mark.parametrize(\"telat, harga, kebijakan, diharapkan\", [\n    pytest.param(-5, 100000, UMUM, 0, id=\"U1-lebih-awal\"),\n    pytest.param(0, 100000, UMUM, 0, id=\"U2-tepat-jatuh-tempo\"),\n    pytest.param(1, 100000, UMUM, 1000, id=\"U3-telat-1\"),\n    # KF-09b dibaca \"lebih dari 30 hari\"; menunggu pustakawan\n    pytest.param(30, 100000, UMUM, 30000, id=\"U5-telat-30\"),\n    pytest.param(31, 100000, UMUM, 36000, id=\"U6-telat-31\"),\n])\ndef test_hitung_denda(telat, harga, kebijakan, diharapkan):\n    akhir = JATUH_TEMPO + timedelta(days=telat)\n    hasil = hitung_denda(JATUH_TEMPO, akhir, harga, kebijakan)\n    assert hasil == diharapkan",
-     "caption": "Lima baris pilihan dari tabel U1 sampai U12 (U4 dan U7 sampai U12 berpola sama)"
+     "x": "Sesi 4 menyebutnya jalur kesalahan; istilah mata kuliah ini adalah jalur eksepsi. Nilai batas pada sesi 4 bukan jenis jalur, melainkan teknik memilih data uji (minggu 12, lihat [[bab-18]])."
     },
     {
      "t": "h",
-     "x": "Supaya tetap tertelusur ke tabel"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Pakai ID dari tabel pada tiap baris, supaya [U5-telat-30] muncul di laporan.",
-      "Pakai besaran spesifikasi sebagai masukan: telat, bukan dua tanggal.",
-      "Tulis asumsi di baris yang bergantung padanya, seperti komentar KF-09b pada U5.",
-      "Semua baris diperiksa dengan cara yang sama. Bila persiapan atau assertion berbeda, buat fungsi uji tersendiri.",
-      "Hindari for di dalam satu fungsi uji."
-     ]
-    },
-    {
-     "t": "h",
-     "x": "Jalur eksepsi"
-    },
-    {
-     "t": "kode",
-     "bahasa": "python",
-     "x": "def periksa_kuota(id_anggota, jumlah_aktif, kuota):\n    if jumlah_aktif >= kuota:\n        raise KuotaTerlampaui(id_anggota)\n\ndef test_masih_di_bawah_kuota():\n    periksa_kuota(\"A-017\", 2, kuota=3)\n\ndef test_kuota_penuh_melempar():\n    with pytest.raises(KuotaTerlampaui):\n        periksa_kuota(\"A-017\", 3, kuota=3)",
-     "caption": "Batas di antara 2 dan 3: test lulus hanya bila KuotaTerlampaui dilempar"
-    },
-    {
-     "t": "box",
-     "jenis": "jebakan",
-     "judul": "Sebut eksepsi yang bernama",
-     "x": "Gunakan eksepsi yang bernama seperti KuotaTerlampaui, bukan Exception. Dengan Exception, test lulus untuk kegagalan apa pun, termasuk salah ketik di kode."
-    },
-    {
-     "t": "kode",
-     "bahasa": "python",
-     "x": "@pytest.fixture\ndef peminjaman_p1():\n    return Peminjaman(\"P-1\", \"A-017\", jatuh_tempo=date(2026, 11, 2), harga_buku=80000)\n\ndef test_contoh(peminjaman_p1):\n    ...",
-     "caption": "Fixture: persiapan bersama"
-    },
-    {
-     "t": "p",
-     "x": "Fixture dipanggil ulang sebelum tiap fungsi uji yang memintanya. Untuk data yang dapat diubah, kembalikan salinan baru tiap test supaya test tetap terisolasi. Padanannya adalah @BeforeEach pada JUnit dan beforeEach pada Jest."
-    },
-    {
-     "t": "contoh",
-     "judul": "Tabel ke kode: kategori keterlambatan",
-     "soal": "Aturan laporan sirkulasi: tidak telat (≤ 0 hari), ringan (1 sampai 7), sedang (8 sampai 30), berat (lebih dari 30). Fungsi kategori_keterlambatan(telat) mengembalikan teks kategori. Tentukan partisi dan nilai batas, tulis @pytest.mark.parametrize dengan ID tiap baris, dan cek batas yang terlewat.",
-     "langkah": [
-      {
-       "judul": "Partisi dan batas",
-       "x": "Empat partisi, tiga batas: 0 dan 1, 7 dan 8, 30 dan 31."
-      },
-      {
-       "judul": "Parametrize",
-       "x": "Satu baris per nilai: (0, tidak telat), (1, ringan), (7, ringan), (8, sedang), (30, sedang), (31, berat), masing-masing dengan id seperti B-7-8."
-      },
-      {
-       "judul": "Cek tetangga",
-       "x": "Bandingkan tiap batas dengan kedua sisinya. Test buatan asisten pada kegiatan berikutnya melewatkan batas 0 dan 1 serta sisi 31."
-      }
-     ],
-     "jawaban": "Enam baris: 0, 1, 7, 8, 30, 31 dengan kategori tidak telat, ringan, ringan, sedang, sedang, berat."
-    }
-   ]
-  },
-  {
-   "judul": "Ketergantungan dan test double",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Unit sering memanggil komponen lain. Fungsi kembalikan di bawah memanggil dua repositori sebelum menghitung denda."
-    },
-    {
-     "t": "kode",
-     "bahasa": "python",
-     "x": "def kembalikan(id_peminjaman, hari_ini):\n    p = repositori_peminjaman.cari(id_peminjaman)\n    k = repositori_kebijakan.untuk_anggota(p.id_anggota)\n    p.denda = hitung_denda(p.jatuh_tempo, hari_ini, p.harga_buku, k)\n    p.tanggal_kembali = hari_ini\n    repositori_peminjaman.simpan(p)\n    return p.denda",
-     "caption": "Unit yang memanggil repositori peminjaman dan repositori kebijakan"
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 168\"><title>Driver memanggil unit yang diuji, dan unit memanggil test double sebagai pengganti repositori</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"30\" y=\"40\" width=\"170\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"115.0\" y=\"67.0\" text-anchor=\"middle\">Driver</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"115.0\" y=\"85.0\" text-anchor=\"middle\">fungsi uji</text><rect class=\"isi-biru\" x=\"275\" y=\"40\" width=\"170\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"360.0\" y=\"67.0\" text-anchor=\"middle\">Unit yang diuji</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"85.0\" text-anchor=\"middle\">kembalikan</text><rect class=\"isi-ungu\" x=\"520\" y=\"40\" width=\"170\" height=\"60\" rx=\"10\"/><text class=\"teks tebal\" x=\"605.0\" y=\"67.0\" text-anchor=\"middle\">Test double</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"605.0\" y=\"85.0\" text-anchor=\"middle\">pengganti repositori</text><line class=\"garis\" x1=\"200\" y1=\"60\" x2=\"275\" y2=\"60\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"237\" y=\"52\" text-anchor=\"middle\">id, hari_ini</text><line class=\"garis-putus\" x1=\"275\" y1=\"82\" x2=\"200\" y2=\"82\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"237\" y=\"100\" text-anchor=\"middle\">denda</text><line class=\"garis\" x1=\"445\" y1=\"60\" x2=\"520\" y2=\"60\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"482\" y=\"52\" text-anchor=\"middle\">cari, simpan</text><line class=\"garis-putus\" x1=\"520\" y1=\"82\" x2=\"445\" y2=\"82\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"482\" y=\"100\" text-anchor=\"middle\">data tetap</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"150\" text-anchor=\"middle\">driver memanggil lalu memeriksa; unit memanggil double, bukan komponen asli</text></svg>",
-     "caption": "Driver, unit, dan test double. Dua repositori diganti agar pengujian cepat, terisolasi, dan dapat diulang"
+     "x": "Berapa skenario yang cukup"
     },
     {
      "t": "tabel",
      "kepala": [
-      "Jenis",
-      "Yang dilakukan",
-      "Contoh pada kasus"
+      "Jenis jalur",
+      "Ketentuan T3 per use case"
      ],
      "baris": [
       [
-       "Dummy",
-       "Mengisi parameter yang tidak dipakai",
-       "Kebijakan sembarang"
+       "Jalur normal",
+       "Satu"
       ],
       [
-       "Stub",
-       "Mengembalikan jawaban tetap",
-       "cari selalu memberi P-1"
+       "Jalur alternatif",
+       "Sebanyak yang ada; jangan mengarang"
       ],
       [
-       "Spy",
-       "Stub yang mencatat pemanggilan",
-       "simpan menambah ke daftar"
-      ],
-      [
-       "Mock",
-       "Memeriksa harapan tentang pemanggilan",
-       "simpan tepat sekali"
-      ],
-      [
-       "Fake",
-       "Implementasi sederhana yang bekerja",
-       "Repositori di memori"
+       "Jalur eksepsi",
+       "Minimal dua: satu kegagalan masukan, satu kegagalan eksternal"
       ]
      ],
-     "caption": "Lima jenis test double (Meszaros, 2007)"
-    },
-    {
-     "t": "banding",
-     "kiri": {
-      "judul": "Seam lewat parameter",
-      "poin": [
-       "Komponen diberikan oleh pemanggil",
-       "Dependency injection, bahasa apa pun",
-       "hitung_denda: kebijakan dan tanggal"
-      ]
-     },
-     "kanan": {
-      "judul": "Seam pada batas modul",
-      "poin": [
-       "Nama yang dipakai kode diganti",
-       "Python monkeypatch, Jest jest.mock",
-       "kembalikan: repositori per modul"
-      ]
-     }
-    },
-    {
-     "t": "kode",
-     "bahasa": "python",
-     "x": "@pytest.fixture\ndef tersimpan(monkeypatch):\n    p = Peminjaman(\"P-1\", \"A-017\", jatuh_tempo=date(2026, 11, 2), harga_buku=80000)\n    daftar = []\n    monkeypatch.setattr(rp, \"cari\", lambda i: p)\n    monkeypatch.setattr(rp, \"simpan\", daftar.append)\n    monkeypatch.setattr(rk, \"untuk_anggota\", lambda i: UMUM)\n    return daftar\n\ndef test_kembalikan_dengan_hitung_denda_asli(tersimpan):\n    denda = layanan_sirkulasi.kembalikan(\"P-1\", date(2026, 11, 7))\n    assert denda == 5000\n    assert tersimpan[0].tanggal_kembali == date(2026, 11, 7)",
-     "caption": "Verifikasi keadaan: stub untuk cari, spy untuk simpan, hitung_denda tetap asli"
-    },
-    {
-     "t": "kode",
-     "bahasa": "python",
-     "x": "def test_kembalikan_menyimpan_tepat_sekali(monkeypatch):\n    p = Peminjaman(\"P-1\", \"A-017\", jatuh_tempo=date(2026, 11, 2), harga_buku=80000)\n    monkeypatch.setattr(rp, \"cari\", lambda i: p)\n    monkeypatch.setattr(rk, \"untuk_anggota\", lambda i: UMUM)\n    simpan = mock.Mock()\n    monkeypatch.setattr(rp, \"simpan\", simpan)\n    layanan_sirkulasi.kembalikan(\"P-1\", date(2026, 11, 7))\n    simpan.assert_called_once_with(p)",
-     "caption": "Verifikasi perilaku dengan mock: bila kembalikan menyimpan dua kali, test gagal dengan pesan dipanggil 2 kali"
-    },
-    {
-     "t": "h",
-     "x": "Kapan mock tidak dipakai"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Ganti batas sistem, bukan logika domain: basis data, jam, jaringan, layanan luar.",
-      "Utamakan verifikasi keadaan; mock bila interaksinya sendiri yang dispesifikasikan.",
-      "Untuk komponen pihak lain, bungkus dengan modul tim lalu ganti modul itu.",
-      "Setiap test double menutupi perilaku komponen aslinya."
-     ]
-    },
-    {
-     "t": "kode",
-     "bahasa": "python",
-     "x": "def hitung_denda_hari_ini(jatuh_tempo, harga_buku, kebijakan):\n    telat = (date.today() - jatuh_tempo).days\n    ...",
-     "caption": "Jam sebagai ketergantungan tersembunyi"
-    },
-    {
-     "t": "box",
-     "jenis": "jebakan",
-     "judul": "Hasil bergantung pada hari dijalankan",
-     "x": "Test yang bergantung pada date.today() disebut flaky karena hasilnya berubah menurut hari. Bacalah jam sekali di batas sistem lalu teruskan sebagai parameter."
-    },
-    {
-     "t": "contoh",
-     "judul": "Memilih test double untuk perpanjang",
-     "soal": "perpanjang(id_peminjaman, hari_ini) mengambil peminjaman, bertanya ke layanan reservasi kampus, memanggil boleh_perpanjang, menyimpan, dan mencatat log audit. Untuk tiap ketergantungan, tentukan diganti atau tidak, jenis test double, dan verifikasi keadaan atau interaksi: (a) repositori peminjaman, (b) layanan reservasi kampus milik unit lain, (c) boleh_perpanjang, (d) log audit, (e) hari_ini.",
-     "langkah": [
-      {
-       "judul": "(a)",
-       "x": "Diganti: batas data. Fake berupa repositori di memori atau stub cari dengan spy untuk simpan; periksa keadaan."
-      },
-      {
-       "judul": "(b)",
-       "x": "Diganti: milik unit lain. Bungkus dengan modul tim lalu ganti dengan stub yang menjawab tetap."
-      },
-      {
-       "judul": "(c)",
-       "x": "Tidak diganti: logika domain."
-      },
-      {
-       "judul": "(d)",
-       "x": "Spy atau mock bila pencatatan itu sendiri dispesifikasikan; selain itu cukup fake."
-      },
-      {
-       "judul": "(e)",
-       "x": "Bukan test double: teruskan sebagai parameter."
-      }
-     ],
-     "jawaban": "Ganti (a), (b), dan (d); (c) tetap asli; (e) menjadi parameter."
-    }
-   ]
-  },
-  {
-   "judul": "Parameter yang tertukar: ketika test double menutupi cacat",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Anggota A mengubah urutan parameter hitung_denda menjadi akhir lebih dulu, sedangkan anggota B di kembalikan tetap memanggil jatuh tempo lebih dulu. Dua perubahan itu bergabung tanpa conflict di Git dan tanpa peringatan pemeriksa tipe, karena keduanya tanggal. Akibatnya telat negatif dan denda selalu 0."
+     "caption": "Tiap kebutuhan T2 berpola Bila … maka harus muncul sebagai jalur eksepsi"
     },
     {
      "t": "tabel",
      "kepala": [
-      "Fungsi uji",
-      "Oleh",
-      "Yang diganti",
-      "Setelah merge"
+      "ID",
+      "Jenis jalur",
+      "Ringkasan"
      ],
      "baris": [
       [
-       "test_hitung_denda[...]",
-       "A",
-       "tidak ada",
-       "lulus"
+       "SK-05-01",
+       "Normal",
+       "Kode kuliah diketik, usulan tersimpan"
       ],
       [
-       "..._dengan_stub_denda",
-       "B",
-       "repositori, hitung_denda",
-       "lulus"
+       "SK-05-02",
+       "Alternatif",
+       "Dipilih dari daftar kelas SIKAD, usulan tersimpan"
       ],
       [
-       "..._dengan_hitung_denda_asli",
-       "B",
-       "repositori saja",
-       "GAGAL"
+       "SK-05-03",
+       "Eksepsi (masukan)",
+       "Kode kuliah tidak dikenal, usulan ditolak"
+      ],
+      [
+       "SK-05-04",
+       "Eksepsi (eksternal)",
+       "SIKAD tidak menjawab dalam 5 detik, usulan ditolak"
       ]
      ],
-     "caption": "Hanya test yang memakai hitung_denda asli menangkap cacatnya"
+     "caption": "Contoh satu use case, empat skenario (UC-05 Mengajukan Usulan Matakuliah)"
     },
     {
-     "t": "kode",
-     "bahasa": "python",
-     "x": "def test_kembalikan_dengan_stub_denda(tersimpan, monkeypatch):\n    monkeypatch.setattr(layanan_sirkulasi, \"hitung_denda\", lambda *args: 5000)\n    hasil = layanan_sirkulasi.kembalikan(\"P-1\", date(2026, 11, 7))\n    assert hasil == 5000   # lulus, urutan argumen apa pun",
-     "caption": "Stub yang menutupi cacat: lulus dengan urutan argumen apa pun"
+     "t": "inti",
+     "x": "Jalur alternatif mencapai tujuan; jalur eksepsi tidak."
     },
     {
-     "t": "h",
-     "x": "Tiga pelajaran"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Test double menutupi cacat pada kontrak yang digantikannya.",
-      "Test yang menangkapnya sudah melampaui satu unit: itu pengujian integrasi.",
-      "Cegah sejak konstruksi dengan parameter hanya-nama: def hitung_denda(*, jatuh_tempo, akhir, harga_buku, kebijakan) membuat pemanggilan posisional menghasilkan TypeError."
-     ]
+     "t": "contoh",
+     "judul": "Membaca skenario SK-05-01 yang cacat",
+     "soal": [
+      {
+       "t": "p",
+       "x": "Pra-kondisi: mahasiswa sudah masuk dan masa pengisian FRS dibuka. Aksi aktor: 1 memilih menu entri usulan kuliah; 3 mengisikan kode kuliah; 5 menekan SIMPAN; 7 menutup formulir. Reaksi sistem: 2 menampilkan formulir entri FRS; 4 menampilkan nama dan jumlah SKS; 6 menyimpan data usulan. Pasca-kondisi: kosong."
+      }
+     ],
+     "langkah": [
+      {
+       "judul": "Pemicu",
+       "x": "Mahasiswa memilih menu entri usulan kuliah."
+      },
+      {
+       "judul": "Pasca-kondisi",
+       "x": "Tidak ada, sehingga tidak ada yang dapat diperiksa setelah langkah terakhir."
+      },
+      {
+       "judul": "Langkah tanpa reaksi sistem",
+       "x": "Langkah 7. Sel reaksi sistem kosong."
+      },
+      {
+       "judul": "Jenis jalur",
+       "x": "Normal: tujuan tercapai dan tidak ada kondisi khusus."
+      },
+      {
+       "judul": "Kebutuhan asal",
+       "x": "Berpola Ketika: kebutuhan yang dipicu satu kejadian."
+      },
+      {
+       "judul": "Eksepsi yang belum ada",
+       "x": "Terbuka. Contoh: kode kuliah tidak dikenal; kuota kelas penuh."
+      }
+     ],
+     "jawaban": "Pasca-kondisi hilang, langkah 7 tanpa reaksi, dan jalur eksepsi belum ditulis."
     }
    ]
   },
   {
-   "judul": "Mengukur kecukupan dengan alat",
+   "judul": "Irisan membuat use case yang besar muat dalam satu sprint",
    "blok": [
     {
      "t": "p",
-     "x": "Coverage diukur dengan pytest-cov (Java: JaCoCo, JavaScript: jest --coverage) memakai opsi --cov-branch supaya cabang ikut dihitung. Contoh laporan untuk berkas peminjaman.py berbunyi 22 pernyataan, 2 terlewat, 6 cabang dengan 2 sebagian, cakupan 86%, dan baris terlewat 22 dan 25. Laporan itu berasal dari hanya tiga test (seluruh test_kuota.py ditambah satu test hitung_denda), sehingga 86 persen adalah cakupan subset itu, bukan suite penuh. Laporan itu hanya berkata baris mana yang tidak pernah dijalankan."
+     "x": "Sejak minggu 1 tim bekerja dalam sprint, dengan Product Backlog berisi butir yang selesai dalam satu sprint. Satu use case utuh kerap terlalu besar untuk satu sprint, sementara satu user story terlalu kecil untuk memperlihatkan gambaran keseluruhan. Yang dibutuhkan adalah unit yang lebih kecil dari use case, tetapi tetap terhubung ke petanya."
     },
     {
      "t": "box",
      "jenis": "definisi",
-     "judul": "Mutant buatan tangan",
-     "x": "Ubah telat > ambang menjadi telat >= ambang, lalu jalankan test suite. Hanya U5 (telat 30) yang gagal, sehingga hasilnya 1 gagal dan 12 lulus. Itu alasan kedua sisi batas diperlukan. Alat otomatis: mutmut (Python), PIT (Java), Stryker (JavaScript)."
+     "judul": "Irisan (slice) dalam Use-Case 2.0",
+     "x": "Use case tetap dipakai sebagai peta; irisan menjadi unit kerja. Irisan adalah potongan vertikal: satu atau beberapa skenario yang dapat diimplementasi dan diuji utuh. Vertikal berarti menembus dari antarmuka sampai penyimpanan, bukan mendatar per lapisan (Jacobson, Spence & Kerr, ACM Queue)."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 256\"><title>Irisan vertikal menembus antarmuka sampai penyimpanan, bukan satu lapisan mendatar</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"180\" y=\"24\" text-anchor=\"middle\">Irisan horizontal (salah)</text><text class=\"teks tebal teks-kecil\" x=\"540\" y=\"24\" text-anchor=\"middle\">Irisan vertikal (benar)</text><rect class=\"isi-merah\" x=\"40\" y=\"44\" width=\"280\" height=\"52\" rx=\"8\"/><text class=\"teks\" x=\"180\" y=\"75\" text-anchor=\"middle\">Antarmuka (satu sprint penuh)</text><rect class=\"kotak\" x=\"400\" y=\"44\" width=\"280\" height=\"52\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks-redup\" x=\"540\" y=\"75\" text-anchor=\"middle\">Antarmuka</text><rect class=\"kotak\" x=\"40\" y=\"108\" width=\"280\" height=\"52\" rx=\"8\"/><text class=\"teks\" x=\"180\" y=\"139\" text-anchor=\"middle\">Logika</text><rect class=\"kotak\" x=\"400\" y=\"108\" width=\"280\" height=\"52\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks-redup\" x=\"540\" y=\"139\" text-anchor=\"middle\">Logika</text><rect class=\"kotak\" x=\"40\" y=\"172\" width=\"280\" height=\"52\" rx=\"8\"/><text class=\"teks\" x=\"180\" y=\"203\" text-anchor=\"middle\">Penyimpanan</text><rect class=\"kotak\" x=\"400\" y=\"172\" width=\"280\" height=\"52\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks-redup\" x=\"540\" y=\"203\" text-anchor=\"middle\">Penyimpanan</text><rect class=\"isi-hijau\" x=\"520\" y=\"44\" width=\"40\" height=\"180\" rx=\"8\"/><text class=\"teks-hijau teks-kecil\" x=\"540\" y=\"240\" text-anchor=\"middle\">SK-05-01</text><text class=\"teks-redup teks-kecil\" x=\"180\" y=\"240\" text-anchor=\"middle\">belum ada yang bisa diuji utuh</text></svg>",
+     "caption": "Irisan vertikal menghasilkan sesuatu yang bisa diuji utuh; irisan satu lapisan tidak"
     },
     {
      "t": "tabel",
      "kepala": [
-      "Teknik",
-      "Python",
-      "Java",
-      "JavaScript"
+      "Irisan",
+      "Skenario",
+      "Sprint"
      ],
      "baris": [
       [
-       "Berparameter",
-       "parametrize",
-       "@ParameterizedTest",
-       "test.each"
+       "Irisan 1",
+       "SK-05-01 jalur normal",
+       "Sprint 1"
       ],
       [
-       "Jalur eksepsi",
-       "pytest.raises",
-       "assertThrows",
-       "toThrow()"
+       "Irisan 2",
+       "SK-05-03 kode tidak dikenal",
+       "Sprint 1"
       ],
       [
-       "Mock",
-       "unittest.mock",
-       "Mockito",
-       "jest.fn"
+       "Irisan 3",
+       "SK-05-02 pilih dari daftar SIKAD",
+       "Sprint 2"
       ],
       [
-       "Coverage",
-       "pytest-cov",
-       "JaCoCo",
-       "--coverage"
-      ],
-      [
-       "Mutasi",
-       "mutmut",
-       "PIT",
-       "Stryker"
-      ],
-      [
-       "Property",
-       "Hypothesis",
-       "jqwik",
-       "fast-check"
+       "Irisan 4",
+       "SK-05-04 SIKAD tidak menjawab",
+       "Sprint 2"
       ]
      ],
-     "caption": "Teknik yang sama di kerangka lain"
-    }
-   ]
-  },
-  {
-   "judul": "Pembangkitan test otomatis: masukan mudah, expected result tidak",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Alat dapat membangkitkan masukan, tetapi expected result harus datang dari suatu sumber. Ada tiga sumber oracle."
+     "caption": "Mengiris UC-05 Mengajukan Usulan Matakuliah"
     },
     {
-     "t": "tabel",
-     "kepala": [
-      "Sumber oracle",
-      "Contoh",
-      "Menangkap",
-      "Tidak menangkap"
-     ],
-     "baris": [
-      [
-       "Tersirat: tidak boleh crash",
-       "Fuzzing",
-       "Eksepsi tak terduga",
-       "Hasil salah tanpa crash"
-      ],
-      [
-       "Spesifikasi: property yang ditulis",
-       "Property-based",
-       "Pelanggaran aturan",
-       "Aturan yang tidak ditulis"
-      ],
-      [
-       "Perilaku saat ini",
-       "Pembangkit dari kode; AI yang diberi kode",
-       "Perubahan perilaku",
-       "Cacat yang sudah ada"
+     "t": "p",
+     "x": "Tiap irisan menjadi satu butir Product Backlog dan memiliki kriteria penerimaannya sendiri; peta use case tetap menjelaskan hubungan antarbutir. Backlog menjawab \"apa berikutnya\", use case menjawab \"apa keseluruhannya\"."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "User story",
+      "poin": [
+       "Bentuk: satu kalimat plus percakapan",
+       "Kuat untuk butir backlog",
+       "Lemah untuk kebutuhan non-fungsional dan presisi"
       ]
-     ],
-     "caption": "Tiga sumber expected result (Barr dkk., 2015)"
-    },
-    {
-     "t": "h",
-     "x": "Fuzzing"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Masukan acak atau rusak dalam jumlah sangat besar.",
-      "Oracle tersirat: crash atau eksepsi yang tidak tertangani.",
-      "Dipakai mencari celah keamanan pada pengurai berkas dan protokol jaringan.",
-      "Untuk hitung_denda hanya menemukan masukan yang bukan tanggal."
-     ]
-    },
-    {
-     "t": "p",
-     "x": "Property-based testing: manusia menulis property, yaitu pernyataan yang benar untuk semua masukan dan diturunkan dari spesifikasi; alat membangkitkan masukan (bawaan Hypothesis sekitar 100 per property). Ini sama dengan spesifikasi formal pada bab sebelumnya, tetapi diperiksa pada sampel."
-    },
-    {
-     "t": "kode",
-     "bahasa": "python",
-     "x": "telat_apa_saja = st.integers(min_value=-400, max_value=400)\nharga_apa_saja = st.integers(min_value=0, max_value=1_000_000)\n\ndef denda(telat, harga, kebijakan=UMUM):\n    akhir = JATUH_TEMPO + timedelta(days=telat)\n    return hitung_denda(JATUH_TEMPO, akhir, harga, kebijakan)\n\n@given(telat_apa_saja, harga_apa_saja)\ndef test_tidak_negatif_dan_tidak_melebihi_harga(telat, harga):\n    assert 0 <= denda(telat, harga) <= harga\n\n@given(telat_apa_saja, harga_apa_saja)\ndef test_dosen_tidak_didenda(telat, harga):\n    assert denda(telat, harga, DOSEN) == 0\n\n@given(st.integers(min_value=-400, max_value=0), harga_apa_saja)\ndef test_tidak_telat_tidak_didenda(telat, harga):\n    assert denda(telat, harga) == 0\n\n@given(telat_apa_saja, harga_apa_saja)\ndef test_makin_telat_denda_tidak_turun(telat, harga):\n    assert denda(telat + 1, harga) >= denda(telat, harga)\n\n@given(st.integers(min_value=1, max_value=29))\ndef test_tiap_hari_sampai_hari_ke_30_menambah_satu_tarif(telat):\n    harga = 1_000_000\n    assert denda(telat + 1, harga) - denda(telat, harga) == 1000",
-     "caption": "Lima property untuk hitung_denda, tiap property menunjuk aturan KF atau rancangan"
-    },
-    {
-     "t": "p",
-     "x": "Bila property dilanggar, Hypothesis melakukan shrinking: ia mencari masukan paling sederhana yang masih melanggar, misalnya telat 1 hari dengan harga 0 untuk mutant tanpa batas harga."
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Mutant",
-      "Property yang dilanggar",
-      "Terbunuh?"
-     ],
-     "baris": [
-      [
-       "M1: > menjadi >= ambang",
-       "tiap hari sampai hari ke-30",
-       "ya"
-      ],
-      [
-       "M2: min menjadi max",
-       "batas harga, dosen, tiap hari",
-       "ya"
-      ],
-      [
-       "M3: batas harga hilang",
-       "batas harga",
-       "ya"
-      ],
-      [
-       "M4: * menjadi +",
-       "dosen, tiap hari",
-       "ya"
-      ],
-      [
-       "M5: <= 0 menjadi < 0",
-       "tidak ada (ekuivalen)",
-       "tidak"
+     },
+     "kanan": {
+      "judul": "Use case",
+      "poin": [
+       "Bentuk: aktor, tujuan, seluruh aliran",
+       "Kuat untuk gambaran besar dan jalur eksplisit",
+       "Lemah: berat bila ditulis lengkap di muka"
       ]
-     ],
-     "caption": "Lima property terhadap lima mutant. Hasil ini sudah dicek dengan menjalankan tiap mutant"
-    },
-    {
-     "t": "h",
-     "x": "Pembangkit berbasis kode"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Mencari masukan yang memperbesar coverage dan mencatat keluaran saat itu sebagai assertion (contoh: EvoSuite, Randoop, Pynguin).",
-      "Tepat untuk mengunci perilaku sebelum merapikan modul lama, dan untuk menemukan eksepsi tak terduga.",
-      "Tidak tepat dijadikan bukti bahwa kode benar: assertion berarti kode melakukan ini, bukan seharusnya."
-     ]
-    },
-    {
-     "t": "contoh",
-     "judul": "Menulis property untuk potong_judul",
-     "soal": "Aturan struk: judul dipotong menjadi paling banyak n karakter; bila dipotong, karakter terakhir diganti dengan tanda elipsis; judul yang tidak lebih dari n karakter tidak diubah. Fungsi potong_judul(judul, n). Tulis tiga property, pilih pembangkit, dan sebut contoh batas yang tetap ditulis sebagai test case biasa.",
-     "langkah": [
-      {
-       "judul": "Tiga property",
-       "x": "(1) panjang hasil paling banyak n; (2) bila panjang judul tidak lebih dari n, hasil sama dengan judul; (3) bila judul lebih panjang dari n, hasil berakhir dengan elipsis."
-      },
-      {
-       "judul": "Pembangkit",
-       "x": "Teks acak untuk judul dan bilangan bulat 1 sampai 50 untuk n, sehingga kedua partisi tercapai."
-      },
-      {
-       "judul": "Test biasa",
-       "x": "Judul sepanjang tepat n dan n+1, karena batas itu sempit dan lebih pasti bila ditulis eksplisit."
-      }
-     ],
-     "jawaban": "Tiga property di atas; batas panjang n dan n+1 tetap sebagai test case biasa."
-    }
-   ]
-  },
-  {
-   "judul": "Asisten AI dan test lebih dulu",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Asisten AI yang diberi kode cenderung menghasilkan oracle jenis ketiga: assertion yang meniru perilaku kode saat ini. Studi terbaru (pracetak arXiv 2024 dan 2026) melaporkan test yang dibangkitkan setelah melihat kode cacat hanya mendeteksi 14% cacat, sedangkan test independen 25%, karena kode dan test keliru dengan cara yang sama. Kode cacat di prompt menambah test yang membenarkan cacat; spesifikasi di prompt, bukan kode, mengurangi efek itu. Kode dan test dari percakapan yang sama juga membawa salah tafsir yang sama ke keduanya."
-    },
-    {
-     "t": "langkah",
-     "judul": "Alur memakai asisten AI untuk test",
-     "items": [
-      {
-       "judul": "Spesifikasi di prompt",
-       "x": "Berikan spesifikasi, bukan kode."
-      },
-      {
-       "judul": "Pemisah percakapan",
-       "x": "Pembuat kode berbeda dari pembuat test; sedikitnya percakapan baru."
-      },
-      {
-       "judul": "Pembagian tugas",
-       "x": "Asisten mengusulkan partisi, batas, dan property; expected result tetap keputusan Anda."
-      },
-      {
-       "judul": "Periksa tangan",
-       "x": "Periksa tiap expected result dengan tangan."
-      },
-      {
-       "judul": "Jalankan pada mutant",
-       "x": "Test yang lulus belum tentu menangkap cacat."
-      },
-      {
-       "judul": "Catat",
-       "x": "Catat di AI-USAGE.md, termasuk yang Anda ubah."
-      }
-     ]
-    },
-    {
-     "t": "contoh",
-     "judul": "Memeriksa test buatan asisten",
-     "soal": "Asisten yang hanya diberi kode menulis: kategori_keterlambatan(7) sama dengan ringan; (8) sedang; (30) berat; (45) berat. Aturan: ≤ 0 tidak telat, 1 sampai 7 ringan, 8 sampai 30 sedang, di atas 30 berat. Assertion mana yang bertentangan dengan aturan, apa artinya test ini lulus, batas mana yang hilang, dan langkah alur mana yang dilanggar?",
-     "langkah": [
-      {
-       "judul": "Assertion yang salah",
-       "x": "(30) berat bertentangan dengan aturan: 30 termasuk sedang."
-      },
-      {
-       "judul": "Test lulus",
-       "x": "Kodenya menulis batas yang sama dengan test, yaitu telat >= 30 menjadi berat. Kode dan test keliru dengan cara yang sama."
-      },
-      {
-       "judul": "Batas hilang",
-       "x": "0 dan 1, serta 31."
-      },
-      {
-       "judul": "Langkah dilanggar",
-       "x": "Asisten hanya diberi kode (langkah 1), dan expected result tidak diperiksa dengan tangan (langkah 4)."
-      }
-     ],
-     "jawaban": "Assertion (30) berat salah; kode ikut keliru; batas 0, 1, dan 31 hilang; langkah 1 dan 4 dilanggar."
+     }
     },
     {
      "t": "box",
-     "jenis": "catatan",
-     "judul": "Test lebih dulu",
-     "x": "TDD adalah siklus test gagal, kode minimal, rapikan, lalu ulangi. Data dari lokakarya profesional menyebut yang berkaitan dengan mutu adalah langkah kecil yang seragam, bukan urutan test-dulu atau kode-dulu itu sendiri (Fucci dkk., 2017). Bila Anda menulis test lebih dulu dan asisten menulis kode, langkah 1 dan 2 alur di atas terpenuhi."
+     "jenis": "penting",
+     "x": "T3 tidak menerima daftar user story sebagai pengganti skenario."
+    }
+   ]
+  },
+  {
+   "judul": "Kriteria penerimaan menempel pada jalur, dan non-fungsional berpindah utuh ke dalamnya",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Bentuk baku kriteria penerimaan",
+     "x": "Diberikan ⟨keadaan awal⟩, ketika ⟨aksi⟩, maka ⟨hasil yang teramati⟩."
+    },
+    {
+     "t": "p",
+     "x": "Contoh: Diberikan anggota yang sedang meminjam 10 buku, ketika ia memindai buku ke-11, maka sistem menolak peminjaman dan menampilkan alasan penolakannya. Kolom terakhir tabel T2 sudah berisi kriteria penerimaan tiap kebutuhan."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Pada T2",
+      "poin": [
+       "Kriteria penerimaan melekat pada satu kebutuhan"
+      ]
+     },
+     "kanan": {
+      "judul": "Pada T3",
+      "poin": [
+       "Kriteria penerimaan melekat pada satu jalur sebuah use case",
+       "Satu kebutuhan dapat menghasilkan beberapa kriteria penerimaan",
+       "Skenario memperlihatkan jalur mana saja yang ada"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Tabrakan istilah: kata ketika",
+     "x": "Sebagai kata kunci EARS: Ketika ⟨pemicu⟩, sistem harus … (huruf besar, di awal kalimat). Sebagai klausa kriteria penerimaan: Diberikan ⟨…⟩, ketika ⟨aksi⟩, maka ⟨…⟩ (huruf kecil, di tengah kalimat). Perannya berbeda; penulisannya yang membedakan."
     },
     {
      "t": "h",
-     "x": "Kesalahan yang berulang"
+     "x": "Menurunkan kriteria dari jalur"
+    },
+    {
+     "t": "p",
+     "x": "Dari SK-05-04, jalur eksepsi eksternal: Diberikan mahasiswa sudah masuk dan sedang mengisi usulan, ketika mahasiswa menekan SIMPAN dan SIKAD tidak menjawab dalam 5 detik, maka sistem menolak usulan, menampilkan alasan penolakan, dan data usulan tidak berubah. Tiga hal diperiksa pada bagian maka: keluaran, pesan, dan keadaan penyimpanan."
+    },
+    {
+     "t": "h",
+     "x": "Kebutuhan non-fungsional pada kriteria penerimaan"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Slot NF (sesi 4)",
+      "Tempatnya di kriteria penerimaan"
+     ],
+     "baris": [
+      [
+       "Kondisi atau beban",
+       "Diberikan"
+      ],
+      [
+       "Pemicu",
+       "ketika"
+      ],
+      [
+       "Respons + ukuran + ambang",
+       "maka"
+      ],
+      [
+       "Cara pengukuran",
+       "Prosedur kasus uji (minggu 12)"
+      ]
+     ],
+     "caption": "Anatomi enam slot sesi 4 tidak perlu ditulis ulang; hanya dipindahkan"
+    },
+    {
+     "t": "contoh",
+     "judul": "Dari Keb-NF-02 ke KP-05-01",
+     "soal": "Keb-NF-02 (enam slot di T2): Ketika mahasiswa menekan SIMPAN pada usulan, dengan kondisi 5.000 usulan tersimpan dan 200 pengguna serentak, sistem harus menyimpan usulan dan menampilkan konfirmasi dalam waktu tidak lebih dari 2 detik pada persentil ke-95.",
+     "langkah": [
+      {
+       "judul": "Kondisi menjadi Diberikan",
+       "x": "5.000 usulan tersimpan dan 200 pengguna serentak."
+      },
+      {
+       "judul": "Pemicu menjadi ketika",
+       "x": "Mahasiswa menekan SIMPAN pada usulan yang sah."
+      },
+      {
+       "judul": "Respons, ukuran, ambang menjadi maka",
+       "x": "Sistem menyimpan usulan, menampilkan konfirmasi, dan waktu tanggap tidak lebih dari 2 detik pada persentil ke-95."
+      }
+     ],
+     "jawaban": "KP-05-01, jalur normal UC-05. Ambang bertanda belum ditetapkan dibawa apa adanya ke T3, beserta penanggung jawab dan tenggatnya."
+    },
+    {
+     "t": "kode",
+     "bahasa": "text",
+     "x": "Feature: Pengajuan usulan\n  Scenario: SIKAD tidak menjawab\n    Given mahasiswa sudah masuk dan sedang mengisi usulan\n    When mahasiswa menekan SIMPAN dan SIKAD tidak menjawab dalam 5 detik\n    Then usulan ditolak dan data usulan tidak berubah",
+     "caption": "Bentuk Diberikan/ketika/maka berpadanan dengan Gherkin: Given, When, Then. Disimpan sebagai berkas .feature dan dijalankan kerangka pengujian"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Manfaat utama bentuk ini bukan otomatisasi, melainkan kalimat yang bernilai benar atau salah. Dijalankan pada responsi R5 dan minggu 12 sampai 13; minggu ini cukup menuliskannya."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kriteria",
+      "Dapat diuji?",
+      "Alasan"
+     ],
+     "baris": [
+      [
+       "KP-a: Diberikan pengguna sudah masuk, ketika menekan SIMPAN, maka sistem menyimpan usulan",
+       "Ya",
+       "Lengkap untuk kebutuhan fungsional"
+      ],
+      [
+       "KP-b: Sistem harus cepat ketika penggunanya banyak",
+       "Tidak",
+       "Bukan kriteria penerimaan; seluruh slot hilang"
+      ],
+      [
+       "KP-c: Diberikan 200 pengguna serentak, ketika menekan SIMPAN, maka sistem menanggapi dengan cepat",
+       "Tidak",
+       "Bentuk benar, tetapi ukuran dan ambang tidak ada"
+      ],
+      [
+       "KP-d: Ketika SIKAD tidak menjawab, maka usulan ditolak",
+       "Sebagian",
+       "Pra-kondisi tidak ada, dan nasib data tidak dinyatakan"
+      ]
+     ],
+     "caption": "Latihan 2: menilai empat kriteria. Bentuk yang benar tidak menjamin dapat diuji"
+    }
+   ]
+  },
+  {
+   "judul": "Agen AI menulis jalur normal dengan baik, jalur eksepsi harus kamu periksa",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Dalam alur kerja berbantuan agen, urutannya spesifikasi, rencana, tugas, lalu kode. Spesifikasi adalah artefak utama yang dibaca agen, bukan dokumen yang ditulis setelahnya. Perkakas yang mapan pada 2025 sampai 2026 antara lain GitHub Spec Kit, AWS Kiro, dan OpenSpec."
+    },
+    {
+     "t": "h",
+     "x": "Isi spesifikasi menurut Spec Kit"
+    },
+    {
+     "t": "list",
+     "items": [
+      "User story",
+      "Kriteria penerimaan",
+      "Kasus tepi dan kondisi kegagalan",
+      "Kebutuhan non-fungsional",
+      "Catatan di luar lingkup, untuk membatasi agen"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Skenario penerimaan menjadi tes, bukan sebaliknya."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Di mana agen berhenti membantu",
+     "blok": [
+      {
+       "t": "list",
+       "items": [
+        "Jalur normal umumnya dihasilkan dengan baik karena polanya sangat teratur.",
+        "Jalur eksepsi dihasilkan dalam bentuk masuk akal tetapi tidak diverifikasi terhadap domain, dan tidak ditandai sebagai dugaan.",
+        "Yang paling kerap hilang: kegagalan sistem eksternal, keadaan bersamaan, pembatalan di tengah jalan."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Pekerjaan yang tersisa bagimu: menentukan jalur mana yang belum ada. Saat menelaah hasil agen, cari empat hal: satu use case yang bukan tujuan tingkat kerja (empat kesalahan di [[bab-05]] adalah daftar tersangkanya), satu aktor yang hilang, satu jalur eksepsi yang hilang lalu tuliskan, dan satu asumsi yang tidak pernah dinyatakan."
+    }
+   ]
+  },
+  {
+   "judul": "Keterlacakan menghubungkan kebutuhan ke kasus uji, maju dan mundur",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Keterlacakan (traceability)",
+     "x": "Kemampuan menghubungkan sebuah artefak ke artefak asal dan artefak turunannya. Maju: kebutuhan, use case, skenario, kriteria penerimaan, kasus uji, kode. Mundur: kasus uji kembali ke kebutuhan dan pemangku kepentingan. ISO/IEC/IEEE 29148:2018 mensyaratkan keterlacakan dua arah."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 190\"><title>Rantai keterlacakan dari kebutuhan sampai kasus uji, dua arah</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-ungu\" x=\"16\" y=\"70\" width=\"118\" height=\"56\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"75\" y=\"94\" text-anchor=\"middle\">Keb-F</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"75\" y=\"112\" text-anchor=\"middle\">T2</text><line class=\"garis\" x1=\"134\" y1=\"90\" x2=\"156\" y2=\"90\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"156\" y1=\"106\" x2=\"134\" y2=\"106\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"156\" y=\"70\" width=\"118\" height=\"56\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"215\" y=\"94\" text-anchor=\"middle\">Use case</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"215\" y=\"112\" text-anchor=\"middle\">T3</text><line class=\"garis\" x1=\"274\" y1=\"90\" x2=\"296\" y2=\"90\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"296\" y1=\"106\" x2=\"274\" y2=\"106\" marker-end=\"url(#pn)\"/><rect class=\"isi-toska\" x=\"296\" y=\"70\" width=\"118\" height=\"56\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"355\" y=\"94\" text-anchor=\"middle\">Skenario</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"355\" y=\"112\" text-anchor=\"middle\">T3</text><line class=\"garis\" x1=\"414\" y1=\"90\" x2=\"436\" y2=\"90\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"436\" y1=\"106\" x2=\"414\" y2=\"106\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"436\" y=\"70\" width=\"118\" height=\"56\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"495\" y=\"94\" text-anchor=\"middle\">Kriteria</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"495\" y=\"112\" text-anchor=\"middle\">penerimaan · T3</text><line class=\"garis\" x1=\"554\" y1=\"90\" x2=\"576\" y2=\"90\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"576\" y1=\"106\" x2=\"554\" y2=\"106\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"576\" y=\"70\" width=\"118\" height=\"56\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"635\" y=\"94\" text-anchor=\"middle\">Kasus uji</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"635\" y=\"112\" text-anchor=\"middle\">T10</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"164\" text-anchor=\"middle\">maju: dari kebutuhan sampai kasus uji   ·   mundur: dari kasus uji kembali ke kebutuhan</text><rect class=\"isi-oranye\" x=\"436\" y=\"10\" width=\"150\" height=\"34\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"511\" y=\"32\" text-anchor=\"middle\">Keb-NF-nn</text><line class=\"garis\" x1=\"511\" y1=\"44\" x2=\"511\" y2=\"68\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"30\" text-anchor=\"start\">memberi ukuran dan ambang</text></svg>",
+     "caption": "Rantai keterlacakan. Keb-NF menyumbang ukuran dan ambang ke kriteria penerimaan, bukan use case tersendiri"
+    },
+    {
+     "t": "h",
+     "x": "Tiga pertanyaan yang menuntut keterlacakan"
     },
     {
      "t": "list",
      "urut": true,
      "items": [
-      "Assertion lemah: >= 0 atau is not None.",
-      "Seluruh tabel dalam satu for.",
-      "Mengharapkan eksepsi apa saja.",
-      "Logika domain diganti test double.",
-      "Mock untuk semua hal.",
-      "Jam sistem dibaca di dalam unit.",
-      "Test bangkitan diterima tanpa dibaca.",
-      "Kode dan test dari percakapan AI yang sama."
+      "Keb-F-07 berubah. Kasus uji mana yang harus dijalankan ulang?",
+      "UJI-05-04 gagal. Kebutuhan mana yang terdampak, dan siapa yang diberi tahu?",
+      "UC-11 sudah diimplementasi. Kebutuhan mana yang membenarkan keberadaannya?"
      ]
     },
     {
+     "t": "p",
+     "x": "Tanpa matriks, ketiganya dijawab dengan menelusuri dokumen satu per satu."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Tipe (T2)",
+      "Ditelusuri ke"
+     ],
+     "baris": [
+      [
+       "Fungsional",
+       "Use case, skenario, kriteria penerimaan, kasus uji"
+      ],
+      [
+       "Non-fungsional",
+       "Kriteria penerimaan jalur, dan keputusan arsitektur (minggu 6)"
+      ],
+      [
+       "Batasan",
+       "Keputusan rancangan pada DPPL"
+      ],
+      [
+       "Aturan domain",
+       "Invarian yang diperiksa di dalam skenario"
+      ]
+     ],
+     "caption": "Tipe kebutuhan menentukan tujuan penelusurannya. Hanya baris bertipe Fungsional yang wajib muncul pada matriks T3"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Artefak",
+      "Pola ID",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "Kebutuhan fungsional",
+       "Keb-F-nn",
+       "Keb-F-03"
+      ],
+      [
+       "Kebutuhan non-fungsional",
+       "Keb-NF-nn",
+       "Keb-NF-02"
+      ],
+      [
+       "Use case",
+       "UC-nn",
+       "UC-05"
+      ],
+      [
+       "Skenario",
+       "SK-⟨uc⟩-nn",
+       "SK-05-04"
+      ],
+      [
+       "Kriteria penerimaan",
+       "KP-⟨uc⟩-nn",
+       "KP-05-04"
+      ],
+      [
+       "Kasus uji",
+       "UJI-⟨uc⟩-nn",
+       "UJI-05-04"
+      ]
+     ],
+     "caption": "Konvensi penomoran, berlaku dari T3 sampai T10 dan sama dengan templat SKPL di responsi R3"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Keb-F",
+      "Use case",
+      "Skenario",
+      "Jenis jalur",
+      "KP"
+     ],
+     "baris": [
+      [
+       "Keb-F-03",
+       "UC-05",
+       "SK-05-01",
+       "Normal",
+       "KP-05-01"
+      ],
+      [
+       "Keb-F-03",
+       "UC-05",
+       "SK-05-03",
+       "Eksepsi (masukan)",
+       "KP-05-03"
+      ],
+      [
+       "Keb-F-03",
+       "UC-05",
+       "SK-05-04",
+       "Eksepsi (eksternal)",
+       "KP-05-04"
+      ],
+      [
+       "Keb-F-07",
+       "UC-08",
+       "SK-08-01",
+       "Normal",
+       "KP-08-01"
+      ]
+     ],
+     "caption": "Bentuk matriks T3. Tiap Keb-F muncul minimal sekali; tiap use case minimal tiga kali"
+    },
+    {
+     "t": "h",
+     "x": "Membaca baris yang kosong"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Pola",
+      "Artinya"
+     ],
+     "baris": [
+      [
+       "Keb-F tanpa baris",
+       "Tidak termodelkan"
+      ],
+      [
+       "Use case tanpa Keb-F",
+       "Lingkup bertambah tanpa dasar"
+      ],
+      [
+       "Use case dengan kurang dari tiga baris",
+       "Jalur eksepsi belum ditulis"
+      ],
+      [
+       "Bila … maka tanpa baris eksepsi",
+       "Perilaku tak diinginkan tidak dirancang"
+      ]
+     ],
+     "caption": "Baris kosong adalah temuan yang ditindaklanjuti, bukan kolom yang belum sempat diisi"
+    },
+    {
      "t": "contoh",
-     "judul": "Tiga pertanyaan penutup",
-     "soal": "(1) Fungsi Anda membaca jam sistem. Test double apa yang diperlukan? (2) Test suite lulus dengan coverage 100%. Sebutkan dua alasan cacat masih dapat lolos. (3) Mengapa percakapan AI yang menulis kode tidak boleh menulis test-nya?",
-     "langkah": [
+     "judul": "Menemukan empat temuan pada matriks",
+     "soal": [
       {
-       "judul": "(1)",
-       "x": "Jam diganti lewat seam parameter: tanggal diteruskan sebagai argumen dari batas sistem. Bila kode terlanjur membaca jam sistem langsung, pakai stub atau fake jam."
-      },
-      {
-       "judul": "(2)",
-       "x": "Assertion lemah atau tidak ada, dan aturan yang tidak ditulis sebagai cabang. Mutant yang hidup juga menunjukkan test belum menangkap perubahan."
-      },
-      {
-       "judul": "(3)",
-       "x": "Salah tafsir yang sama masuk ke kode dan test, sehingga test membenarkan cacat."
+       "t": "p",
+       "x": "Cuplikan T2: Keb-F-06 (Ketika mahasiswa menekan SIMPAN, sistem harus …), Keb-F-08 (Bila SIKAD tidak menjawab, maka sistem harus …), Keb-F-09 (Ketika dosen wali membuka daftar usulan, sistem harus …), semuanya tipe F. Matriks kelompok: Keb-F-06 ke UC-06 SK-06-01 normal; Keb-F-08 ke UC-06 SK-06-02 alternatif; baris tanpa Keb-F ke UC-09 SK-09-01 normal."
       }
      ],
-     "jawaban": "(1) seam parameter; bila tidak bisa, stub atau fake jam; (2) assertion lemah dan aturan tidak tertulis; (3) kode dan test salah dengan cara yang sama."
+     "langkah": [
+      {
+       "judul": "Keb-F-09 tidak muncul",
+       "x": "Kebutuhan yatim. Tambahkan use case, atau nyatakan alasan pengecualiannya."
+      },
+      {
+       "judul": "UC-09 tanpa Keb-F",
+       "x": "Lingkup bertambah tanpa dasar. Tambahkan kebutuhannya, atau keluarkan use case-nya."
+      },
+      {
+       "judul": "UC-06 hanya dua baris",
+       "x": "Jalur eksepsi belum ditulis. Minimal dua diperlukan."
+      },
+      {
+       "judul": "Keb-F-08 berpola Bila … maka",
+       "x": "Dipetakan ke jalur alternatif, seharusnya jalur eksepsi."
+      }
+     ],
+     "jawaban": "Empat temuan: kebutuhan yatim, use case tanpa dasar, eksepsi kurang, dan Bila … maka salah jenis jalur."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Dekomposisi fungsional punya tempat sendiri",
+     "x": "Pemecahan fungsi sistem menjadi sub-fungsi berjenjang bukan di dalam diagram use case (itu kesalahan 3 di [[bab-05]]). Tempatnya: hierarki fungsi pada SKPL (minggu 5) dan pemecahan komponen pada DPPL (minggu 7 dan 9). Use case menjawab untuk siapa dan mengapa; dekomposisi menjawab terdiri atas apa."
+    },
+    {
+     "t": "p",
+     "x": "Yang dirilis pada T3: diagram use case yang dinilai dengan daftar periksa sepuluh butir, skenario lengkap (satu normal, dua eksepsi per use case), dan matriks keterlacakan dari tabel T2 sampai kriteria penerimaan. Kata benda pada skenariomu menjadi kandidat kelas analisis di [[bab-07]]."
+    }
+   ]
+  },
+  {
+   "judul": "Penulisan lain: kondisi awal dan kondisi akhir, serta diagram aktivitas berpartisi",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Slide angkatan sebelumnya menulis skenario dengan kerangka kondisi awal, aksi, aksi alternatif, dan kondisi akhir. Isinya setara dengan pemicu, pra-kondisi, langkah, dan pasca-kondisi di atas."
+    },
+    {
+     "t": "contoh",
+     "judul": "Skenario Memasukkan Barang dalam kerangka kondisi awal dan akhir",
+     "soal": "Mesin daur ulang menerima botol dan kaleng. Tuliskan skenario use case Memasukkan Barang.",
+     "langkah": [
+      {
+       "judul": "Kondisi awal",
+       "x": "Pelanggan hendak meletakkan botol atau kaleng ke mesin."
+      },
+      {
+       "judul": "Aksi",
+       "x": "Pelanggan meletakkan tiap barang. Sistem menaikkan jumlah barang diterima dan mencatat total keseluruhan. Pelanggan menekan tombol selesai. Sistem mencetak tanda terima berisi jumlah barang."
+      },
+      {
+       "judul": "Aksi alternatif",
+       "x": "Barang terjepit di slot. Pelanggan diberi informasi, operator diberi notifikasi, dan mesin tetap mencetak tanda terima untuk barang yang berhasil masuk."
+      },
+      {
+       "judul": "Kondisi akhir",
+       "x": "Use case selesai setelah tombol selesai ditekan."
+      }
+     ],
+     "jawaban": "Skenario dengan empat bagian: kondisi awal, aksi, aksi alternatif, kondisi akhir."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "x": "Dua versi jumlah skenario. Slide sebelumnya menganjurkan sebanyak mungkin, terutama untuk use case berisiko tinggi atau menarik. Aturan T3 tahun ini lebih ketat: satu normal, minimal dua eksepsi. Skenario juga mempermudah penyusunan kasus uji."
+    },
+    {
+     "t": "h",
+     "x": "Diagram untuk use case yang rumit"
+    },
+    {
+     "t": "p",
+     "x": "Bila use case banyak dan punya banyak alternatif, skenario dalam teks menjadi tidak praktis. Tiga diagram dapat membantu: diagram statechart (state dan transisi di dalam use case), diagram aktivitas (urutan aksi, bentuk yang lebih umum dari diagram transisi state), dan diagram interaksi (interaksi antar instansiasi aktor dan use case)."
+    },
+    {
+     "t": "p",
+     "x": "Diagram aktivitas menggambarkan urutan proses prosedural, proses bisnis, atau alur kerja. Mirip diagram alir, tetapi dapat menyatakan perilaku paralel atau konkuren, yang tidak dikenal diagram alir. Satu aksi dapat didekomposisi menjadi diagram aktivitas bagian (subsidiary), dan diagram dapat dipartisi menurut siapa yang melakukan apa."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 220\"><title>Diagram aktivitas dengan partisi: aksi Mahasiswa di jalur atas, reaksi Sistem di jalur bawah</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"10\" y=\"20\" width=\"700\" height=\"90\" rx=\"6\"/><rect class=\"kotak\" x=\"10\" y=\"110\" width=\"700\" height=\"90\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"28\" y=\"44\" text-anchor=\"start\">Mahasiswa</text><text class=\"teks tebal teks-kecil\" x=\"28\" y=\"134\" text-anchor=\"start\">Sistem</text><rect class=\"isi-biru\" x=\"40\" y=\"52\" width=\"100\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"90\" y=\"77\" text-anchor=\"middle\">Memilih menu</text><rect class=\"isi-toska\" x=\"152\" y=\"142\" width=\"100\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"202\" y=\"167\" text-anchor=\"middle\">Menampilkan form</text><rect class=\"isi-biru\" x=\"264\" y=\"52\" width=\"100\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"314\" y=\"77\" text-anchor=\"middle\">Mengisi kode</text><rect class=\"isi-toska\" x=\"376\" y=\"142\" width=\"100\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"426\" y=\"167\" text-anchor=\"middle\">Menampilkan detail</text><rect class=\"isi-biru\" x=\"488\" y=\"52\" width=\"100\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"538\" y=\"77\" text-anchor=\"middle\">Menekan SIMPAN</text><rect class=\"isi-toska\" x=\"600\" y=\"142\" width=\"100\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"650\" y=\"167\" text-anchor=\"middle\">Menyimpan usulan</text><line class=\"garis\" x1=\"140\" y1=\"72\" x2=\"152\" y2=\"162\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"252\" y1=\"162\" x2=\"264\" y2=\"72\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"364\" y1=\"72\" x2=\"376\" y2=\"162\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"476\" y1=\"162\" x2=\"488\" y2=\"72\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"588\" y1=\"72\" x2=\"600\" y2=\"162\" marker-end=\"url(#pn)\"/></svg>",
+     "caption": "Skenario Mengajukan Usulan sebagai diagram aktivitas berpartisi. Tiap jalur menunjukkan pelaku aksi"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Partisi sama gunanya dengan tabel dua kolom aksi aktor dan reaksi sistem: keduanya memperlihatkan siapa melakukan apa."
     }
    ]
   }
  ],
  "ringkasan": [
-  "Unit test otomatis: fungsi uji, assertion, test runner, laporan; pola Arrange, Act, Assert; cepat, terisolasi, dapat diulang, memeriksa sendiri.",
-  "Satu tabel menjadi satu fungsi uji berparameter dengan ID tiap baris; jalur eksepsi memakai eksepsi bernama.",
-  "Test double lima jenis: dummy, stub, spy, mock, fake; ganti batas sistem, bukan logika domain; utamakan verifikasi keadaan.",
-  "Test double menutupi cacat pada kontrak yang digantikannya; test yang menangkapnya adalah pengujian integrasi.",
-  "Tiga sumber oracle: tersirat, spesifikasi (property), perilaku saat ini; property diturunkan dari spesifikasi.",
-  "Test dari AI yang melihat kode cenderung membenarkan cacat; spesifikasi di prompt, pembuat berbeda, periksa tangan, jalankan pada mutant."
+  "Jalur alternatif mencapai tujuan; jalur eksepsi tidak.",
+  "Tiap use case: satu jalur normal, minimal dua jalur eksepsi (masukan dan eksternal), alternatif sebanyak yang ada.",
+  "Tiap jalur menghasilkan minimal satu kriteria penerimaan berbentuk Diberikan, ketika, maka.",
+  "Slot non-fungsional pindah utuh ke Diberikan, ketika, dan maka.",
+  "Irisan vertikal adalah unit kerja sprint; use case tetap menjadi peta.",
+  "Baris kosong pada matriks keterlacakan adalah temuan yang harus ditindaklanjuti."
  ],
  "flashcard": [
   {
-   "jenis": "konsep",
-   "depan": "Arrange, Act, Assert",
-   "belakang": "Siapkan keadaan, jalankan unit, bandingkan hasil dengan expected."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Empat sifat unit test yang baik",
-   "belakang": "Cepat, terisolasi, dapat diulang, memeriksa sendiri."
+   "jenis": "istilah",
+   "depan": "Skenario",
+   "belakang": "Satu penelusuran konkret melalui sebuah use case, dengan pemicu, pra-kondisi, langkah, dan pasca-kondisi."
   },
   {
    "jenis": "istilah",
-   "depan": "Test driver dan stub",
-   "belakang": "Driver memanggil unit yang diuji; stub dipanggil unit dan menjawab tetap; bersama disebut scaffolding."
+   "depan": "Aliran kejadian",
+   "belakang": "Uraian langkah demi langkah pelaksanaan use case; satu aliran dasar plus aliran lain."
   },
   {
    "jenis": "istilah",
-   "depan": "Fixture",
-   "belakang": "Persiapan bersama yang dipanggil ulang sebelum tiap fungsi uji yang memintanya."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Lima test double",
-   "belakang": "Dummy, stub, spy, mock, fake."
+   "depan": "Irisan (slice)",
+   "belakang": "Potongan vertikal berisi satu atau beberapa skenario yang bisa diimplementasi dan diuji utuh; menembus antarmuka sampai penyimpanan."
   },
   {
    "jenis": "istilah",
-   "depan": "Seam",
-   "belakang": "Tempat test double dipasang: lewat parameter atau pada batas modul."
+   "depan": "Keterlacakan",
+   "belakang": "Kemampuan menghubungkan artefak ke asal dan turunannya, maju dan mundur (ISO/IEC/IEEE 29148:2018)."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "Bentuk kriteria penerimaan",
+   "belakang": "Diberikan ⟨keadaan awal⟩, ketika ⟨aksi⟩, maka ⟨hasil teramati⟩."
   },
   {
    "jenis": "konsep",
-   "depan": "Kapan mock tidak dipakai",
-   "belakang": "Untuk logika domain, dan bila verifikasi keadaan cukup."
+   "depan": "Apa beda alternatif dan eksepsi?",
+   "belakang": "Alternatif: tujuan tercapai lewat cara lain. Eksepsi: tujuan tidak tercapai, sistem tetap berperilaku terdefinisi."
   },
   {
    "jenis": "konsep",
-   "depan": "Flaky test",
-   "belakang": "Hasil berubah tanpa kode berubah, misalnya karena membaca jam sistem; teruskan jam sebagai parameter."
+   "depan": "Berapa skenario minimal per use case (T3)?",
+   "belakang": "Satu normal, sebanyak yang ada untuk alternatif, minimal dua eksepsi (masukan dan eksternal)."
   },
   {
    "jenis": "konsep",
-   "depan": "Tiga sumber oracle",
-   "belakang": "Tersirat (fuzzing), spesifikasi (property), perilaku saat ini (pembangkit dari kode)."
-  },
-  {
-   "jenis": "istilah",
-   "depan": "Property-based testing",
-   "belakang": "Manusia menulis pernyataan yang benar untuk semua masukan; alat membangkitkan masukan dan melakukan shrinking."
+   "depan": "Mengapa skenario harus punya pasca-kondisi?",
+   "belakang": "Tanpa pasca-kondisi tidak ada yang bisa diperiksa setelah langkah terakhir, jadi tidak dapat diuji."
   },
   {
    "jenis": "konsep",
-   "depan": "Alur memakai AI untuk test",
-   "belakang": "Spesifikasi di prompt, pembuat berbeda, usul partisi, periksa tangan, mutant, catat di AI-USAGE.md."
+   "depan": "Pola ID artefak",
+   "belakang": "Keb-F-nn, Keb-NF-nn, UC-nn, SK-uc-nn, KP-uc-nn, UJI-uc-nn."
   },
   {
    "jenis": "konsep",
-   "depan": "Pencegahan parameter tertukar",
-   "belakang": "Parameter hanya-nama pada konstruksi, supaya pemanggilan posisional memicu TypeError."
+   "depan": "Apa arti use case tanpa Keb-F di matriks?",
+   "belakang": "Lingkup bertambah tanpa dasar: tambahkan kebutuhannya atau keluarkan use case."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Slot NF ke kriteria penerimaan",
+   "belakang": "Kondisi atau beban ke Diberikan; pemicu ke ketika; respons, ukuran, ambang ke maka."
   }
  ],
  "soal": [
@@ -780,19 +861,19 @@
    "id": "b06-1",
    "level": 1,
    "tipe": "pg",
-   "soal": "Test double yang mengembalikan jawaban tetap dan juga mencatat pemanggilannya ke daftar disebut",
+   "soal": "Pada use case Mengunduh Laporan, pengguna biasanya memilih periode lalu menekan Unduh. Jalur lain: pengguna memilih periode lewat kalender, bukan mengetik, dan laporan tetap terunduh. Jalur ini termasuk",
    "pilihan": [
-    "dummy",
-    "stub",
-    "spy",
-    "fake"
+    "Jalur normal",
+    "Jalur alternatif",
+    "Jalur eksepsi",
+    "Pra-kondisi"
    ],
-   "jawaban": "spy",
-   "pembahasan": "Stub hanya menjawab tetap. Spy adalah stub yang mencatat pemanggilan. Mock memeriksa harapan, fake adalah implementasi sederhana yang bekerja."
+   "jawaban": "Jalur alternatif",
+   "pembahasan": "Tujuan aktor tetap tercapai lewat cara lain, jadi jalur alternatif. Jalur eksepsi baru muncul bila tujuan tidak tercapai."
   },
   {
    "id": "b06-2",
-   "level": 2,
+   "level": 1,
    "tipe": "benar-salah",
    "soal": [
     {
@@ -802,47 +883,46 @@
     {
      "t": "list",
      "items": [
-      "A. Test untuk jalur eksepsi sebaiknya mengharapkan Exception apa saja.",
-      "B. Test yang memakai stub untuk hitung_denda dapat tetap lulus walau urutan argumen tertukar.",
-      "C. Fungsi yang membaca date.today() sebaiknya menerima tanggal sebagai parameter supaya test dapat diulang.",
-      "D. Test yang dibangkitkan dari kode yang cacat adalah bukti kode itu benar."
+      "A. Satu use case menghasilkan tepat satu skenario.",
+      "B. Tiap use case wajib punya minimal dua jalur eksepsi pada T3.",
+      "C. Kebutuhan berpola Bila … maka sebaiknya muncul sebagai jalur eksepsi.",
+      "D. Kriteria penerimaan non-fungsional memerlukan ukuran dan ambang."
      ]
     }
    ],
-   "jawaban": "A salah, B benar, C benar, D salah",
-   "pembahasan": "A: gunakan eksepsi bernama. D: assertion bangkitan berarti kode melakukan ini, bukan seharusnya."
+   "jawaban": "A salah, B benar, C benar, D benar",
+   "pembahasan": "A salah: satu use case menghasilkan beberapa skenario. B sesuai ketentuan T3: satu kegagalan masukan dan satu kegagalan eksternal."
   },
   {
    "id": "b06-3",
    "level": 2,
-   "tipe": "isian",
-   "soal": "Sebutkan nama fungsi pada kerangka pytest yang dipakai untuk memastikan sebuah eksepsi bernama dilempar.",
+   "tipe": "hitungan",
+   "soal": "Sebuah matriks keterlacakan memuat use case UC-02 dengan baris: SK-02-01 (normal), SK-02-02 (alternatif), SK-02-03 (eksepsi masukan). Aturan T3: tiap use case punya satu normal dan minimal dua eksepsi. Berapa jalur eksepsi minimal yang masih harus ditambahkan?",
    "cek": [
     {
-     "label": "Fungsi",
-     "teks": [
-      "pytest.raises",
-      "raises"
-     ]
+     "label": "Eksepsi tambahan minimal",
+     "nilai": 1
     }
    ],
-   "jawaban": "pytest.raises",
-   "pembahasan": "pytest.raises dipakai sebagai konteks with. Padanannya assertThrows di Java dan toThrow() di JavaScript."
+   "jawaban": "1",
+   "pembahasan": "Baru ada satu eksepsi (masukan). Dibutuhkan dua, termasuk satu kegagalan eksternal, jadi tambahkan satu."
   },
   {
    "id": "b06-4",
-   "level": 3,
-   "tipe": "hitungan",
-   "soal": "Dengan kebijakan umum (Rp1.000 per hari, ambang 30, tambahan Rp5.000), layanan kembalikan dipanggil untuk jatuh tempo 2 Nov 2026 dan hari_ini 7 Nov 2026 pada buku berharga Rp80.000. Berapa rupiah denda yang dikembalikan?",
+   "level": 2,
+   "tipe": "isian",
+   "soal": "Kebutuhan: pelanggan menekan Bayar saat saldo kurang, lalu sistem menolak dan menampilkan alasan. Kalimat itu akan ditulis sebagai kriteria penerimaan berbentuk Diberikan ..., ... , maka .... Kata apa yang membuka klausa untuk aksi pelanggan (menekan Bayar)?",
    "cek": [
     {
-     "label": "Denda",
-     "nilai": 5000,
-     "satuan": "rupiah"
+     "label": "Kata pembuka klausa pemicu",
+     "teks": [
+      "ketika",
+      "when"
+     ]
     }
    ],
-   "jawaban": "5000",
-   "pembahasan": "Terlambat 5 hari, 5 × 1.000 = 5.000. Belum melewati ambang 30 dan di bawah harga buku."
+   "jawaban": "Diberikan saldo kurang, ketika pelanggan menekan Bayar, maka sistem menolak pembayaran dan menampilkan alasan.",
+   "pembahasan": "Bentuk baku: Diberikan keadaan awal, ketika aksi, maka hasil teramati. Pemicu ada di klausa ketika."
   }
  ]
 }
