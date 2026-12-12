@@ -7,6 +7,7 @@ const NAVI: Record<string, string> = {
   latihan: '<path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 12l2 2 4-4"/>',
   flashcard: '<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/>',
   rencana: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  cheatsheet: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
   glosarium: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
 };
 export const NAVL: Record<string, string> = {
@@ -14,6 +15,7 @@ export const NAVL: Record<string, string> = {
   latihan: "Latihan soal",
   flashcard: "Flashcard",
   rencana: "Rencana belajar",
+  cheatsheet: "Cheatsheet",
   glosarium: "Glosarium",
 };
 const du = (u?: string[]) => (u && u.length ? ` data-u="${esc(u.join(" "))}"` : ' data-u=""');
@@ -211,6 +213,13 @@ ${p.strategi ? r.mob(p.strategi) : ""}
     })
     .join("")}</ol>
 <p class="src">Contoh rencana. Sesuaikan dengan jadwalmu sendiri dan centang tugas yang sudah selesai.</p></div>`;
+}
+
+export function cheatsheet(c: Course) {
+  const r = makeRenderer(c);
+  const b = c.k.cheatsheet || [];
+  if (!b.length) return `<div class="wrap"><h1>Cheatsheet</h1><div class="empty"><b>Belum ada cheatsheet</b> untuk matkul ini.</div></div>`;
+  return `<div class="wrap"><h1>Cheatsheet</h1><p class="lead">Rumus dan aturan pemilihan yang paling sering dipakai, di satu halaman.</p>${r.blocks(b)}</div>`;
 }
 
 export function glosarium(c: Course) {

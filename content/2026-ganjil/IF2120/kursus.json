@@ -18,7 +18,11 @@
   "bab-10",
   "bab-11"
  ],
- "paket": [],
+ "paket": [
+  "paket-uas-1",
+  "paket-uas-2",
+  "paket-uas-3"
+ ],
  "rencana": true,
  "gambaranBesar": [
   {
@@ -110,6 +114,302 @@
     "Sering ada pertanyaan konsep singkat di akhir soal: pengaruh n terhadap α dan β, arti selang kepercayaan",
     "Kesimpulan saja tanpa langkah nilainya kecil"
    ]
+  }
+ ],
+ "cheatsheet": [
+  {
+   "t": "box",
+   "jenis": "penting",
+   "x": "Isi yang layak disalin ke cheatsheet tulisan tangan untuk UAS (1 lembar HVS, tabel distribusi dibagikan). Urutannya: tabel pemilihan dulu, baru rumus."
+  },
+  {
+   "t": "h",
+   "x": "Memilih distribusi"
+  },
+  {
+   "t": "tabel",
+   "kepala": [
+    "Yang ditaksir atau diuji",
+    "Syarat",
+    "Pakai"
+   ],
+   "baris": [
+    [
+     "μ",
+     "σ diketahui, atau n ≥ 30",
+     "z"
+    ],
+    [
+     "μ",
+     "σ tidak diketahui, n < 30, populasi normal",
+     "t, v = n − 1"
+    ],
+    [
+     "μ₁ − μ₂",
+     "σ₁, σ₂ diketahui (atau n besar)",
+     "z"
+    ],
+    [
+     "μ₁ − μ₂",
+     "σ tidak diketahui, dianggap sama",
+     "t pooled, v = n₁ + n₂ − 2"
+    ],
+    [
+     "μ₁ − μ₂",
+     "σ tidak diketahui, tidak sama",
+     "t Welch"
+    ],
+    [
+     "μ_D",
+     "data berpasangan",
+     "t, v = n − 1"
+    ],
+    [
+     "p atau p₁ − p₂",
+     "n besar",
+     "z"
+    ],
+    [
+     "σ²",
+     "populasi normal",
+     "χ², v = n − 1"
+    ],
+    [
+     "σ₁²/σ₂²",
+     "dua populasi normal",
+     "F(n₁ − 1, n₂ − 1)"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "x": "Bab 8: distribusi sampel"
+  },
+  {
+   "t": "rumus",
+   "nama": "Rataan sampel",
+   "tex": "Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}",
+   "kapan": "n ≥ 30 (dalil limit pusat) atau populasi normal"
+  },
+  {
+   "t": "rumus",
+   "nama": "Selisih dua rataan",
+   "tex": "Z=\\frac{(\\bar X_1-\\bar X_2)-(\\mu_1-\\mu_2)}{\\sqrt{\\sigma_1^2/n_1+\\sigma_2^2/n_2}}",
+   "kapan": "variansinya dijumlah walau rataannya dikurangi"
+  },
+  {
+   "t": "rumus",
+   "nama": "Variansi sampel",
+   "tex": "s^2=\\frac{\\sum(x_i-\\bar x)^2}{n-1}=\\frac{n\\sum x_i^2-(\\sum x_i)^2}{n(n-1)}"
+  },
+  {
+   "t": "rumus",
+   "nama": "Statistik χ²",
+   "tex": "\\chi^2=\\frac{(n-1)S^2}{\\sigma^2},\\quad v=n-1"
+  },
+  {
+   "t": "rumus",
+   "nama": "Statistik t",
+   "tex": "T=\\frac{\\bar X-\\mu}{S/\\sqrt n},\\quad v=n-1"
+  },
+  {
+   "t": "rumus",
+   "nama": "Statistik F",
+   "tex": "F=\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2},\\quad f_{1-\\alpha}(v_1,v_2)=\\frac{1}{f_\\alpha(v_2,v_1)}",
+   "kapan": "v₁ dan v₂ ditukar saat membalik"
+  },
+  {
+   "t": "h",
+   "x": "Bab 9: penaksir (selang kepercayaan)"
+  },
+  {
+   "t": "rumus",
+   "nama": "μ, σ diketahui",
+   "tex": "\\bar x\\pm z_{\\alpha/2}\\frac{\\sigma}{\\sqrt n},\\qquad n=\\left(\\frac{z_{\\alpha/2}\\,\\sigma}{e}\\right)^2",
+   "kapan": "n dibulatkan ke atas"
+  },
+  {
+   "t": "rumus",
+   "nama": "μ, σ tidak diketahui",
+   "tex": "\\bar x\\pm t_{\\alpha/2}\\frac{s}{\\sqrt n}"
+  },
+  {
+   "t": "rumus",
+   "nama": "Selang prediksi",
+   "tex": "\\bar x\\pm t_{\\alpha/2}\\,s\\sqrt{1+\\tfrac1n}",
+   "kapan": "untuk satu pengamatan baru; dengan σ diketahui pakai z dan σ"
+  },
+  {
+   "t": "rumus",
+   "nama": "Selang toleransi",
+   "tex": "\\bar x\\pm k\\,s",
+   "kapan": "k dari tabel toleransi"
+  },
+  {
+   "t": "rumus",
+   "nama": "Dua rataan, pooled",
+   "tex": "(\\bar x_1-\\bar x_2)\\pm t_{\\alpha/2}\\,s_p\\sqrt{\\tfrac1{n_1}+\\tfrac1{n_2}},\\quad s_p^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}"
+  },
+  {
+   "t": "rumus",
+   "nama": "Dua rataan, Welch",
+   "tex": "v=\\frac{(s_1^2/n_1+s_2^2/n_2)^2}{\\frac{(s_1^2/n_1)^2}{n_1-1}+\\frac{(s_2^2/n_2)^2}{n_2-1}}"
+  },
+  {
+   "t": "rumus",
+   "nama": "Berpasangan",
+   "tex": "\\bar d\\pm t_{\\alpha/2}\\frac{s_d}{\\sqrt n}"
+  },
+  {
+   "t": "rumus",
+   "nama": "Proporsi",
+   "tex": "\\hat p\\pm z_{\\alpha/2}\\sqrt{\\frac{\\hat p\\hat q}{n}},\\qquad n=\\frac{z_{\\alpha/2}^2\\,\\hat p\\hat q}{e^2}\\;\\left(\\text{tanpa }\\hat p:\\ \\frac{z_{\\alpha/2}^2}{4e^2}\\right)"
+  },
+  {
+   "t": "rumus",
+   "nama": "Dua proporsi",
+   "tex": "(\\hat p_1-\\hat p_2)\\pm z_{\\alpha/2}\\sqrt{\\frac{\\hat p_1\\hat q_1}{n_1}+\\frac{\\hat p_2\\hat q_2}{n_2}}"
+  },
+  {
+   "t": "rumus",
+   "nama": "Variansi",
+   "tex": "\\frac{(n-1)s^2}{\\chi^2_{\\alpha/2}}<\\sigma^2<\\frac{(n-1)s^2}{\\chi^2_{1-\\alpha/2}}"
+  },
+  {
+   "t": "rumus",
+   "nama": "Rasio variansi",
+   "tex": "\\frac{s_1^2}{s_2^2}\\frac{1}{f_{\\alpha/2}(v_1,v_2)}<\\frac{\\sigma_1^2}{\\sigma_2^2}<\\frac{s_1^2}{s_2^2}f_{\\alpha/2}(v_2,v_1)"
+  },
+  {
+   "t": "h",
+   "x": "Bab 10: tes hipotesa"
+  },
+  {
+   "t": "p",
+   "x": "Langkah yang dinilai: H₀ dan H₁ → α → statistik uji → daerah kritis atau nilai-P → keputusan → kesimpulan dalam kalimat. Kesimpulan saja nilainya kecil."
+  },
+  {
+   "t": "tabel",
+   "kepala": [
+    "H₁",
+    "Daerah kritis (z)",
+    "Nilai-P"
+   ],
+   "baris": [
+    [
+     "μ > μ₀",
+     "z > z_α",
+     "P(Z > z)"
+    ],
+    [
+     "μ < μ₀",
+     "z < −z_α",
+     "P(Z < z)"
+    ],
+    [
+     "μ ≠ μ₀",
+     "|z| > z_{α/2}",
+     "2P(Z > |z|)"
+    ]
+   ]
+  },
+  {
+   "t": "rumus",
+   "nama": "α dan β",
+   "tex": "\\alpha=P(\\text{tolak }H_0\\mid H_0\\text{ benar}),\\quad \\beta=P(\\text{terima }H_0\\mid H_1\\text{ benar}),\\quad \\text{power}=1-\\beta",
+   "kapan": "β dihitung dengan μ alternatif; n naik → α dan β turun"
+  },
+  {
+   "t": "rumus",
+   "nama": "Uji proporsi",
+   "tex": "z=\\frac{x-np_0}{\\sqrt{np_0q_0}}"
+  },
+  {
+   "t": "rumus",
+   "nama": "Uji dua proporsi",
+   "tex": "z=\\frac{\\hat p_1-\\hat p_2}{\\sqrt{\\hat p\\hat q\\left(\\tfrac1{n_1}+\\tfrac1{n_2}\\right)}},\\quad \\hat p=\\frac{x_1+x_2}{n_1+n_2}",
+   "kapan": "p̂ gabungan hanya untuk uji, bukan untuk selang"
+  },
+  {
+   "t": "rumus",
+   "nama": "Uji variansi",
+   "tex": "\\chi^2=\\frac{(n-1)s^2}{\\sigma_0^2},\\qquad f=\\frac{s_1^2}{s_2^2}"
+  },
+  {
+   "t": "rumus",
+   "nama": "Uji χ² data kategori",
+   "tex": "\\chi^2=\\sum\\frac{(o-e)^2}{e},\\quad e=\\frac{(\\text{total baris})(\\text{total kolom})}{\\text{total}}",
+   "kapan": "kecocokan: v = k − 1 (− parameter ditaksir); kebebasan dan homogenitas: v = (r − 1)(c − 1); setiap e ≥ 5"
+  },
+  {
+   "t": "h",
+   "x": "Bab 11: regresi dan korelasi"
+  },
+  {
+   "t": "rumus",
+   "nama": "Jumlah kuadrat",
+   "tex": "S_{xx}=\\sum x^2-\\frac{(\\sum x)^2}{n},\\ S_{yy}=\\sum y^2-\\frac{(\\sum y)^2}{n},\\ S_{xy}=\\sum xy-\\frac{\\sum x\\sum y}{n}"
+  },
+  {
+   "t": "rumus",
+   "nama": "Garis regresi",
+   "tex": "b=\\frac{S_{xy}}{S_{xx}}=\\frac{n\\sum xy-\\sum x\\sum y}{n\\sum x^2-(\\sum x)^2},\\qquad a=\\bar y-b\\bar x",
+   "kapan": "garis selalu melalui (x̄, ȳ)"
+  },
+  {
+   "t": "rumus",
+   "nama": "Galat dan determinasi",
+   "tex": "SSE=S_{yy}-bS_{xy},\\quad SST=S_{yy},\\quad R^2=1-\\frac{SSE}{SST}"
+  },
+  {
+   "t": "rumus",
+   "nama": "Korelasi",
+   "tex": "r=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}=b\\sqrt{\\frac{S_{xx}}{S_{yy}}},\\quad R^2=r^2",
+   "kapan": "tanda r sama dengan tanda b"
+  },
+  {
+   "t": "rumus",
+   "nama": "Transformasi",
+   "tex": "y=\\alpha e^{\\beta x}\\Rightarrow \\ln y=\\ln\\alpha+\\beta x;\\qquad y=\\alpha x^\\beta\\Rightarrow \\ln y=\\ln\\alpha+\\beta\\ln x"
+  },
+  {
+   "t": "h",
+   "x": "Membaca tabel"
+  },
+  {
+   "t": "tabel",
+   "kepala": [
+    "Tabel",
+    "Isi",
+    "Hati-hati"
+   ],
+   "baris": [
+    [
+     "z (A.3)",
+     "luas di kiri z",
+     "luas kanan = 1 − tabel; dua arah: cari luas kiri 1 − α/2"
+    ],
+    [
+     "t (A.4)",
+     "t_α: luas α di kanan",
+     "dua arah α = 0,01 → kolom 0,005"
+    ],
+    [
+     "χ² (A.5)",
+     "χ²_α: luas α di kanan",
+     "batas bawah selang memakai kolom 1 − α/2"
+    ],
+    [
+     "F (A.6)",
+     "f_α: luas α di kanan",
+     "ekor kiri lewat 1/f_α(v₂, v₁)"
+    ]
+   ]
+  },
+  {
+   "t": "box",
+   "jenis": "jebakan",
+   "x": "Tiga kesalahan paling sering: variansi selisih dua rataan dikurangi (seharusnya dijumlah), ukuran sampel dibulatkan ke bawah (seharusnya ke atas), dan p̂ gabungan dipakai untuk selang dua proporsi (hanya untuk uji)."
   }
  ]
 }
