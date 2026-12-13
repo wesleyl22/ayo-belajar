@@ -183,6 +183,289 @@
   },
   {
    "t": "h",
+   "x": "Soal seperti apa, pakai apa"
+  },
+  {
+   "t": "tabel",
+   "kepala": [
+    "Kalau soal menyebut",
+    "Jenis soal",
+    "Pakai"
+   ],
+   "baris": [
+    [
+     "“peluang rata-rata sampel lebih dari …”, n dan σ diberikan",
+     "Peluang distribusi sampel",
+     "$z=\\frac{\\bar x-\\mu}{\\sigma/\\sqrt n}$, baca tabel z"
+    ],
+    [
+     "“peluang selisih rata-rata dua kelompok …”",
+     "Peluang selisih rataan",
+     "$z$ dengan $\\sqrt{\\sigma_1^2/n_1+\\sigma_2^2/n_2}$"
+    ],
+    [
+     "“peluang variansi sampel melebihi …”",
+     "Peluang $s^2$",
+     "$\\chi^2=(n-1)s^2/\\sigma^2$, v = n − 1"
+    ],
+    [
+     "“taksir”, “selang kepercayaan 95%”, “batas atas/bawah”",
+     "Selang kepercayaan",
+     "titik ± (nilai kritis) × galat baku"
+    ],
+    [
+     "“berapa sampel agar galat tidak lebih dari e”",
+     "Ukuran sampel",
+     "$n=(z_{\\alpha/2}\\sigma/e)^2$ atau $z^2\\hat p\\hat q/e^2$, bulatkan ke atas"
+    ],
+    [
+     "“sebelum–sesudah”, “orang yang sama diukur dua kali”",
+     "Berpasangan",
+     "hitung $d_i$, lalu t satu sampel pada $d$"
+    ],
+    [
+     "“apakah ada cukup bukti”, “lebih dari”, “berbeda”",
+     "Uji hipotesis",
+     "4 langkah + tabel pemilihan di atas"
+    ],
+    [
+     "“daerah penolakan $\\bar x>c$”, “peluang galat tipe I/II”",
+     "α dan β",
+     "α di μ₀, β di nilai μ alternatif"
+    ],
+    [
+     "“persentase cacat”, “proporsi pemilih”",
+     "Proporsi",
+     "z dengan $\\sqrt{p_0q_0/n}$ (uji) atau $\\sqrt{\\hat p\\hat q/n}$ (selang)"
+    ],
+    [
+     "“apakah variabilitas/keragaman …”",
+     "Variansi",
+     "χ² (satu sampel) atau F (dua sampel)"
+    ],
+    [
+     "tabel baris × kolom, “apakah saling bebas/berhubungan”",
+     "χ² kebebasan",
+     "$e=\\frac{\\text{tot baris}\\times\\text{tot kolom}}{\\text{total}}$, v = (b − 1)(k − 1)"
+    ],
+    [
+     "frekuensi teramati vs distribusi tertentu (dadu, Poisson)",
+     "χ² kecocokan",
+     "$e_i=n\\,p_i$, v = k − 1 − (parameter ditaksir)"
+    ],
+    [
+     "pasangan data (x, y), “garis regresi”, “prediksi y”",
+     "Regresi",
+     "$b=S_{xy}/S_{xx}$, $a=\\bar y-b\\bar x$"
+    ],
+    [
+     "“kekuatan hubungan”, “persen variasi dijelaskan”",
+     "Korelasi",
+     "$r=S_{xy}/\\sqrt{S_{xx}S_{yy}}$, $r^2$"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "x": "Langkah per jenis soal"
+  },
+  {
+   "t": "p",
+   "x": "Peluang distribusi sampel"
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "Tulis yang diketahui",
+     "x": "μ, σ, n, dan batas yang ditanya"
+    },
+    {
+     "judul": "Galat baku",
+     "x": "$\\sigma_{\\bar x}=\\sigma/\\sqrt n$ (dua kelompok: akar jumlah variansi)"
+    },
+    {
+     "judul": "Ubah ke z",
+     "x": "$z=(\\text{batas}-\\mu)/\\sigma_{\\bar x}$"
+    },
+    {
+     "judul": "Baca tabel",
+     "x": "tabel z memberi luas kiri; “lebih dari” = 1 − tabel"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Selang kepercayaan"
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "Pilih distribusi",
+     "x": "pakai tabel pemilihan: z, t, χ², atau F"
+    },
+    {
+     "judul": "Nilai kritis",
+     "x": "$z_{\\alpha/2}$ atau $t_{\\alpha/2,v}$; 95% → α/2 = 0,025"
+    },
+    {
+     "judul": "Galat baku",
+     "x": "misal $s/\\sqrt n$ atau $\\sqrt{\\hat p\\hat q/n}$"
+    },
+    {
+     "judul": "Bentuk selang",
+     "x": "titik − kritis·GB < parameter < titik + kritis·GB"
+    },
+    {
+     "judul": "Tafsirkan",
+     "x": "“dengan kepercayaan 95%, μ berada di antara … dan …”"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Ukuran sampel"
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "Ambil e dan tingkat kepercayaan",
+     "x": "e = galat maksimum yang diizinkan"
+    },
+    {
+     "judul": "Hitung",
+     "x": "$n=(z_{\\alpha/2}\\sigma/e)^2$; proporsi tanpa taksiran awal pakai $\\hat p=0{,}5$"
+    },
+    {
+     "judul": "Bulatkan ke atas",
+     "x": "n = 96,04 → 97"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Uji hipotesis (semua jenis)"
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "Hipotesis",
+     "x": "H₀ memuat “=”; arah H₁ dari kata soal: “lebih dari” → >, “berbeda” → ≠"
+    },
+    {
+     "judul": "α",
+     "x": "dari soal, biasanya 0,05"
+    },
+    {
+     "judul": "Statistik uji",
+     "x": "pilih z/t/χ²/F, hitung nilainya"
+    },
+    {
+     "judul": "Daerah kritis",
+     "x": "dari arah H₁ dan tabel, atau hitung nilai-P"
+    },
+    {
+     "judul": "Keputusan",
+     "x": "statistik di daerah kritis (atau P < α) → tolak H₀"
+    },
+    {
+     "judul": "Kesimpulan",
+     "x": "kalimat dalam konteks soal, bukan cuma “tolak H₀”"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Galat tipe I dan II dari batas kritis"
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "Gambar dua kurva",
+     "x": "satu berpusat di μ₀, satu di μ₁; galat baku $\\sigma/\\sqrt n$"
+    },
+    {
+     "judul": "α",
+     "x": "luas di daerah tolak dihitung pada kurva μ₀: $P(\\bar X>c\\mid\\mu_0)$"
+    },
+    {
+     "judul": "β",
+     "x": "luas di daerah terima pada kurva μ₁: $P(\\bar X\\le c\\mid\\mu_1)$"
+    },
+    {
+     "judul": "Kuasa",
+     "x": "1 − β"
+    },
+    {
+     "judul": "Efek n naik",
+     "x": "galat baku mengecil → α dan β sama-sama turun bila c disesuaikan"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "x": "χ² tabel kontingensi"
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "Hipotesis",
+     "x": "H₀: kedua klasifikasi saling bebas"
+    },
+    {
+     "judul": "Frekuensi harapan",
+     "x": "tiap sel: total baris × total kolom / total"
+    },
+    {
+     "judul": "Statistik",
+     "x": "$\\chi^2=\\sum (o-e)^2/e$"
+    },
+    {
+     "judul": "Kritis",
+     "x": "$\\chi^2_{\\alpha}$ dengan v = (b − 1)(k − 1); selalu ekor kanan"
+    },
+    {
+     "judul": "Putuskan",
+     "x": "χ² > kritis → tolak H₀, ada hubungan"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Regresi dan korelasi"
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "Tabel bantu",
+     "x": "kolom x, y, x², y², xy; jumlahkan (atau dari app Statistics kalkulator)"
+    },
+    {
+     "judul": "Jumlah kuadrat",
+     "x": "$S_{xx}=\\sum x^2-(\\sum x)^2/n$, $S_{xy}=\\sum xy-\\sum x\\sum y/n$, $S_{yy}$ serupa"
+    },
+    {
+     "judul": "Koefisien",
+     "x": "$b=S_{xy}/S_{xx}$, $a=\\bar y-b\\bar x$, tulis $\\hat y=a+bx$"
+    },
+    {
+     "judul": "Korelasi",
+     "x": "$r=S_{xy}/\\sqrt{S_{xx}S_{yy}}$, lalu $r^2$ dalam persen"
+    },
+    {
+     "judul": "Prediksi",
+     "x": "masukkan x ke $\\hat y$, hanya di dalam rentang data"
+    }
+   ]
+  },
+  {
+   "t": "h",
    "x": "Bab 8: distribusi sampel"
   },
   {
@@ -404,6 +687,27 @@
      "f_α: luas α di kanan",
      "ekor kiri lewat 1/f_α(v₂, v₁)"
     ]
+   ]
+  },
+  {
+   "t": "h",
+   "x": "Teori singkat untuk soal konsep"
+  },
+  {
+   "t": "list",
+   "items": [
+    "Dalil limit pusat: $\\bar X$ ≈ normal dengan rataan μ dan simpangan baku $\\sigma/\\sqrt n$ bila n ≥ 30, apa pun bentuk populasinya; populasi normal → untuk semua n",
+    "Penaksir tak bias: $E(\\hat\\theta)=\\theta$; di antara yang tak bias, variansi terkecil paling efisien; $s^2$ memakai n − 1 agar tak bias",
+    "Selang 95% berarti: bila sampling diulang, sekitar 95% selang memuat μ; bukan “peluang μ di selang ini 95%”",
+    "Selang melebar bila kepercayaan naik atau σ besar, menyempit bila n besar; selang prediksi lebih lebar dari selang untuk μ",
+    "Galat tipe I: tolak H₀ padahal benar (α). Galat tipe II: terima H₀ padahal salah (β). Kuasa = 1 − β",
+    "n tetap: α kecil → β besar. n naik: keduanya bisa kecil. μ sebenarnya makin jauh dari μ₀ → β makin kecil",
+    "Nilai-P: α terkecil yang masih menolak H₀; tolak bila P < α. Gagal menolak H₀ bukan bukti H₀ benar",
+    "Uji dua arah dengan α menolak H₀ tepat bila μ₀ di luar selang kepercayaan (1 − α)",
+    "χ² butuh tiap frekuensi harapan ≥ 5; bila kurang, gabungkan kategori",
+    "Kuadrat terkecil meminimalkan $\\sum(y_i-\\hat y_i)^2$; asumsi galat bebas, normal, variansi konstan",
+    "r di antara −1 dan 1, hanya mengukur hubungan linear; r = 0 belum berarti tidak ada hubungan; korelasi bukan sebab-akibat",
+    "$r^2$ = proporsi variasi y yang dijelaskan x; jangan memprediksi di luar rentang x data"
    ]
   },
   {
