@@ -1,460 +1,992 @@
 {
  "id": "bab-02",
  "nomor": 2,
- "judul": "Model proses dan cara kerja tim",
+ "judul": "Elisitasi dan perumusan kebutuhan",
  "ujian": [
   "uas"
  ],
  "prasyarat": [
   "bab-01"
  ],
- "sumber": "Slide 01x02 Model Proses dan Cara Kerja Tim: Agile First, hlm. 1–33",
- "satuKalimat": "Model proses berbeda bukan pada apakah enam persoalan dikerjakan, melainkan kapan dan seberapa sering, yang terbaca dari empat sumbu: kadens, unit komitmen, cara ketidakpastian diselesaikan, dan bukti kemajuan.",
- "jembatan": "[[bab-01]] menunjukkan bahwa yang mahal adalah memutuskan dan membuktikan. Bab ini menjawab bagaimana tim mengatur kapan keputusan diambil, lalu memperkenalkan model pertama yang kamu gambar untuk klien: activity diagram berswimlane. Isi diagram itu datang dari elisitasi di [[bab-03]].",
+ "sumber": "Slide 02x01 Elisitasi Kebutuhan (Sesi 3), hlm. 1–34; Slide 02x02 Perumusan Kebutuhan yang Dapat Diverifikasi (Sesi 4), hlm. 1–37",
+ "satuKalimat": "Elisitasi menggali pernyataan kebutuhan mentah dari pemangku kepentingan dengan teknik yang dipilih menurut jenis pengetahuannya, sambil mencatat sumber, asumsi, dan pertentangan. Pernyataan mentah dirumuskan menjadi kebutuhan bertipe (F, NF, batasan, aturan domain) dengan pola EARS, dan tiap NF diberi ukuran, ambang, dan cara ukur sehingga dapat diverifikasi.",
+ "jembatan": "Activity diagram di [[bab-01]] menggambarkan proses klien, tetapi isinya harus datang dari orang-orang di proses itu. Bab ini menjawab dari siapa dan dengan teknik apa; bagian lain bab ini mengubah pernyataan mentahnya menjadi kebutuhan yang dapat diverifikasi.",
  "bagian": [
   {
-   "judul": "Proses adalah keputusan yang disepakati beserta buktinya",
+   "judul": "Kebutuhan datang dari pemangku kepentingan, bukan dari tim",
    "blok": [
     {
-     "t": "box",
-     "jenis": "definisi",
-     "judul": "Proses",
-     "x": "Urutan keputusan yang disepakati, beserta artefak yang menjadi buktinya. Bukan diagram di dinding, dan bukan sekadar nama metodologi di proposal. Uji sederhananya: kalau seorang anggota baru masuk hari ini, dari artefak apa ia tahu apa yang sedang dikerjakan dan mengapa?"
+     "t": "p",
+     "x": "Kebutuhan sering meleset karena tiap orang menafsirkan permintaan yang sama secara masuk akal menurut dirinya sendiri. Latihan pertamanya sederhana: di samping tiap baris kebutuhan, tulis siapa yang menyampaikannya. Kalau kolom itu kosong, kebutuhan itu mungkin karangan tim."
     },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Persoalan",
-      "Pertanyaannya",
-      "Knowledge area SWEBOK v4"
-     ],
-     "baris": [
-      [
-       "Memahami masalah",
-       "Apa yang dibutuhkan, oleh siapa?",
-       "Software Requirements"
-      ],
-      [
-       "Memutuskan bentuk",
-       "Bentuk seperti apa yang memenuhinya?",
-       "Software Architecture, Software Design"
-      ],
-      [
-       "Mewujudkan",
-       "Bagaimana bentuk itu dibuat?",
-       "Software Construction"
-      ],
-      [
-       "Membuktikan",
-       "Dari mana kita tahu itu benar?",
-       "Software Testing, Software Quality"
-      ],
-      [
-       "Menyerahkan dan mengoperasikan",
-       "Bagaimana perangkat lunak sampai dan tetap hidup?",
-       "Software Engineering Operations"
-      ],
-      [
-       "Mengoordinasikan",
-       "Siapa memutuskan apa, dan tercatat di mana?",
-       "SE Management, Software Configuration Management"
-      ]
-     ],
-     "caption": "Enam persoalan yang selalu hidup; urutan baris bukan urutan pengerjaan"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Sumbu",
-      "Pertanyaannya"
-     ],
-     "baris": [
-      [
-       "Kadens",
-       "Berapa lama satu putaran penuh keenam persoalan?"
-      ],
-      [
-       "Unit komitmen",
-       "Apa yang dibekukan, dan kapan? (seluruh lingkup, satu sprint, atau tidak ada)"
-      ],
-      [
-       "Cara ketidakpastian diselesaikan",
-       "Lewat analisis di depan, atau lewat umpan balik dari artefak yang berjalan?"
-      ],
-      [
-       "Bukti kemajuan",
-       "Dokumen yang disetujui, atau increment yang berjalan?"
-      ]
-     ],
-     "caption": "Empat sumbu pembeda model proses"
-    },
-    {
-     "t": "box",
-     "jenis": "intuisi",
-     "x": "Semua model proses mengerjakan keenam persoalan. Yang berbeda hanya **kapan** dan **seberapa sering**. Jadi untuk membandingkan model, jangan hafalkan gambarnya; tanyakan empat sumbu itu."
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Kosakata Pressman",
-     "x": "Banyak buku membagi proses menjadi komunikasi, perencanaan, pemodelan, konstruksi, penyerahan (Pressman). Kenali istilahnya, tetapi itu kosakata, bukan taksonomi: kelimanya tidak sejenis dan tidak saling lepas, misalnya komunikasi terjadi di dalam konstruksi dan perencanaan tidak pernah berhenti. Kuliah ini memakai enam persoalan dan empat sumbu karena itulah yang dituntut ketika kamu harus menjustifikasi pilihan."
-    }
-   ]
-  },
-  {
-   "judul": "Katalog model: tiap model menjawab empat sumbu dengan cara berbeda",
-   "blok": [
-    {
-     "t": "tabel",
-     "kepala": [
-      "Model",
-      "Ciri utama",
-      "Kadens",
-      "Unit komitmen",
-      "Ketidakpastian",
-      "Bukti kemajuan"
-     ],
-     "baris": [
-      [
-       "Waterfall",
-       "Fase terpisah dan berurutan; lingkup dibekukan di gerbang spesifikasi",
-       "Satu putaran untuk seluruh proyek",
-       "Seluruh lingkup, di awal",
-       "Analisis di depan",
-       "Dokumen yang disetujui"
-      ],
-      [
-       "Inkremental",
-       "Fungsionalitas diserahkan bertahap: inti dulu, lalu tambahan",
-       "Per increment",
-       "Seluruh lingkup, di awal",
-       "Analisis di depan",
-       "Increment yang berjalan"
-      ],
-      [
-       "Prototyping",
-       "Kebutuhan samar dijajaki lewat artefak nyata yang sengaja dibuang",
-       "Pendek, per prototipe",
-       "Tidak ada",
-       "Umpan balik dari artefak",
-       "Pertanyaan yang terjawab"
-      ],
-      [
-       "Spiral",
-       "Tiap putaran diawali analisis risiko; iterasi diurutkan menurut risiko",
-       "Per putaran risiko",
-       "Per putaran",
-       "Analisis risiko tiap putaran",
-       "Risiko yang terselesaikan"
-      ],
-      [
-       "Scrum",
-       "Sprint satu bulan atau kurang; Product Goal, Sprint Goal, Definition of Done",
-       "Sprint, maksimal satu bulan",
-       "Sprint Goal",
-       "Umpan balik dari increment",
-       "Increment yang memenuhi DoD"
-      ]
-     ],
-     "caption": "Profil model pada empat sumbu, disusun dari penjelasan tiap model di slide (tabel ringkasan slide berupa gambar); pakai sebagai alat justifikasi, bukan hafalan"
-    },
-    {
-     "t": "list",
-     "judul": "Catatan per model",
-     "items": [
-      "Waterfall tidak menghapus persoalan memahami masalah, tetapi melarangnya setelah gerbang spesifikasi; persoalan itu membalas lewat permintaan perubahan (change request).",
-      "Waterfall masih hidup pada kontrak berlingkup terkunci dengan pembayaran per tahap, dan domain teregulasi yang menuntut jejak audit per fase (avionik, medis, sebagian sektor publik).",
-      "V-model: pada keempat sumbu identik dengan waterfall; yang ditambahkannya adalah aturan pemasangan tiap tingkat pengujian dengan tiap tingkat spesifikasi, sehingga ia aturan, bukan model, dan dapat dipasang pada kadens mana pun.",
-      "ISO/IEC/IEEE 12207 bersifat netral-model: ia mendaftar proses, tidak mengharuskan urutan.",
-      "Inkremental mencicil penyerahan (delivery), bukan pemahaman masalah.",
-      "Prototyping bukan daur hidup: ia proses memahami masalah yang meminjam alat dari proses mewujudkan, unit komitmennya nol, dan hampir tidak pernah dipakai sendirian.",
-      "Spiral adalah satu-satunya model dengan gerbang \"hentikan proyek\" sebagai keluaran yang sah."
-     ]
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 222\"><title>Waterfall, inkremental, dan iteratif</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"42\" text-anchor=\"end\">Waterfall</text><rect class=\"isi-biru\" x=\"124\" y=\"18\" width=\"154\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"201.0\" y=\"41.0\" text-anchor=\"middle\">kebutuhan</text><rect class=\"isi-biru\" x=\"284\" y=\"18\" width=\"134\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"351.0\" y=\"41.0\" text-anchor=\"middle\">rancangan</text><rect class=\"isi-biru\" x=\"424\" y=\"18\" width=\"134\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"491.0\" y=\"41.0\" text-anchor=\"middle\">kode</text><rect class=\"isi-biru\" x=\"564\" y=\"18\" width=\"114\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"621.0\" y=\"41.0\" text-anchor=\"middle\">uji</text><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"104\" text-anchor=\"end\">Inkremental</text><rect class=\"isi-hijau\" x=\"124\" y=\"80\" width=\"104\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"176.0\" y=\"103.0\" text-anchor=\"middle\">inti</text><rect class=\"isi-hijau\" x=\"234\" y=\"80\" width=\"104\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"286.0\" y=\"103.0\" text-anchor=\"middle\">tambahan 1</text><rect class=\"isi-hijau\" x=\"344\" y=\"80\" width=\"104\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"396.0\" y=\"103.0\" text-anchor=\"middle\">tambahan 2</text><rect class=\"isi-hijau\" x=\"454\" y=\"80\" width=\"104\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"506.0\" y=\"103.0\" text-anchor=\"middle\">tambahan 3</text><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"166\" text-anchor=\"end\">Iteratif</text><rect class=\"isi-ungu\" x=\"124\" y=\"142\" width=\"134\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"191.0\" y=\"165.0\" text-anchor=\"middle\">versi kasar</text><rect class=\"isi-ungu\" x=\"264\" y=\"142\" width=\"134\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"331.0\" y=\"165.0\" text-anchor=\"middle\">lebih baik</text><rect class=\"isi-ungu\" x=\"404\" y=\"142\" width=\"154\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"481.0\" y=\"165.0\" text-anchor=\"middle\">lebih baik lagi</text><text class=\"teks-redup teks-kecil\" x=\"380\" y=\"210\" text-anchor=\"middle\">Inkremental menambah potongan; iteratif menyempurnakan keseluruhan berulang kali</text></svg>",
-     "caption": "Tiga cara memotong pekerjaan (gagasan George Fairbanks)"
-    },
-    {
-     "t": "box",
-     "jenis": "definisi",
-     "judul": "Agile Manifesto",
-     "x": "Individu dan interaksi di atas proses dan kakas; perangkat lunak yang berjalan di atas dokumentasi menyeluruh; kolaborasi pelanggan di atas negosiasi kontrak; tanggap terhadap perubahan di atas mengikuti rencana. Kalimat yang paling sering dilewatkan: sisi kanan tetap bernilai, hanya sisi kiri dinilai lebih tinggi."
-    }
-   ]
-  },
-  {
-   "judul": "Scrum Guide 2020: tiga akuntabilitas, lima event, tiga artefak berkomitmen",
-   "blok": [
     {
      "t": "istilah",
-     "judul": "Istilah Scrum",
+     "judul": "Istilah elisitasi",
      "items": [
       {
-       "term": "Product Owner",
-       "arti": "Akuntabel atas nilai produk dan isi Product Backlog."
+       "term": "Kebutuhan",
+       "en": "requirement",
+       "arti": "Pernyataan tentang apa yang harus dilakukan atau dipenuhi sistem; berasal dari pihak berkepentingan; dapat diperiksa terpenuhi atau tidak."
       },
       {
-       "term": "Scrum Master",
-       "arti": "Akuntabel atas efektivitas Scrum Team."
+       "term": "Elisitasi",
+       "en": "elicitation",
+       "arti": "Bekerja bersama pemangku kepentingan untuk mempelajari domain, layanan yang dituntut, kinerja yang diharapkan, dan kendala; berjalan dua arah; keluarannya pernyataan mentah."
       },
       {
-       "term": "Developers",
-       "arti": "Akuntabilitas dalam Scrum Team yang membuat increment; bukan tim terpisah di dalam tim."
+       "term": "Pemangku kepentingan",
+       "en": "stakeholder",
+       "arti": "Siapa pun yang terpengaruh sistem, atau dapat memengaruhi keputusan tentangnya."
       },
       {
-       "term": "Definition of Done",
-       "en": "DoD",
-       "arti": "Syarat yang harus dipenuhi increment agar dianggap selesai; komitmen artefak Increment."
+       "term": "Pengetahuan tacit",
+       "en": "tacit knowledge",
+       "arti": "Pengetahuan yang dikuasai tetapi sulit dinyatakan dengan kata-kata."
+      },
+      {
+       "term": "Asumsi",
+       "arti": "Pernyataan yang disimpulkan tim, belum dikonfirmasi siapa pun."
       }
      ]
     },
     {
      "t": "tabel",
      "kepala": [
-      "Unsur",
-      "Isi menurut Scrum Guide 2020"
+      "Kesulitan khas",
+      "Artinya"
      ],
      "baris": [
       [
-       "Akuntabilitas (bukan lagi roles)",
-       "Product Owner, Scrum Master, Developers dalam satu Scrum Team"
+       "Tidak tahu",
+       "Pemangku kepentingan belum tentu tahu apa yang dibutuhkan"
       ],
       [
-       "Event (bukan lagi ceremonies)",
-       "Sprint (wadahnya), Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective"
+       "Bahasa sendiri",
+       "Tiap orang memakai istilahnya sendiri"
       ],
       [
-       "Artefak dan komitmennya",
-       "Product Backlog dengan Product Goal; Sprint Backlog dengan Sprint Goal; Increment dengan Definition of Done"
+       "Bertentangan",
+       "Antarperan bisa berbeda tuntutan"
       ],
       [
-       "Durasi sprint",
-       "Satu bulan atau kurang"
+       "Politik",
+       "Kepentingan organisasi ikut berperan"
+      ],
+      [
+       "Berubah",
+       "Kebutuhan bergeser selama analisis"
       ]
-     ],
-     "caption": "Kerangka Scrum"
-    },
-    {
-     "t": "banding",
-     "kiri": {
-      "judul": "Istilah lama yang keliru",
-      "poin": [
-       "Roles dan ceremonies",
-       "Development Team sebagai tim di dalam tim",
-       "Daily Scrum wajib menjawab tiga pertanyaan",
-       "Tidak ada yang boleh berubah selama sprint",
-       "Burndown chart adalah artefak Scrum"
-      ]
-     },
-     "kanan": {
-      "judul": "Menurut Scrum Guide 2020",
-      "poin": [
-       "Accountabilities dan events",
-       "Satu Scrum Team; Developers adalah akuntabilitas",
-       "Tiga pertanyaan tidak lagi diwajibkan",
-       "Yang dilindungi Sprint Goal; lingkup dapat dijernihkan ulang bersama PO",
-       "Bukan artefak, hanya konvensi"
-      ]
-     }
-    },
-    {
-     "t": "box",
-     "jenis": "jebakan",
-     "judul": "Lubang di profil Scrum",
-     "x": "Scrum tidak punya event, artefak, atau akuntabilitas untuk persoalan memutuskan bentuk (arsitektur). Dengan pelaksana agen kode, kecepatan menghasilkan increment naik, tetapi siapa memiliki Product Goal dan apa arti selesai tidak berubah. DoD menjadi pengaman paling penting karena di situlah syarat \"sudah ditinjau manusia\" dapat dituliskan, dan lubang memutuskan bentuk menjadi lebih berbahaya."
-    },
-    {
-     "t": "list",
-     "judul": "Proses yang diukur: empat ukuran DORA",
-     "items": [
-      "Frekuensi deployment",
-      "Lead time perubahan",
-      "Tingkat kegagalan perubahan",
-      "Waktu pemulihan",
-      "Ditambah rework rate. Versi kelas: kadens commit, umur PR, dan bagian tugas yang lolos DoD pada percobaan pertama."
      ]
     },
     {
-     "t": "banding",
-     "kiri": {
-      "judul": "Agile sebagai alasan",
-      "poin": [
-       "Tidak ada dokumen, backlog, atau DoD",
-       "Hanya kecepatan",
-       "Manifesto tidak pernah memerintahkan ini"
+     "t": "tabel",
+     "kepala": [
+      "Golongan pemangku kepentingan",
+      "Contoh pada sistem perpustakaan kampus"
+     ],
+     "baris": [
+      [
+       "Pengguna langsung",
+       "Anggota, petugas sirkulasi"
+      ],
+      [
+       "Pengguna tidak langsung",
+       "Kepala perpustakaan"
+      ],
+      [
+       "Pemilik proses bisnis",
+       "Bagian keanggotaan"
+      ],
+      [
+       "Operator dan pemelihara",
+       "Staf TI pemulih basis data"
+      ],
+      [
+       "Pemberi aturan",
+       "Aturan universitas, aturan data pribadi"
+      ],
+      [
+       "Terdampak tanpa memakai",
+       "Mahasiswa yang tertunda (misalnya kelulusannya menunggu bebas pinjam)"
       ]
-     },
-     "kanan": {
-      "judul": "Waterfall yang menyamar",
-      "poin": [
-       "Semua analisis di sprint 1–3, konstruksi di sprint 4–6, integrasi di sprint terakhir",
-       "Namanya sprint, perilakunya waterfall",
-       "Risiko tetap tertumpuk di akhir"
-      ]
-     }
+     ],
+     "caption": "Enam golongan pemangku kepentingan"
     },
     {
      "t": "box",
      "jenis": "penting",
-     "judul": "Uji pembeda anti-pola",
-     "x": "Pada akhir sprint mana pun, apakah ada sesuatu yang berjalan dan dapat diperlihatkan? Kalau tidak, itu bukan Scrum. IF2150 memakai tujuh sprint dua-mingguan yang masing-masing berakhir dengan sesuatu yang dapat diperlihatkan; DoD kelas: ada di repositori, ditinjau minimal satu anggota lain, tertelusur ke kebutuhan bernomor, dan penggunaan AI diungkapkan."
+     "x": "Daftar pemangku kepentingan adalah keluaran pertama analisis. Pemangku kepentingan tidak selalu pengguna, tidak selalu berwenang, dan tidak selalu hadir. Melewatkan satu peran berarti melewatkan kebutuhan yang hanya diketahui peran itu."
     },
     {
-     "t": "contoh",
-     "judul": "Memilih dan mempertahankan model proses",
-     "soal": "Pilih model untuk tiga kasus dan sebutkan sumbu yang menentukan: (A) sistem pelaporan wajib ke regulator, format keluaran ditetapkan undang-undang, tenggat kaku 9 bulan, klien tidak tersedia untuk pertemuan rutin; (B) aplikasi layanan baru untuk pasar yang belum terbukti, pemilik produk belum yakin fitur mana yang dipakai, anggaran 4 bulan; (C) modul kendali perangkat medis, kegagalan berakibat cedera, kebutuhan stabil tetapi bukti verifikasi harus lengkap dan tertelusur.",
-     "langkah": [
-      {
-       "judul": "Kasus A",
-       "x": "Lingkup dibekukan oleh undang-undang dan klien tidak tersedia untuk umpan balik: sumbu unit komitmen (seluruh lingkup) dan cara ketidakpastian (analisis di depan). Waterfall, atau inkremental bila ingin mencicil penyerahan. Bukan Scrum, karena umpan balik rutin dari PO tidak tersedia."
-      },
-      {
-       "judul": "Kasus B",
-       "x": "Ketidakpastian tinggi tentang fitur: sumbu cara ketidakpastian diselesaikan (umpan balik dari artefak berjalan) dan bukti kemajuan (increment). Scrum, mungkin dengan prototyping di awal. Bukan waterfall, karena membekukan lingkup yang belum dipahami."
-      },
-      {
-       "judul": "Kasus C",
-       "x": "Kebutuhan stabil tetapi bukti verifikasi harus lengkap: sumbu bukti kemajuan (dokumen dan jejak audit). Waterfall dengan V-model untuk memasangkan tingkat pengujian dengan tingkat spesifikasi; V-model juga dapat dipasang pada kadens inkremental."
-      }
-     ],
-     "jawaban": "A: waterfall atau inkremental; B: Scrum (dengan prototyping); C: waterfall + V-model. Yang dinilai adalah sumbu yang disebut, bukan nama modelnya."
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 248\"><title>Pengaruh dan kepentingan pemangku kepentingan menentukan cara melibatkannya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"80\" y=\"120\" text-anchor=\"middle\">Kepentingan</text><text class=\"teks tebal teks-kecil\" x=\"390\" y=\"22\" text-anchor=\"middle\">Pengaruh besar</text><text class=\"teks tebal teks-kecil\" x=\"600\" y=\"22\" text-anchor=\"middle\">Pengaruh kecil</text><text class=\"teks-redup teks-kecil\" x=\"150\" y=\"92\" text-anchor=\"middle\">besar</text><text class=\"teks-redup teks-kecil\" x=\"150\" y=\"182\" text-anchor=\"middle\">kecil</text><rect class=\"isi-merah\" x=\"285\" y=\"40\" width=\"210\" height=\"80\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"390.0\" y=\"77.0\" text-anchor=\"middle\">Wawancarai mendalam</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"390.0\" y=\"95.0\" text-anchor=\"middle\">libatkan saat validasi</text><rect class=\"isi-kuning\" x=\"495\" y=\"40\" width=\"210\" height=\"80\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"600.0\" y=\"77.0\" text-anchor=\"middle\">Sumber terbaik</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"600.0\" y=\"95.0\" text-anchor=\"middle\">paling sulit ditemui</text><rect class=\"isi-biru\" x=\"285\" y=\"130\" width=\"210\" height=\"80\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"390.0\" y=\"167.0\" text-anchor=\"middle\">Beri informasi berkala</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"390.0\" y=\"185.0\" text-anchor=\"middle\">contoh: kepala perpustakaan</text><rect class=\"kotak\" x=\"495\" y=\"130\" width=\"210\" height=\"80\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"600.0\" y=\"175.0\" text-anchor=\"middle\">Cukup dicatat</text><text class=\"teks-redup teks-kecil\" x=\"495\" y=\"236\" text-anchor=\"middle\">Pertentangan biasanya muncul antar sel yang berbeda</text></svg>",
+     "caption": "Matriks pengaruh (authority) dan kepentingan (stake)"
     }
    ]
   },
   {
-   "judul": "Memodelkan proses kerja klien dengan activity diagram berswimlane",
+   "judul": "Elisitasi adalah putaran pertama dari empat aktivitas rekayasa kebutuhan",
    "blok": [
     {
-     "t": "p",
-     "x": "Setelah memodelkan proses kerjamu sendiri, pekerjaan pertamamu di proyek adalah memodelkan proses kerja klien. Model adalah abstraksi yang disepakati bersama: ia membuang detail agar satu pertanyaan bisa dijawab. Satu sistem butuh beberapa model karena ada beberapa pertanyaan: siapa melakukan apa, apa berhubungan dengan apa, apa terjadi kapan."
+     "t": "tabel",
+     "kepala": [
+      "Aktivitas",
+      "Kapan dibahas"
+     ],
+     "baris": [
+      [
+       "Elisitasi",
+       "Sesi ini (minggu 2)"
+      ],
+      [
+       "Analisis dan spesifikasi",
+       "Minggu 5"
+      ],
+      [
+       "Validasi",
+       "Minggu 5"
+      ],
+      [
+       "Manajemen",
+       "Sepanjang semester"
+      ]
+     ],
+     "caption": "Empat aktivitas rekayasa kebutuhan"
     },
     {
-     "t": "istilah",
-     "judul": "Notasi activity diagram",
+     "t": "p",
+     "x": "Rekayasa kebutuhan berjalan berputar, bukan sekali jalan: tiap putaran (studi kelayakan, elisitasi, spesifikasi, validasi) menghasilkan dokumen kebutuhan yang lebih lengkap, dari kebutuhan bisnis ke kebutuhan pengguna lalu kebutuhan sistem. Di dalam elisitasi sendiri ada empat langkah yang juga berputar."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 236\"><title>Empat langkah elisitasi dan analisis yang berputar (Sommerville)</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"250\" y=\"20\" width=\"220\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"360.0\" y=\"45.0\" text-anchor=\"middle\">1. Penemuan dan pemahaman</text><rect class=\"isi-hijau\" x=\"450\" y=\"100\" width=\"220\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"560.0\" y=\"125.0\" text-anchor=\"middle\">2. Klasifikasi dan pengelompokan</text><rect class=\"isi-kuning\" x=\"250\" y=\"180\" width=\"220\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"360.0\" y=\"205.0\" text-anchor=\"middle\">3. Prioritas dan negosiasi</text><rect class=\"isi-ungu\" x=\"50\" y=\"100\" width=\"220\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"160.0\" y=\"125.0\" text-anchor=\"middle\">4. Dokumentasi</text><path class=\"garis\" d=\"M470,40 Q560,40 560,100\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M560,140 Q560,200 470,200\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M250,200 Q160,200 160,140\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M160,100 Q160,40 250,40\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"125\" text-anchor=\"middle\">berulang, tiap putaran</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"142\" text-anchor=\"middle\">makin lengkap</text></svg>",
+     "caption": "Sesi ini membahas langkah pertama"
+    }
+   ]
+  },
+  {
+   "judul": "Teknik elisitasi dipilih menurut jenis pengetahuan narasumber",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Teknik",
+      "Sesuai untuk",
+      "Kurang untuk"
+     ],
+     "baris": [
+      [
+       "Wawancara terbuka",
+       "Hal yang tak terduga",
+       "Cakupan merata"
+      ],
+      [
+       "Wawancara tertutup",
+       "Melengkapi daftar",
+       "Hal tak terduga"
+      ],
+      [
+       "Observasi kerja",
+       "Pengetahuan tacit",
+       "Kejadian langka"
+      ],
+      [
+       "Analisis dokumen",
+       "Aturan domain",
+       "Maksud pengguna"
+      ],
+      [
+       "Log dan tiket",
+       "Frekuensi keluhan",
+       "Sistem yang belum ada"
+      ],
+      [
+       "Kuesioner",
+       "Menguji dugaan",
+       "Membentuk dugaan"
+      ],
+      [
+       "Workshop",
+       "Menyelesaikan konflik",
+       "Suara minoritas"
+      ],
+      [
+       "Prototipe",
+       "Kebutuhan baru disadari",
+       "Kebutuhan nonfungsional"
+      ]
+     ],
+     "caption": "Delapan teknik elisitasi"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Jenis pengetahuan",
+      "Ciri",
+      "Teknik yang cocok"
+     ],
+     "baris": [
+      [
+       "Eksplisit",
+       "Tahu dan bisa disampaikan (aturan denda, prosedur)",
+       "Wawancara, kuesioner"
+      ],
+      [
+       "Tacit",
+       "Tahu tetapi sulit disampaikan",
+       "Observasi, prototipe"
+      ],
+      [
+       "Terlupakan",
+       "Tahu tetapi tak teringat saat ditanya",
+       "Artefak, log, tiket"
+      ],
+      [
+       "Belum ada",
+       "Belum ada yang tahu",
+       "Prototipe, percobaan"
+      ]
+     ],
+     "caption": "Dasar pemilihan teknik"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Uji cepat pengetahuan tacit: minta narasumber menuliskan caranya. Kalau tulisannya keliru dibanding yang ia kerjakan, pengetahuan itu tacit, dan wawancara saja tidak akan menangkapnya."
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Bentuk justifikasi yang diharapkan",
+     "x": "\"Teknik X dipilih karena pengetahuan yang dicari bersifat Y, sedangkan narasumber Z hanya dapat ditemui dalam kondisi W.\" Menyebut tekniknya saja hanya bernilai Satisfactory; alasannya harus menautkan teknik ke jenis pengetahuan. T2 menuntut minimal dua teknik, masing-masing dengan alasan."
+    },
+    {
+     "t": "contoh",
+     "judul": "Dari artefak ke pernyataan kebutuhan",
+     "soal": "Analisis dokumen aturan perpustakaan menemukan: kuota 10 buku per mahasiswa, denda Rp1.000 per buku per hari, koleksi TPB hanya boleh dipinjam 1 minggu. Ubah menjadi pernyataan kebutuhan.",
+     "langkah": [
+      {
+       "judul": "Kuota",
+       "x": "Sistem membatasi jumlah pinjaman aktif tiap anggota."
+      },
+      {
+       "judul": "Denda",
+       "x": "Sistem menghitung denda keterlambatan."
+      },
+      {
+       "judul": "Koleksi TPB",
+       "x": "Lama pinjam dapat berbeda untuk tiap koleksi."
+      },
+      {
+       "judul": "Catat sumbernya",
+       "x": "Kolom Sumber diisi nama dokumen dan tanggal terbitnya. Aturan ini tidak muncul dari wawancara karena bagi petugas ia latar belakang, bukan kebutuhan."
+      }
+     ],
+     "jawaban": "Tiga pernyataan kebutuhan; angkanya (10, Rp1.000, 1 minggu) adalah aturan domain yang ditegakkan sistem"
+    }
+   ]
+  },
+  {
+   "judul": "Wawancara yang baik meminta diperlihatkan, bukan menggiring",
+   "blok": [
+    {
+     "t": "langkah",
+     "judul": "Struktur wawancara 30 menit",
      "items": [
       {
-       "term": "Aksi",
-       "en": "action",
-       "arti": "Satu langkah kerja, digambar sebagai kotak bersudut bulat."
+       "judul": "Pembuka (5 menit)",
+       "x": "Sebutkan yang sudah kamu ketahui, minta koreksi."
       },
       {
-       "term": "Keputusan",
-       "en": "decision",
-       "arti": "Belah ketupat tempat alur bercabang; tiap cabang diberi syarat dalam kurung siku."
+       "judul": "Alur kerja (10 menit)",
+       "x": "Minta diperagakan langkah demi langkah."
       },
       {
-       "term": "Fork dan join",
-       "arti": "Batang tebal tempat alur dipecah menjadi beberapa alur paralel dan digabung lagi; inilah yang tidak dimiliki flowchart."
+       "judul": "Kasus sulit (10 menit)",
+       "x": "Tanyakan kejadian terakhir yang bermasalah."
       },
       {
-       "term": "Swimlane",
-       "arti": "Lajur yang menunjukkan siapa bertanggung jawab atas tiap aksi."
+       "judul": "Baca ulang (5 menit)",
+       "x": "Bacakan temuan, minta narasumber membenarkan."
       }
      ]
     },
     {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 750 420\"><title>Activity diagram berswimlane pendaftaran ulang: mahasiswa, dosen wali, petugas akademik</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"10\" width=\"230\" height=\"400\" rx=\"0\"/><text class=\"teks tebal teks-kecil\" x=\"135\" y=\"32\" text-anchor=\"middle\">Mahasiswa</text><rect class=\"kotak\" x=\"260\" y=\"10\" width=\"230\" height=\"400\" rx=\"0\"/><text class=\"teks tebal teks-kecil\" x=\"375\" y=\"32\" text-anchor=\"middle\">Dosen wali</text><rect class=\"kotak\" x=\"500\" y=\"10\" width=\"230\" height=\"400\" rx=\"0\"/><text class=\"teks tebal teks-kecil\" x=\"615\" y=\"32\" text-anchor=\"middle\">Petugas akademik</text><circle class=\"isi-teks\" cx=\"135\" cy=\"62\" r=\"8\"/><rect class=\"isi-biru\" x=\"50.0\" y=\"84\" width=\"170\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"135.0\" y=\"106.0\" text-anchor=\"middle\">Ajukan rencana studi</text><rect class=\"isi-biru\" x=\"290.0\" y=\"150\" width=\"170\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"375.0\" y=\"172.0\" text-anchor=\"middle\">Periksa rencana studi</text><polygon class=\"isi-kuning\" points=\"375,206 395,224 375,242 355,224\"/><rect class=\"isi-biru\" x=\"50.0\" y=\"210\" width=\"170\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"135.0\" y=\"232.0\" text-anchor=\"middle\">Revisi rencana studi</text><rect class=\"isi-biru\" x=\"530.0\" y=\"270\" width=\"170\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"615.0\" y=\"292.0\" text-anchor=\"middle\">Periksa pembayaran</text><polygon class=\"isi-kuning\" points=\"615,322 635,340 615,358 595,340\"/><rect class=\"isi-biru\" x=\"555.0\" y=\"372\" width=\"120\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"615.0\" y=\"394.0\" text-anchor=\"middle\">Cetak KSM</text><line class=\"garis\" x1=\"135\" y1=\"70\" x2=\"135\" y2=\"84\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M135,118 V134 H375 V150\" fill=\"none\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"375\" y1=\"184\" x2=\"375\" y2=\"206\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M355,224 H220\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"290\" y=\"216\" text-anchor=\"middle\">[ditolak]</text><path class=\"garis\" d=\"M135,210 V176 Q135,166 145,166 H288\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M395,224 H615 V270\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"500\" y=\"216\" text-anchor=\"middle\">[disetujui]</text><line class=\"garis\" x1=\"615\" y1=\"304\" x2=\"615\" y2=\"322\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"615\" y1=\"358\" x2=\"615\" y2=\"372\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"628\" y=\"368\" text-anchor=\"start\">[lunas]</text><path class=\"garis\" d=\"M595,340 H545\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"344\" text-anchor=\"end\">tunggu</text></svg>",
-     "caption": "Pendaftaran ulang: rencana studi diajukan, disetujui atau ditolak lalu direvisi, KSM dicetak setelah pembayaran lunas"
+     "t": "list",
+     "judul": "Sikap dasar dan empat kebiasaan",
+     "items": [
+      "Wawancara terbuka atau tertutup sama-sama sah, tetapi pilih sebelum masuk ruangan.",
+      "Datang tanpa prasangka tentang kebutuhan yang akan ditemukan (open-minded); buka diskusi dengan pertanyaan awal, usulan kebutuhan, atau prototipe.",
+      "Tunjukkan: minta narasumber memperlihatkan pekerjaannya.",
+      "Kejadian nyata: tanyakan kasus terakhir yang bermasalah.",
+      "Tiga lapis: mengapa penting, lalu apa akibatnya bila gagal.",
+      "Jangan menggiring: hindari \"Bapak perlu notifikasi, kan?\""
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Ucapan narasumber (mentah)",
+      "Pernyataan kebutuhan"
+     ],
+     "baris": [
+      [
+       "\"Kalau antre panjang, verifikasi saya lewati\"",
+       "Verifikasi harus cepat diselesaikan"
+      ],
+      [
+       "\"Saya tak pernah tahu buku sudah kembali\"",
+       "Petugas perlu status pengembalian terkini"
+      ],
+      [
+       "\"Kadang dendanya saya bulatkan\"",
+       "Pertanyaan terbuka: bolehkah denda dibulatkan?"
+      ],
+      [
+       "\"Tiap Jumat saya ekspor ke Excel lalu paste manual\"",
+       "Kalimat proses yang menyembunyikan satu kebutuhan; rumuskan sebagai kapabilitas, lalu konfirmasi"
+      ]
+     ],
+     "caption": "Dari transkrip ke pernyataan; pertanyaan terbuka juga dicatat"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Kebutuhan yang tidak diucapkan",
+     "x": "Dengar kalimat proses, rumuskan kalimat kapabilitas, lalu konfirmasi ke narasumber. Tanpa konfirmasi, statusnya tetap asumsi dan ditandai begitu di T2."
+    }
+   ]
+  },
+  {
+   "judul": "Catat sumber, asumsi, dan pertentangan secara terpisah",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "ID",
+      "Pernyataan mentah",
+      "Sumber (nama, peran)",
+      "Teknik",
+      "Tanggal",
+      "Prioritas"
+     ],
+     "baris": [
+      [
+       "P-01",
+       "Petugas perlu status pengembalian terkini",
+       "Bu Rina, petugas sirkulasi",
+       "Observasi",
+       "9 Sep",
+       "Must"
+      ]
+     ],
+     "caption": "Kolom wajib catatan elisitasi; tanpa kolom Sumber validasi tidak punya pijakan"
     },
     {
      "t": "banding",
      "kiri": {
-      "judul": "Model domain masalah",
+      "judul": "Kebutuhan",
       "poin": [
-       "Memakai istilah bidangnya: rencana studi, mahasiswa, pasien, diagnosis, triase",
-       "Harus tetap valid ketika solusinya berubah",
-       "Yang diminta di T1"
+       "Ada narasumber yang menyatakan atau membenarkannya",
+       "Dapat ditelusuri ke orangnya"
       ]
      },
      "kanan": {
-      "judul": "Model domain solusi",
+      "judul": "Asumsi",
       "poin": [
-       "Memakai istilah teknologi: sensor, peramban, basis data",
-       "Berubah bila teknologi berganti",
-       "Datang belakangan, saat merancang"
+       "Disimpulkan tim, belum dikonfirmasi siapa pun",
+       "Diberi tanda dan dicatat siapa yang akan mengonfirmasi",
+       "Bila belum terkonfirmasi di minggu 5, menjadi risiko proyek"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Pertentangan antarkebutuhan",
+     "x": "Bagian peminjaman menyatakan maksimum 10 buku per anggota; bagian pengembalian menyatakan maksimum 5 buku per proses. Keduanya wajar sampai diletakkan berdampingan. Log pertentangan mencatat pernyataan A, pernyataan B, pemangku kepentingan, dan status; keputusannya ada pada pemilik proses bisnis, bukan tim."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "AI terbukti membantu",
+      "poin": [
+       "Merangkum transkrip panjang dan mengelompokkan pernyataan serupa",
+       "Mengusulkan pertanyaan lanjutan",
+       "Menyimulasikan persona untuk latihan wawancara"
+      ]
+     },
+     "kanan": {
+      "judul": "AI terbukti gagal",
+      "poin": [
+       "Menangani ambiguitas: memilih satu tafsir lalu jalan terus",
+       "Mengklasifikasikan F dan NF secara konsisten",
+       "Membedakan aturan domain nyata dari yang terdengar masuk akal"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "judul": "Kebutuhan menyatakan apa, pada tiga tingkat",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Lanjutan: Perumusan kebutuhan yang dapat diverifikasi",
+     "x": "Bagian lain bab ini menghasilkan pernyataan mentah beserta sumbernya. Bab ini menulis ulang pernyataan itu agar tidak ambigu dan dapat diperiksa. Kebutuhan fungsional hasilnya menjadi masukan use case di [[bab-03]], dan kebutuhan nonfungsional menjadi masukan arsitektur di [[bab-06]]."
+    },
+    {
+     "t": "p",
+     "x": "Sesi lalu menjawab dari siapa kebutuhan datang. Sesi ini menjawab dalam bentuk apa ia ditulis. Mana dari lima kalimat ini yang dapat diverifikasi: \"sistem harus user friendly\", \"sistem melayani peminjaman dan pengembalian buku\", \"ketika Laporan Harian dipilih, sistem menampilkan rekap\", \"sistem harus cepat\", \"sistem sebaiknya mudah dikembangkan\"? Hanya yang ketiga; sisanya kabur, tidak atomik, atau objektif."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Kebutuhan",
+      "poin": [
+       "Menyatakan apa yang harus dipenuhi sistem",
+       "Contoh: denda dihitung otomatis saat pengembalian",
+       "Punya satu sumber di atasnya dan satu cara pemeriksaan di bawahnya"
+      ]
+     },
+     "kanan": {
+      "judul": "Keputusan rancangan",
+      "poin": [
+       "Menyatakan bagaimana sistem membangunnya",
+       "Contoh: denda dihitung oleh kelas FineCalculator",
+       "Tempatnya di DPPL, bukan di dokumen kebutuhan"
+      ]
+     }
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Tingkat",
+      "Isi"
+     ],
+     "baris": [
+      [
+       "Kebutuhan pemangku kepentingan",
+       "Tujuan bisnis yang hendak dicapai"
+      ],
+      [
+       "Kebutuhan pengguna",
+       "Bahasa alami, dimengerti orang nonteknis"
+      ],
+      [
+       "Kebutuhan sistem",
+       "Rinci, satu perilaku per kalimat, dapat diperiksa"
+      ]
+     ],
+     "caption": "Tiga tingkat pernyataan; analis menuliskan ulang, bukan menyalin"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "harus",
+      "poin": [
+       "Menandai kebutuhan",
+       "Wajib diverifikasi"
+      ]
+     },
+     "kanan": {
+      "judul": "sebaiknya",
+      "poin": [
+       "Menandai objektif",
+       "Tidak diverifikasi; boleh ditulis asal diberi label dan tidak dihitung sebagai kebutuhan",
+       "Contoh: sistem sebaiknya mudah dikembangkan"
+      ]
+     }
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 730 122\"><title>Rantai dari ucapan narasumber sampai kasus uji</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"14\" y=\"30\" width=\"126\" height=\"50\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"77.0\" y=\"52.0\" text-anchor=\"middle\">Ucapan narasumber</text><text class=\"teks-redup teks-kecil\" x=\"77.0\" y=\"70.0\" text-anchor=\"middle\">T1</text><line class=\"garis\" x1=\"140\" y1=\"55\" x2=\"156\" y2=\"55\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"156\" y=\"30\" width=\"126\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"219.0\" y=\"52.0\" text-anchor=\"middle\">Kebutuhan pengguna</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"219.0\" y=\"70.0\" text-anchor=\"middle\">T1</text><line class=\"garis\" x1=\"282\" y1=\"55\" x2=\"298\" y2=\"55\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"298\" y=\"30\" width=\"126\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"361.0\" y=\"52.0\" text-anchor=\"middle\">Kebutuhan F dan NF</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"361.0\" y=\"70.0\" text-anchor=\"middle\">T2</text><line class=\"garis\" x1=\"424\" y1=\"55\" x2=\"440\" y2=\"55\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"440\" y=\"30\" width=\"126\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"503.0\" y=\"52.0\" text-anchor=\"middle\">Kriteria penerimaan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"503.0\" y=\"70.0\" text-anchor=\"middle\">T5</text><line class=\"garis\" x1=\"566\" y1=\"55\" x2=\"582\" y2=\"55\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"582\" y=\"30\" width=\"126\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"645.0\" y=\"52.0\" text-anchor=\"middle\">Kasus uji</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"645.0\" y=\"70.0\" text-anchor=\"middle\">T10</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"110\" text-anchor=\"middle\">Kriteria penerimaan yang ditulis hari ini menjadi kasus uji nantinya</text></svg>",
+     "caption": "Dari ucapan sampai kasus uji"
+    }
+   ]
+  },
+  {
+   "judul": "Fungsional, nonfungsional, batasan, dan aturan domain",
+   "blok": [
+    {
+     "t": "istilah",
+     "judul": "Empat tipe pada kolom Tipe T2",
+     "items": [
+      {
+       "term": "Kebutuhan fungsional (F)",
+       "arti": "Layanan yang harus disediakan dan respons atas masukan; kadang termasuk yang tidak boleh dilakukan."
+      },
+      {
+       "term": "Kebutuhan nonfungsional (NF)",
+       "arti": "Batasan atas layanan itu: seberapa baik, dalam kondisi apa, dengan jaminan apa."
+      },
+      {
+       "term": "Batasan",
+       "en": "constraint",
+       "arti": "Ditetapkan sebelum perancangan: platform, anggaran, tenggat."
+      },
+      {
+       "term": "Aturan domain",
+       "en": "domain rule",
+       "arti": "Berlaku tanpa sistem (misalnya denda Rp1.000 per hari); sistem menegakkannya, bukan menetapkannya."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "\"Sistem harus memiliki fitur laporan\" bukan NF",
+     "x": "Fitur laporan adalah layanan, jadi tipenya F. Nonfungsional menyangkut mutu layanan, bukan ada atau tidaknya layanan. Sebaliknya, NF dapat melahirkan F: kebutuhan NF keamanan memunculkan kebutuhan F otentikasi."
+    },
+    {
+     "t": "list",
+     "judul": "Sifat kebutuhan NF",
+     "items": [
+      "Menyeluruh: biasanya menyentuh sistem, bukan satu komponen.",
+      "Menurunkan: satu NF melahirkan beberapa F.",
+      "Menentukan: NF-lah yang menyebabkan pemilihan gaya arsitektur (dibahas di [[bab-06]] dan [[bab-06]])."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "judul": "Aturan domain",
+     "x": "Tarif denda sudah ada tanpa sistem; sistem menegakkan, bukan menetapkan; perubahannya keputusan perpustakaan. Bila tarif berubah, kebutuhannya tidak berubah, hanya nilainya."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Karakteristik ISO/IEC 25010:2023",
+      "Pertanyaan penuntun"
+     ],
+     "baris": [
+      [
+       "Functional suitability",
+       "Fungsinya benar dan lengkap?"
+      ],
+      [
+       "Performance efficiency",
+       "Seberapa cepat dan hemat sumber daya?"
+      ],
+      [
+       "Compatibility",
+       "Dapat berdampingan dan bertukar data dengan sistem lain?"
+      ],
+      [
+       "Interaction capability",
+       "Mudah dipakai, dapat dipakai semua orang?"
+      ],
+      [
+       "Reliability",
+       "Tetap bekerja ketika dibutuhkan?"
+      ],
+      [
+       "Security",
+       "Data dan akses terlindungi?"
+      ],
+      [
+       "Maintainability",
+       "Seberapa mudah diubah dengan aman?"
+      ],
+      [
+       "Flexibility",
+       "Dapat menyesuaikan diri, diperbesar, dipindahkan?"
+      ],
+      [
+       "Safety",
+       "Aman bagi manusia, harta benda, lingkungan?"
+      ]
+     ],
+     "caption": "Sembilan karakteristik mutu; mulai tahun ini kelas memakai standar ini, bukan taksonomi Sommerville"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Yang berubah dari edisi 2011",
+     "x": "Safety ditambah menjadi karakteristik tersendiri; usability diganti interaction capability; portability diganti flexibility. Subkarakteristik baru: inclusivity, resistance, scalability. Taksonomi NF Sommerville masih banyak di buku teks dan dipakai IF2150 sampai tahun lalu."
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Konflik dan trade-off selalu ada",
+     "x": "Contoh: pemilik bisnis menuntut keamanan, pengguna menuntut kompatibilitas dan kemudahan; menaikkan yang satu menurunkan yang lain. Selesaikan dengan negosiasi dan prioritas berbasis risiko, cari kompromi, lalu dokumentasikan keputusan beserta alasannya. Analis memfasilitasi; keputusan akhir ada pada pemilik produk atau sponsor, dengan masukan arsitek keamanan dan wakil pengguna."
+    }
+   ]
+  },
+  {
+   "judul": "EARS menutup ambiguitas bahasa alami",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Sifat kebutuhan yang baik",
+      "Artinya"
+     ],
+     "baris": [
+      [
+       "Perlu",
+       "Ada yang dirugikan bila dihapus"
+      ],
+      [
+       "Tidak ambigu",
+       "Hanya satu tafsiran"
+      ],
+      [
+       "Atomik",
+       "Satu kalimat, satu kebutuhan"
+      ],
+      [
+       "Layak",
+       "Dapat dipenuhi dalam batasan"
+      ],
+      [
+       "Dapat diverifikasi",
+       "Ada cara memeriksanya"
+      ],
+      [
+       "Tertelusur",
+       "Punya sumber dan bukti"
+      ]
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Jenis ambiguitas",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "Leksikal",
+       "\"buku baru\": baru terbit, atau baru dibeli?"
+      ],
+      [
+       "Sintaktis",
+       "\"daftar anggota dan buku aktif\": apa yang aktif?"
+      ],
+      [
+       "Rujukan",
+       "\"disimpan lalu dicetak\": yang mana dicetak?"
+      ]
+     ],
+     "caption": "Pola kalimat baku menutup ketiganya sekaligus"
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "EARS (Easy Approach to Requirements Syntax)",
+     "x": "Sekumpulan cetakan kalimat, bukan bahasa formal, yang dikembangkan di Rolls-Royce dan dipublikasikan pada RE 2009. Tidak butuh perkakas khusus, cukup disiplin menulis; ia membatasi tempat munculnya pemicu, keadaan, dan respons."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 124\"><title>Anatomi kalimat EARS: kata kunci, pemicu, subjek dan kewajiban, respons</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"10\" y=\"20\" width=\"84\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"52.0\" y=\"45.0\" text-anchor=\"middle\">Ketika</text><text class=\"teks-redup teks-kecil\" x=\"52.0\" y=\"82\" text-anchor=\"middle\">kata kunci</text><rect class=\"isi-biru\" x=\"100\" y=\"20\" width=\"224\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"212.0\" y=\"45.0\" text-anchor=\"middle\">petugas memindai kartu anggota</text><text class=\"teks-redup teks-kecil\" x=\"212.0\" y=\"82\" text-anchor=\"middle\">pemicu</text><rect class=\"isi-ungu\" x=\"330\" y=\"20\" width=\"134\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"397.0\" y=\"45.0\" text-anchor=\"middle\">sistem harus</text><text class=\"teks-redup teks-kecil\" x=\"397.0\" y=\"82\" text-anchor=\"middle\">subjek + kewajiban</text><rect class=\"isi-hijau\" x=\"470\" y=\"20\" width=\"234\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"587.0\" y=\"45.0\" text-anchor=\"middle\">menampilkan status keanggotaan</text><text class=\"teks-redup teks-kecil\" x=\"587.0\" y=\"82\" text-anchor=\"middle\">respons yang teramati</text><text class=\"teks teks-kecil\" x=\"360\" y=\"112\" text-anchor=\"middle\">Empat bagian; hilang satu, ambiguitas kembali masuk</text></svg>",
+     "caption": "Anatomi kalimat EARS"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Pola",
+      "Cetakan",
+      "Pilih bila",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "Ubiquitous",
+       "Sistem harus …",
+       "Berlaku terus-menerus",
+       "Sistem harus mencatat setiap transaksi peminjaman"
+      ],
+      [
+       "Event-driven",
+       "Ketika ⟨pemicu⟩, sistem harus …",
+       "Dipicu satu kejadian",
+       "Ketika petugas memindai kartu, sistem harus menampilkan status"
+      ],
+      [
+       "State-driven",
+       "Selama ⟨keadaan⟩, sistem harus …",
+       "Berlaku selama suatu keadaan",
+       "Selama anggota diblokir, sistem harus menolak peminjaman"
+      ],
+      [
+       "Optional feature",
+       "Jika tersedia ⟨fitur⟩, sistem harus …",
+       "Hanya bila fitur ada",
+       "Jika tersedia pembaca RFID, sistem harus membaca label eksemplar"
+      ],
+      [
+       "Unwanted behaviour",
+       "Bila ⟨kondisi⟩, maka sistem harus …",
+       "Menanggapi kondisi buruk",
+       "Bila koneksi terputus, maka sistem harus menyimpan transaksi secara lokal"
+      ]
+     ],
+     "caption": "Lima pola EARS; periksa berurutan, jawaban ya pertama menentukan pola; gabungan dua kata kunci disebut complex requirement"
+    },
+    {
+     "t": "contoh",
+     "judul": "Menulis ulang dengan EARS",
+     "soal": "Tulis ulang: (a) \"Sistem harus mengirim notifikasi keterlambatan.\" (b) \"Sistem melayani peminjaman dan pengembalian buku bagi anggota terdaftar.\"",
+     "langkah": [
+      {
+       "judul": "(a) Cari pemicunya",
+       "x": "Notifikasi dipicu kejadian, jadi pola event-driven. Lengkapi pemicu, penerima, dan bentuk keluaran: Ketika masa pinjam terlampaui satu hari, sistem harus mengirim satu surel pemberitahuan ke alamat terdaftar anggota."
+      },
+      {
+       "judul": "(b) Periksa atomik",
+       "x": "Ada kata \"dan\" yang menggabungkan dua layanan. Pecah: Keb-01 Sistem harus melayani peminjaman buku bagi anggota terdaftar. Keb-02 Sistem harus melayani pengembalian buku bagi anggota terdaftar."
+      }
+     ],
+     "jawaban": "(a) event-driven dengan pemicu, penerima, bentuk keluaran tertulis; (b) dipecah menjadi dua kebutuhan ubiquitous"
+    }
+   ]
+  },
+  {
+   "judul": "Dapat diverifikasi berarti punya ukuran, ambang, dan cara ukur",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Cara memeriksa",
+      "Artinya",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "Inspeksi",
+       "Diperiksa dengan mata",
+       "Dokumen, UI"
+      ],
+      [
+       "Analisis",
+       "Dihitung atau dimodelkan",
+       "Kapasitas"
+      ],
+      [
+       "Demonstrasi",
+       "Dijalankan dan diamati",
+       "Alur kerja"
+      ],
+      [
+       "Pengujian",
+       "Diukur terhadap ambang",
+       "Waktu tanggap"
+      ]
+     ],
+     "caption": "Empat cara verifikasi"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Unsur NF terukur",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "Pemicu",
+       "Petugas menekan Laporan Harian"
+      ],
+      [
+       "Beban",
+       "10.000 transaksi, 50 pengguna"
+      ],
+      [
+       "Respons",
+       "Laporan tampil lengkap"
+      ],
+      [
+       "Ukuran",
+       "Waktu tanggap total"
+      ],
+      [
+       "Ambang",
+       "≤ 3 detik, persentil ke-95"
+      ],
+      [
+       "Cara ukur",
+       "Lingkungan uji, data sintetis"
+      ]
+     ],
+     "caption": "Enam unsur kebutuhan NF terukur"
+    },
+    {
+     "t": "p",
+     "x": "Dirangkai: Ketika Laporan Harian dibuka pada volume 10.000 transaksi, sistem harus menampilkannya dalam ≤ 3 detik (p95). Cara pengukurannya dicatat di kolom terpisah pada T2. Bila ambangnya belum diketahui, tulis \"ambang: belum ditetapkan, disepakati bersama ⟨nama⟩ sebelum minggu 5\"; angka karangan tidak dapat ditelusuri ke siapa pun, dan ambang kosong tanpa catatan dinilai belum selesai."
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Kriteria penerimaan",
+     "x": "Diberikan ⟨keadaan awal⟩, ketika ⟨aksi⟩, maka ⟨hasil teramati⟩. Contoh: Diberikan anggota yang sedang meminjam 10 buku, ketika ia meminjam buku ke-11, maka sistem menolak dan menampilkan alasannya. Satu kebutuhan dapat punya beberapa kriteria: normal, salah, dan batas."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "User story",
+      "poin": [
+       "Sebagai ⟨peran⟩, saya ingin ⟨sesuatu⟩, agar ⟨manfaat⟩",
+       "Menjaga fokus pada peran dan manfaat",
+       "Cocok menjadi butir Product Backlog",
+       "Tidak memadai untuk NF",
+       "T2 menerimanya sebagai asal-usul, bukan jawaban"
+      ]
+     },
+     "kanan": {
+      "judul": "MoSCoW",
+      "poin": [
+       "Must: wajib ada",
+       "Should: penting",
+       "Could: bila sempat",
+       "Won't: dikeluarkan, tetapi tetap ditulis karena lingkup yang dibuang juga informasi",
+       "Semua Must berarti tim tidak punya dasar memilih sprint pertama"
       ]
      }
     },
     {
      "t": "box",
      "jenis": "jebakan",
-     "judul": "Kesalahan yang dicari saat tukar diagram",
-     "x": "Aktor yang tidak punya lajur, percabangan tanpa jalur kegagalan (misalnya rencana studi ditolak tetapi tidak ada jalan kembali), dan istilah solusi seperti \"basis data\" yang masuk ke model masalah. Jangan mencampur model masalah dan model solusi dalam satu diagram."
+     "judul": "Kata tanpa angka ditolak",
+     "x": "Cepat, mudah, fleksibel, andal, aman: tanpa angka dan cara ukur, kata-kata ini tidak dapat diverifikasi. Pada pengembangan berbantuan agen, ambiguitas ikut menjadi kode dengan kecepatan mesin; pola EARS membantu karena mudah diurai program, walau klaim produktivitasnya masih dari laporan vendor."
     }
    ]
   }
  ],
  "ringkasan": [
-  "Proses = urutan keputusan yang disepakati beserta artefak buktinya.",
-  "Enam persoalan: memahami masalah, memutuskan bentuk, mewujudkan, membuktikan, menyerahkan, mengoordinasikan.",
-  "Empat sumbu: kadens, unit komitmen, cara ketidakpastian diselesaikan, bukti kemajuan.",
-  "Waterfall membekukan lingkup; V-model adalah aturan pemasangan; inkremental mencicil penyerahan; prototyping membuang artefak; spiral digerakkan risiko.",
-  "Scrum 2020: PO, Scrum Master, Developers; lima event; tiga artefak dengan Product Goal, Sprint Goal, DoD.",
-  "Activity diagram berswimlane memodelkan siapa melakukan apa; jangan campur domain masalah dan solusi."
+  "Kebutuhan berasal dari pemangku kepentingan dan dapat diperiksa; elisitasi menghasilkan pernyataan mentah.",
+  "Enam golongan pemangku kepentingan; daftarnya adalah keluaran pertama analisis; petakan pengaruh dan kepentingan.",
+  "Empat aktivitas RE: elisitasi, analisis dan spesifikasi, validasi, manajemen; berjalan berputar.",
+  "Pilih teknik menurut jenis pengetahuan: eksplisit, tacit, terlupakan, belum ada; tulis alasannya.",
+  "Wawancara: pembuka, alur kerja, kasus sulit, baca ulang; minta diperlihatkan, jangan menggiring.",
+  "Tiap kebutuhan punya sumber; asumsi dan pertentangan dicatat terpisah; konflik diputuskan pemilik proses bisnis.",
+  "Kebutuhan = apa, bukan bagaimana; tiga tingkat: pemangku kepentingan, pengguna, sistem; harus = kebutuhan, sebaiknya = objektif.",
+  "Empat tipe: F, NF, batasan, aturan domain; fitur laporan itu F; NF menentukan gaya arsitektur.",
+  "ISO/IEC 25010:2023: sembilan karakteristik, termasuk safety, interaction capability, flexibility.",
+  "Sifat baik: perlu, tidak ambigu, atomik, layak, dapat diverifikasi, tertelusur.",
+  "EARS: ubiquitous, event-driven, state-driven, optional feature, unwanted behaviour.",
+  "NF terukur: pemicu, beban, respons, ukuran, ambang, cara ukur; kriteria penerimaan Diberikan–Ketika–Maka; prioritas MoSCoW."
  ],
  "flashcard": [
   {
    "jenis": "istilah",
-   "depan": "Proses",
-   "belakang": "Urutan keputusan yang disepakati beserta artefak yang menjadi buktinya."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Empat sumbu pembeda model proses",
-   "belakang": "Kadens, unit komitmen, cara ketidakpastian diselesaikan, bukti kemajuan."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Enam persoalan yang selalu hidup",
-   "belakang": "Memahami masalah, memutuskan bentuk, mewujudkan, membuktikan, menyerahkan dan mengoperasikan, mengoordinasikan."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Mengapa V-model disebut aturan, bukan model",
-   "belakang": "Pada empat sumbu identik dengan waterfall; ia hanya menambah aturan pemasangan tingkat uji dengan tingkat spesifikasi."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Ciri khas spiral",
-   "belakang": "Tiap putaran diawali analisis risiko; satu-satunya model dengan keluaran sah \"hentikan proyek\"."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Prototyping dan unit komitmen",
-   "belakang": "Unit komitmen nol; prototipe sengaja dibuang; keluarannya pertanyaan yang terjawab."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Tiga akuntabilitas Scrum",
-   "belakang": "Product Owner, Scrum Master, Developers dalam satu Scrum Team."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Tiga artefak Scrum dan komitmennya",
-   "belakang": "Product Backlog–Product Goal; Sprint Backlog–Sprint Goal; Increment–Definition of Done."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Lima event Scrum",
-   "belakang": "Sprint, Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Empat ukuran DORA",
-   "belakang": "Frekuensi deployment, lead time perubahan, tingkat kegagalan perubahan, waktu pemulihan (ditambah rework rate)."
+   "depan": "Elisitasi kebutuhan",
+   "belakang": "Bekerja bersama pemangku kepentingan mempelajari domain, layanan, kinerja, dan kendala; dua arah; keluarannya pernyataan mentah."
   },
   {
    "jenis": "istilah",
-   "depan": "Swimlane",
-   "belakang": "Lajur pada activity diagram yang menunjukkan siapa bertanggung jawab atas tiap aksi."
+   "depan": "Pemangku kepentingan",
+   "belakang": "Siapa pun yang terpengaruh sistem atau dapat memengaruhi keputusan tentangnya."
   },
   {
    "jenis": "konsep",
-   "depan": "Uji pembeda waterfall yang menyamar",
-   "belakang": "Di akhir sprint mana pun, adakah sesuatu yang berjalan dan dapat diperlihatkan?"
+   "depan": "Enam golongan pemangku kepentingan",
+   "belakang": "Pengguna langsung, pengguna tidak langsung, pemilik proses bisnis, operator dan pemelihara, pemberi aturan, terdampak tanpa memakai."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat aktivitas rekayasa kebutuhan",
+   "belakang": "Elisitasi, analisis dan spesifikasi, validasi, manajemen."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat jenis pengetahuan narasumber",
+   "belakang": "Eksplisit, tacit, terlupakan, belum ada."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Teknik untuk pengetahuan tacit",
+   "belakang": "Observasi kerja dan prototipe."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Teknik untuk pengetahuan terlupakan",
+   "belakang": "Artefak (dokumen), log, dan tiket."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Struktur wawancara 30 menit",
+   "belakang": "Pembuka 5, alur kerja 10, kasus sulit 10, baca ulang 5."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Beda kebutuhan dan asumsi",
+   "belakang": "Kebutuhan dinyatakan atau dibenarkan narasumber; asumsi disimpulkan tim dan belum dikonfirmasi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Siapa memutuskan konflik kebutuhan",
+   "belakang": "Pemilik proses bisnis; tim mencatatnya di log pertentangan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kelemahan AI dalam elisitasi",
+   "belakang": "Memilih satu tafsir ambiguitas tanpa bertanya, klasifikasi F/NF tidak konsisten, tidak bisa membedakan aturan domain nyata."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Kebutuhan fungsional",
+   "belakang": "Layanan yang harus disediakan dan respons atas masukan."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Kebutuhan nonfungsional",
+   "belakang": "Batasan atas layanan: seberapa baik, dalam kondisi apa, dengan jaminan apa."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Aturan domain",
+   "belakang": "Berlaku tanpa sistem; sistem menegakkannya, bukan menetapkannya; bila nilainya berubah, kebutuhannya tetap."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Batasan",
+   "belakang": "Ditetapkan sebelum perancangan: platform, anggaran, tenggat."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga tingkat pernyataan kebutuhan",
+   "belakang": "Kebutuhan pemangku kepentingan, kebutuhan pengguna, kebutuhan sistem."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima pola EARS",
+   "belakang": "Ubiquitous, event-driven (Ketika), state-driven (Selama), optional feature (Jika tersedia), unwanted behaviour (Bila … maka)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat bagian kalimat EARS",
+   "belakang": "Kata kunci, pemicu, subjek + kewajiban, respons teramati."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Enam unsur NF terukur",
+   "belakang": "Pemicu, beban, respons, ukuran, ambang, cara ukur."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat cara verifikasi",
+   "belakang": "Inspeksi, analisis, demonstrasi, pengujian."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga jenis ambiguitas bahasa alami",
+   "belakang": "Leksikal, sintaktis, rujukan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Perubahan ISO 25010 2023 dari 2011",
+   "belakang": "Safety ditambah; usability → interaction capability; portability → flexibility; subkarakteristik baru inclusivity, resistance, scalability."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Kriteria penerimaan",
+   "belakang": "Diberikan ⟨keadaan awal⟩, ketika ⟨aksi⟩, maka ⟨hasil teramati⟩; kelak menjadi kasus uji."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Apa beda harus dan sebaiknya",
+   "belakang": "Harus menandai kebutuhan yang wajib diverifikasi; sebaiknya menandai objektif yang tidak diverifikasi."
   }
  ],
  "soal": [
@@ -462,15 +994,15 @@
    "id": "b02-1",
    "level": 1,
    "tipe": "pg",
-   "soal": "Menurut Scrum Guide 2020, komitmen artefak Increment adalah",
+   "soal": "Petugas sirkulasi selalu bisa menemukan buku salah rak dengan cepat, tetapi tidak bisa menjelaskan caranya. Teknik elisitasi yang paling tepat adalah",
    "pilihan": [
-    "Definition of Done",
-    "Sprint Goal",
-    "Product Goal",
-    "Burndown chart"
+    "observasi kerja",
+    "kuesioner",
+    "wawancara tertutup",
+    "analisis log"
    ],
-   "jawaban": "Definition of Done",
-   "pembahasan": "Product Backlog–Product Goal, Sprint Backlog–Sprint Goal, Increment–Definition of Done. Burndown chart bukan artefak Scrum."
+   "jawaban": "observasi kerja",
+   "pembahasan": "Pengetahuan tacit: dikuasai tetapi sulit dinyatakan, jadi diamati langsung."
   },
   {
    "id": "b02-2",
@@ -484,29 +1016,79 @@
     {
      "t": "list",
      "items": [
-      "A. Daily Scrum wajib menjawab tiga pertanyaan menurut Scrum Guide 2020.",
-      "B. Prototyping hampir tidak pernah dipakai sendirian.",
-      "C. Inkremental mencicil pemahaman masalah.",
-      "D. Agile Manifesto menyatakan sisi kanan (misalnya dokumentasi) tetap bernilai."
+      "A. Pertanyaan \"Bapak perlu notifikasi, kan?\" adalah pertanyaan yang baik karena langsung ke inti.",
+      "B. Asumsi boleh ada di dokumen kebutuhan asal diberi tanda.",
+      "C. Pemangku kepentingan selalu pengguna sistem.",
+      "D. Konflik antara dua bagian diputuskan oleh pemilik proses bisnis."
      ]
     }
    ],
    "jawaban": "A salah, B benar, C salah, D benar",
-   "pembahasan": "A: tiga pertanyaan tidak lagi diwajibkan. C: inkremental mencicil penyerahan; lingkupnya dikomitmenkan di awal."
+   "pembahasan": "A menggiring narasumber. C: ada golongan yang terdampak tanpa memakai, dan pemberi aturan."
   },
   {
    "id": "b02-3",
    "level": 2,
    "tipe": "pg",
-   "soal": "Sebuah tim menamai kegiatannya sprint, tetapi sprint 1–3 hanya analisis, sprint 4–6 konstruksi, dan integrasi baru di sprint terakhir. Ini contoh",
+   "soal": "Ingin diketahui seberapa sering mahasiswa mengeluh soal antrean peminjaman pada sistem yang sudah berjalan. Teknik yang paling sesuai",
    "pilihan": [
-    "waterfall yang menyamar",
-    "agile sebagai alasan",
-    "spiral",
-    "V-model"
+    "log dan tiket",
+    "prototipe",
+    "workshop",
+    "observasi kerja"
    ],
-   "jawaban": "waterfall yang menyamar",
-   "pembahasan": "Namanya sprint, perilakunya waterfall; tidak ada increment yang dapat diperlihatkan di akhir sprint awal."
+   "jawaban": "log dan tiket",
+   "pembahasan": "Log dan tiket sesuai untuk frekuensi keluhan, asalkan sistemnya sudah ada."
+  },
+  {
+   "id": "b02-4",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "\"Selama anggota diblokir, sistem harus menolak peminjaman\" memakai pola EARS",
+   "pilihan": [
+    "state-driven",
+    "event-driven",
+    "unwanted behaviour",
+    "ubiquitous"
+   ],
+   "jawaban": "state-driven",
+   "pembahasan": "Kata kunci Selama menandai keadaan yang berlangsung, bukan kejadian sesaat."
+  },
+  {
+   "id": "b02-5",
+   "level": 2,
+   "tipe": "benar-salah",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Tentukan tipe yang benar atau salah:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A. \"Sistem harus memiliki fitur laporan bulanan\" adalah kebutuhan nonfungsional.",
+      "B. \"Denda Rp1.000 per buku per hari\" adalah aturan domain.",
+      "C. \"Aplikasi harus berjalan di Android 9 ke atas karena perangkat perpustakaan sudah dibeli\" adalah batasan.",
+      "D. \"Sistem sebaiknya mudah dikembangkan\" adalah kebutuhan yang wajib diverifikasi."
+     ]
+    }
+   ],
+   "jawaban": "A salah, B benar, C benar, D salah",
+   "pembahasan": "A: fitur laporan adalah layanan (F). D: sebaiknya menandai objektif yang tidak diverifikasi."
+  },
+  {
+   "id": "b02-6",
+   "level": 2,
+   "tipe": "pg",
+   "soal": "Kalimat \"Ketika laporan dibuka, sistem harus menampilkannya dengan cepat\" belum dapat diverifikasi karena tidak memuat",
+   "pilihan": [
+    "beban, ukuran, ambang, dan cara ukur",
+    "kata kunci EARS",
+    "pemicu",
+    "subjek dan kewajiban"
+   ],
+   "jawaban": "beban, ukuran, ambang, dan cara ukur",
+   "pembahasan": "Pemicu dan kata kunci sudah ada; \"cepat\" adalah kata tanpa angka."
   }
  ]
 }

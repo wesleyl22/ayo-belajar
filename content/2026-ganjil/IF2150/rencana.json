@@ -7,7 +7,7 @@
   {
    "t": "box",
    "jenis": "penting",
-   "x": "Menurut dosen, materi saling menyambung sehingga UAS menyentuh satu semester secara tidak langsung. Pola UAS lama: studi kasus use case, skenario, kelas, sekuens ([[bab-05]], [[bab-06]], [[bab-07]], [[bab-11]]) ada di hampir semua UAS; arsitektur ([[bab-09]], [[bab-10]]) muncul di 5 dari 11 UAS; UAS 2025/26 menambah SCM, Git, dan test case ([[bab-21]], [[bab-17]], [[bab-18]]); materinya mengikuti slide 2026. SQA pernah ditanya di UAS lama dan sekarang dibahas di [[bab-22]]; slide minggu 14–15 (bab 22–25) baru keluar 14 Des."
+   "x": "Menurut dosen, materi saling menyambung sehingga UAS menyentuh satu semester secara tidak langsung. Pola UAS lama: studi kasus use case, skenario, kelas, sekuens ([[bab-03]], [[bab-03]], [[bab-04]], [[bab-07]]) ada di hampir semua UAS; arsitektur ([[bab-06]], [[bab-06]]) muncul di 5 dari 11 UAS; UAS 2025/26 menambah SCM, Git, dan test case ([[bab-13]], [[bab-11]], [[bab-12]]); materinya mengikuti slide 2026. SQA pernah ditanya di UAS lama dan sekarang dibahas di [[bab-14]]; slide minggu 14–15 (bab 22–25) baru keluar 14 Des."
   },
   {
    "t": "list",
@@ -24,15 +24,14 @@
    "jenis": "belajar",
    "durasi": "2 jam",
    "fokus": [
-    "bab-05",
-    "bab-06",
-    "bab-07"
+    "bab-03",
+    "bab-04"
    ],
    "tugas": [
-    "Bab 5: baca semua, gambar ulang diagram use case perpustakaan tanpa melihat",
-    "Bab 6: baca sekilas skenario dan kriteria penerimaan",
-    "Bab 7: baca dan tulis tanggung jawab tiga kelas sendiri",
-    "Latihan cepat bab 5 dan 7"
+    "Bab 3: baca semua, gambar ulang diagram use case perpustakaan tanpa melihat",
+    "Bab 3: baca sekilas skenario dan kriteria penerimaan",
+    "Bab 4: baca dan tulis tanggung jawab tiga kelas sendiri",
+    "Latihan cepat bab 3 dan 4"
    ]
   },
   {
@@ -40,11 +39,11 @@
    "jenis": "belajar",
    "durasi": "2 jam",
    "fokus": [
-    "bab-11"
+    "bab-07"
    ],
    "tugas": [
-    "Setelah UAS AP2: bab 11, baca lalu gambar sekuens untuk satu use case milik kelompokmu",
-    "Latihan cepat bab 11"
+    "Setelah UAS AP2: bab 7, baca lalu gambar sekuens untuk satu use case milik kelompokmu",
+    "Latihan cepat bab 7"
    ]
   },
   {
@@ -52,11 +51,11 @@
    "jenis": "belajar",
    "durasi": "2 jam",
    "fokus": [
-    "bab-18"
+    "bab-12"
    ],
    "tugas": [
-    "Bab 18: partisi ekuivalen dan nilai batas, buat tabel test case sendiri",
-    "Latihan cepat bab 18",
+    "Bab 12: partisi ekuivalen dan nilai batas, buat tabel test case sendiri",
+    "Latihan cepat bab 12",
     "Kerjakan setelah UAS OS atau pagi sebelumnya bila sudah siap"
    ]
   },
@@ -65,14 +64,14 @@
    "jenis": "belajar",
    "durasi": "3 jam",
    "fokus": [
-    "bab-21",
-    "bab-17"
+    "bab-13",
+    "bab-11"
    ],
    "tugas": [
-    "Bab 21: hafalkan empat aktivitas SCM dan padankan dengan praktik kelompokmu",
-    "Bab 17: tulis arti clone, pull, merge, commit, push dengan kata sendiri",
-    "Latihan cepat bab 21 dan 17",
-    "Flashcard bab 21 dan 17"
+    "Bab 13: hafalkan lima kegiatan SCM dan padankan dengan praktik kelompokmu",
+    "Bab 11: tulis arti clone, pull, merge, commit, push dengan kata sendiri",
+    "Latihan cepat bab 13 dan 11",
+    "Flashcard bab 13 dan 11"
    ]
   },
   {
@@ -80,13 +79,12 @@
    "jenis": "belajar",
    "durasi": "5 jam",
    "fokus": [
-    "bab-19",
-    "bab-20"
+    "bab-12",
+    "bab-13"
    ],
    "tugas": [
-    "(SPLE tidak ada di slide 2026: dilewati)",
-    "Bab 19 dan 20: pengujian unit, integrasi, dan sistem",
-    "Latihan cepat bab 19 dan 7"
+    "Bab 12 dan 13: pengujian unit, integrasi, dan sistem",
+    "Latihan cepat bab 12, 13, dan 4"
    ]
   },
   {
@@ -94,15 +92,14 @@
    "jenis": "belajar",
    "durasi": "3 jam",
    "fokus": [
-    "bab-09",
-    "bab-10",
-    "bab-12"
+    "bab-06",
+    "bab-07"
    ],
    "tugas": [
-    "Bab 9: tulis ulang satu skenario atribut mutu enam bagian untuk proyek kelompokmu",
-    "Bab 10: hafalkan tabel enam gaya (naik dan turun) dan lima bagian ADR",
-    "Bab 12: gambar kisi komponen perpustakaan dan periksa aturan lapisan",
-    "Latihan cepat bab 9, 10, dan 12"
+    "Bab 6: tulis ulang satu skenario atribut mutu enam bagian untuk proyek kelompokmu",
+    "Bab 6: hafalkan tabel enam gaya (naik dan turun) dan lima bagian ADR",
+    "Bab 7: gambar kisi komponen perpustakaan dan periksa aturan lapisan",
+    "Latihan cepat bab 6 dan 7"
    ]
   },
   {
@@ -110,18 +107,15 @@
    "jenis": "belajar",
    "durasi": "4 jam",
    "fokus": [
-    "bab-22",
-    "bab-23",
-    "bab-24",
-    "bab-25",
-    "bab-01",
-    "bab-02"
+    "bab-14",
+    "bab-15",
+    "bab-01"
    ],
    "tugas": [
-    "Setelah UAS Probstat: bab 22 (SQA vs QC, empat kategori biaya kualitas, utang teknis pokok dan bunga) dan latihan cepatnya",
-    "Bab 23: lima unsur justifikasi model proses; kerjakan contoh kasir koperasi tanpa melihat jawabannya",
-    "Bab 24: empat langkah analisis etis dan butir SE yang paling sering dipakai; bab 25 cukup ringkasan",
-    "Ringkasan dan flashcard bab 1–2 (model proses, empat sumbu) karena bab 23 melanjutkannya",
+    "Setelah UAS Probstat: bab 14 (SQA vs QC, empat kategori biaya kualitas, utang teknis pokok dan bunga, lima unsur justifikasi model proses)",
+    "Bab 15: empat langkah analisis etis dan butir SE yang paling sering dipakai; bagian sintesis cukup ringkasan",
+    "Bab 13 bagian manajemen konfigurasi: lima kegiatan SCM",
+    "Ringkasan dan flashcard bab 1 (model proses, empat sumbu) karena bab 14 melanjutkannya",
     "Kerjakan Simulasi UAS 1 (studi kasus) di kertas bila masih ada waktu"
    ]
   },
@@ -130,14 +124,14 @@
    "jenis": "review",
    "durasi": "1 jam",
    "fokus": [
-    "bab-10",
-    "bab-12",
-    "bab-21",
-    "bab-22",
-    "bab-24"
+    "bab-06",
+    "bab-07",
+    "bab-13",
+    "bab-14",
+    "bab-15"
    ],
    "tugas": [
-    "Pagi sebelum ujian: flashcard gaya arsitektur, komponen, SCM, kualitas (SQA/QC, utang teknis), etika (butir SE)",
+    "Pagi sebelum ujian: flashcard bab 6 (gaya arsitektur), bab 7 (komponen), bab 13 (SCM), bab 14 (SQA/QC, utang teknis), dan bab 15 (butir SE)",
     "Tidak ada materi baru"
    ]
   }

@@ -21,24 +21,13 @@
   "bab-05",
   "bab-06",
   "bab-07",
-  "bab-08",
   "bab-09",
   "bab-10",
   "bab-11",
   "bab-12",
   "bab-13",
   "bab-14",
-  "bab-15",
-  "bab-16",
-  "bab-17",
-  "bab-18",
-  "bab-19",
-  "bab-20",
-  "bab-21",
-  "bab-22",
-  "bab-23",
-  "bab-24",
-  "bab-25"
+  "bab-15"
  ],
  "paket": [
   "paket-uas-1",
@@ -47,7 +36,7 @@
  "gambaranBesar": [
   {
    "t": "p",
-   "x": "Mata kuliah ini mengikuti satu rantai: kebutuhan, model, rancangan, kode, pengujian, rilis. Bab 1–2 memberi alasan dan cara kerja tim; bab 3–8 menggali kebutuhan dan memodelkannya sampai menjadi SKPL; bab 9–15 merancang (arsitektur, sekuens, komponen, mesin keadaan, data) lalu menilai rancangan; bab 16–21 membangun, mengelola versi, dan menguji; bab 22–25 menutup dengan kualitas, justifikasi model proses, etika profesi, dan sintesis semester. Urutan bab sama dengan urutan slide 2026, dan semua isi bab hanya dari slide 2026."
+   "x": "Mata kuliah ini mengikuti satu rantai: kebutuhan, model, rancangan, kode, pengujian, rilis. Satu bab = satu minggu slide 2026, dengan nomor bab sama dengan nomor minggu (minggu 8 adalah UTS, jadi tidak ada bab 8). Bab 1 memberi alasan dan cara kerja tim; bab 2–5 menggali kebutuhan dan memodelkannya sampai menjadi SKPL; bab 6–7 dan 9–10 merancang (arsitektur, sekuens, komponen, mesin keadaan, data) lalu menilai rancangan; bab 11–13 membangun, mengelola versi, dan menguji; bab 14–15 menutup dengan kualitas, justifikasi model proses, etika profesi, dan sintesis semester."
   },
   {
    "t": "box",
@@ -65,31 +54,31 @@
    "baris": [
     [
      "Disiplin dan proses",
-     "1–2",
+     "1",
      "Mengapa rekayasa, dan bagaimana tim bekerja"
     ],
     [
      "Kebutuhan dan pemodelan",
-     "3–8",
+     "2–5",
      "Dari siapa kebutuhan, bagaimana dirumuskan, use case, skenario, kelas, SKPL"
     ],
     [
      "Rancangan",
-     "9–15",
+     "6–7, 9–10",
      "Arsitektur, sekuens, komponen dan deployment, mesin keadaan, data, evaluasi"
     ],
     [
      "Konstruksi, versi, dan pengujian",
-     "16–21",
+     "11–13",
      "Kode, Git, test case, unit, integrasi, otomasi dan SCM"
     ],
     [
      "Kualitas, proses, dan profesi",
-     "22–25",
+     "14–15",
      "SQA dan QC, biaya kualitas, utang teknis, justifikasi model proses, etika, retrospektif"
     ]
    ],
-   "caption": "Peta bab mengikuti urutan slide 2026 minggu 1–15"
+   "caption": "Nomor bab = nomor minggu slide 2026 (minggu 8 UTS)"
   },
   {
    "t": "box",
@@ -103,7 +92,7 @@
   {
    "topik": "Diagram kelas",
    "bab": [
-    "bab-07"
+    "bab-04"
    ],
    "frekuensi": 13,
    "catatan": "Hampir selalu bagian studi kasus UAS, dengan atribut, operasi, dan multiplicity (UTS 3 dari 12, UAS 10 dari 11)"
@@ -111,7 +100,7 @@
   {
    "topik": "Diagram use case dan relasinya",
    "bab": [
-    "bab-05"
+    "bab-03"
    ],
    "frekuensi": 11,
    "catatan": "Bagian pertama studi kasus; UTS 2025/26 menanyakan include dan extend serta aggregation dan inheritance (UTS 4 dari 12, UAS 7 dari 11)"
@@ -125,7 +114,7 @@
   {
    "topik": "Diagram sekuens atau kolaborasi",
    "bab": [
-    "bab-11"
+    "bab-07"
    ],
    "frekuensi": 10,
    "catatan": "Selalu mengikuti use case yang dipilih; kolaborasi dan sekuens sering ditanya perbedaannya (UTS 1 dari 12, UAS 9 dari 11)"
@@ -141,7 +130,7 @@
   {
    "topik": "Statechart atau mesin keadaan",
    "bab": [
-    "bab-13"
+    "bab-09"
    ],
    "frekuensi": 8,
    "catatan": "Pada UAS 2005 sampai 2013 untuk satu atau lebih objek; belum muncul di UAS 2025/26 (UTS 3 dari 12, UAS 5 dari 11)"
@@ -149,8 +138,8 @@
   {
    "topik": "Konsep perancangan (abstraksi, modularitas, kohesi)",
    "bab": [
-    "bab-12",
-    "bab-15"
+    "bab-07",
+    "bab-10"
    ],
    "frekuensi": 7,
    "catatan": "Soal definisi singkat (UTS 5 dari 12, UAS 2 dari 11)"
@@ -158,7 +147,7 @@
   {
    "topik": "Konsep OO (kelas, objek, pewarisan, polimorfisme)",
    "bab": [
-    "bab-07"
+    "bab-04"
    ],
    "frekuensi": 7,
    "catatan": "Muncul di soal lama; materi 2026 ada di bab ini (UTS 1 dari 12, UAS 6 dari 11)"
@@ -166,7 +155,7 @@
   {
    "topik": "ERD dan model data",
    "bab": [
-    "bab-14"
+    "bab-09"
    ],
    "frekuensi": 7,
    "catatan": "Terutama UTS era analisis terstruktur (UTS 6 dari 12, UAS 1 dari 11)"
@@ -174,8 +163,8 @@
   {
    "topik": "Model proses dan SDLC",
    "bab": [
-    "bab-02",
-    "bab-23"
+    "bab-01",
+    "bab-14"
    ],
    "frekuensi": 7,
    "catatan": "Muncul di soal lama; materi 2026 ada di bab ini (UTS 6 dari 12, UAS 1 dari 11)"
@@ -183,8 +172,7 @@
   {
    "topik": "Perancangan arsitektur",
    "bab": [
-    "bab-09",
-    "bab-10"
+    "bab-06"
    ],
    "frekuensi": 7,
    "catatan": "Muncul di soal lama; materi 2026 ada di bab ini (UTS 2 dari 12, UAS 5 dari 11)"
@@ -192,8 +180,7 @@
   {
    "topik": "Tugas requirement engineering",
    "bab": [
-    "bab-03",
-    "bab-04"
+    "bab-02"
    ],
    "frekuensi": 6,
    "catatan": "Muncul di soal lama; materi 2026 ada di bab ini (UTS 6 dari 12, UAS 0 dari 11)"
@@ -201,7 +188,7 @@
   {
    "topik": "Skenario normal dan alternatif",
    "bab": [
-    "bab-06"
+    "bab-03"
    ],
    "frekuensi": 6,
    "catatan": "Diminta sebagai langkah antara use case dan sekuens (UTS 1 dari 12, UAS 5 dari 11)"
@@ -215,7 +202,7 @@
   {
    "topik": "Kebutuhan fungsional dan nonfungsional",
    "bab": [
-    "bab-04"
+    "bab-02"
    ],
    "frekuensi": 5,
    "catatan": "Pada UTS, sering dengan contoh pada kasus (UTS 5 dari 12, UAS 0 dari 11)"
@@ -223,9 +210,8 @@
   {
    "topik": "Pengujian dan perancangan test case",
    "bab": [
-    "bab-18",
-    "bab-19",
-    "bab-20"
+    "bab-12",
+    "bab-13"
    ],
    "frekuensi": 4,
    "catatan": "Perancangan kasus uji baru muncul di UAS 2025/26; sebelumnya V&V, black box dan white box, driver dan stub (UTS 1 dari 12, UAS 3 dari 11)"
@@ -251,7 +237,7 @@
   {
    "topik": "Manajemen proyek dan penjaminan mutu",
    "bab": [
-    "bab-22"
+    "bab-14"
    ],
    "frekuensi": 3,
    "catatan": "Soal lama menanyakan tujuan dan cara SQA; materi 2026 ada di bab 22 (UTS 0 dari 12, UAS 3 dari 11)"
@@ -259,7 +245,7 @@
   {
    "topik": "Manajemen konfigurasi (SCM)",
    "bab": [
-    "bab-21"
+    "bab-13"
    ],
    "frekuensi": 3,
    "catatan": "UAS 2005/06, 2006/07, 2025/26 (UTS 0 dari 12, UAS 3 dari 11)"
@@ -267,7 +253,7 @@
   {
    "topik": "Activity diagram atau flowchart",
    "bab": [
-    "bab-02"
+    "bab-01"
    ],
    "frekuensi": 3,
    "catatan": "Muncul di soal lama; materi 2026 ada di bab ini (UTS 0 dari 12, UAS 3 dari 11)"
@@ -281,7 +267,7 @@
   {
    "topik": "Pengembangan berbasis komponen",
    "bab": [
-    "bab-12"
+    "bab-07"
    ],
    "frekuensi": 2,
    "catatan": "Muncul di soal lama; materi 2026 ada di bab ini (UTS 0 dari 12, UAS 2 dari 11)"
@@ -301,7 +287,7 @@
   {
    "topik": "Refactoring",
    "bab": [
-    "bab-16"
+    "bab-11"
    ],
    "frekuensi": 1,
    "catatan": "Satu soal benar-salah (UTS 0 dari 12, UAS 1 dari 11)"
@@ -309,7 +295,7 @@
   {
    "topik": "Git: clone, pull, merge, commit, push",
    "bab": [
-    "bab-17"
+    "bab-11"
    ],
    "frekuensi": 1,
    "catatan": "Hanya UAS 2025/26 (UTS 0 dari 12, UAS 1 dari 11)"
