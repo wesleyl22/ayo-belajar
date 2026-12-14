@@ -974,120 +974,287 @@
    "x": "Bagian teori: yang paling mungkin keluar"
   },
   {
-   "t": "tabel",
-   "kepala": [
-    "Pertanyaan",
-    "Jawaban singkat",
-    "Bab"
-   ],
-   "baris": [
-    [
-     "Kekeliruan, cacat, kegagalan",
-     "Kekeliruan = perbuatan manusia (salah tulis > untuk >=). Cacat = akibatnya di kode. Kegagalan = cacat tampak saat program dijalankan.",
-     "12"
-    ],
-    [
-     "Partisi ekuivalen dan nilai batas",
-     "Bagi masukan menjadi kelompok yang diperlakukan sama, ambil satu wakil per kelompok, lalu uji tepi tiap kelompok (untuk 1–30: uji 0, 1, 30, 31).",
-     "12"
-    ],
-    [
-     "Unit, integrasi, sistem",
-     "Unit: satu fungsi atau kelas dengan tetangga diganti test double. Integrasi: antarmuka antarkomponen. Sistem: seluruh sistem terhadap skenario dan KNF.",
-     "12, 13"
-    ],
-    [
-     "Stub dan driver",
-     "Stub menggantikan yang dipanggil unit (top-down). Driver adalah pemanggil palsu yang memanggil unit (bottom-up).",
-     "12, 13"
-    ],
-    [
-     "Kotak hitam dan kotak putih",
-     "Hitam: dari spesifikasi tanpa melihat kode. Putih: dari struktur kode (jalur, coverage); V(G) = keputusan + 1.",
-     "12"
-    ],
-    [
-     "Regresi dan CI",
-     "Regresi: yang tadinya benar tetap benar sesudah perubahan. CI: build dan semua test otomatis tiap ada perubahan masuk.",
-     "13"
-    ],
-    [
-     "Verifikasi dan validasi",
-     "Verifikasi: membangun dengan benar (sesuai spesifikasi). Validasi: membangun yang benar (sesuai kebutuhan pengguna).",
-     "10"
-    ],
-    [
-     "SQA dan QC",
-     "SQA: aturan proses beserta buktinya, mencegah. QC: memeriksa produk, termasuk pengujian, mendeteksi.",
-     "14"
-    ],
-    [
-     "Lima kegiatan SCM",
-     "Identifikasi, kendali, pencatatan status, audit, rilis.",
-     "13"
-    ],
-    [
-     "Baseline",
-     "Versi yang disetujui dan dijadikan pegangan; perubahan sesudahnya lewat jalur resmi. Fungsional (SKPL), alokasi (DPPL), produk (versi ber-tag).",
-     "13"
-    ],
-    [
-     "Istilah Git",
-     "Clone: salin repo dan riwayatnya. Commit: simpan snapshot. Push: kirim commit ke remote. Pull: ambil dan gabungkan dari remote. Merge: gabungkan dua branch; conflict bila baris sama diubah keduanya.",
-     "11"
-    ],
-    [
-     "Biaya kualitas",
-     "Pencegahan, penilaian, kegagalan internal, kegagalan eksternal (paling mahal).",
-     "14"
-    ],
-    [
-     "Utang teknis",
-     "Jalan pintas yang ditunda. Pokok = biaya merapikan, bunga = biaya tiap kali disentuh. Bunga tinggi dan pokok kecil: lunasi sekarang.",
-     "14"
-    ],
-    [
-     "Coverage dan mutation testing",
-     "Coverage: berapa bagian kode yang dilewati test, belum tentu diperiksa. Mutation testing: tanam cacat kecil; bila test gagal, mutant terbunuh dan test cukup tajam.",
-     "12"
-    ],
-    [
-     "Test double",
-     "Pengganti komponen asli dalam test supaya cepat dan hasilnya selalu sama. Stub memberi jawaban tetap; mock juga memeriksa cara ia dipanggil.",
-     "12"
-    ],
-    [
-     "Cacat antarmuka",
-     "Salah pakai (argumen tertukar), salah paham (anggapan berbeda tentang data), cacat waktu (urutan atau kecepatan berbeda). Ditemukan lewat uji integrasi.",
-     "13"
-    ],
-    [
-     "Integrasi top-down dan bottom-up",
-     "Top-down: mulai dari lapisan atas, bawahnya diganti stub. Bottom-up: mulai dari lapisan bawah, dipanggil oleh driver. Sandwich: gabungan keduanya.",
-     "13"
-    ],
-    [
-     "Flaky test",
-     "Test yang kadang lulus kadang gagal tanpa perubahan kode, misalnya karena urutan, waktu, atau data bersama. Merusak kepercayaan pada CI.",
-     "13"
-    ],
-    [
-     "Merge request dan code review",
-     "Satu issue satu branch; perubahan masuk main hanya lewat merge request yang ditinjau dan lulus pemeriksaan otomatis. Main dilindungi.",
-     "11"
-    ],
-    [
-     "Semantic versioning",
-     "MAYOR.MINOR.PATCH. Mayor: perubahan tidak kompatibel. Minor: fitur baru yang kompatibel. Patch: perbaikan kesalahan.",
-     "11"
-    ],
-    [
-     "Standar koding",
-     "Aturan gaya dan pola yang sama untuk tim, ditegakkan alat (formatter, linter, pre-commit hook), bukan sekadar dihimbau.",
-     "11"
-    ]
-   ],
-   "caption": "Diurutkan dari yang paling mungkin. Ini perkiraan dari pola materi, bukan bocoran soal"
+   "t": "p",
+   "x": "Tiap soal di bawah ditulis dengan jawaban selengkap yang diharapkan di lembar ujian: pengertian, tiap bagian dengan perannya, lalu contoh. Urutan dari yang paling mungkin keluar. Ini perkiraan dari pola materi, bukan bocoran soal."
+  },
+  {
+   "t": "h",
+   "x": "Soal: Sebutkan kegiatan Software Configuration Management (SCM) dan jelaskan perannya"
+  },
+  {
+   "t": "list",
+   "items": [
+    "SCM adalah kebijakan, proses, dan alat untuk mengelola perangkat lunak yang terus berubah, supaya selalu jelas versi mana berisi apa, siapa mengubah apa, dan versi mana yang diserahkan.",
+    "**Identifikasi konfigurasi**: menentukan butir konfigurasi (SCI) yang dikelola, yaitu kode, SKPL, DPPL, test suite, konfigurasi pipeline, versi ketergantungan, beserta penamaan dan penomoran versinya. Perannya: semua orang tahu apa saja yang termasuk produk.",
+    "**Kendali konfigurasi (kendali perubahan)**: setiap perubahan pada butir yang sudah menjadi baseline harus diajukan, dinilai dampaknya, disetujui, baru dikerjakan. Perannya: tidak ada perubahan diam-diam.",
+    "**Pencatatan status (status accounting)**: mencatat dan melaporkan keadaan tiap butir dan tiap perubahan: diajukan, dikerjakan, digabung, dirilis. Perannya: tim dan pemangku kepentingan bisa melihat posisi pekerjaan kapan saja.",
+    "**Audit konfigurasi**: memeriksa bahwa produk sesuai klaim. Audit fungsional: versi memenuhi kebutuhan yang diklaim (test lulus). Audit fisik: yang dipasang sama dengan yang tercatat (dibangun dari tag dan versi ketergantungan yang sama).",
+    "**Rilis dan pengiriman**: membangun, memberi versi, dan menyerahkan produk beserta catatan rilisnya. Perannya: versi yang diterima pengguna dapat ditelusuri dan dibangun ulang.",
+    "Bila soal meminta empat, jawab identifikasi, kendali, pencatatan status, dan audit (versi klasik), lalu sebut rilis sebagai kegiatan kelima menurut SWEBOK V4."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Contoh:** Penerapan di kelompok: tiap tugas dibuat issue (identifikasi dan kendali), dikerjakan di branch, masuk main hanya lewat merge request yang ditinjau dan pipeline lulus (kendali), papan issue dan riwayat pipeline menunjukkan status (pencatatan status), sebelum rilis dicek semua test KF lulus pada tag (audit), lalu diberi tag v0.3.0 dengan catatan rilis (rilis)."
+  },
+  {
+   "t": "h",
+   "x": "Soal: Apa itu baseline dan butir konfigurasi? Beri contoh"
+  },
+  {
+   "t": "list",
+   "items": [
+    "Butir konfigurasi (SCI) adalah setiap artefak yang dikelola versinya: kode, dokumen SKPL dan DPPL, test, konfigurasi pipeline, versi ketergantungan.",
+    "Baseline adalah versi artefak yang sudah ditinjau dan disetujui lalu dijadikan pegangan. Sesudahnya artefak masih boleh berubah, tetapi hanya lewat kendali perubahan.",
+    "Tiga baseline formal: fungsional (SKPL yang disetujui), alokasi (DPPL yang sudah dievaluasi), produk (versi ber-tag yang pipeline-nya berhasil)."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Contoh:** Pustakawan meminta aturan denda diubah setelah SKPL disetujui: dibuat satu issue dan satu merge request yang mengubah SKPL, matriks keterlacakan, dan test case sekaligus."
+  },
+  {
+   "t": "h",
+   "x": "Soal: Jelaskan istilah Git: clone, commit, push, pull, merge, branch"
+  },
+  {
+   "t": "list",
+   "items": [
+    "**Clone**: menyalin seluruh repositori remote ke komputer sendiri, termasuk seluruh riwayat versinya.",
+    "**Commit**: menyimpan potret perubahan di repositori lokal beserta pesan, penulis, dan waktu. Satu commit sebaiknya satu perubahan logis dan merujuk issue.",
+    "**Push**: mengirim commit lokal ke repositori remote supaya bisa dilihat rekan.",
+    "**Pull**: mengambil perubahan dari remote lalu menggabungkannya ke branch lokal (fetch + merge).",
+    "**Branch**: jalur pengembangan terpisah, misalnya satu branch per issue, supaya pekerjaan tidak mengganggu main.",
+    "**Merge**: menggabungkan perubahan satu branch ke branch lain. Bila dua branch mengubah baris yang sama secara berbeda, terjadi merge conflict yang harus diputuskan manusia lalu di-commit."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Contoh:** Alur kelompok: clone → buat branch fitur/12-kuota → commit → push → merge request → ditinjau → merge ke main → pull di laptop anggota lain."
+  },
+  {
+   "t": "h",
+   "x": "Soal: Bedakan kekeliruan (error), cacat (defect/fault), dan kegagalan (failure)"
+  },
+  {
+   "t": "list",
+   "items": [
+    "**Kekeliruan**: tindakan manusia yang salah, misalnya programmer menulis > padahal aturannya >=.",
+    "**Cacat**: akibat kekeliruan yang tertinggal di produk (kode atau dokumen).",
+    "**Kegagalan**: perilaku sistem yang menyimpang dari yang diharapkan saat dijalankan, karena kode yang cacat tereksekusi.",
+    "Cacat bisa ada tanpa kegagalan bila bagian kode itu tidak pernah dijalankan. Pengujian memperlihatkan kegagalan; debugging mencari cacatnya."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Contoh:** Aturan: telat lebih dari 30 hari kena tambahan Rp5.000. Programmer menulis telat >= 30 (kekeliruan), kode berisi syarat salah (cacat), peminjam yang telat tepat 30 hari ditagih tambahan (kegagalan)."
+  },
+  {
+   "t": "h",
+   "x": "Soal: Jelaskan tingkat-tingkat pengujian"
+  },
+  {
+   "t": "list",
+   "items": [
+    "**Unit (komponen)**: satu fungsi atau kelas diuji terpisah; tetangganya diganti test double. Acuan: spesifikasi fungsi di DPPL.",
+    "**Integrasi komponen**: kerja sama beberapa komponen asli lewat antarmukanya. Acuan: antarmuka dan diagram sekuens.",
+    "**Sistem**: sistem utuh diuji dari luar. Acuan: KF, KNF, skenario use case.",
+    "**Integrasi sistem**: sistem bersama sistem lain (layanan luar). Acuan: antarmuka eksternal.",
+    "**Penerimaan**: diperiksa terhadap kebutuhan nyata pengguna. Acuan: kriteria penerimaan.",
+    "Tingkat dibedakan oleh benda yang diuji dan acuannya, bukan urutan kerja. Uji regresi bisa dilakukan di tingkat mana pun."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Contoh:** Unit: hitung_denda(31) = 36.000. Integrasi: kembalikan memanggil hitung_denda asli. Sistem: petugas mengembalikan buku lewat layar dan denda tercatat."
+  },
+  {
+   "t": "h",
+   "x": "Soal: Bedakan pengujian kotak hitam dan kotak putih"
+  },
+  {
+   "t": "list",
+   "items": [
+    "**Kotak hitam (fungsional)**: penguji tidak melihat kode; test case diturunkan dari spesifikasi. Teknik: partisi ekuivalen, analisis nilai batas, tabel keputusan.",
+    "**Kotak putih (struktural)**: penguji melihat kode; test case diturunkan dari struktur kode (percabangan, pengulangan). Teknik: control flow, jalur dasar dengan V(G) = jumlah keputusan + 1, coverage.",
+    "Kotak hitam bisa menemukan fitur yang lupa dibuat; kotak putih bisa menemukan jalur kode yang tidak pernah diuji. Keduanya saling melengkapi."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Contoh:** Fungsi dengan dua if punya V(G) = 3, jadi minimal tiga jalur dasar yang diuji."
+  },
+  {
+   "t": "h",
+   "x": "Soal: Jelaskan partisi ekuivalen dan analisis nilai batas, buat test case-nya"
+  },
+  {
+   "t": "list",
+   "items": [
+    "**Partisi ekuivalen**: masukan dibagi menjadi kelompok yang diperlakukan sama oleh spesifikasi, termasuk kelompok tidak sah. Cukup satu wakil per kelompok karena semua anggota kelompok diharapkan berperilaku sama.",
+    "**Nilai batas**: kesalahan sering terjadi di tepi kelompok, jadi diuji nilai tepat di batas dan tepat di luarnya.",
+    "Langkah: (1) baca aturan, (2) tulis kelompok sah dan tidak sah, (3) ambil satu wakil per kelompok, (4) tambah nilai batas, (5) tulis expected result dari spesifikasi, bukan dari kode."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Contoh:** Aturan: telat ≤ 0 denda 0; 1–30 hari Rp1.000/hari; > 30 hari Rp1.000/hari + Rp5.000. Test case: −5 → 0, 0 → 0, 1 → 1.000, 30 → 30.000, 31 → 36.000."
+  },
+  {
+   "t": "h",
+   "x": "Soal: Apa itu test double? Bedakan stub, mock, dan driver"
+  },
+  {
+   "t": "list",
+   "items": [
+    "**Test double**: pengganti komponen asli selama pengujian, untuk bagian yang lambat, belum ada, atau tidak bisa diatur (basis data, jam, layanan luar).",
+    "**Stub**: mengembalikan jawaban tetap ke unit yang diuji. Dipakai saat komponen yang dipanggil belum ada, misalnya pada integrasi top-down.",
+    "**Mock**: selain menggantikan, juga memeriksa harapan tentang cara ia dipanggil (misalnya simpan dipanggil tepat sekali).",
+    "**Driver**: kebalikan stub, yaitu pemanggil palsu yang menjalankan unit yang diuji karena pemanggil aslinya belum ada; dipakai pada integrasi bottom-up. Fungsi test sendiri sudah berperan sebagai driver.",
+    "Risiko: test double menutupi perilaku komponen aslinya, sehingga cacat antarmuka baru ketahuan di uji integrasi."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Contoh:** Unit test kembalikan memakai stub repositori yang selalu memberi peminjaman P-1."
+  },
+  {
+   "t": "h",
+   "x": "Soal: Jelaskan strategi pengujian integrasi"
+  },
+  {
+   "t": "list",
+   "items": [
+    "**Big bang**: semua komponen digabung sekaligus. Tidak perlu stub atau driver, tetapi bila gagal sulit mencari antarmuka mana yang salah.",
+    "**Inkremental**: komponen ditambah sedikit demi sedikit, sehingga kegagalan mudah ditelusuri ke antarmuka yang baru ditambahkan.",
+    "**Top-down**: mulai dari lapisan atas, lapisan bawah diganti stub. Alur layar cepat terlihat, penyimpanan diuji belakangan.",
+    "**Bottom-up**: mulai dari lapisan bawah, dijalankan oleh driver. Domain dan penyimpanan teruji dulu, layar belakangan.",
+    "**Sandwich**: gabungan keduanya, menguji dari dua ujung.",
+    "Cacat yang dicari: salah pakai (argumen tertukar), salah paham (anggapan berbeda tentang data), dan cacat waktu (urutan atau kecepatan)."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Contoh:** Saran kuliah: integrasi per irisan (satu skenario dari layar sampai penyimpanan), bottom-up di dalam irisan."
+  },
+  {
+   "t": "h",
+   "x": "Soal: Jelaskan uji regresi dan continuous integration (CI)"
+  },
+  {
+   "t": "list",
+   "items": [
+    "**Uji regresi**: menjalankan ulang test yang sudah ada setelah perubahan untuk memastikan yang tadinya benar tetap benar.",
+    "**CI**: setiap perubahan yang masuk (push atau merge request) otomatis di-build dan dijalankan seluruh test suite-nya oleh pipeline. Merge ke main disyaratkan pipeline berhasil.",
+    "Manfaat: cacat ketahuan saat perubahan masih kecil dan jelas siapa pengubahnya.",
+    "**Flaky test**: test yang hasilnya berubah-ubah tanpa perubahan kode (bergantung pada tanggal, urutan, data bersama). Harus diperbaiki karena membuat orang mengabaikan kegagalan yang asli."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Contoh:** Setelah memperbaiki aturan perpanjangan, pipeline menjalankan ulang semua test denda dan peminjaman."
+  },
+  {
+   "t": "h",
+   "x": "Soal: Bedakan coverage dan mutation testing"
+  },
+  {
+   "t": "list",
+   "items": [
+    "**Coverage**: persentase kode (baris atau cabang) yang dijalankan oleh test. Coverage tinggi hanya berarti kode dilewati, belum tentu hasilnya diperiksa.",
+    "**Mutation testing**: sengaja menanam cacat kecil (mutant), misalnya > menjadi >=, lalu menjalankan test suite. Bila ada test yang gagal, mutant terbunuh; bila semua lulus, test suite punya celah.",
+    "Mutation testing mengukur ketajaman test; coverage mengukur jangkauannya."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Contoh:** Test tanpa assertion bisa memberi coverage 100% tetapi tidak membunuh satu mutant pun."
+  },
+  {
+   "t": "h",
+   "x": "Soal: Bedakan verifikasi dan validasi"
+  },
+  {
+   "t": "list",
+   "items": [
+    "**Verifikasi**: apakah produk dibangun dengan benar, yaitu sesuai spesifikasinya (SKPL, DPPL).",
+    "**Validasi**: apakah produk yang dibangun memang benar, yaitu sesuai kebutuhan nyata pengguna.",
+    "Yang membedakan adalah acuannya, bukan apakah kode dijalankan. Produk bisa lolos verifikasi tetapi gagal validasi bila spesifikasinya sendiri keliru."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Contoh:** Menjalankan hitung_denda dan membandingkan dengan KF adalah verifikasi; menanyakan ke pustakawan apakah telat tepat 30 hari memang kena tambahan adalah validasi."
+  },
+  {
+   "t": "h",
+   "x": "Soal: Bedakan SQA dan QC, beri contoh di proyek"
+  },
+  {
+   "t": "list",
+   "items": [
+    "**SQA (jaminan kualitas)**: memeriksa cara produk dibuat, yaitu aturan, standar, dan audit proses yang ditetapkan di depan. Pertanyaannya: apakah cara kerja kita akan menghasilkan produk yang memenuhi kebutuhan?",
+    "**QC (kendali kualitas)**: memeriksa artefak yang sudah ada terhadap kebutuhannya, yaitu tinjauan, pengujian, pipeline. Pertanyaannya: apakah produk ini memenuhi kebutuhan?",
+    "SQA bersifat mencegah, QC bersifat mendeteksi.",
+    "Prinsip kemandirian: pembuat artefak bukan satu-satunya yang menyatakan artefak itu baik. Di tim kecil: peninjau MR bukan penulisnya, pipeline berjalan tanpa campur tangan penulis.",
+    "Aturan SQA baru bermakna bila ada buktinya di repositori."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Contoh:** SQA: Definition of Done, standar koding, aturan MR wajib ditinjau. QC: tinjauan DPPL, unit test, uji sistem, pipeline yang menjalankan test."
+  },
+  {
+   "t": "h",
+   "x": "Soal: Sebutkan kategori biaya kualitas"
+  },
+  {
+   "t": "list",
+   "items": [
+    "**Pencegahan**: biaya agar cacat tidak terjadi, misalnya menyusun standar koding dan kriteria penerimaan.",
+    "**Penilaian**: biaya memeriksa, misalnya tinjauan DPPL, menulis dan menjalankan test, waktu peninjau MR.",
+    "**Kegagalan internal**: biaya memperbaiki cacat yang ditemukan sebelum rilis.",
+    "**Kegagalan eksternal**: biaya akibat cacat yang ditemukan pengguna setelah rilis; biasanya paling mahal.",
+    "Pencegahan dan penilaian disebut biaya kesesuaian; dua kegagalan disebut biaya ketidaksesuaian. Kategori ditentukan oleh pemicunya."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Contoh:** Mengembalikan denda yang salah tagih ke anggota adalah kegagalan eksternal."
+  },
+  {
+   "t": "h",
+   "x": "Soal: Apa itu utang teknis dan bagaimana menanganinya"
+  },
+  {
+   "t": "list",
+   "items": [
+    "Utang teknis adalah jalan pintas yang diambil sekarang dan perbaikannya ditunda.",
+    "**Pokok**: biaya untuk merapikannya sekali. **Bunga**: biaya tambahan setiap kali bagian itu disentuh lagi.",
+    "Keputusan: bunga tinggi dan pokok kecil → lunasi sekarang; bunga sedang atau pokok besar → jadwalkan di sprint dengan pemicu jelas; bunga rendah (jarang disentuh) → boleh dibiarkan.",
+    "Utang dicatat sebagai issue supaya terlihat, bukan disembunyikan."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Contoh:** Tarif denda ditulis langsung di beberapa fungsi: tiap perubahan tarif harus mengubah banyak tempat, jadi bunganya tinggi."
+  },
+  {
+   "t": "h",
+   "x": "Soal: Jelaskan praktik konstruksi: standar koding, code review, semantic versioning"
+  },
+  {
+   "t": "list",
+   "items": [
+    "**Standar koding**: aturan gaya dan pola yang sama untuk seluruh tim, ditegakkan alat (formatter saat menyimpan, linter dan pre-commit hook sebelum commit), bukan sekadar dihimbau.",
+    "**Code review lewat merge request**: perubahan masuk main hanya lewat MR yang ditinjau anggota lain dan lulus pemeriksaan otomatis; main dilindungi dari push langsung.",
+    "**Semantic versioning MAYOR.MINOR.PATCH**: mayor untuk perubahan yang tidak kompatibel, minor untuk fitur baru yang kompatibel, patch untuk perbaikan kesalahan.",
+    "Pemakaian asisten AI: draf ditinjau seperti kode rekan dan pemakaiannya diungkapkan (misalnya di AI-USAGE.md)."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "**Contoh:** Perbaikan bug denda dari v0.3.0 menjadi v0.3.1; fitur perpanjangan baru menjadi v0.4.0."
   },
   {
    "t": "h",
