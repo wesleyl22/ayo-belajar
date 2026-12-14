@@ -12,7 +12,7 @@
  ],
  "sumber": "Slide 13x02 Otomasi Pengujian dan Manajemen Konfigurasi, hlm. 1–48; tambahan dari deck 2025 13a (empat aktivitas SCM, perubahan, build, rilis)",
  "satuKalimat": "Test dijalankan ulang otomatis oleh pipeline CI pada tiap merge, sedangkan manajemen konfigurasi menjaga butir, baseline, perubahan, dan rilis dapat ditelusuri dan diaudit.",
- "jembatan": "Test dari [[bab-18]] sampai [[bab-20]] baru berguna bila berjalan lagi pada tiap perubahan. Bab ini mengotomasikannya lewat pipeline CI, menangani flaky test, menelusuri cacat sampai rilis, lalu menaruhnya dalam kerangka manajemen konfigurasi. Kendali versi dari [[bab-17]] menjadi bahan dasar manajemen perubahan dan versi di sini. Berikutnya, [[bab-22]] mengelola banyak varian produk dari satu platform.",
+ "jembatan": "Test dari [[bab-18]] sampai [[bab-20]] baru berguna bila berjalan lagi pada tiap perubahan. Bab ini mengotomasikannya lewat pipeline CI, menangani flaky test, menelusuri cacat sampai rilis, lalu menaruhnya dalam kerangka manajemen konfigurasi. Kendali versi dari [[bab-17]] menjadi bahan dasar manajemen perubahan dan versi di sini. Berikutnya, [[bab-22]] menggolongkan semua pemeriksaan ini sebagai kendali kualitas dan menambahkan jaminan kualitas di atasnya; [[bab-26]] mengelola banyak varian produk dari satu platform.",
  "bagian": [
   {
    "judul": "Pengujian regresi",

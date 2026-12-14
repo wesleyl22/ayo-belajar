@@ -1,0 +1,586 @@
+{
+ "id": "bab-23",
+ "nomor": 23,
+ "judul": "Memilih dan mempertahankan model proses",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-02",
+  "bab-22"
+ ],
+ "sumber": "Slide 14x02 Memilih dan Mempertahankan Model Proses, hlm. 1–42",
+ "satuKalimat": "Model proses dipilih dengan mencocokkan karakteristik yang dapat ditunjuk di kasus dengan nilai empat sumbu, lalu dipertahankan dengan menunjukkan bahwa alternatif terdekat kalah dan mengakui risiko pilihan sendiri.",
+ "jembatan": "[[bab-02]] memperkenalkan model proses dan empat sumbu pembedanya; [[bab-22]] memisahkan SQA dan QC. Bab ini memakai keduanya untuk menulis justifikasi model proses yang dapat diperiksa. [[bab-24]] memakai cara menilai yang sama untuk keputusan etis.",
+ "bagian": [
+  {
+   "judul": "Memilih dan mempertahankan: dua pekerjaan berbeda",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Di [[bab-02]] model proses dibedakan dengan empat sumbu. Di awal semester tim menulis dua kalimat: mengapa model ini, dan mengapa bukan alternatif terdekat. Bab ini mengajarkan cara menulis alasan itu dengan benar, sehingga dapat diperiksa orang lain."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Memilih",
+      "poin": [
+       "Mencocokkan karakteristik proyek dengan nilai tiap sumbu"
+      ]
+     },
+     "kanan": {
+      "judul": "Mempertahankan",
+      "poin": [
+       "Memperlihatkan bahwa alternatif terdekat kalah pada karakteristik yang sama",
+       "Mengakui risiko pilihan sendiri"
+      ]
+     }
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "judul": "Empat sumbu pembeda (ulangan dari bab 2)",
+     "items": [
+      "Kadens: berapa lama satu putaran penuh keenam persoalan?",
+      "Unit komitmen: apa yang dibekukan, dan kapan?",
+      "Ketidakpastian dilunasi: lewat analisis di depan, atau umpan balik dari artefak yang berjalan?",
+      "Bukti kemajuan: dokumen yang disetujui, atau Increment yang berjalan?"
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Model",
+      "Kadens",
+      "Unit komitmen",
+      "Ketidakpastian dilunasi",
+      "Bukti kemajuan"
+     ],
+     "baris": [
+      [
+       "Waterfall",
+       "Satu putaran",
+       "Seluruh lingkup",
+       "Analisis di depan",
+       "Dokumen disetujui"
+      ],
+      [
+       "Inkremental",
+       "Per irisan",
+       "Seluruh lingkup",
+       "Sebagian umpan balik",
+       "Subset berjalan"
+      ],
+      [
+       "Spiral",
+       "Menurut risiko",
+       "Satu iterasi",
+       "Umpan balik, urut risiko",
+       "Risiko yang lunas"
+      ],
+      [
+       "Scrum",
+       "Timebox ≤ 1 bulan",
+       "Sprint Goal saja",
+       "Umpan balik tiap putaran",
+       "Increment ber-DoD"
+      ],
+      [
+       "Continuous delivery",
+       "Per perubahan",
+       "Satu perubahan",
+       "Umpan balik dari produksi",
+       "Perubahan sehat"
+      ]
+     ],
+     "caption": "V-model tidak dicantumkan karena nilainya pada keempat sumbu sama dengan waterfall"
+    },
+    {
+     "t": "istilah",
+     "judul": "Istilah",
+     "items": [
+      {
+       "term": "Plan-driven",
+       "arti": "Pendekatan yang melunasi ketidakpastian lewat analisis dan perencanaan di depan, dengan komitmen besar dan dokumen sebagai bukti kemajuan (mis. waterfall, V-model)."
+      },
+      {
+       "term": "Agile",
+       "arti": "Pendekatan yang melunasi ketidakpastian lewat umpan balik dari artefak yang berjalan, dengan komitmen kecil per putaran (mis. Scrum)."
+      },
+      {
+       "term": "Pendekatan gabungan",
+       "en": "hybrid",
+       "arti": "Gabungan nilai sumbu dari lebih dari satu model, per bagian sistem atau per sumbu, yang dipilih dengan alasan."
+      },
+      {
+       "term": "Justifikasi model proses",
+       "arti": "Alasan tertulis memilih model, berisi lima unsur, yang dapat diperiksa pembaca terhadap kasus."
+      },
+      {
+       "term": "Alternatif terdekat",
+       "arti": "Model lain yang paling mungkin dipilih untuk kasus yang sama; pembanding yang benar-benar menguji pilihan."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Sumbu tidak bebas",
+     "x": "Komitmen besar cenderung berpasangan dengan analisis di depan, dan komitmen kecil dengan umpan balik. Tabel dipakai untuk membedakan model, bukan sebagai empat tombol yang boleh diatur sesuka hati."
+    }
+   ]
+  },
+  {
+   "judul": "Letak pemeriksaan kualitas pada tiap model",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Memakai pembedaan SQA dan QC dari [[bab-22]], tiap model dapat dicirikan dari di mana pemeriksaan produk terjadi dan aturan apa yang menjaganya."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Model",
+      "Letak utama QC",
+      "Bentuk utama SQA"
+     ],
+     "baris": [
+      [
+       "Waterfall",
+       "Gerbang tinjauan dokumen tiap fase; pengujian menjelang penyerahan",
+       "Persetujuan formal di tiap gerbang"
+      ],
+      [
+       "V-model",
+       "Sama, dengan tiap tingkat pengujian dipasangkan ke artefak rancangan",
+       "Aturan pemasangan; jejak audit per fase"
+      ],
+      [
+       "Inkremental",
+       "Pengujian tiap irisan sebelum diserahkan",
+       "Rencana irisan yang dikunci di awal"
+      ],
+      [
+       "Spiral",
+       "Analisis risiko di awal putaran; evaluasi di akhir putaran",
+       "Gerbang \"lanjut atau hentikan\""
+      ],
+      [
+       "Scrum",
+       "Pemeriksaan DoD pada tiap Increment; Sprint Review",
+       "DoD itu sendiri; Sprint Retrospective"
+      ],
+      [
+       "Continuous delivery",
+       "Pipeline pada tiap perubahan; pemantauan produksi",
+       "Aturan merge dan rilis otomatis"
+      ]
+     ]
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Waterfall",
+      "poin": [
+       "Cacat kebutuhan paling cepat terlihat saat tinjauan SKPL",
+       "Bila lolos, baru terlihat pada fase pengujian"
+      ]
+     },
+     "kanan": {
+      "judul": "Scrum",
+      "poin": [
+       "Cacat kebutuhan paling lambat terlihat pada Sprint Review setelah kebutuhan itu direalisasikan"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Selisih biaya perbaikannya tidak tetap dan bergantung pada jenis proyek (lihat [[bab-22]]), tetapi selisih waktu sampai cacat terlihat tetap ada dan boleh dipakai sebagai alasan dalam justifikasi."
+    }
+   ]
+  },
+  {
+   "judul": "Karakteristik proyek yang menentukan pilihan",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Faktor (Boehm dan Turner, 2003)",
+      "Condong ke agile bila",
+      "Condong ke plan-driven bila"
+     ],
+     "baris": [
+      [
+       "Ukuran",
+       "Tim kecil",
+       "Banyak tim atau organisasi"
+      ],
+      [
+       "Kekritisan",
+       "Akibat kegagalan: hilang kenyamanan atau uang yang dapat dipulihkan",
+       "Akibat kegagalan: hilang banyak uang atau nyawa"
+      ],
+      [
+       "Dinamika",
+       "Banyak kebutuhan berubah tiap bulan",
+       "Sedikit kebutuhan berubah"
+      ],
+      [
+       "Personel",
+       "Banyak anggota mampu menyesuaikan metode",
+       "Lebih banyak yang perlu langkah tertulis"
+      ],
+      [
+       "Budaya",
+       "Nyaman dengan keleluasaan",
+       "Nyaman dengan aturan yang jelas"
+      ]
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 132\"><title>Faktor proyek menarik ke arah agile atau plan-driven</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"40\" y1=\"60\" x2=\"680\" y2=\"60\"/><text class=\"teks tebal teks-kecil\" x=\"40\" y=\"40\" text-anchor=\"start\">Agile</text><text class=\"teks tebal teks-kecil\" x=\"680\" y=\"40\" text-anchor=\"end\">Plan-driven</text><circle class=\"isi-hijau\" cx=\"100\" cy=\"60\" r=\"6\"/><text class=\"teks teks-kecil\" x=\"100\" y=\"88\" text-anchor=\"middle\">tim kecil</text><circle class=\"isi-hijau\" cx=\"220\" cy=\"60\" r=\"6\"/><text class=\"teks teks-kecil\" x=\"220\" y=\"88\" text-anchor=\"middle\">kebutuhan sering berubah</text><circle class=\"isi-hijau\" cx=\"360\" cy=\"60\" r=\"6\"/><text class=\"teks teks-kecil\" x=\"360\" y=\"88\" text-anchor=\"middle\">budaya leluasa</text><circle class=\"isi-merah\" cx=\"470\" cy=\"60\" r=\"6\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"88\" text-anchor=\"middle\">nyawa dipertaruhkan</text><circle class=\"isi-merah\" cx=\"600\" cy=\"60\" r=\"6\"/><text class=\"teks teks-kecil\" x=\"600\" y=\"88\" text-anchor=\"middle\">banyak tim, regulasi</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"118\" text-anchor=\"middle\">Proyek nyata jarang di satu ujung: faktor yang tercampur → gabungan yang dipandu analisis risiko</text></svg>",
+     "caption": "Kecenderungan, bukan aturan"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Lima faktor ini menunjukkan kecenderungan. Proyek nyata jarang berada sepenuhnya di satu sisi; bila faktornya tercampur, Boehm dan Turner sendiri menyarankan gabungan yang dipandu analisis risiko."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Karakteristik tambahan",
+      "Sumbu",
+      "Arah pengaruh"
+     ],
+     "baris": [
+      [
+       "Regulasi menuntut jejak audit per fase",
+       "Bukti kemajuan",
+       "Dokumen disetujui wajib ada, apa pun kadensnya"
+      ],
+      [
+       "Kontrak dengan lingkup dan harga dikunci",
+       "Unit komitmen",
+       "Lingkup dibekukan di awal"
+      ],
+      [
+       "Ketersediaan klien untuk umpan balik",
+       "Ketidakpastian dilunasi",
+       "Klien jarang tersedia → umpan balik per putaran sulit"
+      ],
+      [
+       "Bergantung pada perangkat keras atau pemasok dengan waktu tunggu panjang",
+       "Kadens",
+       "Bagian itu tidak dapat berputar lebih cepat dari pemasoknya"
+      ],
+      [
+       "Tenggat kaku",
+       "Unit komitmen; ketidakpastian dilunasi",
+       "Lingkup disesuaikan, atau risiko dilunasi lebih awal"
+      ],
+      [
+       "Dapat dipasang ke pengguna kapan saja",
+       "Kadens; bukti kemajuan",
+       "Memungkinkan putaran per perubahan"
+      ]
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kalimat di kasus",
+      "Karakteristik",
+      "Sumbu"
+     ],
+     "baris": [
+      [
+       "\"Aturan beasiswa ditetapkan ulang tiap semester, kadang sebulan sebelum pendaftaran\"",
+       "Dinamika kebutuhan tinggi dan berpola: dua kali setahun, dengan waktu pendek sebelum berlaku",
+       "Unit komitmen"
+      ],
+      [
+       "\"Staf kemahasiswaan bersedia bertemu tiap Jumat\"",
+       "Klien cukup tersedia untuk umpan balik tiap satu atau dua minggu",
+       "Ketidakpastian dilunasi"
+      ]
+     ],
+     "caption": "Dari kalimat kasus ke karakteristik dan sumbu"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Hanya yang dapat ditunjuk di kasus",
+     "x": "Setiap karakteristik harus dapat ditunjuk kalimat dasarnya di kasus. Bila perlu mengandaikan sesuatu yang tidak disebut, tulis andaian itu secara terbuka. Justifikasi yang bersandar pada karakteristik yang tidak ada di kasus tidak dapat diperiksa pembacanya."
+    }
+   ]
+  },
+  {
+   "judul": "Pendekatan gabungan (hybrid)",
+   "blok": [
+    {
+     "t": "list",
+     "judul": "Kebiasaan industri (survei HELENA)",
+     "items": [
+      "Kuhrmann dkk. (2017) mencatat kombinasi yang sungguh dipakai di industri.",
+      "Klünder dkk. (2019): dari 732 jawaban, 76,8% perusahaan memakai pendekatan gabungan.",
+      "Yang lazim: satu kerangka manajemen ditambah sejumlah praktik kecil tim.",
+      "Akibatnya, pertanyaan \"agile atau waterfall?\" jarang dijawab secara murni. Pertanyaan yang lebih berguna: nilai mana pada tiap sumbu, untuk bagian proyek yang mana."
+     ]
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Waterfall yang menyamar (gabungan yang terjadi)",
+      "poin": [
+       "Analisis di Sprint 1–3, konstruksi di Sprint 4–6, integrasi di akhir",
+       "Bukti kemajuan tetap dokumen walaupun namanya Sprint",
+       "Tidak ada yang sengaja memilihnya"
+      ]
+     },
+     "kanan": {
+      "judul": "Gabungan yang dipilih",
+      "poin": [
+       "Nilai disebut per sumbu atau per bagian sistem",
+       "Tiap nilai punya alasan dari karakteristik proyek"
+      ]
+     }
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Bentuk gabungan",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "Berbeda per bagian sistem",
+       "Bagian perangkat keras: lingkup dikunci, gerbang tinjauan. Bagian perangkat lunak: Sprint. Keduanya disatukan antarmuka yang disepakati di awal"
+      ],
+      [
+       "Berbeda per sumbu",
+       "Kadens dan bukti kemajuan mengikuti Scrum, ditambah dokumen disetujui pada titik tertentu karena regulasi. Cara kerja kelas IF2150 termasuk bentuk ini"
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "judul": "Uji pembeda gabungan yang dipilih",
+     "items": [
+      "Pada akhir Sprint mana pun, adakah sesuatu yang berjalan dan dapat diperlihatkan?",
+      "Untuk tiap sumbu, dapatkah tim menyebut nilai yang dipilihnya beserta alasannya?"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Anatomi justifikasi: lima unsur",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 120\"><title>Lima unsur justifikasi model proses</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"10\" y=\"20\" width=\"132\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"76.0\" y=\"47.0\" text-anchor=\"middle\">1. Pilihan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"76.0\" y=\"65.0\" text-anchor=\"middle\">satu model atau gabungan</text><line class=\"garis\" x1=\"142\" y1=\"50\" x2=\"152\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"152\" y=\"20\" width=\"132\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"218.0\" y=\"47.0\" text-anchor=\"middle\">2. Karakteristik</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"218.0\" y=\"65.0\" text-anchor=\"middle\">≥ 2, ditunjuk di kasus</text><line class=\"garis\" x1=\"284\" y1=\"50\" x2=\"294\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"294\" y=\"20\" width=\"132\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"360.0\" y=\"47.0\" text-anchor=\"middle\">3. Kaitan ke sumbu</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"65.0\" text-anchor=\"middle\">karakteristik → nilai sumbu</text><line class=\"garis\" x1=\"426\" y1=\"50\" x2=\"436\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"436\" y=\"20\" width=\"132\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"502.0\" y=\"47.0\" text-anchor=\"middle\">4. Alternatif terdekat</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"502.0\" y=\"65.0\" text-anchor=\"middle\">kalah di karakteristik mana</text><line class=\"garis\" x1=\"568\" y1=\"50\" x2=\"578\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"578\" y=\"20\" width=\"132\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"644.0\" y=\"47.0\" text-anchor=\"middle\">5. Risiko</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"644.0\" y=\"65.0\" text-anchor=\"middle\">dan cara menguranginya</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"108\" text-anchor=\"middle\">Memilih: unsur 1–3. Mempertahankan: unsur 4–5</text></svg>",
+     "caption": "Lima unsur justifikasi"
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "items": [
+      "Pilihan: satu model, atau gabungan yang disebut nilainya.",
+      "Karakteristik penentu: sedikitnya dua, dan dapat ditunjuk di kasus.",
+      "Kaitan ke sumbu: tiap karakteristik dikaitkan ke sumbu dan nilai yang dibutuhkan.",
+      "Alternatif terdekat: model lain yang paling mungkin dipilih, beserta karakteristik yang membuatnya kalah.",
+      "Risiko dan pengurangannya: apa yang dapat salah dengan pilihan sendiri, dan cara menguranginya."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Alternatif terdekat",
+     "x": "Pembanding harus model yang paling mungkin dipilih orang lain untuk kasus yang sama. Untuk kebutuhan yang banyak berubah, membandingkan Scrum dengan waterfall tidak menguji apa pun karena waterfall jelas kalah. Pembanding yang menguji adalah model yang juga berputar, misalnya inkremental atau spiral."
+    },
+    {
+     "t": "contoh",
+     "judul": "Satu kasus pada tiga tingkat justifikasi",
+     "soal": "Sistem beasiswa fakultas: tiga pengembang; aturan beasiswa ditetapkan ulang rektorat tiap semester, kadang sebulan sebelum pendaftaran; staf kemahasiswaan bersedia bertemu tiap Jumat; versi pertama dipakai pada periode pendaftaran lima bulan lagi; data penerima diaudit inspektorat tiap tahun. Nilai tiga justifikasi berikut.",
+     "langkah": [
+      {
+       "judul": "Justifikasi pertama",
+       "x": "\"Kami memilih Scrum karena lebih fleksibel dan merupakan pendekatan modern yang banyak dipakai industri.\" Tidak ada karakteristik kasus, \"fleksibel\" tidak dikaitkan ke sumbu, tidak ada alternatif dan risiko. Kalimat ini dapat dipindahkan ke kasus apa pun tanpa diubah, tanda bahwa ia tidak menjelaskan apa-apa."
+      },
+      {
+       "judul": "Justifikasi kedua",
+       "x": "\"Kami memilih Scrum. Aturan berubah tiap semester, sehingga lingkup tidak dapat dibekukan di awal; komitmen per Sprint Goal lebih cocok. Staf tersedia tiap Jumat, sehingga umpan balik tiap putaran dapat dijalankan.\" Dua karakteristik sudah ditunjuk dan dikaitkan ke unit komitmen dan ketidakpastian, tetapi belum ada alternatif dan risiko."
+      },
+      {
+       "judul": "Justifikasi ketiga: pilihan dan karakteristik",
+       "x": "Scrum dengan Sprint dua minggu, ditambah baseline data penerima tiap akhir periode pendaftaran. Aturan berubah tiap semester → lingkup dikomitmenkan per putaran. Staf tersedia tiap Jumat → umpan balik dari Increment tiap putaran. Audit tahunan → baseline per periode memberi bukti stabil tanpa membekukan aplikasi."
+      },
+      {
+       "judul": "Justifikasi ketiga: alternatif dan risiko",
+       "x": "Alternatif terdekat inkremental tiga irisan: cocok dengan tenggat (irisan pendaftaran diserahkan lebih dulu), tetapi kalah pada dinamika karena lingkup ketiga irisan dikunci di awal padahal aturan seleksi dapat berubah. Risiko: perubahan aturan sebulan sebelum pendaftaran menghabiskan dua Sprint terakhir. Pengurangannya: aturan seleksi disimpan sebagai data, dan Product Backlog mendahulukan fitur pendaftaran di atas fitur laporan."
+      }
+     ],
+     "jawaban": "Hanya justifikasi ketiga yang memuat kelima unsur"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Kesalahan yang berulang",
+     "x": "Memilih karena popularitas; bersandar pada karakteristik yang tidak ada di kasus; membandingkan dengan alternatif yang paling mudah dikalahkan; menyebut risiko yang berlaku untuk semua proyek; mengulang definisi model tanpa kaitan ke kasus; menulis \"gabungan\" tanpa menyebut isinya; menyamakan inkremental dengan agile (keduanya bertahap, tetapi inkremental mengunci seluruh lingkup di awal)."
+    },
+    {
+     "t": "contoh",
+     "judul": "Latihan: kasir koperasi mahasiswa",
+     "soal": "Satu pengembang penuh waktu dan satu paruh waktu; bendahara koperasi ada di toko tiap hari; format struk dan faktur pajak ditetapkan peraturan; barang dan harga berubah tiap minggu, sedangkan alur transaksi kasir sudah dikenal; sistem harus dipakai sebelum tahun ajaran baru, tiga bulan lagi. Susun justifikasi lima unsur.",
+     "langkah": [
+      {
+       "judul": "Karakteristik dan sumbu",
+       "x": "Alur transaksi sudah dikenal dan format struk ditetapkan peraturan → bagian itu dapat dianalisis di depan (ketidakpastian dilunasi lewat analisis). Barang dan harga berubah tiap minggu → itu data, bukan perubahan lingkup. Bendahara ada tiap hari → umpan balik mudah. Tenggat tiga bulan → unit komitmen perlu memprioritaskan transaksi inti."
+      },
+      {
+       "judul": "Pilihan",
+       "x": "Inkremental dua irisan (transaksi dan struk dulu, laporan kemudian), dengan umpan balik bendahara tiap minggu pada tiap irisan."
+      },
+      {
+       "judul": "Alternatif terdekat",
+       "x": "Scrum: kalah karena kebutuhan inti stabil dan diatur peraturan, sehingga menjaga Sprint Goal yang berubah-ubah tidak memberi manfaat tambahan bagi dua pengembang; harga yang berubah cukup ditangani sebagai data."
+      },
+      {
+       "judul": "Risiko",
+       "x": "Kesalahan tafsir format faktur pajak baru terlihat saat uji irisan pertama. Pengurangannya: validasi format struk dengan bendahara dan contoh faktur resmi sebelum irisan pertama dibangun."
+      }
+     ],
+     "jawaban": "Salah satu jawaban yang dapat dipertahankan; yang dinilai adalah kelima unsur dan kaitannya ke kalimat kasus"
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Memilih: mencocokkan karakteristik proyek dengan nilai empat sumbu (kadens, unit komitmen, ketidakpastian dilunasi, bukti kemajuan).",
+  "Mempertahankan: alternatif terdekat kalah pada karakteristik yang sama, dan risiko pilihan sendiri diakui.",
+  "Tiap model punya letak QC dan bentuk SQA yang berbeda; cacat kebutuhan terlihat paling cepat di tinjauan SKPL (waterfall) atau paling lambat di Sprint Review (Scrum).",
+  "Lima faktor Boehm-Turner (ukuran, kekritisan, dinamika, personel, budaya) adalah kecenderungan; ditambah regulasi, kontrak, ketersediaan klien, perangkat keras, tenggat, kemudahan rilis.",
+  "Industri umumnya memakai gabungan (76,8% menurut HELENA); gabungan yang sah menyebut nilainya per sumbu atau per bagian.",
+  "Lima unsur justifikasi: pilihan, karakteristik (≥ 2, dapat ditunjuk), kaitan ke sumbu, alternatif terdekat, risiko dan pengurangannya."
+ ],
+ "flashcard": [
+  {
+   "jenis": "konsep",
+   "depan": "Memilih vs mempertahankan model proses",
+   "belakang": "Memilih: mencocokkan karakteristik proyek dengan nilai sumbu. Mempertahankan: alternatif terdekat kalah pada karakteristik yang sama, dan risiko pilihan sendiri diakui."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat sumbu model proses",
+   "belakang": "Kadens, unit komitmen, ketidakpastian dilunasi, bukti kemajuan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Nilai sumbu Scrum",
+   "belakang": "Kadens timebox ≤ 1 bulan; komitmen Sprint Goal saja; umpan balik tiap putaran; bukti Increment ber-DoD."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Inkremental vs Scrum: sumbu pembeda",
+   "belakang": "Unit komitmen: inkremental mengunci seluruh lingkup di awal, Scrum hanya Sprint Goal."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Letak QC dan bentuk SQA pada Scrum",
+   "belakang": "QC: pemeriksaan DoD tiap Increment dan Sprint Review. SQA: DoD itu sendiri dan Sprint Retrospective."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima faktor Boehm dan Turner",
+   "belakang": "Ukuran, kekritisan, dinamika, personel, budaya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Regulasi yang menuntut jejak audit mempengaruhi sumbu",
+   "belakang": "Bukti kemajuan: dokumen disetujui wajib ada, apa pun kadensnya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kontrak dengan lingkup dan harga dikunci mempengaruhi sumbu",
+   "belakang": "Unit komitmen: lingkup dibekukan di awal."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Waterfall yang menyamar",
+   "belakang": "Analisis, konstruksi, dan integrasi dibagi ke Sprint berurutan dan bukti kemajuan tetap dokumen; gabungan yang terjadi tanpa dipilih."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Dua bentuk gabungan",
+   "belakang": "Berbeda per bagian sistem (mis. perangkat keras vs perangkat lunak) atau berbeda per sumbu (mis. Scrum + dokumen disetujui karena regulasi)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima unsur justifikasi",
+   "belakang": "Pilihan; karakteristik penentu (≥ 2, dapat ditunjuk); kaitan ke sumbu; alternatif terdekat; risiko dan pengurangannya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Alternatif terdekat yang baik",
+   "belakang": "Model yang paling mungkin dipilih orang lain untuk kasus yang sama, bukan yang paling mudah dikalahkan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Ciri justifikasi yang lemah",
+   "belakang": "Dapat dipindahkan ke kasus lain tanpa diubah: alasan popularitas, \"fleksibel\" tanpa sumbu, tanpa alternatif dan risiko."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b23-1",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Inkremental dan Scrum sama-sama menyerahkan sistem bertahap. Sumbu yang paling membedakan keduanya adalah",
+   "pilihan": [
+    "unit komitmen",
+    "kadens",
+    "bukti kemajuan",
+    "tidak ada yang berbeda"
+   ],
+   "jawaban": "unit komitmen",
+   "pembahasan": "Inkremental mengunci seluruh lingkup di awal; Scrum hanya berkomitmen pada Sprint Goal."
+  },
+  {
+   "id": "b23-2",
+   "level": 2,
+   "tipe": "benar-salah",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Tentukan benar atau salah:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A. Untuk kebutuhan yang sering berubah, waterfall adalah alternatif terdekat yang baik bagi Scrum.",
+      "B. Regulasi yang menuntut jejak audit per fase memengaruhi sumbu bukti kemajuan.",
+      "C. Lima faktor Boehm dan Turner adalah aturan pasti, bukan kecenderungan.",
+      "D. \"Kami memakai hybrid\" tanpa menyebut nilai tiap sumbu belum merupakan justifikasi."
+     ]
+    }
+   ],
+   "jawaban": "A salah, B benar, C salah, D benar",
+   "pembahasan": "A: waterfall terlalu mudah dikalahkan; pembanding yang menguji adalah inkremental atau spiral. C: Boehm dan Turner menyebutnya kecenderungan."
+  },
+  {
+   "id": "b23-3",
+   "level": 3,
+   "tipe": "uraian",
+   "soal": "Gim edukasi matematika oleh perusahaan rintisan dengan lima pengembang. Belum diketahui kelompok usia pemakainya, pendanaan cukup untuk enam bulan, versi baru dapat diterbitkan ke toko aplikasi kapan saja, dan data pemakaian dapat dikumpulkan dari aplikasi. Tulis justifikasi model proses dengan lima unsur.",
+   "jawaban": "Contoh: Scrum dengan Sprint satu minggu yang diarahkan ke continuous delivery. Karakteristik: pengguna belum diketahui (ketidakpastian dilunasi lewat umpan balik), rilis kapan saja dan data pemakaian tersedia (kadens per perubahan, bukti kemajuan dari produksi), dana enam bulan (komitmen kecil). Alternatif terdekat: spiral, kalah karena siklus analisis risiko formal terlalu berat bagi lima orang dan umpan balik nyata dari pengguna lebih murah. Risiko: terus mengubah arah tanpa fokus; dikurangi dengan Sprint Goal berupa hipotesis yang diukur dari data pemakaian.",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Yang dinilai: setiap karakteristik dapat ditunjuk di kasus, dikaitkan ke sumbu, alternatif bukan waterfall, dan risiko khas pilihan ini (bukan risiko umum semua proyek)."
+    }
+   ]
+  }
+ ]
+}

@@ -7,7 +7,7 @@
   {
    "t": "box",
    "jenis": "penting",
-   "x": "Menurut dosen, materi saling menyambung sehingga UAS menyentuh satu semester secara tidak langsung. Pola UAS lama: studi kasus use case, skenario, kelas, sekuens ([[bab-05]], [[bab-06]], [[bab-07]], [[bab-11]]) ada di hampir semua UAS; arsitektur ([[bab-09]], [[bab-10]]) muncul di 5 dari 11 UAS; UAS 2025/26 menambah SCM, Git, SPLE, dan test case ([[bab-21]], [[bab-17]], [[bab-22]], [[bab-18]])."
+   "x": "Menurut dosen, materi saling menyambung sehingga UAS menyentuh satu semester secara tidak langsung. Pola UAS lama: studi kasus use case, skenario, kelas, sekuens ([[bab-05]], [[bab-06]], [[bab-07]], [[bab-11]]) ada di hampir semua UAS; arsitektur ([[bab-09]], [[bab-10]]) muncul di 5 dari 11 UAS; UAS 2025/26 menambah SCM, Git, SPLE, dan test case ([[bab-21]], [[bab-17]], [[bab-26]], [[bab-18]]). SQA pernah ditanya di UAS lama dan sekarang dibahas di [[bab-22]]; slide minggu 14–15 (bab 22–25) baru keluar 14 Des."
   },
   {
    "t": "list",
@@ -80,14 +80,14 @@
    "jenis": "belajar",
    "durasi": "5 jam",
    "fokus": [
-    "bab-22",
+    "bab-26",
     "bab-19",
     "bab-20"
    ],
    "tugas": [
-    "Bab 22: bedakan domain dan application engineering; jawab pertanyaan pengujian dengan tabel",
+    "Bab 26: bedakan domain dan application engineering; jawab pertanyaan pengujian dengan tabel",
     "Bab 19 dan 20: pengujian unit, integrasi, dan sistem",
-    "Latihan cepat bab 22, 19, dan 7"
+    "Latihan cepat bab 26, 19, dan 7"
    ]
   },
   {
@@ -109,18 +109,21 @@
   {
    "tanggal": "2026-12-14",
    "jenis": "belajar",
-   "durasi": "3 jam",
+   "durasi": "4 jam",
    "fokus": [
+    "bab-22",
+    "bab-23",
+    "bab-24",
+    "bab-25",
     "bab-01",
-    "bab-02",
-    "bab-03",
-    "bab-04",
-    "bab-08"
+    "bab-02"
    ],
    "tugas": [
-    "Setelah UAS Probstat: ringkasan dan flashcard bab 1–4 dan 8 (EARS, F/NF, Scrum, model proses)",
-    "Kerjakan Simulasi UAS 1 (studi kasus) di kertas, lalu cek kunci",
-    "Ulangi drill yang dinilai Ragu atau Belum"
+    "Setelah UAS Probstat: bab 22 (SQA vs QC, empat kategori biaya kualitas, utang teknis pokok dan bunga) dan latihan cepatnya",
+    "Bab 23: lima unsur justifikasi model proses; kerjakan contoh kasir koperasi tanpa melihat jawabannya",
+    "Bab 24: empat langkah analisis etis dan butir SE yang paling sering dipakai; bab 25 cukup ringkasan",
+    "Ringkasan dan flashcard bab 1–2 (model proses, empat sumbu) karena bab 23 melanjutkannya",
+    "Kerjakan Simulasi UAS 1 (studi kasus) di kertas bila masih ada waktu"
    ]
   },
   {
@@ -130,12 +133,13 @@
    "fokus": [
     "bab-10",
     "bab-12",
-    "bab-17",
     "bab-21",
-    "bab-22"
+    "bab-22",
+    "bab-24",
+    "bab-26"
    ],
    "tugas": [
-    "Pagi sebelum ujian: flashcard gaya arsitektur, komponen, Git, SCM, dan SPLE",
+    "Pagi sebelum ujian: flashcard gaya arsitektur, komponen, SCM, kualitas (SQA/QC, utang teknis), etika (butir SE), dan SPLE",
     "Tidak ada materi baru"
    ]
   }

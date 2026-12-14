@@ -35,7 +35,11 @@
   "bab-19",
   "bab-20",
   "bab-21",
-  "bab-22"
+  "bab-22",
+  "bab-23",
+  "bab-24",
+  "bab-25",
+  "bab-26"
  ],
  "paket": [
   "paket-uas-1",
@@ -44,7 +48,7 @@
  "gambaranBesar": [
   {
    "t": "p",
-   "x": "Mata kuliah ini mengikuti satu rantai: kebutuhan, model, rancangan, kode, pengujian, rilis. Bab 1–2 memberi alasan dan cara kerja tim; bab 3–8 menggali kebutuhan dan memodelkannya sampai menjadi SKPL; bab 9–15 merancang (arsitektur, sekuens, komponen, mesin keadaan, data) lalu menilai rancangan; bab 16–21 membangun, mengelola versi, dan menguji; bab 22 menutup dengan lini produk. Urutan bab sama dengan urutan slide 2026."
+   "x": "Mata kuliah ini mengikuti satu rantai: kebutuhan, model, rancangan, kode, pengujian, rilis. Bab 1–2 memberi alasan dan cara kerja tim; bab 3–8 menggali kebutuhan dan memodelkannya sampai menjadi SKPL; bab 9–15 merancang (arsitektur, sekuens, komponen, mesin keadaan, data) lalu menilai rancangan; bab 16–21 membangun, mengelola versi, dan menguji; bab 22–25 menutup dengan kualitas, justifikasi model proses, etika profesi, dan sintesis semester; bab 26 (lini produk, dari slide 2025) menjadi pelengkap. Urutan bab 1–25 sama dengan urutan slide 2026."
   },
   {
    "t": "box",
@@ -81,12 +85,17 @@
      "Kode, Git, test case, unit, integrasi, otomasi dan SCM"
     ],
     [
-     "Lini produk",
-     "22",
+     "Kualitas, proses, dan profesi",
+     "22–25",
+     "SQA dan QC, biaya kualitas, utang teknis, justifikasi model proses, etika, retrospektif"
+    ],
+    [
+     "Lini produk (pelengkap)",
+     "26",
      "Banyak produk dari satu platform"
     ]
    ],
-   "caption": "Peta bab mengikuti urutan slide 2026 minggu 1–13"
+   "caption": "Peta bab mengikuti urutan slide 2026 minggu 1–15"
   },
   {
    "t": "box",
@@ -171,7 +180,8 @@
   {
    "topik": "Model proses dan SDLC",
    "bab": [
-    "bab-02"
+    "bab-02",
+    "bab-23"
    ],
    "frekuensi": 7,
    "catatan": "Muncul di soal lama; materi 2026 ada di bab ini (UTS 6 dari 12, UAS 1 dari 11)"
@@ -246,9 +256,11 @@
   },
   {
    "topik": "Manajemen proyek dan penjaminan mutu",
-   "bab": [],
+   "bab": [
+    "bab-22"
+   ],
    "frekuensi": 3,
-   "catatan": "Tidak diajarkan lagi di kurikulum 2026 (UTS 0 dari 12, UAS 3 dari 11)"
+   "catatan": "Soal lama menanyakan tujuan dan cara SQA; materi 2026 ada di bab 22 (UTS 0 dari 12, UAS 3 dari 11)"
   },
   {
    "topik": "Manajemen konfigurasi (SCM)",
@@ -311,7 +323,7 @@
   {
    "topik": "Lini produk perangkat lunak (SPLE)",
    "bab": [
-    "bab-22"
+    "bab-26"
    ],
    "frekuensi": 1,
    "catatan": "Hanya UAS 2025/26, soal pengujian domain dan application engineering (UTS 0 dari 12, UAS 1 dari 11)"
