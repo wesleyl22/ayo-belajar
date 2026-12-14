@@ -1,955 +1,944 @@
 {
  "id": "bab-15",
  "nomor": 15,
- "judul": "Evaluasi rancangan",
+ "judul": "Etika profesi dan sintesis mata kuliah",
  "ujian": [
   "uas"
  ],
  "prasyarat": [
-  "bab-13",
-  "bab-14",
-  "bab-12"
+  "bab-14"
  ],
- "sumber": "Slide 10x01 Evaluasi Rancangan, hlm. 1–63",
- "satuKalimat": "Evaluasi rancangan menilai DPPL terhadap kriteria eksplisit lewat verifikasi dan validasi, tinjauan, ukuran, dan temuan bertujuh unsur yang dapat dipertahankan.",
- "jembatan": "[[bab-13]] dan [[bab-14]] menutup rancangan perilaku dan data, dan bab ini memeriksa seluruh rancangan sebelum konstruksi. Berikutnya, [[bab-16]] mulai membangunnya.",
+ "sumber": "Slide 15x01 Etika Profesi dalam Rekayasa Perangkat Lunak, hlm. 1–42; Slide 15x02 Sintesis Mata Kuliah dan Retrospektif Tim, hlm. 1–19",
+ "satuKalimat": "Karena keluaran sistem dipercaya sementara pihak terdampak tidak dapat memeriksanya, perekayasa wajib menganalisis isu etis dalam empat langkah: siapa terdampak, butir kode etik mana yang berlaku, kewajiban mana yang bertentangan, dan tindakan apa yang proporsional. Setiap artefak semester menjawab satu pertanyaan (apa yang dibutuhkan, bagaimana dipenuhi, apa yang berubah, apa yang sudah diperiksa), dan keputusan tim ditinjau ulang dengan menelusuri bukti di dua artefak, bukan dengan ingatan.",
+ "jembatan": "[[bab-14]] membahas aturan yang menjamin kualitas dan buktinya, dan [[bab-14]] mengajarkan menulis alasan yang dapat diperiksa. Bab ini memakai cara berpikir yang sama untuk keputusan etis: tiap klaim ditunjuk butirnya, kewajiban yang bertentangan ditimbang, dan tindakan diusulkan bertahap. Bagian lain bab ini menutup semester dengan meninjau ulang keputusan tim.",
  "bagian": [
   {
-   "judul": "Dari membuat rancangan ke menilainya",
+   "judul": "Mengapa perekayasa punya kewajiban khusus",
    "blok": [
     {
+     "t": "p",
+     "x": "Keluaran sistem kerap lebih dipercaya daripada keterangan manusia, padahal pihak yang menanggung akibatnya jarang dapat memeriksa sistem itu. Di situlah kewajiban profesi perekayasa perangkat lunak berasal."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Layar petugas perpustakaan",
+     "x": "Layar menyatakan seorang anggota masih meminjam tiga buku sehingga kuotanya penuh (KF-07). Petugas jarang meragukan layar itu. Anggota yang merasa sudah mengembalikan buku harus membuktikan bahwa sistem keliru, padahal ia tidak punya akses ke data yang diperlukan. Kesalahan petugas dapat dibantah di tempat; kegagalan sistem diterima sebagai fakta. Perekayasa termasuk segelintir orang yang punya akses dan keahlian untuk memeriksanya."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 186\"><title>Keluaran sistem dipercaya petugas, akibatnya ditanggung anggota yang tidak bisa memeriksa sistem</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"60\" width=\"150\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"95.0\" y=\"83.0\" text-anchor=\"middle\">Sistem</text><text class=\"teks-redup teks-kecil\" x=\"95.0\" y=\"101.0\" text-anchor=\"middle\">KF-07: kuota penuh</text><rect class=\"kotak\" x=\"270\" y=\"60\" width=\"150\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"345.0\" y=\"83.0\" text-anchor=\"middle\">Petugas</text><text class=\"teks-redup teks-kecil\" x=\"345.0\" y=\"101.0\" text-anchor=\"middle\">percaya layar</text><rect class=\"isi-oranye\" x=\"520\" y=\"60\" width=\"160\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"600.0\" y=\"83.0\" text-anchor=\"middle\">Anggota</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"600.0\" y=\"101.0\" text-anchor=\"middle\">menanggung akibat</text><line class=\"garis\" x1=\"170\" y1=\"86\" x2=\"268\" y2=\"86\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"420\" y1=\"86\" x2=\"518\" y2=\"86\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"219\" y=\"76\" text-anchor=\"middle\">keluaran</text><text class=\"teks-redup teks-kecil\" x=\"469\" y=\"76\" text-anchor=\"middle\">keputusan</text><path class=\"garis\" d=\"M600,112 L600,150 L95,150 L95,114\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-merah teks-kecil\" x=\"348\" y=\"170\" text-anchor=\"middle\">tidak dapat memeriksa isi sistem</text></svg>",
+     "caption": "Pihak yang menanggung akibat berada paling jauh dari sistem dan paling sedikit punya akses untuk membuktikan bahwa sistem keliru. Di situlah kewajiban perekayasa dimulai"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Analisis kebutuhan",
+      "poin": [
+       "Dari siapa kebutuhan berasal?",
+       "Enam golongan pemangku kepentingan ([[bab-02]])"
+      ]
+     },
+     "kanan": {
+      "judul": "Analisis etis",
+      "poin": [
+       "Siapa menanggung akibat bila sistem keliru?",
+       "Siapa paling sulit membela diri?",
+       "Di perpustakaan: anggota, bukan klien yang membayar"
+      ]
+     }
+    },
+    {
      "t": "istilah",
-     "judul": "Istilah evaluasi rancangan",
+     "judul": "Istilah",
      "items": [
       {
-       "term": "Verifikasi",
-       "en": "verification",
-       "arti": "Memeriksa apakah artefak memenuhi spesifikasi yang menjadi masukannya."
+       "term": "Kode etik profesi",
+       "arti": "Rumusan kewajiban profesional; dipakai untuk menimbang, bukan menghasilkan keputusan otomatis."
       },
       {
-       "term": "Validasi",
-       "en": "validation",
-       "arti": "Memeriksa apakah artefak memenuhi kebutuhan pemangku kepentingan yang sebenarnya."
+       "term": "Pihak terdampak",
+       "arti": "Siapa pun yang menanggung akibat bila sistem keliru, termasuk yang bukan klien dan yang paling sulit membela diri."
       },
       {
-       "term": "Temuan",
-       "en": "finding",
-       "arti": "Satu penilaian atas artefak dengan lokasi, kriteria, bukti, akibat, dan usul."
+       "term": "Eskalasi",
+       "arti": "Menaikkan kekhawatiran ke pihak yang lebih tinggi secara bertahap bila jalur sebelumnya gagal atau tidak mungkin."
       },
       {
-       "term": "Fan-in dan fan-out",
-       "en": "fan-in, fan-out",
-       "arti": "Jumlah komponen yang bergantung pada suatu komponen, dan jumlah komponen tempat ia bergantung."
+       "term": "Pengendali data",
+       "arti": "Pihak yang menentukan tujuan dan cara pemrosesan data pribadi (di sini: perpustakaan)."
       },
       {
-       "term": "Kompleksitas siklomatik",
-       "en": "cyclomatic complexity, V(G)",
-       "arti": "Jumlah jalur bebas linear pada graf alir kendali; batas bawah kasus uji."
-      },
-      {
-       "term": "Utang teknis",
-       "en": "technical debt",
-       "arti": "Pekerjaan perbaikan yang sengaja ditunda dan dibayar kemudian dengan biaya lebih besar."
+       "term": "Prosesor data",
+       "arti": "Pihak yang memproses data pribadi atas nama pengendali (di sini: tim pengembang)."
       }
      ]
     },
     {
-     "t": "p",
-     "x": "Bab-bab sebelumnya mengajarkan cara membuat rancangan: gaya arsitektur, diagram komponen, diagram sekuens, mesin keadaan, dan model data, masing-masing dengan pemeriksaan kecil seperti aturan lapisan atau tabel keadaan × kejadian. Bab ini menilai rancangan secara keseluruhan."
-    },
-    {
      "t": "box",
-     "jenis": "definisi",
-     "judul": "Mengevaluasi rancangan",
-     "x": "Menilai apakah rancangan memenuhi kebutuhan dan kriteria mutu, dengan bukti yang dapat ditunjuk pada artefak. Hasilnya daftar temuan yang dapat dipertahankan di hadapan perancangnya."
-    },
-    {
-     "t": "list",
-     "urut": true,
-     "judul": "Mengapa menilai sebelum membangun",
-     "items": [
-      "Rancangan dapat dibaca tanpa dijalankan, sehingga pemeriksaan dapat berlangsung sebelum ada kode.",
-      "Kurva biaya cacat makin mahal tiap fase tidak selalu terbukti: Menzies dkk. (2017) pada 171 proyek tahun 2006 sampai 2014.",
-      "Keputusan seperti skema data dan batas komponen dipakai banyak bagian kode, sehingga mengubahnya kemudian menyentuh banyak berkas.",
-      "Tinjauan (review) menyebarkan pemahaman tentang rancangan ke seluruh tim."
-     ]
+     "jenis": "penting",
+     "judul": "Kode etik bukan algoritma",
+     "x": "Kode etik tidak menghasilkan keputusan secara otomatis. Butir-butirnya dapat bertentangan, dan perekayasa menimbangnya berdasarkan semangat kode etik itu. Satu pegangan yang tetap: kesehatan, keselamatan, dan kesejahteraan publik didahulukan. Menyebut satu butir yang cocok belum menyelesaikan analisis."
     }
    ]
   },
   {
-   "judul": "Verifikasi dan validasi",
+   "judul": "Dua kode etik dan butir yang sering dipakai",
    "blok": [
-    {
-     "t": "p",
-     "x": "Sebuah artefak dapat keliru dengan dua cara. Pertama menyimpang dari masukannya: rancangan menghitung denda Rp1.500 per hari padahal SKPL menyatakan Rp1.000. Kedua setia pada masukannya tetapi masukannya keliru: SKPL menyatakan denda Rp1.000 per hari bagi semua anggota, padahal kebijakan perpustakaan membebaskan dosen, sehingga rancangan cocok dengan SKPL tetapi perpustakaan tidak memperoleh sistem yang diperlukan."
-    },
     {
      "t": "banding",
      "kiri": {
-      "judul": "Verifikasi",
+      "judul": "Kode Etik ACM (2018)",
       "poin": [
-       "Apakah kita membangun produk dengan benar? (Boehm, 1984)",
-       "Memeriksa artefak terhadap spesifikasi yang menjadi masukannya; bagi DPPL spesifikasinya SKPL, bagi diagram sekuens use case dan diagram kelas",
-       "Acuan: dokumen tertulis",
-       "Cara: membandingkan artefak dengan dokumen",
-       "Pelaku: tim sendiri atau peninjau sejawat"
+       "Untuk semua profesional komputasi, termasuk mahasiswa",
+       "Empat bagian: prinsip umum (1.x), tanggung jawab profesional (2.x), kepemimpinan (3.x), kepatuhan (4.x)",
+       "Contoh: ACM 1.2 hindari kerugian"
       ]
      },
      "kanan": {
-      "judul": "Validasi",
+      "judul": "Kode Etik RPL (v5.2, 1999)",
       "poin": [
-       "Apakah kita membangun produk yang benar? (Boehm, 1984)",
-       "Memeriksa artefak terhadap kebutuhan pemangku kepentingan yang sebenarnya, termasuk yang belum tertulis",
-       "Acuan: kebutuhan nyata dan konteks pemakaian",
-       "Cara: bertanya, memeragakan skenario, menguji prototipe",
-       "Pelaku: pemangku kepentingan, difasilitasi tim"
+       "Disusun gugus tugas gabungan IEEE-CS dan ACM",
+       "Cakupan lebih sempit tetapi lebih rinci untuk pekerjaan perangkat lunak",
+       "Delapan prinsip dengan butir bernomor: SE 1.03, SE 6.07, dan seterusnya"
       ]
      }
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Sumpah dokter",
+     "x": "Sumpah dokter tidak berisi jawaban untuk setiap pasien. Isinya kewajiban: utamakan keselamatan pasien, jaga rahasia, jangan bertindak di luar kemampuan. Dokter tetap harus menimbang sendiri saat kewajiban itu bertabrakan. Kode etik perekayasa perangkat lunak bekerja dengan cara yang sama."
+    },
+    {
      "t": "tabel",
      "kepala": [
-      "Contoh pada perpustakaan",
-      "Golongan"
+      "Prinsip Kode Etik RPL",
+      "Kewajiban terhadap"
      ],
      "baris": [
       [
-       "Tiap pesan pada diagram sekuens ada sebagai operasi pada diagram kelas",
-       "Verifikasi"
+       "1. Publik",
+       "Kepentingan publik"
       ],
       [
-       "Petugas sirkulasi membenarkan bahwa urutan langkah pengembalian sesuai praktik mereka",
-       "Validasi"
+       "2. Klien dan pemberi kerja",
+       "Klien dan pemberi kerja, selama sejalan dengan kepentingan publik"
+      ],
+      [
+       "3. Produk",
+       "Mutu produk dan perubahannya"
+      ],
+      [
+       "4. Pertimbangan",
+       "Integritas dan kemandirian penilaian profesional"
+      ],
+      [
+       "5. Manajemen",
+       "Cara pekerjaan dikelola (bagi manajer dan pemimpin)"
+      ],
+      [
+       "6. Profesi",
+       "Integritas dan reputasi profesi"
+      ],
+      [
+       "7. Kolega",
+       "Rekan kerja"
+      ],
+      [
+       "8. Diri sendiri",
+       "Belajar sepanjang hayat"
       ]
-     ],
-     "caption": "Dua pemeriksaan dengan acuan berbeda"
+     ]
     },
     {
-     "t": "box",
-     "jenis": "penting",
-     "judul": "Mengapa tidak digabung",
-     "x": "Kebutuhan yang tertulis tidak pernah identik dengan kebutuhan yang nyata: pemangku kepentingan dapat lupa menyebutkan sesuatu, tidak mengetahui kebutuhannya sendiri, atau berubah pikiran. Bila SKPL lengkap dan benar, lulus verifikasi berarti lulus validasi, tetapi kelengkapan dan kebenaran itu tidak pernah terjamin, sehingga kedua pemeriksaan dilakukan terpisah."
+     "t": "tabel",
+     "kepala": [
+      "Butir",
+      "Isi (dengan kata sendiri)",
+      "Contoh pada proyek"
+     ],
+     "baris": [
+      [
+       "SE 1.01",
+       "Tanggung jawab penuh atas pekerjaan sendiri",
+       "Kode dari asisten AI yang Anda gabungkan"
+      ],
+      [
+       "SE 1.03",
+       "Setujui hanya bila yakin aman, sesuai spesifikasi, lulus uji, dan menjaga privasi",
+       "MR hitung_denda yang ujinya gagal"
+      ],
+      [
+       "SE 1.04",
+       "Ungkapkan bahaya kepada pihak atau otoritas yang tepat",
+       "Laporan yang memuat data pribadi berlebihan"
+      ],
+      [
+       "SE 2.05",
+       "Jaga kerahasiaan klien, dalam batas kepentingan publik dan hukum",
+       "Salinan data anggota tidak dibawa keluar tim"
+      ],
+      [
+       "SE 2.06",
+       "Laporkan segera, dengan bukti, proyek yang bermasalah",
+       "KF-12 tidak selesai pada Sprint ini"
+      ],
+      [
+       "SE 3.09",
+       "Perkiraan realistis beserta ketidakpastiannya",
+       "Sprint Planning"
+      ],
+      [
+       "SE 3.10",
+       "Pengujian dan peninjauan yang memadai",
+       "Tahap uji tidak dimatikan demi tenggat"
+      ],
+      [
+       "SE 3.11",
+       "Dokumentasikan masalah penting dan penyelesaiannya",
+       "Issue untuk cacat yang belum diperbaiki"
+      ],
+      [
+       "SE 4.02",
+       "Sahkan hanya dokumen yang Anda kuasai dan setujui",
+       "Persetujuan DPPL yang belum dibaca"
+      ],
+      [
+       "SE 6.07",
+       "Nyatakan karakteristik perangkat lunak dengan akurat",
+       "Klaim \"terpenuhi\" di laporan"
+      ],
+      [
+       "SE 6.08",
+       "Temukan, perbaiki, dan laporkan kekeliruan sendiri",
+       "Cacat di kode sendiri"
+      ],
+      [
+       "SE 6.12",
+       "Sampaikan kekhawatiran kepada pihak yang terlibat",
+       "Bicara dengan rekan lebih dulu"
+      ],
+      [
+       "SE 6.13",
+       "Laporkan ke otoritas bila SE 6.12 mustahil, kontraproduktif, atau berbahaya",
+       "Langkah terakhir eskalasi"
+      ],
+      [
+       "SE 7.03",
+       "Akui pekerjaan orang lain",
+       "Log kontribusi, AI-USAGE.md"
+      ],
+      [
+       "SE 7.04",
+       "Tinjau secara objektif, terus terang, dan terdokumentasi",
+       "Komentar pada MR"
+      ],
+      [
+       "ACM 1.2",
+       "Hindari kerugian; kurangi kerugian yang telanjur terjadi",
+       "Denda yang telanjur salah ditagih"
+      ],
+      [
+       "ACM 1.3",
+       "Jujur dan dapat dipercaya",
+       "Menyampaikan keterbatasan sistem"
+      ],
+      [
+       "ACM 1.6",
+       "Hormati privasi",
+       "Riwayat peminjaman"
+      ],
+      [
+       "ACM 2.4",
+       "Terima dan berikan tinjauan profesional yang layak",
+       "Peninjauan MR"
+      ],
+      [
+       "ACM 2.5",
+       "Evaluasi menyeluruh, termasuk analisis risiko",
+       "Evaluasi rancangan, laporan uji"
+      ],
+      [
+       "ACM 2.9",
+       "Sistem yang keamanannya andal dan mudah dipakai",
+       "Hak akses petugas dan anggota"
+      ]
+     ],
+     "caption": "Butir yang paling sering dipakai; nomor mengikuti teks asli"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Tidak dapat diperiksa",
+      "poin": [
+       "\"Tidak etis\"",
+       "\"Melanggar kode etik\"",
+       "Daftar panjang butir yang hanya samar-samar berkaitan"
+      ]
+     },
+     "kanan": {
+      "judul": "Dapat diperiksa",
+      "poin": [
+       "Nama kode, nomor butir, dan isinya dengan kata sendiri",
+       "Contoh: \"Melanggar SE 3.10, kewajiban pengujian yang memadai, karena tahap uji integrasi dimatikan\"",
+       "Dua atau tiga butir yang benar-benar berlaku"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "judul": "Kasus Horizon: ketika keluaran sistem dianggap fakta",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Tahun",
+      "Peristiwa"
+     ],
+     "baris": [
+      [
+       "1999–2000",
+       "Sistem akuntansi Horizon (buatan Fujitsu) dipasang di kantor pos cabang di Inggris"
+      ],
+      [
+       "2000–2015",
+       "Ratusan subpostmaster (pengelola kantor pos cabang) dituntut berdasarkan data Horizon. Menurut kontrak, kekurangan kas cabang harus ditutup dengan uang sendiri"
+      ],
+      [
+       "2015",
+       "Post Office menyangkal di depan publik bahwa ada akses jarak jauh ke data cabang"
+      ],
+      [
+       "2019",
+       "Putusan \"Horizon Issues\" dalam Bates v Post Office"
+      ],
+      [
+       "2025",
+       "Penyelidikan publik menerbitkan Volume 1 laporan akhir"
+      ]
+     ]
     },
     {
      "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 222\"><title>Empat kombinasi hasil verifikasi dan validasi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"360\" y=\"18\" text-anchor=\"middle\">SKPL sesuai kebutuhan nyata?</text><text class=\"teks teks-kecil\" x=\"255\" y=\"42\" text-anchor=\"middle\">ya</text><text class=\"teks teks-kecil\" x=\"555\" y=\"42\" text-anchor=\"middle\">tidak</text><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"100\" text-anchor=\"start\">Sesuai SKPL</text><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"190\" text-anchor=\"start\">Menyimpang</text><rect class=\"isi-hijau\" x=\"130\" y=\"55\" width=\"260\" height=\"70\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"260.0\" y=\"95.0\" text-anchor=\"middle\">Tidak ada temuan</text><rect class=\"isi-kuning\" x=\"410\" y=\"55\" width=\"290\" height=\"70\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"555.0\" y=\"95.0\" text-anchor=\"middle\">Lulus verifikasi, gagal validasi: perbaiki SKPL, lalu rancangan</text><rect class=\"isi-kuning\" x=\"130\" y=\"135\" width=\"260\" height=\"70\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"260.0\" y=\"175.0\" text-anchor=\"middle\">Gagal verifikasi: perbaiki rancangan</text><rect class=\"isi-merah\" x=\"410\" y=\"135\" width=\"290\" height=\"70\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"555.0\" y=\"175.0\" text-anchor=\"middle\">Gagal verifikasi, SKPL salah: hanya validasi yang dapat memutuskan</text></svg>",
-     "caption": "Sel kanan bawah adalah situasi temuan T-2 pada kasus"
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 124\"><title>Linimasa kasus Horizon dari pemasangan sampai laporan penyelidikan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"20\" y1=\"60\" x2=\"680\" y2=\"60\" marker-end=\"url(#pn)\"/><circle class=\"isi-kuning\" cx=\"80\" cy=\"60\" r=\"7\"/><text class=\"teks tebal teks-kecil\" x=\"80\" y=\"44\" text-anchor=\"middle\">1999–2000</text><text class=\"teks teks-kecil\" x=\"80\" y=\"88\" text-anchor=\"middle\">Horizon dipasang</text><text class=\"teks-redup teks-kecil\" x=\"80\" y=\"106\" text-anchor=\"middle\">di kantor cabang</text><circle class=\"isi-merah\" cx=\"216\" cy=\"60\" r=\"7\"/><text class=\"teks tebal teks-kecil\" x=\"216\" y=\"44\" text-anchor=\"middle\">2000–2015</text><text class=\"teks teks-kecil\" x=\"216\" y=\"88\" text-anchor=\"middle\">ratusan dituntut</text><text class=\"teks-redup teks-kecil\" x=\"216\" y=\"106\" text-anchor=\"middle\">atas data Horizon</text><circle class=\"isi-kuning\" cx=\"352\" cy=\"60\" r=\"7\"/><text class=\"teks tebal teks-kecil\" x=\"352\" y=\"44\" text-anchor=\"middle\">2015</text><text class=\"teks teks-kecil\" x=\"352\" y=\"88\" text-anchor=\"middle\">akses jarak jauh</text><text class=\"teks-redup teks-kecil\" x=\"352\" y=\"106\" text-anchor=\"middle\">disangkal</text><circle class=\"isi-kuning\" cx=\"488\" cy=\"60\" r=\"7\"/><text class=\"teks tebal teks-kecil\" x=\"488\" y=\"44\" text-anchor=\"middle\">2019</text><text class=\"teks teks-kecil\" x=\"488\" y=\"88\" text-anchor=\"middle\">putusan Horizon</text><text class=\"teks-redup teks-kecil\" x=\"488\" y=\"106\" text-anchor=\"middle\">Bates v PO</text><circle class=\"isi-kuning\" cx=\"624\" cy=\"60\" r=\"7\"/><text class=\"teks tebal teks-kecil\" x=\"624\" y=\"44\" text-anchor=\"middle\">2025</text><text class=\"teks teks-kecil\" x=\"624\" y=\"88\" text-anchor=\"middle\">laporan penyelidikan</text><text class=\"teks-redup teks-kecil\" x=\"624\" y=\"106\" text-anchor=\"middle\">volume 1</text></svg>",
+     "caption": "Jarak antartitik tidak sesuai skala. Lima belas tahun penuntutan bersandar pada keluaran sistem yang dianggap benar"
     },
     {
-     "t": "box",
-     "jenis": "sering-keluar",
-     "judul": "Penilaian memerlukan kriteria eksplisit",
-     "x": "Rancangan ini buruk tidak dapat diperiksa orang lain karena kriterianya tidak eksplisit. Melanggar KNF-04 menyebut kriteria, bukti dapat ditunjuk, dan orang lain dapat memeriksa. Kriteria berasal dari lima sumber: kebutuhan fungsional, kebutuhan nonfungsional, model mutu ISO/IEC 25010, kriteria rancangan, dan konsistensi lintas artefak."
+     "t": "list",
+     "judul": "Temuan pengadilan (2019)",
+     "items": [
+      "Cacat Horizon dapat menimbulkan selisih semu pada pembukuan cabang, dan selisih itu benar-benar terjadi.",
+      "Versi awal jauh dari andal; versi daring pun tidak cukup andal untuk membenarkan keyakinan Post Office pada ketepatannya.",
+      "Fujitsu dapat mengubah atau menghapus data cabang dari jarak jauh tanpa sepengetahuan subpostmaster. Hak aksesnya luas dan pencatatannya tidak memadai: selama bertahun-tahun yang dicatat hanya waktu masuk dan keluar."
+     ]
     },
     {
      "t": "tabel",
      "kepala": [
-      "Sumber",
-      "Pertanyaan khas",
-      "Bukti yang dicari"
+      "Langkah",
+      "Isi untuk kasus Horizon"
      ],
      "baris": [
       [
-       "Kebutuhan fungsional (SKPL)",
-       "Tiap kebutuhan punya wujud pada rancangan, dan tiap aturan rancangan punya asal?",
-       "Matriks keterlacakan dua arah"
+       "Terdampak",
+       "Subpostmaster: menanggung selisih dan tidak dapat melihat datanya; juga keluarga, staf, dan proses peradilan"
       ],
       [
-       "Kebutuhan nonfungsional",
-       "Skenario mutu dapat dipenuhi struktur yang digambar?",
-       "Penelusuran skenario pada diagram; taktik"
+       "Butir",
+       "SE 1.03 dan 3.10 (pengujian dan keamanan), SE 6.07 dan ACM 1.3 (kejujuran tentang keandalan), SE 3.11 dan 6.08 (dokumentasi cacat), ACM 2.9 (keamanan akses), ACM 3.7"
       ],
       [
-       "ISO/IEC 25010:2023",
-       "Atribut mutu mana yang belum dipertimbangkan?",
-       "Karakteristik mutu dibandingkan dengan kebutuhan nonfungsional"
+       "Pertentangan",
+       "Kerahasiaan klien (SE 2.05) berhadapan dengan pengungkapan bahaya (SE 1.04); SE 2.05 sendiri dibatasi kepentingan publik dan hukum"
       ],
       [
-       "Kriteria rancangan",
-       "Kohesi, keterikatan, penyembunyian informasi, lapisan, tanpa lingkaran?",
-       "Daftar tanggung jawab; daftar kebergantungan"
-      ],
-      [
-       "Konsistensi lintas artefak",
-       "Apakah artefak saling cocok?",
-       "Pesan ke operasi, kejadian ke pesan, kelas ke tabel"
+       "Tindakan",
+       "Catat dan laporkan cacat (SE 3.11, 2.06) → sampaikan keterbatasan sistem dengan akurat (SE 6.07) → lapor ke otoritas bila jalur internal gagal (SE 1.04, 6.13)"
       ]
-     ],
-     "caption": "Lima sumber kriteria"
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Tiga istilah mutu, satu arti",
-     "x": "Atribut mutu (Arsitektur II) dan karakteristik mutu (ISO/IEC 25010) menunjuk hal yang sama: sifat sistem selain fungsinya, seperti kinerja dan keandalan. Kebutuhan nonfungsional menyatakan sifat itu secara terukur. Skenario mutu menyatakan sebuah kebutuhan nonfungsional dengan enam bagian, termasuk stimulus, respons, dan ukuran respons. Taktik adalah keputusan rancangan yang menyasar satu kepedulian mutu."
-    },
-    {
-     "t": "box",
-     "jenis": "definisi",
-     "judul": "ISO/IEC 25010:2023: sembilan karakteristik",
-     "x": "Kesesuaian fungsional, efisiensi kinerja, kompatibilitas, kapabilitas interaksi (dulu kebergunaan), keandalan, keamanan, kemampuan pemeliharaan, keluwesan (dulu portabilitas), dan keselamatan (baru). Pengingat: adakah karakteristik penting bagi sistem yang tidak muncul pada kebutuhan nonfungsional? Celah itu dilaporkan sebagai temuan atas SKPL."
-    }
-   ]
-  },
-  {
-   "judul": "Teknik tinjauan",
-   "blok": [
-    {
-     "t": "tabel",
-     "kepala": [
-      "Aspek",
-      "Jalan-telusur (walkthrough)",
-      "Inspeksi",
-      "Tinjauan teknis"
-     ],
-     "baris": [
-      [
-       "Tujuan utama",
-       "Pemahaman bersama dan umpan balik",
-       "Menemukan cacat secara sistematis",
-       "Menilai kelayakan terhadap spesifikasi dan memutuskan"
-      ],
-      [
-       "Dipimpin",
-       "Penulis artefak",
-       "Moderator",
-       "Pemimpin tinjauan"
-      ],
-      [
-       "Alat bantu",
-       "Skenario yang ditelusuri bersama",
-       "Daftar periksa; kriteria masuk dan keluar",
-       "Spesifikasi; kriteria penerimaan"
-      ],
-      [
-       "Cocok untuk",
-       "Rancangan yang baru dibuat",
-       "Artefak penting yang dipakai banyak pihak",
-       "Keputusan menerima atau memperbaiki"
-      ]
-     ],
-     "caption": "Tiga jenis tinjauan untuk rancangan. IEEE Std 1028-2008 membedakan lima jenis tinjauan formal; ISO/IEC 20246:2017 menetapkan kerangka generik tinjauan produk kerja"
-    },
-    {
-     "t": "banding",
-     "kiri": {
-      "judul": "Peran dalam inspeksi",
-      "poin": [
-       "Moderator: memimpin sesi dan menjaga pembahasan tetap pada temuan",
-       "Pembaca: memaparkan artefak sedikit demi sedikit dengan kata-katanya sendiri, sehingga bagian yang tidak jelas terlihat",
-       "Pencatat: menuliskan temuan",
-       "Inspektur: memeriksa dengan daftar periksa"
-      ]
-     },
-     "kanan": {
-      "judul": "Kriteria masuk dan keluar",
-      "poin": [
-       "Masuk: syarat sebelum inspeksi dimulai, misalnya artefak sudah lolos pemeriksaan notasi",
-       "Keluar: syarat menyatakan inspeksi selesai, misalnya semua temuan keparahan tinggi sudah ditindaklanjuti",
-       "Penulis hadir, tetapi bukan moderator, pembaca, atau pencatat",
-       "Inspeksi berasal dari Fagan (1976) di IBM"
-      ]
-     }
+     ]
     },
     {
      "t": "box",
      "jenis": "intuisi",
-     "judul": "Tinjauan aktif",
-     "x": "Peninjau yang hanya diminta membaca dan berkomentar cenderung membaca sepintas (Parnas dan Weiss, 1985). Solusinya pertanyaan khusus, misalnya tuliskan kondisi awal yang harus berlaku sebelum operasi pinjamkan dipanggil, atau sebutkan semua komponen yang ikut berubah bila tarif denda berubah. Kuesioner taktik pada topik Arsitektur II bekerja dengan prinsip yang sama."
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Hasil tinjauan kode di praktik",
-     "x": "Tinjauan kode (code review) adalah tinjauan oleh rekan atas perubahan kode sebelum digabungkan; utas (thread) adalah rangkaian komentar dan balasan atas satu bagian perubahan. Motivasi utama melakukan tinjauan menurut survei pengembang adalah mencari cacat, tetapi dari 570 komentar hanya 14 persen tentang cacat dan 29 persen tentang perbaikan kode. Memahami kode adalah tantangan utama peninjau; cacat yang dalam jarang ditemukan. Ini satu perusahaan dengan tinjauan berbasis alat, jadi hati-hati menggeneralisasi (Bacchelli dan Bird, 2013; Sadowski dkk., 2018)."
-    },
-    {
-     "t": "list",
-     "urut": true,
-     "judul": "Tiga pelajaran untuk tinjauan rancangan",
-     "items": [
-      "Peninjau memerlukan konteks: penulis menyerahkan, bersama artefak, tujuan evaluasi, kebutuhan terkait, dan keputusan yang paling diragukannya.",
-      "Cakupan dibatasi: meninjau seluruh DPPL dalam satu sesi kerap berakhir pada komentar dangkal; beberapa rantai keterlacakan menghasilkan temuan lebih dalam.",
-      "Tujuannya lebih luas daripada menemukan cacat: anggota lain lebih memahami rancangan, dan penulis dapat menyadari asumsinya yang tersirat."
-     ]
-    },
-    {
-     "t": "banding",
-     "kiri": {
-      "judul": "Ditulis",
-      "poin": [
-       "Diagram sekuens memuat pesan yang tidak ada pada diagram kelas",
-       "Kalimat tentang artefak"
-      ]
-     },
-     "kanan": {
-      "judul": "Dihindari",
-      "poin": [
-       "Kamu lupa memasukkan operasi itu",
-       "Kalimat tentang pembuat"
-      ]
-     }
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Etika tinjauan",
-     "x": "Kritik ditujukan kepada artefak. Saat pengumpulan temuan, penulis hanya menjawab pertanyaan klarifikasi dan tidak membela rancangannya. Keputusan menerima atau menolak diambil sesudahnya, dengan alasan."
+     "judul": "Horizon dan bab-bab sebelumnya",
+     "x": "Tanpa jejak perubahan (manajemen konfigurasi, [[bab-13]]), pertanyaan \"siapa mengubah apa, kapan\" tidak terjawab. Tanpa bukti pengujian, klaim \"sistem andal\" tidak dapat diperiksa. Kegagalannya terlihat sebagai selisih kas, sedangkan cacatnya ada di kode yang tidak dapat diperiksa subpostmaster. Pertanyaan \"perlukah perubahan jarak jauh dicatat?\" terdengar seperti keputusan rancangan biasa, padahal akibatnya sangat besar."
     }
    ]
   },
   {
-   "judul": "Menulis temuan",
+   "judul": "Dari isu ke tindakan: empat langkah",
    "blok": [
     {
-     "t": "tabel",
-     "kepala": [
-      "Unsur",
-      "Isi"
-     ],
-     "baris": [
-      [
-       "Nomor",
-       "T-1, T-2, dan seterusnya"
-      ],
-      [
-       "Lokasi",
-       "Artefak dan bagian yang tepat"
-      ],
-      [
-       "Kriteria",
-       "Kebutuhan atau kriteria mutu yang dirujuk"
-      ],
-      [
-       "Bukti",
-       "Kutipan atau rujukan pada artefak"
-      ],
-      [
-       "Akibat",
-       "Apa yang terjadi bila temuan dibiarkan"
-      ],
-      [
-       "Usul dan harganya",
-       "Perbaikan terkecil yang memulihkan kriteria, dan yang dikorbankan"
-      ],
-      [
-       "Keparahan",
-       "Tinggi, sedang, atau rendah"
-      ]
-     ],
-     "caption": "Tujuh unsur sebuah temuan"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Tingkat",
-      "Artinya"
-     ],
-     "baris": [
-      [
-       "Tinggi",
-       "Rancangan tidak memenuhi kebutuhan, atau dua artefak saling bertentangan; diperbaiki sebelum konstruksi"
-      ],
-      [
-       "Sedang",
-       "Kebutuhan terpenuhi, tetapi kriteria mutu dilanggar sehingga biaya perubahan naik; diperbaiki atau dicatat sebagai utang teknis"
-      ],
-      [
-       "Rendah",
-       "Notasi, tata letak, atau penamaan, tanpa perubahan makna"
-      ]
-     ],
-     "caption": "Tiga tingkat keparahan"
-    },
-    {
-     "t": "banding",
-     "kiri": {
-      "judul": "Lemah",
-      "poin": [
-       "Diagram komponennya kurang bagus",
-       "Penilaian tanpa kriteria dan tanpa bukti"
-      ]
-     },
-     "kanan": {
-      "judul": "Dapat dipertahankan",
-      "poin": [
-       "LayananSirkulasi bergantung langsung pada RepositoriPeminjaman dan melewati lapisan domain (aturan lapisan)",
-       "Akibat: perubahan cara penyimpanan merambat ke lapisan aplikasi",
-       "Usul: pindahkan penyimpanan ke Peminjaman; harga: satu perantara tambahan pada tiap penyimpanan"
-      ]
-     }
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 120\"><title>Empat langkah dari isu etis ke tindakan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"10\" y=\"20\" width=\"160\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"90.0\" y=\"47.0\" text-anchor=\"middle\">1. Terdampak</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"90.0\" y=\"65.0\" text-anchor=\"middle\">siapa menanggung akibat?</text><line class=\"garis\" x1=\"170\" y1=\"50\" x2=\"190\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"190\" y=\"20\" width=\"160\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"270.0\" y=\"47.0\" text-anchor=\"middle\">2. Butir</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"270.0\" y=\"65.0\" text-anchor=\"middle\">kewajiban mana berlaku?</text><line class=\"garis\" x1=\"350\" y1=\"50\" x2=\"370\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"370\" y=\"20\" width=\"160\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"450.0\" y=\"47.0\" text-anchor=\"middle\">3. Pertentangan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"450.0\" y=\"65.0\" text-anchor=\"middle\">kewajiban mana bertabrakan?</text><line class=\"garis\" x1=\"530\" y1=\"50\" x2=\"550\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"550\" y=\"20\" width=\"160\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"630.0\" y=\"47.0\" text-anchor=\"middle\">4. Tindakan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"630.0\" y=\"65.0\" text-anchor=\"middle\">apa, ke siapa, bukti apa?</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"108\" text-anchor=\"middle\">Analisis yang lemah sering melompati langkah 3</text></svg>",
+     "caption": "Empat langkah analisis etis"
     },
     {
      "t": "list",
      "urut": true,
-     "judul": "Tujuh kesalahan yang berulang",
      "items": [
-      "Menilai tanpa menyebut kriteria (kurang rapi).",
-      "Menyebut temuan tanpa bukti yang dapat ditunjuk pada artefak.",
-      "Mengusulkan perbaikan tanpa harganya.",
-      "Menyatukan beberapa cacat dalam satu temuan.",
-      "Menjadikan angka ukuran sebagai putusan (V(G) 11, jadi salah).",
-      "Memeriksa konsistensi hanya pada satu arah.",
-      "Menulis temuan tentang pembuat, bukan tentang artefaknya."
+      "Terdampak: siapa menanggung akibat, dan seberapa mampu ia membela diri?",
+      "Butir: kewajiban mana yang berlaku?",
+      "Pertentangan: kewajiban mana yang saling bertabrakan?",
+      "Tindakan: apa, kepada siapa, dengan bukti apa? Bila gagal, lalu apa?"
      ]
-    }
-   ]
-  },
-  {
-   "judul": "Ukuran pada rancangan",
-   "blok": [
-    {
-     "t": "banding",
-     "kiri": {
-      "judul": "Pemeriksaan aturan",
-      "poin": [
-       "Jawaban ya atau tidak",
-       "Aturan lapisan: komponen hanya memakai layanan dari lapisan yang sama atau satu lapisan di bawahnya; tidak ke atas, tidak melompat",
-       "Syarat tanpa lingkaran: bila A memakai B, B tidak boleh memakai A, langsung maupun lewat komponen lain"
-      ]
-     },
-     "kanan": {
-      "judul": "Ukuran besaran",
-      "poin": [
-       "Menghasilkan angka yang perlu ditafsirkan",
-       "Contoh: fan-in, fan-out, kompleksitas siklomatik",
-       "Angka menunjuk tempat untuk bertanya, bukan sebuah putusan"
-      ]
-     }
     },
     {
      "t": "box",
-     "jenis": "definisi",
-     "judul": "Daftar kebergantungan, fan-in, fan-out",
-     "x": "Pasangan (A, B) berarti A memakai layanan B, dan tiap panah pada diagram komponen menjadi satu baris. Fan-in adalah jumlah komponen yang bergantung pada komponen ini; fan-out adalah jumlah komponen tempat komponen ini bergantung. Daftar ini menjadi sumber tunggal untuk pemeriksaan aturan dan penghitungan fan-in serta fan-out, sehingga diagram dan angka tidak dapat saling bertentangan."
-    },
-    {
-     "t": "rumus",
-     "tex": "V(G) = E - N + 2P",
-     "nama": "Kompleksitas siklomatik (McCabe, 1976)",
-     "simbol": [
-      [
-       "E",
-       "jumlah sisi pada graf alir kendali"
-      ],
-      [
-       "N",
-       "jumlah simpul"
-      ],
-      [
-       "P",
-       "jumlah komponen terhubung; satu fungsi memakai P = 1"
-      ]
-     ],
-     "kapan": "Untuk satu fungsi terstruktur, V(G) sama dengan jumlah titik keputusan ditambah 1. V(G) adalah jumlah jalur bebas linear dan batas bawah kasus uji; McCabe mengusulkan 10 sebagai batas wajar ([[bab-18]])."
+     "jenis": "jebakan",
+     "x": "Analisis yang lemah sering melompati langkah 3, sehingga tindakan yang diusulkan justru melanggar kewajiban lain."
     },
     {
      "t": "box",
-     "jenis": "catatan",
-     "judul": "Graf alir kendali dan istilahnya",
-     "x": "Graf alir kendali menggambarkan urutan eksekusi sebuah fungsi. Simpul (node) adalah satu blok pernyataan berurutan; sisi (edge) adalah satu kemungkinan perpindahan antarblok; titik keputusan menghasilkan dua sisi keluar, dan semua return dihubungkan ke satu simpul keluar. Jalur adalah urutan simpul dari awal sampai akhir fungsi; bebas linear berarti tiap jalur melewati sedikitnya satu sisi yang tidak dilewati yang lain; cabang (branch) adalah satu arah dari sebuah titik keputusan; kasus uji (test case) adalah satu masukan beserta keluaran yang diharapkan."
+     "jenis": "analogi",
+     "judul": "Rahasia pasien dan penyakit menular",
+     "x": "Dokter wajib menjaga rahasia pasien, tetapi juga wajib melaporkan penyakit menular berbahaya kepada dinas kesehatan. Ia tidak memilih salah satu begitu saja: ia melapor seperlunya kepada pihak yang berwenang, tidak kepada wartawan. Langkah ketiga analisis etis menimbang pertentangan seperti ini."
     },
     {
      "t": "contoh",
-     "judul": "V(G) fungsi dua keputusan",
-     "soal": "Fungsi function1 memiliki if (x1 > 4) dan di dalamnya if (x2 < 5 && x3 < 10). Graf alir kendalinya memuat simpul 0 sampai 5 ditambah masuk dan keluar. Hitung V(G).",
+     "judul": "Pemeriksa arsitektur yang dilonggarkan",
+     "soal": "Dua hari sebelum Sprint Review, MR perpanjangan peminjaman (KF-12) tidak lolos pemeriksa arsitektur karena pengendali layar memanggil repositori langsung, melewati LayananSirkulasi. Seorang rekan mengubah pipeline sehingga pemeriksa hanya memberi peringatan, lalu menggabungkan MR-nya. Ia berkata: \"Nanti setelah review saya kembalikan. Jangan bilang ke yang lain dulu.\" Analisis pada tiga tingkat.",
      "langkah": [
       {
-       "judul": "Hitung simpul",
-       "x": "Enam blok bernomor 0 sampai 5, ditambah masuk dan keluar: N = 8."
+       "judul": "Tingkat mengenali (belum cukup)",
+       "x": "\"Tidak etis karena melanggar aturan tim.\" Belum ada butir dan pihak terdampak."
       },
       {
-       "judul": "Hitung sisi",
-       "x": "Masuk ke 0, 0 ke 1, 0 ke 5, 1 ke 2, 1 ke 3, 2 ke 4, 3 ke 4, 4 ke keluar, 5 ke keluar: E = 9."
+       "judul": "Tingkat merujuk (belum cukup)",
+       "x": "SE 3.10: pemeriksaan dimatikan; SE 6.07: Increment tampak lolos padahal tidak. Belum ada kewajiban yang bertentangan."
       },
       {
-       "judul": "Terapkan rumus",
-       "x": "V(G) = 9 - 8 + 2 = 3, sama dengan dua titik keputusan ditambah satu. Kondisi majemuk x2 < 5 && x3 < 10 dihitung satu titik keputusan."
+       "judul": "Tingkat menimbang: terdampak",
+       "x": "Tim, Product Owner, dan anggota perpustakaan yang kelak memakai fitur itu."
+      },
+      {
+       "judul": "Tingkat menimbang: pertentangan",
+       "x": "Kewajiban kepada rekan (SE 7.07) berhadapan dengan pengujian yang memadai (SE 3.10) dan kejujuran tentang produk (SE 6.07)."
+      },
+      {
+       "judul": "Tingkat menimbang: tindakan",
+       "x": "Bicara dengan rekan lebih dulu (SE 6.12); catat pelanggaran itu sebagai utang arsitektur ([[bab-14]]); keadaan produk tetap dilaporkan apa adanya pada Sprint Review."
       }
      ],
-     "jawaban": "V(G) = 3"
+     "jawaban": "Hanya tingkat menimbang yang memuat keempat langkah"
     },
     {
-     "t": "list",
-     "judul": "Konvensi dan bacaan lanjutan",
-     "items": [
-      "Sebagian alat menghitung tiap kondisi dalam and atau or sebagai titik keputusan tersendiri; laporan ukuran menyebut alat dan konvensinya.",
-      "Kompleksitas kognitif (Campbell, 2018) memberi bobot lebih pada struktur bersarang; Muñoz Barón dkk. (2020) menemukan korelasi positif dengan waktu memahami kode, dengan hasil beragam untuk ketepatan jawaban."
-     ]
+     "t": "tabel",
+     "kepala": [
+      "Kewajiban A",
+      "Kewajiban B",
+      "Cara menimbang"
+     ],
+     "baris": [
+      [
+       "Kerahasiaan klien (SE 2.05)",
+       "Pengungkapan bahaya (SE 1.04)",
+       "Bahaya serius didahulukan; ungkapkan seperlunya kepada pihak yang tepat"
+      ],
+      [
+       "Klien dan pemberi kerja (Prinsip 2)",
+       "Kepentingan publik (Prinsip 1)",
+       "Prinsip 2 berlaku selama sejalan dengan kepentingan publik"
+      ],
+      [
+       "Rekan (Prinsip 7)",
+       "Mutu dan kejujuran (Prinsip 3, SE 6.07)",
+       "Bicara dengan rekan dulu; keadaan produk tetap dilaporkan"
+      ],
+      [
+       "Jadwal (SE 3.09)",
+       "Pengujian (SE 3.10)",
+       "Kurangi lingkup dan beri tahu (SE 2.06); jangan kurangi pemeriksaan"
+      ],
+      [
+       "Permintaan klien",
+       "Privasi pihak ketiga (ACM 1.6)",
+       "Klien tidak dapat meminta Anda melanggar hak pihak di luar kontrak"
+      ]
+     ],
+     "caption": "Pasangan kewajiban yang sering bertentangan"
     },
     {
-     "t": "list",
-     "urut": true,
-     "judul": "Keterbatasan ukuran",
-     "items": [
-      "Angka menunjuk tempat untuk bertanya: fan-out 8 mengundang pertanyaan, bukan putusan bahwa rancangan salah.",
-      "Ambang seperti 10 adalah heuristik: satu switch datar dengan V(G) = 12 mungkin lebih mudah dipahami daripada fungsi bersarang dengan V(G) = 8.",
-      "Bila angka dijadikan target, angkanya dapat membaik tanpa rancangannya membaik.",
-      "Ukuran hanya menjangkau yang dapat dihitung: kebutuhan tanpa wujud pada rancangan tidak muncul pada angka apa pun."
-     ]
+     "t": "contoh",
+     "judul": "Dilema: Sprint Review di depan pimpinan",
+     "soal": "Perpanjangan peminjaman (KF-12) masih gagal untuk anggota yang punya denda. Product Owner berkata: \"Jangan tampilkan KF-12 saat demo di depan pimpinan, tapi tulis 'selesai' di laporan kemajuan. Anggaran tahap berikutnya bergantung pada itu.\" Terapkan empat langkah.",
+     "langkah": [
+      {
+       "judul": "Terdampak",
+       "x": "Pimpinan yang memutuskan anggaran berdasarkan laporan keliru; anggota perpustakaan yang punya denda; tim sendiri bila cacat ketahuan kemudian."
+      },
+      {
+       "judul": "Butir",
+       "x": "SE 6.07 (nyatakan karakteristik perangkat lunak dengan akurat) dan ACM 1.3 (jujur); SE 2.06 (laporkan proyek bermasalah dengan bukti)."
+      },
+      {
+       "judul": "Pertentangan",
+       "x": "Kewajiban kepada pemberi kerja (Prinsip 2) berhadapan dengan kejujuran tentang produk (SE 6.07). Prinsip 2 hanya berlaku selama sejalan dengan kejujuran dan kepentingan publik."
+      },
+      {
+       "judul": "Tindakan",
+       "x": "Tolak menulis \"selesai\"; usulkan menulis status apa adanya beserta rencana penyelesaian dan perkiraan realistis (SE 3.09). Bicarakan dengan Product Owner dulu; bila tetap dipaksa, bawa ke asisten atau dosen (tangga eskalasi)."
+      }
+     ],
+     "jawaban": "Laporan ditulis jujur dengan rencana perbaikan; eskalasi bertahap bila dipaksa"
     }
    ]
   },
   {
-   "judul": "Kasus fragmen DPPL perpustakaan",
+   "judul": "AI, data pribadi, dan tangga eskalasi",
    "blok": [
     {
      "t": "tabel",
      "kepala": [
-      "No.",
-      "Kebutuhan"
+      "Mata rantai",
+      "Kewajiban"
      ],
      "baris": [
       [
-       "KF-07",
-       "Sistem menolak permintaan peminjaman bila jumlah peminjaman aktif anggota telah mencapai kuota jenis anggotanya."
+       "Asisten koding AI",
+       "Syarat layanan mengalihkan tanggung jawab atas keluaran ke pengguna"
       ],
       [
-       "KF-09",
-       "Sistem mengenakan denda Rp1.000 per hari per buku untuk keterlambatan, dengan batas sebesar harga buku."
+       "Penulis MR",
+       "SE 1.01 (tanggung jawab penuh), SE 4.02 (sahkan hanya yang dikuasai)"
       ],
       [
-       "KNF-04",
-       "Petugas dapat mengubah tarif denda dan kuota tanpa penyebaran ulang (redeploy) program."
+       "Peninjau MR",
+       "ACM 2.4, SE 7.04 (tinjauan yang layak dan terdokumentasi)"
+      ],
+      [
+       "Pengguna sistem",
+       "Menanggung akibatnya"
       ]
      ],
-     "caption": "Kutipan SKPL bahan kasus. Angka dan tarif adalah contoh untuk keperluan belajar"
+     "caption": "Tanggung jawab atas kode dari asisten AI ada pada penggabung dan peninjau MR, bukan pada alatnya"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "AI-USAGE.md dan beban yang dipindahkan",
+     "x": "AI-USAGE.md berfungsi sebagai pengakuan asal pekerjaan (SE 7.03, ACM 1.3) dan penanda bagian yang perlu diperiksa (SE 3.11). Studi tentang \"AI slop\" (Baltes dkk., 2026) menemukan pembuat keluaran AI bermutu rendah menghemat waktu, sedangkan peninjau dan pemelihara menanggung biaya memeriksanya. Di tim: bila MR besar dari asisten tidak diperiksa penulisnya, pekerjaan memeriksa pindah ke peninjau (SE 7.04, SE 1.01). Aturannya masih disusun: EU AI Act Pasal 50 berlaku sejak 2 Agustus 2026, sedangkan Perpres Etika Kecerdasan Artifisial belum ditetapkan hingga September 2026."
     },
     {
      "t": "tabel",
      "kepala": [
-      "No.",
-      "Dari",
-      "Ke"
+      "Prinsip UU PDP (UU 27/2022 Pasal 16 ayat 2)",
+      "Pertanyaan rancangan pada sistem perpustakaan"
      ],
      "baris": [
       [
-       "e1",
-       "LayarSirkulasi",
-       "LayananSirkulasi"
+       "Terbatas dan spesifik",
+       "Data apa yang benar-benar diperlukan untuk sirkulasi? Perlukah alamat rumah disimpan?"
       ],
       [
-       "e2",
-       "LayananSirkulasi",
-       "Peminjaman"
+       "Sesuai tujuan",
+       "Riwayat peminjaman dikumpulkan untuk sirkulasi dan denda. Bolehkah dipakai untuk tujuan lain?"
       ],
       [
-       "e3",
-       "LayananSirkulasi",
-       "Koleksi"
+       "Keamanan",
+       "Siapa yang dapat membaca riwayat peminjaman? Apakah akses itu dicatat?"
       ],
       [
-       "e4",
-       "LayananSirkulasi",
-       "RepositoriPeminjaman"
-      ],
-      [
-       "e5",
-       "Peminjaman",
-       "Anggota"
-      ],
-      [
-       "e6",
-       "Anggota",
-       "Peminjaman"
-      ],
-      [
-       "e7",
-       "Peminjaman",
-       "RepositoriPeminjaman"
-      ],
-      [
-       "e8",
-       "LayananKatalog",
-       "Koleksi"
-      ],
-      [
-       "e9",
-       "Koleksi",
-       "LayananKatalog"
-      ],
-      [
-       "e10",
-       "LayarKatalog",
-       "LayananKatalog"
+       "Masa simpan",
+       "Berapa lama riwayat peminjaman yang sudah selesai disimpan?"
       ]
-     ],
-     "caption": "Daftar kebergantungan e1 sampai e10: A memakai layanan B. Lapisan: 0 penyajian, 1 aplikasi, 2 domain, 3 data"
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 306\"><title>Diagram komponen fragmen DPPL perpustakaan: e4 melompati lapisan, e9 mengarah ke atas, dua lingkaran</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"715\" y=\"42\" text-anchor=\"end\">Lapisan 0 penyajian</text><text class=\"teks-redup teks-kecil\" x=\"715\" y=\"112\" text-anchor=\"end\">Lapisan 1 aplikasi</text><text class=\"teks-redup teks-kecil\" x=\"715\" y=\"182\" text-anchor=\"end\">Lapisan 2 domain</text><text class=\"teks-redup teks-kecil\" x=\"715\" y=\"252\" text-anchor=\"end\">Lapisan 3 data</text><rect class=\"isi-biru\" x=\"130\" y=\"20\" width=\"140\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"200.0\" y=\"42.0\" text-anchor=\"middle\">LayarSirkulasi</text><rect class=\"isi-biru\" x=\"470\" y=\"20\" width=\"140\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"540.0\" y=\"42.0\" text-anchor=\"middle\">LayarKatalog</text><rect class=\"isi-ungu\" x=\"130\" y=\"90\" width=\"140\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"200.0\" y=\"112.0\" text-anchor=\"middle\">LayananSirkulasi</text><rect class=\"isi-ungu\" x=\"470\" y=\"90\" width=\"140\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"540.0\" y=\"112.0\" text-anchor=\"middle\">LayananKatalog</text><rect class=\"isi-hijau\" x=\"30\" y=\"160\" width=\"140\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"100.0\" y=\"182.0\" text-anchor=\"middle\">Peminjaman</text><rect class=\"isi-hijau\" x=\"230\" y=\"160\" width=\"140\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"300.0\" y=\"182.0\" text-anchor=\"middle\">Anggota</text><rect class=\"isi-hijau\" x=\"470\" y=\"160\" width=\"140\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"540.0\" y=\"182.0\" text-anchor=\"middle\">Koleksi</text><rect class=\"isi-kuning\" x=\"130\" y=\"230\" width=\"140\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"200.0\" y=\"252.0\" text-anchor=\"middle\">RepositoriPeminjaman</text><line class=\"garis\" x1=\"200\" y1=\"54\" x2=\"200\" y2=\"90\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"540\" y1=\"54\" x2=\"540\" y2=\"90\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"170\" y1=\"124\" x2=\"100\" y2=\"160\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"270\" y1=\"124\" x2=\"500\" y2=\"160\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M130,107 H12 V247 H130\" fill=\"none\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"170\" y1=\"172\" x2=\"230\" y2=\"172\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M230,184 H170\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"200\" y=\"166\" text-anchor=\"middle\">e5</text><text class=\"teks-redup teks-kecil\" x=\"200\" y=\"198\" text-anchor=\"middle\">e6</text><line class=\"garis\" x1=\"100\" y1=\"194\" x2=\"170\" y2=\"230\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"500\" y1=\"124\" x2=\"500\" y2=\"160\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M580,160 V124\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"40\" y=\"125\" text-anchor=\"middle\">e4</text><text class=\"teks tebal teks-kecil\" x=\"490\" y=\"142\" text-anchor=\"end\">e8</text><text class=\"teks tebal teks-kecil\" x=\"592\" y=\"142\" text-anchor=\"start\">e9</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"292\" text-anchor=\"middle\">garis putus-putus: pelanggaran aturan (e4, e9) atau bagian lingkaran (e5 dan e6, e8 dan e9)</text></svg>",
-     "caption": "Diagram komponen fragmen"
-    },
-    {
-     "t": "kode",
-     "bahasa": "python",
-     "x": "def hitung_denda(p, hari_ini, anggota):\n    if p.tanggal_kembali is None:       # keputusan 1\n        akhir = hari_ini\n    else:\n        akhir = p.tanggal_kembali\n    telat = (akhir - p.jatuh_tempo).days\n    if telat <= 0:                      # keputusan 2\n        return 0\n    if anggota.jenis == \"dosen\":        # keputusan 3\n        return 0\n    denda = telat * 1000\n    if telat > 30:                      # keputusan 4\n        denda += 5000\n    return min(denda, p.harga_buku)",
-     "caption": "Pseudokode hitung_denda: empat keputusan"
-    },
-    {
-     "t": "langkah",
-     "judul": "Langkah evaluasi kasus",
-     "items": [
-      {
-       "judul": "Tetapkan kriteria",
-       "x": "KF-09 dan KNF-04, aturan lapisan, dan syarat tanpa lingkaran: sedikitnya dua kriteria."
-      },
-      {
-       "judul": "Periksa aturan",
-       "x": "Pada daftar kebergantungan."
-      },
-      {
-       "judul": "Hitung ukuran",
-       "x": "Fan-in, fan-out, dan V(G)."
-      },
-      {
-       "judul": "Bandingkan dengan SKPL",
-       "x": "Pada kedua arah."
-      },
-      {
-       "judul": "Tulis temuan",
-       "x": "Dengan tujuh unsur."
-      }
      ]
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Komponen",
-      "Lapisan",
-      "Fan-in",
-      "Fan-out"
-     ],
-     "baris": [
-      [
-       "LayarSirkulasi",
-       "0",
-       "0",
-       "1"
-      ],
-      [
-       "LayarKatalog",
-       "0",
-       "0",
-       "1"
-      ],
-      [
-       "LayananSirkulasi",
-       "1",
-       "1",
-       "3"
-      ],
-      [
-       "LayananKatalog",
-       "1",
-       "2",
-       "1"
-      ],
-      [
-       "Peminjaman",
-       "2",
-       "2",
-       "2"
-      ],
-      [
-       "Anggota",
-       "2",
-       "1",
-       "1"
-      ],
-      [
-       "Koleksi",
-       "2",
-       "2",
-       "1"
-      ],
-      [
-       "RepositoriPeminjaman",
-       "3",
-       "2",
-       "0"
-      ]
-     ],
-     "caption": "Jumlah fan-in sama dengan jumlah fan-out, yaitu 10, sama dengan jumlah kebergantungan. Maksimum: fan-out 3, fan-in 2"
-    },
-    {
-     "t": "banding",
-     "kiri": {
-      "judul": "Aturan lapisan",
-      "poin": [
-       "e4 melompati lapisan domain (dari lapisan 1 ke 3)",
-       "e9 mengarah ke atas (dari lapisan 2 ke 1)",
-       "Delapan kebergantungan lain mematuhi aturan"
-      ]
-     },
-     "kanan": {
-      "judul": "Syarat tanpa lingkaran",
-      "poin": [
-       "Dua lingkaran",
-       "Peminjaman dan Anggota (e5 dan e6)",
-       "LayananKatalog dan Koleksi (e8 dan e9)"
-      ]
-     }
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 290\"><title>Graf alir kendali hitung_denda dengan empat keputusan, V(G) = 5</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"285\" y=\"8\" width=\"130\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"350.0\" y=\"28.0\" text-anchor=\"middle\">1: belum kembali?</text><rect class=\"kotak\" x=\"100\" y=\"54\" width=\"120\" height=\"30\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"160.0\" y=\"74.0\" text-anchor=\"middle\">akhir = hari_ini</text><rect class=\"kotak\" x=\"400\" y=\"54\" width=\"120\" height=\"30\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"460.0\" y=\"74.0\" text-anchor=\"middle\">akhir = kembali</text><rect class=\"isi-biru\" x=\"285\" y=\"100\" width=\"130\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"350.0\" y=\"120.0\" text-anchor=\"middle\">2: telat &lt;= 0?</text><rect class=\"isi-hijau\" x=\"540\" y=\"100\" width=\"100\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"590.0\" y=\"120.0\" text-anchor=\"middle\">return 0</text><rect class=\"isi-biru\" x=\"285\" y=\"146\" width=\"130\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"350.0\" y=\"166.0\" text-anchor=\"middle\">3: dosen?</text><rect class=\"isi-hijau\" x=\"540\" y=\"146\" width=\"100\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"590.0\" y=\"166.0\" text-anchor=\"middle\">return 0</text><rect class=\"isi-biru\" x=\"285\" y=\"192\" width=\"130\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"350.0\" y=\"212.0\" text-anchor=\"middle\">4: telat &gt; 30?</text><rect class=\"kotak\" x=\"540\" y=\"192\" width=\"110\" height=\"30\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"595.0\" y=\"212.0\" text-anchor=\"middle\">denda += 5000</text><rect class=\"isi-hijau\" x=\"285\" y=\"238\" width=\"130\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"350.0\" y=\"258.0\" text-anchor=\"middle\">return min(...)</text><line class=\"garis\" x1=\"310\" y1=\"38\" x2=\"160\" y2=\"54\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"390\" y1=\"38\" x2=\"440\" y2=\"54\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"160\" y1=\"84\" x2=\"310\" y2=\"100\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"440\" y1=\"84\" x2=\"360\" y2=\"100\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"415\" y1=\"115\" x2=\"540\" y2=\"115\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"108\" text-anchor=\"middle\">ya</text><line class=\"garis\" x1=\"350\" y1=\"130\" x2=\"350\" y2=\"146\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"362\" y=\"142\" text-anchor=\"start\">tidak</text><line class=\"garis\" x1=\"415\" y1=\"161\" x2=\"540\" y2=\"161\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"154\" text-anchor=\"middle\">ya</text><line class=\"garis\" x1=\"350\" y1=\"176\" x2=\"350\" y2=\"192\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"362\" y=\"188\" text-anchor=\"start\">tidak</text><line class=\"garis\" x1=\"415\" y1=\"207\" x2=\"540\" y2=\"207\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"200\" text-anchor=\"middle\">ya</text><line class=\"garis\" x1=\"350\" y1=\"222\" x2=\"350\" y2=\"238\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"362\" y=\"234\" text-anchor=\"start\">tidak</text><path class=\"garis\" d=\"M595,222 V253 H415\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"120\" y=\"150\" text-anchor=\"start\">N = 11, E = 14, P = 1</text><text class=\"teks tebal teks-kecil\" x=\"120\" y=\"170\" text-anchor=\"start\">V(G) = 14 - 11 + 2 = 5</text></svg>",
-     "caption": "Graf alir kendali hitung_denda"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Jalur",
-      "Keputusan",
-      "Masukan contoh",
-      "Keluaran"
-     ],
-     "baris": [
-      [
-       "J1",
-       "belum kembali; telat <= 0",
-       "belum kembali, belum lewat jatuh tempo",
-       "0"
-      ],
-      [
-       "J2",
-       "sudah kembali; telat <= 0",
-       "kembali tepat waktu",
-       "0"
-      ],
-      [
-       "J3",
-       "telat > 0; dosen",
-       "dosen, telat 5 hari",
-       "0"
-      ],
-      [
-       "J4",
-       "telat > 0; bukan dosen; telat <= 30",
-       "mahasiswa, telat 5 hari",
-       "5.000"
-      ],
-      [
-       "J5",
-       "telat > 0; bukan dosen; telat > 30",
-       "mahasiswa, telat 40 hari, buku 100.000",
-       "45.000"
-      ]
-     ],
-     "caption": "Lima jalur bebas linear. min bukan cabang, tetapi batas harga tetap diuji: telat 40 hari dengan harga buku 30.000 memberi 30.000, bukan 45.000. V(G) adalah batas bawah kasus uji"
-    },
-    {
-     "t": "h",
-     "x": "Lima temuan"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Temuan",
-      "Lokasi dan kriteria",
-      "Bukti dan akibat",
-      "Usul dan harga",
-      "Berat"
-     ],
-     "baris": [
-      [
-       "T-1 tarif tertanam dalam kode",
-       "hitung_denda; KNF-04",
-       "Tarif 1000, tambahan 5000, dan ambang 30 tertanam dalam kode; tiap perubahan tarif menuntut perubahan kode dan penyebaran ulang",
-       "Baca tarif dan ambang dari kebijakan denda yang disimpan sebagai data; harga: satu pembacaan data tambahan pada tiap perhitungan",
-       "Tinggi"
-      ],
-      [
-       "T-2 aturan tanpa asal pada SKPL",
-       "hitung_denda; keterlacakan mundur ke KF-09",
-       "Pengecualian dosen dan tambahan 5.000 setelah 30 hari tidak ada pada KF-09; penguji tidak punya dasar memeriksanya",
-       "Tanyakan kepada pustakawan; bila berlaku tambahkan ke SKPL, bila tidak hapus dari rancangan; harga: satu putaran konfirmasi",
-       "Tinggi"
-      ],
-      [
-       "T-3 LayananSirkulasi melompati lapisan",
-       "e4; aturan lapisan",
-       "LayananSirkulasi bergantung langsung pada RepositoriPeminjaman, melewati lapisan domain; perubahan penyimpanan merambat ke lapisan aplikasi",
-       "Pindahkan penyimpanan ke Peminjaman; harga: satu perantara tambahan pada tiap penyimpanan",
-       "Sedang"
-      ],
-      [
-       "T-4 lingkaran Peminjaman dan Anggota",
-       "e5, e6; syarat tanpa lingkaran",
-       "Peminjaman memakai Anggota dan sebaliknya; keduanya tidak dapat diuji, diubah, atau diganti terpisah",
-       "Putus satu arah: LayananSirkulasi menanyakan kuota kepada Anggota; harga: logika kuota pindah ke lapisan aplikasi",
-       "Sedang"
-      ],
-      [
-       "T-5 lingkaran Koleksi dan LayananKatalog",
-       "e8, e9; aturan lapisan dan syarat tanpa lingkaran",
-       "Koleksi memakai LayananKatalog (ke atas), membentuk lingkaran dengan e8; perubahan pada LayananKatalog dapat memaksa Koleksi ikut berubah",
-       "Koleksi tidak mengenal LayananKatalog; antarmuka pendengar yang diimplementasikan LayananKatalog; harga: satu antarmuka dan alur kendali lebih rumit",
-       "Sedang"
-      ]
-     ],
-     "caption": "Temuan T-1 sampai T-5 dengan tujuh unsur (nomor, lokasi, kriteria, bukti, akibat, usul dan harga, keparahan)"
     },
     {
      "t": "box",
      "jenis": "penting",
-     "judul": "Yang ditunjukkan kasus ini",
-     "x": "Tiga temuan (T-3 sampai T-5) datang dari pemeriksaan aturan, dua temuan (T-1 dan T-2) dari perbandingan dengan SKPL, dan nol temuan dari ukuran besaran: fan-out maksimum 3 dan V(G) = 5. Ukuran yang tampak aman dapat berdampingan dengan temuan yang berat. Kasus ini dibuat untuk belajar, bukan dasar generalisasi. Kesimpulan: belum dapat diterima untuk konstruksi; T-1 dan T-2 diselesaikan lebih dulu, dan T-2 bergantung pada pustakawan."
+     "judul": "Keputusan privasi ada di SKPL",
+     "x": "Perpustakaan berperan sebagai pengendali data, dan tim pengembang dapat berperan sebagai prosesor. ACM 1.6 meminta privasi dihormati dan SE 1.03 menyebut privasi sebagai syarat persetujuan. Pelajaran Horizon: akses yang tidak dicatat membuat \"siapa melihat apa\" tidak terjawab. Bila SKPL tidak menyebut siapa boleh membaca riwayat peminjaman, keputusan itu diambil penulis kode tanpa disadari."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 296\"><title>Tangga eskalasi bagi perekayasa junior</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"20\" y=\"214\" width=\"160\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"100.0\" y=\"233.0\" text-anchor=\"middle\">1. Catat fakta</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"100.0\" y=\"251.0\" text-anchor=\"middle\">SE 3.11</text><rect class=\"isi-kuning\" x=\"152\" y=\"166\" width=\"160\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"232.0\" y=\"185.0\" text-anchor=\"middle\">2. Bicara ke yang terlibat</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"232.0\" y=\"203.0\" text-anchor=\"middle\">SE 6.12, 7.05</text><rect class=\"isi-biru\" x=\"284\" y=\"118\" width=\"160\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"364.0\" y=\"137.0\" text-anchor=\"middle\">3. Atasan / pemilik produk</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"364.0\" y=\"155.0\" text-anchor=\"middle\">SE 2.06</text><rect class=\"isi-biru\" x=\"416\" y=\"70\" width=\"160\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"496.0\" y=\"89.0\" text-anchor=\"middle\">4. Saluran resmi</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"496.0\" y=\"107.0\" text-anchor=\"middle\">SE 6.13</text><rect class=\"isi-merah\" x=\"548\" y=\"22\" width=\"160\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"628.0\" y=\"41.0\" text-anchor=\"middle\">5. Otoritas luar</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"628.0\" y=\"59.0\" text-anchor=\"middle\">SE 6.13, 1.04</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"284\" text-anchor=\"middle\">Naik satu anak tangga hanya bila tangga di bawahnya gagal atau tidak mungkin</text></svg>",
+     "caption": "Di mata kuliah ini, langkah 3 dan 4 berarti asisten dan dosen"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Kesalahan yang berulang",
+     "x": "Menyebut isu tanpa butir; menyebut butir tanpa kaitan dengan kasus; berhenti pada satu butir; melompat langsung ke pihak luar; menganggap klien selalu benar; memindahkan tanggung jawab ke alat; memperlakukan privasi sebagai urusan hukum saja."
     }
    ]
   },
   {
-   "judul": "Draf T8 dan latihan",
+   "judul": "Pertanyaan yang dijawab tiap artefak",
    "blok": [
     {
-     "t": "list",
-     "urut": true,
-     "judul": "Bahan draf T8 untuk studio",
-     "items": [
-      "Kutipan SKPL yang relevan, termasuk kebutuhan nonfungsional dominan.",
-      "Gaya arsitektur beserta catatan keputusannya.",
-      "Diagram komponen dan daftar kebergantungannya.",
-      "Diagram sekuens untuk use case utama.",
-      "Mesin keadaan untuk objek yang berperilaku bergantung riwayat.",
-      "Model data beserta pemetaannya dari kelas entitas.",
-      "Matriks keterlacakan.",
-      "Untuk peninjau: keputusan paling diragukan dan satu KNF paling menentukan."
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Lanjutan: Sintesis mata kuliah dan retrospektif tim",
+     "x": "Bab ini merangkai seluruh semester, dari kebutuhan ([[bab-02]]) sampai pengujian ([[bab-13]]), model proses ([[bab-14]]), dan etika (bagian lain bab ini), lewat contoh denda perpustakaan dan perpanjangan pinjaman."
+    },
+    {
+     "t": "p",
+     "x": "Pertemuan terakhir tidak membawa materi baru. Isinya meninjau kembali hubungan antarartefak sepanjang semester, menelusuri satu keputusan tim beserta dasarnya, lalu memilih praktik untuk proyek berikutnya. Pertanyaan pembukanya: apa yang membuat program layak dipakai orang lain, dan bagaimana jawabanmu berubah sejak awal semester?"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 730 140\"><title>Pertanyaan yang dijawab tiap artefak sepanjang semester</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"10\" y=\"20\" width=\"165\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"92.5\" y=\"47.0\" text-anchor=\"middle\">SKPL, skenario</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"92.5\" y=\"65.0\" text-anchor=\"middle\">apa yang dibutuhkan?</text><line class=\"garis\" x1=\"175\" y1=\"50\" x2=\"190\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"190\" y=\"20\" width=\"165\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"272.5\" y=\"47.0\" text-anchor=\"middle\">Model rancangan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"272.5\" y=\"65.0\" text-anchor=\"middle\">bagaimana dipenuhi?</text><line class=\"garis\" x1=\"355\" y1=\"50\" x2=\"370\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"370\" y=\"20\" width=\"165\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"452.5\" y=\"47.0\" text-anchor=\"middle\">Kode dan versi</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"452.5\" y=\"65.0\" text-anchor=\"middle\">apa yang berubah?</text><line class=\"garis\" x1=\"535\" y1=\"50\" x2=\"550\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"550\" y=\"20\" width=\"165\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"632.5\" y=\"47.0\" text-anchor=\"middle\">Uji, CI, rilis</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"632.5\" y=\"65.0\" text-anchor=\"middle\">apa yang diperiksa?</text><path class=\"garis-putus\" d=\"M640,80 L640,110 L92,110 L92,84\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"366\" y=\"128\" text-anchor=\"middle\">Hasil yang diharapkan belum jelas? Buka kembali SKPL</text></svg>",
+     "caption": "Dari masalah dan rancangan ke implementasi dan pemeriksaan"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Pertanyaan",
+      "Artefak yang menjawab",
+      "Bab"
+     ],
+     "baris": [
+      [
+       "Apa yang dibutuhkan pengguna?",
+       "Wawancara, skenario, SKPL",
+       "[[bab-02]], [[bab-02]], [[bab-03]], [[bab-05]]"
+      ],
+      [
+       "Bagaimana sistem memenuhinya?",
+       "Tanggung jawab objek, struktur, interaksi, keadaan, data, deployment",
+       "[[bab-04]], [[bab-07]] sampai [[bab-09]]"
+      ],
+      [
+       "Apa yang berubah?",
+       "Kode, tinjauan, riwayat versi",
+       "[[bab-11]], [[bab-11]]"
+      ],
+      [
+       "Apa yang sudah diperiksa?",
+       "Kasus uji, hasil CI, versi rilis",
+       "[[bab-12]] sampai [[bab-13]]"
+      ]
      ]
     },
     {
-     "t": "list",
-     "urut": true,
-     "judul": "Daftar periksa T8",
+     "t": "istilah",
+     "judul": "Istilah",
      "items": [
-      "Gaya arsitektur dinyatakan, komponen dan antarmukanya jelas, dan rancangan konsisten dengan SKPL.",
-      "Tiap pesan sinkron (panah penuh) pada diagram sekuens ada sebagai kebergantungan pada diagram komponen dan sebagai operasi pada diagram kelas.",
-      "Tiap kejadian pada mesin keadaan berasal dari pesan atau kebutuhan.",
-      "Tiap kelas entitas punya tabel atau alasan tertulis; tidak ada fakta tersimpan di dua tempat tanpa sengaja; seluruh kebutuhan penyimpanan tercakup.",
-      "Tiap kebutuhan (fungsional dan nonfungsional) punya wujud pada rancangan, dan tiap aturan rancangan punya asal pada kebutuhan.",
-      "Tidak ada kebergantungan yang melompati lapisan, mengarah ke atas, atau membentuk lingkaran.",
-      "Tiap keputusan penting dicatat dengan harganya."
+      {
+       "term": "Retrospektif",
+       "arti": "Pertemuan tim untuk meninjau cara kerja dan keputusan yang sudah lalu, lalu memilih perbaikan."
+      },
+      {
+       "term": "Ketertelusuran",
+       "en": "traceability",
+       "arti": "Kemampuan menelusuri hubungan antarartefak, misalnya dari kebutuhan ke skenario, kode, dan kasus uji, ke dua arah."
+      },
+      {
+       "term": "Stub",
+       "arti": "Pengganti komponen yang dipanggil, dengan jawaban yang sudah ditentukan; tidak dapat menangkap kesalahan yang hanya muncul pada komponen asli."
+      }
      ]
     },
     {
-     "t": "contoh",
-     "judul": "Verifikasi atau validasi",
-     "soal": "Golongkan dan sebutkan apa yang dibandingkan: (a) mencocokkan tiap pesan pada diagram sekuens peminjaman dengan operasi pada diagram kelas; (b) membacakan skenario peminjaman kepada petugas sirkulasi lalu menanyakan apakah urutannya sesuai praktik mereka; (c) memeriksa bahwa tiap tabel pada model data berasal dari satu kelas entitas; (d) menanyakan kepada pustakawan apakah dosen memang bebas denda; (e) menghitung V(G) tiap operasi.",
-     "langkah": [
-      {
-       "judul": "(a)",
-       "x": "Verifikasi: diagram sekuens dengan diagram kelas."
-      },
-      {
-       "judul": "(b)",
-       "x": "Validasi: skenario dengan praktik pemangku kepentingan."
-      },
-      {
-       "judul": "(c)",
-       "x": "Verifikasi: tabel dengan kelas entitas."
-      },
-      {
-       "judul": "(d)",
-       "x": "Validasi: aturan dengan kebijakan perpustakaan; jawabannya menentukan apakah SKPL perlu berubah."
-      },
-      {
-       "judul": "(e)",
-       "x": "Verifikasi: rancangan dengan kriteria kompleksitas yang disepakati tim, tanpa membandingkan dengan pemangku kepentingan."
-      }
+     "t": "box",
+     "jenis": "intuisi",
+     "judul": "Satu aturan yang mengikat semester: denda hari ke-30",
+     "x": "Di 10x01 tarif denda tertanam di fungsi hitung_denda; di 11x01 tim memindahkannya ke kebijakan denda (data). Di 12x01 aturannya berbunyi Rp1.000 per hari ditambah Rp5.000 \"setelah 30 hari\": berapa denda pada hari ke-30? Di 12x02 pertanyaannya menjadi bukti apa yang layak dijadikan acuan uji otomatis. Satu aturan bisnis melewati rancangan, kode, dan pengujian, dan di tiap tahap muncul pertanyaan baru."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Hari terlambat",
+      "Tafsiran: tambahan mulai hari ke-31",
+      "Tafsiran: tambahan mulai hari ke-30"
      ],
-     "jawaban": "(a) verifikasi; (b) validasi; (c) verifikasi; (d) validasi; (e) verifikasi."
+     "baris": [
+      [
+       "29",
+       "Rp29.000",
+       "Rp29.000"
+      ],
+      [
+       "30",
+       "Rp30.000",
+       "Rp35.000"
+      ],
+      [
+       "31",
+       "Rp36.000",
+       "Rp36.000"
+      ]
+     ],
+     "caption": "Dua jawaban untuk satu tagihan; yang menentukan adalah bukti dari pemangku kepentingan, bukan keluaran kode"
+    }
+   ]
+  },
+  {
+   "judul": "Siapa perlu tahu, memeriksa, dan memutuskan",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Sumbu model proses ([[bab-01]], [[bab-14]])",
+      "Pertanyaan dalam tim"
+     ],
+     "baris": [
+      [
+       "Kadens: seberapa sering tim meninjau hasil?",
+       "Kapan tim meminta klarifikasi pengguna?"
+      ],
+      [
+       "Unit komitmen: apa yang disepakati?",
+       "Siapa memeriksa perubahan sebelum kode digabungkan?"
+      ],
+      [
+       "Ketidakpastian: kapan tim memperoleh jawaban?",
+       "Siapa dapat menjelaskan keputusan rilis kepada pengguna?"
+      ],
+      [
+       "Bukti kemajuan: apa yang bisa diperiksa?",
+       "Bukti apa yang ditunjukkan kepada pengguna dan penelaah?"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Evaluasi setelah pertandingan",
+     "x": "Tim olahraga yang baik menonton ulang rekaman pertandingan, bukan untuk mencari siapa yang salah, tetapi untuk melihat keputusan apa yang diambil, apa yang diketahui saat itu, dan apa yang akan dicoba di pertandingan berikutnya. Retrospektif tim perangkat lunak bekerja sama."
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "judul": "Menelusuri satu keputusan tim",
+     "items": [
+      "Sebelum membuka berkas: apa yang tim ketahui waktu itu, dan keputusan apa yang diambil? Keputusan yang bertahan hingga rilis juga boleh dipilih.",
+      "Buka dua artefak yang berkaitan, misalnya skenario dan hasil uji.",
+      "Bagian mana dari cerita awal yang perlu diperjelas, dan mana yang masih bergantung pada ingatan?"
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Pelajaran tim belum tentu berlaku di tim lain",
+     "x": "Ketika menukar pengalaman, sebutkan apa yang perlu diketahui tim lain sebelum mencoba cara kita, dan satu keadaan yang akan membuat kita memilih tindakan berbeda. Contoh dua sumber ketidakpastian: denda hari ke-30 (keluaran sistem konsisten, tetapi aturannya masih diperdebatkan) dan perpanjangan pinjaman (uji unit lulus, tetapi tanggal lama masih tersimpan)."
+    }
+   ]
+  },
+  {
+   "judul": "Studi kasus: dua hasil uji pada revisi yang sama",
+   "blok": [
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "A · Uji unit layanan",
+      "poin": [
+       "Anggota 17 memperpanjang pinjaman 42; jatuh tempo seharusnya berubah dari 9 ke 16 Desember",
+       "Stub penyimpanan selalu menjawab \"berhasil\"",
+       "Layanan melaporkan keberhasilan; uji lulus"
+      ]
+     },
+     "kanan": {
+      "judul": "B · Uji integrasi",
+      "poin": [
+       "Kontrak: (anggota, pinjaman, tanggal baru)",
+       "Panggilan tercatat: (42, 17, 16 Desember)",
+       "Dengan penyimpanan asli, pinjaman 42 masih jatuh tempo 9 Desember"
+      ]
+     }
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 216\"><title>Stub menerima argumen tertukar dan menjawab berhasil, penyimpanan asli tidak mengubah apa pun</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"170\" y=\"28\" text-anchor=\"middle\">A · uji unit</text><text class=\"teks tebal teks-kecil\" x=\"530\" y=\"28\" text-anchor=\"middle\">B · uji integrasi</text><rect class=\"kotak\" x=\"80\" y=\"44\" width=\"180\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"170.0\" y=\"69.0\" text-anchor=\"middle\">Layanan perpanjang</text><rect class=\"isi-hijau\" x=\"80\" y=\"124\" width=\"180\" height=\"48\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"170.0\" y=\"145.0\" text-anchor=\"middle\">Stub penyimpanan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"170.0\" y=\"163.0\" text-anchor=\"middle\">selalu berhasil</text><line class=\"garis\" x1=\"170\" y1=\"84\" x2=\"170\" y2=\"122\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"176\" y=\"108\" text-anchor=\"start\">(42, 17, 16 Des)</text><rect class=\"kotak\" x=\"440\" y=\"44\" width=\"180\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"530.0\" y=\"69.0\" text-anchor=\"middle\">Layanan perpanjang</text><rect class=\"isi-merah\" x=\"440\" y=\"124\" width=\"180\" height=\"48\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"530.0\" y=\"145.0\" text-anchor=\"middle\">Penyimpanan asli</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"530.0\" y=\"163.0\" text-anchor=\"middle\">kontrak (17, 42, tgl)</text><line class=\"garis\" x1=\"530\" y1=\"84\" x2=\"530\" y2=\"122\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"536\" y=\"108\" text-anchor=\"start\">(42, 17, 16 Des)</text><text class=\"teks-hijau teks-kecil tebal\" x=\"170\" y=\"196\" text-anchor=\"middle\">lulus</text><text class=\"teks-merah teks-kecil tebal\" x=\"530\" y=\"196\" text-anchor=\"middle\">pinjaman 42 tetap 9 Des</text><line class=\"garis-putus\" x1=\"350\" y1=\"16\" x2=\"350\" y2=\"206\"/></svg>",
+     "caption": "Panggilan mengirim nomor pinjaman di posisi anggota dan sebaliknya. Stub tidak memeriksa apa pun sehingga A lulus; penyimpanan asli mengikuti kontrak sehingga B memperlihatkan tanggal yang tidak berubah"
     },
     {
      "t": "contoh",
-     "judul": "Memperbaiki tiga temuan lemah",
-     "soal": "Perbaiki dengan tujuh unsur: (a) Diagram komponennya berantakan; bukti LayananKatalog ke RepositoriKoleksi ke LayananKatalog. (b) Kelas Peminjaman terlalu besar; bukti operasinya perpanjang(), hitungDenda(), kirimPengingat(), simpan(), cetakStruk(). (c) Model datanya tidak sesuai kebutuhan; bukti KF-09 menghitung denda dari tanggal pengembalian, tetapi tabel peminjaman tidak memuat kolomnya.",
+     "judul": "Mengapa A dan B dapat terjadi bersamaan",
+     "soal": "Uji unit A lulus, uji integrasi B memperlihatkan tanggal tidak berubah. Seorang anggota tim menyimpulkan \"kami perlu lebih banyak kasus uji\". Apa kesimpulan yang lebih tepat?",
      "langkah": [
       {
-       "judul": "(a)",
-       "x": "Kriteria syarat tanpa lingkaran: dua kebergantungan berlawanan. Usul: hapus arah Repositori ke Layanan, pemberitahuan lewat antarmuka pendengar; harga: satu antarmuka. Berat sedang."
+       "judul": "Baca bukti B",
+       "x": "Kontrak meminta urutan (anggota, pinjaman, tanggal), tetapi panggilan yang tercatat (42, 17, ...) memperlihatkan posisi anggota dan pinjaman tertukar."
       },
       {
-       "judul": "(b)",
-       "x": "Kriteria kohesi (uji satu kalimat tanpa kata dan): lima operasi melayani lima tujuan. Usul: pisahkan denda, pengingat, penyimpanan, struk; harga: satu kelas menjadi sekitar lima dan alur lintas kelas. Berat sedang."
+       "judul": "Mengapa A tidak menangkapnya",
+       "x": "Stub selalu menjawab \"berhasil\" apa pun argumennya. Menambah kasus uji yang memakai stub yang sama tidak akan pernah menangkap pertukaran argumen."
       },
       {
-       "judul": "(c)",
-       "x": "Kriteria keterlacakan dari KF-09: denda tidak dapat dihitung tanpa tanggal pengembalian. Usul: tambah kolom tanggal_kembali, kosong sampai buku kembali; harga: satu kolom yang dapat kosong. Berat tinggi."
+       "judul": "Tindakan",
+       "x": "Perbaiki urutan argumen, ulangi uji B dari keadaan awal, dan periksa tanggal pada pinjaman 42 di penyimpanan asli."
       }
      ],
-     "jawaban": "(a) sedang; (b) sedang; (c) tinggi, masing-masing dengan kriteria, bukti, usul, dan harga."
+     "jawaban": "Masalahnya urutan argumen tertukar yang tidak terlihat oleh stub; yang dibutuhkan pemeriksaan terhadap penyimpanan asli, bukan sekadar lebih banyak kasus"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Kontribusi yang terlihat di catatan tim",
+     "x": "Penelaah menulis: \"Bisa kita jalankan dengan komponen penyimpanan asli? Saya ingin melihat nomor pinjaman yang tanggalnya berubah.\" Penulis lalu menambahkan uji B. Penelaah tidak perlu sudah tahu penyebabnya; yang ia lakukan adalah meminta bukti tentang data yang berubah, dan itu yang membuka jalan bagi perbaikan. Inilah jenis kontribusi yang layak dicatat dalam retrospektif."
+    }
+   ]
+  },
+  {
+   "judul": "Kapan keputusan lama layak dipertahankan",
+   "blok": [
+    {
+     "t": "contoh",
+     "judul": "Mengganti kanal pengingat",
+     "soal": "Pustakawan ingin mengganti kanal pengingat dari surel tanpa mengubah aturan kapan pengingat dikirim. DPPL memisahkan penentuan waktu pengiriman dari cara mengirim pesan. Apa yang perlu diperiksa?",
+     "langkah": [
+      {
+       "judul": "Klaim yang sudah diperiksa",
+       "x": "\"Surel tiba tepat waktu\" hanya membuktikan kanal surel dan aturan waktu bekerja bersama, belum membuktikan kanal lain bekerja."
+      },
+      {
+       "judul": "Pasang pengirim kedua",
+       "x": "Karena DPPL memisahkan dua tanggung jawab itu, hanya modul pengirim yang diubah dan diuji; modul penentu waktu cukup diuji regresi. Catat jam yang dihabiskan untuk memperkirakan biaya perubahan serupa di masa depan."
+      }
+     ],
+     "jawaban": "Pemisahan tanggung jawab di DPPL membuat perubahan kanal terbatas pada modul pengirim"
+    },
+    {
+     "t": "contoh",
+     "judul": "Tarif disimpan bersama transaksi",
+     "soal": "Saat tinjauan muncul keraguan: tarif denda disimpan bersama tiap transaksi. Apakah salinan itu akan menyulitkan pemeliharaan saat tarif berubah? Tim mencoba menghitung tagihan bulan lalu dengan tarif baru, dan jumlahnya berbeda.",
+     "langkah": [
+      {
+       "judul": "Keputusan",
+       "x": "Tim mempertahankan tarif per transaksi, supaya petugas dapat menjelaskan tagihan lama dengan tarif yang berlaku saat itu."
+      },
+      {
+       "judul": "Batasnya",
+       "x": "Bila kelak tersedia riwayat tarif beserta masa berlakunya, keputusan ini perlu ditinjau lagi: periksa apakah tagihan lama tetap dapat dihitung ulang dengan benar dari riwayat itu sebelum menghapus salinan."
+      }
+     ],
+     "jawaban": "Keputusan lama dipertahankan karena alasannya masih berlaku; tuliskan juga kondisi yang akan mengubahnya"
+    },
+    {
+     "t": "list",
+     "judul": "Menutup semester",
+     "items": [
+      "Lengkapi kalimat: \"Dulu saya mengira …. Saat mengerjakan …, saya menemukan ….\"",
+      "Tulis satu tindakan untuk proyek berikutnya beserta pengalaman IF2150 yang mendasarinya.",
+      "Sebutkan dalam keadaan apa kamu akan memilih tindakan lain."
+     ]
     }
    ]
   }
  ],
  "ringkasan": [
-  "Verifikasi membandingkan artefak dengan spesifikasi tertulis; validasi dengan kebutuhan nyata; keduanya dilakukan terpisah.",
-  "Kriteria eksplisit berasal dari lima sumber: kebutuhan fungsional, nonfungsional, ISO/IEC 25010, kriteria rancangan, konsistensi lintas artefak.",
-  "Tinjauan: walkthrough, inspeksi (moderator, pembaca, pencatat, inspektur), tinjauan teknis; kritik ditujukan kepada artefak.",
-  "Temuan memuat nomor, lokasi, kriteria, bukti, akibat, usul dan harga, keparahan.",
-  "Ukuran: fan-in, fan-out, V(G) = E - N + 2P; angka menunjuk tempat bertanya, bukan putusan.",
-  "Kasus fragmen DPPL: lima temuan dari aturan dan SKPL, nol dari ukuran."
+  "Keluaran sistem kerap dipercaya melebihi manusia, dan pihak terdampak jarang dapat memeriksanya; itulah dasar kewajiban profesi.",
+  "Kode etik bukan algoritma: butirnya dapat bertentangan; kesehatan, keselamatan, dan kesejahteraan publik didahulukan.",
+  "Kode Etik ACM 2018 (semua profesional komputasi) dan Kode Etik RPL v5.2 (delapan prinsip, butir SE x.yy).",
+  "Merujuk yang dapat diperiksa: nama kode, nomor butir, isi dengan kata sendiri, dua atau tiga butir yang benar-benar berlaku.",
+  "Kasus Horizon: cacat menimbulkan selisih semu, akses jarak jauh tanpa pencatatan, subpostmaster dituntut.",
+  "Empat langkah: terdampak, butir, pertentangan, tindakan; langkah pertentangan paling sering dilewatkan.",
+  "Tanggung jawab kode dari AI ada pada penggabung dan peninjau; privasi diputuskan di SKPL; eskalasi naik bertahap dari catat fakta sampai otoritas luar.",
+  "Artefak menjawab empat pertanyaan: apa yang dibutuhkan (SKPL), bagaimana dipenuhi (model rancangan), apa yang berubah (kode dan versi), apa yang sudah diperiksa (uji, CI, rilis).",
+  "Bila hasil yang diharapkan belum jelas, kembali ke SKPL; contohnya tafsiran denda hari ke-30.",
+  "Keputusan tim ditelusuri: apa yang diketahui saat itu, keputusan apa, lalu dua artefak yang berkaitan.",
+  "Stub yang selalu berhasil tidak dapat menangkap argumen yang tertukar; perlu uji dengan komponen asli.",
+  "Keputusan lama layak dipertahankan bila alasannya masih berlaku; tuliskan kondisi yang akan mengubahnya."
  ],
  "flashcard": [
   {
-   "jenis": "istilah",
-   "depan": "Verifikasi",
-   "belakang": "Apakah kita membangun produk dengan benar: artefak terhadap spesifikasi tertulis."
-  },
-  {
-   "jenis": "istilah",
-   "depan": "Validasi",
-   "belakang": "Apakah kita membangun produk yang benar: artefak terhadap kebutuhan nyata pemangku kepentingan."
+   "jenis": "konsep",
+   "depan": "Mengapa perekayasa punya kewajiban khusus",
+   "belakang": "Keluaran sistem lebih dipercaya daripada manusia, sedangkan pihak terdampak tidak dapat memeriksanya; perekayasa punya akses dan keahlian untuk memeriksa."
   },
   {
    "jenis": "konsep",
-   "depan": "Mengapa verifikasi dan validasi dipisah",
-   "belakang": "Kebutuhan tertulis tidak pernah identik dengan yang nyata; kelengkapan dan kebenaran SKPL tidak terjamin."
+   "depan": "Pegangan saat butir kode etik bertentangan",
+   "belakang": "Kesehatan, keselamatan, dan kesejahteraan publik didahulukan."
   },
   {
    "jenis": "konsep",
-   "depan": "Lima sumber kriteria",
-   "belakang": "Kebutuhan fungsional, nonfungsional, ISO/IEC 25010, kriteria rancangan, konsistensi lintas artefak."
+   "depan": "Kode Etik ACM vs Kode Etik RPL",
+   "belakang": "ACM 2018: semua profesional komputasi, empat bagian (1.x–4.x). RPL v5.2 (IEEE-CS/ACM): khusus perangkat lunak, delapan prinsip dengan butir SE."
   },
   {
    "jenis": "konsep",
-   "depan": "Tiga jenis tinjauan",
-   "belakang": "Jalan-telusur (dipimpin penulis), inspeksi (moderator, daftar periksa), tinjauan teknis (keputusan)."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Empat peran inspeksi",
-   "belakang": "Moderator, pembaca, pencatat, inspektur; penulis hadir tetapi tidak memegang peran itu."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Tujuh unsur temuan",
-   "belakang": "Nomor, lokasi, kriteria, bukti, akibat, usul dan harga, keparahan."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Tiga tingkat keparahan",
-   "belakang": "Tinggi: tidak memenuhi kebutuhan atau artefak bertentangan. Sedang: kriteria mutu dilanggar. Rendah: notasi atau penamaan."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Aturan lapisan dan syarat tanpa lingkaran",
-   "belakang": "Hanya memakai lapisan yang sama atau satu di bawah; bila A memakai B, B tidak memakai A."
+   "depan": "Delapan prinsip Kode Etik RPL",
+   "belakang": "Publik, klien dan pemberi kerja, produk, pertimbangan, manajemen, profesi, kolega, diri sendiri."
   },
   {
    "jenis": "istilah",
-   "depan": "Fan-in dan fan-out",
-   "belakang": "Jumlah komponen yang bergantung pada komponen ini; jumlah komponen tempat ia bergantung."
+   "depan": "SE 3.10",
+   "belakang": "Pengujian dan peninjauan yang memadai."
   },
   {
-   "jenis": "rumus",
-   "depan": "V(G)",
-   "belakang": "E - N + 2P; untuk satu fungsi terstruktur sama dengan titik keputusan ditambah 1; batas bawah kasus uji."
+   "jenis": "istilah",
+   "depan": "SE 6.07",
+   "belakang": "Nyatakan karakteristik perangkat lunak dengan akurat."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "SE 1.04",
+   "belakang": "Ungkapkan bahaya kepada pihak atau otoritas yang tepat."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "SE 2.05",
+   "belakang": "Jaga kerahasiaan klien, dalam batas kepentingan publik dan hukum."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "SE 6.12 dan SE 6.13",
+   "belakang": "6.12: sampaikan kekhawatiran ke pihak yang terlibat. 6.13: laporkan ke otoritas bila 6.12 mustahil, kontraproduktif, atau berbahaya."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "ACM 1.6",
+   "belakang": "Hormati privasi."
   },
   {
    "jenis": "konsep",
-   "depan": "Keterbatasan ukuran",
-   "belakang": "Angka menunjuk tempat bertanya, ambang adalah heuristik, target dapat dimanipulasi, dan ukuran tidak menjangkau kebutuhan yang hilang."
+   "depan": "Temuan pengadilan Horizon 2019",
+   "belakang": "Cacat dapat menimbulkan selisih semu; sistem tidak cukup andal; Fujitsu dapat mengubah data cabang dari jarak jauh tanpa sepengetahuan subpostmaster, dengan pencatatan tidak memadai."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat langkah analisis etis",
+   "belakang": "Terdampak, butir, pertentangan, tindakan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Jadwal (SE 3.09) vs pengujian (SE 3.10)",
+   "belakang": "Kurangi lingkup dan beri tahu (SE 2.06); jangan kurangi pemeriksaan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Siapa bertanggung jawab atas kode dari asisten AI",
+   "belakang": "Penggabung MR (SE 1.01, 4.02) dan peninjau MR (ACM 2.4, SE 7.04), bukan alatnya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat prinsip data pribadi (UU PDP Pasal 16 ayat 2) pada rancangan",
+   "belakang": "Terbatas dan spesifik, sesuai tujuan, keamanan, masa simpan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tangga eskalasi",
+   "belakang": "Catat fakta → bicara dengan pihak terlibat → atasan/pemilik produk → saluran resmi organisasi → otoritas luar."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat pertanyaan yang dijawab artefak semester",
+   "belakang": "Apa yang dibutuhkan pengguna? Bagaimana sistem memenuhinya? Apa yang berubah? Apa yang sudah diperiksa?"
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Denda hari ke-30: tambahan mulai hari 30 vs 31",
+   "belakang": "Mulai hari 31: Rp30.000 pada hari 30. Mulai hari 30: Rp35.000. Yang menentukan bukti dari pemangku kepentingan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Mengapa uji unit dengan stub lulus padahal uji integrasi gagal",
+   "belakang": "Stub selalu menjawab berhasil, sehingga argumen yang tertukar (pinjaman dan anggota) tidak terlihat; baru tampak dengan penyimpanan asli."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Langkah menelusuri keputusan tim",
+   "belakang": "Apa yang diketahui saat itu → keputusan apa → buka dua artefak berkaitan → bagian mana masih bergantung pada ingatan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kapan keputusan lama dipertahankan",
+   "belakang": "Bila alasannya masih berlaku (mis. tarif per transaksi supaya tagihan lama dapat dijelaskan); catat kondisi yang akan mengubahnya."
   }
  ],
  "soal": [
@@ -957,15 +946,15 @@
    "id": "b15-1",
    "level": 1,
    "tipe": "pg",
-   "soal": "Menanyakan kepada pustakawan apakah dosen memang bebas denda adalah kegiatan",
+   "soal": "Rujukan kode etik yang dapat diperiksa adalah",
    "pilihan": [
-    "validasi",
-    "verifikasi",
-    "inspeksi",
-    "regresi"
+    "Melanggar SE 3.10, kewajiban pengujian yang memadai, karena tahap uji integrasi dimatikan",
+    "Tindakan itu tidak etis",
+    "Melanggar kode etik ACM",
+    "Melanggar SE 1.01, 1.03, 2.05, 3.09, 3.10, 6.07, 7.04, dan ACM 1.2"
    ],
-   "jawaban": "validasi",
-   "pembahasan": "Acuannya kebijakan perpustakaan di dunia nyata, bukan dokumen tertulis."
+   "jawaban": "Melanggar SE 3.10, kewajiban pengujian yang memadai, karena tahap uji integrasi dimatikan",
+   "pembahasan": "Rujukan yang dapat diperiksa menyebut nomor butir, isinya, dan kaitannya dengan kasus. Daftar panjang butir yang samar tidak dapat diperiksa."
   },
   {
    "id": "b15-2",
@@ -979,43 +968,56 @@
     {
      "t": "list",
      "items": [
-      "A. Rancangan yang lulus verifikasi pasti lulus validasi.",
-      "B. Dalam inspeksi, penulis boleh menjadi moderator.",
-      "C. V(G) = 11 sudah cukup untuk menyatakan rancangan salah.",
-      "D. Sebuah temuan memuat usul perbaikan beserta harganya."
+      "A. Bila klien meminta, kerahasiaan klien selalu didahulukan di atas pengungkapan bahaya.",
+      "B. Tanggung jawab atas kode dari asisten AI berpindah ke penyedia alat.",
+      "C. Bila SKPL tidak menyebut siapa boleh membaca riwayat peminjaman, keputusan itu jatuh ke penulis kode.",
+      "D. Lapor ke otoritas luar organisasi sebaiknya menjadi langkah pertama."
      ]
     }
    ],
-   "jawaban": "A salah, B salah, C salah, D benar",
-   "pembahasan": "A: SKPL dapat keliru. B: penulis hadir tetapi bukan moderator. C: ambang adalah heuristik."
+   "jawaban": "A salah, B salah, C benar, D salah",
+   "pembahasan": "A: SE 2.05 dibatasi kepentingan publik dan hukum. B: penggabung dan peninjau tetap bertanggung jawab. D: eskalasi bertahap; langsung ke otoritas luar hanya bila jalur internal mustahil atau berbahaya (SE 6.13)."
   },
   {
    "id": "b15-3",
-   "level": 2,
-   "tipe": "hitungan",
-   "soal": "Pada daftar kebergantungan e1 sampai e10, berapa fan-in komponen Koleksi?",
-   "cek": [
+   "level": 3,
+   "tipe": "uraian",
+   "soal": "Pustakawan meminta tim menghapus langsung denda tiga mahasiswa di basis data hari ini, karena cacat perhitungan denda (tambahan Rp5.000 terhitung tiap hari, bukan sekali setelah 30 hari) membuat mereka tidak mendapat surat bebas pustaka seminggu sebelum batas wisuda. Perbaikan dan pengujian butuh dua hari. Analisis dengan empat langkah.",
+   "jawaban": "Terdampak: tiga mahasiswa (wisuda tertunda, paling lemah posisinya) dan anggota lain yang mungkin tertagih salah. Butir: ACM 1.2 (kurangi kerugian yang telanjur terjadi), SE 3.10 (pengujian memadai), SE 3.11 (dokumentasikan masalah). Pertentangan: mengurangi kerugian segera vs mengubah data tanpa jejak dan tanpa pengujian. Tindakan: lakukan koreksi data yang tercatat (siapa, kapan, alasan) dengan persetujuan pustakawan, catat cacatnya sebagai issue dan perbaiki dengan test regresi dalam dua hari, lalu periksa anggota lain yang terdampak.",
+   "pembahasan": [
     {
-     "label": "Fan-in Koleksi",
-     "nilai": 2
+     "t": "p",
+     "x": "Pelajaran Horizon: perubahan data tanpa jejak membuat \"siapa mengubah apa\" tidak terjawab. Koreksi mendesak boleh, asalkan tercatat dan cacatnya tetap diperbaiki."
     }
-   ],
-   "jawaban": "2",
-   "pembahasan": "Koleksi dipakai LayananSirkulasi (e3) dan LayananKatalog (e8)."
+   ]
   },
   {
    "id": "b15-4",
-   "level": 3,
-   "tipe": "hitungan",
-   "soal": "Sebuah fungsi memiliki graf alir kendali dengan 11 simpul, 14 sisi, dan 1 komponen terhubung. Berapa V(G)?",
-   "cek": [
-    {
-     "label": "V(G)",
-     "nilai": 5
-    }
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Aturan denda: Rp1.000 per hari ditambah Rp5.000 sekali \"setelah 30 hari\". Bila tambahan dihitung mulai hari ke-30, denda pada hari ke-30 adalah",
+   "pilihan": [
+    "Rp35.000",
+    "Rp30.000",
+    "Rp36.000",
+    "Rp150.000"
    ],
-   "jawaban": "5",
-   "pembahasan": "V(G) = 14 - 11 + 2 = 5, sama dengan empat titik keputusan ditambah satu."
+   "jawaban": "Rp35.000",
+   "pembahasan": "30 × Rp1.000 + Rp5.000 = Rp35.000. Dengan tafsiran mulai hari ke-31, hari ke-30 hanya Rp30.000; karena itu tafsiran perlu dikonfirmasi ke pemangku kepentingan."
+  },
+  {
+   "id": "b15-5",
+   "level": 2,
+   "tipe": "pg",
+   "soal": "Uji unit layanan perpanjangan lulus memakai stub penyimpanan yang selalu menjawab \"berhasil\", tetapi dengan penyimpanan asli tanggal jatuh tempo tidak berubah. Langkah yang paling tepat adalah",
+   "pilihan": [
+    "menguji dengan penyimpanan asli dan memeriksa argumen yang dikirim",
+    "menambah lebih banyak kasus uji unit dengan stub yang sama",
+    "menghapus uji integrasi karena hasilnya berbeda",
+    "menganggap uji unit sudah cukup karena lulus"
+   ],
+   "jawaban": "menguji dengan penyimpanan asli dan memeriksa argumen yang dikirim",
+   "pembahasan": "Stub yang selalu berhasil tidak dapat menangkap kesalahan pada argumen; buktinya ada pada panggilan yang tercatat dan data di penyimpanan asli."
   }
  ]
 }

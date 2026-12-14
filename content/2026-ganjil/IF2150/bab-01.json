@@ -1,14 +1,14 @@
 {
  "id": "bab-01",
  "nomor": 1,
- "judul": "Disiplin, bukti, dan konteks RPL",
+ "judul": "Disiplin, bukti, dan model proses",
  "ujian": [
   "uas"
  ],
  "prasyarat": [],
- "sumber": "Slide 01x01 Disiplin, Bukti, dan Konteks 2026, hlm. 1–28",
- "satuKalimat": "Rekayasa perangkat lunak adalah cara sistematis dan terukur untuk memutuskan apa yang dibangun dan membuktikan bahwa ia benar, karena perangkat lunak melapuk dan menulis kode kini justru bagian termurah.",
- "jembatan": "Dari Dasar Pemrograman kamu sudah bisa menulis program yang benar untuk satu masalah. Mata kuliah ini menjawab pertanyaan sesudahnya: bagaimana sebuah tim membangun, mengubah, dan memelihara perangkat lunak untuk orang lain tanpa kehilangan kendali. Bab ini memberi alasannya; [[bab-02]] memberi cara kerja timnya.",
+ "sumber": "Slide 01x01 Disiplin, Bukti, dan Konteks 2026, hlm. 1–28; Slide 01x02 Model Proses dan Cara Kerja Tim: Agile First, hlm. 1–33",
+ "satuKalimat": "Rekayasa perangkat lunak adalah cara sistematis dan terukur untuk memutuskan apa yang dibangun dan membuktikan bahwa ia benar, karena perangkat lunak melapuk dan menulis kode kini justru bagian termurah. Model proses berbeda bukan pada apakah enam persoalan dikerjakan, melainkan kapan dan seberapa sering, yang terbaca dari empat sumbu: kadens, unit komitmen, cara ketidakpastian diselesaikan, dan bukti kemajuan.",
+ "jembatan": "Dari Dasar Pemrograman kamu sudah bisa menulis program yang benar untuk satu masalah. Mata kuliah ini menjawab pertanyaan sesudahnya: bagaimana sebuah tim membangun, mengubah, dan memelihara perangkat lunak untuk orang lain tanpa kehilangan kendali. Bab ini memberi alasannya; bagian lain bab ini memberi cara kerja timnya.",
  "bagian": [
   {
    "judul": "Perangkat lunak lebih dari berkas kode",
@@ -48,6 +48,17 @@
      "jenis": "definisi",
      "judul": "Perangkat lunak menurut IEEE (1990)",
      "x": "Program, prosedur, dokumentasi, dan data yang berkaitan dengan operasi suatu sistem komputer. Yang kamu serahkan bukan hanya berkas kode, melainkan seluruh artefak yang membuat sistem dapat dijalankan, dipahami, dan diubah. Perangkat lunak adalah produk sekaligus kendaraan pengantar produk lain, yaitu informasi."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Membeli ponsel",
+     "x": "Saat membeli ponsel, yang kamu terima bukan hanya chip di dalamnya. Ada sistem operasi, buku panduan, cara memindahkan data dari ponsel lama, dan pembaruan sesudahnya. Ponsel tanpa panduan dan tanpa data awal tetap bisa menyala, tetapi sulit dipakai. Perangkat lunak juga paket utuh, bukan hanya berkas kode."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 252\"><title>Perangkat lunak terdiri dari program, prosedur, dokumentasi, dan data</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"260\" y=\"104\" width=\"180\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"350.0\" y=\"127.0\" text-anchor=\"middle\">Perangkat lunak</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"350.0\" y=\"145.0\" text-anchor=\"middle\">yang diserahkan</text><rect class=\"kotak\" x=\"40\" y=\"24\" width=\"180\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"130.0\" y=\"47.0\" text-anchor=\"middle\">Program</text><text class=\"teks-redup teks-kecil\" x=\"130.0\" y=\"65.0\" text-anchor=\"middle\">kode yang berjalan</text><line class=\"garis\" x1=\"190\" y1=\"76\" x2=\"290\" y2=\"104\"/><rect class=\"kotak\" x=\"480\" y=\"24\" width=\"180\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"570.0\" y=\"47.0\" text-anchor=\"middle\">Prosedur</text><text class=\"teks-redup teks-kecil\" x=\"570.0\" y=\"65.0\" text-anchor=\"middle\">cara memasang, memakai</text><line class=\"garis\" x1=\"510\" y1=\"76\" x2=\"410\" y2=\"104\"/><rect class=\"kotak\" x=\"40\" y=\"184\" width=\"180\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"130.0\" y=\"207.0\" text-anchor=\"middle\">Dokumentasi</text><text class=\"teks-redup teks-kecil\" x=\"130.0\" y=\"225.0\" text-anchor=\"middle\">SKPL, DPPL, panduan</text><line class=\"garis\" x1=\"190\" y1=\"184\" x2=\"290\" y2=\"156\"/><rect class=\"kotak\" x=\"480\" y=\"184\" width=\"180\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"570.0\" y=\"207.0\" text-anchor=\"middle\">Data</text><text class=\"teks-redup teks-kecil\" x=\"570.0\" y=\"225.0\" text-anchor=\"middle\">konfigurasi, data awal</text><line class=\"garis\" x1=\"510\" y1=\"184\" x2=\"410\" y2=\"156\"/></svg>",
+     "caption": "Definisi IEEE: yang diserahkan kepada pengguna lebih dari berkas kode. Bila salah satu dari empat bagian ini hilang, pengguna tidak dapat memakai atau merawat sistemnya"
     },
     {
      "t": "tabel",
@@ -104,6 +115,12 @@
      "jenis": "definisi",
      "judul": "Rekayasa (ECPD, 1941)",
      "x": "Profesi yang menerapkan pengetahuan matematika dan ilmu alam, yang diperoleh lewat studi, pengalaman, dan praktik, dengan pertimbangan, untuk memanfaatkan bahan dan gaya alam secara ekonomis bagi kemanfaatan manusia."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Jembatan bambu dan jembatan beton",
+     "x": "Warga desa bisa membuat jembatan bambu yang berdiri. Insinyur membuat jembatan yang beban maksimumnya dihitung, bahannya dipilih dengan alasan, dan hasilnya dapat diulang di sungai lain. Bedanya bukan bisa atau tidak bisa membuat, tetapi terukur atau tidak."
     },
     {
      "t": "tabel",
@@ -229,6 +246,12 @@
      "x": "Antara 2024 dan 2026, menulis kode berhenti menjadi langkah paling mahal: agen kode dapat menghasilkan fitur utuh dalam hitungan menit. Yang tidak ikut menjadi murah adalah memutuskan apa yang harus dibangun dan membuktikan bahwa yang dibangun benar."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Sopir yang sangat cepat",
+     "x": "Bayangkan kamu punya sopir yang mengemudi sangat cepat. Kalau alamat tujuanmu salah, kamu hanya tiba di tempat yang salah lebih cepat. Agen kode adalah sopir cepat itu: yang menentukan hasilnya adalah alamat yang benar (spesifikasi) dan memeriksa peta sebelum turun (verifikasi)."
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Bukti",
@@ -278,6 +301,420 @@
      "x": "Perangkat lunak melapuk, dan disiplin proses adalah cara memperlambatnya. Ketika kode menjadi murah, spesifikasi dan verifikasi menjadi mahal. Yang mahal bukan mengetik ulang, melainkan teori yang hilang."
     }
    ]
+  },
+  {
+   "judul": "Proses adalah keputusan yang disepakati beserta buktinya",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Lanjutan: Model proses dan cara kerja tim",
+     "x": "Bagian lain bab ini menunjukkan bahwa yang mahal adalah memutuskan dan membuktikan. Bab ini menjawab bagaimana tim mengatur kapan keputusan diambil, lalu memperkenalkan model pertama yang kamu gambar untuk klien: activity diagram berswimlane. Isi diagram itu datang dari elisitasi di [[bab-02]]."
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Proses",
+     "x": "Urutan keputusan yang disepakati, beserta artefak yang menjadi buktinya. Bukan diagram di dinding, dan bukan sekadar nama metodologi di proposal. Uji sederhananya: kalau seorang anggota baru masuk hari ini, dari artefak apa ia tahu apa yang sedang dikerjakan dan mengapa?"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Jadwal piket kos",
+     "x": "Jadwal piket yang ditempel di dinding belum menjadi proses. Ia menjadi proses bila semua penghuni sepakat siapa membersihkan apa dan kapan, dan ada buktinya: kamar mandi memang bersih setiap Senin. Proses perangkat lunak juga keputusan yang disepakati beserta artefak yang membuktikannya."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Persoalan",
+      "Pertanyaannya",
+      "Knowledge area SWEBOK v4"
+     ],
+     "baris": [
+      [
+       "Memahami masalah",
+       "Apa yang dibutuhkan, oleh siapa?",
+       "Software Requirements"
+      ],
+      [
+       "Memutuskan bentuk",
+       "Bentuk seperti apa yang memenuhinya?",
+       "Software Architecture, Software Design"
+      ],
+      [
+       "Mewujudkan",
+       "Bagaimana bentuk itu dibuat?",
+       "Software Construction"
+      ],
+      [
+       "Membuktikan",
+       "Dari mana kita tahu itu benar?",
+       "Software Testing, Software Quality"
+      ],
+      [
+       "Menyerahkan dan mengoperasikan",
+       "Bagaimana perangkat lunak sampai dan tetap hidup?",
+       "Software Engineering Operations"
+      ],
+      [
+       "Mengoordinasikan",
+       "Siapa memutuskan apa, dan tercatat di mana?",
+       "SE Management, Software Configuration Management"
+      ]
+     ],
+     "caption": "Enam persoalan yang selalu hidup; urutan baris bukan urutan pengerjaan"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Sumbu",
+      "Pertanyaannya"
+     ],
+     "baris": [
+      [
+       "Kadens",
+       "Berapa lama satu putaran penuh keenam persoalan?"
+      ],
+      [
+       "Unit komitmen",
+       "Apa yang dibekukan, dan kapan? (seluruh lingkup, satu sprint, atau tidak ada)"
+      ],
+      [
+       "Cara ketidakpastian diselesaikan",
+       "Lewat analisis di depan, atau lewat umpan balik dari artefak yang berjalan?"
+      ],
+      [
+       "Bukti kemajuan",
+       "Dokumen yang disetujui, atau increment yang berjalan?"
+      ]
+     ],
+     "caption": "Empat sumbu pembeda model proses"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 304\"><title>Enam persoalan yang dikerjakan setiap model proses</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"250\" y=\"128\" width=\"200\" height=\"48\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"350.0\" y=\"149.0\" text-anchor=\"middle\">Proses</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"350.0\" y=\"167.0\" text-anchor=\"middle\">kapan dan seberapa sering</text><rect class=\"kotak\" x=\"254\" y=\"18\" width=\"192\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"350.0\" y=\"41.0\" text-anchor=\"middle\">Memahami masalah</text><rect class=\"kotak\" x=\"471\" y=\"76\" width=\"192\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"567.0\" y=\"99.0\" text-anchor=\"middle\">Memutuskan bentuk</text><rect class=\"kotak\" x=\"471\" y=\"192\" width=\"192\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"567.0\" y=\"215.0\" text-anchor=\"middle\">Mewujudkan</text><rect class=\"kotak\" x=\"254\" y=\"250\" width=\"192\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"350.0\" y=\"273.0\" text-anchor=\"middle\">Membuktikan</text><rect class=\"kotak\" x=\"37\" y=\"192\" width=\"192\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"133.0\" y=\"215.0\" text-anchor=\"middle\">Menyerahkan, mengoperasikan</text><rect class=\"kotak\" x=\"37\" y=\"76\" width=\"192\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"133.0\" y=\"99.0\" text-anchor=\"middle\">Mengoordinasikan</text></svg>",
+     "caption": "Keenam persoalan selalu ada; urutan melingkar ini bukan urutan kerja. Model proses berbeda karena kapan dan seberapa sering tiap persoalan dikerjakan, yang dibandingkan lewat empat sumbu"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Semua model proses mengerjakan keenam persoalan. Yang berbeda hanya **kapan** dan **seberapa sering**. Jadi untuk membandingkan model, jangan hafalkan gambarnya; tanyakan empat sumbu itu."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Kosakata Pressman",
+     "x": "Banyak buku membagi proses menjadi komunikasi, perencanaan, pemodelan, konstruksi, penyerahan (Pressman). Kenali istilahnya, tetapi itu kosakata, bukan taksonomi: kelimanya tidak sejenis dan tidak saling lepas, misalnya komunikasi terjadi di dalam konstruksi dan perencanaan tidak pernah berhenti. Kuliah ini memakai enam persoalan dan empat sumbu karena itulah yang dituntut ketika kamu harus menjustifikasi pilihan."
+    }
+   ]
+  },
+  {
+   "judul": "Katalog model: tiap model menjawab empat sumbu dengan cara berbeda",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Model",
+      "Ciri utama",
+      "Kadens",
+      "Unit komitmen",
+      "Ketidakpastian",
+      "Bukti kemajuan"
+     ],
+     "baris": [
+      [
+       "Waterfall",
+       "Fase terpisah dan berurutan; lingkup dibekukan di gerbang spesifikasi",
+       "Satu putaran untuk seluruh proyek",
+       "Seluruh lingkup, di awal",
+       "Analisis di depan",
+       "Dokumen yang disetujui"
+      ],
+      [
+       "Inkremental",
+       "Fungsionalitas diserahkan bertahap: inti dulu, lalu tambahan",
+       "Per increment",
+       "Seluruh lingkup, di awal",
+       "Analisis di depan",
+       "Increment yang berjalan"
+      ],
+      [
+       "Prototyping",
+       "Kebutuhan samar dijajaki lewat artefak nyata yang sengaja dibuang",
+       "Pendek, per prototipe",
+       "Tidak ada",
+       "Umpan balik dari artefak",
+       "Pertanyaan yang terjawab"
+      ],
+      [
+       "Spiral",
+       "Tiap putaran diawali analisis risiko; iterasi diurutkan menurut risiko",
+       "Per putaran risiko",
+       "Per putaran",
+       "Analisis risiko tiap putaran",
+       "Risiko yang terselesaikan"
+      ],
+      [
+       "Scrum",
+       "Sprint satu bulan atau kurang; Product Goal, Sprint Goal, Definition of Done",
+       "Sprint, maksimal satu bulan",
+       "Sprint Goal",
+       "Umpan balik dari increment",
+       "Increment yang memenuhi DoD"
+      ]
+     ],
+     "caption": "Profil model pada empat sumbu, disusun dari penjelasan tiap model di slide (tabel ringkasan slide berupa gambar); pakai sebagai alat justifikasi, bukan hafalan"
+    },
+    {
+     "t": "list",
+     "judul": "Catatan per model",
+     "items": [
+      "Waterfall tidak menghapus persoalan memahami masalah, tetapi melarangnya setelah gerbang spesifikasi; persoalan itu membalas lewat permintaan perubahan (change request).",
+      "Waterfall masih hidup pada kontrak berlingkup terkunci dengan pembayaran per tahap, dan domain teregulasi yang menuntut jejak audit per fase (avionik, medis, sebagian sektor publik).",
+      "V-model: pada keempat sumbu identik dengan waterfall; yang ditambahkannya adalah aturan pemasangan tiap tingkat pengujian dengan tiap tingkat spesifikasi, sehingga ia aturan, bukan model, dan dapat dipasang pada kadens mana pun.",
+      "ISO/IEC/IEEE 12207 bersifat netral-model: ia mendaftar proses, tidak mengharuskan urutan.",
+      "Inkremental mencicil penyerahan (delivery), bukan pemahaman masalah.",
+      "Prototyping bukan daur hidup: ia proses memahami masalah yang meminjam alat dari proses mewujudkan, unit komitmennya nol, dan hampir tidak pernah dipakai sendirian.",
+      "Spiral adalah satu-satunya model dengan gerbang \"hentikan proyek\" sebagai keluaran yang sah."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Merencanakan perjalanan",
+     "x": "Waterfall seperti menyusun seluruh rencana perjalanan dua minggu, memesan semua tiket dan hotel, lalu berangkat tanpa mengubah apa pun. Scrum seperti memesan hanya untuk dua hari ke depan, lalu menentukan tujuan berikutnya setelah melihat cuaca dan tenaga. Keduanya sampai ke suatu tempat; bedanya kapan keputusan dibekukan dan kapan ketidakpastian dilunasi."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 222\"><title>Waterfall, inkremental, dan iteratif</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"42\" text-anchor=\"end\">Waterfall</text><rect class=\"isi-biru\" x=\"124\" y=\"18\" width=\"154\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"201.0\" y=\"41.0\" text-anchor=\"middle\">kebutuhan</text><rect class=\"isi-biru\" x=\"284\" y=\"18\" width=\"134\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"351.0\" y=\"41.0\" text-anchor=\"middle\">rancangan</text><rect class=\"isi-biru\" x=\"424\" y=\"18\" width=\"134\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"491.0\" y=\"41.0\" text-anchor=\"middle\">kode</text><rect class=\"isi-biru\" x=\"564\" y=\"18\" width=\"114\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"621.0\" y=\"41.0\" text-anchor=\"middle\">uji</text><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"104\" text-anchor=\"end\">Inkremental</text><rect class=\"isi-hijau\" x=\"124\" y=\"80\" width=\"104\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"176.0\" y=\"103.0\" text-anchor=\"middle\">inti</text><rect class=\"isi-hijau\" x=\"234\" y=\"80\" width=\"104\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"286.0\" y=\"103.0\" text-anchor=\"middle\">tambahan 1</text><rect class=\"isi-hijau\" x=\"344\" y=\"80\" width=\"104\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"396.0\" y=\"103.0\" text-anchor=\"middle\">tambahan 2</text><rect class=\"isi-hijau\" x=\"454\" y=\"80\" width=\"104\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"506.0\" y=\"103.0\" text-anchor=\"middle\">tambahan 3</text><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"166\" text-anchor=\"end\">Iteratif</text><rect class=\"isi-ungu\" x=\"124\" y=\"142\" width=\"134\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"191.0\" y=\"165.0\" text-anchor=\"middle\">versi kasar</text><rect class=\"isi-ungu\" x=\"264\" y=\"142\" width=\"134\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"331.0\" y=\"165.0\" text-anchor=\"middle\">lebih baik</text><rect class=\"isi-ungu\" x=\"404\" y=\"142\" width=\"154\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"481.0\" y=\"165.0\" text-anchor=\"middle\">lebih baik lagi</text><text class=\"teks-redup teks-kecil\" x=\"380\" y=\"210\" text-anchor=\"middle\">Inkremental menambah potongan; iteratif menyempurnakan keseluruhan berulang kali</text></svg>",
+     "caption": "Tiga cara memotong pekerjaan (gagasan George Fairbanks)"
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Agile Manifesto",
+     "x": "Individu dan interaksi di atas proses dan kakas; perangkat lunak yang berjalan di atas dokumentasi menyeluruh; kolaborasi pelanggan di atas negosiasi kontrak; tanggap terhadap perubahan di atas mengikuti rencana. Kalimat yang paling sering dilewatkan: sisi kanan tetap bernilai, hanya sisi kiri dinilai lebih tinggi."
+    }
+   ]
+  },
+  {
+   "judul": "Scrum Guide 2020: tiga akuntabilitas, lima event, tiga artefak berkomitmen",
+   "blok": [
+    {
+     "t": "istilah",
+     "judul": "Istilah Scrum",
+     "items": [
+      {
+       "term": "Product Owner",
+       "arti": "Akuntabel atas nilai produk dan isi Product Backlog."
+      },
+      {
+       "term": "Scrum Master",
+       "arti": "Akuntabel atas efektivitas Scrum Team."
+      },
+      {
+       "term": "Developers",
+       "arti": "Akuntabilitas dalam Scrum Team yang membuat increment; bukan tim terpisah di dalam tim."
+      },
+      {
+       "term": "Definition of Done",
+       "en": "DoD",
+       "arti": "Syarat yang harus dipenuhi increment agar dianggap selesai; komitmen artefak Increment."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Dapur acara",
+     "x": "Bayangkan tim dapur untuk acara kampus. Satu orang memutuskan menu mana yang paling penting dimasak dulu (Product Owner). Para juru masak memasak dan memutuskan cara mengerjakannya (Developers). Satu orang memastikan dapur bekerja lancar dan menyingkirkan hambatan (Scrum Master). Tiap periode masak harus menghasilkan hidangan yang sudah bisa dicicipi."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Unsur",
+      "Isi menurut Scrum Guide 2020"
+     ],
+     "baris": [
+      [
+       "Akuntabilitas (bukan lagi roles)",
+       "Product Owner, Scrum Master, Developers dalam satu Scrum Team"
+      ],
+      [
+       "Event (bukan lagi ceremonies)",
+       "Sprint (wadahnya), Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective"
+      ],
+      [
+       "Artefak dan komitmennya",
+       "Product Backlog dengan Product Goal; Sprint Backlog dengan Sprint Goal; Increment dengan Definition of Done"
+      ],
+      [
+       "Durasi sprint",
+       "Satu bulan atau kurang"
+      ]
+     ],
+     "caption": "Kerangka Scrum"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 280\"><title>Kerangka Scrum 2020: lima event di dalam sprint dan tiga artefak dengan komitmennya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-toska\" x=\"16\" y=\"70\" width=\"136\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"84.0\" y=\"93.0\" text-anchor=\"middle\">Product Backlog</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"84.0\" y=\"111.0\" text-anchor=\"middle\">Product Goal</text><rect class=\"garis-putus\" x=\"170\" y=\"24\" width=\"516\" height=\"200\" rx=\"12\"/><text class=\"teks-redup teks-kecil\" x=\"616\" y=\"216\" text-anchor=\"middle\">Sprint ≤ 1 bulan</text><rect class=\"isi-biru\" x=\"186\" y=\"60\" width=\"112\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"242.0\" y=\"85.0\" text-anchor=\"middle\">Sprint Planning</text><line class=\"garis\" x1=\"298\" y1=\"80\" x2=\"308\" y2=\"80\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"310\" y=\"60\" width=\"112\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"366.0\" y=\"85.0\" text-anchor=\"middle\">Daily Scrum</text><line class=\"garis\" x1=\"422\" y1=\"80\" x2=\"432\" y2=\"80\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"434\" y=\"60\" width=\"112\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"490.0\" y=\"85.0\" text-anchor=\"middle\">Sprint Review</text><line class=\"garis\" x1=\"546\" y1=\"80\" x2=\"556\" y2=\"80\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"558\" y=\"60\" width=\"112\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"614.0\" y=\"85.0\" text-anchor=\"middle\">Retrospective</text><path class=\"garis\" d=\"M344,60 C344,36 384,36 384,60\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"396\" y=\"44\" text-anchor=\"start\">tiap hari</text><rect class=\"isi-toska\" x=\"186\" y=\"150\" width=\"112\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"242.0\" y=\"173.0\" text-anchor=\"middle\">Sprint Backlog</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"242.0\" y=\"191.0\" text-anchor=\"middle\">Sprint Goal</text><rect class=\"isi-toska\" x=\"434\" y=\"150\" width=\"112\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"490.0\" y=\"173.0\" text-anchor=\"middle\">Increment</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"490.0\" y=\"191.0\" text-anchor=\"middle\">Definition of Done</text><line class=\"garis\" x1=\"152\" y1=\"96\" x2=\"184\" y2=\"84\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"242\" y1=\"100\" x2=\"242\" y2=\"148\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"298\" y1=\"176\" x2=\"432\" y2=\"176\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"490\" y1=\"150\" x2=\"490\" y2=\"102\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M670,100 L670,250 L84,250 L84,124\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"380\" y=\"266\" text-anchor=\"middle\">sprint berikutnya dimulai tepat setelah yang ini selesai</text></svg>",
+     "caption": "Biru adalah event, toska adalah artefak beserta komitmennya. Sprint adalah wadah keempat event lain. Increment yang memenuhi Definition of Done diperiksa saat Sprint Review"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Istilah lama yang keliru",
+      "poin": [
+       "Roles dan ceremonies",
+       "Development Team sebagai tim di dalam tim",
+       "Daily Scrum wajib menjawab tiga pertanyaan",
+       "Tidak ada yang boleh berubah selama sprint",
+       "Burndown chart adalah artefak Scrum"
+      ]
+     },
+     "kanan": {
+      "judul": "Menurut Scrum Guide 2020",
+      "poin": [
+       "Accountabilities dan events",
+       "Satu Scrum Team; Developers adalah akuntabilitas",
+       "Tiga pertanyaan tidak lagi diwajibkan",
+       "Yang dilindungi Sprint Goal; lingkup dapat dijernihkan ulang bersama PO",
+       "Bukan artefak, hanya konvensi"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Lubang di profil Scrum",
+     "x": "Scrum tidak punya event, artefak, atau akuntabilitas untuk persoalan memutuskan bentuk (arsitektur). Dengan pelaksana agen kode, kecepatan menghasilkan increment naik, tetapi siapa memiliki Product Goal dan apa arti selesai tidak berubah. DoD menjadi pengaman paling penting karena di situlah syarat \"sudah ditinjau manusia\" dapat dituliskan, dan lubang memutuskan bentuk menjadi lebih berbahaya."
+    },
+    {
+     "t": "list",
+     "judul": "Proses yang diukur: empat ukuran DORA",
+     "items": [
+      "Frekuensi deployment",
+      "Lead time perubahan",
+      "Tingkat kegagalan perubahan",
+      "Waktu pemulihan",
+      "Ditambah rework rate. Versi kelas: kadens commit, umur PR, dan bagian tugas yang lolos DoD pada percobaan pertama."
+     ]
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Agile sebagai alasan",
+      "poin": [
+       "Tidak ada dokumen, backlog, atau DoD",
+       "Hanya kecepatan",
+       "Manifesto tidak pernah memerintahkan ini"
+      ]
+     },
+     "kanan": {
+      "judul": "Waterfall yang menyamar",
+      "poin": [
+       "Semua analisis di sprint 1–3, konstruksi di sprint 4–6, integrasi di sprint terakhir",
+       "Namanya sprint, perilakunya waterfall",
+       "Risiko tetap tertumpuk di akhir"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Uji pembeda anti-pola",
+     "x": "Pada akhir sprint mana pun, apakah ada sesuatu yang berjalan dan dapat diperlihatkan? Kalau tidak, itu bukan Scrum. IF2150 memakai tujuh sprint dua-mingguan yang masing-masing berakhir dengan sesuatu yang dapat diperlihatkan; DoD kelas: ada di repositori, ditinjau minimal satu anggota lain, tertelusur ke kebutuhan bernomor, dan penggunaan AI diungkapkan."
+    },
+    {
+     "t": "contoh",
+     "judul": "Memilih dan mempertahankan model proses",
+     "soal": "Pilih model untuk tiga kasus dan sebutkan sumbu yang menentukan: (A) sistem pelaporan wajib ke regulator, format keluaran ditetapkan undang-undang, tenggat kaku 9 bulan, klien tidak tersedia untuk pertemuan rutin; (B) aplikasi layanan baru untuk pasar yang belum terbukti, pemilik produk belum yakin fitur mana yang dipakai, anggaran 4 bulan; (C) modul kendali perangkat medis, kegagalan berakibat cedera, kebutuhan stabil tetapi bukti verifikasi harus lengkap dan tertelusur.",
+     "langkah": [
+      {
+       "judul": "Kasus A",
+       "x": "Lingkup dibekukan oleh undang-undang dan klien tidak tersedia untuk umpan balik: sumbu unit komitmen (seluruh lingkup) dan cara ketidakpastian (analisis di depan). Waterfall, atau inkremental bila ingin mencicil penyerahan. Bukan Scrum, karena umpan balik rutin dari PO tidak tersedia."
+      },
+      {
+       "judul": "Kasus B",
+       "x": "Ketidakpastian tinggi tentang fitur: sumbu cara ketidakpastian diselesaikan (umpan balik dari artefak berjalan) dan bukti kemajuan (increment). Scrum, mungkin dengan prototyping di awal. Bukan waterfall, karena membekukan lingkup yang belum dipahami."
+      },
+      {
+       "judul": "Kasus C",
+       "x": "Kebutuhan stabil tetapi bukti verifikasi harus lengkap: sumbu bukti kemajuan (dokumen dan jejak audit). Waterfall dengan V-model untuk memasangkan tingkat pengujian dengan tingkat spesifikasi; V-model juga dapat dipasang pada kadens inkremental."
+      }
+     ],
+     "jawaban": "A: waterfall atau inkremental; B: Scrum (dengan prototyping); C: waterfall + V-model. Yang dinilai adalah sumbu yang disebut, bukan nama modelnya."
+    }
+   ]
+  },
+  {
+   "judul": "Memodelkan proses kerja klien dengan activity diagram berswimlane",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Setelah memodelkan proses kerjamu sendiri, pekerjaan pertamamu di proyek adalah memodelkan proses kerja klien. Model adalah abstraksi yang disepakati bersama: ia membuang detail agar satu pertanyaan bisa dijawab. Satu sistem butuh beberapa model karena ada beberapa pertanyaan: siapa melakukan apa, apa berhubungan dengan apa, apa terjadi kapan."
+    },
+    {
+     "t": "istilah",
+     "judul": "Notasi activity diagram",
+     "items": [
+      {
+       "term": "Aksi",
+       "en": "action",
+       "arti": "Satu langkah kerja, digambar sebagai kotak bersudut bulat."
+      },
+      {
+       "term": "Keputusan",
+       "en": "decision",
+       "arti": "Belah ketupat tempat alur bercabang; tiap cabang diberi syarat dalam kurung siku."
+      },
+      {
+       "term": "Fork dan join",
+       "arti": "Batang tebal tempat alur dipecah menjadi beberapa alur paralel dan digabung lagi; inilah yang tidak dimiliki flowchart."
+      },
+      {
+       "term": "Swimlane",
+       "arti": "Lajur yang menunjukkan siapa bertanggung jawab atas tiap aksi."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Lajur kolam renang",
+     "x": "Swimlane meminjam nama dari lajur kolam renang: tiap perenang tetap di lajurnya. Di activity diagram, tiap aktor punya lajur sendiri, dan pekerjaan yang berpindah ke aktor lain terlihat sebagai panah yang menyeberang lajur, seperti tongkat estafet yang diserahkan."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 750 420\"><title>Activity diagram berswimlane pendaftaran ulang: mahasiswa, dosen wali, petugas akademik</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"10\" width=\"230\" height=\"400\" rx=\"0\"/><text class=\"teks tebal teks-kecil\" x=\"135\" y=\"32\" text-anchor=\"middle\">Mahasiswa</text><rect class=\"kotak\" x=\"260\" y=\"10\" width=\"230\" height=\"400\" rx=\"0\"/><text class=\"teks tebal teks-kecil\" x=\"375\" y=\"32\" text-anchor=\"middle\">Dosen wali</text><rect class=\"kotak\" x=\"500\" y=\"10\" width=\"230\" height=\"400\" rx=\"0\"/><text class=\"teks tebal teks-kecil\" x=\"615\" y=\"32\" text-anchor=\"middle\">Petugas akademik</text><circle class=\"isi-teks\" cx=\"135\" cy=\"62\" r=\"8\"/><rect class=\"isi-biru\" x=\"50.0\" y=\"84\" width=\"170\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"135.0\" y=\"106.0\" text-anchor=\"middle\">Ajukan rencana studi</text><rect class=\"isi-biru\" x=\"290.0\" y=\"150\" width=\"170\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"375.0\" y=\"172.0\" text-anchor=\"middle\">Periksa rencana studi</text><polygon class=\"isi-kuning\" points=\"375,206 395,224 375,242 355,224\"/><rect class=\"isi-biru\" x=\"50.0\" y=\"210\" width=\"170\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"135.0\" y=\"232.0\" text-anchor=\"middle\">Revisi rencana studi</text><rect class=\"isi-biru\" x=\"530.0\" y=\"270\" width=\"170\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"615.0\" y=\"292.0\" text-anchor=\"middle\">Periksa pembayaran</text><polygon class=\"isi-kuning\" points=\"615,322 635,340 615,358 595,340\"/><rect class=\"isi-biru\" x=\"555.0\" y=\"372\" width=\"120\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"615.0\" y=\"394.0\" text-anchor=\"middle\">Cetak KSM</text><line class=\"garis\" x1=\"135\" y1=\"70\" x2=\"135\" y2=\"84\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M135,118 V134 H375 V150\" fill=\"none\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"375\" y1=\"184\" x2=\"375\" y2=\"206\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M355,224 H220\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"290\" y=\"216\" text-anchor=\"middle\">[ditolak]</text><path class=\"garis\" d=\"M135,210 V176 Q135,166 145,166 H288\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M395,224 H615 V270\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"500\" y=\"216\" text-anchor=\"middle\">[disetujui]</text><line class=\"garis\" x1=\"615\" y1=\"304\" x2=\"615\" y2=\"322\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"615\" y1=\"358\" x2=\"615\" y2=\"372\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"628\" y=\"368\" text-anchor=\"start\">[lunas]</text><path class=\"garis\" d=\"M595,340 H545\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"344\" text-anchor=\"end\">tunggu</text></svg>",
+     "caption": "Pendaftaran ulang: rencana studi diajukan, disetujui atau ditolak lalu direvisi, KSM dicetak setelah pembayaran lunas"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Model domain masalah",
+      "poin": [
+       "Memakai istilah bidangnya: rencana studi, mahasiswa, pasien, diagnosis, triase",
+       "Harus tetap valid ketika solusinya berubah",
+       "Yang diminta di T1"
+      ]
+     },
+     "kanan": {
+      "judul": "Model domain solusi",
+      "poin": [
+       "Memakai istilah teknologi: sensor, peramban, basis data",
+       "Berubah bila teknologi berganti",
+       "Datang belakangan, saat merancang"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Kesalahan yang dicari saat tukar diagram",
+     "x": "Aktor yang tidak punya lajur, percabangan tanpa jalur kegagalan (misalnya rencana studi ditolak tetapi tidak ada jalan kembali), dan istilah solusi seperti \"basis data\" yang masuk ke model masalah. Jangan mencampur model masalah dan model solusi dalam satu diagram."
+    }
+   ]
   }
  ],
  "ringkasan": [
@@ -285,7 +722,13 @@
   "RPL = pendekatan sistematis, terdisiplin, dan terukur; empat unsur rekayasa: basis pengetahuan, pertimbangan, kendala ekonomi, pertanggungjawaban.",
   "Teknologi berlapis: alat, metode, proses (pengikat), fokus kualitas.",
   "Reeves: membangun = kompilasi, jadi kode sumber adalah rancangan; Naur: yang hilang bila programmer pergi adalah teori.",
-  "Dengan agen kode, usaha pindah ke memutuskan dan membuktikan; DORA 2025: AI penguat, bukan solusi."
+  "Dengan agen kode, usaha pindah ke memutuskan dan membuktikan; DORA 2025: AI penguat, bukan solusi.",
+  "Proses = urutan keputusan yang disepakati beserta artefak buktinya.",
+  "Enam persoalan: memahami masalah, memutuskan bentuk, mewujudkan, membuktikan, menyerahkan, mengoordinasikan.",
+  "Empat sumbu: kadens, unit komitmen, cara ketidakpastian diselesaikan, bukti kemajuan.",
+  "Waterfall membekukan lingkup; V-model adalah aturan pemasangan; inkremental mencicil penyerahan; prototyping membuang artefak; spiral digerakkan risiko.",
+  "Scrum 2020: PO, Scrum Master, Developers; lima event; tiga artefak dengan Product Goal, Sprint Goal, DoD.",
+  "Activity diagram berswimlane memodelkan siapa melakukan apa; jangan campur domain masalah dan solusi."
  ],
  "flashcard": [
   {
@@ -342,6 +785,66 @@
    "jenis": "istilah",
    "depan": "SWEBOK v4",
    "belakang": "Terbit 2024; 18 knowledge area; baru: Software Architecture, SE Operations, Software Security."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Proses",
+   "belakang": "Urutan keputusan yang disepakati beserta artefak yang menjadi buktinya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat sumbu pembeda model proses",
+   "belakang": "Kadens, unit komitmen, cara ketidakpastian diselesaikan, bukti kemajuan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Enam persoalan yang selalu hidup",
+   "belakang": "Memahami masalah, memutuskan bentuk, mewujudkan, membuktikan, menyerahkan dan mengoperasikan, mengoordinasikan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Mengapa V-model disebut aturan, bukan model",
+   "belakang": "Pada empat sumbu identik dengan waterfall; ia hanya menambah aturan pemasangan tingkat uji dengan tingkat spesifikasi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Ciri khas spiral",
+   "belakang": "Tiap putaran diawali analisis risiko; satu-satunya model dengan keluaran sah \"hentikan proyek\"."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Prototyping dan unit komitmen",
+   "belakang": "Unit komitmen nol; prototipe sengaja dibuang; keluarannya pertanyaan yang terjawab."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga akuntabilitas Scrum",
+   "belakang": "Product Owner, Scrum Master, Developers dalam satu Scrum Team."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga artefak Scrum dan komitmennya",
+   "belakang": "Product Backlog–Product Goal; Sprint Backlog–Sprint Goal; Increment–Definition of Done."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima event Scrum",
+   "belakang": "Sprint, Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat ukuran DORA",
+   "belakang": "Frekuensi deployment, lead time perubahan, tingkat kegagalan perubahan, waktu pemulihan (ditambah rework rate)."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "Swimlane",
+   "belakang": "Lajur pada activity diagram yang menunjukkan siapa bertanggung jawab atas tiap aksi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Uji pembeda waterfall yang menyamar",
+   "belakang": "Di akhir sprint mana pun, adakah sesuatu yang berjalan dan dapat diperlihatkan?"
   }
  ],
  "soal": [
@@ -394,6 +897,56 @@
    ],
    "jawaban": "teori tentang bagaimana dunia dimodelkan sistem",
    "pembahasan": "Utang teori: teori hidup di kepala orang dan tidak dapat dipulihkan dari kode."
+  },
+  {
+   "id": "b01-4",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Menurut Scrum Guide 2020, komitmen artefak Increment adalah",
+   "pilihan": [
+    "Definition of Done",
+    "Sprint Goal",
+    "Product Goal",
+    "Burndown chart"
+   ],
+   "jawaban": "Definition of Done",
+   "pembahasan": "Product Backlog–Product Goal, Sprint Backlog–Sprint Goal, Increment–Definition of Done. Burndown chart bukan artefak Scrum."
+  },
+  {
+   "id": "b01-5",
+   "level": 2,
+   "tipe": "benar-salah",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Tentukan benar atau salah:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A. Daily Scrum wajib menjawab tiga pertanyaan menurut Scrum Guide 2020.",
+      "B. Prototyping hampir tidak pernah dipakai sendirian.",
+      "C. Inkremental mencicil pemahaman masalah.",
+      "D. Agile Manifesto menyatakan sisi kanan (misalnya dokumentasi) tetap bernilai."
+     ]
+    }
+   ],
+   "jawaban": "A salah, B benar, C salah, D benar",
+   "pembahasan": "A: tiga pertanyaan tidak lagi diwajibkan. C: inkremental mencicil penyerahan; lingkupnya dikomitmenkan di awal."
+  },
+  {
+   "id": "b01-6",
+   "level": 2,
+   "tipe": "pg",
+   "soal": "Sebuah tim menamai kegiatannya sprint, tetapi sprint 1–3 hanya analisis, sprint 4–6 konstruksi, dan integrasi baru di sprint terakhir. Ini contoh",
+   "pilihan": [
+    "waterfall yang menyamar",
+    "agile sebagai alasan",
+    "spiral",
+    "V-model"
+   ],
+   "jawaban": "waterfall yang menyamar",
+   "pembahasan": "Namanya sprint, perilakunya waterfall; tidak ada increment yang dapat diperlihatkan di akhir sprint awal."
   }
  ]
 }

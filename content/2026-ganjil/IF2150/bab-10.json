@@ -1,890 +1,999 @@
 {
  "id": "bab-10",
  "nomor": 10,
- "judul": "Arsitektur: memilih gaya, menimbang, dan mencatat keputusan",
+ "judul": "Evaluasi rancangan",
  "ujian": [
   "uas"
  ],
  "prasyarat": [
+  "bab-07",
   "bab-09"
  ],
- "sumber": "Slide 06x02 Arsitektur: Memilih Gaya, Menimbang Pilihan, dan Mencatat Keputusan, hlm. 1–112",
- "satuKalimat": "Atribut mutu dominan dipetakan ke kepedulian, ukuran, dan taktik; taktik membentuk pola dan gaya dengan trade-off yang diketahui; keputusan dicatat dalam ADR yang mengutip skenario, dan tiap diagram menjawab satu keputusan.",
- "jembatan": "[[bab-09]] berhenti di skenario atribut mutu. Bab ini menjawab langkah berikutnya: keputusan rancangan apa yang memenuhi skenario itu, berapa harganya, dan bagaimana mencatatnya. Keputusan arsitektur ini membatasi DPPL: komponen dan deployment di [[bab-12]], serta pemeriksaan rancangan di [[bab-15]].",
+ "sumber": "Slide 10x01 Evaluasi Rancangan, hlm. 1–63",
+ "satuKalimat": "Evaluasi rancangan menilai DPPL terhadap kriteria eksplisit lewat verifikasi dan validasi, tinjauan, ukuran, dan temuan bertujuh unsur yang dapat dipertahankan.",
+ "jembatan": "[[bab-09]] dan [[bab-09]] menutup rancangan perilaku dan data, dan bab ini memeriksa seluruh rancangan sebelum konstruksi. Berikutnya, [[bab-11]] mulai membangunnya.",
  "bagian": [
   {
-   "judul": "Atribut mutu dicapai lewat taktik yang dipilih dengan sengaja",
+   "judul": "Dari membuat rancangan ke menilainya",
    "blok": [
     {
-     "t": "box",
-     "jenis": "analogi",
-     "judul": "Dapur modular",
-     "x": "Dapur modular dibagi menjadi lima zona menurut fungsi (persediaan bahan, peralatan, pencucian, persiapan, memasak) dengan unit berukuran dan bersambungan baku. Hasilnya empat sifat: mudah disesuaikan, mudah diganti, kerusakan terkurung (pemeliharaan), dan mudah dirangkai (keandalan). Semua sifat itu akibat dua keputusan: bagi menurut fungsi, dan standarisasi ukuran serta sambungan. Pada perangkat lunak pun atribut mutu dicapai lewat keputusan rancangan yang dipilih dengan sengaja."
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 730 112\"><title>Urutan bernalar dari atribut mutu ke pola dan trade-off</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"8\" y=\"30\" width=\"92\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"54.0\" y=\"55.0\" text-anchor=\"middle\">Atribut mutu</text><line class=\"garis\" x1=\"100\" y1=\"50\" x2=\"110\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"110\" y=\"30\" width=\"92\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"156.0\" y=\"55.0\" text-anchor=\"middle\">Skenario</text><line class=\"garis\" x1=\"202\" y1=\"50\" x2=\"212\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"212\" y=\"30\" width=\"92\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"258.0\" y=\"55.0\" text-anchor=\"middle\">Kepedulian</text><line class=\"garis\" x1=\"304\" y1=\"50\" x2=\"314\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"314\" y=\"30\" width=\"92\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"360.0\" y=\"55.0\" text-anchor=\"middle\">Ukuran</text><line class=\"garis\" x1=\"406\" y1=\"50\" x2=\"416\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"416\" y=\"30\" width=\"92\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"462.0\" y=\"55.0\" text-anchor=\"middle\">Taktik</text><line class=\"garis\" x1=\"508\" y1=\"50\" x2=\"518\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"518\" y=\"30\" width=\"92\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"564.0\" y=\"55.0\" text-anchor=\"middle\">Pola</text><line class=\"garis\" x1=\"610\" y1=\"50\" x2=\"620\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"620\" y=\"30\" width=\"92\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"666.0\" y=\"55.0\" text-anchor=\"middle\">Trade-off</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"100\" text-anchor=\"middle\">Urutan bernalar yang sama untuk atribut mutu apa pun (Kazman dkk., SEI)</text></svg>",
-     "caption": "Urutan bernalar"
-    },
-    {
      "t": "istilah",
-     "judul": "Istilah",
+     "judul": "Istilah evaluasi rancangan",
      "items": [
       {
-       "term": "Kepedulian",
-       "en": "concern",
-       "arti": "Aspek atribut mutu yang dirancang dan dinilai secara terpisah, misalnya pengelolaan kebergantungan."
+       "term": "Verifikasi",
+       "en": "verification",
+       "arti": "Memeriksa apakah artefak memenuhi spesifikasi yang menjadi masukannya."
       },
       {
-       "term": "Ukuran",
-       "en": "measure",
-       "arti": "Besaran yang menunjukkan seberapa baik sebuah kepedulian terpenuhi; ukuran respons skenario adalah salah satunya."
+       "term": "Validasi",
+       "en": "validation",
+       "arti": "Memeriksa apakah artefak memenuhi kebutuhan pemangku kepentingan yang sebenarnya."
       },
       {
-       "term": "Taktik",
-       "en": "tactic",
-       "arti": "Keputusan rancangan yang menyasar satu kepedulian; ibarat atom. Contoh: caching untuk kinerja."
+       "term": "Temuan",
+       "en": "finding",
+       "arti": "Satu penilaian atas artefak dengan lokasi, kriteria, bukti, akibat, dan usul."
       },
       {
-       "term": "Pola",
-       "en": "pattern",
-       "arti": "Himpunan taktik yang diberi nama dan terbukti dapat dipakai ulang; ibarat molekul. Menganalisis pola berarti menguraikannya kembali menjadi taktik."
+       "term": "Fan-in dan fan-out",
+       "en": "fan-in, fan-out",
+       "arti": "Jumlah komponen yang bergantung pada suatu komponen, dan jumlah komponen tempat ia bergantung."
       },
       {
-       "term": "Trade-off",
-       "arti": "Taktik membantu satu ukuran tetapi menghambat ukuran lain."
+       "term": "Kompleksitas siklomatik",
+       "en": "cyclomatic complexity, V(G)",
+       "arti": "Jumlah jalur bebas linear pada graf alir kendali; batas bawah kasus uji."
       },
       {
-       "term": "Gaya arsitektur",
-       "en": "architecture style",
-       "arti": "Himpunan taktik bernama pada skala seluruh sistem dengan profil trade-off yang sudah diketahui."
+       "term": "Utang teknis",
+       "en": "technical debt",
+       "arti": "Pekerjaan perbaikan yang sengaja ditunda dan dibayar kemudian dengan biaya lebih besar."
       }
      ]
     },
     {
-     "t": "banding",
-     "kiri": {
-      "judul": "Caching: yang naik",
-      "poin": [
-       "Latensi turun",
-       "Hasil tidak perlu dihitung ulang"
-      ]
-     },
-     "kanan": {
-      "judul": "Caching: yang turun",
-      "poin": [
-       "Kesegaran data turun",
-       "Hasil yang tersimpan dapat sudah basi"
-      ]
-     }
-    }
-   ]
-  },
-  {
-   "judul": "Contoh 1, kemampuan pemeliharaan: sembunyikan keputusan yang mungkin berubah",
-   "blok": [
-    {
-     "t": "tabel",
-     "kepala": [
-      "Bagian skenario",
-      "Isi"
-     ],
-     "baris": [
-      [
-       "Sumber",
-       "Pengurus himpunan periode berikutnya"
-      ],
-      [
-       "Stimulus",
-       "Permintaan mengganti kanal notifikasi dari surel ke WhatsApp"
-      ],
-      [
-       "Artefak",
-       "Modul notifikasi"
-      ],
-      [
-       "Lingkungan",
-       "Sistem sudah berjalan; pemelihara bukan tim pengembang asli"
-      ],
-      [
-       "Respons",
-       "Kode diubah, diuji, dan di-deploy"
-      ],
-      [
-       "Ukuran respons",
-       "Selesai dalam 3 hari kerja; tidak ada perubahan kode di luar modul notifikasi"
-      ]
-     ],
-     "caption": "Skenario: Sistem Pendaftaran Acara Himpunan"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Kepedulian",
-      "Pertanyaannya",
-      "Contoh ukuran"
-     ],
-     "baris": [
-      [
-       "Pengelolaan kebergantungan",
-       "Seberapa jauh perubahan merambat ke modul lain?",
-       "Keterikatan antarmodul, kohesi, fan-in dan fan-out, jumlah modul yang ikut berubah per perubahan"
-      ],
-      [
-       "Pengelolaan keadaan sistem",
-       "Seberapa mudah sistem dibawa ke keadaan tertentu untuk diuji, lalu diamati?",
-       "Persentase komponen yang keadaannya dapat diamati dan dikendalikan; waktu dari commit sampai pengujian selesai"
-      ],
-      [
-       "Pengelolaan deployment",
-       "Dapatkah sebagian sistem di-deploy dan dibatalkan terpisah?",
-       "Waktu dari commit sampai deploy; persentase deploy yang perlu campur tangan manusia"
-      ]
-     ],
-     "caption": "Tiga kepedulian kemampuan pemeliharaan"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Taktik pengelolaan kebergantungan",
-      "Artinya"
-     ],
-     "baris": [
-      [
-       "Koherensi semantik",
-       "Yang berkaitan dikumpulkan dalam satu modul"
-      ],
-      [
-       "Abstraksi layanan bersama",
-       "Layanan yang dipakai banyak modul ada di satu tempat"
-      ],
-      [
-       "Enkapsulasi",
-       "Keputusan yang mungkin berubah disembunyikan di balik antarmuka"
-      ],
-      [
-       "Perantara",
-       "Pemanggil dan yang dipanggil tidak berhubungan langsung"
-      ],
-      [
-       "Pembatasan kebergantungan",
-       "Modul hanya boleh bergantung pada modul tertentu"
-      ],
-      [
-       "Penundaan pengikatan",
-       "Implementasi dipilih belakangan, misalnya lewat konfigurasi"
-      ]
-     ]
+     "t": "p",
+     "x": "Bab-bab sebelumnya mengajarkan cara membuat rancangan: gaya arsitektur, diagram komponen, diagram sekuens, mesin keadaan, dan model data, masing-masing dengan pemeriksaan kecil seperti aturan lapisan atau tabel keadaan × kejadian. Bab ini menilai rancangan secara keseluruhan."
     },
     {
      "t": "box",
      "jenis": "definisi",
-     "judul": "Penyembunyian informasi (Parnas, 1972)",
-     "x": "Mulailah dengan daftar keputusan rancangan yang sulit atau yang kemungkinan besar berubah. Tiap modul lalu dirancang untuk menyembunyikan satu keputusan semacam itu dari modul lain. Kaitannya dengan arsitektur: keputusan yang mahal untuk diubah justru yang paling perlu disembunyikan."
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 238\"><title>Fan-in dan fan-out modul M</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"200\" y=\"14\" width=\"80\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"240.0\" y=\"36.0\" text-anchor=\"middle\">A1</text><line class=\"garis\" x1=\"240\" y1=\"48\" x2=\"350\" y2=\"100\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"310\" y=\"14\" width=\"80\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"350.0\" y=\"36.0\" text-anchor=\"middle\">A2</text><line class=\"garis\" x1=\"350\" y1=\"48\" x2=\"350\" y2=\"100\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"420\" y=\"14\" width=\"80\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"460.0\" y=\"36.0\" text-anchor=\"middle\">A3</text><line class=\"garis\" x1=\"460\" y1=\"48\" x2=\"350\" y2=\"100\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"310\" y=\"100\" width=\"80\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"350.0\" y=\"125.0\" text-anchor=\"middle\">M</text><rect class=\"kotak\" x=\"255\" y=\"192\" width=\"80\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"295.0\" y=\"214.0\" text-anchor=\"middle\">B1</text><line class=\"garis\" x1=\"350\" y1=\"140\" x2=\"295\" y2=\"192\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"365\" y=\"192\" width=\"80\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"405.0\" y=\"214.0\" text-anchor=\"middle\">B2</text><line class=\"garis\" x1=\"350\" y1=\"140\" x2=\"405\" y2=\"192\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"560\" y=\"70\" text-anchor=\"start\">fan-in M = 3</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"90\" text-anchor=\"start\">modul yang bergantung pada M</text><text class=\"teks tebal teks-kecil\" x=\"560\" y=\"168\" text-anchor=\"start\">fan-out M = 2</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"188\" text-anchor=\"start\">modul tempat M bergantung</text></svg>",
-     "caption": "Fan-in dan fan-out sebagai ukuran kebergantungan"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Pola",
-      "Taktik penyusun",
-      "Harga yang dibayar"
-     ],
-     "baris": [
-      [
-       "Berlapis (layered)",
-       "Koherensi semantik, enkapsulasi, pembatasan kebergantungan",
-       "Kinerja: permintaan melewati banyak lapisan"
-      ],
-      [
-       "Publish–subscribe",
-       "Perantara, enkapsulasi, penundaan pengikatan",
-       "Latensi; urutan kejadian sukar diramalkan"
-      ],
-      [
-       "Strategy",
-       "Penundaan pengikatan, enkapsulasi",
-       "Perilaku sebenarnya baru diketahui saat berjalan"
-      ],
-      [
-       "Blue–green",
-       "Deployment bertahap, rollback",
-       "Biaya dua lingkungan"
-      ]
-     ],
-     "caption": "Pola untuk kemampuan pemeliharaan"
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 256\"><title>Pola Strategy untuk kanal notifikasi: ganti kanal cukup di modul notifikasi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"70\" width=\"180\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"110.0\" y=\"95.0\" text-anchor=\"middle\">LayananPendaftaran</text><rect class=\"isi-ungu\" x=\"270\" y=\"50\" width=\"220\" height=\"80\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"380\" y=\"72\" text-anchor=\"middle\">«interface»</text><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"380\" y=\"92\" text-anchor=\"middle\">PengirimNotifikasi</text><line class=\"garis\" x1=\"270\" y1=\"102\" x2=\"490\" y2=\"102\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"380\" y=\"120\" text-anchor=\"middle\">kirim(penerima, pesan)</text><rect class=\"isi-hijau\" x=\"200\" y=\"200\" width=\"170\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"285.0\" y=\"225.0\" text-anchor=\"middle\">PengirimSurel</text><rect class=\"isi-hijau\" x=\"400\" y=\"200\" width=\"190\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"495.0\" y=\"225.0\" text-anchor=\"middle\">PengirimWhatsApp</text><line class=\"garis\" x1=\"200\" y1=\"90\" x2=\"270\" y2=\"90\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M285,200 V160 H350 V132\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M495,200 V160 H410 V132\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"620\" y=\"92\" text-anchor=\"middle\">konfigurasi memilih</text><text class=\"teks-redup teks-kecil\" x=\"620\" y=\"110\" text-anchor=\"middle\">implementasi yang dipakai</text></svg>",
-     "caption": "Pilihan untuk skenario notifikasi: pola Strategy"
+     "judul": "Mengevaluasi rancangan",
+     "x": "Menilai apakah rancangan memenuhi kebutuhan dan kriteria mutu, dengan bukti yang dapat ditunjuk pada artefak. Hasilnya daftar temuan yang dapat dipertahankan di hadapan perancangnya."
     },
     {
      "t": "box",
-     "jenis": "jebakan",
-     "judul": "Satu keputusan, dua arah",
-     "x": "Penundaan pengikatan dan enkapsulasi menurunkan keterikatan (baik), tetapi efisiensi pengujian ikut turun karena kombinasi yang harus diuji bertambah. Hubungan seperti ini dicatat di bagian Konsekuensi sebuah ADR."
+     "jenis": "analogi",
+     "judul": "Denah rumah diperiksa sebelum dicor",
+     "x": "Arsitek dan pemilik rumah memeriksa denah sebelum tukang mulai mengecor. Memindahkan tembok di kertas cukup dengan penghapus; memindahkan tembok yang sudah berdiri berarti membongkar. Evaluasi rancangan adalah memeriksa denah perangkat lunak sebelum kode ditulis."
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "judul": "Mengapa menilai sebelum membangun",
+     "items": [
+      "Rancangan dapat dibaca tanpa dijalankan, sehingga pemeriksaan dapat berlangsung sebelum ada kode.",
+      "Kurva biaya cacat makin mahal tiap fase tidak selalu terbukti: Menzies dkk. (2017) pada 171 proyek tahun 2006 sampai 2014.",
+      "Keputusan seperti skema data dan batas komponen dipakai banyak bagian kode, sehingga mengubahnya kemudian menyentuh banyak berkas.",
+      "Tinjauan (review) menyebarkan pemahaman tentang rancangan ke seluruh tim."
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 236\"><title>Rancangan dinilai terhadap kriteria eksplisit, menghasilkan temuan yang diperbaiki sebelum konstruksi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"112\" width=\"140\" height=\"48\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"90.0\" y=\"133.0\" text-anchor=\"middle\">Rancangan</text><text class=\"teks-redup teks-kecil\" x=\"90.0\" y=\"151.0\" text-anchor=\"middle\">DPPL, diagram</text><rect class=\"kotak\" x=\"250\" y=\"20\" width=\"200\" height=\"48\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"350.0\" y=\"41.0\" text-anchor=\"middle\">Kriteria eksplisit</text><text class=\"teks-redup teks-kecil\" x=\"350.0\" y=\"59.0\" text-anchor=\"middle\">SKPL, atribut mutu, aturan</text><rect class=\"isi-kuning\" x=\"250\" y=\"112\" width=\"200\" height=\"48\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"350.0\" y=\"133.0\" text-anchor=\"middle\">Evaluasi</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"350.0\" y=\"151.0\" text-anchor=\"middle\">tinjauan, aturan, ukuran</text><rect class=\"kotak\" x=\"540\" y=\"112\" width=\"140\" height=\"48\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"610.0\" y=\"133.0\" text-anchor=\"middle\">Daftar temuan</text><text class=\"teks-redup teks-kecil\" x=\"610.0\" y=\"151.0\" text-anchor=\"middle\">T-1, T-2, ...</text><line class=\"garis\" x1=\"160\" y1=\"136\" x2=\"248\" y2=\"136\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"350\" y1=\"68\" x2=\"350\" y2=\"110\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"450\" y1=\"136\" x2=\"538\" y2=\"136\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M610,160 L610,204 L90,204 L90,162\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"222\" text-anchor=\"middle\">diperbaiki di kertas, sebelum ada kode</text></svg>",
+     "caption": "Evaluasi selalu punya dua masukan: artefak yang dinilai dan kriteria yang tertulis. Keluarannya daftar temuan, yang kembali ke rancangan sebelum konstruksi dimulai"
     }
    ]
   },
   {
-   "judul": "Contoh 2, keandalan: deteksi, pulihkan, cegah",
+   "judul": "Verifikasi dan validasi",
    "blok": [
     {
      "t": "p",
-     "x": "Laporan SEI memakai istilah robustness; dalam ISO/IEC 25010:2023 padanannya keandalan (reliability) dengan subkarakteristik ketersediaan, toleransi terhadap cacat, dan kemampuan pemulihan."
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Istilah",
-      "Artinya",
-      "Contoh"
-     ],
-     "baris": [
-      [
-       "Kekeliruan (error)",
-       "Tindakan manusia",
-       "Salah menulis syarat perulangan"
-      ],
-      [
-       "Cacat (fault, defect)",
-       "Kekurangan dalam kode, rancangan, atau konfigurasi",
-       "Syarat perulangan yang salah tersimpan di kode"
-      ],
-      [
-       "Kegagalan (failure)",
-       "Perilaku sistem menyimpang saat dijalankan",
-       "Program berhenti saat batas data tercapai"
-      ]
-     ],
-     "caption": "Cacat tidak selalu menjadi kegagalan: ia harus dieksekusi dulu, dan sistem dapat menanganinya (toleransi terhadap cacat)"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Bagian skenario",
-      "Isi"
-     ],
-     "baris": [
-      [
-       "Sumber",
-       "Layanan pembayaran pihak ketiga"
-      ],
-      [
-       "Stimulus",
-       "Layanan pembayaran tidak menjawab dalam 5 detik"
-      ],
-      [
-       "Artefak",
-       "Modul pembayaran"
-      ],
-      [
-       "Lingkungan",
-       "Operasi normal, 30 menit pertama pembukaan pendaftaran"
-      ],
-      [
-       "Respons",
-       "Kegagalan dideteksi; dicatat \"menunggu pembayaran\"; dicoba ulang; halaman lain tetap berfungsi"
-      ],
-      [
-       "Ukuran respons",
-       "Terdeteksi ≤ 5 detik; tidak ada pendaftaran hilang; halaman lain menjawab ≤ 3 detik"
-      ]
-     ]
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Kelompok taktik",
-      "Contoh taktik",
-      "Contoh ukuran (diambil saat sistem berjalan)"
-     ],
-     "baris": [
-      [
-       "Mendeteksi cacat",
-       "Ping/echo, heartbeat, batas waktu (timeout), pemeriksaan kewajaran, pemungutan suara",
-       "Rerata waktu sampai cacat terdeteksi; persentase cacat terdeteksi"
-      ],
-      [
-       "Memulihkan diri",
-       "Redundansi aktif, pasif, dingin; coba ulang (retry); rollback; degradasi anggun",
-       "MTTR (mean time to recovery); waktu failover"
-      ],
-      [
-       "Mencegah kegagalan",
-       "Transaksi, menarik komponen dari layanan, model prediktif",
-       "MTBF (mean time between failures); persentase waktu aktif"
-      ]
-     ]
+     "x": "Sebuah artefak dapat keliru dengan dua cara. Pertama menyimpang dari masukannya: rancangan menghitung denda Rp1.500 per hari padahal SKPL menyatakan Rp1.000. Kedua setia pada masukannya tetapi masukannya keliru: SKPL menyatakan denda Rp1.000 per hari bagi semua anggota, padahal kebijakan perpustakaan membebaskan dosen, sehingga rancangan cocok dengan SKPL tetapi perpustakaan tidak memperoleh sistem yang diperlukan."
     },
     {
      "t": "box",
-     "jenis": "intuisi",
-     "judul": "Perancangan defensif",
-     "x": "Periksa prasyarat dan tolak masukan tidak sah di pintu komponen, sehingga cacat terkurung di tempatnya dan tidak menimbulkan efek domino. Ini termasuk taktik pemeriksaan kewajaran (sanity checking)."
+     "jenis": "analogi",
+     "judul": "Penjahit dan nota ukuran",
+     "x": "Verifikasi seperti memeriksa apakah baju dijahit sesuai ukuran di nota. Validasi seperti pelanggan mencoba bajunya dan merasa pas. Baju bisa lolos verifikasi (sesuai nota) tetapi gagal validasi, karena nota itu sendiri salah ukur."
     },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Pola keandalan",
-      "Taktik penyusun",
-      "Harga"
-     ],
-     "baris": [
-      [
-       "Circuit breaker",
-       "Batas waktu, pemantauan",
-       "Sedikit tambahan latensi"
-      ],
-      [
-       "Redundansi N+1",
-       "Redundansi aktif, pasif, atau dingin",
-       "Biaya sumber daya; kerumitan failover"
-      ],
-      [
-       "Pemantauan kesehatan",
-       "Ping/echo, pemantauan",
-       "Pemakaian CPU dan jaringan"
-      ],
-      [
-       "Throttling",
-       "Pengendalian permintaan",
-       "Fungsi yang kurang penting dikorbankan saat beban tinggi"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "judul": "Taktik untuk satu atribut mengenai atribut lain",
-   "blok": [
     {
      "t": "banding",
      "kiri": {
-      "judul": "Kemampuan pemeliharaan",
+      "judul": "Verifikasi",
       "poin": [
-       "Diukur saat sistem dikembangkan",
-       "Keterikatan, fan-out",
-       "Jumlah modul yang ikut berubah",
-       "Waktu deploy"
+       "Apakah kita membangun produk dengan benar? (Boehm, 1984)",
+       "Memeriksa artefak terhadap spesifikasi yang menjadi masukannya; bagi DPPL spesifikasinya SKPL, bagi diagram sekuens use case dan diagram kelas",
+       "Acuan: dokumen tertulis",
+       "Cara: membandingkan artefak dengan dokumen",
+       "Pelaku: tim sendiri atau peninjau sejawat"
       ]
      },
      "kanan": {
-      "judul": "Keandalan",
+      "judul": "Validasi",
       "poin": [
-       "Diukur saat sistem berjalan",
-       "MTBF, MTTR",
-       "Persentase waktu aktif"
+       "Apakah kita membangun produk yang benar? (Boehm, 1984)",
+       "Memeriksa artefak terhadap kebutuhan pemangku kepentingan yang sebenarnya, termasuk yang belum tertulis",
+       "Acuan: kebutuhan nyata dan konteks pemakaian",
+       "Cara: bertanya, memeragakan skenario, menguji prototipe",
+       "Pelaku: pemangku kepentingan, difasilitasi tim"
       ]
      }
     },
     {
      "t": "tabel",
      "kepala": [
-      "Taktik",
-      "Menaikkan",
-      "Menurunkan"
+      "Contoh pada perpustakaan",
+      "Golongan"
      ],
      "baris": [
       [
-       "Redundansi",
-       "Keandalan",
-       "Kemampuan pemeliharaan"
+       "Tiap pesan pada diagram sekuens ada sebagai operasi pada diagram kelas",
+       "Verifikasi"
       ],
       [
-       "Penundaan pengikatan",
-       "Kemampuan pemeliharaan",
-       "Efisiensi pengujian"
-      ],
-      [
-       "Circuit breaker",
-       "Keandalan",
-       "Kinerja (sedikit latensi)"
-      ],
-      [
-       "Penyeimbang beban",
-       "Kinerja dan ketersediaan",
-       "Menjadi titik kegagalan tunggal yang baru"
-      ],
-      [
-       "Redundansi data di beberapa simpul",
-       "Ketersediaan",
-       "Konsistensi; bila dipaksakan lewat sinkronisasi, kinerja dikorbankan"
+       "Petugas sirkulasi membenarkan bahwa urutan langkah pengembalian sesuai praktik mereka",
+       "Validasi"
       ]
      ],
-     "caption": "Keputusan ditimbang terhadap semua atribut mutu dominan, tidak hanya yang sedang dikejar"
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Kuesioner taktik",
-     "x": "Pertanyaan seperti \"Apakah sistem ini menunda pengikatan untuk fungsi yang kemungkinan besar akan diganti?\" membantu mengidentifikasi taktik yang cocok. Jawaban tidak belum tentu salah, tetapi harus dapat dipertanggungjawabkan dengan merujuk skenario. Katalog lengkap: Bass, Clements, Kazman, Software Architecture in Practice (ed. 4, 2021)."
-    }
-   ]
-  },
-  {
-   "judul": "Katalog gaya: tiap gaya menaikkan sesuatu dan menurunkan sesuatu",
-   "blok": [
-    {
-     "t": "tabel",
-     "kepala": [
-      "Gaya",
-      "Dipakai bila",
-      "Taktik penyusun utama",
-      "Meningkatkan",
-      "Menurunkan"
-     ],
-     "baris": [
-      [
-       "Berlapis",
-       "Kebanyakan aplikasi bisnis dan web",
-       "Koherensi semantik, enkapsulasi, pembatasan kebergantungan",
-       "Pemeliharaan, keamanan (aset kritis di lapisan terdalam), penggantian teknologi per lapisan",
-       "Kinerja"
-      ],
-      [
-       "Klien–server (N-tier)",
-       "Diakses dari banyak tempat, server perlu direplikasi",
-       "Perantara (jaringan), replikasi server",
-       "Penskalaan, akses banyak lokasi",
-       "Ketersediaan (tiap layanan titik kegagalan tunggal), keteramalan kinerja"
-      ],
-      [
-       "Repositori (shared data)",
-       "Pengelolaan data persoalan utama, data berumur panjang",
-       "Perantara (data bersama), penyimpanan keadaan terpusat",
-       "Konsistensi data, kemandirian komponen",
-       "Ketersediaan (titik kegagalan tunggal), kinerja"
-      ],
-      [
-       "Publish–subscribe",
-       "Data kerap dan berumur pendek, banyak konsumen yang berubah-ubah",
-       "Perantara, penundaan pengikatan",
-       "Keluwesan: konsumen baru tanpa mengubah penerbit",
-       "Latensi, keteramalan urutan, kemudahan pengujian"
-      ],
-      [
-       "MVC",
-       "Data sama ditampilkan dalam beberapa bentuk",
-       "Enkapsulasi, pembatasan kebergantungan, koherensi semantik",
-       "Tampilan majemuk; tampilan tipis yang mudah diuji",
-       "Kesederhanaan bila modelnya sederhana"
-      ],
-      [
-       "Microservices",
-       "Bagian diskalakan dan dirilis terpisah; tim sanggup menanggung sistem terdistribusi",
-       "Enkapsulasi per layanan, penundaan pengikatan, deployment bertahap",
-       "Skalabilitas, deploy, ketangkasan tim",
-       "Kinerja (lompatan jaringan), kesederhanaan operasional"
-      ]
-     ],
-     "caption": "Enam gaya yang paling sering dijumpai"
-    },
-    {
-     "t": "box",
-     "jenis": "jebakan",
-     "judul": "Dua kesalahan berulang di T6",
-     "x": "Pertama, lapisan dilompati: lapisan atas memanggil lapisan bawah secara langsung, sehingga perubahan di lapisan data merambat ke penyajian. Kedua, \"arsitektur kami adalah MVC\": MVC adalah pola lapisan antarmuka, bukan arsitektur sistem; jawaban arsitektur menerangkan keseluruhan sistem (gaya apa, di atas apa, dan mengapa), bukan struktur folder bawaan kerangka kerja web."
-    },
-    {
-     "t": "list",
-     "judul": "Repositori: pasif dan aktif",
-     "items": [
-      "Pasif: menunggu diakses, misalnya basis data; hampir semua proyek kelas memakai repositori data bersama.",
-      "Aktif (blackboard): memberi tahu komponen bila ada data yang menarik baginya.",
-      "Bila direplikasi, persoalan konsistensi muncul lagi."
-     ]
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Skala",
-      "Contoh solusi bernama"
-     ],
-     "baris": [
-      [
-       "Sistem",
-       "Gaya arsitektur: berlapis, microservices, publish–subscribe"
-      ],
-      [
-       "Di dalam lapisan",
-       "Pola aplikasi (Fowler, Patterns of Enterprise Application Architecture)"
-      ],
-      [
-       "Kelas",
-       "Pola rancangan GoF, misalnya Strategy"
-      ]
-     ],
-     "caption": "\"MVC atau microservices?\" membandingkan jawaban dari skala yang berbeda"
-    },
-    {
-     "t": "list",
-     "judul": "Sistem jarang memakai satu gaya",
-     "items": [
-      "Paduan ruang: bagian berbeda memakai gaya berbeda (MVC hanya di sebagian sistem armada truk).",
-      "Paduan berjenjang: komponen satu gaya tersusun atas subkomponen gaya lain (MVC di dalam lapisan antarmuka).",
-      "Paduan waktu: gaya berbeda pada saat berbeda (saat dinyalakan atau diperbarui).",
-      "Contoh paling umum: lapisan di atas repositori, yaitu empat lapisan di atas satu basis data bersama."
-     ]
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Atribut mutu dominan",
-      "Taktik khas",
-      "Gaya atau pola",
-      "Contoh ukuran"
-     ],
-     "baris": [
-      [
-       "Keandalan, ketersediaan",
-       "Replikasi server, redundansi, heartbeat, failover, batas waktu",
-       "N+1, circuit breaker",
-       "MTBF, MTTR, waktu aktif"
-      ],
-      [
-       "Kemampuan pemeliharaan",
-       "Enkapsulasi, pembatasan kebergantungan, penundaan pengikatan",
-       "Berlapis, Strategy",
-       "Keterikatan, fan-out"
-      ],
-      [
-       "Kemampuan interaksi",
-       "Pemisahan penyajian dari data",
-       "MVC (lapisan antarmuka)",
-       "Waktu penyelesaian tugas"
-      ],
-      [
-       "Keluwesan, adaptabilitas",
-       "Penundaan pengikatan, plugin",
-       "Microkernel",
-       "Upaya menambah fitur tanpa mengubah inti"
-      ],
-      [
-       "Keluwesan, skalabilitas beban berubah",
-       "Data di memori, unit dinyalakan sesuai beban",
-       "Space-based, event-driven",
-       "Throughput pada beban puncak"
-      ],
-      [
-       "Efisiensi kinerja",
-       "Caching, konkurensi, penyeimbangan beban",
-       "Space-based",
-       "Latensi persentil ke-95"
-      ]
-     ],
-     "caption": "Peta yang lebih luas untuk menemukan pola di luar katalog"
-    },
-    {
-     "t": "langkah",
-     "judul": "Metode sampai ke pola yang belum dikenal",
-     "items": [
-      {
-       "judul": "Masalah",
-       "x": "Uraikan masalahnya."
-      },
-      {
-       "judul": "Skenario",
-       "x": "Tulis skenario dan tetapkan 1–2 atribut mutu dominan."
-      },
-      {
-       "judul": "Wilayah solusi",
-       "x": "Tentukan wilayah solusi yang dicari."
-      },
-      {
-       "judul": "Pola bernama",
-       "x": "Cari pola bernama di wilayah itu, misalnya lewat kata kunci \"fitur pasang-copot\" menuju microkernel."
-      },
-      {
-       "judul": "Urai",
-       "x": "Urai menjadi taktik; baca trade-off dan ukurannya."
-      },
-      {
-       "judul": "Catat",
-       "x": "Ambil keputusan dan catat dalam ADR."
-      }
-     ]
-    },
-    {
-     "t": "contoh",
-     "judul": "Memilih gaya dari atribut mutu dominan",
-     "soal": "Pilih gaya untuk: (a) sistem yang bagian-bagiannya dirilis dan diskalakan terpisah, dikerjakan tim besar; (b) aplikasi web internal sederhana, tim kecil, beban sedang, satu basis data; (c) editor yang penggunanya dapat memasang dan mencopot plugin sendiri; (d) pemantauan tinggi muka air: data sensor tiap menit, dipakai beberapa dasbor dan layanan peringatan dini yang dapat bertambah.",
-     "langkah": [
-      {
-       "judul": "(a)",
-       "x": "Skalabilitas dan deploy terpisah dominan, dan kerumitan operasional sepadan untuk tim besar: microservices."
-      },
-      {
-       "judul": "(b)",
-       "x": "Kemampuan pemeliharaan dengan beban sedang: monolit berlapis di atas repositori; microservices hanya menambah biaya."
-      },
-      {
-       "judul": "(c)",
-       "x": "Keluwesan fitur; di luar katalog enam gaya, ditemukan lewat kata kunci fitur pasang-copot: microkernel."
-      },
-      {
-       "judul": "(d)",
-       "x": "Data kerap dan berumur pendek, pemakai berubah-ubah: publish–subscribe, ditambah heartbeat per sensor demi keandalan."
-      }
-     ],
-     "jawaban": "(a) microservices; (b) monolit berlapis + repositori; (c) microkernel; (d) publish–subscribe + heartbeat"
-    }
-   ]
-  },
-  {
-   "judul": "ADR mencatat keputusan beserta harganya",
-   "blok": [
-    {
-     "t": "tabel",
-     "kepala": [
-      "Bagian ADR",
-      "Isi"
-     ],
-     "baris": [
-      [
-       "Judul",
-       "Keputusan dalam satu frasa"
-      ],
-      [
-       "Status",
-       "Diusulkan, Diterima, atau Digantikan"
-      ],
-      [
-       "Konteks",
-       "Atribut mutu dominan dengan mengutip skenarionya; kendala tim dan waktu"
-      ],
-      [
-       "Keputusan",
-       "Gaya atau pola yang dipilih beserta taktik penyusunnya"
-      ],
-      [
-       "Konsekuensi",
-       "Yang diperoleh dan yang dilepaskan, sebisa mungkin sebagai ukuran yang naik atau turun"
-      ]
-     ],
-     "caption": "Architecture Decision Record (Nygard, 2011; MADR)"
+     "caption": "Dua pemeriksaan dengan acuan berbeda"
     },
     {
      "t": "box",
      "jenis": "penting",
-     "judul": "Dua aspek penilaian ADR",
-     "x": "Konteks dan Keputusan mengutip skenario atribut mutu, karena kutipan itulah bukti penelusuran ke kebutuhan nonfungsional. Konsekuensi menyebut harga yang dibayar; ADR yang konsekuensinya hanya berisi hal baik belum mencatat trade-off apa pun. Konsekuensi paling berguna ditulis sebagai ukuran: \"keterikatan antarmodul turun, tetapi efisiensi pengujian menurun karena perilaku baru ditentukan saat program berjalan\"."
+     "judul": "Mengapa tidak digabung",
+     "x": "Kebutuhan yang tertulis tidak pernah identik dengan kebutuhan yang nyata: pemangku kepentingan dapat lupa menyebutkan sesuatu, tidak mengetahui kebutuhannya sendiri, atau berubah pikiran. Bila SKPL lengkap dan benar, lulus verifikasi berarti lulus validasi, tetapi kelengkapan dan kebenaran itu tidak pernah terjamin, sehingga kedua pemeriksaan dilakukan terpisah."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 222\"><title>Empat kombinasi hasil verifikasi dan validasi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"360\" y=\"18\" text-anchor=\"middle\">SKPL sesuai kebutuhan nyata?</text><text class=\"teks teks-kecil\" x=\"255\" y=\"42\" text-anchor=\"middle\">ya</text><text class=\"teks teks-kecil\" x=\"555\" y=\"42\" text-anchor=\"middle\">tidak</text><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"100\" text-anchor=\"start\">Sesuai SKPL</text><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"190\" text-anchor=\"start\">Menyimpang</text><rect class=\"isi-hijau\" x=\"130\" y=\"55\" width=\"260\" height=\"70\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"260.0\" y=\"95.0\" text-anchor=\"middle\">Tidak ada temuan</text><rect class=\"isi-kuning\" x=\"410\" y=\"55\" width=\"290\" height=\"70\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"555.0\" y=\"95.0\" text-anchor=\"middle\">Lulus verifikasi, gagal validasi: perbaiki SKPL, lalu rancangan</text><rect class=\"isi-kuning\" x=\"130\" y=\"135\" width=\"260\" height=\"70\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"260.0\" y=\"175.0\" text-anchor=\"middle\">Gagal verifikasi: perbaiki rancangan</text><rect class=\"isi-merah\" x=\"410\" y=\"135\" width=\"290\" height=\"70\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"555.0\" y=\"175.0\" text-anchor=\"middle\">Gagal verifikasi, SKPL salah: hanya validasi yang dapat memutuskan</text></svg>",
+     "caption": "Sel kanan bawah adalah situasi temuan T-2 pada kasus"
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "judul": "Penilaian memerlukan kriteria eksplisit",
+     "x": "Rancangan ini buruk tidak dapat diperiksa orang lain karena kriterianya tidak eksplisit. Melanggar KNF-04 menyebut kriteria, bukti dapat ditunjuk, dan orang lain dapat memeriksa. Kriteria berasal dari lima sumber: kebutuhan fungsional, kebutuhan nonfungsional, model mutu ISO/IEC 25010, kriteria rancangan, dan konsistensi lintas artefak."
     },
     {
      "t": "tabel",
      "kepala": [
-      "Bagian",
-      "Contoh ADR Sistem Pendaftaran Acara Himpunan"
+      "Sumber",
+      "Pertanyaan khas",
+      "Bukti yang dicari"
      ],
      "baris": [
       [
-       "Judul",
-       "Monolit berlapis di atas satu basis data, dan bukan microservices"
+       "Kebutuhan fungsional (SKPL)",
+       "Tiap kebutuhan punya wujud pada rancangan, dan tiap aturan rancangan punya asal?",
+       "Matriks keterlacakan dua arah"
       ],
       [
-       "Status",
-       "Diterima"
+       "Kebutuhan nonfungsional",
+       "Skenario mutu dapat dipenuhi struktur yang digambar?",
+       "Penelusuran skenario pada diagram; taktik"
       ],
       [
-       "Konteks",
-       "Hingga 500 pendaftar dalam 30 menit pertama; 95% konfirmasi ≤ 3 detik; tidak ada pendaftaran hilang; ganti kanal notifikasi ≤ 3 hari kerja tanpa perubahan di luar modul notifikasi; dominan kemampuan pemeliharaan, efisiensi kinerja sedang; tim tiga orang"
+       "ISO/IEC 25010:2023",
+       "Atribut mutu mana yang belum dipertimbangkan?",
+       "Karakteristik mutu dibandingkan dengan kebutuhan nonfungsional"
       ],
       [
-       "Keputusan",
-       "Satu unit deploy, paduan dua gaya: empat lapisan (penyajian, aplikasi, domain, data) di atas satu basis data relasional; taktik koherensi semantik dan pembatasan kebergantungan; kanal notifikasi dienkapsulasi dengan Strategy di lapisan aplikasi"
+       "Kriteria rancangan",
+       "Kohesi, keterikatan, penyembunyian informasi, lapisan, tanpa lingkaran?",
+       "Daftar tanggung jawab; daftar kebergantungan"
       ],
       [
-       "Konsekuensi +",
-       "Keterikatan rendah, ganti kanal = satu modul; sederhana, cepat dibangun dan diuji; penelusuran kebutuhan ke kode mudah"
-      ],
-      [
-       "Konsekuensi −",
-       "Tidak dapat diskalakan per bagian (diterima karena beban sedang); basis data titik kegagalan tunggal; bila beban melonjak perlu rancang ulang, risiko diterima secara sadar"
+       "Konsistensi lintas artefak",
+       "Apakah artefak saling cocok?",
+       "Pesan ke operasi, kejadian ke pesan, kelas ke tabel"
       ]
-     ]
+     ],
+     "caption": "Lima sumber kriteria"
     },
     {
      "t": "box",
-     "jenis": "jebakan",
-     "judul": "Memperbaiki ADR yang lemah",
-     "x": "ADR \"Memakai microservices. Konteks: microservices itu modern dan dipakai perusahaan besar. Konsekuensi: sistem jadi modern, mudah diskalakan, dan keren.\" Kesalahannya: konteks tanpa atribut mutu atau skenario sehingga tidak tertelusur; keputusan hanya mengikuti tren tanpa taktik; konsekuensi hanya keuntungan, padahal kinerja dan kesederhanaan operasional turun. Pilih jawaban paling sederhana yang sudah mencukupi tuntutan, bukan yang paling canggih hanya karena tersedia."
+     "jenis": "catatan",
+     "judul": "Tiga istilah mutu, satu arti",
+     "x": "Atribut mutu (Arsitektur II) dan karakteristik mutu (ISO/IEC 25010) menunjuk hal yang sama: sifat sistem selain fungsinya, seperti kinerja dan keandalan. Kebutuhan nonfungsional menyatakan sifat itu secara terukur. Skenario mutu menyatakan sebuah kebutuhan nonfungsional dengan enam bagian, termasuk stimulus, respons, dan ukuran respons. Taktik adalah keputusan rancangan yang menyasar satu kepedulian mutu."
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "ISO/IEC 25010:2023: sembilan karakteristik",
+     "x": "Kesesuaian fungsional, efisiensi kinerja, kompatibilitas, kapabilitas interaksi (dulu kebergunaan), keandalan, keamanan, kemampuan pemeliharaan, keluwesan (dulu portabilitas), dan keselamatan (baru). Pengingat: adakah karakteristik penting bagi sistem yang tidak muncul pada kebutuhan nonfungsional? Celah itu dilaporkan sebagai temuan atas SKPL."
     }
    ]
   },
   {
-   "judul": "Satu diagram menjawab satu keputusan",
+   "judul": "Teknik tinjauan",
    "blok": [
     {
      "t": "tabel",
      "kepala": [
-      "Keputusan mengenai",
-      "Diagram",
-      "Tampilan 4+1"
+      "Aspek",
+      "Jalan-telusur (walkthrough)",
+      "Inspeksi",
+      "Tinjauan teknis"
      ],
      "baris": [
       [
-       "Urutan sebuah interaksi",
-       "Sekuens",
-       "Proses"
+       "Tujuan utama",
+       "Pemahaman bersama dan umpan balik",
+       "Menemukan cacat secara sistematis",
+       "Menilai kelayakan terhadap spesifikasi dan memutuskan"
       ],
       [
-       "Daur hidup atau keadaan entitas",
-       "Keadaan (state)",
-       "Proses"
+       "Dipimpin",
+       "Penulis artefak",
+       "Moderator",
+       "Pemimpin tinjauan"
       ],
       [
-       "Kebergantungan antarmodul, unit build",
-       "Paket (asiklik)",
-       "Pengembangan"
+       "Alat bantu",
+       "Skenario yang ditelusuri bersama",
+       "Daftar periksa; kriteria masuk dan keluar",
+       "Spesifikasi; kriteria penerimaan"
       ],
       [
-       "Tempat bagian sistem dijalankan",
-       "Deployment",
-       "Fisik"
-      ],
-      [
-       "Komponen dan antarmukanya",
-       "Komponen",
-       "Pengembangan"
-      ],
-      [
-       "Struktur domain yang statis",
-       "Kelas",
-       "Logis"
+       "Cocok untuk",
+       "Rancangan yang baru dibuat",
+       "Artefak penting yang dipakai banyak pihak",
+       "Keputusan menerima atau memperbaiki"
       ]
      ],
-     "caption": "Keputusan menentukan jenis diagram"
+     "caption": "Tiga jenis tinjauan untuk rancangan. IEEE Std 1028-2008 membedakan lima jenis tinjauan formal; ISO/IEC 20246:2017 menetapkan kerangka generik tinjauan produk kerja"
     },
     {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 246\"><title>Model 4+1 Kruchten (1995): empat tampilan disatukan skenario</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"270\" y=\"100\" width=\"180\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"360.0\" y=\"122.0\" text-anchor=\"middle\">Skenario</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"140.0\" text-anchor=\"middle\">use case</text><rect class=\"isi-biru\" x=\"40\" y=\"20\" width=\"200\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"140.0\" y=\"42.0\" text-anchor=\"middle\">Logis</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"140.0\" y=\"60.0\" text-anchor=\"middle\">kelas</text><rect class=\"isi-biru\" x=\"480\" y=\"20\" width=\"200\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"580.0\" y=\"42.0\" text-anchor=\"middle\">Proses</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"580.0\" y=\"60.0\" text-anchor=\"middle\">aktivitas, sekuens, keadaan</text><rect class=\"isi-hijau\" x=\"40\" y=\"180\" width=\"200\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"140.0\" y=\"202.0\" text-anchor=\"middle\">Pengembangan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"140.0\" y=\"220.0\" text-anchor=\"middle\">paket, komponen</text><rect class=\"isi-hijau\" x=\"480\" y=\"180\" width=\"200\" height=\"50\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"580.0\" y=\"202.0\" text-anchor=\"middle\">Fisik</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"580.0\" y=\"220.0\" text-anchor=\"middle\">deployment</text><line class=\"garis\" x1=\"270\" y1=\"115\" x2=\"240\" y2=\"60\"/><line class=\"garis\" x1=\"450\" y1=\"115\" x2=\"480\" y2=\"60\"/><line class=\"garis\" x1=\"270\" y1=\"135\" x2=\"240\" y2=\"190\"/><line class=\"garis\" x1=\"450\" y1=\"135\" x2=\"480\" y2=\"190\"/></svg>",
-     "caption": "Model 4+1"
+     "t": "banding",
+     "kiri": {
+      "judul": "Peran dalam inspeksi",
+      "poin": [
+       "Moderator: memimpin sesi dan menjaga pembahasan tetap pada temuan",
+       "Pembaca: memaparkan artefak sedikit demi sedikit dengan kata-katanya sendiri, sehingga bagian yang tidak jelas terlihat",
+       "Pencatat: menuliskan temuan",
+       "Inspektur: memeriksa dengan daftar periksa"
+      ]
+     },
+     "kanan": {
+      "judul": "Kriteria masuk dan keluar",
+      "poin": [
+       "Masuk: syarat sebelum inspeksi dimulai, misalnya artefak sudah lolos pemeriksaan notasi",
+       "Keluar: syarat menyatakan inspeksi selesai, misalnya semua temuan keparahan tinggi sudah ditindaklanjuti",
+       "Penulis hadir, tetapi bukan moderator, pembaca, atau pencatat",
+       "Inspeksi berasal dari Fagan (1976) di IBM"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "judul": "Tinjauan aktif",
+     "x": "Peninjau yang hanya diminta membaca dan berkomentar cenderung membaca sepintas (Parnas dan Weiss, 1985). Solusinya pertanyaan khusus, misalnya tuliskan kondisi awal yang harus berlaku sebelum operasi pinjamkan dipanggil, atau sebutkan semua komponen yang ikut berubah bila tarif denda berubah. Kuesioner taktik pada topik Arsitektur II bekerja dengan prinsip yang sama."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Membaca draf esai teman",
+     "x": "Kalau temanmu hanya berkata \"tolong baca esaiku\", kamu cenderung membaca sekilas dan menjawab \"bagus\". Kalau ia meminta \"tandai paragraf yang klaimnya tanpa bukti\", kamu benar-benar membaca. Tinjauan aktif memberi peninjau tugas yang memaksa membaca dengan teliti."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Hasil tinjauan kode di praktik",
+     "x": "Tinjauan kode (code review) adalah tinjauan oleh rekan atas perubahan kode sebelum digabungkan; utas (thread) adalah rangkaian komentar dan balasan atas satu bagian perubahan. Motivasi utama melakukan tinjauan menurut survei pengembang adalah mencari cacat, tetapi dari 570 komentar hanya 14 persen tentang cacat dan 29 persen tentang perbaikan kode. Memahami kode adalah tantangan utama peninjau; cacat yang dalam jarang ditemukan. Ini satu perusahaan dengan tinjauan berbasis alat, jadi hati-hati menggeneralisasi (Bacchelli dan Bird, 2013; Sadowski dkk., 2018)."
     },
     {
      "t": "list",
-     "judul": "Aturan menggambar",
+     "urut": true,
+     "judul": "Tiga pelajaran untuk tinjauan rancangan",
      "items": [
-      "Jangan menggambar seluruh sistem serinci mungkin dalam satu diagram; gambar untuk menjawab satu keputusan.",
-      "Diagram paket harus asiklik: lingkaran A → B → C → A berarti paket-paket itu tidak dapat diubah, diuji, atau dirilis terpisah.",
-      "Pada gaya berlapis semua panah mengarah ke bawah; panah ke atas segera terlihat dan hampir selalu menandakan pelanggaran lapisan atau kebergantungan melingkar.",
-      "Tata letak (Bergström dkk., 2022): kelas dan garis pada kisi mendatar dan tegak, kurangi persilangan (bila terpaksa, bersilang dengan sudut besar), kurangi tekukan, kelas dan garis tidak saling menutupi, superkelas di atas subkelas."
+      "Peninjau memerlukan konteks: penulis menyerahkan, bersama artefak, tujuan evaluasi, kebutuhan terkait, dan keputusan yang paling diragukannya.",
+      "Cakupan dibatasi: meninjau seluruh DPPL dalam satu sesi kerap berakhir pada komentar dangkal; beberapa rantai keterlacakan menghasilkan temuan lebih dalam.",
+      "Tujuannya lebih luas daripada menemukan cacat: anggota lain lebih memahami rancangan, dan penulis dapat menyadari asumsinya yang tersirat."
+     ]
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Ditulis",
+      "poin": [
+       "Diagram sekuens memuat pesan yang tidak ada pada diagram kelas",
+       "Kalimat tentang artefak"
+      ]
+     },
+     "kanan": {
+      "judul": "Dihindari",
+      "poin": [
+       "Kamu lupa memasukkan operasi itu",
+       "Kalimat tentang pembuat"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Etika tinjauan",
+     "x": "Kritik ditujukan kepada artefak. Saat pengumpulan temuan, penulis hanya menjawab pertanyaan klarifikasi dan tidak membela rancangannya. Keputusan menerima atau menolak diambil sesudahnya, dengan alasan."
+    }
+   ]
+  },
+  {
+   "judul": "Menulis temuan",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Unsur",
+      "Isi"
+     ],
+     "baris": [
+      [
+       "Nomor",
+       "T-1, T-2, dan seterusnya"
+      ],
+      [
+       "Lokasi",
+       "Artefak dan bagian yang tepat"
+      ],
+      [
+       "Kriteria",
+       "Kebutuhan atau kriteria mutu yang dirujuk"
+      ],
+      [
+       "Bukti",
+       "Kutipan atau rujukan pada artefak"
+      ],
+      [
+       "Akibat",
+       "Apa yang terjadi bila temuan dibiarkan"
+      ],
+      [
+       "Usul dan harganya",
+       "Perbaikan terkecil yang memulihkan kriteria, dan yang dikorbankan"
+      ],
+      [
+       "Keparahan",
+       "Tinggi, sedang, atau rendah"
+      ]
+     ],
+     "caption": "Tujuh unsur sebuah temuan"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Laporan dokter",
+     "x": "Dokter tidak cukup berkata \"Anda sakit\". Laporannya menyebut di mana (lokasi), dibandingkan dengan apa (nilai normal sebagai kriteria), hasil lab (bukti), risikonya bila dibiarkan (akibat), resep (usul) beserta efek sampingnya (harga), dan seberapa gawat (keparahan). Temuan rancangan disusun dengan pola yang sama."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Tingkat",
+      "Artinya"
+     ],
+     "baris": [
+      [
+       "Tinggi",
+       "Rancangan tidak memenuhi kebutuhan, atau dua artefak saling bertentangan; diperbaiki sebelum konstruksi"
+      ],
+      [
+       "Sedang",
+       "Kebutuhan terpenuhi, tetapi kriteria mutu dilanggar sehingga biaya perubahan naik; diperbaiki atau dicatat sebagai utang teknis"
+      ],
+      [
+       "Rendah",
+       "Notasi, tata letak, atau penamaan, tanpa perubahan makna"
+      ]
+     ],
+     "caption": "Tiga tingkat keparahan"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 290\"><title>Contoh satu temuan lengkap dengan tujuh unsurnya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"20\" width=\"660\" height=\"246\" rx=\"10\"/><rect class=\"isi-ungu\" x=\"20\" y=\"20\" width=\"660\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"36\" y=\"43\" text-anchor=\"start\">Kartu temuan</text><text class=\"teks-redup teks-kecil\" x=\"36\" y=\"76\" text-anchor=\"start\">Nomor</text><text class=\"teks teks-kecil\" x=\"180\" y=\"76\" text-anchor=\"start\">T-3</text><line class=\"garis\" x1=\"20\" y1=\"86\" x2=\"680\" y2=\"86\"/><text class=\"teks-redup teks-kecil\" x=\"36\" y=\"106\" text-anchor=\"start\">Lokasi</text><text class=\"teks teks-kecil\" x=\"180\" y=\"106\" text-anchor=\"start\">diagram komponen, panah e4</text><line class=\"garis\" x1=\"20\" y1=\"116\" x2=\"680\" y2=\"116\"/><text class=\"teks-redup teks-kecil\" x=\"36\" y=\"136\" text-anchor=\"start\">Kriteria</text><text class=\"teks teks-kecil\" x=\"180\" y=\"136\" text-anchor=\"start\">aturan lapisan</text><line class=\"garis\" x1=\"20\" y1=\"146\" x2=\"680\" y2=\"146\"/><text class=\"teks-redup teks-kecil\" x=\"36\" y=\"166\" text-anchor=\"start\">Bukti</text><text class=\"teks teks-kecil\" x=\"180\" y=\"166\" text-anchor=\"start\">LayananSirkulasi memakai RepositoriPeminjaman langsung</text><line class=\"garis\" x1=\"20\" y1=\"176\" x2=\"680\" y2=\"176\"/><text class=\"teks-redup teks-kecil\" x=\"36\" y=\"196\" text-anchor=\"start\">Akibat</text><text class=\"teks teks-kecil\" x=\"180\" y=\"196\" text-anchor=\"start\">perubahan penyimpanan merambat ke lapisan aplikasi</text><line class=\"garis\" x1=\"20\" y1=\"206\" x2=\"680\" y2=\"206\"/><text class=\"teks-redup teks-kecil\" x=\"36\" y=\"226\" text-anchor=\"start\">Usul dan harga</text><text class=\"teks teks-kecil\" x=\"180\" y=\"226\" text-anchor=\"start\">simpan lewat Peminjaman; harga satu perantara</text><line class=\"garis\" x1=\"20\" y1=\"236\" x2=\"680\" y2=\"236\"/><text class=\"teks-redup teks-kecil\" x=\"36\" y=\"256\" text-anchor=\"start\">Keparahan</text><text class=\"teks teks-kecil\" x=\"180\" y=\"256\" text-anchor=\"start\">sedang</text></svg>",
+     "caption": "Temuan T-3 dari kasus perpustakaan di bagian lain bab ini, ditulis lengkap. Tanpa kriteria dan bukti, kalimat yang sama hanya menjadi pendapat"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Lemah",
+      "poin": [
+       "Diagram komponennya kurang bagus",
+       "Penilaian tanpa kriteria dan tanpa bukti"
+      ]
+     },
+     "kanan": {
+      "judul": "Dapat dipertahankan",
+      "poin": [
+       "LayananSirkulasi bergantung langsung pada RepositoriPeminjaman dan melewati lapisan domain (aturan lapisan)",
+       "Akibat: perubahan cara penyimpanan merambat ke lapisan aplikasi",
+       "Usul: pindahkan penyimpanan ke Peminjaman; harga: satu perantara tambahan pada tiap penyimpanan"
+      ]
+     }
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "judul": "Tujuh kesalahan yang berulang",
+     "items": [
+      "Menilai tanpa menyebut kriteria (kurang rapi).",
+      "Menyebut temuan tanpa bukti yang dapat ditunjuk pada artefak.",
+      "Mengusulkan perbaikan tanpa harganya.",
+      "Menyatukan beberapa cacat dalam satu temuan.",
+      "Menjadikan angka ukuran sebagai putusan (V(G) 11, jadi salah).",
+      "Memeriksa konsistensi hanya pada satu arah.",
+      "Menulis temuan tentang pembuat, bukan tentang artefaknya."
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Ukuran pada rancangan",
+   "blok": [
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Pemeriksaan aturan",
+      "poin": [
+       "Jawaban ya atau tidak",
+       "Aturan lapisan: komponen hanya memakai layanan dari lapisan yang sama atau satu lapisan di bawahnya; tidak ke atas, tidak melompat",
+       "Syarat tanpa lingkaran: bila A memakai B, B tidak boleh memakai A, langsung maupun lewat komponen lain"
+      ]
+     },
+     "kanan": {
+      "judul": "Ukuran besaran",
+      "poin": [
+       "Menghasilkan angka yang perlu ditafsirkan",
+       "Contoh: fan-in, fan-out, kompleksitas siklomatik",
+       "Angka menunjuk tempat untuk bertanya, bukan sebuah putusan"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "definisi",
+     "judul": "Daftar kebergantungan, fan-in, fan-out",
+     "x": "Pasangan (A, B) berarti A memakai layanan B, dan tiap panah pada diagram komponen menjadi satu baris. Fan-in adalah jumlah komponen yang bergantung pada komponen ini; fan-out adalah jumlah komponen tempat komponen ini bergantung. Daftar ini menjadi sumber tunggal untuk pemeriksaan aturan dan penghitungan fan-in serta fan-out, sehingga diagram dan angka tidak dapat saling bertentangan."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Siapa bergantung pada siapa",
+     "x": "Fan-in seperti jumlah teman yang menumpang mobilmu: kalau mobilmu mogok, banyak orang telat. Fan-out seperti jumlah orang yang kamu andalkan untuk berangkat: makin banyak, makin besar peluang salah satu berhalangan. Komponen dengan fan-in tinggi harus stabil; komponen dengan fan-out tinggi rawan terkena perubahan."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 250\"><title>LayananSirkulasi punya satu panah masuk dan tiga panah keluar</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"104\" width=\"160\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"100.0\" y=\"129.0\" text-anchor=\"middle\">LayarSirkulasi</text><rect class=\"isi-kuning\" x=\"260\" y=\"104\" width=\"170\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"345.0\" y=\"129.0\" text-anchor=\"middle\">LayananSirkulasi</text><rect class=\"kotak\" x=\"510\" y=\"32\" width=\"180\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"600.0\" y=\"57.0\" text-anchor=\"middle\">Peminjaman</text><line class=\"garis\" x1=\"430\" y1=\"124\" x2=\"508\" y2=\"52\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"510\" y=\"104\" width=\"180\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"600.0\" y=\"129.0\" text-anchor=\"middle\">Koleksi</text><line class=\"garis\" x1=\"430\" y1=\"124\" x2=\"508\" y2=\"124\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"510\" y=\"176\" width=\"180\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"600.0\" y=\"201.0\" text-anchor=\"middle\">RepositoriPeminjaman</text><line class=\"garis\" x1=\"430\" y1=\"124\" x2=\"508\" y2=\"196\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"180\" y1=\"124\" x2=\"258\" y2=\"124\" marker-end=\"url(#pn)\"/><text class=\"teks-biru teks-kecil tebal\" x=\"220\" y=\"96\" text-anchor=\"middle\">fan-in 1</text><text class=\"teks-biru teks-kecil tebal\" x=\"470\" y=\"178\" text-anchor=\"middle\">fan-out 3</text><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"236\" text-anchor=\"middle\">panah masuk dihitung sebagai fan-in, panah keluar sebagai fan-out</text></svg>",
+     "caption": "Data dari kasus fragmen DPPL perpustakaan: LayananSirkulasi dipakai oleh satu komponen (fan-in 1) dan memakai tiga komponen (fan-out 3)"
+    },
+    {
+     "t": "rumus",
+     "tex": "V(G) = E - N + 2P",
+     "nama": "Kompleksitas siklomatik (McCabe, 1976)",
+     "simbol": [
+      [
+       "E",
+       "jumlah sisi pada graf alir kendali"
+      ],
+      [
+       "N",
+       "jumlah simpul"
+      ],
+      [
+       "P",
+       "jumlah komponen terhubung; satu fungsi memakai P = 1"
+      ]
+     ],
+     "kapan": "Untuk satu fungsi terstruktur, V(G) sama dengan jumlah titik keputusan ditambah 1. V(G) adalah jumlah jalur bebas linear dan batas bawah kasus uji; McCabe mengusulkan 10 sebagai batas wajar ([[bab-12]])."
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Graf alir kendali dan istilahnya",
+     "x": "Graf alir kendali menggambarkan urutan eksekusi sebuah fungsi. Simpul (node) adalah satu blok pernyataan berurutan; sisi (edge) adalah satu kemungkinan perpindahan antarblok; titik keputusan menghasilkan dua sisi keluar, dan semua return dihubungkan ke satu simpul keluar. Jalur adalah urutan simpul dari awal sampai akhir fungsi; bebas linear berarti tiap jalur melewati sedikitnya satu sisi yang tidak dilewati yang lain; cabang (branch) adalah satu arah dari sebuah titik keputusan; kasus uji (test case) adalah satu masukan beserta keluaran yang diharapkan."
+    },
+    {
+     "t": "contoh",
+     "judul": "V(G) fungsi dua keputusan",
+     "soal": "Fungsi function1 memiliki if (x1 > 4) dan di dalamnya if (x2 < 5 && x3 < 10). Graf alir kendalinya memuat simpul 0 sampai 5 ditambah masuk dan keluar. Hitung V(G).",
+     "langkah": [
+      {
+       "judul": "Hitung simpul",
+       "x": "Enam blok bernomor 0 sampai 5, ditambah masuk dan keluar: N = 8."
+      },
+      {
+       "judul": "Hitung sisi",
+       "x": "Masuk ke 0, 0 ke 1, 0 ke 5, 1 ke 2, 1 ke 3, 2 ke 4, 3 ke 4, 4 ke keluar, 5 ke keluar: E = 9."
+      },
+      {
+       "judul": "Terapkan rumus",
+       "x": "V(G) = 9 - 8 + 2 = 3, sama dengan dua titik keputusan ditambah satu. Kondisi majemuk x2 < 5 && x3 < 10 dihitung satu titik keputusan."
+      }
+     ],
+     "jawaban": "V(G) = 3"
+    },
+    {
+     "t": "list",
+     "judul": "Konvensi dan bacaan lanjutan",
+     "items": [
+      "Sebagian alat menghitung tiap kondisi dalam and atau or sebagai titik keputusan tersendiri; laporan ukuran menyebut alat dan konvensinya.",
+      "Kompleksitas kognitif (Campbell, 2018) memberi bobot lebih pada struktur bersarang; Muñoz Barón dkk. (2020) menemukan korelasi positif dengan waktu memahami kode, dengan hasil beragam untuk ketepatan jawaban."
+     ]
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "judul": "Keterbatasan ukuran",
+     "items": [
+      "Angka menunjuk tempat untuk bertanya: fan-out 8 mengundang pertanyaan, bukan putusan bahwa rancangan salah.",
+      "Ambang seperti 10 adalah heuristik: satu switch datar dengan V(G) = 12 mungkin lebih mudah dipahami daripada fungsi bersarang dengan V(G) = 8.",
+      "Bila angka dijadikan target, angkanya dapat membaik tanpa rancangannya membaik.",
+      "Ukuran hanya menjangkau yang dapat dihitung: kebutuhan tanpa wujud pada rancangan tidak muncul pada angka apa pun."
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Kasus fragmen DPPL perpustakaan",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "No.",
+      "Kebutuhan"
+     ],
+     "baris": [
+      [
+       "KF-07",
+       "Sistem menolak permintaan peminjaman bila jumlah peminjaman aktif anggota telah mencapai kuota jenis anggotanya."
+      ],
+      [
+       "KF-09",
+       "Sistem mengenakan denda Rp1.000 per hari per buku untuk keterlambatan, dengan batas sebesar harga buku."
+      ],
+      [
+       "KNF-04",
+       "Petugas dapat mengubah tarif denda dan kuota tanpa penyebaran ulang (redeploy) program."
+      ]
+     ],
+     "caption": "Kutipan SKPL bahan kasus. Angka dan tarif adalah contoh untuk keperluan belajar"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "No.",
+      "Dari",
+      "Ke"
+     ],
+     "baris": [
+      [
+       "e1",
+       "LayarSirkulasi",
+       "LayananSirkulasi"
+      ],
+      [
+       "e2",
+       "LayananSirkulasi",
+       "Peminjaman"
+      ],
+      [
+       "e3",
+       "LayananSirkulasi",
+       "Koleksi"
+      ],
+      [
+       "e4",
+       "LayananSirkulasi",
+       "RepositoriPeminjaman"
+      ],
+      [
+       "e5",
+       "Peminjaman",
+       "Anggota"
+      ],
+      [
+       "e6",
+       "Anggota",
+       "Peminjaman"
+      ],
+      [
+       "e7",
+       "Peminjaman",
+       "RepositoriPeminjaman"
+      ],
+      [
+       "e8",
+       "LayananKatalog",
+       "Koleksi"
+      ],
+      [
+       "e9",
+       "Koleksi",
+       "LayananKatalog"
+      ],
+      [
+       "e10",
+       "LayarKatalog",
+       "LayananKatalog"
+      ]
+     ],
+     "caption": "Daftar kebergantungan e1 sampai e10: A memakai layanan B. Lapisan: 0 penyajian, 1 aplikasi, 2 domain, 3 data"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 306\"><title>Diagram komponen fragmen DPPL perpustakaan: e4 melompati lapisan, e9 mengarah ke atas, dua lingkaran</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"715\" y=\"42\" text-anchor=\"end\">Lapisan 0 penyajian</text><text class=\"teks-redup teks-kecil\" x=\"715\" y=\"112\" text-anchor=\"end\">Lapisan 1 aplikasi</text><text class=\"teks-redup teks-kecil\" x=\"715\" y=\"182\" text-anchor=\"end\">Lapisan 2 domain</text><text class=\"teks-redup teks-kecil\" x=\"715\" y=\"252\" text-anchor=\"end\">Lapisan 3 data</text><rect class=\"isi-biru\" x=\"130\" y=\"20\" width=\"140\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"200.0\" y=\"42.0\" text-anchor=\"middle\">LayarSirkulasi</text><rect class=\"isi-biru\" x=\"470\" y=\"20\" width=\"140\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"540.0\" y=\"42.0\" text-anchor=\"middle\">LayarKatalog</text><rect class=\"isi-ungu\" x=\"130\" y=\"90\" width=\"140\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"200.0\" y=\"112.0\" text-anchor=\"middle\">LayananSirkulasi</text><rect class=\"isi-ungu\" x=\"470\" y=\"90\" width=\"140\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"540.0\" y=\"112.0\" text-anchor=\"middle\">LayananKatalog</text><rect class=\"isi-hijau\" x=\"30\" y=\"160\" width=\"140\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"100.0\" y=\"182.0\" text-anchor=\"middle\">Peminjaman</text><rect class=\"isi-hijau\" x=\"230\" y=\"160\" width=\"140\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"300.0\" y=\"182.0\" text-anchor=\"middle\">Anggota</text><rect class=\"isi-hijau\" x=\"470\" y=\"160\" width=\"140\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"540.0\" y=\"182.0\" text-anchor=\"middle\">Koleksi</text><rect class=\"isi-kuning\" x=\"130\" y=\"230\" width=\"140\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"200.0\" y=\"252.0\" text-anchor=\"middle\">RepositoriPeminjaman</text><line class=\"garis\" x1=\"200\" y1=\"54\" x2=\"200\" y2=\"90\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"540\" y1=\"54\" x2=\"540\" y2=\"90\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"170\" y1=\"124\" x2=\"100\" y2=\"160\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"270\" y1=\"124\" x2=\"500\" y2=\"160\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M130,107 H12 V247 H130\" fill=\"none\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"170\" y1=\"172\" x2=\"230\" y2=\"172\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M230,184 H170\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"200\" y=\"166\" text-anchor=\"middle\">e5</text><text class=\"teks-redup teks-kecil\" x=\"200\" y=\"198\" text-anchor=\"middle\">e6</text><line class=\"garis\" x1=\"100\" y1=\"194\" x2=\"170\" y2=\"230\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"500\" y1=\"124\" x2=\"500\" y2=\"160\" marker-end=\"url(#pn)\"/><path class=\"garis-putus\" d=\"M580,160 V124\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"40\" y=\"125\" text-anchor=\"middle\">e4</text><text class=\"teks tebal teks-kecil\" x=\"490\" y=\"142\" text-anchor=\"end\">e8</text><text class=\"teks tebal teks-kecil\" x=\"592\" y=\"142\" text-anchor=\"start\">e9</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"292\" text-anchor=\"middle\">garis putus-putus: pelanggaran aturan (e4, e9) atau bagian lingkaran (e5 dan e6, e8 dan e9)</text></svg>",
+     "caption": "Diagram komponen fragmen"
+    },
+    {
+     "t": "kode",
+     "bahasa": "python",
+     "x": "def hitung_denda(p, hari_ini, anggota):\n    if p.tanggal_kembali is None:       # keputusan 1\n        akhir = hari_ini\n    else:\n        akhir = p.tanggal_kembali\n    telat = (akhir - p.jatuh_tempo).days\n    if telat <= 0:                      # keputusan 2\n        return 0\n    if anggota.jenis == \"dosen\":        # keputusan 3\n        return 0\n    denda = telat * 1000\n    if telat > 30:                      # keputusan 4\n        denda += 5000\n    return min(denda, p.harga_buku)",
+     "caption": "Pseudokode hitung_denda: empat keputusan"
+    },
+    {
+     "t": "langkah",
+     "judul": "Langkah evaluasi kasus",
+     "items": [
+      {
+       "judul": "Tetapkan kriteria",
+       "x": "KF-09 dan KNF-04, aturan lapisan, dan syarat tanpa lingkaran: sedikitnya dua kriteria."
+      },
+      {
+       "judul": "Periksa aturan",
+       "x": "Pada daftar kebergantungan."
+      },
+      {
+       "judul": "Hitung ukuran",
+       "x": "Fan-in, fan-out, dan V(G)."
+      },
+      {
+       "judul": "Bandingkan dengan SKPL",
+       "x": "Pada kedua arah."
+      },
+      {
+       "judul": "Tulis temuan",
+       "x": "Dengan tujuh unsur."
+      }
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Komponen",
+      "Lapisan",
+      "Fan-in",
+      "Fan-out"
+     ],
+     "baris": [
+      [
+       "LayarSirkulasi",
+       "0",
+       "0",
+       "1"
+      ],
+      [
+       "LayarKatalog",
+       "0",
+       "0",
+       "1"
+      ],
+      [
+       "LayananSirkulasi",
+       "1",
+       "1",
+       "3"
+      ],
+      [
+       "LayananKatalog",
+       "1",
+       "2",
+       "1"
+      ],
+      [
+       "Peminjaman",
+       "2",
+       "2",
+       "2"
+      ],
+      [
+       "Anggota",
+       "2",
+       "1",
+       "1"
+      ],
+      [
+       "Koleksi",
+       "2",
+       "2",
+       "1"
+      ],
+      [
+       "RepositoriPeminjaman",
+       "3",
+       "2",
+       "0"
+      ]
+     ],
+     "caption": "Jumlah fan-in sama dengan jumlah fan-out, yaitu 10, sama dengan jumlah kebergantungan. Maksimum: fan-out 3, fan-in 2"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Aturan lapisan",
+      "poin": [
+       "e4 melompati lapisan domain (dari lapisan 1 ke 3)",
+       "e9 mengarah ke atas (dari lapisan 2 ke 1)",
+       "Delapan kebergantungan lain mematuhi aturan"
+      ]
+     },
+     "kanan": {
+      "judul": "Syarat tanpa lingkaran",
+      "poin": [
+       "Dua lingkaran",
+       "Peminjaman dan Anggota (e5 dan e6)",
+       "LayananKatalog dan Koleksi (e8 dan e9)"
+      ]
+     }
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 290\"><title>Graf alir kendali hitung_denda dengan empat keputusan, V(G) = 5</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"285\" y=\"8\" width=\"130\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"350.0\" y=\"28.0\" text-anchor=\"middle\">1: belum kembali?</text><rect class=\"kotak\" x=\"100\" y=\"54\" width=\"120\" height=\"30\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"160.0\" y=\"74.0\" text-anchor=\"middle\">akhir = hari_ini</text><rect class=\"kotak\" x=\"400\" y=\"54\" width=\"120\" height=\"30\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"460.0\" y=\"74.0\" text-anchor=\"middle\">akhir = kembali</text><rect class=\"isi-biru\" x=\"285\" y=\"100\" width=\"130\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"350.0\" y=\"120.0\" text-anchor=\"middle\">2: telat &lt;= 0?</text><rect class=\"isi-hijau\" x=\"540\" y=\"100\" width=\"100\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"590.0\" y=\"120.0\" text-anchor=\"middle\">return 0</text><rect class=\"isi-biru\" x=\"285\" y=\"146\" width=\"130\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"350.0\" y=\"166.0\" text-anchor=\"middle\">3: dosen?</text><rect class=\"isi-hijau\" x=\"540\" y=\"146\" width=\"100\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"590.0\" y=\"166.0\" text-anchor=\"middle\">return 0</text><rect class=\"isi-biru\" x=\"285\" y=\"192\" width=\"130\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"350.0\" y=\"212.0\" text-anchor=\"middle\">4: telat &gt; 30?</text><rect class=\"kotak\" x=\"540\" y=\"192\" width=\"110\" height=\"30\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"595.0\" y=\"212.0\" text-anchor=\"middle\">denda += 5000</text><rect class=\"isi-hijau\" x=\"285\" y=\"238\" width=\"130\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"350.0\" y=\"258.0\" text-anchor=\"middle\">return min(...)</text><line class=\"garis\" x1=\"310\" y1=\"38\" x2=\"160\" y2=\"54\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"390\" y1=\"38\" x2=\"440\" y2=\"54\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"160\" y1=\"84\" x2=\"310\" y2=\"100\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"440\" y1=\"84\" x2=\"360\" y2=\"100\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"415\" y1=\"115\" x2=\"540\" y2=\"115\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"108\" text-anchor=\"middle\">ya</text><line class=\"garis\" x1=\"350\" y1=\"130\" x2=\"350\" y2=\"146\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"362\" y=\"142\" text-anchor=\"start\">tidak</text><line class=\"garis\" x1=\"415\" y1=\"161\" x2=\"540\" y2=\"161\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"154\" text-anchor=\"middle\">ya</text><line class=\"garis\" x1=\"350\" y1=\"176\" x2=\"350\" y2=\"192\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"362\" y=\"188\" text-anchor=\"start\">tidak</text><line class=\"garis\" x1=\"415\" y1=\"207\" x2=\"540\" y2=\"207\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"200\" text-anchor=\"middle\">ya</text><line class=\"garis\" x1=\"350\" y1=\"222\" x2=\"350\" y2=\"238\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"362\" y=\"234\" text-anchor=\"start\">tidak</text><path class=\"garis\" d=\"M595,222 V253 H415\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"120\" y=\"150\" text-anchor=\"start\">N = 11, E = 14, P = 1</text><text class=\"teks tebal teks-kecil\" x=\"120\" y=\"170\" text-anchor=\"start\">V(G) = 14 - 11 + 2 = 5</text></svg>",
+     "caption": "Graf alir kendali hitung_denda"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Jalur",
+      "Keputusan",
+      "Masukan contoh",
+      "Keluaran"
+     ],
+     "baris": [
+      [
+       "J1",
+       "belum kembali; telat <= 0",
+       "belum kembali, belum lewat jatuh tempo",
+       "0"
+      ],
+      [
+       "J2",
+       "sudah kembali; telat <= 0",
+       "kembali tepat waktu",
+       "0"
+      ],
+      [
+       "J3",
+       "telat > 0; dosen",
+       "dosen, telat 5 hari",
+       "0"
+      ],
+      [
+       "J4",
+       "telat > 0; bukan dosen; telat <= 30",
+       "mahasiswa, telat 5 hari",
+       "5.000"
+      ],
+      [
+       "J5",
+       "telat > 0; bukan dosen; telat > 30",
+       "mahasiswa, telat 40 hari, buku 100.000",
+       "45.000"
+      ]
+     ],
+     "caption": "Lima jalur bebas linear. min bukan cabang, tetapi batas harga tetap diuji: telat 40 hari dengan harga buku 30.000 memberi 30.000, bukan 45.000. V(G) adalah batas bawah kasus uji"
+    },
+    {
+     "t": "h",
+     "x": "Lima temuan"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Temuan",
+      "Lokasi dan kriteria",
+      "Bukti dan akibat",
+      "Usul dan harga",
+      "Berat"
+     ],
+     "baris": [
+      [
+       "T-1 tarif tertanam dalam kode",
+       "hitung_denda; KNF-04",
+       "Tarif 1000, tambahan 5000, dan ambang 30 tertanam dalam kode; tiap perubahan tarif menuntut perubahan kode dan penyebaran ulang",
+       "Baca tarif dan ambang dari kebijakan denda yang disimpan sebagai data; harga: satu pembacaan data tambahan pada tiap perhitungan",
+       "Tinggi"
+      ],
+      [
+       "T-2 aturan tanpa asal pada SKPL",
+       "hitung_denda; keterlacakan mundur ke KF-09",
+       "Pengecualian dosen dan tambahan 5.000 setelah 30 hari tidak ada pada KF-09; penguji tidak punya dasar memeriksanya",
+       "Tanyakan kepada pustakawan; bila berlaku tambahkan ke SKPL, bila tidak hapus dari rancangan; harga: satu putaran konfirmasi",
+       "Tinggi"
+      ],
+      [
+       "T-3 LayananSirkulasi melompati lapisan",
+       "e4; aturan lapisan",
+       "LayananSirkulasi bergantung langsung pada RepositoriPeminjaman, melewati lapisan domain; perubahan penyimpanan merambat ke lapisan aplikasi",
+       "Pindahkan penyimpanan ke Peminjaman; harga: satu perantara tambahan pada tiap penyimpanan",
+       "Sedang"
+      ],
+      [
+       "T-4 lingkaran Peminjaman dan Anggota",
+       "e5, e6; syarat tanpa lingkaran",
+       "Peminjaman memakai Anggota dan sebaliknya; keduanya tidak dapat diuji, diubah, atau diganti terpisah",
+       "Putus satu arah: LayananSirkulasi menanyakan kuota kepada Anggota; harga: logika kuota pindah ke lapisan aplikasi",
+       "Sedang"
+      ],
+      [
+       "T-5 lingkaran Koleksi dan LayananKatalog",
+       "e8, e9; aturan lapisan dan syarat tanpa lingkaran",
+       "Koleksi memakai LayananKatalog (ke atas), membentuk lingkaran dengan e8; perubahan pada LayananKatalog dapat memaksa Koleksi ikut berubah",
+       "Koleksi tidak mengenal LayananKatalog; antarmuka pendengar yang diimplementasikan LayananKatalog; harga: satu antarmuka dan alur kendali lebih rumit",
+       "Sedang"
+      ]
+     ],
+     "caption": "Temuan T-1 sampai T-5 dengan tujuh unsur (nomor, lokasi, kriteria, bukti, akibat, usul dan harga, keparahan)"
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Yang ditunjukkan kasus ini",
+     "x": "Tiga temuan (T-3 sampai T-5) datang dari pemeriksaan aturan, dua temuan (T-1 dan T-2) dari perbandingan dengan SKPL, dan nol temuan dari ukuran besaran: fan-out maksimum 3 dan V(G) = 5. Ukuran yang tampak aman dapat berdampingan dengan temuan yang berat. Kasus ini dibuat untuk belajar, bukan dasar generalisasi. Kesimpulan: belum dapat diterima untuk konstruksi; T-1 dan T-2 diselesaikan lebih dulu, dan T-2 bergantung pada pustakawan."
+    }
+   ]
+  },
+  {
+   "judul": "Draf T8 dan latihan",
+   "blok": [
+    {
+     "t": "list",
+     "urut": true,
+     "judul": "Bahan draf T8 untuk studio",
+     "items": [
+      "Kutipan SKPL yang relevan, termasuk kebutuhan nonfungsional dominan.",
+      "Gaya arsitektur beserta catatan keputusannya.",
+      "Diagram komponen dan daftar kebergantungannya.",
+      "Diagram sekuens untuk use case utama.",
+      "Mesin keadaan untuk objek yang berperilaku bergantung riwayat.",
+      "Model data beserta pemetaannya dari kelas entitas.",
+      "Matriks keterlacakan.",
+      "Untuk peninjau: keputusan paling diragukan dan satu KNF paling menentukan."
+     ]
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "judul": "Daftar periksa T8",
+     "items": [
+      "Gaya arsitektur dinyatakan, komponen dan antarmukanya jelas, dan rancangan konsisten dengan SKPL.",
+      "Tiap pesan sinkron (panah penuh) pada diagram sekuens ada sebagai kebergantungan pada diagram komponen dan sebagai operasi pada diagram kelas.",
+      "Tiap kejadian pada mesin keadaan berasal dari pesan atau kebutuhan.",
+      "Tiap kelas entitas punya tabel atau alasan tertulis; tidak ada fakta tersimpan di dua tempat tanpa sengaja; seluruh kebutuhan penyimpanan tercakup.",
+      "Tiap kebutuhan (fungsional dan nonfungsional) punya wujud pada rancangan, dan tiap aturan rancangan punya asal pada kebutuhan.",
+      "Tidak ada kebergantungan yang melompati lapisan, mengarah ke atas, atau membentuk lingkaran.",
+      "Tiap keputusan penting dicatat dengan harganya."
      ]
     },
     {
      "t": "contoh",
-     "judul": "Rahasia di balik antarmuka lampu lalu lintas",
-     "soal": "Tiga antarmuka komponen lampu lalu lintas: Lampu1 {Reset(), Run(), SetIntervalDuration(t)}; Lampu2 {SetRed(on/off), SetOrange(on/off), SetGreen(on/off), GetState()}, awal merah; Lampu3 {Halt(), Warn(), Drive()}. (a) Keputusan mana yang disembunyikan masing-masing (warna, keadaan awal, urutan)? (b) Bila urutan diganti menjadi merah, merah+kuning, hijau, pemanggil mana yang ikut berubah? (c) Mana yang paling abstrak, dan apa harganya?",
+     "judul": "Verifikasi atau validasi",
+     "soal": "Golongkan dan sebutkan apa yang dibandingkan: (a) mencocokkan tiap pesan pada diagram sekuens peminjaman dengan operasi pada diagram kelas; (b) membacakan skenario peminjaman kepada petugas sirkulasi lalu menanyakan apakah urutannya sesuai praktik mereka; (c) memeriksa bahwa tiap tabel pada model data berasal dari satu kelas entitas; (d) menanyakan kepada pustakawan apakah dosen memang bebas denda; (e) menghitung V(G) tiap operasi.",
      "langkah": [
       {
-       "judul": "Lampu1",
-       "x": "Menyembunyikan warna, keadaan awal, dan urutan; urutan baru cukup diubah di dalam komponen."
+       "judul": "(a)",
+       "x": "Verifikasi: diagram sekuens dengan diagram kelas."
       },
       {
-       "judul": "Lampu2",
-       "x": "Menyembunyikan keadaan awal dan urutan, tetapi warna terbuka di antarmuka; urutan diatur pemanggil, jadi pemanggil ikut berubah."
+       "judul": "(b)",
+       "x": "Validasi: skenario dengan praktik pemangku kepentingan."
       },
       {
-       "judul": "Lampu3",
-       "x": "Menyembunyikan warna, keadaan awal, dan urutan; cukup diubah di dalam komponen."
+       "judul": "(c)",
+       "x": "Verifikasi: tabel dengan kelas entitas."
       },
       {
-       "judul": "Paling abstrak",
-       "x": "Lampu3. Harganya: kebutuhan baru seperti lampu kuning berkedip saat perbaikan jalan memerlukan operasi baru. Lampu2 lebih umum, tetapi lebih banyak membocorkan rahasia."
+       "judul": "(d)",
+       "x": "Validasi: aturan dengan kebijakan perpustakaan; jawabannya menentukan apakah SKPL perlu berubah."
+      },
+      {
+       "judul": "(e)",
+       "x": "Verifikasi: rancangan dengan kriteria kompleksitas yang disepakati tim, tanpa membandingkan dengan pemangku kepentingan."
       }
      ],
-     "jawaban": "Pemanggil Lampu2 ikut berubah; Lampu3 paling abstrak dengan harga perlu operasi baru untuk perilaku baru"
+     "jawaban": "(a) verifikasi; (b) validasi; (c) verifikasi; (d) validasi; (e) verifikasi."
+    },
+    {
+     "t": "contoh",
+     "judul": "Memperbaiki tiga temuan lemah",
+     "soal": "Perbaiki dengan tujuh unsur: (a) Diagram komponennya berantakan; bukti LayananKatalog ke RepositoriKoleksi ke LayananKatalog. (b) Kelas Peminjaman terlalu besar; bukti operasinya perpanjang(), hitungDenda(), kirimPengingat(), simpan(), cetakStruk(). (c) Model datanya tidak sesuai kebutuhan; bukti KF-09 menghitung denda dari tanggal pengembalian, tetapi tabel peminjaman tidak memuat kolomnya.",
+     "langkah": [
+      {
+       "judul": "(a)",
+       "x": "Kriteria syarat tanpa lingkaran: dua kebergantungan berlawanan. Usul: hapus arah Repositori ke Layanan, pemberitahuan lewat antarmuka pendengar; harga: satu antarmuka. Berat sedang."
+      },
+      {
+       "judul": "(b)",
+       "x": "Kriteria kohesi (uji satu kalimat tanpa kata dan): lima operasi melayani lima tujuan. Usul: pisahkan denda, pengingat, penyimpanan, struk; harga: satu kelas menjadi sekitar lima dan alur lintas kelas. Berat sedang."
+      },
+      {
+       "judul": "(c)",
+       "x": "Kriteria keterlacakan dari KF-09: denda tidak dapat dihitung tanpa tanggal pengembalian. Usul: tambah kolom tanggal_kembali, kosong sampai buku kembali; harga: satu kolom yang dapat kosong. Berat tinggi."
+      }
+     ],
+     "jawaban": "(a) sedang; (b) sedang; (c) tinggi, masing-masing dengan kriteria, bukti, usul, dan harga."
     }
    ]
   }
  ],
  "ringkasan": [
-  "Urutan bernalar: atribut mutu, skenario, kepedulian, ukuran, taktik, pola, trade-off.",
-  "Taktik = atom (satu kepedulian); pola = molekul (taktik bernama); gaya = pola pada skala sistem.",
-  "Pemeliharaan: kepedulian kebergantungan, keadaan, deployment; taktik enkapsulasi, penundaan pengikatan; Parnas: sembunyikan keputusan yang mungkin berubah.",
-  "Keandalan: deteksi (heartbeat, timeout), pulihkan (redundansi, retry), cegah (transaksi); ukuran MTBF, MTTR.",
-  "Enam gaya: berlapis, klien–server, repositori, publish–subscribe, MVC (lapisan antarmuka), microservices; tiap gaya menaikkan dan menurunkan sesuatu.",
-  "ADR: judul, status, konteks (kutip skenario), keputusan, konsekuensi (termasuk harga); satu diagram untuk satu keputusan, paket asiklik."
+  "Verifikasi membandingkan artefak dengan spesifikasi tertulis; validasi dengan kebutuhan nyata; keduanya dilakukan terpisah.",
+  "Kriteria eksplisit berasal dari lima sumber: kebutuhan fungsional, nonfungsional, ISO/IEC 25010, kriteria rancangan, konsistensi lintas artefak.",
+  "Tinjauan: walkthrough, inspeksi (moderator, pembaca, pencatat, inspektur), tinjauan teknis; kritik ditujukan kepada artefak.",
+  "Temuan memuat nomor, lokasi, kriteria, bukti, akibat, usul dan harga, keparahan.",
+  "Ukuran: fan-in, fan-out, V(G) = E - N + 2P; angka menunjuk tempat bertanya, bukan putusan.",
+  "Kasus fragmen DPPL: lima temuan dari aturan dan SKPL, nol dari ukuran."
  ],
  "flashcard": [
   {
    "jenis": "istilah",
-   "depan": "Taktik",
-   "belakang": "Keputusan rancangan yang menyasar satu kepedulian atribut mutu, misalnya caching."
+   "depan": "Verifikasi",
+   "belakang": "Apakah kita membangun produk dengan benar: artefak terhadap spesifikasi tertulis."
   },
   {
    "jenis": "istilah",
-   "depan": "Pola",
-   "belakang": "Himpunan taktik bernama yang terbukti dapat dipakai ulang."
+   "depan": "Validasi",
+   "belakang": "Apakah kita membangun produk yang benar: artefak terhadap kebutuhan nyata pemangku kepentingan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Mengapa verifikasi dan validasi dipisah",
+   "belakang": "Kebutuhan tertulis tidak pernah identik dengan yang nyata; kelengkapan dan kebenaran SKPL tidak terjamin."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima sumber kriteria",
+   "belakang": "Kebutuhan fungsional, nonfungsional, ISO/IEC 25010, kriteria rancangan, konsistensi lintas artefak."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga jenis tinjauan",
+   "belakang": "Jalan-telusur (dipimpin penulis), inspeksi (moderator, daftar periksa), tinjauan teknis (keputusan)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat peran inspeksi",
+   "belakang": "Moderator, pembaca, pencatat, inspektur; penulis hadir tetapi tidak memegang peran itu."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tujuh unsur temuan",
+   "belakang": "Nomor, lokasi, kriteria, bukti, akibat, usul dan harga, keparahan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga tingkat keparahan",
+   "belakang": "Tinggi: tidak memenuhi kebutuhan atau artefak bertentangan. Sedang: kriteria mutu dilanggar. Rendah: notasi atau penamaan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Aturan lapisan dan syarat tanpa lingkaran",
+   "belakang": "Hanya memakai lapisan yang sama atau satu di bawah; bila A memakai B, B tidak memakai A."
   },
   {
    "jenis": "istilah",
-   "depan": "Gaya arsitektur",
-   "belakang": "Himpunan taktik bernama pada skala seluruh sistem dengan profil trade-off yang diketahui."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Tiga kepedulian kemampuan pemeliharaan",
-   "belakang": "Pengelolaan kebergantungan, keadaan sistem, deployment."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Prinsip Parnas (1972)",
-   "belakang": "Tiap modul menyembunyikan satu keputusan rancangan yang sulit atau kemungkinan besar berubah."
-  },
-  {
-   "jenis": "konsep",
    "depan": "Fan-in dan fan-out",
-   "belakang": "Fan-in: jumlah modul yang bergantung pada sebuah modul. Fan-out: jumlah modul tempat ia bergantung."
+   "belakang": "Jumlah komponen yang bergantung pada komponen ini; jumlah komponen tempat ia bergantung."
+  },
+  {
+   "jenis": "rumus",
+   "depan": "V(G)",
+   "belakang": "E - N + 2P; untuk satu fungsi terstruktur sama dengan titik keputusan ditambah 1; batas bawah kasus uji."
   },
   {
    "jenis": "konsep",
-   "depan": "Error, fault, failure",
-   "belakang": "Kekeliruan manusia, cacat di kode/rancangan/konfigurasi, perilaku sistem yang menyimpang saat berjalan."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Tiga kelompok taktik keandalan",
-   "belakang": "Mendeteksi cacat, memulihkan diri, mencegah kegagalan."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "MTBF dan MTTR",
-   "belakang": "Rerata waktu antarkegagalan dan rerata waktu pemulihan; diukur saat sistem berjalan."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Berlapis: naik dan turun",
-   "belakang": "Naik pemeliharaan dan keamanan; turun kinerja."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Publish–subscribe: naik dan turun",
-   "belakang": "Naik keluwesan (konsumen baru tanpa mengubah penerbit); turun latensi, keteramalan urutan, kemudahan pengujian."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Microservices: naik dan turun",
-   "belakang": "Naik skalabilitas, deploy, ketangkasan tim; turun kinerja dan kesederhanaan operasional."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Mengapa \"arsitektur kami MVC\" keliru",
-   "belakang": "MVC pola lapisan antarmuka, hanya menerangkan satu bagian sistem."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Lima bagian ADR",
-   "belakang": "Judul, status, konteks, keputusan, konsekuensi."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Model 4+1",
-   "belakang": "Logis (kelas), proses (aktivitas, sekuens, keadaan), pengembangan (paket, komponen), fisik (deployment), disatukan skenario (use case)."
+   "depan": "Keterbatasan ukuran",
+   "belakang": "Angka menunjuk tempat bertanya, ambang adalah heuristik, target dapat dimanipulasi, dan ukuran tidak menjangkau kebutuhan yang hilang."
   }
  ],
  "soal": [
@@ -892,15 +1001,15 @@
    "id": "b10-1",
    "level": 1,
    "tipe": "pg",
-   "soal": "Keputusan \"di server mana tiap bagian sistem dijalankan\" paling tepat digambar dengan diagram",
+   "soal": "Menanyakan kepada pustakawan apakah dosen memang bebas denda adalah kegiatan",
    "pilihan": [
-    "deployment",
-    "sekuens",
-    "kelas",
-    "keadaan"
+    "validasi",
+    "verifikasi",
+    "inspeksi",
+    "regresi"
    ],
-   "jawaban": "deployment",
-   "pembahasan": "Tampilan fisik pada model 4+1."
+   "jawaban": "validasi",
+   "pembahasan": "Acuannya kebijakan perpustakaan di dunia nyata, bukan dokumen tertulis."
   },
   {
    "id": "b10-2",
@@ -914,29 +1023,43 @@
     {
      "t": "list",
      "items": [
-      "A. Circuit breaker menaikkan keandalan dengan harga sedikit tambahan latensi.",
-      "B. ADR yang konsekuensinya hanya berisi keuntungan sudah mencatat trade-off.",
-      "C. Penyeimbang beban dapat menjadi titik kegagalan tunggal yang baru.",
-      "D. Gaya repositori menaikkan ketersediaan karena data ada di satu tempat."
+      "A. Rancangan yang lulus verifikasi pasti lulus validasi.",
+      "B. Dalam inspeksi, penulis boleh menjadi moderator.",
+      "C. V(G) = 11 sudah cukup untuk menyatakan rancangan salah.",
+      "D. Sebuah temuan memuat usul perbaikan beserta harganya."
      ]
     }
    ],
-   "jawaban": "A benar, B salah, C benar, D salah",
-   "pembahasan": "B: konsekuensi wajib menyebut harga. D: repositori adalah titik kegagalan tunggal sehingga ketersediaan turun."
+   "jawaban": "A salah, B salah, C salah, D benar",
+   "pembahasan": "A: SKPL dapat keliru. B: penulis hadir tetapi bukan moderator. C: ambang adalah heuristik."
   },
   {
    "id": "b10-3",
    "level": 2,
-   "tipe": "pg",
-   "soal": "Pengurus himpunan ingin kanal notifikasi bisa diganti dari surel ke WhatsApp tanpa mengubah kode di luar modul notifikasi. Pola yang paling sesuai",
-   "pilihan": [
-    "Strategy",
-    "Circuit breaker",
-    "Redundansi N+1",
-    "Throttling"
+   "tipe": "hitungan",
+   "soal": "Pada daftar kebergantungan e1 sampai e10, berapa fan-in komponen Koleksi?",
+   "cek": [
+    {
+     "label": "Fan-in Koleksi",
+     "nilai": 2
+    }
    ],
-   "jawaban": "Strategy",
-   "pembahasan": "Strategy memakai penundaan pengikatan dan enkapsulasi: implementasi kanal dipilih lewat konfigurasi di balik satu antarmuka."
+   "jawaban": "2",
+   "pembahasan": "Koleksi dipakai LayananSirkulasi (e3) dan LayananKatalog (e8)."
+  },
+  {
+   "id": "b10-4",
+   "level": 3,
+   "tipe": "hitungan",
+   "soal": "Sebuah fungsi memiliki graf alir kendali dengan 11 simpul, 14 sisi, dan 1 komponen terhubung. Berapa V(G)?",
+   "cek": [
+    {
+     "label": "V(G)",
+     "nilai": 5
+    }
+   ],
+   "jawaban": "5",
+   "pembahasan": "V(G) = 14 - 11 + 2 = 5, sama dengan empat titik keputusan ditambah satu."
   }
  ]
 }

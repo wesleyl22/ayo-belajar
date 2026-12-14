@@ -1,542 +1,1257 @@
 {
  "id": "bab-14",
  "nomor": 14,
- "judul": "Model data",
+ "judul": "Kualitas perangkat lunak dan pemilihan model proses",
  "ujian": [
   "uas"
  ],
  "prasyarat": [
-  "bab-11",
+  "bab-01",
   "bab-13"
  ],
- "sumber": "Slide 09x02 Model Data, hlm. 1–42",
- "satuKalimat": "Model data memetakan kelas entitas ke tabel dengan satu fakta di satu tempat, menjaga aturan lewat batasan dan transaksi, dan menuliskan keputusan simpan atau hitung beserta alasannya.",
- "jembatan": "[[bab-13]] menunjukkan bahwa keadaan Peminjaman harus bertahan setelah sistem mati; bab ini menyimpannya. Berikutnya, [[bab-15]] memeriksa arsitektur, model struktural, perilaku, dan data sebagai satu DPPL.",
+ "sumber": "Slide 14x01 Jaminan Kualitas, Biaya Kualitas, dan Utang Teknis, hlm. 1–50; Slide 14x02 Memilih dan Mempertahankan Model Proses, hlm. 1–42",
+ "satuKalimat": "SQA menetapkan cara kerja supaya QC pasti dijalankan, biaya kualitas terbagi atas pencegahan, penilaian, dan dua jenis kegagalan, dan utang teknis diputuskan berdasarkan bunganya, bukan keburukannya. Model proses dipilih dengan mencocokkan karakteristik yang dapat ditunjuk di kasus dengan nilai empat sumbu, lalu dipertahankan dengan menunjukkan bahwa alternatif terdekat kalah dan mengakui risiko pilihan sendiri.",
+ "jembatan": "[[bab-12]] sampai [[bab-13]] mengajarkan pemeriksaan produk: test case, pengujian, pipeline, dan manajemen konfigurasi. Bab ini menggolongkan pemeriksaan itu sebagai kendali kualitas dan menambahkan lapisan di atasnya, yaitu jaminan kualitas, lalu membahas biaya dan utang teknis. Bagian lain bab ini memakai letak pemeriksaan kualitas sebagai salah satu pembeda model proses.",
  "bagian": [
   {
-   "judul": "Data yang harus bertahan",
+   "judul": "Kualitas diukur terhadap kebutuhan, dan yang diperiksa ada dua",
    "blok": [
     {
-     "t": "istilah",
-     "judul": "Istilah model data",
-     "items": [
-      {
-       "term": "Data persisten",
-       "en": "persistent data",
-       "arti": "Data yang bertahan melewati penyalaan ulang; memori program tidak memenuhi syarat."
-      },
-      {
-       "term": "Basis data",
-       "en": "database",
-       "arti": "Kumpulan data terkelola yang dijaga oleh perangkat lunak khusus."
-      },
-      {
-       "term": "Kunci primer",
-       "en": "primary key (PK)",
-       "arti": "Kolom yang mengidentifikasi satu baris."
-      },
-      {
-       "term": "Kunci asing",
-       "en": "foreign key (FK)",
-       "arti": "Kolom yang merujuk kunci primer di tabel lain."
-      },
-      {
-       "term": "Normalisasi",
-       "en": "normalization",
-       "arti": "Teknik menguraikan tabel agar satu fakta ada di satu tempat."
-      },
-      {
-       "term": "Batasan",
-       "en": "constraint",
-       "arti": "Aturan domain yang ditulis sekali dan ditegakkan bagi semua program yang mengakses basis data."
-      },
-      {
-       "term": "Transaksi",
-       "en": "transaction",
-       "arti": "Beberapa langkah yang berhasil semua atau dibatalkan semua."
-      }
-     ]
-    },
-    {
      "t": "p",
-     "x": "Keadaan gerbang imigrasi hidup di memori: saat program dimatikan keadaannya hilang dan penumpang berikutnya dilayani dari Siaga. Peminjaman berbeda. Senin Budi meminjam buku dan membawanya pulang; Selasa pagi server dinyalakan ulang dan sistem masih harus tahu siapa memegangnya. Pertanyaan bab ini: di mana keadaan Peminjaman disimpan, dan dalam bentuk apa?"
-    },
-    {
-     "t": "box",
-     "jenis": "definisi",
-     "judul": "Data persisten, basis data, DBMS",
-     "x": "Data persisten bertahan melewati penyalaan ulang. Basis data adalah kumpulan data terkelola yang dijaga perangkat lunak khusus, yaitu sistem pengelola basis data (DBMS, database management system), misalnya PostgreSQL atau SQLite."
+     "x": "Bab-bab pengujian ([[bab-12]] sampai [[bab-13]]) mengajarkan cara memeriksa hasil kerja. Bab ini mundur selangkah dan bertanya: kualitas itu diukur terhadap apa, siapa yang memastikan pemeriksaan benar-benar dijalankan, berapa biayanya, dan apa yang terjadi bila perbaikan sengaja ditunda."
     },
     {
      "t": "box",
      "jenis": "intuisi",
-     "judul": "Letak basis data pada rancangan",
-     "x": "Meja sirkulasi memakai server aplikasi (LayananSirkulasi, LayarSirkulasi, kelas domain Peminjaman dan Anggota), yang berbicara dengan server basis data berisi tabel peminjaman, anggota, dan lainnya lewat RepositoriPeminjaman. Kelas domain tidak menyebut basis data; repositori yang menerjemahkan antara objek dan baris tabel."
+     "x": "Pengujian memeriksa hasil kerja. Aturan seperti \"merge hanya bila pipeline berhasil\" tidak menemukan cacat apa pun; yang dilakukannya adalah memastikan pengujian itu pasti dijalankan pada setiap perubahan. Dua hal ini berbeda, dan itulah inti bab ini."
     },
     {
      "t": "box",
-     "jenis": "catatan",
-     "judul": "Basis data relasional",
-     "x": "Data disimpan sebagai tabel: baris adalah satu fakta, kolom adalah satu ciri. Model relasional dirumuskan E. F. Codd pada 1970, dan bahasa aksesnya, SQL, kini standar ISO/IEC 9075. Basis data diajarkan semester depan, jadi di sini cukup tabel, baris, kolom, dan kunci."
-    }
-   ]
-  },
-  {
-   "judul": "Anomali pada satu tabel besar",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Percobaan pertama: semua hal dalam satu baris, yaitu id, anggota, surel, kode eksemplar, judul, dan pengarang. Budi muncul pada beberapa baris, begitu pula buku dan pengarangnya. Tiga masalah muncul."
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 190\"><title>Fakta anggota yang sama muncul di tiga baris tabel besar</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-toska\" x=\"20\" y=\"20\" width=\"50\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"45.0\" y=\"39.0\" text-anchor=\"middle\">id</text><rect class=\"isi-toska\" x=\"70\" y=\"20\" width=\"120\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"130.0\" y=\"39.0\" text-anchor=\"middle\">anggota</text><rect class=\"isi-toska\" x=\"190\" y=\"20\" width=\"130\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"255.0\" y=\"39.0\" text-anchor=\"middle\">surel</text><rect class=\"isi-toska\" x=\"320\" y=\"20\" width=\"120\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"380.0\" y=\"39.0\" text-anchor=\"middle\">kode</text><rect class=\"isi-toska\" x=\"440\" y=\"20\" width=\"160\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"520.0\" y=\"39.0\" text-anchor=\"middle\">judul</text><rect class=\"kotak\" x=\"20\" y=\"52\" width=\"50\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"45.0\" y=\"70.0\" text-anchor=\"middle\">1</text><rect class=\"isi-biru\" x=\"70\" y=\"52\" width=\"120\" height=\"26\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"130.0\" y=\"70.0\" text-anchor=\"middle\">Budi</text><rect class=\"isi-biru\" x=\"190\" y=\"52\" width=\"130\" height=\"26\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"255.0\" y=\"70.0\" text-anchor=\"middle\">budi@std</text><rect class=\"kotak\" x=\"320\" y=\"52\" width=\"120\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"380.0\" y=\"70.0\" text-anchor=\"middle\">EKS-0001</text><rect class=\"kotak\" x=\"440\" y=\"52\" width=\"160\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"520.0\" y=\"70.0\" text-anchor=\"middle\">Basis Data</text><rect class=\"kotak\" x=\"20\" y=\"82\" width=\"50\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"45.0\" y=\"100.0\" text-anchor=\"middle\">2</text><rect class=\"isi-biru\" x=\"70\" y=\"82\" width=\"120\" height=\"26\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"130.0\" y=\"100.0\" text-anchor=\"middle\">Budi</text><rect class=\"isi-biru\" x=\"190\" y=\"82\" width=\"130\" height=\"26\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"255.0\" y=\"100.0\" text-anchor=\"middle\">budi@std</text><rect class=\"kotak\" x=\"320\" y=\"82\" width=\"120\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"380.0\" y=\"100.0\" text-anchor=\"middle\">EKS-0107</text><rect class=\"kotak\" x=\"440\" y=\"82\" width=\"160\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"520.0\" y=\"100.0\" text-anchor=\"middle\">Soft. Eng.</text><rect class=\"kotak\" x=\"20\" y=\"112\" width=\"50\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"45.0\" y=\"130.0\" text-anchor=\"middle\">5</text><rect class=\"isi-biru\" x=\"70\" y=\"112\" width=\"120\" height=\"26\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"130.0\" y=\"130.0\" text-anchor=\"middle\">Budi</text><rect class=\"isi-biru\" x=\"190\" y=\"112\" width=\"130\" height=\"26\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"255.0\" y=\"130.0\" text-anchor=\"middle\">budi@std</text><rect class=\"kotak\" x=\"320\" y=\"112\" width=\"120\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"380.0\" y=\"130.0\" text-anchor=\"middle\">EKS-0230</text><rect class=\"kotak\" x=\"440\" y=\"112\" width=\"160\" height=\"26\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"520.0\" y=\"130.0\" text-anchor=\"middle\">Object Design</text><rect class=\"garis-putus\" x=\"65\" y=\"48\" width=\"260\" height=\"96\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"195\" y=\"168\" text-anchor=\"middle\">satu fakta (surel Budi) di tiga baris</text></svg>",
-     "caption": "Budi muncul pada tiga baris; surelnya tersimpan tiga kali"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Anomali",
-      "Kejadian",
-      "Akibat"
-     ],
-     "baris": [
-      [
-       "Anomali ubah",
-       "Budi mengganti surelnya; petugas memperbaiki satu baris padahal Budi muncul pada tiga baris",
-       "Dua surel untuk satu orang, dan tidak ada yang tahu mana yang benar"
-      ],
-      [
-       "Anomali sisip",
-       "Perpustakaan membeli buku baru dan ingin mencatat eksemplarnya sebelum ada yang meminjam",
-       "Buku tidak dapat dicatat tanpa peminjaman; jalan keluarnya data sampah"
-      ],
-      [
-       "Anomali hapus",
-       "Dewi mengembalikan buku dan petugas menghapus barisnya karena peminjaman selesai",
-       "Sistem kehilangan pengetahuan bahwa buku itu ada: eksemplar dan ketiga pengarangnya"
-      ]
-     ],
-     "caption": "Anomali ubah, sisip, dan hapus"
-    },
-    {
-     "t": "box",
-     "jenis": "penting",
-     "judul": "Sumber ketiganya",
-     "x": "Satu baris memuat tiga jenis fakta: fakta peminjaman, fakta anggota, dan fakta buku. Ubah berarti banyak tempat; sisip dan hapus saling terikat. Perbaikannya: satu fakta di satu tempat, bagian lain merujuknya. Tekniknya disebut normalisasi; teorinya di kuliah basis data."
-    },
-    {
-     "t": "box",
-     "jenis": "intuisi",
-     "judul": "Siapa menentukan siapa",
-     "x": "Jika A diketahui, apakah B pasti? Bila ya, B bergantung pada A. Contoh: id_anggota menentukan surel; kode_eksemplar menentukan buku, dan buku menentukan judul; id_pinjam menentukan anggota, eksemplar, tanggal, dan jatuh tempo."
-    },
-    {
-     "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 290\"><title>Hasil penguraian: anggota, peminjaman, eksemplar, buku, penulisan, pengarang, satu fakta di satu tempat</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"10\" y=\"20\" width=\"150\" height=\"90\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"85.0\" y=\"38\" text-anchor=\"middle\">anggota</text><line class=\"garis\" x1=\"10\" y1=\"46\" x2=\"160\" y2=\"46\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"18\" y=\"64\" text-anchor=\"start\">id  PK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"18\" y=\"82\" text-anchor=\"start\">nama</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"18\" y=\"100\" text-anchor=\"start\">surel</text><rect class=\"isi-kuning\" x=\"210\" y=\"20\" width=\"170\" height=\"162\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"295.0\" y=\"38\" text-anchor=\"middle\">peminjaman</text><line class=\"garis\" x1=\"210\" y1=\"46\" x2=\"380\" y2=\"46\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"218\" y=\"64\" text-anchor=\"start\">id  PK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"218\" y=\"82\" text-anchor=\"start\">id_anggota  FK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"218\" y=\"100\" text-anchor=\"start\">kode_eksemplar  FK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"218\" y=\"118\" text-anchor=\"start\">tanggal_pinjam</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"218\" y=\"136\" text-anchor=\"start\">jatuh_tempo</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"218\" y=\"154\" text-anchor=\"start\">tanggal_kembali  NULL</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"218\" y=\"172\" text-anchor=\"start\">status</text><rect class=\"isi-hijau\" x=\"430\" y=\"20\" width=\"130\" height=\"90\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"495.0\" y=\"38\" text-anchor=\"middle\">eksemplar</text><line class=\"garis\" x1=\"430\" y1=\"46\" x2=\"560\" y2=\"46\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"438\" y=\"64\" text-anchor=\"start\">kode  PK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"438\" y=\"82\" text-anchor=\"start\">isbn  FK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"438\" y=\"100\" text-anchor=\"start\">status</text><rect class=\"isi-ungu\" x=\"580\" y=\"20\" width=\"130\" height=\"72\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"645.0\" y=\"38\" text-anchor=\"middle\">buku</text><line class=\"garis\" x1=\"580\" y1=\"46\" x2=\"710\" y2=\"46\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"588\" y=\"64\" text-anchor=\"start\">isbn  PK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"588\" y=\"82\" text-anchor=\"start\">judul</text><rect class=\"isi-toska\" x=\"520\" y=\"150\" width=\"190\" height=\"90\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"615.0\" y=\"168\" text-anchor=\"middle\">penulisan</text><line class=\"garis\" x1=\"520\" y1=\"176\" x2=\"710\" y2=\"176\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"528\" y=\"194\" text-anchor=\"start\">isbn  PK, FK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"528\" y=\"212\" text-anchor=\"start\">id_pengarang  PK, FK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"528\" y=\"230\" text-anchor=\"start\">urutan</text><rect class=\"isi-ungu\" x=\"340\" y=\"190\" width=\"130\" height=\"72\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"405.0\" y=\"208\" text-anchor=\"middle\">pengarang</text><line class=\"garis\" x1=\"340\" y1=\"216\" x2=\"470\" y2=\"216\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"348\" y=\"234\" text-anchor=\"start\">id  PK</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"348\" y=\"252\" text-anchor=\"start\">nama</text><line class=\"garis\" x1=\"210\" y1=\"60\" x2=\"160\" y2=\"60\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"380\" y1=\"60\" x2=\"430\" y2=\"60\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"560\" y1=\"60\" x2=\"580\" y2=\"60\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"185\" y=\"52\" text-anchor=\"middle\">1:*</text><text class=\"teks-redup teks-kecil\" x=\"405\" y=\"52\" text-anchor=\"middle\">*:1</text><text class=\"teks-redup teks-kecil\" x=\"570\" y=\"52\" text-anchor=\"middle\">*:1</text><line class=\"garis\" x1=\"645\" y1=\"150\" x2=\"645\" y2=\"100\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"520\" y1=\"220\" x2=\"470\" y2=\"220\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"10\" y=\"235\" text-anchor=\"start\">Panah: dari kunci asing (FK) ke kunci primer (PK)</text><text class=\"teks-redup teks-kecil\" x=\"10\" y=\"255\" text-anchor=\"start\">yang dirujuk. Sisi banyak memegang kunci asing.</text></svg>",
-     "caption": "Hasil penguraian; membaca siapa meminjam apa kini butuh penggabungan (join)"
-    },
-    {
-     "t": "p",
-     "x": "Tiga anomali hilang. Harganya: membaca siapa meminjam apa memerlukan penggabungan (join) beberapa tabel."
-    },
-    {
-     "t": "contoh",
-     "judul": "Menguraikan tabel peminjaman alat",
-     "soal": "peminjaman_alat(id_pinjam, nim, nama_mahasiswa, prodi, kode_alat, nama_alat, lokasi_lab, tanggal_pinjam). Satu NIM menentukan nama dan prodi; satu kode alat menentukan nama alat dan lokasi lab. (a) Beri satu contoh tiap anomali. (b) Uraikan, dan tulis kunci primer dan kunci asing tiap tabel.",
-     "langkah": [
-      {
-       "judul": "(a) Anomali",
-       "x": "Ubah: prodi seorang mahasiswa berganti, harus diubah di semua barisnya. Sisip: alat baru tidak dapat dicatat sebelum ada yang meminjam. Hapus: bila satu-satunya peminjaman alat dihapus, nama dan lokasi alat hilang."
-      },
-      {
-       "judul": "(b) Ketergantungan",
-       "x": "nim menentukan nama dan prodi; kode_alat menentukan nama alat dan lokasi lab."
-      },
-      {
-       "judul": "(b) Hasil",
-       "x": "mahasiswa(nim PK, nama, prodi); alat(kode_alat PK, nama_alat, lokasi_lab); peminjaman_alat(id_pinjam PK, nim FK, kode_alat FK, tanggal_pinjam). Bila satu alat punya beberapa unit fisik, pisahkan jenis alat dan unit alat, seperti eksemplar dan buku."
-      }
-     ],
-     "jawaban": "Tiga tabel: mahasiswa, alat, dan peminjaman_alat dengan nim dan kode_alat sebagai kunci asing."
-    }
-   ]
-  },
-  {
-   "judul": "Dari kelas ke tabel",
-   "blok": [
-    {
-     "t": "tabel",
-     "kepala": [
-      "Jenis kelas",
-      "Tugasnya",
-      "Dipetakan?"
-     ],
-     "baris": [
-      [
-       "Entitas (entity)",
-       "Memegang data yang harus bertahan",
-       "Menjadi tabel: Anggota, Eksemplar, Peminjaman"
-      ],
-      [
-       "Batas (boundary)",
-       "Antarmuka dengan pengguna",
-       "Tidak: LayarSirkulasi"
-      ],
-      [
-       "Pengendali (controller)",
-       "Layanan yang mengatur alur",
-       "Tidak: LayananSirkulasi"
-      ]
-     ],
-     "caption": "Tiap kelas entitas punya tabel, atau alasan tertulis mengapa tidak disimpan ([[bab-11]])"
-    },
-    {
-     "t": "p",
-     "x": "Kelas entitas perpustakaan: Anggota (nama, surel, status, bolehPinjam(), hitungKeterlambatan()) dengan subkelas Mahasiswa (nim), Dosen (nip), dan Staf (nip); Peminjaman (tanggalPinjam, jatuhTempo, tanggalKembali, status); Eksemplar (kode, status); Buku (isbn, judul); Pengarang (nama); Denda (hariTerlambat, tarifPerHari, jumlah, tanggalLunas). Anggota 1 ke banyak Peminjaman; Eksemplar 1 ke banyak Peminjaman; Buku 1 ke banyak Eksemplar; Peminjaman 1 ke 0..1 Denda; Buku banyak ke banyak Pengarang."
+     "jenis": "analogi",
+     "judul": "Ujian dan pengawas ujian",
+     "x": "Memeriksa lembar jawaban adalah pemeriksaan hasil: ia menemukan jawaban yang salah. Memastikan ujian diadakan dengan pengawas, waktu yang sama, dan soal yang tidak bocor adalah aturan proses: ia tidak menemukan jawaban salah, tetapi membuat hasil pemeriksaan bisa dipercaya."
     },
     {
      "t": "list",
-     "judul": "Tiga catatan pada diagram kelas",
+     "judul": "Kualitas terhadap apa",
      "items": [
-      "Atribut turunan jumlahPinjamanAktif tidak digambar ulang. Disimpan atau dihitung adalah keputusan data, dibahas nanti.",
-      "Terlambat bukan kelas. Ia salah satu nilai status pada Peminjaman, dengan daur hidup dari mesin keadaan ([[bab-13]]).",
-      "Pengarang dulu atribut Buku. Karena bernilai banyak, ia menjadi tabel tersendiri. Model kelas dan model data harus tetap sepakat tentang nama dan isinya."
+      "Terhadap kebutuhan: karakteristik mutu ISO/IEC 25010:2023 yang relevan diturunkan menjadi KNF yang ukurannya dapat diperiksa (lihat [[bab-06]]). Contoh: kebijakan denda disimpan sebagai data, bukan ditanam di kode.",
+      "Terhadap kebutuhan tersirat yang belum tertulis. Contoh: dosen bebas denda. Bila tidak tertulis di SKPL, hanya validasi bersama pemangku kepentingan yang dapat menangkapnya."
      ]
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Pada model kelas",
-      "Menjadi",
-      "Contoh"
-     ],
-     "baris": [
-      [
-       "Kelas entitas",
-       "Satu tabel",
-       "Eksemplar menjadi eksemplar"
-      ],
-      [
-       "Atribut",
-       "Satu kolom (tipe, wajib isi)",
-       "jatuhTempo menjadi jatuh_tempo (tanggal, wajib)"
-      ],
-      [
-       "Identitas objek",
-       "Kunci primer",
-       "kode pada eksemplar"
-      ],
-      [
-       "Asosiasi 1 ke banyak",
-       "Kunci asing di sisi banyak",
-       "peminjaman.id_anggota"
-      ],
-      [
-       "Multiplisitas 0..1",
-       "Kolom boleh kosong (NULL)",
-       "tanggal_kembali"
-      ],
-      [
-       "Banyak ke banyak",
-       "Tabel penghubung, dua kunci asing",
-       "penulisan(isbn, id_pengarang)"
-      ],
-      [
-       "Atribut asosiasi",
-       "Kolom pada tabel penghubung",
-       "urutan pada penulisan"
-      ],
-      [
-       "Asosiasi 1 ke 0..1",
-       "Kunci asing sekaligus kunci primer",
-       "denda.id_peminjaman"
-      ],
-      [
-       "Generalisasi",
-       "Satu tabel, kolom jenis",
-       "anggota.jenis"
-      ],
-      [
-       "Kelas batas, pengendali, operasi",
-       "Tidak dipetakan",
-       "bolehPinjam() menjadi kode"
-      ]
-     ],
-     "caption": "Aturan pemetaan model kelas ke model data"
     },
     {
      "t": "banding",
      "kiri": {
-      "judul": "Benar",
+      "judul": "Sasaran 1: produk",
       "poin": [
-       "peminjaman.kode_eksemplar",
-       "Satu eksemplar, banyak peminjaman sepanjang umurnya"
+       "SKPL, DPPL, kode, test suite",
+       "Tujuannya menemukan cacat yang sudah ada"
       ]
      },
      "kanan": {
-      "judul": "Salah",
+      "judul": "Sasaran 2: proses",
       "poin": [
-       "eksemplar.id_peminjaman",
-       "Eksemplar hanya dapat punya satu peminjaman seumur hidupnya",
-       "Di sisi satu, sebuah sel harus memuat daftar: kembali ke tabel besar"
+       "Cara menulis kebutuhan, meninjau, menggabungkan, menyerahkan",
+       "Tujuannya mencegah cacat sejenis muncul lagi, atau memastikan cacat tertangkap sebelum sampai ke pengguna"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "judul": "Jaminan kualitas (SQA) dan kendali kualitas (QC)",
+   "blok": [
+    {
+     "t": "istilah",
+     "judul": "Istilah kualitas",
+     "items": [
+      {
+       "term": "Jaminan kualitas",
+       "en": "software quality assurance, SQA",
+       "arti": "Kegiatan yang memeriksa cara produk dibuat: aturan, standar, dan audit proses yang ditetapkan di depan supaya cara kerja tim menghasilkan produk yang memenuhi kebutuhan."
+      },
+      {
+       "term": "Kendali kualitas",
+       "en": "quality control, QC",
+       "arti": "Kegiatan yang memeriksa artefak yang sudah ada terhadap kebutuhannya: tinjauan, pengujian, pipeline."
+      },
+      {
+       "term": "Kemandirian",
+       "en": "independence",
+       "arti": "Prinsip bahwa pembuat artefak tidak boleh menjadi satu-satunya pihak yang menyatakan artefak itu baik."
+      },
+      {
+       "term": "Definition of Done (DoD)",
+       "arti": "Syarat yang harus dipenuhi sebelum sebuah pekerjaan boleh dianggap selesai; termasuk SQA."
+      }
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 230\"><title>SQA mengatur cara kerja sehingga QC pasti dijalankan; QC memeriksa artefak</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"20\" width=\"300\" height=\"64\" rx=\"10\"/><text class=\"teks tebal\" x=\"170.0\" y=\"49.0\" text-anchor=\"middle\">Jaminan kualitas (SQA)</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"170.0\" y=\"67.0\" text-anchor=\"middle\">memeriksa cara produk dibuat</text><rect class=\"isi-hijau\" x=\"400\" y=\"20\" width=\"300\" height=\"64\" rx=\"10\"/><text class=\"teks tebal\" x=\"550.0\" y=\"49.0\" text-anchor=\"middle\">Kendali kualitas (QC)</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"550.0\" y=\"67.0\" text-anchor=\"middle\">memeriksa produk yang sudah ada</text><rect class=\"kotak\" x=\"20\" y=\"120\" width=\"300\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"170.0\" y=\"152.0\" text-anchor=\"middle\">Aturan dan standar</text><text class=\"teks-redup teks-kecil\" x=\"170.0\" y=\"170.0\" text-anchor=\"middle\">DoD, standar koding, aturan merge</text><rect class=\"kotak\" x=\"400\" y=\"120\" width=\"300\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"550.0\" y=\"152.0\" text-anchor=\"middle\">Pemeriksaan artefak</text><text class=\"teks-redup teks-kecil\" x=\"550.0\" y=\"170.0\" text-anchor=\"middle\">tinjauan, unit test, pipeline</text><line class=\"garis\" x1=\"170\" y1=\"84\" x2=\"170\" y2=\"120\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"550\" y1=\"84\" x2=\"550\" y2=\"120\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M320,155 L400,155\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"145\" text-anchor=\"middle\">memastikan</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"215\" text-anchor=\"middle\">Bila SQA gagal: cacat sejenis terus muncul. Bila QC gagal: cacat tertentu lolos.</text></svg>",
+     "caption": "SQA mengatur cara kerja; QC memeriksa hasil kerja"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Dapur restoran",
+     "x": "SQA seperti SOP dapur: cuci tangan, suhu kulkas dicatat, resep baku, dan pemeriksaan berkala oleh pengawas. QC seperti mencicipi masakan dan memeriksa tiap piring sebelum keluar. SOP tanpa catatan bukti hanyalah tempelan di dinding; QC tanpa SOP bergantung pada siapa yang kebetulan bertugas."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "",
+      "Jaminan kualitas (SQA)",
+      "Kendali kualitas (QC)"
+     ],
+     "baris": [
+      [
+       "Sasaran",
+       "Proses: cara produk dibuat",
+       "Produk: artefak yang dihasilkan"
+      ],
+      [
+       "Pertanyaan",
+       "Apakah cara kerja kita akan menghasilkan produk yang memenuhi kebutuhan?",
+       "Apakah produk ini memenuhi kebutuhan?"
+      ],
+      [
+       "Waktu",
+       "Ditetapkan di depan, dijaga selama bekerja",
+       "Dijalankan pada artefak yang sudah ada"
+      ],
+      [
+       "Hasil",
+       "Aturan, standar, temuan audit proses",
+       "Daftar cacat, laporan uji, temuan tinjauan"
+      ],
+      [
+       "Bila gagal",
+       "Cacat sejenis terus muncul",
+       "Cacat tertentu lolos ke tahap berikut"
+      ]
+     ],
+     "caption": "Pembedaan menurut ISO 9000"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Dua cara menyusun",
+     "x": "SWEBOK V4.0 menempatkan SQA sebagai payung: proses SQA mencakup jaminan proses dan jaminan produk, dan V&V, pengujian, serta tinjauan teknis ada di dalamnya; SQA memastikan QC direncanakan dan dijalankan. ISO 9000 memisahkan keduanya supaya tujuannya tidak tercampur. Mata kuliah ini memakai pembedaan ISO 9000 untuk menggolongkan kegiatan tim."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Praktik yang sudah dijalankan tim",
+      "Golongan",
+      "Alasan"
+     ],
+     "baris": [
+      [
+       "Validasi SKPL bersama pemangku kepentingan",
+       "QC",
+       "Memeriksa artefak yang sudah ditulis"
+      ],
+      [
+       "Tinjauan rancangan dengan daftar periksa",
+       "QC",
+       "Memeriksa DPPL dan menghasilkan temuan"
+      ],
+      [
+       "Unit test, uji integrasi, uji sistem",
+       "QC",
+       "Memeriksa kode terhadap spesifikasi"
+      ],
+      [
+       "Pipeline yang menjalankan test suite",
+       "QC",
+       "Memeriksa produk pada tiap perubahan"
+      ],
+      [
+       "Definition of Done",
+       "SQA",
+       "Menetapkan syarat sebelum pekerjaan dianggap selesai"
+      ],
+      [
+       "Standar koding tim",
+       "SQA",
+       "Menetapkan cara menulis kode sebelum kode ditulis"
+      ],
+      [
+       "Aturan merge: pipeline berhasil + satu peninjau",
+       "SQA",
+       "Memastikan QC tidak dapat dilewati"
+      ],
+      [
+       "Larangan squash merge; AI-USAGE.md",
+       "SQA",
+       "Menjaga bukti tentang cara kode dibuat"
+      ],
+      [
+       "Audit konfigurasi fungsional dan fisik",
+       "SQA",
+       "Memeriksa bahwa klaim tentang versi didukung bukti"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Kemandirian pada tim kecil",
+     "x": "Organisasi besar, terutama di avionik dan perangkat medis, punya kelompok SQA mandiri yang melapor ke manajemen senior. Pada tim berlima prinsipnya tetap dipertahankan: pembuat artefak bukan satu-satunya yang menyatakan artefak itu baik. Wujudnya: peninjau MR bukan penulisnya, pipeline berjalan tanpa campur tangan penulis, dan peran koordinasi dirotasi."
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Aturan tanpa bukti",
+     "x": "Aturan SQA baru berarti bila ada bukti di repositori bahwa aturan itu dijalankan. Contoh aturan tanpa bukti: DoD berbunyi \"ditinjau satu anggota lain\" tetapi MR disetujui tanpa komentar dalam hitungan detik; standar koding menetapkan formatter tetapi formatter tidak dijalankan di pipeline; AI-USAGE.md ada tetapi isinya masih templat minggu pertama. Perbaikannya: buat aturan itu terperiksa otomatis, misalnya job formatter yang wajib lulus di pipeline, atau templat issue dengan kolom wajib."
+    },
+    {
+     "t": "contoh",
+     "judul": "Menggolongkan aturan dan memeriksa buktinya",
+     "soal": "Sebuah tim menulis aturan berikut di CONTRIBUTING.md, dan di sebelahnya tercatat apa yang terlihat di repositori. (a) Tiap MR ditinjau satu anggota lain; 14 dari 20 MR terakhir disetujui tanpa komentar, rata-rata 40 detik setelah dibuka. (b) Kode diformat sebelum commit; pipeline hanya berisi uji unit dan uji integrasi. (c) Issue cacat memuat langkah reproduksi; templat issue punya kolom wajib dan 9 dari 9 issue cacat memakainya. Golongkan tiap aturan dan nilai buktinya.",
+     "langkah": [
+      {
+       "judul": "Golongkan",
+       "x": "Ketiganya SQA: semuanya aturan tentang cara bekerja yang ditetapkan di depan, bukan pemeriksaan atas satu artefak tertentu."
+      },
+      {
+       "judul": "Nilai bukti (a)",
+       "x": "Bukti justru menunjukkan aturan tidak sungguh dijalankan: persetujuan 40 detik tanpa komentar bukan tinjauan."
+      },
+      {
+       "judul": "Nilai bukti (b)",
+       "x": "Tidak ada bukti: tidak ada job formatter di pipeline, jadi tidak ada yang memeriksa aturan ini."
+      },
+      {
+       "judul": "Nilai bukti (c)",
+       "x": "Bukti kuat: templat dengan kolom wajib dan seluruh issue cacat memakainya."
+      },
+      {
+       "judul": "Usulan",
+       "x": "Untuk (b), tambahkan job pemeriksa format yang wajib lulus sebelum merge. Dengan begitu aturan SQA dijaga oleh pemeriksaan QC otomatis."
+      }
+     ],
+     "jawaban": "Semua SQA; hanya (c) yang didukung bukti; (b) diperbaiki dengan job formatter wajib di pipeline"
+    },
+    {
+     "t": "box",
+     "jenis": "sering-keluar",
+     "judul": "Soal lama",
+     "x": "UAS 2005/06 dan 2006/07 menanyakan tujuan dan cara menjamin kualitas perangkat lunak (SQA). Jawab dengan pembedaan SQA dan QC, contoh praktik masing-masing, dan prinsip kemandirian."
+    }
+   ]
+  },
+  {
+   "judul": "Biaya kualitas: empat kategori dan pertukarannya",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 205\"><title>Model PAF: empat kategori biaya kualitas dalam dua kelompok</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"garis-putus\" x=\"20\" y=\"10\" width=\"330\" height=\"150\" rx=\"12\"/><text class=\"teks tebal teks-kecil\" x=\"185\" y=\"32\" text-anchor=\"middle\">Biaya kesesuaian (dikeluarkan di depan)</text><rect class=\"isi-biru\" x=\"40\" y=\"50\" width=\"140\" height=\"90\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"110.0\" y=\"92.0\" text-anchor=\"middle\">Pencegahan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"110.0\" y=\"110.0\" text-anchor=\"middle\">standar, kriteria</text><rect class=\"isi-biru\" x=\"190\" y=\"50\" width=\"140\" height=\"90\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"260.0\" y=\"92.0\" text-anchor=\"middle\">Penilaian</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"260.0\" y=\"110.0\" text-anchor=\"middle\">tinjauan, test</text><rect class=\"garis-putus\" x=\"370\" y=\"10\" width=\"330\" height=\"150\" rx=\"12\"/><text class=\"teks tebal teks-kecil\" x=\"535\" y=\"32\" text-anchor=\"middle\">Biaya ketidaksesuaian (akibat cacat)</text><rect class=\"isi-merah\" x=\"390\" y=\"50\" width=\"140\" height=\"90\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"460.0\" y=\"92.0\" text-anchor=\"middle\">Gagal internal</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"460.0\" y=\"110.0\" text-anchor=\"middle\">sebelum ke pengguna</text><rect class=\"isi-merah\" x=\"540\" y=\"50\" width=\"140\" height=\"90\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"610.0\" y=\"92.0\" text-anchor=\"middle\">Gagal eksternal</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"610.0\" y=\"110.0\" text-anchor=\"middle\">sesudah ke pengguna</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"190\" text-anchor=\"middle\">Menambah biaya kiri biasanya mengecilkan biaya kanan, tetapi biaya kanan jarang tercatat</text></svg>",
+     "caption": "Model PAF (prevention, appraisal, failure)"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Merawat motor",
+     "x": "Servis rutin adalah biaya pencegahan. Memeriksa rem dan ban sebelum mudik adalah biaya penilaian. Motor mogok di garasi sendiri adalah kegagalan internal: repot, tetapi tidak ada yang tahu. Motor mogok di jalan tol adalah kegagalan eksternal: biaya derek, terlambat, dan malu. Dua biaya pertama terlihat di depan; dua terakhir datang belakangan dan sering lebih besar."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kategori",
+      "Kelompok",
+      "Contoh pada sistem perpustakaan"
+     ],
+     "baris": [
+      [
+       "Pencegahan",
+       "Kesesuaian",
+       "Menyusun standar koding; menulis kriteria penerimaan KNF"
+      ],
+      [
+       "Penilaian",
+       "Kesesuaian",
+       "Tinjauan DPPL; menulis dan menjalankan test; waktu peninjau MR"
+      ],
+      [
+       "Kegagalan internal",
+       "Ketidaksesuaian",
+       "Memperbaiki hitung_denda setelah pipeline gagal"
+      ],
+      [
+       "Kegagalan eksternal",
+       "Ketidaksesuaian",
+       "Mengembalikan denda yang salah tagih; koreksi data manual"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Kategori mengikuti pemicunya",
+     "x": "Kegiatan yang sama bisa masuk kategori berbeda tergantung pemicunya. Test regresi untuk cacat #31 adalah kegagalan internal, karena dipicu cacat. Test KF-12 yang ditulis sebelum kode perpanjangan digabung adalah penilaian. Tinjauan DPPL adalah penilaian, sedangkan memperbaiki temuannya adalah kegagalan internal."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Terlihat di depan",
+      "poin": [
+       "Pencegahan dan penilaian",
+       "Berupa jam kerja, menit runner CI, waktu tinjauan",
+       "Yang pertama dipangkas ketika tenggat dekat"
+      ]
+     },
+     "kanan": {
+      "judul": "Tersebar di belakang",
+      "poin": [
+       "Kegagalan internal dan eksternal",
+       "\"Membereskan bug\" semalam sebelum demo jarang tercatat",
+       "Mulai mencatat lewat label issue cacat, tinjauan, dan uji"
+      ]
+     }
+    },
+    {
+     "t": "contoh",
+     "judul": "Menggolongkan jam kerja satu sprint",
+     "soal": "Catatan jam satu sprint: (1) menyusun daftar periksa tinjauan MR, 1 jam; (2) menulis test notifikasi jatuh tempo sebelum digabung, 3 jam; (3) memperbaiki jumlah di laporan bulanan setelah kepala perpustakaan menemukannya, 2,5 jam; (4) membaca dan mengomentari 6 MR, 2 jam; (5) mengulang pipeline yang gagal karena flaky test, 1,5 jam; (6) menulis ulang diagram sekuens yang memanggil komponen di luar diagram komponen, 3 jam; (7) mengajari anggota baru memakai fake repositori, 1 jam; (8) mengoreksi kuota 12 anggota di server uji coba perpustakaan, 2,5 jam. Baris 3 dan 8 terjadi setelah versi uji coba diserahkan. Golongkan dan jumlahkan.",
+     "langkah": [
+      {
+       "judul": "Pencegahan",
+       "x": "Baris 1 (daftar periksa disusun sebelum dipakai) dan 7 (pelatihan): 1 + 1 = 2 jam."
+      },
+      {
+       "judul": "Penilaian",
+       "x": "Baris 2 (test sebelum digabung) dan 4 (tinjauan MR): 3 + 2 = 5 jam."
+      },
+      {
+       "judul": "Kegagalan internal",
+       "x": "Baris 5 (flaky test adalah cacat pada test suite, ditangani sebelum ke pengguna) dan 6 (memperbaiki cacat rancangan): 1,5 + 3 = 4,5 jam."
+      },
+      {
+       "judul": "Kegagalan eksternal",
+       "x": "Baris 3 dan 8, karena cacatnya sudah sampai ke pengguna (versi uji coba sudah diserahkan): 2,5 + 2,5 = 5 jam."
+      },
+      {
+       "judul": "Usulan",
+       "x": "Kategori ketidaksesuaian terbesar adalah kegagalan eksternal (5 jam). Penilaian yang paling mungkin mengecilkannya: test untuk laporan bulanan dan aturan kuota sebelum diserahkan."
+      }
+     ],
+     "jawaban": "Pencegahan 2 jam, penilaian 5 jam, kegagalan internal 4,5 jam, kegagalan eksternal 5 jam (total 16 jam)"
+    }
+   ]
+  },
+  {
+   "judul": "Klaim \"cacat makin mahal makin lambat ditemukan\" perlu diperiksa",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Untuk membenarkan pencegahan dan penilaian dini, sering dikutip tabel yang menyatakan biaya perbaikan satu cacat melonjak dari ratusan dolar (ditemukan saat kebutuhan) menjadi belasan ribu dolar (ditemukan saat pemeliharaan). Tabel ini juga muncul di bahan kuliah 2025 dan biasanya dirujuk ke \"IBM Systems Sciences Institute\"."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Sumber",
+      "Yang sebenarnya dikatakan"
+     ],
+     "baris": [
+      [
+       "Boehm (1981)",
+       "Data proyek besar era 1970-an"
+      ],
+      [
+       "Boehm dan Basili (2001)",
+       "Setelah penyerahan perbaikan \"kerap 100 kali\" lebih mahal, tetapi untuk sistem kecil yang tidak kritis rasionya lebih dekat ke 5:1"
+      ],
+      [
+       "Bossavit (2015)",
+       "Data asal angka dolar di tabel itu tidak pernah terbit"
+      ],
+      [
+       "Menzies dkk. (2017)",
+       "171 proyek (2006–2014): usaha perbaikan pada tahap yang lebih lambat tidak naik secara konsisten atau substansial. Batasnya: semua proyek memakai satu metode proses (TSP); salah satu penjelasan yang mungkin adalah praktik seperti CI dan test regresi"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Yang tetap berlaku",
+     "x": "Cacat pada keputusan besar yang menyentuh banyak artefak tetap mahal diperbaiki belakangan, dan cacat yang lolos ke pengguna menambah biaya kegagalan eksternal. Yang tidak boleh dilakukan adalah mengutip satu kelipatan biaya sebagai hukum."
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "judul": "Tiga pertanyaan untuk setiap angka",
+     "items": [
+      "Dari data apa angka itu berasal, dan dapatkah data itu diperiksa?",
+      "Proyek seperti apa yang menghasilkannya, dan seberapa mirip dengan proyek kita?",
+      "Adakah studi lain yang menguji klaim yang sama dengan hasil berbeda?"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Utang teknis: pokok, bunga, dan jenisnya",
+   "blok": [
+    {
+     "t": "istilah",
+     "judul": "Istilah utang teknis",
+     "items": [
+      {
+       "term": "Utang teknis",
+       "en": "technical debt",
+       "arti": "Konstruksi rancangan atau implementasi yang menguntungkan dalam jangka pendek, tetapi membuat perubahan di masa depan lebih mahal atau tidak mungkin (Avgeriou dkk., 2016). Batasnya: sifat internal yang memengaruhi kemampuan pemeliharaan dan keluwesan."
+      },
+      {
+       "term": "Pokok",
+       "en": "principal",
+       "arti": "Biaya untuk melunasi sekarang, yaitu memperbaiki konstruksinya."
+      },
+      {
+       "term": "Bunga",
+       "en": "interest",
+       "arti": "Biaya tambahan setiap kali bagian itu disentuh. Bagian yang tidak pernah disentuh hampir tidak berbunga."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Utang kartu kredit",
+     "x": "Utang teknis mirip utang kartu kredit. Pokoknya adalah biaya untuk merapikan sekali. Bunganya adalah biaya tambahan yang dibayar setiap kali bagian itu disentuh lagi. Utang yang bagiannya tidak pernah disentuh lagi hampir tidak berbunga; utang di bagian yang tiap minggu diubah berbunga terus."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Bukan utang teknis",
+      "Seharusnya diperlakukan sebagai"
+     ],
+     "baris": [
+      [
+       "Fitur yang belum dibuat",
+       "Kebutuhan yang belum direalisasikan; masuk product backlog"
+      ],
+      [
+       "Cacat yang menimbulkan kegagalan",
+       "Alur cacat: issue, test regresi, perbaikan"
+      ],
+      [
+       "Kode yang tidak disukai tetapi tidak membuat perubahan apa pun lebih mahal",
+       "Selera, bukan utang"
+      ]
+     ]
+    },
+    {
+     "t": "contoh",
+     "judul": "Pokok dan bunga: pemeriksaan kuota di dua tempat",
+     "soal": "Pemeriksaan kuota peminjaman (KF-07) ditulis dua kali: di layanan sirkulasi dan di layar katalog. Hitung pokok dan nilai bunganya.",
+     "langkah": [
+      {
+       "judul": "Pokok",
+       "x": "Sekitar 2 jam: pindahkan pemeriksaan ke lapisan domain, buat layar katalog memanggilnya, tambah test integrasi lewat jalur katalog."
+      },
+      {
+       "judul": "Bunga",
+       "x": "Tinggi: tiap perubahan aturan kuota dikerjakan dua kali; satu tempat pernah terlewat dan menimbulkan issue #40; kuota dosen dan mahasiswa akan segera dibedakan, jadi bagian ini pasti disentuh lagi."
+      }
+     ],
+     "jawaban": "Pokok kecil, bunga tinggi: lunasi sekarang"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 235\"><title>Kuadran utang teknis Fowler: sengaja atau tidak, ceroboh atau bijak</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"150\" y=\"20\" width=\"540\" height=\"200\" rx=\"8\"/><line class=\"garis\" x1=\"420\" y1=\"20\" x2=\"420\" y2=\"220\"/><line class=\"garis\" x1=\"150\" y1=\"120\" x2=\"690\" y2=\"120\"/><text class=\"teks tebal teks-kecil\" x=\"285\" y=\"14\" text-anchor=\"middle\">Ceroboh</text><text class=\"teks tebal teks-kecil\" x=\"555\" y=\"14\" text-anchor=\"middle\">Bijak</text><text class=\"teks tebal teks-kecil\" x=\"75\" y=\"75\" text-anchor=\"middle\">Sengaja</text><text class=\"teks tebal teks-kecil\" x=\"75\" y=\"175\" text-anchor=\"middle\">Tidak sengaja</text><text class=\"teks teks-kecil\" x=\"285\" y=\"65\" text-anchor=\"middle\">Tak sempat merancang,</text><text class=\"teks teks-kecil\" x=\"285\" y=\"85\" text-anchor=\"middle\">langsung koding</text><text class=\"teks teks-kecil\" x=\"555\" y=\"65\" text-anchor=\"middle\">Rilis dulu, akibatnya ditanggung</text><text class=\"teks teks-kecil\" x=\"555\" y=\"85\" text-anchor=\"middle\">dan diperbaiki sprint berikut</text><text class=\"teks teks-kecil\" x=\"285\" y=\"165\" text-anchor=\"middle\">Tidak tahu prinsip</text><text class=\"teks teks-kecil\" x=\"285\" y=\"185\" text-anchor=\"middle\">rancangan yang baik</text><text class=\"teks teks-kecil\" x=\"555\" y=\"165\" text-anchor=\"middle\">Baru sekarang paham</text><text class=\"teks teks-kecil\" x=\"555\" y=\"185\" text-anchor=\"middle\">rancangan yang seharusnya</text></svg>",
+     "caption": "Kuadran utang teknis (Fowler, 2009)"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Utang yang muncul tanpa keputusan",
+     "x": "Utang tidak selalu dibuat dengan sengaja. Rancangan minggu 7 dapat tampak keliru di minggu 13 karena tim kini lebih memahami domain. Lingkungan juga dapat berubah walaupun kode tetap, misalnya pustaka berhenti dipelihara atau versi Python di pipeline mencapai akhir masa dukungan. Utang seperti ini tetap dicatat dan diputuskan dengan cara yang sama."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Jenis (menurut artefak)",
+      "Contoh pada sistem perpustakaan"
+     ],
+     "baris": [
+      [
+       "Kebutuhan",
+       "KF-09b memakai asumsi \"mulai hari ke-31\" sambil menunggu konfirmasi"
+      ],
+      [
+       "Arsitektur",
+       "LayananSirkulasi membaca atribut internal Anggota, padahal DPPL menetapkan antarmuka"
+      ],
+      [
+       "Rancangan",
+       "Pengingat jatuh tempo membaca jam sistem langsung, tanpa tanggal sebagai parameter"
+      ],
+      [
+       "Kode",
+       "Pemeriksaan kuota KF-07 ditulis di dua tempat"
+      ],
+      [
+       "Pengujian",
+       "Perpanjangan (KF-12) hanya diuji end-to-end di peramban"
+      ],
+      [
+       "Dokumentasi",
+       "DPPL belum diperbarui setelah komponen notifikasi dipecah dua"
+      ],
+      [
+       "Build dan ketergantungan",
+       "Versi pustaka tidak ditetapkan di berkas ketergantungan"
+      ]
+     ],
+     "caption": "Penggolongan Li, Avgeriou, dan Liang (2015)"
+    }
+   ]
+  },
+  {
+   "judul": "Mencatat dan memutuskan utang",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Isian butir utang",
+      "Contoh: pemeriksaan kuota ganda"
+     ],
+     "baris": [
+      [
+       "Lokasi",
+       "sirkulasi/layanan.py pinjam; antarmuka/katalog.py pinjam_dari_katalog"
+      ],
+      [
+       "Jenis",
+       "Kode (duplikasi aturan bisnis)"
+      ],
+      [
+       "Asal",
+       "Tidak sengaja; dua anggota, sprint yang sama"
+      ],
+      [
+       "Bunga",
+       "Tiap perubahan aturan kuota dikerjakan dua kali; sudah menimbulkan #40"
+      ],
+      [
+       "Pokok",
+       "Sekitar 2 jam, termasuk test integrasi"
+      ],
+      [
+       "Pemicu pelunasan",
+       "Sebelum kuota dosen dan mahasiswa dibedakan"
+      ]
+     ],
+     "caption": "Dicatat sebagai issue berlabel utang-teknis, di papan yang sama dengan fitur"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Keputusan",
+      "Kapan masuk akal"
+     ],
+     "baris": [
+      [
+       "Lunasi sekarang",
+       "Bunga tinggi (bagian itu segera disentuh) dan pokok kecil"
+      ],
+      [
+       "Jadwalkan",
+       "Bunga sedang, atau pokok cukup besar untuk masuk Sprint Planning; tetapkan pemicunya"
+      ],
+      [
+       "Biarkan",
+       "Bunga rendah: jarang atau tidak akan disentuh lagi, atau sistem akan diganti"
+      ]
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 248\"><title>Keputusan atas butir utang menurut besar bunga dan pokoknya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"240\" y=\"24\" text-anchor=\"middle\">pokok kecil</text><text class=\"teks-redup teks-kecil\" x=\"480\" y=\"24\" text-anchor=\"middle\">pokok besar</text><text class=\"teks-redup teks-kecil\" x=\"110\" y=\"68\" text-anchor=\"end\">bunga tinggi</text><rect class=\"isi-hijau\" x=\"124\" y=\"36\" width=\"232\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"240.0\" y=\"67.0\" text-anchor=\"middle\">Lunasi sekarang</text><rect class=\"isi-kuning\" x=\"364\" y=\"36\" width=\"232\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"480.0\" y=\"67.0\" text-anchor=\"middle\">Jadwalkan</text><text class=\"teks-redup teks-kecil\" x=\"110\" y=\"128\" text-anchor=\"end\">bunga sedang</text><rect class=\"isi-kuning\" x=\"124\" y=\"96\" width=\"232\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"240.0\" y=\"127.0\" text-anchor=\"middle\">Jadwalkan</text><rect class=\"isi-kuning\" x=\"364\" y=\"96\" width=\"232\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"480.0\" y=\"127.0\" text-anchor=\"middle\">Jadwalkan</text><text class=\"teks-redup teks-kecil\" x=\"110\" y=\"188\" text-anchor=\"end\">bunga rendah</text><rect class=\"kotak\" x=\"124\" y=\"156\" width=\"232\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"240.0\" y=\"187.0\" text-anchor=\"middle\">Biarkan</text><rect class=\"kotak\" x=\"364\" y=\"156\" width=\"232\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"480.0\" y=\"187.0\" text-anchor=\"middle\">Biarkan</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"236\" text-anchor=\"middle\">bunga: seberapa sering bagian itu akan disentuh; pokok: biaya merapikannya</text></svg>",
+     "caption": "Bunga menentukan baris, pokok menentukan kolom. Jadwalkan berarti masuk Sprint Planning dengan pemicu yang jelas; biarkan masuk akal bila bagian itu jarang disentuh atau sistemnya akan diganti"
+    },
+    {
+     "t": "list",
+     "judul": "Pelunasan sebagai pekerjaan biasa",
+     "items": [
+      "Sisihkan porsi tetap dari kapasitas tiap sprint untuk melunasi utang; besarnya diputuskan tim.",
+      "Tidak menunggu sprint khusus perbaikan.",
+      "Butir utang dibahas pada Sprint Planning dan ditimbang bersama fitur."
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Utang dan asisten koding AI",
+     "x": "Laporan DORA 2025 menemukan throughput naik bersama instabilitas. He dkk. (2026) menemukan kecepatan naik besar tetapi sementara, sedangkan peringatan analisis statis dan kompleksitas kode naik dan menetap, dan menurut penulisnya itulah faktor utama perlambatan berikutnya. Batasnya: studi pada proyek sumber terbuka, dan alatnya berubah lebih cepat dari studinya, jadi arah risikonya dapat dipakai tetapi besarannya belum. Kendali SQA-nya: peninjau benar-benar membaca kode, analisis statis di pipeline, dan AI-USAGE.md."
+    },
+    {
+     "t": "contoh",
+     "judul": "Memilah utang di dua modul",
+     "soal": "Modul notifikasi/pengingat.py diubah 5 kali sejak minggu 11 dan pustakawan sudah 2 kali minta kalimatnya diubah. Isinya: fungsi kirim_pengingat memanggil date.today() langsung, lalu menyusun pesan dengan menyambung string dan menuliskan \"Denda Rp1.000/hari\" langsung di kalimat, padahal denda disimpan sebagai data (KNF-04) dan dosen bebas denda (KF-09a). Modul laporan/bulanan.py belum pernah diubah sejak minggu 11, hanya dijalankan sebulan sekali, isinya 80 baris kueri salinan laporan harian dengan variabel x1 sampai x9. Temukan butir utang, satu hal yang bukan utang, dan putuskan.",
+     "langkah": [
+      {
+       "judul": "Butir 1: tanggal dari jam sistem",
+       "x": "Jenis rancangan: date.today() dipanggil langsung sehingga sulit diuji. Bunga tinggi karena modul sering diubah. Keputusan: lunasi sekarang dengan menjadikan tanggal parameter."
+      },
+      {
+       "judul": "Butir 2: tarif denda di kalimat",
+       "x": "Tarif tertanam di teks pesan, padahal denda adalah data dan dosen bebas denda. Ini sebenarnya sudah menimbulkan kegagalan bagi dosen (pesan menyebut denda), jadi bagian itu diperlakukan sebagai cacat; sisanya, teks pesan yang tertanam di kode, adalah utang rancangan berbunga tinggi karena pustakawan terus meminta perubahan kalimat. Keputusan: lunasi sekarang."
+      },
+      {
+       "judul": "Butir 3: laporan bulanan hasil salinan",
+       "x": "Jenis kode: duplikasi kueri dan nama variabel tidak bermakna. Bunga rendah karena modul tidak pernah disentuh. Keputusan: biarkan, atau jadwalkan dengan pemicu \"sebelum laporan bulanan diubah\"."
+      },
+      {
+       "judul": "Bukan utang",
+       "x": "Nama variabel x1–x9 yang sekadar tidak disukai, selama tidak ada yang perlu mengubah modul itu, lebih dekat ke selera daripada utang; yang membuatnya berbunga hanyalah perubahan di masa depan."
+      }
+     ],
+     "jawaban": "Utamakan berdasarkan bunga, bukan seberapa buruk kodenya: pengingat dilunasi sekarang, laporan bulanan dibiarkan atau dijadwalkan dengan pemicu"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Kesalahan yang berulang",
+     "x": "Menyamakan SQA dengan pengujian; aturan tertulis tanpa bukti di repositori; mengutip kelipatan biaya perbaikan sebagai hukum; menyebut semua kode yang tidak disukai, cacat, atau fitur yang belum dibuat sebagai utang; mencatat utang tanpa pemicu pelunasan; memutuskan berdasarkan keburukan kode, bukan besarnya bunga."
+    }
+   ]
+  },
+  {
+   "judul": "Memilih dan mempertahankan: dua pekerjaan berbeda",
+   "blok": [
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Lanjutan: Memilih dan mempertahankan model proses",
+     "x": "[[bab-01]] memperkenalkan model proses dan empat sumbu pembedanya; bagian lain bab ini memisahkan SQA dan QC. Bab ini memakai keduanya untuk menulis justifikasi model proses yang dapat diperiksa. [[bab-15]] memakai cara menilai yang sama untuk keputusan etis."
+    },
+    {
+     "t": "p",
+     "x": "Di [[bab-01]] model proses dibedakan dengan empat sumbu. Di awal semester tim menulis dua kalimat: mengapa model ini, dan mengapa bukan alternatif terdekat. Bab ini mengajarkan cara menulis alasan itu dengan benar, sehingga dapat diperiksa orang lain."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Memilih",
+      "poin": [
+       "Mencocokkan karakteristik proyek dengan nilai tiap sumbu"
+      ]
+     },
+     "kanan": {
+      "judul": "Mempertahankan",
+      "poin": [
+       "Memperlihatkan bahwa alternatif terdekat kalah pada karakteristik yang sama",
+       "Mengakui risiko pilihan sendiri"
       ]
      }
     },
     {
      "t": "box",
-     "jenis": "intuisi",
-     "judul": "Banyak ke banyak: buku dan pengarang",
-     "x": "Satu buku punya beberapa pengarang dan satu pengarang menulis beberapa buku, sehingga dibutuhkan tabel penghubung penulisan(isbn, id_pengarang, urutan). Satu baris penulisan adalah satu pasangan buku dan pengarang; urutan milik asosiasi, bukan milik buku atau pengarang."
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Generalisasi",
-     "x": "Basis data relasional tidak mengenal pewarisan. Di sini dipakai satu tabel anggota dengan kolom jenis; nim atau nip dibiarkan kosong bila tidak berlaku."
-    },
-    {
-     "t": "box",
-     "jenis": "penting",
-     "judul": "Aturan sebagai data",
-     "x": "Kode yang menulis if jenis sama dengan MAHASISWA maka batas 10 membuat setiap perubahan kebijakan berarti mengubah dan menyebar ulang program. Sebagai data, cukup ubah satu baris tabel kebijakan_pinjam (jenis, kuota, masa_pinjam_hari: mahasiswa 10 dan 14, dosen 5 dan 30, staf 5 dan 14) atau tarif_denda (berlaku_mulai, tarif_per_hari: 2026-01-01 dan 1000). Nilai-nilai ini asumsi contoh."
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Skema perpustakaan: sembilan tabel",
-     "x": "kebijakan_pinjam, tarif_denda, anggota, peminjaman, eksemplar, buku, pengarang, penulisan, dan denda. Kebijakan dan tarif tanpa kunci asing dan dibaca menurut tanggal. Tiap tabel berasal dari kelas, asosiasi, atau aturan domain; tabel tanpa asal perlu dipertanyakan."
-    },
-    {
-     "t": "contoh",
-     "judul": "Memetakan model kelas pesanan",
-     "soal": "Pelanggan (nama, surel) memiliki banyak Pesanan (tanggal, status). Satu pesanan memuat banyak Produk; tiap kemunculan punya jumlah dan harga satuan saat dipesan. Tiap pesanan memiliki paling banyak satu Pembayaran (tanggal, jumlah). Petakan ke tabel dengan kunci primer dan kunci asing.",
-     "langkah": [
-      {
-       "judul": "Entitas dan 1 ke banyak",
-       "x": "pelanggan(id PK, nama, surel); pesanan(id PK, id_pelanggan FK, tanggal, status); produk(id PK, nama, ...)."
-      },
-      {
-       "judul": "Banyak ke banyak dengan atribut asosiasi",
-       "x": "item_pesanan(id_pesanan FK, id_produk FK, jumlah, harga_satuan, PK (id_pesanan, id_produk)). harga_satuan disalin saat dipesan karena harga produk dapat berubah."
-      },
-      {
-       "judul": "1 ke 0..1",
-       "x": "pembayaran(id PK, id_pesanan FK, tanggal, jumlah). Paling banyak satu pembayaran: id_pesanan pada pembayaran tidak boleh kembar."
-      }
-     ],
-     "jawaban": "Lima tabel: pelanggan, pesanan, produk, item_pesanan, pembayaran."
-    }
-   ]
-  },
-  {
-   "judul": "Batasan, keadaan, dan transaksi",
-   "blok": [
-    {
-     "t": "box",
-     "jenis": "definisi",
-     "judul": "Batasan (constraint)",
-     "x": "Aturan domain yang ditulis sekali dan ditegakkan untuk semua program yang mengakses basis data. Jenisnya: PRIMARY KEY (identitas baris), FOREIGN KEY (rujukan harus ada), NOT NULL (wajib terisi), UNIQUE (tidak boleh kembar), dan CHECK (syarat atas nilai)."
-    },
-    {
-     "t": "kode",
-     "bahasa": "sql",
-     "x": "CREATE TABLE peminjaman (\n  id              INTEGER PRIMARY KEY,\n  id_anggota      INTEGER NOT NULL REFERENCES anggota(id),\n  kode_eksemplar  TEXT    NOT NULL REFERENCES eksemplar(kode),\n  tanggal_pinjam  DATE    NOT NULL,\n  jatuh_tempo     DATE    NOT NULL,\n  tanggal_kembali DATE,\n  status          TEXT    NOT NULL DEFAULT 'berjalan'\n    CHECK (status IN ('berjalan', 'terlambat', 'selesai', 'hilang'))\n);",
-     "caption": "Ilustrasi saja; SQL belum diajarkan. Daur hidup Peminjaman menjadi kolom status dengan nilai awal berjalan, dan CHECK menolak nilai yang bukan keadaan. Larangan kembali dari Selesai ke Berjalan tetap tugas kode"
-    },
-    {
-     "t": "box",
-     "jenis": "intuisi",
-     "judul": "Keadaan yang harus bertahan menjadi kolom",
-     "x": "Daur hidup Peminjaman dari [[bab-13]]: berjalan, terlambat, selesai, hilang menjadi nilai kolom status pada peminjaman dengan nilai awal berjalan. Basis data hanya menolak nilai yang bukan keadaan; aturan transisi antarkeadaan tetap dijaga program."
+     "jenis": "analogi",
+     "judul": "Memilih jurusan",
+     "x": "Memilih jurusan berarti mencocokkan minat dan kemampuan dengan jurusan yang ada. Mempertahankan pilihan berarti menjelaskan mengapa bukan jurusan sebelah yang paling mirip, misalnya mengapa Informatika dan bukan Sistem Teknologi Informasi. Membandingkan dengan jurusan yang jauh berbeda tidak menguji apa pun."
     },
     {
      "t": "list",
      "urut": true,
-     "judul": "Transaksi meminjam buku",
+     "judul": "Empat sumbu pembeda (ulangan dari bab 2)",
      "items": [
-      "Memeriksa kuota anggota.",
-      "Mengubah eksemplar.status dari tersedia menjadi dipinjam.",
-      "Menambah satu baris pada peminjaman."
+      "Kadens: berapa lama satu putaran penuh keenam persoalan?",
+      "Unit komitmen: apa yang dibekukan, dan kapan?",
+      "Ketidakpastian dilunasi: lewat analisis di depan, atau umpan balik dari artefak yang berjalan?",
+      "Bukti kemajuan: dokumen yang disetujui, atau Increment yang berjalan?"
      ]
     },
     {
-     "t": "kode",
-     "bahasa": "sql",
-     "x": "BEGIN;\nUPDATE eksemplar SET status = 'dipinjam' WHERE kode = 'EKS-0001';\nINSERT INTO peminjaman (id_anggota, kode_eksemplar, tanggal_pinjam, jatuh_tempo)\n  VALUES (1, 'EKS-0001', '2026-11-01', '2026-11-15');\nCOMMIT;",
-     "caption": "Bila INSERT gagal, UPDATE dibatalkan sehingga eksemplar tetap tersedia (diuji dengan SQLite); pemeriksaan kuota dilakukan di luar SQL ini"
+     "t": "tabel",
+     "kepala": [
+      "Model",
+      "Kadens",
+      "Unit komitmen",
+      "Ketidakpastian dilunasi",
+      "Bukti kemajuan"
+     ],
+     "baris": [
+      [
+       "Waterfall",
+       "Satu putaran",
+       "Seluruh lingkup",
+       "Analisis di depan",
+       "Dokumen disetujui"
+      ],
+      [
+       "Inkremental",
+       "Per irisan",
+       "Seluruh lingkup",
+       "Sebagian umpan balik",
+       "Subset berjalan"
+      ],
+      [
+       "Spiral",
+       "Menurut risiko",
+       "Satu iterasi",
+       "Umpan balik, urut risiko",
+       "Risiko yang lunas"
+      ],
+      [
+       "Scrum",
+       "Timebox ≤ 1 bulan",
+       "Sprint Goal saja",
+       "Umpan balik tiap putaran",
+       "Increment ber-DoD"
+      ],
+      [
+       "Continuous delivery",
+       "Per perubahan",
+       "Satu perubahan",
+       "Umpan balik dari produksi",
+       "Perubahan sehat"
+      ]
+     ],
+     "caption": "V-model tidak dicantumkan karena nilainya pada keempat sumbu sama dengan waterfall"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 270\"><title>Waterfall, Scrum, dan continuous delivery pada empat sumbu pembeda</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"55\" text-anchor=\"start\">Kadens</text><line class=\"garis\" x1=\"180\" y1=\"50\" x2=\"620\" y2=\"50\"/><text class=\"teks-redup teks-kecil\" x=\"180\" y=\"74\" text-anchor=\"start\">satu putaran</text><text class=\"teks-redup teks-kecil\" x=\"620\" y=\"74\" text-anchor=\"end\">per perubahan</text><circle class=\"kotak\" cx=\"180.0\" cy=\"50\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"180.0\" y=\"54\" text-anchor=\"middle\">W</text><circle class=\"isi-kuning\" cx=\"496.8\" cy=\"50\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"496.8\" y=\"54\" text-anchor=\"middle\">S</text><circle class=\"kotak\" cx=\"620.0\" cy=\"50\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"620.0\" y=\"54\" text-anchor=\"middle\">CD</text><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"111\" text-anchor=\"start\">Unit komitmen</text><line class=\"garis\" x1=\"180\" y1=\"106\" x2=\"620\" y2=\"106\"/><text class=\"teks-redup teks-kecil\" x=\"180\" y=\"130\" text-anchor=\"start\">seluruh lingkup</text><text class=\"teks-redup teks-kecil\" x=\"620\" y=\"130\" text-anchor=\"end\">satu perubahan</text><circle class=\"kotak\" cx=\"180.0\" cy=\"106\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"180.0\" y=\"110\" text-anchor=\"middle\">W</text><circle class=\"isi-kuning\" cx=\"496.8\" cy=\"106\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"496.8\" y=\"110\" text-anchor=\"middle\">S</text><circle class=\"kotak\" cx=\"620.0\" cy=\"106\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"620.0\" y=\"110\" text-anchor=\"middle\">CD</text><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"167\" text-anchor=\"start\">Ketidakpastian</text><line class=\"garis\" x1=\"180\" y1=\"162\" x2=\"620\" y2=\"162\"/><text class=\"teks-redup teks-kecil\" x=\"180\" y=\"186\" text-anchor=\"start\">analisis di depan</text><text class=\"teks-redup teks-kecil\" x=\"620\" y=\"186\" text-anchor=\"end\">umpan balik produksi</text><circle class=\"kotak\" cx=\"180.0\" cy=\"162\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"180.0\" y=\"166\" text-anchor=\"middle\">W</text><circle class=\"isi-kuning\" cx=\"496.8\" cy=\"162\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"496.8\" y=\"166\" text-anchor=\"middle\">S</text><circle class=\"kotak\" cx=\"620.0\" cy=\"162\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"620.0\" y=\"166\" text-anchor=\"middle\">CD</text><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"223\" text-anchor=\"start\">Bukti kemajuan</text><line class=\"garis\" x1=\"180\" y1=\"218\" x2=\"620\" y2=\"218\"/><text class=\"teks-redup teks-kecil\" x=\"180\" y=\"242\" text-anchor=\"start\">dokumen disetujui</text><text class=\"teks-redup teks-kecil\" x=\"620\" y=\"242\" text-anchor=\"end\">perubahan sehat</text><circle class=\"kotak\" cx=\"180.0\" cy=\"218\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"180.0\" y=\"222\" text-anchor=\"middle\">W</text><circle class=\"isi-kuning\" cx=\"496.8\" cy=\"218\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"496.8\" y=\"222\" text-anchor=\"middle\">S</text><circle class=\"kotak\" cx=\"620.0\" cy=\"218\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"620.0\" y=\"222\" text-anchor=\"middle\">CD</text><text class=\"teks-redup teks-kecil\" x=\"400\" y=\"22\" text-anchor=\"middle\">W = waterfall, S = Scrum, CD = continuous delivery</text></svg>",
+     "caption": "Posisi hanya urutan, bukan ukuran. Waterfall selalu di ujung kiri, continuous delivery di ujung kanan, dan Scrum di antaranya dengan kadens timebox paling lama satu bulan dan komitmen pada Sprint Goal"
+    },
+    {
+     "t": "istilah",
+     "judul": "Istilah",
+     "items": [
+      {
+       "term": "Plan-driven",
+       "arti": "Pendekatan yang melunasi ketidakpastian lewat analisis dan perencanaan di depan, dengan komitmen besar dan dokumen sebagai bukti kemajuan (mis. waterfall, V-model)."
+      },
+      {
+       "term": "Agile",
+       "arti": "Pendekatan yang melunasi ketidakpastian lewat umpan balik dari artefak yang berjalan, dengan komitmen kecil per putaran (mis. Scrum)."
+      },
+      {
+       "term": "Pendekatan gabungan",
+       "en": "hybrid",
+       "arti": "Gabungan nilai sumbu dari lebih dari satu model, per bagian sistem atau per sumbu, yang dipilih dengan alasan."
+      },
+      {
+       "term": "Justifikasi model proses",
+       "arti": "Alasan tertulis memilih model, berisi lima unsur, yang dapat diperiksa pembaca terhadap kasus."
+      },
+      {
+       "term": "Alternatif terdekat",
+       "arti": "Model lain yang paling mungkin dipilih untuk kasus yang sama; pembanding yang benar-benar menguji pilihan."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Sumbu tidak bebas",
+     "x": "Komitmen besar cenderung berpasangan dengan analisis di depan, dan komitmen kecil dengan umpan balik. Tabel dipakai untuk membedakan model, bukan sebagai empat tombol yang boleh diatur sesuka hati."
+    }
+   ]
+  },
+  {
+   "judul": "Letak pemeriksaan kualitas pada tiap model",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Memakai pembedaan SQA dan QC dari bagian lain bab ini, tiap model dapat dicirikan dari di mana pemeriksaan produk terjadi dan aturan apa yang menjaganya."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Model",
+      "Letak utama QC",
+      "Bentuk utama SQA"
+     ],
+     "baris": [
+      [
+       "Waterfall",
+       "Gerbang tinjauan dokumen tiap fase; pengujian menjelang penyerahan",
+       "Persetujuan formal di tiap gerbang"
+      ],
+      [
+       "V-model",
+       "Sama, dengan tiap tingkat pengujian dipasangkan ke artefak rancangan",
+       "Aturan pemasangan; jejak audit per fase"
+      ],
+      [
+       "Inkremental",
+       "Pengujian tiap irisan sebelum diserahkan",
+       "Rencana irisan yang dikunci di awal"
+      ],
+      [
+       "Spiral",
+       "Analisis risiko di awal putaran; evaluasi di akhir putaran",
+       "Gerbang \"lanjut atau hentikan\""
+      ],
+      [
+       "Scrum",
+       "Pemeriksaan DoD pada tiap Increment; Sprint Review",
+       "DoD itu sendiri; Sprint Retrospective"
+      ],
+      [
+       "Continuous delivery",
+       "Pipeline pada tiap perubahan; pemantauan produksi",
+       "Aturan merge dan rilis otomatis"
+      ]
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 226\"><title>Kapan cacat kebutuhan terlihat pada waterfall dan pada Scrum</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"28\" text-anchor=\"start\">Waterfall</text><rect class=\"kotak\" x=\"20\" y=\"40\" width=\"150\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"95.0\" y=\"63.0\" text-anchor=\"middle\">Kebutuhan</text><rect class=\"isi-ungu\" x=\"173\" y=\"36\" width=\"10\" height=\"44\" rx=\"3\"/><rect class=\"kotak\" x=\"186\" y=\"40\" width=\"150\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"261.0\" y=\"63.0\" text-anchor=\"middle\">Rancangan</text><rect class=\"isi-ungu\" x=\"339\" y=\"36\" width=\"10\" height=\"44\" rx=\"3\"/><rect class=\"kotak\" x=\"352\" y=\"40\" width=\"150\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"427.0\" y=\"63.0\" text-anchor=\"middle\">Konstruksi</text><rect class=\"isi-ungu\" x=\"505\" y=\"36\" width=\"10\" height=\"44\" rx=\"3\"/><rect class=\"isi-merah\" x=\"518\" y=\"40\" width=\"150\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"593.0\" y=\"63.0\" text-anchor=\"middle\">Pengujian</text><text class=\"teks-redup teks-kecil\" x=\"352\" y=\"100\" text-anchor=\"middle\">gerbang tinjauan dokumen; cacat kebutuhan yang lolos baru terlihat saat pengujian</text><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"140\" text-anchor=\"start\">Scrum</text><rect class=\"isi-hijau\" x=\"20\" y=\"152\" width=\"100\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"70.0\" y=\"175.0\" text-anchor=\"middle\">Sprint 1</text><rect class=\"kotak\" x=\"130\" y=\"152\" width=\"100\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"180.0\" y=\"175.0\" text-anchor=\"middle\">Sprint 2</text><rect class=\"kotak\" x=\"240\" y=\"152\" width=\"100\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"290.0\" y=\"175.0\" text-anchor=\"middle\">Sprint 3</text><rect class=\"kotak\" x=\"350\" y=\"152\" width=\"100\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"400.0\" y=\"175.0\" text-anchor=\"middle\">Sprint 4</text><rect class=\"kotak\" x=\"460\" y=\"152\" width=\"100\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"510.0\" y=\"175.0\" text-anchor=\"middle\">Sprint 5</text><rect class=\"kotak\" x=\"570\" y=\"152\" width=\"100\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"620.0\" y=\"175.0\" text-anchor=\"middle\">Sprint 6</text><text class=\"teks-redup teks-kecil\" x=\"352\" y=\"212\" text-anchor=\"middle\">Sprint Review tiap akhir sprint; cacat kebutuhan terlihat paling lambat di review pertama</text></svg>",
+     "caption": "Merah dan hijau menandai saat cacat kebutuhan yang lolos tinjauan akhirnya terlihat. Selisih biayanya bergantung pada proyek, tetapi selisih waktunya selalu ada"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Waterfall",
+      "poin": [
+       "Cacat kebutuhan paling cepat terlihat saat tinjauan SKPL",
+       "Bila lolos, baru terlihat pada fase pengujian"
+      ]
+     },
+     "kanan": {
+      "judul": "Scrum",
+      "poin": [
+       "Cacat kebutuhan paling lambat terlihat pada Sprint Review setelah kebutuhan itu direalisasikan"
+      ]
+     }
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "x": "Selisih biaya perbaikannya tidak tetap dan bergantung pada jenis proyek (lihat bagian lain bab ini), tetapi selisih waktu sampai cacat terlihat tetap ada dan boleh dipakai sebagai alasan dalam justifikasi."
+    }
+   ]
+  },
+  {
+   "judul": "Karakteristik proyek yang menentukan pilihan",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Faktor (Boehm dan Turner, 2003)",
+      "Condong ke agile bila",
+      "Condong ke plan-driven bila"
+     ],
+     "baris": [
+      [
+       "Ukuran",
+       "Tim kecil",
+       "Banyak tim atau organisasi"
+      ],
+      [
+       "Kekritisan",
+       "Akibat kegagalan: hilang kenyamanan atau uang yang dapat dipulihkan",
+       "Akibat kegagalan: hilang banyak uang atau nyawa"
+      ],
+      [
+       "Dinamika",
+       "Banyak kebutuhan berubah tiap bulan",
+       "Sedikit kebutuhan berubah"
+      ],
+      [
+       "Personel",
+       "Banyak anggota mampu menyesuaikan metode",
+       "Lebih banyak yang perlu langkah tertulis"
+      ],
+      [
+       "Budaya",
+       "Nyaman dengan keleluasaan",
+       "Nyaman dengan aturan yang jelas"
+      ]
+     ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 132\"><title>Faktor proyek menarik ke arah agile atau plan-driven</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"40\" y1=\"60\" x2=\"680\" y2=\"60\"/><text class=\"teks tebal teks-kecil\" x=\"40\" y=\"40\" text-anchor=\"start\">Agile</text><text class=\"teks tebal teks-kecil\" x=\"680\" y=\"40\" text-anchor=\"end\">Plan-driven</text><circle class=\"isi-hijau\" cx=\"100\" cy=\"60\" r=\"6\"/><text class=\"teks teks-kecil\" x=\"100\" y=\"88\" text-anchor=\"middle\">tim kecil</text><circle class=\"isi-hijau\" cx=\"220\" cy=\"60\" r=\"6\"/><text class=\"teks teks-kecil\" x=\"220\" y=\"88\" text-anchor=\"middle\">kebutuhan sering berubah</text><circle class=\"isi-hijau\" cx=\"360\" cy=\"60\" r=\"6\"/><text class=\"teks teks-kecil\" x=\"360\" y=\"88\" text-anchor=\"middle\">budaya leluasa</text><circle class=\"isi-merah\" cx=\"470\" cy=\"60\" r=\"6\"/><text class=\"teks teks-kecil\" x=\"470\" y=\"88\" text-anchor=\"middle\">nyawa dipertaruhkan</text><circle class=\"isi-merah\" cx=\"600\" cy=\"60\" r=\"6\"/><text class=\"teks teks-kecil\" x=\"600\" y=\"88\" text-anchor=\"middle\">banyak tim, regulasi</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"118\" text-anchor=\"middle\">Proyek nyata jarang di satu ujung: faktor yang tercampur → gabungan yang dipandu analisis risiko</text></svg>",
+     "caption": "Kecenderungan, bukan aturan"
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "x": "Lima faktor ini menunjukkan kecenderungan. Proyek nyata jarang berada sepenuhnya di satu sisi; bila faktornya tercampur, Boehm dan Turner sendiri menyarankan gabungan yang dipandu analisis risiko."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Karakteristik tambahan",
+      "Sumbu",
+      "Arah pengaruh"
+     ],
+     "baris": [
+      [
+       "Regulasi menuntut jejak audit per fase",
+       "Bukti kemajuan",
+       "Dokumen disetujui wajib ada, apa pun kadensnya"
+      ],
+      [
+       "Kontrak dengan lingkup dan harga dikunci",
+       "Unit komitmen",
+       "Lingkup dibekukan di awal"
+      ],
+      [
+       "Ketersediaan klien untuk umpan balik",
+       "Ketidakpastian dilunasi",
+       "Klien jarang tersedia → umpan balik per putaran sulit"
+      ],
+      [
+       "Bergantung pada perangkat keras atau pemasok dengan waktu tunggu panjang",
+       "Kadens",
+       "Bagian itu tidak dapat berputar lebih cepat dari pemasoknya"
+      ],
+      [
+       "Tenggat kaku",
+       "Unit komitmen; ketidakpastian dilunasi",
+       "Lingkup disesuaikan, atau risiko dilunasi lebih awal"
+      ],
+      [
+       "Dapat dipasang ke pengguna kapan saja",
+       "Kadens; bukti kemajuan",
+       "Memungkinkan putaran per perubahan"
+      ]
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kalimat di kasus",
+      "Karakteristik",
+      "Sumbu"
+     ],
+     "baris": [
+      [
+       "\"Aturan beasiswa ditetapkan ulang tiap semester, kadang sebulan sebelum pendaftaran\"",
+       "Dinamika kebutuhan tinggi dan berpola: dua kali setahun, dengan waktu pendek sebelum berlaku",
+       "Unit komitmen"
+      ],
+      [
+       "\"Staf kemahasiswaan bersedia bertemu tiap Jumat\"",
+       "Klien cukup tersedia untuk umpan balik tiap satu atau dua minggu",
+       "Ketidakpastian dilunasi"
+      ]
+     ],
+     "caption": "Dari kalimat kasus ke karakteristik dan sumbu"
     },
     {
      "t": "box",
      "jenis": "jebakan",
-     "judul": "Server mati di tengah langkah",
-     "x": "Bila server mati setelah langkah 2 tanpa transaksi, eksemplar tercatat dipinjam tanpa ada peminjamnya. Transaksi (transaction) membuat ketiga langkah berhasil semua atau dibatalkan semua."
+     "judul": "Hanya yang dapat ditunjuk di kasus",
+     "x": "Setiap karakteristik harus dapat ditunjuk kalimat dasarnya di kasus. Bila perlu mengandaikan sesuatu yang tidak disebut, tulis andaian itu secara terbuka. Justifikasi yang bersandar pada karakteristik yang tidak ada di kasus tidak dapat diperiksa pembacanya."
     }
    ]
   },
   {
-   "judul": "Keputusan data",
+   "judul": "Pendekatan gabungan (hybrid)",
    "blok": [
     {
-     "t": "tabel",
-     "kepala": [
-      "Kandidat",
-      "Letak",
-      "Pertanyaan"
-     ],
-     "baris": [
-      [
-       "jumlahPinjamanAktif",
-       "Anggota",
-       "Disimpan atau dihitung dari peminjaman aktif"
-      ],
-      [
-       "Terlambat",
-       "Peminjaman",
-       "Nilai status, atau dihitung dari jatuh tempo"
-      ],
-      [
-       "Jumlah denda",
-       "Denda",
-       "Dapat dihitung dari hari dan tarif"
-      ]
-     ],
-     "caption": "Simpan atau hitung? Menyimpan menciptakan dua sumber kebenaran"
+     "t": "list",
+     "judul": "Kebiasaan industri (survei HELENA)",
+     "items": [
+      "Kuhrmann dkk. (2017) mencatat kombinasi yang sungguh dipakai di industri.",
+      "Klünder dkk. (2019): dari 732 jawaban, 76,8% perusahaan memakai pendekatan gabungan.",
+      "Yang lazim: satu kerangka manajemen ditambah sejumlah praktik kecil tim.",
+      "Akibatnya, pertanyaan \"agile atau waterfall?\" jarang dijawab secara murni. Pertanyaan yang lebih berguna: nilai mana pada tiap sumbu, untuk bagian proyek yang mana."
+     ]
     },
     {
-     "t": "kode",
-     "bahasa": "sql",
-     "x": "SELECT count(*) FROM peminjaman\nWHERE id_anggota = 1 AND status IN ('berjalan', 'terlambat');",
-     "caption": "Jumlah pinjaman aktif dihitung saat dibutuhkan (hasil 1 pada contoh uji)"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Bagian",
-      "Isi"
-     ],
-     "baris": [
-      [
-       "Keputusan",
-       "Jumlah pinjaman aktif dihitung dari peminjaman, tidak disimpan"
-      ],
-      [
-       "Alternatif ditolak",
-       "Kolom penghitung pada anggota"
-      ],
-      [
-       "Kriteria",
-       "Integritas: penghitung dapat berselisih; kinerja dan volume: kuota kecil, menghitung tetap cepat"
-      ],
-      [
-       "Risiko diterima",
-       "Bila kelak volume peminjaman jauh lebih besar, ditinjau ulang"
+     "t": "banding",
+     "kiri": {
+      "judul": "Waterfall yang menyamar (gabungan yang terjadi)",
+      "poin": [
+       "Analisis di Sprint 1–3, konstruksi di Sprint 4–6, integrasi di akhir",
+       "Bukti kemajuan tetap dokumen walaupun namanya Sprint",
+       "Tidak ada yang sengaja memilihnya"
       ]
-     ],
-     "caption": "Contoh catatan keputusan data, ditulis di DPPL"
+     },
+     "kanan": {
+      "judul": "Gabungan yang dipilih",
+      "poin": [
+       "Nilai disebut per sumbu atau per bagian sistem",
+       "Tiap nilai punya alasan dari karakteristik proyek"
+      ]
+     }
     },
     {
      "t": "box",
-     "jenis": "penting",
-     "judul": "Data pribadi",
-     "x": "Pada skema perpustakaan, anggota memuat nama, surel, dan NIM atau NIP, yang merupakan data pribadi; riwayat peminjaman juga sensitif karena judul buku dapat mengungkap minat, keyakinan, atau kondisi hidup. UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) menuntut menyimpan hanya data pribadi yang dibutuhkan SKPL dan menetapkan perlakuannya saat anggota keluar."
+     "jenis": "analogi",
+     "judul": "Rapat mingguan yang diberi nama sprint",
+     "x": "Mengganti nama rapat mingguan menjadi \"Sprint\" tidak mengubah cara kerja bila tiap minggu yang dihasilkan tetap dokumen dan baru ada yang bisa dicoba di akhir proyek. Gabungan yang sungguh dipilih terlihat dari nilai sumbunya, bukan dari nama acaranya."
     },
     {
-     "t": "box",
-     "jenis": "intuisi",
-     "judul": "Repositori: dari tabel ke kode",
-     "x": "Kelas domain Peminjaman berbicara dengan RepositoriPeminjaman, yang berbicara dengan tabel peminjaman. Mengganti PostgreSQL dengan SQLite atau mengubah nama kolom hanya mengubah repositori. ORM menjembatani objek dan baris tetapi tidak menggantikan model data: model yang buruk menghasilkan basis data yang buruk."
+     "t": "tabel",
+     "kepala": [
+      "Bentuk gabungan",
+      "Contoh"
+     ],
+     "baris": [
+      [
+       "Berbeda per bagian sistem",
+       "Bagian perangkat keras: lingkup dikunci, gerbang tinjauan. Bagian perangkat lunak: Sprint. Keduanya disatukan antarmuka yang disepakati di awal"
+      ],
+      [
+       "Berbeda per sumbu",
+       "Kadens dan bukti kemajuan mengikuti Scrum, ditambah dokumen disetujui pada titik tertentu karena regulasi. Cara kerja kelas IF2150 termasuk bentuk ini"
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "judul": "Uji pembeda gabungan yang dipilih",
+     "items": [
+      "Pada akhir Sprint mana pun, adakah sesuatu yang berjalan dan dapat diperlihatkan?",
+      "Untuk tiap sumbu, dapatkah tim menyebut nilai yang dipilihnya beserta alasannya?"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Anatomi justifikasi: lima unsur",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 120\"><title>Lima unsur justifikasi model proses</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"10\" y=\"20\" width=\"132\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"76.0\" y=\"47.0\" text-anchor=\"middle\">1. Pilihan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"76.0\" y=\"65.0\" text-anchor=\"middle\">satu model atau gabungan</text><line class=\"garis\" x1=\"142\" y1=\"50\" x2=\"152\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"152\" y=\"20\" width=\"132\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"218.0\" y=\"47.0\" text-anchor=\"middle\">2. Karakteristik</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"218.0\" y=\"65.0\" text-anchor=\"middle\">≥ 2, ditunjuk di kasus</text><line class=\"garis\" x1=\"284\" y1=\"50\" x2=\"294\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"294\" y=\"20\" width=\"132\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"360.0\" y=\"47.0\" text-anchor=\"middle\">3. Kaitan ke sumbu</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"65.0\" text-anchor=\"middle\">karakteristik → nilai sumbu</text><line class=\"garis\" x1=\"426\" y1=\"50\" x2=\"436\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"436\" y=\"20\" width=\"132\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"502.0\" y=\"47.0\" text-anchor=\"middle\">4. Alternatif terdekat</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"502.0\" y=\"65.0\" text-anchor=\"middle\">kalah di karakteristik mana</text><line class=\"garis\" x1=\"568\" y1=\"50\" x2=\"578\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"578\" y=\"20\" width=\"132\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"644.0\" y=\"47.0\" text-anchor=\"middle\">5. Risiko</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"644.0\" y=\"65.0\" text-anchor=\"middle\">dan cara menguranginya</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"108\" text-anchor=\"middle\">Memilih: unsur 1–3. Mempertahankan: unsur 4–5</text></svg>",
+     "caption": "Lima unsur justifikasi"
     },
     {
      "t": "list",
      "urut": true,
-     "judul": "Daftar periksa model data",
      "items": [
-      "Tiap kelas entitas punya tabel, atau alasan tertulis.",
-      "Tiap tabel tertelusur ke kelas, asosiasi, atau aturan domain; tiap kebutuhan penyimpanan di SKPL terlayani.",
-      "Tiap tabel punya kunci primer; kunci asing di sisi yang benar.",
-      "Tidak ada daftar dalam satu sel; tidak ada fakta di dua tempat tanpa alasan.",
-      "Aturan domain menjadi batasan; langkah yang harus berhasil bersama ditandai satu transaksi.",
-      "Satu keputusan data ditulis dengan alasannya; data pribadi dibatasi pada yang dibutuhkan."
+      "Pilihan: satu model, atau gabungan yang disebut nilainya.",
+      "Karakteristik penentu: sedikitnya dua, dan dapat ditunjuk di kasus.",
+      "Kaitan ke sumbu: tiap karakteristik dikaitkan ke sumbu dan nilai yang dibutuhkan.",
+      "Alternatif terdekat: model lain yang paling mungkin dipilih, beserta karakteristik yang membuatnya kalah.",
+      "Risiko dan pengurangannya: apa yang dapat salah dengan pilihan sendiri, dan cara menguranginya."
      ]
     },
     {
      "t": "box",
-     "jenis": "catatan",
-     "judul": "Penilaian model data pada T8",
-     "x": "Tertelusur ke model kelas dan SKPL, tanpa fakta ganda yang tak disengaja, aturan utama dijaga batasan, dan satu keputusan data beralasan."
+     "jenis": "analogi",
+     "judul": "Pembelaan di depan juri",
+     "x": "Justifikasi seperti pembelaan di lomba debat: sebut posisi, tunjukkan fakta dari kasus, kaitkan ke alasan, bandingkan dengan posisi lawan yang paling kuat, lalu akui kelemahan posisimu beserta cara menanganinya. Mengalahkan lawan yang lemah tidak meyakinkan juri."
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Alternatif terdekat",
+     "x": "Pembanding harus model yang paling mungkin dipilih orang lain untuk kasus yang sama. Untuk kebutuhan yang banyak berubah, membandingkan Scrum dengan waterfall tidak menguji apa pun karena waterfall jelas kalah. Pembanding yang menguji adalah model yang juga berputar, misalnya inkremental atau spiral."
+    },
+    {
+     "t": "contoh",
+     "judul": "Satu kasus pada tiga tingkat justifikasi",
+     "soal": "Sistem beasiswa fakultas: tiga pengembang; aturan beasiswa ditetapkan ulang rektorat tiap semester, kadang sebulan sebelum pendaftaran; staf kemahasiswaan bersedia bertemu tiap Jumat; versi pertama dipakai pada periode pendaftaran lima bulan lagi; data penerima diaudit inspektorat tiap tahun. Nilai tiga justifikasi berikut.",
+     "langkah": [
+      {
+       "judul": "Justifikasi pertama",
+       "x": "\"Kami memilih Scrum karena lebih fleksibel dan merupakan pendekatan modern yang banyak dipakai industri.\" Tidak ada karakteristik kasus, \"fleksibel\" tidak dikaitkan ke sumbu, tidak ada alternatif dan risiko. Kalimat ini dapat dipindahkan ke kasus apa pun tanpa diubah, tanda bahwa ia tidak menjelaskan apa-apa."
+      },
+      {
+       "judul": "Justifikasi kedua",
+       "x": "\"Kami memilih Scrum. Aturan berubah tiap semester, sehingga lingkup tidak dapat dibekukan di awal; komitmen per Sprint Goal lebih cocok. Staf tersedia tiap Jumat, sehingga umpan balik tiap putaran dapat dijalankan.\" Dua karakteristik sudah ditunjuk dan dikaitkan ke unit komitmen dan ketidakpastian, tetapi belum ada alternatif dan risiko."
+      },
+      {
+       "judul": "Justifikasi ketiga: pilihan dan karakteristik",
+       "x": "Scrum dengan Sprint dua minggu, ditambah baseline data penerima tiap akhir periode pendaftaran. Aturan berubah tiap semester → lingkup dikomitmenkan per putaran. Staf tersedia tiap Jumat → umpan balik dari Increment tiap putaran. Audit tahunan → baseline per periode memberi bukti stabil tanpa membekukan aplikasi."
+      },
+      {
+       "judul": "Justifikasi ketiga: alternatif dan risiko",
+       "x": "Alternatif terdekat inkremental tiga irisan: cocok dengan tenggat (irisan pendaftaran diserahkan lebih dulu), tetapi kalah pada dinamika karena lingkup ketiga irisan dikunci di awal padahal aturan seleksi dapat berubah. Risiko: perubahan aturan sebulan sebelum pendaftaran menghabiskan dua Sprint terakhir. Pengurangannya: aturan seleksi disimpan sebagai data, dan Product Backlog mendahulukan fitur pendaftaran di atas fitur laporan."
+      }
+     ],
+     "jawaban": "Hanya justifikasi ketiga yang memuat kelima unsur"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Kesalahan yang berulang",
+     "x": "Memilih karena popularitas; bersandar pada karakteristik yang tidak ada di kasus; membandingkan dengan alternatif yang paling mudah dikalahkan; menyebut risiko yang berlaku untuk semua proyek; mengulang definisi model tanpa kaitan ke kasus; menulis \"gabungan\" tanpa menyebut isinya; menyamakan inkremental dengan agile (keduanya bertahap, tetapi inkremental mengunci seluruh lingkup di awal)."
+    },
+    {
+     "t": "contoh",
+     "judul": "Latihan: kasir koperasi mahasiswa",
+     "soal": "Satu pengembang penuh waktu dan satu paruh waktu; bendahara koperasi ada di toko tiap hari; format struk dan faktur pajak ditetapkan peraturan; barang dan harga berubah tiap minggu, sedangkan alur transaksi kasir sudah dikenal; sistem harus dipakai sebelum tahun ajaran baru, tiga bulan lagi. Susun justifikasi lima unsur.",
+     "langkah": [
+      {
+       "judul": "Karakteristik dan sumbu",
+       "x": "Alur transaksi sudah dikenal dan format struk ditetapkan peraturan → bagian itu dapat dianalisis di depan (ketidakpastian dilunasi lewat analisis). Barang dan harga berubah tiap minggu → itu data, bukan perubahan lingkup. Bendahara ada tiap hari → umpan balik mudah. Tenggat tiga bulan → unit komitmen perlu memprioritaskan transaksi inti."
+      },
+      {
+       "judul": "Pilihan",
+       "x": "Inkremental dua irisan (transaksi dan struk dulu, laporan kemudian), dengan umpan balik bendahara tiap minggu pada tiap irisan."
+      },
+      {
+       "judul": "Alternatif terdekat",
+       "x": "Scrum: kalah karena kebutuhan inti stabil dan diatur peraturan, sehingga menjaga Sprint Goal yang berubah-ubah tidak memberi manfaat tambahan bagi dua pengembang; harga yang berubah cukup ditangani sebagai data."
+      },
+      {
+       "judul": "Risiko",
+       "x": "Kesalahan tafsir format faktur pajak baru terlihat saat uji irisan pertama. Pengurangannya: validasi format struk dengan bendahara dan contoh faktur resmi sebelum irisan pertama dibangun."
+      }
+     ],
+     "jawaban": "Salah satu jawaban yang dapat dipertahankan; yang dinilai adalah kelima unsur dan kaitannya ke kalimat kasus"
     }
    ]
   }
  ],
  "ringkasan": [
-  "Data yang harus bertahan melewati penyalaan ulang disimpan di basis data lewat repositori; kelas domain tidak menyebut basis data.",
-  "Satu tabel besar menimbulkan anomali ubah, sisip, dan hapus; penguraian membuat satu fakta di satu tempat.",
-  "Kelas entitas menjadi tabel; asosiasi 1 ke banyak jadi kunci asing di sisi banyak; banyak ke banyak jadi tabel penghubung; generalisasi jadi satu tabel dengan kolom jenis.",
-  "Aturan domain sebaiknya menjadi data atau batasan, bukan if di kode; keadaan yang bertahan menjadi kolom ber-CHECK.",
-  "Beberapa langkah yang harus berhasil bersama dijadikan satu transaksi.",
-  "Simpan atau hitung adalah keputusan yang dicatat dengan alasan; data pribadi dibatasi sesuai UU PDP."
+  "Kualitas diukur terhadap kebutuhan (KNF dari ISO/IEC 25010) dan kebutuhan tersirat; yang diperiksa ada dua: produk dan proses.",
+  "SQA memeriksa cara produk dibuat dan ditetapkan di depan; QC memeriksa artefak yang sudah ada.",
+  "Aturan SQA baru berarti bila ada bukti di repositori; pembuat artefak bukan satu-satunya penilai (kemandirian).",
+  "Biaya kualitas (PAF): pencegahan dan penilaian (kesesuaian), kegagalan internal dan eksternal (ketidaksesuaian); kategori mengikuti pemicunya.",
+  "Kelipatan biaya perbaikan cacat bukan hukum: periksa sumber data, kemiripan proyek, dan studi lain.",
+  "Utang teknis: konstruksi yang menguntungkan sekarang tetapi membuat perubahan lebih mahal; pokok vs bunga; sengaja/tidak, ceroboh/bijak.",
+  "Butir utang dicatat dengan lokasi, jenis, asal, bunga, pokok, pemicu; diputuskan lunasi, jadwalkan, atau biarkan menurut bunganya.",
+  "Memilih: mencocokkan karakteristik proyek dengan nilai empat sumbu (kadens, unit komitmen, ketidakpastian dilunasi, bukti kemajuan).",
+  "Mempertahankan: alternatif terdekat kalah pada karakteristik yang sama, dan risiko pilihan sendiri diakui.",
+  "Tiap model punya letak QC dan bentuk SQA yang berbeda; cacat kebutuhan terlihat paling cepat di tinjauan SKPL (waterfall) atau paling lambat di Sprint Review (Scrum).",
+  "Lima faktor Boehm-Turner (ukuran, kekritisan, dinamika, personel, budaya) adalah kecenderungan; ditambah regulasi, kontrak, ketersediaan klien, perangkat keras, tenggat, kemudahan rilis.",
+  "Industri umumnya memakai gabungan (76,8% menurut HELENA); gabungan yang sah menyebut nilainya per sumbu atau per bagian.",
+  "Lima unsur justifikasi: pilihan, karakteristik (≥ 2, dapat ditunjuk), kaitan ke sumbu, alternatif terdekat, risiko dan pengurangannya."
  ],
  "flashcard": [
   {
+   "jenis": "konsep",
+   "depan": "SQA vs QC",
+   "belakang": "SQA: memeriksa proses (cara produk dibuat), ditetapkan di depan, hasilnya aturan dan standar. QC: memeriksa produk yang sudah ada, hasilnya daftar cacat dan laporan uji."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Bila SQA gagal / bila QC gagal",
+   "belakang": "SQA gagal: cacat sejenis terus muncul. QC gagal: cacat tertentu lolos ke tahap berikut."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Contoh praktik SQA",
+   "belakang": "Definition of Done, standar koding, aturan merge (pipeline berhasil + peninjau), larangan squash merge, AI-USAGE.md, audit konfigurasi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Contoh praktik QC",
+   "belakang": "Validasi SKPL, tinjauan rancangan dengan daftar periksa, unit/integrasi/sistem test, pipeline yang menjalankan test suite."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Prinsip kemandirian pada tim kecil",
+   "belakang": "Pembuat artefak bukan satu-satunya yang menyatakan artefak itu baik: peninjau MR bukan penulis, pipeline tanpa campur tangan penulis, rotasi peran."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat kategori biaya kualitas (PAF)",
+   "belakang": "Pencegahan dan penilaian (biaya kesesuaian); kegagalan internal dan kegagalan eksternal (biaya ketidaksesuaian)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Test regresi untuk cacat #31 masuk kategori apa",
+   "belakang": "Kegagalan internal, karena dipicu cacat. Kategori mengikuti pemicunya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga pertanyaan untuk setiap angka",
+   "belakang": "Dari data apa dan dapat diperiksa? Proyek seperti apa dan mirip dengan proyek kita? Ada studi lain yang hasilnya berbeda?"
+  },
+  {
    "jenis": "istilah",
-   "depan": "Data persisten",
-   "belakang": "Data yang bertahan melewati penyalaan ulang; memori program tidak memenuhi syarat."
-  },
-  {
-   "jenis": "istilah",
-   "depan": "Kunci primer dan kunci asing",
-   "belakang": "Kunci primer mengidentifikasi satu baris; kunci asing merujuk kunci primer tabel lain."
+   "depan": "Utang teknis",
+   "belakang": "Konstruksi rancangan atau implementasi yang menguntungkan jangka pendek tetapi membuat perubahan di masa depan lebih mahal atau tidak mungkin."
   },
   {
    "jenis": "konsep",
-   "depan": "Tiga anomali tabel besar",
-   "belakang": "Anomali ubah, sisip, dan hapus."
+   "depan": "Pokok dan bunga utang teknis",
+   "belakang": "Pokok: biaya melunasi sekarang. Bunga: biaya tambahan tiap kali bagian itu disentuh."
   },
   {
    "jenis": "konsep",
-   "depan": "Sumber ketiga anomali",
-   "belakang": "Satu baris memuat beberapa jenis fakta; perbaikannya satu fakta satu tempat (normalisasi)."
+   "depan": "Bukan utang teknis",
+   "belakang": "Fitur yang belum dibuat (backlog), cacat yang menimbulkan kegagalan (alur cacat), kode yang tidak disukai tetapi tidak membuat perubahan lebih mahal (selera)."
   },
   {
    "jenis": "konsep",
-   "depan": "Kelas yang dipetakan ke tabel",
-   "belakang": "Kelas entitas; kelas batas dan pengendali tidak dipetakan."
+   "depan": "Kuadran Fowler",
+   "belakang": "Sengaja-ceroboh, sengaja-bijak, tidak sengaja-ceroboh, tidak sengaja-bijak."
   },
   {
    "jenis": "konsep",
-   "depan": "Letak kunci asing pada 1 ke banyak",
-   "belakang": "Di sisi banyak."
+   "depan": "Tujuh jenis utang menurut artefak",
+   "belakang": "Kebutuhan, arsitektur, rancangan, kode, pengujian, dokumentasi, build dan ketergantungan."
   },
   {
    "jenis": "konsep",
-   "depan": "Pemetaan banyak ke banyak",
-   "belakang": "Tabel penghubung dengan dua kunci asing; atribut asosiasi menjadi kolomnya."
+   "depan": "Isian butir utang",
+   "belakang": "Lokasi, jenis, asal, bunga, pokok, pemicu pelunasan."
   },
   {
    "jenis": "konsep",
-   "depan": "Pemetaan generalisasi",
-   "belakang": "Satu tabel dengan kolom jenis; kolom subkelas boleh kosong."
+   "depan": "Tiga keputusan atas utang",
+   "belakang": "Lunasi sekarang (bunga tinggi, pokok kecil), jadwalkan dengan pemicu (bunga sedang atau pokok besar), biarkan (bunga rendah)."
   },
   {
    "jenis": "konsep",
-   "depan": "Lima jenis batasan",
-   "belakang": "PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK."
+   "depan": "Memilih vs mempertahankan model proses",
+   "belakang": "Memilih: mencocokkan karakteristik proyek dengan nilai sumbu. Mempertahankan: alternatif terdekat kalah pada karakteristik yang sama, dan risiko pilihan sendiri diakui."
   },
   {
    "jenis": "konsep",
-   "depan": "Transaksi",
-   "belakang": "Beberapa langkah yang berhasil semua atau dibatalkan semua."
+   "depan": "Empat sumbu model proses",
+   "belakang": "Kadens, unit komitmen, ketidakpastian dilunasi, bukti kemajuan."
   },
   {
    "jenis": "konsep",
-   "depan": "Simpan atau hitung",
-   "belakang": "Menyimpan nilai turunan menciptakan dua sumber kebenaran; catat keputusan, alternatif ditolak, kriteria, dan risiko."
+   "depan": "Nilai sumbu Scrum",
+   "belakang": "Kadens timebox ≤ 1 bulan; komitmen Sprint Goal saja; umpan balik tiap putaran; bukti Increment ber-DoD."
   },
   {
    "jenis": "konsep",
-   "depan": "Data pribadi pada skema",
-   "belakang": "Simpan hanya yang dibutuhkan SKPL dan tetapkan perlakuannya saat anggota keluar (UU PDP)."
+   "depan": "Inkremental vs Scrum: sumbu pembeda",
+   "belakang": "Unit komitmen: inkremental mengunci seluruh lingkup di awal, Scrum hanya Sprint Goal."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Letak QC dan bentuk SQA pada Scrum",
+   "belakang": "QC: pemeriksaan DoD tiap Increment dan Sprint Review. SQA: DoD itu sendiri dan Sprint Retrospective."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima faktor Boehm dan Turner",
+   "belakang": "Ukuran, kekritisan, dinamika, personel, budaya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Regulasi yang menuntut jejak audit mempengaruhi sumbu",
+   "belakang": "Bukti kemajuan: dokumen disetujui wajib ada, apa pun kadensnya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kontrak dengan lingkup dan harga dikunci mempengaruhi sumbu",
+   "belakang": "Unit komitmen: lingkup dibekukan di awal."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Waterfall yang menyamar",
+   "belakang": "Analisis, konstruksi, dan integrasi dibagi ke Sprint berurutan dan bukti kemajuan tetap dokumen; gabungan yang terjadi tanpa dipilih."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Dua bentuk gabungan",
+   "belakang": "Berbeda per bagian sistem (mis. perangkat keras vs perangkat lunak) atau berbeda per sumbu (mis. Scrum + dokumen disetujui karena regulasi)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima unsur justifikasi",
+   "belakang": "Pilihan; karakteristik penentu (≥ 2, dapat ditunjuk); kaitan ke sumbu; alternatif terdekat; risiko dan pengurangannya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Alternatif terdekat yang baik",
+   "belakang": "Model yang paling mungkin dipilih orang lain untuk kasus yang sama, bukan yang paling mudah dikalahkan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Ciri justifikasi yang lemah",
+   "belakang": "Dapat dipindahkan ke kasus lain tanpa diubah: alasan popularitas, \"fleksibel\" tanpa sumbu, tanpa alternatif dan risiko."
   }
  ],
  "soal": [
@@ -544,15 +1259,15 @@
    "id": "b14-1",
    "level": 1,
    "tipe": "pg",
-   "soal": "Pada asosiasi Anggota 1 ke banyak Peminjaman, kunci asing diletakkan di",
+   "soal": "Tim menambahkan job pemeriksa format ke pipeline dan mewajibkannya lulus sebelum merge. Kegiatan ini paling tepat digolongkan sebagai",
    "pilihan": [
-    "tabel peminjaman, di sisi banyak",
-    "tabel anggota, di sisi satu",
-    "kedua tabel",
-    "tabel baru khusus"
+    "SQA dan QC sekaligus",
+    "QC saja",
+    "SQA saja",
+    "bukan keduanya"
    ],
-   "jawaban": "tabel peminjaman, di sisi banyak",
-   "pembahasan": "Di sisi satu sebuah sel harus memuat daftar, yang mengembalikan masalah tabel besar."
+   "jawaban": "SQA dan QC sekaligus",
+   "pembahasan": "Aturan wajib lulus sebelum merge adalah SQA (mengatur cara kerja supaya pemeriksaan tidak dapat dilewati); job yang memeriksa format tiap perubahan adalah QC (memeriksa artefak)."
   },
   {
    "id": "b14-2",
@@ -566,46 +1281,77 @@
     {
      "t": "list",
      "items": [
-      "A. Surel anggota yang tersimpan di tiga baris menimbulkan anomali ubah.",
-      "B. Kelas batas seperti LayarSirkulasi menjadi tabel.",
-      "C. Hubungan banyak ke banyak dipetakan dengan tabel penghubung.",
-      "D. Menyimpan penghitung pinjaman aktif di anggota tidak menambah sumber kebenaran."
+      "A. Memperbaiki temuan tinjauan DPPL termasuk biaya penilaian.",
+      "B. Mengembalikan denda yang salah ditagih ke anggota termasuk kegagalan eksternal.",
+      "C. Fitur yang belum dibuat termasuk utang teknis.",
+      "D. Bagian kode buruk yang tidak akan pernah disentuh lagi hampir tidak berbunga."
      ]
     }
    ],
-   "jawaban": "A benar, B salah, C benar, D salah",
-   "pembahasan": "B: kelas batas tidak dipetakan. D: penghitung dapat berselisih dari data peminjaman."
+   "jawaban": "A salah, B benar, C salah, D benar",
+   "pembahasan": "A: tinjauannya penilaian, memperbaiki temuannya kegagalan internal. C: fitur yang belum dibuat masuk product backlog."
   },
   {
    "id": "b14-3",
-   "level": 2,
-   "tipe": "isian",
-   "soal": "Batasan yang menolak nilai kolom status yang bukan salah satu dari berjalan, terlambat, selesai, hilang adalah batasan ...",
-   "cek": [
+   "level": 3,
+   "tipe": "uraian",
+   "soal": "Sebuah proposal menulis: \"Cacat rancangan 100 kali lebih mahal diperbaiki setelah rilis, jadi kami menghabiskan sepertiga waktu proyek untuk tinjauan rancangan.\" Apa yang akan Anda tanyakan, dan apa yang tetap dapat diterima dari klaim itu?",
+   "jawaban": "Tanyakan sumber data angka 100 kali dan apakah dapat diperiksa, kemiripan proyek asal dengan proyek ini, dan studi lain dengan hasil berbeda. Yang tetap diterima: cacat pada keputusan besar yang menyentuh banyak artefak dan cacat yang lolos ke pengguna memang menambah biaya.",
+   "pembahasan": [
     {
-     "label": "Jenis batasan",
-     "teks": [
-      "CHECK",
-      "check"
-     ]
+     "t": "p",
+     "x": "Boehm dan Basili sendiri menyebut rasio sekitar 5:1 untuk sistem kecil yang tidak kritis, data asal tabel dolar yang beredar tidak pernah terbit, dan Menzies dkk. (2017) tidak menemukan kenaikan yang konsisten. Porsi tinjauan sebaiknya dibenarkan dengan risiko pada proyek ini, bukan dengan kelipatan umum."
     }
-   ],
-   "jawaban": "CHECK",
-   "pembahasan": "CHECK menyatakan syarat atas nilai, sehingga nilai di luar daftar ditolak."
+   ]
   },
   {
    "id": "b14-4",
-   "level": 3,
-   "tipe": "hitungan",
-   "soal": "Tabel penulisan menghubungkan buku dan pengarang (banyak ke banyak). Berapa kunci asing yang dimilikinya?",
-   "cek": [
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Inkremental dan Scrum sama-sama menyerahkan sistem bertahap. Sumbu yang paling membedakan keduanya adalah",
+   "pilihan": [
+    "unit komitmen",
+    "kadens",
+    "bukti kemajuan",
+    "tidak ada yang berbeda"
+   ],
+   "jawaban": "unit komitmen",
+   "pembahasan": "Inkremental mengunci seluruh lingkup di awal; Scrum hanya berkomitmen pada Sprint Goal."
+  },
+  {
+   "id": "b14-5",
+   "level": 2,
+   "tipe": "benar-salah",
+   "soal": [
     {
-     "label": "Jumlah kunci asing",
-     "nilai": 2
+     "t": "p",
+     "x": "Tentukan benar atau salah:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A. Untuk kebutuhan yang sering berubah, waterfall adalah alternatif terdekat yang baik bagi Scrum.",
+      "B. Regulasi yang menuntut jejak audit per fase memengaruhi sumbu bukti kemajuan.",
+      "C. Lima faktor Boehm dan Turner adalah aturan pasti, bukan kecenderungan.",
+      "D. \"Kami memakai hybrid\" tanpa menyebut nilai tiap sumbu belum merupakan justifikasi."
+     ]
     }
    ],
-   "jawaban": "2",
-   "pembahasan": "Tabel penghubung memegang dua kunci asing, isbn ke buku dan id_pengarang ke pengarang, yang bersama menjadi kunci primer."
+   "jawaban": "A salah, B benar, C salah, D benar",
+   "pembahasan": "A: waterfall terlalu mudah dikalahkan; pembanding yang menguji adalah inkremental atau spiral. C: Boehm dan Turner menyebutnya kecenderungan."
+  },
+  {
+   "id": "b14-6",
+   "level": 3,
+   "tipe": "uraian",
+   "soal": "Gim edukasi matematika oleh perusahaan rintisan dengan lima pengembang. Belum diketahui kelompok usia pemakainya, pendanaan cukup untuk enam bulan, versi baru dapat diterbitkan ke toko aplikasi kapan saja, dan data pemakaian dapat dikumpulkan dari aplikasi. Tulis justifikasi model proses dengan lima unsur.",
+   "jawaban": "Contoh: Scrum dengan Sprint satu minggu yang diarahkan ke continuous delivery. Karakteristik: pengguna belum diketahui (ketidakpastian dilunasi lewat umpan balik), rilis kapan saja dan data pemakaian tersedia (kadens per perubahan, bukti kemajuan dari produksi), dana enam bulan (komitmen kecil). Alternatif terdekat: spiral, kalah karena siklus analisis risiko formal terlalu berat bagi lima orang dan umpan balik nyata dari pengguna lebih murah. Risiko: terus mengubah arah tanpa fokus; dikurangi dengan Sprint Goal berupa hipotesis yang diukur dari data pemakaian.",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Yang dinilai: setiap karakteristik dapat ditunjuk di kasus, dikaitkan ke sumbu, alternatif bukan waterfall, dan risiko khas pilihan ini (bukan risiko umum semua proyek)."
+    }
+   ]
   }
  ]
 }
