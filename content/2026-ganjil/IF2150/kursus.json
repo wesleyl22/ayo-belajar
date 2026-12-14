@@ -82,54 +82,150 @@
   },
   {
    "t": "h",
-   "x": "Alur cerita satu semester"
+   "x": "Alur lengkap satu semester"
   },
   {
    "t": "p",
-   "x": "Membuat perangkat lunak seperti estafet: setiap tahap menghasilkan satu artefak (dokumen atau diagram), dan tahap berikutnya memakai artefak itu sebagai bahan. Materi sebelum UTS membuat bahan-bahannya; materi UAS memakai bahan itu untuk membangun, menguji, dan menjaga kualitas. Contoh yang dipakai sepanjang slide: sistem perpustakaan dengan fitur perpanjangan peminjaman (KF-12)."
+   "x": "Seluruh mata kuliah adalah satu rantai. Tiap langkah menerima artefak dari langkah sebelumnya dan menghasilkan artefak untuk langkah sesudahnya. Contoh yang dipakai dari awal sampai akhir sama: sistem perpustakaan dengan fitur meminjam buku, termasuk KF-07 (peminjaman ditolak bila anggota sudah meminjam 10 buku)."
+  },
+  {
+   "t": "diagram",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 304\"><title>Alur lengkap materi RPL dalam lima fase, dari model proses sampai etika</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"41\" text-anchor=\"start\">Fase 0 · Proses</text><rect class=\"kotak\" x=\"150\" y=\"20\" width=\"96\" height=\"32\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"198.0\" y=\"41.0\" text-anchor=\"middle\">Model proses</text><path class=\"garis\" d=\"M198.0,52 L198.0,62 L198.0,62 L198.0,74\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"97\" text-anchor=\"start\">Fase 1 · Kebutuhan</text><rect class=\"isi-ungu\" x=\"150\" y=\"76\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"198.0\" y=\"97.0\" text-anchor=\"middle\">Elisitasi</text><line class=\"garis\" x1=\"246\" y1=\"92\" x2=\"258\" y2=\"92\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"258\" y=\"76\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"306.0\" y=\"97.0\" text-anchor=\"middle\">KF dan KNF</text><line class=\"garis\" x1=\"354\" y1=\"92\" x2=\"366\" y2=\"92\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"366\" y=\"76\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"414.0\" y=\"97.0\" text-anchor=\"middle\">Use case</text><line class=\"garis\" x1=\"462\" y1=\"92\" x2=\"474\" y2=\"92\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"474\" y=\"76\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"522.0\" y=\"97.0\" text-anchor=\"middle\">Skenario</text><line class=\"garis\" x1=\"570\" y1=\"92\" x2=\"582\" y2=\"92\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"582\" y=\"76\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"630.0\" y=\"97.0\" text-anchor=\"middle\">Kelas</text><line class=\"garis\" x1=\"678\" y1=\"92\" x2=\"690\" y2=\"92\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"690\" y=\"76\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"738.0\" y=\"97.0\" text-anchor=\"middle\">SKPL</text><path class=\"garis\" d=\"M738.0,108 L738.0,118 L198.0,118 L198.0,130\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"153\" text-anchor=\"start\">Fase 2 · Rancangan</text><rect class=\"isi-toska\" x=\"150\" y=\"132\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"198.0\" y=\"153.0\" text-anchor=\"middle\">Arsitektur</text><line class=\"garis\" x1=\"246\" y1=\"148\" x2=\"258\" y2=\"148\" marker-end=\"url(#pn)\"/><rect class=\"isi-toska\" x=\"258\" y=\"132\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"306.0\" y=\"153.0\" text-anchor=\"middle\">Sekuens</text><line class=\"garis\" x1=\"354\" y1=\"148\" x2=\"366\" y2=\"148\" marker-end=\"url(#pn)\"/><rect class=\"isi-toska\" x=\"366\" y=\"132\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"414.0\" y=\"153.0\" text-anchor=\"middle\">Komponen</text><line class=\"garis\" x1=\"462\" y1=\"148\" x2=\"474\" y2=\"148\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"474\" y=\"134\" width=\"96\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"522.0\" y=\"153.0\" text-anchor=\"middle\">UTS</text><line class=\"garis\" x1=\"570\" y1=\"148\" x2=\"582\" y2=\"148\" marker-end=\"url(#pn)\"/><rect class=\"isi-toska\" x=\"582\" y=\"132\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"630.0\" y=\"153.0\" text-anchor=\"middle\">Keadaan, data</text><line class=\"garis\" x1=\"678\" y1=\"148\" x2=\"690\" y2=\"148\" marker-end=\"url(#pn)\"/><rect class=\"isi-toska\" x=\"690\" y=\"132\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"738.0\" y=\"153.0\" text-anchor=\"middle\">Evaluasi</text><path class=\"garis\" d=\"M738.0,164 L738.0,174 L198.0,174 L198.0,186\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"209\" text-anchor=\"start\">Fase 3 · Bangun, uji</text><rect class=\"isi-oranye\" x=\"150\" y=\"188\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"198.0\" y=\"209.0\" text-anchor=\"middle\">Git</text><line class=\"garis\" x1=\"246\" y1=\"204\" x2=\"258\" y2=\"204\" marker-end=\"url(#pn)\"/><rect class=\"isi-oranye\" x=\"258\" y=\"188\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"306.0\" y=\"209.0\" text-anchor=\"middle\">Uji unit</text><line class=\"garis\" x1=\"354\" y1=\"204\" x2=\"366\" y2=\"204\" marker-end=\"url(#pn)\"/><rect class=\"isi-oranye\" x=\"366\" y=\"188\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"414.0\" y=\"209.0\" text-anchor=\"middle\">Integrasi, CI</text><line class=\"garis\" x1=\"462\" y1=\"204\" x2=\"474\" y2=\"204\" marker-end=\"url(#pn)\"/><rect class=\"isi-oranye\" x=\"474\" y=\"188\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"522.0\" y=\"209.0\" text-anchor=\"middle\">SCM</text><path class=\"garis\" d=\"M522.0,220 L522.0,230 L198.0,230 L198.0,242\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"265\" text-anchor=\"start\">Fase 4 · Menjaga</text><rect class=\"isi-hijau\" x=\"150\" y=\"244\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"198.0\" y=\"265.0\" text-anchor=\"middle\">Kualitas</text><line class=\"garis\" x1=\"246\" y1=\"260\" x2=\"258\" y2=\"260\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"258\" y=\"244\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"306.0\" y=\"265.0\" text-anchor=\"middle\">Pilih proses</text><line class=\"garis\" x1=\"354\" y1=\"260\" x2=\"366\" y2=\"260\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"366\" y=\"244\" width=\"96\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"414.0\" y=\"265.0\" text-anchor=\"middle\">Etika</text></svg>",
+   "caption": "Baca dari kiri ke kanan, lalu turun ke baris berikutnya. Keluaran tiap kotak menjadi masukan kotak sesudahnya. Rincian tiap langkah ada di bawah"
+  },
+  {
+   "t": "h",
+   "x": "Fase 0 · Bingkai proses"
   },
   {
    "t": "langkah",
    "items": [
     {
-     "judul": "Bab 1 · Kenapa rekayasa, dan bagaimana tim bekerja",
-     "x": "Menulis kode adalah bagian termurah; yang mahal adalah salah memutuskan apa yang dibangun. Tim memilih model proses (misalnya Scrum) yang dibedakan lewat empat sumbu: kadens, unit komitmen, cara melunasi ketidakpastian, dan bukti kemajuan."
+     "judul": "Model proses dan Scrum",
+     "x": "**Masuk:** masalah yang mau diselesaikan tim. **Keluar:** cara kerja yang disepakati beserta buktinya. **Inti:** Perangkat lunak terdiri dari program, prosedur, dokumentasi, dan data. Model proses dibedakan lewat empat sumbu: kadens, unit komitmen, cara melunasi ketidakpastian, bukti kemajuan. Scrum: sprint paling lama satu bulan; Product Backlog dengan Product Goal, Sprint Backlog dengan Sprint Goal, Increment dengan Definition of Done. **Contoh:** tim memakai Scrum dan tiap sprint menghasilkan fitur yang bisa dicoba. Rincian: [[bab-01]]."
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "x": "Fase 1 · Kebutuhan"
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "Elisitasi kebutuhan",
+     "x": "**Masuk:** narasumber, dokumen, cara kerja nyata. **Keluar:** catatan berisi kebutuhan bersumber, asumsi, dan pertentangan. **Inti:** Teknik dipilih dari jenis pengetahuan: eksplisit lewat wawancara atau kuesioner, tacit lewat observasi atau prototipe, terlupakan lewat artefak dan log, belum ada lewat prototipe. Saat wawancara, minta narasumber memperagakan dan jangan menggiring. **Contoh:** pustakawan memperagakan proses meminjam, lalu muncul aturan kuota 10 buku. Rincian: [[bab-02]]."
     },
     {
-     "judul": "Bab 2 · Menggali dan menulis kebutuhan",
-     "x": "Dari wawancara dengan pustakawan muncul \"anggota boleh memperpanjang pinjaman\", lalu dirumuskan menjadi KF-12 (paling banyak dua kali, jatuh tempo baru = lama + 14 hari) dan KNF yang punya ukuran."
+     "judul": "KF dan KNF",
+     "x": "**Masuk:** catatan elisitasi. **Keluar:** daftar kebutuhan fungsional, nonfungsional, batasan, dan aturan domain. **Inti:** KF ditulis dengan pola EARS: Ketika [pemicu], sistem harus [respons]. KNF wajib terukur: pemicu, beban, respons, ambang, cara ukur. Batasan adalah keputusan sebelum merancang; aturan domain berlaku walau tanpa sistem. **Contoh:** KF-07 menolak pinjaman ke-11; KNF laporan harian tampil paling lama 3 detik pada persentil 95. Rincian: [[bab-02]]."
     },
     {
-     "judul": "Bab 3 · Use case, skenario, keterlacakan",
-     "x": "Use case: Anggota → Perpanjang pinjaman. Skenario: jalur normal, alternatif, dan eksepsi (sudah dua kali, ada denda), tiap jalur diberi kriteria penerimaan dan dicatat di matriks keterlacakan."
+     "judul": "Use case",
+     "x": "**Masuk:** kebutuhan fungsional. **Keluar:** diagram use case. **Inti:** Aktor adalah peran di luar batas sistem. Satu use case adalah satu tujuan yang tuntas, setara menarik tunai di ATM. Include berarti selalu dijalankan; extend berarti kadang-kadang, dengan panah menuju use case dasar. Kesalahan umum: langkah layar dijadikan use case, operasi data dipecah empat, elemen tidak tersambung. **Contoh:** Petugas → Meminjam buku, yang meng-include Identifikasi anggota. Rincian: [[bab-03]]."
     },
     {
-     "judul": "Bab 4 · Kelas dan tanggung jawab",
-     "x": "Siapa memegang data dan keputusan: Anggota, Peminjaman, LayananSirkulasi."
+     "judul": "Skenario dan kriteria penerimaan",
+     "x": "**Masuk:** use case. **Keluar:** skenario per jalur, kriteria penerimaan, matriks keterlacakan. **Inti:** Tiga jalur: normal, alternatif (tetap sampai tujuan lewat jalan lain), dan eksepsi (tujuan gagal). Kriteria penerimaan: Diberikan [keadaan awal], ketika [aksi], maka [hasil yang teramati]. **Contoh:** diberikan anggota meminjam 10 buku, ketika ia memindai buku ke-11, maka peminjaman ditolak dan alasannya tampil. Rincian: [[bab-03]]."
     },
     {
-     "judul": "Bab 5 · SKPL",
-     "x": "Semua kebutuhan disatukan menjadi SKPL; setelah disetujui menjadi baseline."
+     "judul": "Objek dan diagram kelas",
+     "x": "**Masuk:** langkah-langkah skenario. **Keluar:** diagram kelas. **Inti:** Untuk tiap langkah tanyakan siapa yang tahu datanya dan siapa yang memutuskan. Kelas adalah cetakan, objek adalah hasil cetakannya. Diagram kelas memuat atribut, operasi, dan multiplicity; agregasi berarti bagian tetap ada tanpa keseluruhan, komposisi berarti bagian ikut hilang. Keputusan diserahkan ke pemilik datanya. **Contoh:** Anggota.pinjam(eksemplar) yang memutuskan boleh tidaknya meminjam; satu Buku punya banyak Eksemplar. Rincian: [[bab-04]]."
     },
     {
-     "judul": "Bab 6–7 · Bentuk sistem",
-     "x": "Arsitektur (keputusan mahal diubah, dicatat di ADR); diagram sekuens untuk skenario perpanjangan (layar → LayananSirkulasi → RepositoriPeminjaman); objek dikelompokkan menjadi komponen dan ditempatkan di server. Sampai sini: SKPL dan sebagian besar DPPL. Lalu UTS."
+     "judul": "SKPL",
+     "x": "**Masuk:** semua kebutuhan dan model di atas. **Keluar:** SKPL yang disetujui menjadi baseline fungsional. **Inti:** SKPL menyatakan apa, bukan bagaimana. Tiap kebutuhan punya tag, sumber, tipe, prioritas (MoSCoW), dan kriteria penerimaan. Perubahan sesudah baseline lewat jalur resmi. **Contoh:** KF-07, sumber aturan perpustakaan, prioritas Must. Rincian: [[bab-05]]."
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "x": "Fase 2 · Rancangan"
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "Arsitektur",
+     "x": "**Masuk:** SKPL, terutama KNF. **Keluar:** gaya arsitektur dan ADR. **Inti:** Arsitektur adalah keputusan yang mahal diubah. Atribut mutu dominan dirumuskan sebagai skenario atribut mutu (sumber, stimulus, lingkungan, artefak, respons, ukuran respons), lalu dipilih taktik dan gaya: berlapis, klien–server, repositori, publish–subscribe, MVC, microservices. ADR mencatat judul, status, konteks, keputusan, serta konsekuensi positif dan negatif. **Contoh:** monolit berlapis empat lapisan di atas satu basis data. Rincian: [[bab-06]]."
     },
     {
-     "judul": "Bab 9–10 · Melengkapi dan menilai rancangan",
-     "x": "Mesin keadaan Peminjaman (dipinjam, diperpanjang, terlambat, dikembalikan), kelas menjadi tabel basis data, lalu DPPL dievaluasi terhadap SKPL."
+     "judul": "Diagram sekuens",
+     "x": "**Masuk:** skenario dan diagram kelas. **Keluar:** satu diagram sekuens per skenario. **Inti:** Lifeline adalah aktor atau kelas, bukan Front End, Back End, atau Database. Tiap panah menjadi operasi di kelas penerimanya. Jalur eksepsi digambar dengan fragmen alt. **Contoh:** LayarSirkulasi → LayananSirkulasi → Katalog, Anggota, Eksemplar, RepositoriPeminjaman. Rincian: [[bab-07]]."
     },
     {
-     "judul": "Bab 11 · Membangun",
-     "x": "DPPL menjadi kode dengan standar koding; perubahan lewat branch, merge request yang ditinjau, dan commit yang merujuk issue."
+     "judul": "Komponen dan deployment",
+     "x": "**Masuk:** kelas, sekuens, hierarki fungsi. **Keluar:** diagram komponen dan diagram deployment. **Inti:** Diagram komponen disusun sebagai kisi: baris adalah lapisan, kolom adalah fungsi. Komponen dipakai lewat antarmuka (bola dan soket), tidak melompati lapisan, dan tanpa lingkaran. Tiap komponen berada di tepat satu lokasi. Rancangan dinilai dari kohesi tinggi, keterikatan rendah, dan penyembunyian informasi. **Contoh:** server aplikasi dan server basis data. Rincian: [[bab-07]]."
+    }
+   ]
+  },
+  {
+   "t": "box",
+   "jenis": "catatan",
+   "judul": "UTS",
+   "x": "Sampai di sini sudah ada SKPL dan sebagian besar DPPL. Materi sesudahnya melengkapi rancangan, lalu membangun, menguji, dan menjaganya."
+  },
+  {
+   "t": "h",
+   "x": "Fase 2 lanjutan · Melengkapi rancangan"
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "Mesin keadaan dan model data",
+     "x": "**Masuk:** kelas yang daur hidupnya penting. **Keluar:** diagram mesin keadaan dan skema tabel. **Inti:** Gunakan satu variabel keadaan, bukan banyak flag. Transisi ditulis kejadian [syarat jaga] / aksi. Kelas menjadi tabel; kunci asing diletakkan di sisi banyak; hubungan banyak-ke-banyak memakai tabel penghubung. Transaksi membuat beberapa perubahan terjadi semua atau tidak sama sekali. Repositori menerjemahkan objek menjadi baris tabel. **Contoh:** Peminjaman berpindah dari dipinjam ke diperpanjang, terlambat, atau dikembalikan. Rincian: [[bab-09]]."
     },
     {
-     "judul": "Bab 12–13 · Membuktikan",
-     "x": "Test diturunkan dari artefak sebelum UTS (lihat tabel di bawah), dijalankan otomatis oleh CI, dan versi dijaga lewat manajemen konfigurasi."
+     "judul": "Evaluasi rancangan (DPPL)",
+     "x": "**Masuk:** DPPL dan kriteria yang tertulis. **Keluar:** daftar temuan; DPPL menjadi baseline alokasi. **Inti:** Verifikasi memeriksa kesesuaian dengan spesifikasi; validasi memeriksa kesesuaian dengan kebutuhan nyata. Temuan punya tujuh unsur: nomor, lokasi, kriteria, bukti, akibat, usul beserta harganya, dan keparahan. Ukuran kebergantungan: fan-in dan fan-out. **Contoh:** temuan T-3: LayananSirkulasi memakai RepositoriPeminjaman langsung sehingga melanggar aturan lapisan. Rincian: [[bab-10]]."
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "x": "Fase 3 · Membangun dan membuktikan"
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "Konstruksi dan Git",
+     "x": "**Masuk:** DPPL. **Keluar:** kode dan riwayat Git. **Inti:** Komponen menjadi direktori, sekuens menjadi urutan pemanggilan. Standar koding ditegakkan alat: formatter, linter, pre-commit hook. Satu issue satu branch, lalu merge request yang ditinjau, lalu masuk main yang dilindungi, lalu diberi tag. Merge conflict terjadi bila dua branch mengubah baris yang sama. Versi mengikuti MAYOR.MINOR.PATCH. **Contoh:** branch fitur/12-kuota → merge request → tag v0.2.0. Rincian: [[bab-11]]."
     },
     {
-     "judul": "Bab 14–15 · Menjaga dan menutup",
-     "x": "Pengujian adalah QC, aturan cara kerja adalah SQA, jalan pintas yang ditunda adalah utang teknis; pilihan model proses dari bab 1 kini harus dipertahankan; bila sistem keliru, siapa dirugikan dan apa kewajiban perekayasa. Sintesis: SKPL menjawab apa, rancangan menjawab bagaimana, kode dan Git menjawab apa yang berubah, test dan CI menjawab apa yang sudah diperiksa."
+     "judul": "Test case dan uji unit",
+     "x": "**Masuk:** kebutuhan di SKPL dan kelas. **Keluar:** tabel test case dan test otomatis. **Inti:** Kekeliruan (perbuatan manusia) menghasilkan cacat (di kode) yang tampak sebagai kegagalan (saat dijalankan). Test case dipilih dengan partisi ekuivalen dan nilai batas. Kotak hitam melihat dari luar, kotak putih melihat jalur kode, V(G) = jumlah keputusan + 1. Coverage hanya menunjukkan kode dilewati; mutation testing menunjukkan test cukup tajam. Test double: stub, mock, driver. **Contoh:** telat −5, 0, 1, 30, 31 hari memberi denda 0, 0, 1.000, 30.000, dan 36.000. Rincian: [[bab-12]]."
+    },
+    {
+     "judul": "Integrasi, sistem, dan CI",
+     "x": "**Masuk:** diagram sekuens dan antarmuka, skenario, KNF. **Keluar:** test integrasi, test sistem, pipeline CI. **Inti:** Cacat antarmuka ada tiga golongan: salah pakai, salah paham, dan waktu. Integrasi top-down memakai stub, bottom-up memakai driver; integrasi bisa sempit atau lebar. Uji sistem diturunkan dari skenario dan KNF. Uji regresi dijalankan pada setiap perubahan oleh CI. Flaky test merusak kepercayaan pada hasil. **Contoh:** kembalikan dengan hitung_denda asli langsung menunjukkan argumen yang tertukar. Rincian: [[bab-13]]."
+    },
+    {
+     "judul": "Manajemen konfigurasi",
+     "x": "**Masuk:** semua artefak di atas. **Keluar:** versi yang terkendali dan rilis. **Inti:** Lima kegiatan: identifikasi, kendali, pencatatan status, audit, rilis. Tiga baseline: fungsional (SKPL), alokasi (DPPL), produk (versi ber-tag). **Contoh:** perubahan sesudah baseline selalu lewat issue dan merge request. Rincian: [[bab-13]]."
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "x": "Fase 4 · Menjaga dan menutup"
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "Kualitas dan utang teknis",
+     "x": "**Masuk:** proses dan produk tim. **Keluar:** keputusan tentang mutu. **Inti:** SQA adalah aturan proses beserta buktinya; QC adalah pemeriksaan produk, termasuk pengujian. Biaya kualitas: pencegahan, penilaian, kegagalan internal, kegagalan eksternal. Utang teknis punya pokok (biaya merapikan) dan bunga (biaya setiap kali disentuh); keputusannya lunasi, jadwalkan, atau biarkan. **Contoh:** bunga tinggi dan pokok kecil berarti dilunasi sekarang. Rincian: [[bab-14]]."
+    },
+    {
+     "judul": "Memilih dan membela model proses",
+     "x": "**Masuk:** kasus proyek. **Keluar:** justifikasi model proses. **Inti:** Bandingkan lewat empat sumbu dari bab 1. Justifikasi: sebut posisi, tunjukkan fakta kasus, beri alasan, bandingkan dengan alternatif terdekat, lalu akui kelemahan dan cara menanganinya. **Contoh:** Scrum, bukan waterfall, karena kebutuhannya belum stabil. Rincian: [[bab-14]]."
+    },
+    {
+     "judul": "Etika dan sintesis",
+     "x": "**Masuk:** akibat sistem pada orang. **Keluar:** keputusan yang bisa dipertanggungjawabkan. **Inti:** Kode etik perekayasa perangkat lunak berisi kewajiban, bukan jawaban untuk tiap kasus. Kasus Horizon menunjukkan keluaran sistem yang dipercaya sementara korbannya tidak bisa memeriksa. Sintesis: SKPL menjawab apa, rancangan menjawab bagaimana, kode dan Git menjawab apa yang berubah, test dan CI menjawab apa yang sudah diperiksa. **Contoh:** bila sistem keliru, tanyakan siapa yang dirugikan dan apa kewajiban perekayasa. Rincian: [[bab-15]]."
     }
    ]
   },
@@ -175,7 +271,7 @@
    "t": "box",
    "jenis": "intuisi",
    "judul": "Satu kalimat untuk diingat",
-   "x": "Kebutuhan (2) → use case dan skenario (3) → kelas (4) → SKPL (5) → arsitektur, sekuens, komponen (6–7) → keadaan, data, evaluasi (9–10) → kode dan Git (11) → test yang diturunkan dari artefak tadi (12–13) → kualitas, proses, dan etika yang menjaga semuanya (14–15)."
+   "x": "Keluaran tiap langkah adalah masukan langkah berikutnya: kebutuhan → use case → skenario → kelas → SKPL → arsitektur → sekuens → komponen → keadaan dan data → evaluasi → kode → test → baseline dan rilis → kualitas, proses, dan etika."
   },
   {
    "t": "box",
