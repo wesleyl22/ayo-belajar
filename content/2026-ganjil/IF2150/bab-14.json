@@ -26,6 +26,12 @@
      "x": "Pengujian memeriksa hasil kerja. Aturan seperti \"merge hanya bila pipeline berhasil\" tidak menemukan cacat apa pun; yang dilakukannya adalah memastikan pengujian itu pasti dijalankan pada setiap perubahan. Dua hal ini berbeda, dan itulah inti bab ini."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Ujian dan pengawas ujian",
+     "x": "Memeriksa lembar jawaban adalah pemeriksaan hasil: ia menemukan jawaban yang salah. Memastikan ujian diadakan dengan pengawas, waktu yang sama, dan soal yang tidak bocor adalah aturan proses: ia tidak menemukan jawaban salah, tetapi membuat hasil pemeriksaan bisa dipercaya."
+    },
+    {
      "t": "list",
      "judul": "Kualitas terhadap apa",
      "items": [
@@ -84,6 +90,12 @@
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 230\"><title>SQA mengatur cara kerja sehingga QC pasti dijalankan; QC memeriksa artefak</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"20\" width=\"300\" height=\"64\" rx=\"10\"/><text class=\"teks tebal\" x=\"170.0\" y=\"49.0\" text-anchor=\"middle\">Jaminan kualitas (SQA)</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"170.0\" y=\"67.0\" text-anchor=\"middle\">memeriksa cara produk dibuat</text><rect class=\"isi-hijau\" x=\"400\" y=\"20\" width=\"300\" height=\"64\" rx=\"10\"/><text class=\"teks tebal\" x=\"550.0\" y=\"49.0\" text-anchor=\"middle\">Kendali kualitas (QC)</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"550.0\" y=\"67.0\" text-anchor=\"middle\">memeriksa produk yang sudah ada</text><rect class=\"kotak\" x=\"20\" y=\"120\" width=\"300\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"170.0\" y=\"152.0\" text-anchor=\"middle\">Aturan dan standar</text><text class=\"teks-redup teks-kecil\" x=\"170.0\" y=\"170.0\" text-anchor=\"middle\">DoD, standar koding, aturan merge</text><rect class=\"kotak\" x=\"400\" y=\"120\" width=\"300\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"550.0\" y=\"152.0\" text-anchor=\"middle\">Pemeriksaan artefak</text><text class=\"teks-redup teks-kecil\" x=\"550.0\" y=\"170.0\" text-anchor=\"middle\">tinjauan, unit test, pipeline</text><line class=\"garis\" x1=\"170\" y1=\"84\" x2=\"170\" y2=\"120\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"550\" y1=\"84\" x2=\"550\" y2=\"120\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M320,155 L400,155\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"145\" text-anchor=\"middle\">memastikan</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"215\" text-anchor=\"middle\">Bila SQA gagal: cacat sejenis terus muncul. Bila QC gagal: cacat tertentu lolos.</text></svg>",
      "caption": "SQA mengatur cara kerja; QC memeriksa hasil kerja"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Dapur restoran",
+     "x": "SQA seperti SOP dapur: cuci tangan, suhu kulkas dicatat, resep baku, dan pemeriksaan berkala oleh pengawas. QC seperti mencicipi masakan dan memeriksa tiap piring sebelum keluar. SOP tanpa catatan bukti hanyalah tempelan di dinding; QC tanpa SOP bergantung pada siapa yang kebetulan bertugas."
     },
     {
      "t": "tabel",
@@ -237,6 +249,12 @@
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 205\"><title>Model PAF: empat kategori biaya kualitas dalam dua kelompok</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"garis-putus\" x=\"20\" y=\"10\" width=\"330\" height=\"150\" rx=\"12\"/><text class=\"teks tebal teks-kecil\" x=\"185\" y=\"32\" text-anchor=\"middle\">Biaya kesesuaian (dikeluarkan di depan)</text><rect class=\"isi-biru\" x=\"40\" y=\"50\" width=\"140\" height=\"90\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"110.0\" y=\"92.0\" text-anchor=\"middle\">Pencegahan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"110.0\" y=\"110.0\" text-anchor=\"middle\">standar, kriteria</text><rect class=\"isi-biru\" x=\"190\" y=\"50\" width=\"140\" height=\"90\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"260.0\" y=\"92.0\" text-anchor=\"middle\">Penilaian</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"260.0\" y=\"110.0\" text-anchor=\"middle\">tinjauan, test</text><rect class=\"garis-putus\" x=\"370\" y=\"10\" width=\"330\" height=\"150\" rx=\"12\"/><text class=\"teks tebal teks-kecil\" x=\"535\" y=\"32\" text-anchor=\"middle\">Biaya ketidaksesuaian (akibat cacat)</text><rect class=\"isi-merah\" x=\"390\" y=\"50\" width=\"140\" height=\"90\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"460.0\" y=\"92.0\" text-anchor=\"middle\">Gagal internal</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"460.0\" y=\"110.0\" text-anchor=\"middle\">sebelum ke pengguna</text><rect class=\"isi-merah\" x=\"540\" y=\"50\" width=\"140\" height=\"90\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"610.0\" y=\"92.0\" text-anchor=\"middle\">Gagal eksternal</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"610.0\" y=\"110.0\" text-anchor=\"middle\">sesudah ke pengguna</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"190\" text-anchor=\"middle\">Menambah biaya kiri biasanya mengecilkan biaya kanan, tetapi biaya kanan jarang tercatat</text></svg>",
      "caption": "Model PAF (prevention, appraisal, failure)"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Merawat motor",
+     "x": "Servis rutin adalah biaya pencegahan. Memeriksa rem dan ban sebelum mudik adalah biaya penilaian. Motor mogok di garasi sendiri adalah kegagalan internal: repot, tetapi tidak ada yang tahu. Motor mogok di jalan tol adalah kegagalan eksternal: biaya derek, terlambat, dan malu. Dua biaya pertama terlihat di depan; dua terakhir datang belakangan dan sering lebih besar."
     },
     {
      "t": "tabel",
@@ -398,6 +416,12 @@
      ]
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Utang kartu kredit",
+     "x": "Utang teknis mirip utang kartu kredit. Pokoknya adalah biaya untuk merapikan sekali. Bunganya adalah biaya tambahan yang dibayar setiap kali bagian itu disentuh lagi. Utang yang bagiannya tidak pernah disentuh lagi hampir tidak berbunga; utang di bagian yang tiap minggu diubah berbunga terus."
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Bukan utang teknis",
@@ -544,6 +568,11 @@
      ]
     },
     {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 248\"><title>Keputusan atas butir utang menurut besar bunga dan pokoknya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"240\" y=\"24\" text-anchor=\"middle\">pokok kecil</text><text class=\"teks-redup teks-kecil\" x=\"480\" y=\"24\" text-anchor=\"middle\">pokok besar</text><text class=\"teks-redup teks-kecil\" x=\"110\" y=\"68\" text-anchor=\"end\">bunga tinggi</text><rect class=\"isi-hijau\" x=\"124\" y=\"36\" width=\"232\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"240.0\" y=\"67.0\" text-anchor=\"middle\">Lunasi sekarang</text><rect class=\"isi-kuning\" x=\"364\" y=\"36\" width=\"232\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"480.0\" y=\"67.0\" text-anchor=\"middle\">Jadwalkan</text><text class=\"teks-redup teks-kecil\" x=\"110\" y=\"128\" text-anchor=\"end\">bunga sedang</text><rect class=\"isi-kuning\" x=\"124\" y=\"96\" width=\"232\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"240.0\" y=\"127.0\" text-anchor=\"middle\">Jadwalkan</text><rect class=\"isi-kuning\" x=\"364\" y=\"96\" width=\"232\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"480.0\" y=\"127.0\" text-anchor=\"middle\">Jadwalkan</text><text class=\"teks-redup teks-kecil\" x=\"110\" y=\"188\" text-anchor=\"end\">bunga rendah</text><rect class=\"kotak\" x=\"124\" y=\"156\" width=\"232\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"240.0\" y=\"187.0\" text-anchor=\"middle\">Biarkan</text><rect class=\"kotak\" x=\"364\" y=\"156\" width=\"232\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"480.0\" y=\"187.0\" text-anchor=\"middle\">Biarkan</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"236\" text-anchor=\"middle\">bunga: seberapa sering bagian itu akan disentuh; pokok: biaya merapikannya</text></svg>",
+     "caption": "Bunga menentukan baris, pokok menentukan kolom. Jadwalkan berarti masuk Sprint Planning dengan pemicu yang jelas; biarkan masuk akal bila bagian itu jarang disentuh atau sistemnya akan diganti"
+    },
+    {
      "t": "list",
      "judul": "Pelunasan sebagai pekerjaan biasa",
      "items": [
@@ -620,6 +649,12 @@
      }
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Memilih jurusan",
+     "x": "Memilih jurusan berarti mencocokkan minat dan kemampuan dengan jurusan yang ada. Mempertahankan pilihan berarti menjelaskan mengapa bukan jurusan sebelah yang paling mirip, misalnya mengapa Informatika dan bukan Sistem Teknologi Informasi. Membandingkan dengan jurusan yang jauh berbeda tidak menguji apa pun."
+    },
+    {
      "t": "list",
      "urut": true,
      "judul": "Empat sumbu pembeda (ulangan dari bab 2)",
@@ -677,6 +712,11 @@
       ]
      ],
      "caption": "V-model tidak dicantumkan karena nilainya pada keempat sumbu sama dengan waterfall"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 660 270\"><title>Waterfall, Scrum, dan continuous delivery pada empat sumbu pembeda</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"55\" text-anchor=\"start\">Kadens</text><line class=\"garis\" x1=\"180\" y1=\"50\" x2=\"620\" y2=\"50\"/><text class=\"teks-redup teks-kecil\" x=\"180\" y=\"74\" text-anchor=\"start\">satu putaran</text><text class=\"teks-redup teks-kecil\" x=\"620\" y=\"74\" text-anchor=\"end\">per perubahan</text><circle class=\"kotak\" cx=\"180.0\" cy=\"50\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"180.0\" y=\"54\" text-anchor=\"middle\">W</text><circle class=\"isi-kuning\" cx=\"496.8\" cy=\"50\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"496.8\" y=\"54\" text-anchor=\"middle\">S</text><circle class=\"kotak\" cx=\"620.0\" cy=\"50\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"620.0\" y=\"54\" text-anchor=\"middle\">CD</text><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"111\" text-anchor=\"start\">Unit komitmen</text><line class=\"garis\" x1=\"180\" y1=\"106\" x2=\"620\" y2=\"106\"/><text class=\"teks-redup teks-kecil\" x=\"180\" y=\"130\" text-anchor=\"start\">seluruh lingkup</text><text class=\"teks-redup teks-kecil\" x=\"620\" y=\"130\" text-anchor=\"end\">satu perubahan</text><circle class=\"kotak\" cx=\"180.0\" cy=\"106\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"180.0\" y=\"110\" text-anchor=\"middle\">W</text><circle class=\"isi-kuning\" cx=\"496.8\" cy=\"106\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"496.8\" y=\"110\" text-anchor=\"middle\">S</text><circle class=\"kotak\" cx=\"620.0\" cy=\"106\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"620.0\" y=\"110\" text-anchor=\"middle\">CD</text><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"167\" text-anchor=\"start\">Ketidakpastian</text><line class=\"garis\" x1=\"180\" y1=\"162\" x2=\"620\" y2=\"162\"/><text class=\"teks-redup teks-kecil\" x=\"180\" y=\"186\" text-anchor=\"start\">analisis di depan</text><text class=\"teks-redup teks-kecil\" x=\"620\" y=\"186\" text-anchor=\"end\">umpan balik produksi</text><circle class=\"kotak\" cx=\"180.0\" cy=\"162\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"180.0\" y=\"166\" text-anchor=\"middle\">W</text><circle class=\"isi-kuning\" cx=\"496.8\" cy=\"162\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"496.8\" y=\"166\" text-anchor=\"middle\">S</text><circle class=\"kotak\" cx=\"620.0\" cy=\"162\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"620.0\" y=\"166\" text-anchor=\"middle\">CD</text><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"223\" text-anchor=\"start\">Bukti kemajuan</text><line class=\"garis\" x1=\"180\" y1=\"218\" x2=\"620\" y2=\"218\"/><text class=\"teks-redup teks-kecil\" x=\"180\" y=\"242\" text-anchor=\"start\">dokumen disetujui</text><text class=\"teks-redup teks-kecil\" x=\"620\" y=\"242\" text-anchor=\"end\">perubahan sehat</text><circle class=\"kotak\" cx=\"180.0\" cy=\"218\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"180.0\" y=\"222\" text-anchor=\"middle\">W</text><circle class=\"isi-kuning\" cx=\"496.8\" cy=\"218\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"496.8\" y=\"222\" text-anchor=\"middle\">S</text><circle class=\"kotak\" cx=\"620.0\" cy=\"218\" r=\"13\"/><text class=\"teks tebal teks-kecil\" x=\"620.0\" y=\"222\" text-anchor=\"middle\">CD</text><text class=\"teks-redup teks-kecil\" x=\"400\" y=\"22\" text-anchor=\"middle\">W = waterfall, S = Scrum, CD = continuous delivery</text></svg>",
+     "caption": "Posisi hanya urutan, bukan ukuran. Waterfall selalu di ujung kiri, continuous delivery di ujung kanan, dan Scrum di antaranya dengan kadens timebox paling lama satu bulan dan komitmen pada Sprint Goal"
     },
     {
      "t": "istilah",
@@ -759,6 +799,11 @@
        "Aturan merge dan rilis otomatis"
       ]
      ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 226\"><title>Kapan cacat kebutuhan terlihat pada waterfall dan pada Scrum</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"28\" text-anchor=\"start\">Waterfall</text><rect class=\"kotak\" x=\"20\" y=\"40\" width=\"150\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"95.0\" y=\"63.0\" text-anchor=\"middle\">Kebutuhan</text><rect class=\"isi-ungu\" x=\"173\" y=\"36\" width=\"10\" height=\"44\" rx=\"3\"/><rect class=\"kotak\" x=\"186\" y=\"40\" width=\"150\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"261.0\" y=\"63.0\" text-anchor=\"middle\">Rancangan</text><rect class=\"isi-ungu\" x=\"339\" y=\"36\" width=\"10\" height=\"44\" rx=\"3\"/><rect class=\"kotak\" x=\"352\" y=\"40\" width=\"150\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"427.0\" y=\"63.0\" text-anchor=\"middle\">Konstruksi</text><rect class=\"isi-ungu\" x=\"505\" y=\"36\" width=\"10\" height=\"44\" rx=\"3\"/><rect class=\"isi-merah\" x=\"518\" y=\"40\" width=\"150\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"593.0\" y=\"63.0\" text-anchor=\"middle\">Pengujian</text><text class=\"teks-redup teks-kecil\" x=\"352\" y=\"100\" text-anchor=\"middle\">gerbang tinjauan dokumen; cacat kebutuhan yang lolos baru terlihat saat pengujian</text><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"140\" text-anchor=\"start\">Scrum</text><rect class=\"isi-hijau\" x=\"20\" y=\"152\" width=\"100\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"70.0\" y=\"175.0\" text-anchor=\"middle\">Sprint 1</text><rect class=\"kotak\" x=\"130\" y=\"152\" width=\"100\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"180.0\" y=\"175.0\" text-anchor=\"middle\">Sprint 2</text><rect class=\"kotak\" x=\"240\" y=\"152\" width=\"100\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"290.0\" y=\"175.0\" text-anchor=\"middle\">Sprint 3</text><rect class=\"kotak\" x=\"350\" y=\"152\" width=\"100\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"400.0\" y=\"175.0\" text-anchor=\"middle\">Sprint 4</text><rect class=\"kotak\" x=\"460\" y=\"152\" width=\"100\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"510.0\" y=\"175.0\" text-anchor=\"middle\">Sprint 5</text><rect class=\"kotak\" x=\"570\" y=\"152\" width=\"100\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"620.0\" y=\"175.0\" text-anchor=\"middle\">Sprint 6</text><text class=\"teks-redup teks-kecil\" x=\"352\" y=\"212\" text-anchor=\"middle\">Sprint Review tiap akhir sprint; cacat kebutuhan terlihat paling lambat di review pertama</text></svg>",
+     "caption": "Merah dan hijau menandai saat cacat kebutuhan yang lolos tinjauan akhirnya terlihat. Selisih biayanya bergantung pada proyek, tetapi selisih waktunya selalu ada"
     },
     {
      "t": "banding",
@@ -932,6 +977,12 @@
      }
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Rapat mingguan yang diberi nama sprint",
+     "x": "Mengganti nama rapat mingguan menjadi \"Sprint\" tidak mengubah cara kerja bila tiap minggu yang dihasilkan tetap dokumen dan baru ada yang bisa dicoba di akhir proyek. Gabungan yang sungguh dipilih terlihat dari nilai sumbunya, bukan dari nama acaranya."
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Bentuk gabungan",
@@ -976,6 +1027,12 @@
       "Alternatif terdekat: model lain yang paling mungkin dipilih, beserta karakteristik yang membuatnya kalah.",
       "Risiko dan pengurangannya: apa yang dapat salah dengan pilihan sendiri, dan cara menguranginya."
      ]
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Pembelaan di depan juri",
+     "x": "Justifikasi seperti pembelaan di lomba debat: sebut posisi, tunjukkan fakta dari kasus, kaitkan ke alasan, bandingkan dengan posisi lawan yang paling kuat, lalu akui kelemahan posisimu beserta cara menanganinya. Mengalahkan lawan yang lemah tidak meyakinkan juri."
     },
     {
      "t": "box",

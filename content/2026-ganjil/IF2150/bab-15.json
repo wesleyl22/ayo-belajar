@@ -26,6 +26,11 @@
      "x": "Layar menyatakan seorang anggota masih meminjam tiga buku sehingga kuotanya penuh (KF-07). Petugas jarang meragukan layar itu. Anggota yang merasa sudah mengembalikan buku harus membuktikan bahwa sistem keliru, padahal ia tidak punya akses ke data yang diperlukan. Kesalahan petugas dapat dibantah di tempat; kegagalan sistem diterima sebagai fakta. Perekayasa termasuk segelintir orang yang punya akses dan keahlian untuk memeriksanya."
     },
     {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 186\"><title>Keluaran sistem dipercaya petugas, akibatnya ditanggung anggota yang tidak bisa memeriksa sistem</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"60\" width=\"150\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"95.0\" y=\"83.0\" text-anchor=\"middle\">Sistem</text><text class=\"teks-redup teks-kecil\" x=\"95.0\" y=\"101.0\" text-anchor=\"middle\">KF-07: kuota penuh</text><rect class=\"kotak\" x=\"270\" y=\"60\" width=\"150\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"345.0\" y=\"83.0\" text-anchor=\"middle\">Petugas</text><text class=\"teks-redup teks-kecil\" x=\"345.0\" y=\"101.0\" text-anchor=\"middle\">percaya layar</text><rect class=\"isi-oranye\" x=\"520\" y=\"60\" width=\"160\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"600.0\" y=\"83.0\" text-anchor=\"middle\">Anggota</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"600.0\" y=\"101.0\" text-anchor=\"middle\">menanggung akibat</text><line class=\"garis\" x1=\"170\" y1=\"86\" x2=\"268\" y2=\"86\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"420\" y1=\"86\" x2=\"518\" y2=\"86\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"219\" y=\"76\" text-anchor=\"middle\">keluaran</text><text class=\"teks-redup teks-kecil\" x=\"469\" y=\"76\" text-anchor=\"middle\">keputusan</text><path class=\"garis\" d=\"M600,112 L600,150 L95,150 L95,114\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-merah teks-kecil\" x=\"348\" y=\"170\" text-anchor=\"middle\">tidak dapat memeriksa isi sistem</text></svg>",
+     "caption": "Pihak yang menanggung akibat berada paling jauh dari sistem dan paling sedikit punya akses untuk membuktikan bahwa sistem keliru. Di situlah kewajiban perekayasa dimulai"
+    },
+    {
      "t": "banding",
      "kiri": {
       "judul": "Analisis kebutuhan",
@@ -98,6 +103,12 @@
        "Delapan prinsip dengan butir bernomor: SE 1.03, SE 6.07, dan seterusnya"
       ]
      }
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Sumpah dokter",
+     "x": "Sumpah dokter tidak berisi jawaban untuk setiap pasien. Isinya kewajiban: utamakan keselamatan pasien, jaga rahasia, jangan bertindak di luar kemampuan. Dokter tetap harus menimbang sendiri saat kewajiban itu bertabrakan. Kode etik perekayasa perangkat lunak bekerja dengan cara yang sama."
     },
     {
      "t": "tabel",
@@ -310,6 +321,11 @@
      ]
     },
     {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 124\"><title>Linimasa kasus Horizon dari pemasangan sampai laporan penyelidikan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"20\" y1=\"60\" x2=\"680\" y2=\"60\" marker-end=\"url(#pn)\"/><circle class=\"isi-kuning\" cx=\"80\" cy=\"60\" r=\"7\"/><text class=\"teks tebal teks-kecil\" x=\"80\" y=\"44\" text-anchor=\"middle\">1999–2000</text><text class=\"teks teks-kecil\" x=\"80\" y=\"88\" text-anchor=\"middle\">Horizon dipasang</text><text class=\"teks-redup teks-kecil\" x=\"80\" y=\"106\" text-anchor=\"middle\">di kantor cabang</text><circle class=\"isi-merah\" cx=\"216\" cy=\"60\" r=\"7\"/><text class=\"teks tebal teks-kecil\" x=\"216\" y=\"44\" text-anchor=\"middle\">2000–2015</text><text class=\"teks teks-kecil\" x=\"216\" y=\"88\" text-anchor=\"middle\">ratusan dituntut</text><text class=\"teks-redup teks-kecil\" x=\"216\" y=\"106\" text-anchor=\"middle\">atas data Horizon</text><circle class=\"isi-kuning\" cx=\"352\" cy=\"60\" r=\"7\"/><text class=\"teks tebal teks-kecil\" x=\"352\" y=\"44\" text-anchor=\"middle\">2015</text><text class=\"teks teks-kecil\" x=\"352\" y=\"88\" text-anchor=\"middle\">akses jarak jauh</text><text class=\"teks-redup teks-kecil\" x=\"352\" y=\"106\" text-anchor=\"middle\">disangkal</text><circle class=\"isi-kuning\" cx=\"488\" cy=\"60\" r=\"7\"/><text class=\"teks tebal teks-kecil\" x=\"488\" y=\"44\" text-anchor=\"middle\">2019</text><text class=\"teks teks-kecil\" x=\"488\" y=\"88\" text-anchor=\"middle\">putusan Horizon</text><text class=\"teks-redup teks-kecil\" x=\"488\" y=\"106\" text-anchor=\"middle\">Bates v PO</text><circle class=\"isi-kuning\" cx=\"624\" cy=\"60\" r=\"7\"/><text class=\"teks tebal teks-kecil\" x=\"624\" y=\"44\" text-anchor=\"middle\">2025</text><text class=\"teks teks-kecil\" x=\"624\" y=\"88\" text-anchor=\"middle\">laporan penyelidikan</text><text class=\"teks-redup teks-kecil\" x=\"624\" y=\"106\" text-anchor=\"middle\">volume 1</text></svg>",
+     "caption": "Jarak antartitik tidak sesuai skala. Lima belas tahun penuntutan bersandar pada keluaran sistem yang dianggap benar"
+    },
+    {
      "t": "list",
      "judul": "Temuan pengadilan (2019)",
      "items": [
@@ -373,6 +389,12 @@
      "t": "box",
      "jenis": "jebakan",
      "x": "Analisis yang lemah sering melompati langkah 3, sehingga tindakan yang diusulkan justru melanggar kewajiban lain."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Rahasia pasien dan penyakit menular",
+     "x": "Dokter wajib menjaga rahasia pasien, tetapi juga wajib melaporkan penyakit menular berbahaya kepada dinas kesehatan. Ia tidak memilih salah satu begitu saja: ia melapor seperlunya kepada pihak yang berwenang, tidak kepada wartawan. Langkah ketiga analisis etis menimbang pertentangan seperti ini."
     },
     {
      "t": "contoh",
@@ -673,6 +695,12 @@
      ]
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Evaluasi setelah pertandingan",
+     "x": "Tim olahraga yang baik menonton ulang rekaman pertandingan, bukan untuk mencari siapa yang salah, tetapi untuk melihat keputusan apa yang diambil, apa yang diketahui saat itu, dan apa yang akan dicoba di pertandingan berikutnya. Retrospektif tim perangkat lunak bekerja sama."
+    },
+    {
      "t": "list",
      "urut": true,
      "judul": "Menelusuri satu keputusan tim",
@@ -711,6 +739,11 @@
        "Dengan penyimpanan asli, pinjaman 42 masih jatuh tempo 9 Desember"
       ]
      }
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 216\"><title>Stub menerima argumen tertukar dan menjawab berhasil, penyimpanan asli tidak mengubah apa pun</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"170\" y=\"28\" text-anchor=\"middle\">A · uji unit</text><text class=\"teks tebal teks-kecil\" x=\"530\" y=\"28\" text-anchor=\"middle\">B · uji integrasi</text><rect class=\"kotak\" x=\"80\" y=\"44\" width=\"180\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"170.0\" y=\"69.0\" text-anchor=\"middle\">Layanan perpanjang</text><rect class=\"isi-hijau\" x=\"80\" y=\"124\" width=\"180\" height=\"48\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"170.0\" y=\"145.0\" text-anchor=\"middle\">Stub penyimpanan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"170.0\" y=\"163.0\" text-anchor=\"middle\">selalu berhasil</text><line class=\"garis\" x1=\"170\" y1=\"84\" x2=\"170\" y2=\"122\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"176\" y=\"108\" text-anchor=\"start\">(42, 17, 16 Des)</text><rect class=\"kotak\" x=\"440\" y=\"44\" width=\"180\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"530.0\" y=\"69.0\" text-anchor=\"middle\">Layanan perpanjang</text><rect class=\"isi-merah\" x=\"440\" y=\"124\" width=\"180\" height=\"48\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"530.0\" y=\"145.0\" text-anchor=\"middle\">Penyimpanan asli</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"530.0\" y=\"163.0\" text-anchor=\"middle\">kontrak (17, 42, tgl)</text><line class=\"garis\" x1=\"530\" y1=\"84\" x2=\"530\" y2=\"122\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"536\" y=\"108\" text-anchor=\"start\">(42, 17, 16 Des)</text><text class=\"teks-hijau teks-kecil tebal\" x=\"170\" y=\"196\" text-anchor=\"middle\">lulus</text><text class=\"teks-merah teks-kecil tebal\" x=\"530\" y=\"196\" text-anchor=\"middle\">pinjaman 42 tetap 9 Des</text><line class=\"garis-putus\" x1=\"350\" y1=\"16\" x2=\"350\" y2=\"206\"/></svg>",
+     "caption": "Panggilan mengirim nomor pinjaman di posisi anggota dan sebaliknya. Stub tidak memeriksa apa pun sehingga A lulus; penyimpanan asli mengikuti kontrak sehingga B memperlihatkan tanggal yang tidak berubah"
     },
     {
      "t": "contoh",

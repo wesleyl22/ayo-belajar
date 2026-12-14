@@ -73,6 +73,12 @@
      "x": "Menurut Reeves (1992), kode sumber adalah bagian dari rancangan, dan menulis kode adalah kegiatan rancangan yang terakhir. Build dikerjakan alat, murah, dan dapat diulang; yang mahal adalah menulis kode yang benar dan memeriksanya. Cacat dapat menyeberang dari tingkat mana pun: pada Mariner I (1962), rumus yang ditulis tangan diterjemahkan keliru oleh pemrogram dan wahana dihancurkan beberapa menit setelah peluncuran."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Gambar kerja dan pabrik",
+     "x": "Di industri mobil, rancangan yang mahal adalah gambar kerja insinyur; mencetak mobilnya di pabrik relatif murah dan bisa diulang. Di perangkat lunak, kode sumber adalah gambar kerja paling rinci, dan build (kompilasi) adalah pabriknya: hampir gratis dan bisa diulang kapan saja."
+    },
+    {
      "t": "list",
      "urut": true,
      "judul": "Dua akibat",
@@ -195,8 +201,19 @@
      "x": "Berkas tanpa asal di DPPL berarti keputusan yang belum tercatat. Artefak DPPL tanpa wujud di kode berarti pekerjaan yang belum dikerjakan, atau rancangan yang tidak dapat dikonstruksi."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Daftar belanja dan isi keranjang",
+     "x": "Barang di keranjang yang tidak ada di daftar belanja adalah keputusan yang tidak tercatat. Barang di daftar yang tidak masuk keranjang adalah pekerjaan yang terlupa. Mencocokkan DPPL dengan kode dari dua arah sama dengan mencocokkan daftar dan keranjang sebelum ke kasir."
+    },
+    {
      "t": "h",
      "x": "Sekuens ke kode"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 276\"><title>Diagram sekuens Selection, Purchase, Payment yang menjadi operasi purchase()</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"40\" y=\"20\" width=\"140\" height=\"36\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"110.0\" y=\"43.0\" text-anchor=\"middle\">Selection</text><line class=\"garis-putus\" x1=\"110\" y1=\"56\" x2=\"110\" y2=\"240\"/><rect class=\"kotak\" x=\"260\" y=\"20\" width=\"140\" height=\"36\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"330.0\" y=\"43.0\" text-anchor=\"middle\">Purchase</text><line class=\"garis-putus\" x1=\"330\" y1=\"56\" x2=\"330\" y2=\"240\"/><line class=\"garis\" x1=\"110\" y1=\"90\" x2=\"328\" y2=\"90\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"220\" y=\"82\" text-anchor=\"middle\">buyMajor()</text><line class=\"garis\" x1=\"110\" y1=\"130\" x2=\"328\" y2=\"130\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"220\" y=\"122\" text-anchor=\"middle\">buyMinor()</text><line class=\"garis\" x1=\"110\" y1=\"186\" x2=\"478\" y2=\"186\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"330\" y=\"178\" text-anchor=\"middle\">create(cashTender)</text><rect class=\"isi-kuning\" x=\"480\" y=\"168\" width=\"140\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"550.0\" y=\"191.0\" text-anchor=\"middle\">Payment</text><line class=\"garis-putus\" x1=\"550\" y1=\"204\" x2=\"550\" y2=\"240\"/><text class=\"teks-redup teks-kecil\" x=\"110\" y=\"262\" text-anchor=\"middle\">purchase() dijalankan di sini</text></svg>",
+     "caption": "Baca dari atas ke bawah: tiap panah dari lifeline Selection menjadi satu baris di dalam purchase(). Panah create menjadi new Payment(cashTender), dan objek itu baru muncul di titik tersebut"
     },
     {
      "t": "kode",
@@ -264,6 +281,11 @@
      "bahasa": "text",
      "x": "perpustakaan/\n|-- penyajian/\n|   |-- layar_sirkulasi.py\n|   `-- layar_katalog.py\n|-- aplikasi/\n|   |-- layanan_sirkulasi.py\n|   `-- layanan_katalog.py\n|-- domain/\n|   |-- peminjaman.py\n|   |-- anggota.py\n|   |-- koleksi.py\n|   `-- kebijakan.py\n`-- data/\n    |-- repositori_peminjaman.py\n    `-- repositori_kebijakan.py",
      "caption": "Struktur awal repositori: delapan berkas tertelusur ke komponen pada daftar kebergantungan; kebijakan.py dan repositori_kebijakan.py berasal dari entitas kebijakan pada perbaikan T-1, sehingga asalnya dicatat di DPPL; hitung_denda tetap di peminjaman.py sesuai DPPL"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 280\"><title>Empat direktori, satu per lapisan, dengan panah import dari atas ke bawah</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"20\" width=\"660\" height=\"48\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"36\" y=\"49\" text-anchor=\"start\">penyajian/</text><rect class=\"kotak\" x=\"150\" y=\"30\" width=\"124\" height=\"28\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"212.0\" y=\"49\" text-anchor=\"middle\">layar_sirkulasi</text><rect class=\"kotak\" x=\"282\" y=\"30\" width=\"124\" height=\"28\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"344.0\" y=\"49\" text-anchor=\"middle\">layar_katalog.py</text><line class=\"garis\" x1=\"100\" y1=\"68\" x2=\"100\" y2=\"84\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"20\" y=\"84\" width=\"660\" height=\"48\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"36\" y=\"113\" text-anchor=\"start\">aplikasi/</text><rect class=\"kotak\" x=\"150\" y=\"94\" width=\"124\" height=\"28\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"212.0\" y=\"113\" text-anchor=\"middle\">layanan_sirkulasi</text><rect class=\"kotak\" x=\"282\" y=\"94\" width=\"124\" height=\"28\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"344.0\" y=\"113\" text-anchor=\"middle\">layanan_katalog</text><line class=\"garis\" x1=\"100\" y1=\"132\" x2=\"100\" y2=\"148\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"20\" y=\"148\" width=\"660\" height=\"48\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"36\" y=\"177\" text-anchor=\"start\">domain/</text><rect class=\"kotak\" x=\"150\" y=\"158\" width=\"124\" height=\"28\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"212.0\" y=\"177\" text-anchor=\"middle\">peminjaman.py</text><rect class=\"kotak\" x=\"282\" y=\"158\" width=\"124\" height=\"28\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"344.0\" y=\"177\" text-anchor=\"middle\">anggota.py</text><rect class=\"kotak\" x=\"414\" y=\"158\" width=\"124\" height=\"28\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"476.0\" y=\"177\" text-anchor=\"middle\">koleksi.py</text><rect class=\"kotak\" x=\"546\" y=\"158\" width=\"124\" height=\"28\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"608.0\" y=\"177\" text-anchor=\"middle\">kebijakan.py</text><line class=\"garis\" x1=\"100\" y1=\"196\" x2=\"100\" y2=\"212\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"20\" y=\"212\" width=\"660\" height=\"48\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"36\" y=\"241\" text-anchor=\"start\">data/</text><rect class=\"kotak\" x=\"150\" y=\"222\" width=\"200\" height=\"28\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"250.0\" y=\"241\" text-anchor=\"middle\">repositori_peminjaman.py</text><rect class=\"kotak\" x=\"358\" y=\"222\" width=\"200\" height=\"28\" rx=\"6\"/><text class=\"teks teks-kecil\" x=\"458.0\" y=\"241\" text-anchor=\"middle\">repositori_kebijakan.py</text></svg>",
+     "caption": "Tiap lapisan pada diagram komponen menjadi satu direktori, dan tiap komponen satu berkas. Import hanya boleh mengarah ke bawah, satu lapisan demi satu lapisan; nama berkas lapisan penyajian dan aplikasi disingkat tanpa .py agar muat"
     },
     {
      "t": "list",
@@ -359,6 +381,12 @@
      "caption": "Standar koding: enam keputusan"
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Ejaan baku dan lampu lalu lintas",
+     "x": "Satu tim yang menulis kode tanpa standar seperti satu buku yang tiap babnya memakai ejaan berbeda: bisa dibaca, tetapi melelahkan. Standar yang hanya dihimbau seperti tanda \"harap pelan\"; standar yang ditegakkan alat seperti polisi tidur, yang bekerja walau tidak ada yang mengawasi."
+    },
+    {
      "t": "kode",
      "bahasa": "markdown",
      "x": "## Standar koding tim\n- Nama domain mengikuti istilah SKPL dan DPPL.\n- Modul dan fungsi: snake_case; tipe: PascalCase; konstanta: HURUF_BESAR.\n- Lapisan: penyajian, aplikasi, domain, data. Tidak ada import ke arah sebaliknya.\n- Masukan divalidasi di lapisan aplikasi. Domain melempar eksepsi bernama.\n- Tidak ada except yang mengabaikan eksepsi.\n- Komentar menjelaskan alasan dan merujuk KF/KNF.\n- Tata letak ditentukan formatter, tidak dibahas dalam code review.",
@@ -411,6 +439,11 @@
       ]
      ],
      "caption": "Penegakan otomatis"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 276\"><title>Alat penegak standar koding menurut kapan mereka bekerja</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"20\" y1=\"60\" x2=\"680\" y2=\"60\" marker-end=\"url(#pn)\"/><circle class=\"isi-kuning\" cx=\"48\" cy=\"60\" r=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"40\" y=\"44\" text-anchor=\"start\">Saat mengetik</text><rect class=\"kotak\" x=\"40\" y=\"80\" width=\"190\" height=\"30\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"135.0\" y=\"100.0\" text-anchor=\"middle\">EditorConfig</text><circle class=\"isi-kuning\" cx=\"278\" cy=\"60\" r=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"270\" y=\"44\" text-anchor=\"start\">Saat menyimpan</text><rect class=\"kotak\" x=\"270\" y=\"80\" width=\"190\" height=\"30\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"365.0\" y=\"100.0\" text-anchor=\"middle\">Formatter</text><circle class=\"isi-kuning\" cx=\"508\" cy=\"60\" r=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"500\" y=\"44\" text-anchor=\"start\">Sebelum commit</text><rect class=\"kotak\" x=\"500\" y=\"80\" width=\"190\" height=\"30\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"595.0\" y=\"100.0\" text-anchor=\"middle\">Linter</text><rect class=\"kotak\" x=\"500\" y=\"120\" width=\"190\" height=\"30\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"595.0\" y=\"140.0\" text-anchor=\"middle\">Type checker</text><rect class=\"kotak\" x=\"500\" y=\"160\" width=\"190\" height=\"30\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"595.0\" y=\"180.0\" text-anchor=\"middle\">Pemeriksa arsitektur</text><rect class=\"kotak\" x=\"500\" y=\"200\" width=\"190\" height=\"30\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"595.0\" y=\"220.0\" text-anchor=\"middle\">Pre-commit hook</text><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"262\" text-anchor=\"middle\">makin ke kanan, makin terlambat tapi makin menyeluruh</text></svg>",
+     "caption": "Kesalahan tata letak sudah dibetulkan saat mengetik dan menyimpan. Pola berisiko, tipe, dan arah import diperiksa sebelum commit; pre-commit hook menggagalkan commit bila salah satunya gagal"
     },
     {
      "t": "banding",
@@ -524,6 +557,12 @@
      "x": "Mengubah sistem perangkat lunak tanpa mengubah perilaku luar kode, sambil memperbaiki struktur dalamnya. Turunnya baris yang dipindahkan menunjukkan kode makin jarang dirapikan setelah ditulis."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Anak magang yang sangat cepat",
+     "x": "Asisten AI seperti anak magang yang mengetik sangat cepat tetapi belum membaca aturan perpustakaanmu. Drafnya sering rapi, namun bisa melewatkan kuota pinjam atau menyalin logika yang sudah ada. Kamu tetap penanggung jawab: periksa pekerjaannya seperti memeriksa pekerjaan magang, dan catat bagian mana yang ia buat."
+    },
+    {
      "t": "list",
      "urut": true,
      "judul": "Aturan pemakaian asisten AI di IF2150",
@@ -532,6 +571,11 @@
       "Tinjau seperti kode orang lain: pakai kategori temuan A sampai E; satu tugas coding agent sama dengan satu issue, supaya perubahannya cukup kecil untuk ditinjau.",
       "Ungkapkan: catat tiap pemakaian bermakna di AI-USAGE.md. Saat memeriksa T9, pertanyaan asisten pengajar: jelaskan mengapa baris ini ada."
      ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 184\"><title>Alur memakai asisten AI: spesifikasi, draf, tinjauan, pengungkapan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"60\" width=\"148\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"94.0\" y=\"83.0\" text-anchor=\"middle\">Spesifikasi</text><text class=\"teks-redup teks-kecil\" x=\"94.0\" y=\"101.0\" text-anchor=\"middle\">DPPL + teks KF/KNF</text><line class=\"garis\" x1=\"168\" y1=\"86\" x2=\"190\" y2=\"86\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"192\" y=\"60\" width=\"148\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"266.0\" y=\"83.0\" text-anchor=\"middle\">Asisten AI</text><text class=\"teks-redup teks-kecil\" x=\"266.0\" y=\"101.0\" text-anchor=\"middle\">menulis draf</text><line class=\"garis\" x1=\"340\" y1=\"86\" x2=\"362\" y2=\"86\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"364\" y=\"60\" width=\"148\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"438.0\" y=\"83.0\" text-anchor=\"middle\">Tinjau</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"438.0\" y=\"101.0\" text-anchor=\"middle\">kategori A sampai E</text><line class=\"garis\" x1=\"512\" y1=\"86\" x2=\"534\" y2=\"86\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"536\" y=\"60\" width=\"148\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"610.0\" y=\"83.0\" text-anchor=\"middle\">Ungkapkan</text><text class=\"teks-redup teks-kecil\" x=\"610.0\" y=\"101.0\" text-anchor=\"middle\">AI-USAGE.md</text><path class=\"garis\" d=\"M440,112 L440,150 L94,150 L94,114\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"268\" y=\"168\" text-anchor=\"middle\">temuan berat: perbaiki atau minta ulang</text></svg>",
+     "caption": "Draf dari asisten diperlakukan seperti kode rekan: ditinjau dengan kategori temuan yang sama. Satu tugas sama dengan satu issue, supaya perubahannya cukup kecil untuk ditinjau"
     },
     {
      "t": "tabel",
@@ -654,6 +698,12 @@
      "x": "Dua kejadian yang sering terjadi di tim: Anda mengubah satu bagian program dan berfungsi, rekan mengubah bagian lain dan berfungsi, tetapi setelah digabung program rusak, dan tidak ada yang tahu apa saja yang berubah. Atau Anda dan rekan sama-sama memperbaiki satu kelas, lalu bagaimana menggabungkannya? Kendali versi menjawab keduanya, dan riwayatnya menjadi bukti kerja tim."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Buku catatan laboratorium",
+     "x": "Di laboratorium, buku catatan menunjukkan apa yang dikerjakan, kapan, dan oleh siapa, sehingga hasil percobaan bisa dipercaya. Riwayat Git adalah buku catatan tim: tiap commit tercatat dengan penulis, waktu, dan alasan, sehingga asisten pengajar dapat menilai proses, bukan hanya hasil akhir."
+    },
+    {
      "t": "h",
      "x": "Yang dilakukan sistem kendali versi"
     },
@@ -696,6 +746,11 @@
      "caption": "Tiga pertanyaan yang hanya dijawab repositori"
     },
     {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 244\"><title>Dua pola waktu commit: tersebar sepanjang pengerjaan dan menumpuk menjelang tenggat</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"38\" text-anchor=\"start\">Tersebar</text><line class=\"garis\" x1=\"20\" y1=\"60\" x2=\"680\" y2=\"60\"/><circle class=\"isi-hijau\" cx=\"86\" cy=\"60\" r=\"6\"/><circle class=\"isi-hijau\" cx=\"152\" cy=\"60\" r=\"6\"/><circle class=\"isi-hijau\" cx=\"196\" cy=\"60\" r=\"6\"/><circle class=\"isi-hijau\" cx=\"262\" cy=\"60\" r=\"6\"/><circle class=\"isi-hijau\" cx=\"306\" cy=\"60\" r=\"6\"/><circle class=\"isi-hijau\" cx=\"372\" cy=\"60\" r=\"6\"/><circle class=\"isi-hijau\" cx=\"416\" cy=\"60\" r=\"6\"/><circle class=\"isi-hijau\" cx=\"482\" cy=\"60\" r=\"6\"/><circle class=\"isi-hijau\" cx=\"548\" cy=\"60\" r=\"6\"/><circle class=\"isi-hijau\" cx=\"592\" cy=\"60\" r=\"6\"/><circle class=\"isi-hijau\" cx=\"658\" cy=\"60\" r=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"128\" text-anchor=\"start\">Menumpuk di akhir</text><line class=\"garis\" x1=\"20\" y1=\"150\" x2=\"680\" y2=\"150\"/><circle class=\"isi-merah\" cx=\"64\" cy=\"150\" r=\"6\"/><circle class=\"isi-merah\" cx=\"614\" cy=\"150\" r=\"6\"/><circle class=\"isi-merah\" cx=\"636\" cy=\"150\" r=\"6\"/><circle class=\"isi-merah\" cx=\"647.0\" cy=\"150\" r=\"6\"/><circle class=\"isi-merah\" cx=\"658\" cy=\"150\" r=\"6\"/><circle class=\"isi-merah\" cx=\"664.6\" cy=\"150\" r=\"6\"/><circle class=\"isi-merah\" cx=\"671.2\" cy=\"150\" r=\"6\"/><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"232\" text-anchor=\"start\">awal pengerjaan</text><text class=\"teks-redup teks-kecil\" x=\"680\" y=\"232\" text-anchor=\"end\">tenggat</text></svg>",
+     "caption": "Tiap titik satu commit. Pola atas menunjukkan kerja yang berlangsung terus dan dapat ditinjau sedikit demi sedikit. Pola bawah menunjukkan kode dibuat di luar repositori lalu disetor sekaligus, sehingga riwayat tidak lagi menjadi bukti"
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Tingkat",
@@ -736,6 +791,12 @@
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 244\"><title>Model terdistribusi: tiap anggota memegang repositori lengkap dan bertukar lewat repositori tim dengan push dan pull</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-ungu\" x=\"280\" y=\"90\" width=\"160\" height=\"54\" rx=\"10\"/><text class=\"teks tebal\" x=\"360.0\" y=\"114.0\" text-anchor=\"middle\">Repositori tim</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"132.0\" text-anchor=\"middle\">GitLab</text><rect class=\"isi-biru\" x=\"40\" y=\"20\" width=\"160\" height=\"52\" rx=\"10\"/><text class=\"teks tebal\" x=\"120.0\" y=\"43.0\" text-anchor=\"middle\">Anggota 1</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"120.0\" y=\"61.0\" text-anchor=\"middle\">repositori lengkap</text><line class=\"garis\" x1=\"200\" y1=\"46\" x2=\"280\" y2=\"117\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"40\" y=\"170\" width=\"160\" height=\"52\" rx=\"10\"/><text class=\"teks tebal\" x=\"120.0\" y=\"193.0\" text-anchor=\"middle\">Anggota 2</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"120.0\" y=\"211.0\" text-anchor=\"middle\">repositori lengkap</text><line class=\"garis\" x1=\"200\" y1=\"196\" x2=\"280\" y2=\"117\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"520\" y=\"20\" width=\"160\" height=\"52\" rx=\"10\"/><text class=\"teks tebal\" x=\"600.0\" y=\"43.0\" text-anchor=\"middle\">Anggota 3</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"600.0\" y=\"61.0\" text-anchor=\"middle\">repositori lengkap</text><line class=\"garis\" x1=\"520\" y1=\"46\" x2=\"440\" y2=\"117\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"520\" y=\"170\" width=\"160\" height=\"52\" rx=\"10\"/><text class=\"teks tebal\" x=\"600.0\" y=\"193.0\" text-anchor=\"middle\">Anggota 4</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"600.0\" y=\"211.0\" text-anchor=\"middle\">repositori lengkap</text><line class=\"garis\" x1=\"520\" y1=\"196\" x2=\"440\" y2=\"117\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"360\" y=\"200\" text-anchor=\"middle\">push dan pull</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"226\" text-anchor=\"middle\">salinan lokal berdiri sendiri; repositori tim jadi acuan hanya karena kesepakatan</text></svg>",
      "caption": "Setiap salinan adalah repositori lengkap (digambar ulang dari deck 13b)"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Fotokopi seluruh map",
+     "x": "Clone bukan mengunduh satu berkas, tetapi memfotokopi seluruh map beserta semua versi lamanya. Commit seperti memotret keadaan map saat itu dan memberi keterangan. Push seperti menyetor foto-foto baru ke map bersama tim, dan pull mengambil foto yang disetor rekan."
     },
     {
      "t": "tabel",
@@ -796,6 +857,12 @@
      "jenis": "definisi",
      "judul": "Branch berumur pendek (trunk-based development)",
      "x": "Praktik menurut DORA: tidak lebih dari tiga branch aktif (satu branch per issue, segera dihapus setelah merge); merge ke main sedikitnya sekali sehari (merge request kecil, ditinjau, lalu merge); tidak ada code freeze atau fase integrasi (main dijaga selalu dapat dijalankan). Feature flag adalah syarat di dalam kode yang menyembunyikan fitur yang belum selesai, sehingga kodenya boleh masuk ke main."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Setor sedikit tiap hari",
+     "x": "Branch berumur pendek seperti menyetor tulisan ke dokumen kelompok sedikit demi sedikit setiap hari, sehingga bentrokan langsung terlihat saat masih kecil. Branch yang hidup sebulan seperti menulis bab sendirian sebulan lalu menggabungkannya semalam sebelum tenggat: semua bentrokan muncul sekaligus."
     },
     {
      "t": "tabel",
@@ -911,6 +978,11 @@
      "x": "Three-way merge membandingkan dua branch dengan common ancestor keduanya. Conflict terjadi bila kedua branch mengubah baris yang sama dari leluhur itu. Merge biasanya otomatis, tetapi jangan diterima begitu saja."
     },
     {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 260\"><title>Three-way merge: baris yang diubah kedua branch menjadi conflict, baris yang diubah satu branch digabung otomatis</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"95.0\" y=\"96\" text-anchor=\"middle\">leluhur bersama</text><rect class=\"kotak\" x=\"20\" y=\"104\" width=\"150\" height=\"30\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"95.0\" y=\"124.0\" text-anchor=\"middle\">tarif = 1000</text><rect class=\"kotak\" x=\"20\" y=\"138\" width=\"150\" height=\"30\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"95.0\" y=\"158.0\" text-anchor=\"middle\">ambang = 30</text><text class=\"teks-redup teks-kecil\" x=\"325.0\" y=\"22\" text-anchor=\"middle\">branch A</text><rect class=\"isi-biru\" x=\"250\" y=\"30\" width=\"150\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"325.0\" y=\"50.0\" text-anchor=\"middle\">tarif = 1500</text><rect class=\"kotak\" x=\"250\" y=\"64\" width=\"150\" height=\"30\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"325.0\" y=\"84.0\" text-anchor=\"middle\">ambang = 30</text><text class=\"teks-redup teks-kecil\" x=\"325.0\" y=\"172\" text-anchor=\"middle\">branch B</text><rect class=\"isi-biru\" x=\"250\" y=\"180\" width=\"150\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"325.0\" y=\"200.0\" text-anchor=\"middle\">tarif = 2000</text><rect class=\"isi-biru\" x=\"250\" y=\"214\" width=\"150\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"325.0\" y=\"234.0\" text-anchor=\"middle\">ambang = 45</text><text class=\"teks-redup teks-kecil\" x=\"590.0\" y=\"96\" text-anchor=\"middle\">hasil merge</text><rect class=\"isi-merah\" x=\"500\" y=\"104\" width=\"180\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"590.0\" y=\"124.0\" text-anchor=\"middle\">tarif: conflict</text><rect class=\"isi-hijau\" x=\"500\" y=\"138\" width=\"180\" height=\"30\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"590.0\" y=\"158.0\" text-anchor=\"middle\">ambang = 45</text><line class=\"garis\" x1=\"170\" y1=\"120\" x2=\"248\" y2=\"60\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"170\" y1=\"150\" x2=\"248\" y2=\"210\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"400\" y1=\"60\" x2=\"498\" y2=\"120\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"400\" y1=\"210\" x2=\"498\" y2=\"150\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"590\" y=\"196\" text-anchor=\"middle\">hanya B mengubah ambang: otomatis</text></svg>",
+     "caption": "Git membandingkan tiap baris dengan leluhur bersama. Ambang hanya diubah B, jadi nilai B dipakai. Tarif diubah A dan B dengan nilai berbeda, jadi Git berhenti dan manusia yang memutuskan"
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Sumber",
@@ -940,6 +1012,12 @@
       ]
      ],
      "caption": "Sumber merge conflict dan mitigasinya"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Dua penyunting satu kalimat",
+     "x": "Dua orang menyunting salinan dokumen yang sama. Bila satu mengubah paragraf 2 dan satunya paragraf 5, penggabungan mudah. Bila keduanya mengubah kalimat yang sama dengan cara berbeda, harus ada yang memutuskan. Git bekerja sama, hanya saja per baris."
     },
     {
      "t": "box",
@@ -1022,6 +1100,12 @@
     },
     {
      "t": "box",
+     "jenis": "analogi",
+     "judul": "Colokan listrik",
+     "x": "Versi PATCH seperti memperbaiki colokan yang longgar: alat lama tetap cocok. MINOR seperti menambah lubang colokan baru: alat lama tetap cocok, ada pilihan tambahan. MAYOR seperti mengganti bentuk colokan: alat lama tidak bisa dipakai lagi tanpa adaptor."
+    },
+    {
+     "t": "box",
      "jenis": "definisi",
      "judul": "Baseline dan label",
      "x": "Hasil kerja menjadi baseline hanya setelah ditinjau dan disetujui. Label (tag) memberi nama pada semua berkas pada tiap tonggak atau saat versi baru dikirim ([[bab-13]])."
@@ -1048,6 +1132,11 @@
     {
      "t": "p",
      "x": "Deskripsi merge request memuat issue yang dirujuk, ringkasan perubahan, cara memeriksanya, dan pemakaian AI bila ada."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 704 172\"><title>Jalan perubahan dari branch issue ke main lewat merge request dan tinjauan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"12\" y=\"50\" width=\"122\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"73.0\" y=\"73.0\" text-anchor=\"middle\">Branch issue</text><text class=\"teks-redup teks-kecil\" x=\"73.0\" y=\"91.0\" text-anchor=\"middle\">fitur/12-kuota</text><line class=\"garis\" x1=\"134\" y1=\"76\" x2=\"148\" y2=\"76\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"150\" y=\"50\" width=\"122\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"211.0\" y=\"73.0\" text-anchor=\"middle\">Merge request</text><text class=\"teks-redup teks-kecil\" x=\"211.0\" y=\"91.0\" text-anchor=\"middle\">issue, ringkasan, AI</text><line class=\"garis\" x1=\"272\" y1=\"76\" x2=\"286\" y2=\"76\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"288\" y=\"50\" width=\"122\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"349.0\" y=\"73.0\" text-anchor=\"middle\">Tinjauan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"349.0\" y=\"91.0\" text-anchor=\"middle\">4 pertanyaan + alat</text><line class=\"garis\" x1=\"410\" y1=\"76\" x2=\"424\" y2=\"76\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"426\" y=\"50\" width=\"122\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"487.0\" y=\"73.0\" text-anchor=\"middle\">main</text><text class=\"teks-redup teks-kecil\" x=\"487.0\" y=\"91.0\" text-anchor=\"middle\">protected</text><line class=\"garis\" x1=\"548\" y1=\"76\" x2=\"562\" y2=\"76\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"564\" y=\"50\" width=\"122\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"625.0\" y=\"73.0\" text-anchor=\"middle\">Tag</text><text class=\"teks-redup teks-kecil\" x=\"625.0\" y=\"91.0\" text-anchor=\"middle\">baseline inkremen</text><path class=\"garis\" d=\"M334,102 L334,140 L210,140 L210,104\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"272\" y=\"158\" text-anchor=\"middle\">diminta perbaikan</text><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"30\" text-anchor=\"middle\">tidak ada push langsung ke main</text></svg>",
+     "caption": "Satu-satunya jalan ke main adalah merge request yang lolos tinjauan. Tag ditempel setelah satu inkremen selesai sebagai baseline"
     },
     {
      "t": "tabel",

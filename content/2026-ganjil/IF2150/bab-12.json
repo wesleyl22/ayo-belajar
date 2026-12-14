@@ -59,6 +59,12 @@
     },
     {
      "t": "box",
+     "jenis": "analogi",
+     "judul": "Mencicipi sup",
+     "x": "Untuk tahu rasa sup sepanci, kamu cukup mencicipi satu sendok setelah diaduk; sendok itu mewakili seluruh panci. Tetapi sesendok yang enak tidak membuktikan tidak ada kerikil di dasar panci. Test case bekerja sama: beberapa masukan yang dipilih baik mewakili banyak masukan, namun tidak pernah membuktikan bahwa cacat tidak ada."
+    },
+    {
+     "t": "box",
      "jenis": "penting",
      "judul": "Pengujian memilih masukan",
      "x": "Pengujian dapat menunjukkan adanya cacat, tetapi tidak pernah menunjukkan bahwa cacat tidak ada (Dijkstra, 1970). Akibatnya pengujian adalah kegiatan memilih masukan. Bab ini mengajarkan cara memilih dengan alasan, lalu cara menilai apakah pilihannya cukup."
@@ -72,6 +78,12 @@
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 176\"><title>Rantai kekeliruan, cacat, dan kegagalan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"20\" y=\"20\" width=\"204\" height=\"70\" rx=\"12\"/><text class=\"teks tebal\" x=\"122\" y=\"46\" text-anchor=\"middle\">Kekeliruan</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"122\" y=\"66\" text-anchor=\"middle\">error</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"122\" y=\"82\" text-anchor=\"middle\">tindakan manusia</text><text class=\"teks-redup teks-kecil\" x=\"122\" y=\"124\" text-anchor=\"middle\">mengira setelah 30 hari berarti mulai hari ke-30</text><line class=\"garis\" x1=\"224\" y1=\"55\" x2=\"258\" y2=\"55\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"258\" y=\"20\" width=\"204\" height=\"70\" rx=\"12\"/><text class=\"teks tebal\" x=\"360\" y=\"46\" text-anchor=\"middle\">Cacat</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"360\" y=\"66\" text-anchor=\"middle\">defect, fault</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360\" y=\"82\" text-anchor=\"middle\">ada di produk kerja</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"124\" text-anchor=\"middle\">kode memakai telat >= ambang</text><line class=\"garis\" x1=\"462\" y1=\"55\" x2=\"496\" y2=\"55\" marker-end=\"url(#pn)\"/><rect class=\"isi-ungu\" x=\"496\" y=\"20\" width=\"204\" height=\"70\" rx=\"12\"/><text class=\"teks tebal\" x=\"598\" y=\"46\" text-anchor=\"middle\">Kegagalan</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"598\" y=\"66\" text-anchor=\"middle\">failure</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"598\" y=\"82\" text-anchor=\"middle\">perilaku saat dijalankan</text><text class=\"teks-redup teks-kecil\" x=\"598\" y=\"124\" text-anchor=\"middle\">telat 30 hari ditagih Rp35.000, seharusnya Rp30.000</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"160\" text-anchor=\"middle\">cacat tidak menimbulkan kegagalan sampai ada masukan yang memicunya</text></svg>",
      "caption": "Tiga hal yang sering tertukar. Kekeliruan ada di manusia, cacat ada di produk kerja, kegagalan muncul saat program dijalankan"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Salah tulis resep",
+     "x": "Penulis buku resep salah mengetik 10 sendok garam padahal maksudnya 1 (kekeliruan, perbuatan manusia). Buku itu kini memuat resep yang salah (cacat, ada di produk). Masakan baru keasinan saat seseorang benar-benar memasaknya (kegagalan, terlihat saat dijalankan). Bila resep itu tidak pernah dipakai, cacatnya tetap ada walau kegagalan tidak pernah muncul."
     },
     {
      "t": "istilah",
@@ -278,6 +290,11 @@
      "caption": "Lima tingkat pengujian menurut ISTQB CTFL v4.0"
     },
     {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 296\"><title>Lima tingkat pengujian, dari satu unit sampai penerimaan, masing-masing dengan acuannya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"200.0\" y=\"216\" width=\"300\" height=\"44\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"350\" y=\"235\" text-anchor=\"middle\">Komponen (unit)</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"350\" y=\"252\" text-anchor=\"middle\">acuan: spesifikasi fungsi di DPPL</text><rect class=\"kotak\" x=\"160.0\" y=\"166\" width=\"380\" height=\"44\" rx=\"8\"/><text class=\"teks tebal teks-kecil\" x=\"350\" y=\"185\" text-anchor=\"middle\">Integrasi komponen</text><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"202\" text-anchor=\"middle\">acuan: antarmuka, diagram sekuens</text><rect class=\"kotak\" x=\"120.0\" y=\"116\" width=\"460\" height=\"44\" rx=\"8\"/><text class=\"teks tebal teks-kecil\" x=\"350\" y=\"135\" text-anchor=\"middle\">Sistem</text><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"152\" text-anchor=\"middle\">acuan: KF, KNF, skenario use case</text><rect class=\"kotak\" x=\"80.0\" y=\"66\" width=\"540\" height=\"44\" rx=\"8\"/><text class=\"teks tebal teks-kecil\" x=\"350\" y=\"85\" text-anchor=\"middle\">Integrasi sistem</text><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"102\" text-anchor=\"middle\">acuan: antarmuka eksternal</text><rect class=\"kotak\" x=\"40.0\" y=\"16\" width=\"620\" height=\"44\" rx=\"8\"/><text class=\"teks tebal teks-kecil\" x=\"350\" y=\"35\" text-anchor=\"middle\">Penerimaan</text><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"52\" text-anchor=\"middle\">acuan: kriteria penerimaan</text><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"284\" text-anchor=\"middle\">benda yang diuji makin kecil ke bawah</text></svg>",
+     "caption": "Tiap tingkat menguji benda yang berbeda terhadap acuan yang berbeda. Tingkat bukan urutan kerja: tim yang menguji otomatis menjalankan beberapa tingkat bersama"
+    },
+    {
      "t": "h",
      "x": "Tingkat bukan tahap"
     },
@@ -288,6 +305,12 @@
       "Teknik pada bab ini berlaku juga di tingkat sistem: use case mengembalikan buku memakai partisi keterlambatan yang sama, hanya expected result-nya bertambah menjadi tampilan layar dan data tersimpan.",
       "Regression testing adalah pengujian ulang, di tingkat mana pun."
      ]
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Mencoba mesin cuci",
+     "x": "Pembeli mencoba mesin cuci dari luar: tekan tombol, lihat apakah baju bersih dan airnya habis. Itu kotak hitam. Teknisi membuka casing dan memeriksa tiap kabel dan sensor yang dilewati. Itu kotak putih. Keduanya bisa menemukan masalah yang tidak terlihat oleh yang lain."
     },
     {
      "t": "banding",
@@ -318,6 +341,12 @@
      "jenis": "definisi",
      "judul": "Partisi ekuivalen",
      "x": "Kelompok masukan yang diperlakukan sama oleh spesifikasi. Cukup satu nilai wakil per partisi. Dugaan bahwa kode juga memperlakukannya sama dapat salah. Partisi dibuat per besaran yang memengaruhi keluaran: aturan hitung_denda bergantung pada telat, bukan pada tiap tanggal."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Harga tiket bioskop",
+     "x": "Tiket anak untuk umur di bawah 12, dewasa 12 sampai 59, lansia 60 ke atas. Menguji umur 5, 6, dan 7 membuang waktu karena ketiganya diperlakukan sama. Cukup satu wakil per kelompok, ditambah umur di tepi kelompok (11 dan 12, 59 dan 60), karena di situlah petugas sering salah memberi harga."
     },
     {
      "t": "tabel",
@@ -625,6 +654,12 @@
      "x": "Cara kedua: jumlah keputusan ditambah satu, yaitu 2 + 1 = 3. Keduanya harus menghasilkan angka yang sama, dan itu menjadi pemeriksaan hitungan."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Rute ke kampus",
+     "x": "Bayangkan peta jalan dari rumah ke kampus dengan dua pertigaan. Tiap pertigaan menambah satu rute pilihan, sehingga ada tiga rute dasar yang berbeda. V(G) menghitung hal yang sama pada kode: jumlah keputusan ditambah satu."
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Jalur",
@@ -731,9 +766,20 @@
     },
     {
      "t": "box",
+     "jenis": "analogi",
+     "judul": "Satpam keliling dan latihan kebakaran",
+     "x": "Coverage seperti satpam yang mengelilingi semua ruangan: ia memang lewat, tetapi belum tentu memeriksa apa pun. Mutation testing seperti latihan kebakaran: sengaja dinyalakan asap buatan di satu ruangan, lalu dilihat apakah alarm berbunyi. Alarm yang diam menandakan sistemnya punya celah."
+    },
+    {
+     "t": "box",
      "jenis": "definisi",
      "judul": "Mutasi",
      "x": "Mutant adalah salinan kode dengan satu cacat tanam. Terbunuh bila sedikitnya satu test case gagal. Hidup bila semua test case lulus, artinya cacat semacam itu lolos bila muncul sungguhan. Mutant ekuivalen: kode berbeda tetapi perilaku sama."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 704 216\"><title>Mutation testing: cacat ditanam, lalu dilihat apakah test suite mendeteksinya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"80\" width=\"130\" height=\"44\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"85.0\" y=\"107.0\" text-anchor=\"middle\">Kode asli</text><rect class=\"isi-oranye\" x=\"190\" y=\"80\" width=\"150\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"265.0\" y=\"99.0\" text-anchor=\"middle\">Mutant</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"265.0\" y=\"117.0\" text-anchor=\"middle\">satu cacat ditanam</text><rect class=\"kotak\" x=\"380\" y=\"80\" width=\"140\" height=\"44\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"450.0\" y=\"99.0\" text-anchor=\"middle\">Test suite</text><text class=\"teks-redup teks-kecil\" x=\"450.0\" y=\"117.0\" text-anchor=\"middle\">dijalankan</text><rect class=\"isi-hijau\" x=\"560\" y=\"24\" width=\"130\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"625.0\" y=\"43.0\" text-anchor=\"middle\">Terbunuh</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"625.0\" y=\"61.0\" text-anchor=\"middle\">ada yang gagal</text><rect class=\"isi-merah\" x=\"560\" y=\"136\" width=\"130\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"625.0\" y=\"155.0\" text-anchor=\"middle\">Hidup</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"625.0\" y=\"173.0\" text-anchor=\"middle\">semua lulus</text><line class=\"garis\" x1=\"150\" y1=\"102\" x2=\"188\" y2=\"102\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"340\" y1=\"102\" x2=\"378\" y2=\"102\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"520\" y1=\"96\" x2=\"558\" y2=\"50\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"520\" y1=\"108\" x2=\"558\" y2=\"154\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"265\" y=\"160\" text-anchor=\"middle\">contoh: telat &gt; ambang menjadi telat &gt;= ambang</text><text class=\"teks-redup teks-kecil\" x=\"625\" y=\"204\" text-anchor=\"middle\">cacat sejenis bisa lolos</text></svg>",
+     "caption": "Mutant yang terbunuh berarti test suite cukup tajam untuk cacat jenis itu. Mutant yang hidup menunjukkan celah, kecuali mutant ekuivalen yang perilakunya memang tidak berubah"
     },
     {
      "t": "tabel",
@@ -801,6 +847,12 @@
     {
      "t": "p",
      "x": "Test suite memeriksa di 12 titik. Verifikasi formal membuktikan untuk semua masukan, misalnya untuk semua masukan dengan harga dan kebijakan tidak negatif, 0 ≤ hasil ≤ harga buku, untuk semua akhir ≤ jatuh tempo hasilnya 0, dan untuk kebijakan bertarif 0 dan tambahan 0 hasilnya 0. Atau alat menunjukkan contoh masukan yang melanggar."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Uji beban jembatan",
+     "x": "Menguji jembatan dengan 12 truk berbeda hanya menunjukkan jembatan kuat untuk 12 beban itu. Menghitung kekuatan struktur secara matematis menunjukkan jembatan kuat untuk semua beban sampai batas tertentu. Itulah beda pengujian dan verifikasi formal; hitungannya tetap benar hanya bila asumsi bebannya benar."
     },
     {
      "t": "banding",
@@ -900,6 +952,11 @@
      ]
     },
     {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 704 140\"><title>Empat komponen kerangka pengujian bekerja berurutan sampai laporan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"12\" y=\"40\" width=\"122\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"73.0\" y=\"63.0\" text-anchor=\"middle\">Test runner</text><text class=\"teks-redup teks-kecil\" x=\"73.0\" y=\"81.0\" text-anchor=\"middle\">pytest</text><line class=\"garis\" x1=\"134\" y1=\"66\" x2=\"148\" y2=\"66\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"150\" y=\"40\" width=\"122\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"211.0\" y=\"63.0\" text-anchor=\"middle\">Fungsi uji</text><text class=\"teks-redup teks-kecil\" x=\"211.0\" y=\"81.0\" text-anchor=\"middle\">test_*</text><line class=\"garis\" x1=\"272\" y1=\"66\" x2=\"286\" y2=\"66\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"288\" y=\"40\" width=\"122\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"349.0\" y=\"63.0\" text-anchor=\"middle\">Unit</text><text class=\"teks-redup teks-kecil\" x=\"349.0\" y=\"81.0\" text-anchor=\"middle\">hitung_denda</text><line class=\"garis\" x1=\"410\" y1=\"66\" x2=\"424\" y2=\"66\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"426\" y=\"40\" width=\"122\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"487.0\" y=\"63.0\" text-anchor=\"middle\">Assertion</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"487.0\" y=\"81.0\" text-anchor=\"middle\">hasil == expected</text><line class=\"garis\" x1=\"548\" y1=\"66\" x2=\"562\" y2=\"66\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"564\" y=\"40\" width=\"122\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"625.0\" y=\"63.0\" text-anchor=\"middle\">Laporan</text><text class=\"teks-redup teks-kecil\" x=\"625.0\" y=\"81.0\" text-anchor=\"middle\">lulus atau gagal</text><text class=\"teks-redup teks-kecil\" x=\"352\" y=\"124\" text-anchor=\"middle\">runner menemukan dan menjalankan semua fungsi uji tanpa perlu didaftarkan</text></svg>",
+     "caption": "Runner mencari fungsi test_*, fungsi itu memanggil unit, assertion membandingkan hasil dengan expected result, dan laporan menunjukkan nilai yang dibandingkan bila gagal"
+    },
+    {
      "t": "istilah",
      "judul": "Istilah pengujian unit",
      "items": [
@@ -969,6 +1026,12 @@
      "caption": "Sifat unit test yang baik"
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Latihan drama",
+     "x": "Saat latihan, sutradara memberi aba-aba kepada aktor yang sedang dilatih (driver). Lawan mainnya yang belum datang digantikan teman yang hanya membacakan dialognya (stub). Dengan begitu satu aktor bisa dilatih tanpa menunggu seluruh pemain lengkap."
+    },
+    {
      "t": "banding",
      "kiri": {
       "judul": "Driver",
@@ -995,6 +1058,11 @@
     {
      "t": "p",
      "x": "Satu tabel test case menjadi satu fungsi uji berparameter, dengan satu baris per test case."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 200\"><title>Satu tabel test case menjadi satu fungsi uji berparameter yang dijalankan sekali per baris</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"20\" width=\"220\" height=\"158\" rx=\"8\"/><rect class=\"isi-toska\" x=\"20\" y=\"20\" width=\"220\" height=\"28\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"40\" y=\"39\" text-anchor=\"start\">ID</text><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"110\" y=\"39\" text-anchor=\"start\">telat</text><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"170\" y=\"39\" text-anchor=\"start\">expected</text><text class=\"teks teks-kecil\" x=\"40\" y=\"66\" text-anchor=\"start\">U1</text><text class=\"teks teks-kecil\" x=\"110\" y=\"66\" text-anchor=\"start\">-5</text><text class=\"teks teks-kecil\" x=\"170\" y=\"66\" text-anchor=\"start\">0</text><text class=\"teks teks-kecil\" x=\"40\" y=\"92\" text-anchor=\"start\">U2</text><text class=\"teks teks-kecil\" x=\"110\" y=\"92\" text-anchor=\"start\">0</text><text class=\"teks teks-kecil\" x=\"170\" y=\"92\" text-anchor=\"start\">0</text><text class=\"teks teks-kecil\" x=\"40\" y=\"118\" text-anchor=\"start\">U3</text><text class=\"teks teks-kecil\" x=\"110\" y=\"118\" text-anchor=\"start\">1</text><text class=\"teks teks-kecil\" x=\"170\" y=\"118\" text-anchor=\"start\">1.000</text><text class=\"teks teks-kecil\" x=\"40\" y=\"144\" text-anchor=\"start\">U5</text><text class=\"teks teks-kecil\" x=\"110\" y=\"144\" text-anchor=\"start\">30</text><text class=\"teks teks-kecil\" x=\"170\" y=\"144\" text-anchor=\"start\">30.000</text><text class=\"teks teks-kecil\" x=\"40\" y=\"170\" text-anchor=\"start\">U6</text><text class=\"teks teks-kecil\" x=\"110\" y=\"170\" text-anchor=\"start\">31</text><text class=\"teks teks-kecil\" x=\"170\" y=\"170\" text-anchor=\"start\">36.000</text><rect class=\"isi-kuning\" x=\"290\" y=\"76\" width=\"160\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"370.0\" y=\"99.0\" text-anchor=\"middle\">test_hitung_denda</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"370.0\" y=\"117.0\" text-anchor=\"middle\">satu fungsi</text><line class=\"garis\" x1=\"240\" y1=\"102\" x2=\"288\" y2=\"102\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"510\" y=\"20\" width=\"170\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"595.0\" y=\"39.0\" text-anchor=\"middle\">PASSED [U1]</text><line class=\"garis\" x1=\"450\" y1=\"102\" x2=\"508\" y2=\"34\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"510\" y=\"54\" width=\"170\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"595.0\" y=\"73.0\" text-anchor=\"middle\">PASSED [U2]</text><line class=\"garis\" x1=\"450\" y1=\"102\" x2=\"508\" y2=\"68\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"510\" y=\"88\" width=\"170\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"595.0\" y=\"107.0\" text-anchor=\"middle\">PASSED [U3]</text><line class=\"garis\" x1=\"450\" y1=\"102\" x2=\"508\" y2=\"102\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"510\" y=\"122\" width=\"170\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"595.0\" y=\"141.0\" text-anchor=\"middle\">PASSED [U5]</text><line class=\"garis\" x1=\"450\" y1=\"102\" x2=\"508\" y2=\"136\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"510\" y=\"156\" width=\"170\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"595.0\" y=\"175.0\" text-anchor=\"middle\">PASSED [U6]</text><line class=\"garis\" x1=\"450\" y1=\"102\" x2=\"508\" y2=\"170\" marker-end=\"url(#pn)\"/></svg>",
+     "caption": "Tiap baris tabel menjadi satu pytest.param dengan ID dari tabel. Runner menjalankan fungsi yang sama lima kali, dan laporan menyebut ID-nya, sehingga baris yang gagal langsung dikenali"
     },
     {
      "t": "kode",
@@ -1043,6 +1111,12 @@
      "x": "Fixture dipanggil ulang sebelum tiap fungsi uji yang memintanya. Untuk data yang dapat diubah, kembalikan salinan baru tiap test supaya test tetap terisolasi. Padanannya adalah @BeforeEach pada JUnit dan beforeEach pada Jest."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Meja praktikum yang dirapikan ulang",
+     "x": "Di laboratorium, meja disiapkan ulang sebelum tiap praktikan masuk, supaya sisa percobaan orang sebelumnya tidak memengaruhi hasil. Fixture melakukan hal yang sama: membuat data baru untuk tiap fungsi uji."
+    },
+    {
      "t": "contoh",
      "judul": "Tabel ke kode: kategori keterlambatan",
      "soal": "Aturan laporan sirkulasi: tidak telat (≤ 0 hari), ringan (1 sampai 7), sedang (8 sampai 30), berat (lebih dari 30). Fungsi kategori_keterlambatan(telat) mengembalikan teks kategori. Tentukan partisi dan nilai batas, tulis @pytest.mark.parametrize dengan ID tiap baris, dan cek batas yang terlewat.",
@@ -1070,6 +1144,12 @@
     {
      "t": "p",
      "x": "Unit sering memanggil komponen lain. Fungsi kembalikan di bawah memanggil dua repositori sebelum menghitung denda."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Pemeran pengganti",
+     "x": "Nama test double diambil dari stunt double di film: pemeran pengganti yang menggantikan aktor untuk adegan berbahaya atau mahal. Di pengujian, test double menggantikan basis data, jam, atau layanan luar yang lambat atau tidak bisa diatur, supaya unit dapat diuji dengan cepat dan selalu sama hasilnya."
     },
     {
      "t": "kode",
@@ -1212,6 +1292,11 @@
      "x": "Anggota A mengubah urutan parameter hitung_denda menjadi akhir lebih dulu, sedangkan anggota B di kembalikan tetap memanggil jatuh tempo lebih dulu. Dua perubahan itu bergabung tanpa conflict di Git dan tanpa peringatan pemeriksa tipe, karena keduanya tanggal. Akibatnya telat negatif dan denda selalu 0."
     },
     {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 220\"><title>Stub menerima urutan argumen apa pun, sehingga perubahan urutan parameter tidak terdeteksi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"170\" y=\"28\" text-anchor=\"middle\">Dalam test B (stub)</text><text class=\"teks tebal teks-kecil\" x=\"530\" y=\"28\" text-anchor=\"middle\">Saat sistem dijalankan</text><rect class=\"kotak\" x=\"80\" y=\"48\" width=\"180\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"170.0\" y=\"73.0\" text-anchor=\"middle\">kembalikan</text><rect class=\"isi-hijau\" x=\"80\" y=\"128\" width=\"180\" height=\"48\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"170.0\" y=\"149.0\" text-anchor=\"middle\">hitung_denda palsu</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"170.0\" y=\"167.0\" text-anchor=\"middle\">selalu 5000</text><line class=\"garis\" x1=\"170\" y1=\"88\" x2=\"170\" y2=\"126\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"176\" y=\"112\" text-anchor=\"start\">(jatuh_tempo, akhir, ...)</text><rect class=\"kotak\" x=\"440\" y=\"48\" width=\"180\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"530.0\" y=\"73.0\" text-anchor=\"middle\">kembalikan</text><rect class=\"isi-merah\" x=\"440\" y=\"128\" width=\"180\" height=\"48\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"530.0\" y=\"149.0\" text-anchor=\"middle\">hitung_denda asli</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"530.0\" y=\"167.0\" text-anchor=\"middle\">kini (akhir, jatuh_tempo, ...)</text><line class=\"garis\" x1=\"530\" y1=\"88\" x2=\"530\" y2=\"126\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"536\" y=\"112\" text-anchor=\"start\">(jatuh_tempo, akhir, ...)</text><text class=\"teks-hijau teks-kecil tebal\" x=\"170\" y=\"200\" text-anchor=\"middle\">test lulus</text><text class=\"teks-merah teks-kecil tebal\" x=\"530\" y=\"200\" text-anchor=\"middle\">telat negatif, denda selalu 0</text><line class=\"garis-putus\" x1=\"350\" y1=\"16\" x2=\"350\" y2=\"210\"/></svg>",
+     "caption": "Stub tidak peduli urutan argumen, jadi test B tetap lulus. Fungsi asli kini mengharapkan akhir lebih dulu, sehingga panggilan lama menghasilkan telat negatif"
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Fungsi uji",
@@ -1240,6 +1325,12 @@
       ]
      ],
      "caption": "Hanya test yang memakai hitung_denda asli menangkap cacatnya"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Latihan dengan pemeran pengganti",
+     "x": "Adegan yang berjalan mulus dengan pemeran pengganti tidak menjamin adegan itu mulus dengan aktor aslinya, apalagi bila aktor asli sudah menerima naskah yang direvisi. Test double hanya meniru kontrak lama; perubahan pada yang digantikannya tidak terlihat."
     },
     {
      "t": "kode",
@@ -1332,6 +1423,12 @@
      "x": "Alat dapat membangkitkan masukan, tetapi expected result harus datang dari suatu sumber. Ada tiga sumber oracle."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Membuat soal dan kunci jawaban",
+     "x": "Mesin dapat membuat ribuan soal hitungan dengan cepat. Yang sulit adalah kunci jawabannya: siapa yang tahu jawaban benar untuk tiap soal? Pembangkitan test otomatis menghadapi masalah yang sama; masukan mudah dibuat, expected result tidak."
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Sumber oracle",
@@ -1387,6 +1484,11 @@
     {
      "t": "p",
      "x": "Bila property dilanggar, Hypothesis melakukan shrinking: ia mencari masukan paling sederhana yang masih melanggar, misalnya telat 1 hari dengan harga 0 untuk mutant tanpa batas harga."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 704 160\"><title>Property-based testing: masukan dibangkitkan, property diperiksa, pelanggaran diperkecil</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"60\" width=\"140\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"90.0\" y=\"83.0\" text-anchor=\"middle\">Generator</text><text class=\"teks-redup teks-kecil\" x=\"90.0\" y=\"101.0\" text-anchor=\"middle\">telat -400..400</text><rect class=\"kotak\" x=\"200\" y=\"60\" width=\"140\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"270.0\" y=\"83.0\" text-anchor=\"middle\">Ratusan masukan</text><text class=\"teks-redup teks-kecil\" x=\"270.0\" y=\"101.0\" text-anchor=\"middle\">dibangkitkan</text><rect class=\"isi-kuning\" x=\"380\" y=\"60\" width=\"140\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"450.0\" y=\"83.0\" text-anchor=\"middle\">Property</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"450.0\" y=\"101.0\" text-anchor=\"middle\">0 ≤ denda ≤ harga</text><rect class=\"isi-merah\" x=\"560\" y=\"60\" width=\"130\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"625.0\" y=\"83.0\" text-anchor=\"middle\">Shrinking</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"625.0\" y=\"101.0\" text-anchor=\"middle\">bila dilanggar</text><line class=\"garis\" x1=\"160\" y1=\"86\" x2=\"198\" y2=\"86\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"340\" y1=\"86\" x2=\"378\" y2=\"86\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"520\" y1=\"86\" x2=\"558\" y2=\"86\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"355\" y=\"144\" text-anchor=\"middle\">manusia menulis property dari spesifikasi; alat membangkitkan masukan</text></svg>",
+     "caption": "Contoh property dibuat dari aturan denda, bukan dari kode. Bila satu masukan melanggarnya, alat mencari masukan paling sederhana yang masih melanggar agar mudah dianalisis"
     },
     {
      "t": "tabel",
@@ -1464,6 +1566,12 @@
     {
      "t": "p",
      "x": "Asisten AI yang diberi kode cenderung menghasilkan oracle jenis ketiga: assertion yang meniru perilaku kode saat ini. Studi terbaru (pracetak arXiv 2024 dan 2026) melaporkan test yang dibangkitkan setelah melihat kode cacat hanya mendeteksi 14% cacat, sedangkan test independen 25%, karena kode dan test keliru dengan cara yang sama. Kode cacat di prompt menambah test yang membenarkan cacat; spesifikasi di prompt, bukan kode, mengurangi efek itu. Kode dan test dari percakapan yang sama juga membawa salah tafsir yang sama ke keduanya."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Mencocokkan jawaban dengan jawaban sendiri",
+     "x": "Siswa yang menulis kunci jawaban dengan menyalin jawabannya sendiri akan selalu mendapat nilai sempurna, termasuk untuk jawaban yang salah. Test yang ditulis dengan menyalin perilaku kode saat ini mengalami hal yang sama: cacatnya ikut menjadi expected result."
     },
     {
      "t": "langkah",

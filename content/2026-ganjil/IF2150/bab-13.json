@@ -22,6 +22,12 @@
      "x": "Di [[bab-12]], setelah dua perubahan bergabung, test_kembalikan_dengan_stub_denda tetap lulus padahal denda selalu nol. Pertanyaannya: di mana letak cacatnya, test seperti apa yang dapat melihatnya, dan mengapa test dengan stub tetap lulus? Jawabannya adalah isi bab ini. Hanya test yang menjalankan dua komponen asli menangkap parameter yang tertukar, karena test itu memeriksa antarmuka antara kembalikan dan hitung_denda."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Tim sepak bola",
+     "x": "Tiap pemain bisa hebat saat latihan sendiri: tendangannya akurat, larinya cepat. Tetapi saat bertanding, operan bisa salah arah karena dua pemain punya anggapan berbeda tentang ke mana harus lari. Unit test menguji pemain sendiri-sendiri; pengujian integrasi menguji operan di antara mereka."
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Tingkat",
@@ -46,6 +52,11 @@
       ]
      ],
      "caption": "Tiga tingkat yang dibahas di bab ini (ringkasan dari [[bab-12]])"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 220\"><title>Unit test mengganti hitung_denda dengan stub, test integrasi memakai yang asli</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"140\" y=\"28\" text-anchor=\"middle\">Unit test kembalikan</text><rect class=\"isi-hijau\" x=\"30\" y=\"44\" width=\"220\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"140.0\" y=\"67.0\" text-anchor=\"middle\">kembalikan</text><rect class=\"kotak\" x=\"30\" y=\"92\" width=\"220\" height=\"36\" rx=\"10\"/><text class=\"teks-redup teks-kecil\" x=\"140.0\" y=\"115.0\" text-anchor=\"middle\">hitung_denda (stub)</text><rect class=\"garis-putus\" x=\"30\" y=\"92\" width=\"220\" height=\"36\" rx=\"10\"/><line class=\"garis\" x1=\"140\" y1=\"80\" x2=\"140\" y2=\"92\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"30\" y=\"140\" width=\"220\" height=\"36\" rx=\"10\"/><text class=\"teks-redup teks-kecil\" x=\"140.0\" y=\"163.0\" text-anchor=\"middle\">repositori (stub)</text><rect class=\"garis-putus\" x=\"30\" y=\"140\" width=\"220\" height=\"36\" rx=\"10\"/><line class=\"garis\" x1=\"140\" y1=\"128\" x2=\"140\" y2=\"140\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"480\" y=\"28\" text-anchor=\"middle\">Test integrasi</text><rect class=\"isi-hijau\" x=\"370\" y=\"44\" width=\"220\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"480.0\" y=\"67.0\" text-anchor=\"middle\">kembalikan</text><rect class=\"isi-hijau\" x=\"370\" y=\"92\" width=\"220\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"480.0\" y=\"115.0\" text-anchor=\"middle\">hitung_denda</text><line class=\"garis\" x1=\"480\" y1=\"80\" x2=\"480\" y2=\"92\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"370\" y=\"140\" width=\"220\" height=\"36\" rx=\"10\"/><text class=\"teks-redup teks-kecil\" x=\"480.0\" y=\"163.0\" text-anchor=\"middle\">repositori (stub)</text><rect class=\"garis-putus\" x=\"370\" y=\"140\" width=\"220\" height=\"36\" rx=\"10\"/><line class=\"garis\" x1=\"480\" y1=\"128\" x2=\"480\" y2=\"140\" marker-end=\"url(#pn)\"/><text class=\"teks-merah teks-kecil\" x=\"140\" y=\"204\" text-anchor=\"middle\">urutan argumen tidak diperiksa</text><text class=\"teks-hijau teks-kecil\" x=\"480\" y=\"204\" text-anchor=\"middle\">argumen tertukar langsung ketahuan</text></svg>",
+     "caption": "Hijau adalah komponen asli, garis putus adalah pengganti. Cacat antarmuka antara kembalikan dan hitung_denda hanya terlihat bila keduanya asli dalam satu test"
     }
    ]
   },
@@ -116,6 +127,17 @@
       ]
      ],
      "caption": "Tiga golongan cacat antarmuka"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 704 224\"><title>Tiga golongan cacat antarmuka dengan contoh di sistem perpustakaan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"20\" width=\"212\" height=\"190\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"126\" y=\"44\" text-anchor=\"middle\">Salah pakai</text><rect class=\"kotak\" x=\"36\" y=\"60\" width=\"180\" height=\"32\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"126.0\" y=\"81.0\" text-anchor=\"middle\">kembalikan</text><rect class=\"isi-merah\" x=\"36\" y=\"136\" width=\"180\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"126.0\" y=\"157.0\" text-anchor=\"middle\">hitung_denda</text><line class=\"garis\" x1=\"126\" y1=\"92\" x2=\"126\" y2=\"134\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"126\" y=\"192\" text-anchor=\"middle\">(akhir, jatuh_tempo) tertukar</text><rect class=\"kotak\" x=\"248\" y=\"20\" width=\"212\" height=\"190\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"354\" y=\"44\" text-anchor=\"middle\">Salah paham</text><rect class=\"kotak\" x=\"264\" y=\"60\" width=\"180\" height=\"32\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"354.0\" y=\"81.0\" text-anchor=\"middle\">kembalikan</text><rect class=\"isi-merah\" x=\"264\" y=\"136\" width=\"180\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"354.0\" y=\"157.0\" text-anchor=\"middle\">repositori.cari</text><line class=\"garis\" x1=\"354\" y1=\"92\" x2=\"354\" y2=\"134\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"354\" y=\"192\" text-anchor=\"middle\">kira tanggal, dapat teks</text><rect class=\"kotak\" x=\"476\" y=\"20\" width=\"212\" height=\"190\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"582\" y=\"44\" text-anchor=\"middle\">Cacat waktu</text><rect class=\"kotak\" x=\"492\" y=\"60\" width=\"180\" height=\"32\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"582.0\" y=\"81.0\" text-anchor=\"middle\">meja 1 dan meja 2</text><rect class=\"isi-merah\" x=\"492\" y=\"136\" width=\"180\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"582.0\" y=\"157.0\" text-anchor=\"middle\">eksemplar terakhir</text><line class=\"garis\" x1=\"582\" y1=\"92\" x2=\"582\" y2=\"134\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"582\" y=\"192\" text-anchor=\"middle\">dibaca sebelum diperbarui</text></svg>",
+     "caption": "Ketiganya terjadi di pertemuan dua komponen, bukan di dalam salah satunya, sehingga unit test yang mengganti tetangga dengan test double tidak menemukannya"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Colokan, ukuran sepatu, dan kursi terakhir",
+     "x": "Salah pakai seperti memasang colokan terbalik. Salah paham seperti memesan sepatu ukuran 42 dengan anggapan ukuran Eropa padahal toko memakai ukuran Amerika. Cacat waktu seperti dua kasir bioskop yang menjual kursi terakhir yang sama karena keduanya melihat kursi itu masih kosong."
     },
     {
      "t": "box",
@@ -259,6 +281,12 @@
      "caption": "Tiga urutan inkremental pada lapisan perpustakaan"
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Membangun dari atas atau dari bawah",
+     "x": "Bottom-up seperti membangun rumah dari fondasi, lalu dinding, lalu atap: tiap lapisan diuji di atas lapisan yang sudah asli, tetapi rumahnya baru terlihat utuh di akhir. Top-down seperti memasang fasad dulu dengan tiang sementara di belakangnya (stub): bentuk rumah cepat terlihat, tetapi kekuatan fondasinya baru teruji belakangan."
+    },
+    {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 280\"><title>Urutan integrasi bottom-up dan top-down pada kolom Sirkulasi; angka menunjukkan langkah</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"170\" y=\"22\" text-anchor=\"middle\">Bottom-up: driver saja</text><rect class=\"isi-ungu\" x=\"30\" y=\"44\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"44\" y=\"68\" text-anchor=\"start\">penyajian</text><circle cx=\"266\" cy=\"63\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"266\" y=\"68\" text-anchor=\"middle\">3</text><rect class=\"isi-biru\" x=\"30\" y=\"96\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"44\" y=\"120\" text-anchor=\"start\">aplikasi</text><circle cx=\"266\" cy=\"115\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"266\" y=\"120\" text-anchor=\"middle\">2</text><rect class=\"isi-hijau\" x=\"30\" y=\"148\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"44\" y=\"172\" text-anchor=\"start\">domain</text><circle cx=\"266\" cy=\"167\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"266\" y=\"172\" text-anchor=\"middle\">2</text><rect class=\"isi-kuning\" x=\"30\" y=\"200\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"44\" y=\"224\" text-anchor=\"start\">data</text><circle cx=\"266\" cy=\"219\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"266\" y=\"224\" text-anchor=\"middle\">1</text><text class=\"teks-redup teks-kecil\" x=\"170\" y=\"262\" text-anchor=\"middle\">mulai dari penyimpanan</text><text class=\"teks tebal\" x=\"530\" y=\"22\" text-anchor=\"middle\">Top-down: stub saja</text><rect class=\"isi-ungu\" x=\"390\" y=\"44\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"404\" y=\"68\" text-anchor=\"start\">penyajian</text><circle cx=\"626\" cy=\"63\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"626\" y=\"68\" text-anchor=\"middle\">1</text><rect class=\"isi-biru\" x=\"390\" y=\"96\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"404\" y=\"120\" text-anchor=\"start\">aplikasi</text><circle cx=\"626\" cy=\"115\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"626\" y=\"120\" text-anchor=\"middle\">2</text><rect class=\"isi-hijau\" x=\"390\" y=\"148\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"404\" y=\"172\" text-anchor=\"start\">domain</text><circle cx=\"626\" cy=\"167\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"626\" y=\"172\" text-anchor=\"middle\">3</text><rect class=\"isi-kuning\" x=\"390\" y=\"200\" width=\"220\" height=\"38\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"404\" y=\"224\" text-anchor=\"start\">data</text><circle cx=\"626\" cy=\"219\" r=\"13\" class=\"isi-merah\"/><text class=\"teks tebal teks-kecil\" x=\"626\" y=\"224\" text-anchor=\"middle\">4</text><text class=\"teks-redup teks-kecil\" x=\"530\" y=\"262\" text-anchor=\"middle\">mulai dari layar</text></svg>",
      "caption": "Angka menunjukkan langkah penggabungan pada kolom Sirkulasi"
@@ -314,6 +342,11 @@
       ]
      ],
      "caption": "Dua jenis test integrasi (Fowler)"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 220\"><title>Integrasi sempit memakai dua komponen asli, integrasi lebar memakai semuanya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"32\" text-anchor=\"start\">Sempit: unit dan satu tetangga</text><rect class=\"kotak\" x=\"20\" y=\"44\" width=\"120\" height=\"36\" rx=\"10\"/><text class=\"teks-redup teks-kecil\" x=\"80.0\" y=\"67.0\" text-anchor=\"middle\">Layar</text><rect class=\"garis-putus\" x=\"20\" y=\"44\" width=\"120\" height=\"36\" rx=\"10\"/><rect class=\"kotak\" x=\"156\" y=\"44\" width=\"120\" height=\"36\" rx=\"10\"/><text class=\"teks-redup teks-kecil\" x=\"216.0\" y=\"67.0\" text-anchor=\"middle\">Layanan</text><rect class=\"garis-putus\" x=\"156\" y=\"44\" width=\"120\" height=\"36\" rx=\"10\"/><line class=\"garis\" x1=\"140\" y1=\"62\" x2=\"156\" y2=\"62\"/><rect class=\"kotak\" x=\"292\" y=\"44\" width=\"120\" height=\"36\" rx=\"10\"/><text class=\"teks-redup teks-kecil\" x=\"352.0\" y=\"67.0\" text-anchor=\"middle\">Domain</text><rect class=\"garis-putus\" x=\"292\" y=\"44\" width=\"120\" height=\"36\" rx=\"10\"/><line class=\"garis\" x1=\"276\" y1=\"62\" x2=\"292\" y2=\"62\"/><rect class=\"isi-hijau\" x=\"428\" y=\"44\" width=\"120\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"488.0\" y=\"67.0\" text-anchor=\"middle\">Repositori</text><line class=\"garis\" x1=\"412\" y1=\"62\" x2=\"428\" y2=\"62\"/><rect class=\"isi-hijau\" x=\"564\" y=\"44\" width=\"120\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"624.0\" y=\"67.0\" text-anchor=\"middle\">Basis data</text><line class=\"garis\" x1=\"548\" y1=\"62\" x2=\"564\" y2=\"62\"/><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"124\" text-anchor=\"start\">Lebar: semua asli</text><rect class=\"isi-hijau\" x=\"20\" y=\"136\" width=\"120\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"80.0\" y=\"159.0\" text-anchor=\"middle\">Layar</text><rect class=\"isi-hijau\" x=\"156\" y=\"136\" width=\"120\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"216.0\" y=\"159.0\" text-anchor=\"middle\">Layanan</text><line class=\"garis\" x1=\"140\" y1=\"154\" x2=\"156\" y2=\"154\"/><rect class=\"isi-hijau\" x=\"292\" y=\"136\" width=\"120\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"352.0\" y=\"159.0\" text-anchor=\"middle\">Domain</text><line class=\"garis\" x1=\"276\" y1=\"154\" x2=\"292\" y2=\"154\"/><rect class=\"isi-hijau\" x=\"428\" y=\"136\" width=\"120\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"488.0\" y=\"159.0\" text-anchor=\"middle\">Repositori</text><line class=\"garis\" x1=\"412\" y1=\"154\" x2=\"428\" y2=\"154\"/><rect class=\"isi-hijau\" x=\"564\" y=\"136\" width=\"120\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"624.0\" y=\"159.0\" text-anchor=\"middle\">Basis data</text><line class=\"garis\" x1=\"548\" y1=\"154\" x2=\"564\" y2=\"154\"/><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"208\" text-anchor=\"middle\">hijau asli; garis putus tidak ikut atau diganti</text></svg>",
+     "caption": "Contoh sempit: repositori dengan basis data uji (I-6). Test sempit cepat dan menunjuk letak cacat dengan tepat; test lebar menjalankan seluruh jalur tetapi lambat dan perlu lingkungan uji"
     },
     {
      "t": "kode",
@@ -373,6 +406,12 @@
       ]
      ],
      "caption": "Dari skenario ke test case sistem. Pola ID: KP-⟨uc⟩-nn untuk kriteria dan UJI-⟨uc⟩-nn untuk test ([[bab-03]])"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Gladi resik",
+     "x": "Pengujian sistem seperti gladi resik wisuda: seluruh acara dijalankan dari awal sampai akhir di gedung yang sebenarnya, dengan urutan nama yang sebenarnya. Tiap kegiatan di gladi diambil dari susunan acara, sama seperti tiap test case sistem diambil dari skenario use case."
     },
     {
      "t": "tabel",
@@ -631,6 +670,12 @@
      "x": "Menjalankan ulang test case setelah perubahan, untuk memeriksa bahwa yang sebelumnya benar tetap benar. Pemicunya: fitur baru, perbaikan cacat (misalnya cari yang kini mengembalikan tanggal), dan perubahan lingkungan seperti versi Python, pustaka, atau basis data. Regresi bukan tingkat pengujian tersendiri."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Setelah tukang memperbaiki keran",
+     "x": "Tukang memperbaiki keran kamar mandi. Sebelum pulang, ia memeriksa lagi bahwa lampu, pompa, dan pemanas air masih normal, karena pipa dan kabelnya berdekatan. Pengujian regresi adalah pemeriksaan ulang yang sama: yang tadinya benar harus tetap benar setelah perubahan."
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Cara",
@@ -714,6 +759,12 @@
       ]
      ],
      "caption": "Praktik CI dengan ukurannya (DORA; Fowler, 2024)"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Dapur restoran",
+     "x": "Dapur yang baik memeriksa tiap piring sebelum keluar ke pelanggan, bukan mengumpulkan semua keluhan di akhir malam. Continuous integration memeriksa tiap perubahan saat itu juga, sehingga kesalahan ditemukan selagi masih kecil dan masih jelas siapa yang mengubah apa."
     },
     {
      "t": "h",
@@ -839,6 +890,12 @@
      }
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Alarm mobil yang berbunyi sendiri",
+     "x": "Alarm mobil yang kadang berbunyi tanpa sebab lama-lama diabaikan oleh semua orang, termasuk pada malam ketika benar-benar ada pencuri. Flaky test merusak kepercayaan dengan cara yang sama: kegagalan yang asli ikut dianggap kebetulan."
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Penyebab",
@@ -869,6 +926,11 @@
      "bahasa": "python",
      "x": "# repo (fake) menyimpan data di variabel modul\n_aktif = {}\n\n# test_a_pinjam.py\nrepo.tambah(\"A-017\", \"P-1\")\nassert repo.jumlah_aktif(\"A-017\") == 1\n\n# test_b_anggota_baru.py\nassert repo.jumlah_aktif(\"A-017\") == 0",
      "caption": "Fake menyimpan data di variabel modul, dua test di dua berkas memakainya"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 704 222\"><title>Test yang hasilnya bergantung pada urutan karena berbagi data modul</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"34\" text-anchor=\"start\">Urutan b lalu a</text><rect class=\"isi-hijau\" x=\"20\" y=\"48\" width=\"220\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"130.0\" y=\"65.0\" text-anchor=\"middle\">test_b</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"130.0\" y=\"83.0\" text-anchor=\"middle\">lulus</text><line class=\"garis\" x1=\"240\" y1=\"68\" x2=\"268\" y2=\"68\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"270\" y=\"48\" width=\"220\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"380.0\" y=\"65.0\" text-anchor=\"middle\">test_a</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"380.0\" y=\"83.0\" text-anchor=\"middle\">lulus</text><text class=\"teks tebal teks-kecil\" x=\"20\" y=\"122\" text-anchor=\"start\">Urutan a lalu b</text><rect class=\"isi-hijau\" x=\"20\" y=\"136\" width=\"220\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"130.0\" y=\"153.0\" text-anchor=\"middle\">test_a</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"130.0\" y=\"171.0\" text-anchor=\"middle\">lulus</text><line class=\"garis\" x1=\"240\" y1=\"156\" x2=\"268\" y2=\"156\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"270\" y=\"136\" width=\"220\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"380.0\" y=\"153.0\" text-anchor=\"middle\">test_b</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"380.0\" y=\"171.0\" text-anchor=\"middle\">gagal: 1 == 0</text><rect class=\"isi-oranye\" x=\"540\" y=\"108\" width=\"150\" height=\"56\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"615.0\" y=\"133.0\" text-anchor=\"middle\">_aktif masih</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"615.0\" y=\"151.0\" text-anchor=\"middle\">berisi P-1 dari a</text><path class=\"garis\" d=\"M490,150 L538,140\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"270\" y=\"210\" text-anchor=\"middle\">kode tidak berubah; yang berubah hanya urutan</text></svg>",
+     "caption": "test_a meninggalkan satu peminjaman di variabel modul _aktif. Bila test_b berjalan sesudahnya, ia tidak mulai dari repositori kosong. Fixture autouse yang mengosongkan repositori memutus ketergantungan ini"
     },
     {
      "t": "box",
@@ -1016,6 +1078,12 @@
      "x": "Perangkat lunak sering berubah, sehingga sistem dapat dianggap sebagai kumpulan versi yang masing-masing harus dirawat dan dikelola. Versi mewujudkan usulan perubahan, perbaikan cacat, dan adaptasi untuk perangkat keras dan sistem operasi berbeda. Manajemen konfigurasi (CM) menyangkut kebijakan, proses, dan alat untuk mengelola sistem perangkat lunak yang berubah; tanpanya mudah kehilangan jejak perubahan dan versi komponen yang termasuk dalam tiap versi sistem."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Arsip resmi kantor",
+     "x": "Manajemen konfigurasi seperti arsip resmi kantor. Tiap dokumen diberi nomor (identifikasi). Perubahan perlu persetujuan (kendali). Buku agenda mencatat status tiap dokumen (pencatatan status). Pemeriksa memastikan isi arsip sesuai yang diklaim (audit). Dokumen dikirim dengan nomor versi yang jelas (rilis)."
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Kegiatan",
@@ -1044,6 +1112,11 @@
       ]
      ],
      "caption": "Lima kegiatan SCM di repositori tim (SWEBOK V4.0, bab 8; IEEE 828-2012 tidak aktif sejak 30 Maret 2023)"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 704 160\"><title>Lima kegiatan manajemen konfigurasi dan wujudnya di repositori tim</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"12\" y=\"40\" width=\"124\" height=\"56\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"74.0\" y=\"65.0\" text-anchor=\"middle\">Identifikasi</text><text class=\"teks-redup teks-kecil\" x=\"74.0\" y=\"83.0\" text-anchor=\"middle\">isi repo, versi</text><line class=\"garis\" x1=\"136\" y1=\"68\" x2=\"148\" y2=\"68\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"150\" y=\"40\" width=\"124\" height=\"56\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"212.0\" y=\"65.0\" text-anchor=\"middle\">Kendali</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"212.0\" y=\"83.0\" text-anchor=\"middle\">issue, MR, main</text><line class=\"garis\" x1=\"274\" y1=\"68\" x2=\"286\" y2=\"68\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"288\" y=\"40\" width=\"124\" height=\"56\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"350.0\" y=\"65.0\" text-anchor=\"middle\">Pencatatan status</text><text class=\"teks-redup teks-kecil\" x=\"350.0\" y=\"83.0\" text-anchor=\"middle\">pipeline, issue</text><line class=\"garis\" x1=\"412\" y1=\"68\" x2=\"424\" y2=\"68\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"426\" y=\"40\" width=\"124\" height=\"56\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"488.0\" y=\"65.0\" text-anchor=\"middle\">Audit</text><text class=\"teks-redup teks-kecil\" x=\"488.0\" y=\"83.0\" text-anchor=\"middle\">fungsional, fisik</text><line class=\"garis\" x1=\"550\" y1=\"68\" x2=\"562\" y2=\"68\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"564\" y=\"40\" width=\"124\" height=\"56\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"626.0\" y=\"65.0\" text-anchor=\"middle\">Rilis</text><text class=\"teks-redup teks-kecil\" x=\"626.0\" y=\"83.0\" text-anchor=\"middle\">tag, catatan</text><path class=\"garis\" d=\"M630,96 L630,128 L74,128 L74,98\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"352\" y=\"146\" text-anchor=\"middle\">perubahan berikutnya melewati siklus yang sama</text></svg>",
+     "caption": "Urutan SWEBOK V4.0 bab 8. Kendali disorot karena di situ perubahan ditahan sampai disetujui; di repositori tim wujudnya issue, MR yang ditinjau, dan main yang dilindungi"
     },
     {
      "t": "tabel",
@@ -1104,6 +1177,11 @@
       ]
      ],
      "caption": "Tiga baseline formal (SEBoK)"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 190\"><title>Tiga baseline formal sepanjang mata kuliah</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis\" x1=\"20\" y1=\"80\" x2=\"680\" y2=\"80\" marker-end=\"url(#pn)\"/><circle class=\"isi-kuning\" cx=\"100\" cy=\"80\" r=\"7\"/><text class=\"teks tebal teks-kecil\" x=\"100\" y=\"60\" text-anchor=\"middle\">Fungsional</text><rect class=\"kotak\" x=\"10\" y=\"100\" width=\"180\" height=\"48\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"100.0\" y=\"121.0\" text-anchor=\"middle\">SKPL ditinjau</text><text class=\"teks-redup teks-kecil\" x=\"100.0\" y=\"139.0\" text-anchor=\"middle\">T5</text><circle class=\"isi-kuning\" cx=\"350\" cy=\"80\" r=\"7\"/><text class=\"teks tebal teks-kecil\" x=\"350\" y=\"60\" text-anchor=\"middle\">Alokasi</text><rect class=\"kotak\" x=\"260\" y=\"100\" width=\"180\" height=\"48\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"350.0\" y=\"121.0\" text-anchor=\"middle\">DPPL dievaluasi</text><text class=\"teks-redup teks-kecil\" x=\"350.0\" y=\"139.0\" text-anchor=\"middle\">T8</text><circle class=\"isi-kuning\" cx=\"600\" cy=\"80\" r=\"7\"/><text class=\"teks tebal teks-kecil\" x=\"600\" y=\"60\" text-anchor=\"middle\">Produk</text><rect class=\"kotak\" x=\"510\" y=\"100\" width=\"180\" height=\"48\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"600.0\" y=\"121.0\" text-anchor=\"middle\">versi ber-tag</text><text class=\"teks-redup teks-kecil\" x=\"600.0\" y=\"139.0\" text-anchor=\"middle\">pipeline berhasil</text><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"176\" text-anchor=\"middle\">setelah baseline, perubahan lewat issue dan MR, tidak diam-diam</text></svg>",
+     "caption": "Tiap baseline adalah titik yang sudah disetujui dan dijadikan pegangan. Mengubahnya boleh, tetapi lewat jalur kendali sehingga tercatat"
     },
     {
      "t": "box",
