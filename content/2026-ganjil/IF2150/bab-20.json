@@ -9,7 +9,7 @@
   "bab-11",
   "bab-19"
  ],
- "sumber": "Slide 13x01 Pengujian Integrasi dan Sistem, hlm. 1–43; tambahan dari deck 2025 12b (top-down, bottom-up, sandwich, jenis pengujian sistem, mesin tiket)",
+ "sumber": "Slide 13x01 Pengujian Integrasi dan Sistem, hlm. 1–43",
  "satuKalimat": "Pengujian integrasi menangkap cacat di antarmuka dengan menjalankan komponen asli bersama, diturunkan dari diagram sekuens dan kontrak, sedangkan pengujian sistem menurunkan test dari skenario, kriteria penerimaan, dan KNF.",
  "jembatan": "[[bab-19]] berakhir dengan stub yang menutupi parameter tertukar. Bab ini mengisi celahnya: test yang menjalankan dua komponen asli, diturunkan dari panah pada diagram sekuens di [[bab-11]], diurutkan dengan strategi integrasi, lalu dilengkapi test sistem dari skenario di [[bab-06]]. Berikutnya, [[bab-21]] menjalankan semua test itu otomatis pada tiap merge.",
  "bagian": [
@@ -264,12 +264,6 @@
     },
     {
      "t": "box",
-     "jenis": "catatan",
-     "judul": "Kelebihan dan kekurangan pada kuliah sebelumnya",
-     "x": "Top-down dimulai dari komponen level atas, biasanya antarmuka, lalu komponen di bawahnya; hanya butuh stub dan tidak butuh driver. Kelebihannya mudah dimulai karena memakai UI atau program utama; kekurangannya kadang banyak stub dibutuhkan, memakan waktu, dan stub sendiri sering salah. Bottom-up mengintegrasikan komponen lapisan bawah yang sudah lulus unit test dengan lapisan di atasnya; hanya butuh driver. Sandwich menggabungkan keduanya."
-    },
-    {
-     "t": "box",
      "jenis": "intuisi",
      "judul": "Integrasi per irisan",
      "x": "Irisan adalah satu atau beberapa skenario, utuh dari layar sampai penyimpanan. Saran kuliah: integrasi per irisan, bottom-up di dalam irisan. Driver hampir tanpa kerja tambahan karena fungsi uji sudah menjadi driver. Stub menyembunyikan cacat pada antarmuka yang digantikannya. Irisan kecil sampai ke layar dalam beberapa hari. Dengan branch pendek, integrasi terjadi pada tiap merge ke main."
@@ -449,50 +443,8 @@
     {
      "t": "box",
      "jenis": "catatan",
-     "judul": "Jenis pengujian sistem pada kuliah sebelumnya",
-     "x": "Validation testing berfokus pada kebutuhan perangkat lunak. System testing berfokus pada integrasi sistem. Alpha dan beta testing berfokus pada pengguna. Recovery testing membuat sistem gagal untuk melihat pemulihannya, misalnya internet tiba-tiba putus. Security testing memeriksa apakah mekanisme proteksi menahan penetrasi. Stress testing memberi permintaan melebihi jumlah, frekuensi, atau volume normal. Performance testing menguji kinerja pada konteks tertentu. Pengujian fungsional adalah bagian dari pengujian sistem dan bersifat black box, memakai model use case, skenario normal dan alternatif, serta partisi dan nilai batas."
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
      "judul": "Pengujian regresi",
      "x": "Pengujian regresi mengeksekusi ulang sebagian test yang sudah dijalankan untuk meyakinkan bahwa perubahan baru tidak mengubah hasil sebelumnya dan tidak menimbulkan perilaku tak diinginkan di modul lain. Dapat dilakukan manual atau memakai alat otomatis seperti JUnit, NUnit, atau PHPUnit."
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Test case",
-      "Kondisi awal",
-      "Skenario",
-      "Kondisi akhir"
-     ],
-     "baris": [
-      [
-       "TC1 uang pas",
-       "5 koin 1000, 2 koin 500",
-       "Tekan stasiun 3 (2500); masukkan dua koin 1000 dan satu koin 500",
-       "Tiket stasiun 3; tanpa kembalian"
-      ],
-      [
-       "TC2 tombol berbeda",
-       "Sama",
-       "Tekan stasiun 5, 3, 1, 2; masukkan dua koin 1000",
-       "Tiket stasiun 2 (1500); kembalian 500"
-      ],
-      [
-       "TC3 ganti stasiun setelah koin masuk",
-       "Sama",
-       "Tekan stasiun 5 (4000); masukkan dua koin 1000; tekan stasiun 3",
-       "Koin 2000 langsung kembali"
-      ],
-      [
-       "TC4 pengembalian koin",
-       "Sama",
-       "Tekan stasiun 3 (2500); masukkan tiga koin 1000",
-       "Kembalian 500"
-      ]
-     ],
-     "caption": "Contoh dari kuliah sebelumnya: mesin tiket kereta dengan lima stasiun tujuan berharga 1000, 1500, 2500, 3000, dan 4000"
     },
     {
      "t": "contoh",
@@ -756,21 +708,6 @@
    ],
    "jawaban": "salah paham",
    "pembahasan": "Pemanggil menganggap cari mengembalikan tanggal, padahal mengembalikan teks: anggapan keliru tentang perilaku yang dipanggil."
-  },
-  {
-   "id": "b20-4",
-   "level": 3,
-   "tipe": "hitungan",
-   "soal": "Pada mesin tiket dengan koin 1000 dan 500, penumpang menekan stasiun 4 (Rp3.000), lalu memasukkan empat koin 1000. Berapa rupiah kembalian yang diharapkan?",
-   "cek": [
-    {
-     "label": "Kembalian",
-     "nilai": 1000,
-     "satuan": "rupiah"
-    }
-   ],
-   "jawaban": "1000",
-   "pembahasan": "Koin yang masuk 4 × 1.000 = 4.000; harga 3.000; kembalian 4.000 − 3.000 = 1.000."
   }
  ]
 }

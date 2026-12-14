@@ -9,7 +9,7 @@
   "bab-05",
   "bab-06"
  ],
- "sumber": "Slide 04x01 Objek, Tanggung Jawab, dan Kolaborasi (hlm. 1–44) dan 04x02 Stereotipe, Gaya Kendali, dan Lapisan (hlm. 1–41); pelengkap slide 2025 Class-oriented Modeling",
+ "sumber": "Slide 04x01 Objek, Tanggung Jawab, dan Kolaborasi (hlm. 1–44) dan 04x02 Stereotipe, Gaya Kendali, dan Lapisan (hlm. 1–41)",
  "satuKalimat": "Diagram kelas diturunkan dari skenario lewat kartu CRC: tiap kelas punya tanggung jawab, peran, dan relasi yang tepat, dengan keputusan didelegasikan ke pemilik informasinya.",
  "jembatan": "Di [[bab-06]] sistem masih kotak hitam: skenario berkata sistem memeriksa dan mencatat. Bab ini membuka kotak itu dengan pertanyaan siapa di dalam sistem yang mengerjakan tiap langkah, lalu menggambar jawabannya sebagai diagram kelas. Hasilnya dipakai lagi di [[bab-11]] untuk menggambar urutan pesan antar objek.",
  "bagian": [

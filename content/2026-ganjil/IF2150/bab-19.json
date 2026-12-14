@@ -8,7 +8,7 @@
  "prasyarat": [
   "bab-18"
  ],
- "sumber": "Slide 12x02 Teknik Pengujian Unit, hlm. 1–52; tambahan dari deck 2025 12b (driver, stub, scaffolding)",
+ "sumber": "Slide 12x02 Teknik Pengujian Unit, hlm. 1–52",
  "satuKalimat": "Pengujian unit mengubah tabel test case menjadi test otomatis yang cepat, terisolasi, dan dapat diulang, memakai test double untuk batas sistem dan property untuk aturan yang berlaku bagi semua masukan.",
  "jembatan": "[[bab-18]] menghasilkan tabel test case dan argumen kecukupan di atas kertas. Bab ini menjalankannya sebagai kode: fungsi uji berparameter, test double untuk ketergantungan, property, dan mutant. Berikutnya, [[bab-20]] menguji komponen yang bekerja bersama.",
  "bagian": [
@@ -100,12 +100,6 @@
       ]
      ],
      "caption": "Sifat unit test yang baik"
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Test driver, stub, dan scaffolding pada kuliah sebelumnya",
-     "x": "Kuliah sebelumnya menyebut test driver sebagai program yang memanggil unit yang diuji, memberi masukan, dan memeriksa hasil. Stub meniru unit lain yang dipanggil tetapi belum selesai (program dummy), misalnya fungsi pembaca gaji yang langsung mengembalikan angka tetap. Driver dan stub bersama-sama disebut scaffolding. Pada kuliah ini, driver adalah fungsi uji dan stub adalah salah satu dari lima jenis test double."
     },
     {
      "t": "banding",
@@ -727,7 +721,7 @@
   {
    "jenis": "istilah",
    "depan": "Test driver dan stub",
-   "belakang": "Driver memanggil unit yang diuji; stub dipanggil unit dan menjawab tetap; bersama disebut scaffolding."
+   "belakang": "Driver memanggil unit yang diuji; stub dipanggil unit dan menjawab tetap."
   },
   {
    "jenis": "istilah",

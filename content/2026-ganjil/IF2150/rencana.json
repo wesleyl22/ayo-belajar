@@ -7,7 +7,7 @@
   {
    "t": "box",
    "jenis": "penting",
-   "x": "Menurut dosen, materi saling menyambung sehingga UAS menyentuh satu semester secara tidak langsung. Pola UAS lama: studi kasus use case, skenario, kelas, sekuens ([[bab-05]], [[bab-06]], [[bab-07]], [[bab-11]]) ada di hampir semua UAS; arsitektur ([[bab-09]], [[bab-10]]) muncul di 5 dari 11 UAS; UAS 2025/26 menambah SCM, Git, SPLE, dan test case ([[bab-21]], [[bab-17]], [[bab-26]], [[bab-18]]). SQA pernah ditanya di UAS lama dan sekarang dibahas di [[bab-22]]; slide minggu 14–15 (bab 22–25) baru keluar 14 Des."
+   "x": "Menurut dosen, materi saling menyambung sehingga UAS menyentuh satu semester secara tidak langsung. Pola UAS lama: studi kasus use case, skenario, kelas, sekuens ([[bab-05]], [[bab-06]], [[bab-07]], [[bab-11]]) ada di hampir semua UAS; arsitektur ([[bab-09]], [[bab-10]]) muncul di 5 dari 11 UAS; UAS 2025/26 menambah SCM, Git, dan test case ([[bab-21]], [[bab-17]], [[bab-18]]); materinya mengikuti slide 2026. SQA pernah ditanya di UAS lama dan sekarang dibahas di [[bab-22]]; slide minggu 14–15 (bab 22–25) baru keluar 14 Des."
   },
   {
    "t": "list",
@@ -80,14 +80,13 @@
    "jenis": "belajar",
    "durasi": "5 jam",
    "fokus": [
-    "bab-26",
     "bab-19",
     "bab-20"
    ],
    "tugas": [
-    "Bab 26: bedakan domain dan application engineering; jawab pertanyaan pengujian dengan tabel",
+    "(SPLE tidak ada di slide 2026: dilewati)",
     "Bab 19 dan 20: pengujian unit, integrasi, dan sistem",
-    "Latihan cepat bab 26, 19, dan 7"
+    "Latihan cepat bab 19 dan 7"
    ]
   },
   {
@@ -135,11 +134,10 @@
     "bab-12",
     "bab-21",
     "bab-22",
-    "bab-24",
-    "bab-26"
+    "bab-24"
    ],
    "tugas": [
-    "Pagi sebelum ujian: flashcard gaya arsitektur, komponen, SCM, kualitas (SQA/QC, utang teknis), etika (butir SE), dan SPLE",
+    "Pagi sebelum ujian: flashcard gaya arsitektur, komponen, SCM, kualitas (SQA/QC, utang teknis), etika (butir SE)",
     "Tidak ada materi baru"
    ]
   }

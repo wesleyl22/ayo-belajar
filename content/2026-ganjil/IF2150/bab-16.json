@@ -9,7 +9,7 @@
   "bab-14",
   "bab-15"
  ],
- "sumber": "Slide 11x01 Konstruksi Perangkat Lunak, hlm. 1–41; deck 2025 hlm. 8 dan 33 sebagai kutipan pendukung",
+ "sumber": "Slide 11x01 Konstruksi Perangkat Lunak, hlm. 1–41",
  "satuKalimat": "Konstruksi mengubah DPPL menjadi kode yang tertelusur ke rancangan, memakai standar koding yang ditegakkan alat, dan memeriksa kode buatan AI seperti kode orang lain.",
  "jembatan": "[[bab-15]] menilai rancangan sebelum dibangun, dan bab ini membangunnya menjadi kode. Berikutnya, kendali versi ([[bab-17]]) mengatur bagaimana tim mengubah kode itu bersama, dan pengujian ([[bab-18]], [[bab-19]]) menurunkan kasus uji untuk hitung_denda.",
  "bagian": [
@@ -356,7 +356,7 @@
        "Nama domain mengikuti istilah SKPL dan DPPL"
       ]
      ],
-     "caption": "Standar koding: enam keputusan. Penamaan perlu ditetapkan untuk komponen pada model arsitektur lalu dirinci pada model tingkat komponen (deck 2025, 09 hlm. 8)"
+     "caption": "Standar koding: enam keputusan"
     },
     {
      "t": "kode",

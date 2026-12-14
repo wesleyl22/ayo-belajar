@@ -9,7 +9,7 @@
   "bab-06",
   "bab-11"
  ],
- "sumber": "Slide 12x01 Perancangan Test Case, hlm. 1–50; tambahan dari deck 2025 12b",
+ "sumber": "Slide 12x01 Perancangan Test Case, hlm. 1–50",
  "satuKalimat": "Test case dirancang dari spesifikasi dengan partisi ekuivalen dan nilai batas, dilengkapi graf alir kendali dari kode, lalu kecukupannya diuji dengan argumen, coverage, dan mutasi.",
  "jembatan": "Skenario dan kontrak di [[bab-06]] dan diagram sekuens di [[bab-11]] sudah menyebut apa yang harus terjadi, termasuk jalur eksepsi. Bab ini mengubahnya menjadi test case dengan expected result yang dihitung dari aturan. Berikutnya, [[bab-19]] menjalankan tabel test case sebagai kode.",
  "bagian": [
@@ -85,7 +85,7 @@
       {
        "term": "Cacat",
        "en": "defect, fault, bug",
-       "arti": "Kesalahan yang ada di produk kerja. Pada kuliah sebelumnya, error dipakai untuk keadaan sistem yang salah dan fault untuk sumbernya."
+       "arti": "Kesalahan yang ada di produk kerja."
       },
       {
        "term": "Kegagalan",
@@ -200,12 +200,6 @@
      "jenis": "catatan",
      "judul": "Penguji dan pengembang punya dorongan berbeda",
      "x": "Pengembang mengerti sistemnya tetapi cenderung menguji untuk membuktikan programnya benar. Penguji independen (klien, pengguna, pihak ketiga) harus mempelajari sistemnya tetapi menguji untuk mencari yang masih salah. Pada skala besar, pengujian dilakukan oleh kelompok yang independen dari pengembang."
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Strategi debugging dari kuliah sebelumnya",
-     "x": "Brute force (memory dump, run-time trace, pernyataan keluaran) paling tidak efisien dan dipakai bila cara lain gagal. Backtracking menelusuri kode mundur dari gejala; cocok untuk program kecil. Cause elimination memakai induksi dan deduksi: buat hipotesis penyebab, kumpulkan data untuk membuktikan atau membantahnya, lalu persempit sampai cacat terisolasi."
     }
    ]
   },
@@ -246,12 +240,6 @@
       ]
      ],
      "caption": "Acuannya yang menentukan golongan, bukan apakah kode dijalankan"
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Cara pembagian lama: verifikasi tanpa menjalankan kode",
-     "x": "Kuliah sebelumnya membagi verifikasi sebagai review, rapat, dan inspeksi dokumen oleh tim QA tanpa menjalankan kode dengan biaya perbaikan lebih murah, dan validasi sebagai pengujian dengan eksekusi kode oleh tim penguji dengan biaya lebih mahal. Pada kuliah ini, golongan ditentukan oleh acuannya, seperti tabel di atas."
     },
     {
      "t": "tabel",
