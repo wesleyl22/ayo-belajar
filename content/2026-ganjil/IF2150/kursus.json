@@ -739,7 +739,7 @@
   },
   {
    "t": "h",
-   "x": "Bagian studi kasus: empat soal berantai"
+   "x": "Bagian studi kasus: soal berantai"
   },
   {
    "t": "diagram",
@@ -788,6 +788,10 @@
    "x": "Kasus latihan: mahasiswa yang terdaftar dapat membuat pertanyaan, menjawab pertanyaan, dan memberi vote naik atau turun pada jawaban, paling banyak satu vote per jawaban. Isi jawaban 1 sampai 2000 karakter. Moderator dapat menghapus pertanyaan atau jawaban yang melanggar aturan."
   },
   {
+   "t": "h",
+   "x": "1. Kebutuhan fungsional dan nonfungsional (KF dan KNF)"
+  },
+  {
    "t": "tabel",
    "kepala": [
     "Tag",
@@ -826,9 +830,17 @@
    "caption": "KF memakai pola EARS. KNF selalu punya kondisi, angka ambang, dan cara ukur"
   },
   {
+   "t": "h",
+   "x": "2. Diagram use case"
+  },
+  {
    "t": "diagram",
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 336\"><title>Diagram use case aplikasi tanya-jawab dengan satu include dan satu extend</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><circle class=\"garis\" cx=\"50\" cy=\"90\" r=\"9\" fill=\"none\"/><line class=\"garis\" x1=\"50\" y1=\"99\" x2=\"50\" y2=\"124\"/><line class=\"garis\" x1=\"34\" y1=\"108\" x2=\"66\" y2=\"108\"/><line class=\"garis\" x1=\"50\" y1=\"124\" x2=\"36\" y2=\"144\"/><line class=\"garis\" x1=\"50\" y1=\"124\" x2=\"64\" y2=\"144\"/><text class=\"teks tebal teks-kecil\" x=\"50\" y=\"162\" text-anchor=\"middle\">Mahasiswa</text><circle class=\"garis\" cx=\"50\" cy=\"230\" r=\"9\" fill=\"none\"/><line class=\"garis\" x1=\"50\" y1=\"239\" x2=\"50\" y2=\"264\"/><line class=\"garis\" x1=\"34\" y1=\"248\" x2=\"66\" y2=\"248\"/><line class=\"garis\" x1=\"50\" y1=\"264\" x2=\"36\" y2=\"284\"/><line class=\"garis\" x1=\"50\" y1=\"264\" x2=\"64\" y2=\"284\"/><text class=\"teks tebal teks-kecil\" x=\"50\" y=\"302\" text-anchor=\"middle\">Moderator</text><rect class=\"garis-putus\" x=\"130\" y=\"20\" width=\"560\" height=\"300\" rx=\"12\" fill=\"none\"/><text class=\"teks tebal teks-kecil\" x=\"150\" y=\"44\" text-anchor=\"start\">Aplikasi tanya-jawab</text><ellipse class=\"isi-toska\" cx=\"270\" cy=\"80\" rx=\"105\" ry=\"26\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"270\" y=\"85.0\" text-anchor=\"middle\">Membuat pertanyaan</text><ellipse class=\"isi-toska\" cx=\"270\" cy=\"150\" rx=\"105\" ry=\"26\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"270\" y=\"155.0\" text-anchor=\"middle\">Menjawab pertanyaan</text><ellipse class=\"isi-toska\" cx=\"270\" cy=\"270\" rx=\"105\" ry=\"26\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"270\" y=\"275.0\" text-anchor=\"middle\">Menghapus konten</text><ellipse class=\"kotak\" cx=\"560\" cy=\"150\" rx=\"110\" ry=\"26\"/><text class=\"teks teks-kecil\" x=\"560\" y=\"155.0\" text-anchor=\"middle\">Melihat pertanyaan</text><ellipse class=\"kotak\" cx=\"560\" cy=\"250\" rx=\"100\" ry=\"26\"/><text class=\"teks teks-kecil\" x=\"560\" y=\"255.0\" text-anchor=\"middle\">Memberi vote</text><line class=\"garis\" x1=\"70\" y1=\"112\" x2=\"166\" y2=\"86\"/><line class=\"garis\" x1=\"70\" y1=\"118\" x2=\"166\" y2=\"146\"/><line class=\"garis\" x1=\"70\" y1=\"254\" x2=\"166\" y2=\"268\"/><path class=\"garis\" d=\"M70,124 L150,206 L540,206 L554,177\" fill=\"none\"/><line class=\"garis-putus\" x1=\"375\" y1=\"150\" x2=\"448\" y2=\"150\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"412\" y=\"140\" text-anchor=\"middle\">«include»</text><line class=\"garis-putus\" x1=\"560\" y1=\"224\" x2=\"560\" y2=\"178\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"608\" y=\"204\" text-anchor=\"middle\">«extend»</text></svg>",
    "caption": "Menjawab selalu diawali melihat pertanyaannya, jadi include. Memberi vote hanya kadang-kadang saat melihat pertanyaan, jadi extend, dan panahnya menuju use case dasar."
+  },
+  {
+   "t": "h",
+   "x": "3. Skenario use case Menjawab pertanyaan"
   },
   {
    "t": "tabel",
@@ -864,9 +876,17 @@
    ]
   },
   {
+   "t": "h",
+   "x": "4. Class diagram"
+  },
+  {
    "t": "diagram",
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 356\"><title>Diagram kelas aplikasi tanya-jawab dengan multiplicity dan komposisi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"110\" width=\"170\" height=\"122\" rx=\"6\"/><rect class=\"kotak\" x=\"20\" y=\"110\" width=\"170\" height=\"28\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"105.0\" y=\"129\" text-anchor=\"middle\">Mahasiswa</text><text class=\"teks teks-kecil\" x=\"30\" y=\"154\" text-anchor=\"start\">- nim</text><text class=\"teks teks-kecil\" x=\"30\" y=\"174\" text-anchor=\"start\">- nama</text><line class=\"garis\" x1=\"20\" y1=\"182\" x2=\"190\" y2=\"182\"/><text class=\"teks teks-kecil\" x=\"30\" y=\"198\" text-anchor=\"start\">+ ajukan(judul, isi)</text><text class=\"teks teks-kecil\" x=\"30\" y=\"218\" text-anchor=\"start\">+ beriVote(jawaban, nilai)</text><rect class=\"kotak\" x=\"290\" y=\"20\" width=\"190\" height=\"122\" rx=\"6\"/><rect class=\"isi-kuning\" x=\"290\" y=\"20\" width=\"190\" height=\"28\" rx=\"6\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"385.0\" y=\"39\" text-anchor=\"middle\">Pertanyaan</text><text class=\"teks teks-kecil\" x=\"300\" y=\"64\" text-anchor=\"start\">- judul</text><text class=\"teks teks-kecil\" x=\"300\" y=\"84\" text-anchor=\"start\">- isi</text><text class=\"teks teks-kecil\" x=\"300\" y=\"104\" text-anchor=\"start\">- waktu</text><line class=\"garis\" x1=\"290\" y1=\"112\" x2=\"480\" y2=\"112\"/><text class=\"teks teks-kecil\" x=\"300\" y=\"128\" text-anchor=\"start\">+ tambahJawaban(isi, penulis)</text><rect class=\"kotak\" x=\"290\" y=\"200\" width=\"190\" height=\"122\" rx=\"6\"/><rect class=\"kotak\" x=\"290\" y=\"200\" width=\"190\" height=\"28\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"385.0\" y=\"219\" text-anchor=\"middle\">Jawaban</text><text class=\"teks teks-kecil\" x=\"300\" y=\"244\" text-anchor=\"start\">- isi</text><text class=\"teks teks-kecil\" x=\"300\" y=\"264\" text-anchor=\"start\">- waktu</text><line class=\"garis\" x1=\"290\" y1=\"272\" x2=\"480\" y2=\"272\"/><text class=\"teks teks-kecil\" x=\"300\" y=\"288\" text-anchor=\"start\">+ skor()</text><text class=\"teks teks-kecil\" x=\"300\" y=\"308\" text-anchor=\"start\">+ catatVote(pemberi, nilai)</text><rect class=\"kotak\" x=\"540\" y=\"220\" width=\"140\" height=\"62\" rx=\"6\"/><rect class=\"kotak\" x=\"540\" y=\"220\" width=\"140\" height=\"28\" rx=\"6\"/><text class=\"teks tebal teks-kecil\" x=\"610.0\" y=\"239\" text-anchor=\"middle\">Vote</text><text class=\"teks teks-kecil\" x=\"550\" y=\"264\" text-anchor=\"start\">- nilai (+1 / −1)</text><line class=\"garis\" x1=\"540\" y1=\"272\" x2=\"680\" y2=\"272\"/><line class=\"garis\" x1=\"190\" y1=\"120\" x2=\"288\" y2=\"60\"/><text class=\"teks-redup teks-kecil\" x=\"200\" y=\"108\" text-anchor=\"middle\">1</text><text class=\"teks-redup teks-kecil\" x=\"272\" y=\"56\" text-anchor=\"middle\">*</text><line class=\"garis\" x1=\"190\" y1=\"190\" x2=\"288\" y2=\"250\"/><text class=\"teks-redup teks-kecil\" x=\"200\" y=\"204\" text-anchor=\"middle\">1</text><text class=\"teks-redup teks-kecil\" x=\"272\" y=\"242\" text-anchor=\"middle\">*</text><path class=\"panah\" d=\"M385,148 l6,8 l-6,8 l-6,-8 z\"/><line class=\"garis\" x1=\"385\" y1=\"164\" x2=\"385\" y2=\"200\"/><text class=\"teks-redup teks-kecil\" x=\"398\" y=\"176\" text-anchor=\"start\">1</text><text class=\"teks-redup teks-kecil\" x=\"398\" y=\"196\" text-anchor=\"start\">*</text><path class=\"panah\" d=\"M480,252 l8,-6 l8,6 l-8,6 z\"/><line class=\"garis\" x1=\"496\" y1=\"252\" x2=\"540\" y2=\"252\"/><text class=\"teks-redup teks-kecil\" x=\"500\" y=\"242\" text-anchor=\"start\">1</text><text class=\"teks-redup teks-kecil\" x=\"526\" y=\"242\" text-anchor=\"middle\">*</text><path class=\"garis\" d=\"M105,224 L105,340 L610,340 L610,272\" fill=\"none\"/><text class=\"teks-redup teks-kecil\" x=\"116\" y=\"334\" text-anchor=\"middle\">1</text><text class=\"teks-redup teks-kecil\" x=\"620\" y=\"290\" text-anchor=\"start\">*</text></svg>",
    "caption": "Belah ketupat hitam adalah komposisi: jawaban dan vote ikut terhapus bila induknya dihapus. Tiap garis punya multiplicity di kedua ujung. Jawaban sendiri yang mencatat vote, sehingga aturan satu vote per mahasiswa diperiksa di sana"
+  },
+  {
+   "t": "h",
+   "x": "5. Sequence diagram: Menjawab pertanyaan"
   },
   {
    "t": "diagram",
@@ -874,14 +894,26 @@
    "caption": "Lifeline diambil dari diagram kelas ditambah satu halaman dan satu layanan. Pertanyaan yang memutuskan jawaban diterima atau ditolak karena ia pemilik aturannya; fragmen alt menggambar kedua cabangnya"
   },
   {
+   "t": "h",
+   "x": "6. Diagram aktivitas: Menjawab pertanyaan"
+  },
+  {
    "t": "diagram",
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 304\"><title>Diagram aktivitas menjawab pertanyaan dengan lajur Mahasiswa dan Sistem</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"20\" width=\"660\" height=\"120\" rx=\"8\"/><rect class=\"kotak\" x=\"20\" y=\"140\" width=\"660\" height=\"150\" rx=\"8\"/><text class=\"teks tebal teks-kecil\" x=\"34\" y=\"40\" text-anchor=\"start\">Mahasiswa</text><text class=\"teks tebal teks-kecil\" x=\"34\" y=\"160\" text-anchor=\"start\">Sistem</text><circle class=\"panah\" cx=\"60\" cy=\"90\" r=\"9\"/><rect class=\"isi-toska\" x=\"100\" y=\"70\" width=\"130\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"165.0\" y=\"95.0\" text-anchor=\"middle\">Buka pertanyaan</text><line class=\"garis\" x1=\"69\" y1=\"90\" x2=\"98\" y2=\"90\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"150\" y=\"190\" width=\"140\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"220.0\" y=\"215.0\" text-anchor=\"middle\">Tampilkan isi</text><path class=\"garis\" d=\"M165,110 L165,150 L220,150 L220,188\" fill=\"none\" marker-end=\"url(#pn)\"/><rect class=\"isi-toska\" x=\"330\" y=\"70\" width=\"130\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"395.0\" y=\"95.0\" text-anchor=\"middle\">Tulis, kirim</text><path class=\"garis\" d=\"M290,210 L310,210 L310,90 L328,90\" fill=\"none\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M420,190 l22,20 l-22,20 l-22,-20 z\" fill=\"none\"/><path class=\"garis\" d=\"M395,110 L395,150 L420,150 L420,188\" fill=\"none\" marker-end=\"url(#pn)\"/><rect class=\"isi-hijau\" x=\"500\" y=\"190\" width=\"150\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"575.0\" y=\"215.0\" text-anchor=\"middle\">Simpan, tampilkan</text><line class=\"garis\" x1=\"442\" y1=\"210\" x2=\"498\" y2=\"210\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"470\" y=\"202\" text-anchor=\"middle\">[valid]</text><rect class=\"isi-merah\" x=\"430\" y=\"244\" width=\"110\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"485.0\" y=\"265.0\" text-anchor=\"middle\">Pesan galat</text><line class=\"garis\" x1=\"420\" y1=\"230\" x2=\"440\" y2=\"242\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"262\" text-anchor=\"start\">[tidak valid]</text><path class=\"garis\" d=\"M485,276 L485,284 L310,284 L310,104 L328,104\" fill=\"none\" marker-end=\"url(#pn)\"/><circle class=\"garis\" cx=\"620\" cy=\"262\" r=\"11\" fill=\"none\"/><circle class=\"panah\" cx=\"620\" cy=\"262\" r=\"6\"/><line class=\"garis\" x1=\"620\" y1=\"230\" x2=\"620\" y2=\"249\" marker-end=\"url(#pn)\"/></svg>",
    "caption": "Bulatan penuh adalah mulai, bulatan bercincin adalah selesai, belah ketupat adalah keputusan dengan syarat dalam kurung siku. Tiap aksi diletakkan di lajur pelakunya"
   },
   {
+   "t": "h",
+   "x": "7. Diagram mesin keadaan (state): Pertanyaan"
+  },
+  {
    "t": "diagram",
    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 304\"><title>Mesin keadaan Pertanyaan: Terbuka, Terjawab, Dihapus</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><circle class=\"panah\" cx=\"40\" cy=\"80\" r=\"8\"/><line class=\"garis\" x1=\"48\" y1=\"80\" x2=\"98\" y2=\"80\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"100\" y=\"58\" width=\"150\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"175.0\" y=\"85.0\" text-anchor=\"middle\">Terbuka</text><rect class=\"isi-biru\" x=\"400\" y=\"58\" width=\"150\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"475.0\" y=\"85.0\" text-anchor=\"middle\">Terjawab</text><rect class=\"isi-merah\" x=\"250\" y=\"190\" width=\"150\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"325.0\" y=\"217.0\" text-anchor=\"middle\">Dihapus</text><line class=\"garis\" x1=\"250\" y1=\"80\" x2=\"398\" y2=\"80\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"325\" y=\"44\" text-anchor=\"middle\">tambahJawaban [isi valid]</text><path class=\"garis\" d=\"M450,58 C450,20 500,20 500,58\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"520\" y=\"30\" text-anchor=\"start\">tambahJawaban [isi valid]</text><line class=\"garis\" x1=\"175\" y1=\"102\" x2=\"290\" y2=\"188\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"475\" y1=\"102\" x2=\"360\" y2=\"188\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"140\" y=\"150\" text-anchor=\"start\">hapus [moderator]</text><text class=\"teks teks-kecil\" x=\"430\" y=\"150\" text-anchor=\"start\">hapus [moderator]</text><circle class=\"garis\" cx=\"325\" cy=\"282\" r=\"11\" fill=\"none\"/><circle class=\"panah\" cx=\"325\" cy=\"282\" r=\"6\"/><line class=\"garis\" x1=\"325\" y1=\"234\" x2=\"325\" y2=\"269\" marker-end=\"url(#pn)\"/></svg>",
    "caption": "Satu variabel status, bukan beberapa flag. Transisi ditulis kejadian [syarat jaga] / aksi; di sini aksinya dihilangkan karena tidak ada. Dihapus adalah keadaan akhir"
+  },
+  {
+   "t": "h",
+   "x": "8. Rancangan kasus uji"
   },
   {
    "t": "tabel",
