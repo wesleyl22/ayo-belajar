@@ -29,6 +29,12 @@
     {
      "t": "p",
      "x": "Penyebabnya, Front End, Back End, dan Database adalah nama golongan. Diagram sekuens membutuhkan nama pihak tertentu. Akibatnya masalah yang diselesaikan tidak terlihat, dan cara menyelesaikannya juga tidak terlihat. Dua pertanyaan menjadi pegangan bab ini: kotak apa yang boleh berdiri di atas sebuah lifeline, dan apa yang dijanjikan sebuah panah?"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Peta yang cocok untuk semua kota",
+     "x": "Peta yang hanya bertuliskan \"jalan\", \"rumah\", dan \"toko\" cocok untuk kota mana pun, jadi tidak menolongmu menemukan apa pun di kota tertentu. Diagram dengan lifeline Front End, Back End, dan Database mengalami hal yang sama: benar untuk semua sistem, berguna untuk tidak satu pun."
     }
    ]
   },
@@ -44,6 +50,12 @@
      "jenis": "definisi",
      "judul": "Pertanyaan diagram sekuens",
      "x": "Untuk satu skenario: siapa meminta apa kepada siapa, dan dalam urutan apa. Dalam model tampilan 4+1, diagram sekuens termasuk tampilan proses."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Naskah percakapan drama",
+     "x": "Diagram sekuens seperti naskah drama yang ditulis per baris: siapa bicara kepada siapa, apa yang dikatakan, dan berurutan dari atas ke bawah. Tiap pemain punya kolom sendiri; waktu berjalan ke bawah halaman."
     },
     {
      "t": "tabel",
@@ -140,6 +152,12 @@
        "Lifeline sah: aktor, atau komponen atau objek yang ada di rancangan (tercantum di diagram kelas atau arsitektur)"
       ]
      }
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Resep untuk pemula dan untuk dapur tertentu",
+     "x": "Resep untuk umum menulis \"panaskan minyak, tumis bawang\": apa yang harus terjadi. Catatan untuk dapur tertentu menulis \"nyalakan kompor kiri api besar, wajan besi\": bagaimana dikerjakan di sini. Ranah masalah dan ranah solusi berbeda dengan cara yang sama, dan keduanya jangan dicampur dalam satu resep."
     },
     {
      "t": "diagram",
@@ -577,6 +595,12 @@
      ]
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Peralatan dapur dengan colokan standar",
+     "x": "Blender di dapurmu bisa diganti merek lain asalkan colokannya sama dan fungsinya tetap menghaluskan. Dapur tidak perlu tahu isi mesinnya. Komponen bekerja sama: satu pekerjaan jelas, dipakai hanya lewat antarmukanya (colokan), dan bisa diganti tanpa membongkar dapur."
+    },
+    {
      "t": "banding",
      "kiri": {
       "judul": "Lifeline ranah masalah",
@@ -663,6 +687,12 @@
     {
      "t": "p",
      "x": "Kolom diambil dari hierarki fungsi di SKPL. Untuk perpustakaan: Keanggotaan (pendaftaran dan pengenalan anggota), Sirkulasi (peminjaman, pengembalian, denda), Katalog (pencarian koleksi, ketersediaan eksemplar). Kelas yang selalu bekerja bersama menjadi satu komponen, dan tiap kelas berada di tepat satu komponen."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Gedung perkantoran",
+     "x": "Bayangkan gedung kantor: tiap lantai punya fungsi teknis yang sama di semua bagian (lobi, ruang kerja, arsip), dan tiap kolom gedung milik satu departemen. Kisi komponen disusun serupa: baris adalah lapisan, kolom adalah fungsi dari hierarki fungsi."
     },
     {
      "t": "tabel",
@@ -787,6 +817,12 @@
      ]
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Denah pindahan rumah",
+     "x": "Saat pindahan, tiap kardus diberi label ruangan tujuannya: dapur, kamar, ruang tamu. Satu kardus tidak boleh berlabel dua ruangan. Diagram deployment menempatkan tiap komponen di tepat satu lokasi dengan cara yang sama."
+    },
+    {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 730 248\"><title>Diagram deployment sebagian sistem perpustakaan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><polygon class=\"kotak\" points=\"10,32 22,20 212,20 212,108 200,120 10,120\"/><rect class=\"kotak\" x=\"10\" y=\"32\" width=\"190\" height=\"88\" rx=\"0\"/><line class=\"garis\" x1=\"200\" y1=\"32\" x2=\"212\" y2=\"20\"/><text class=\"teks tebal teks-kecil\" x=\"105.0\" y=\"50\" text-anchor=\"middle\">Meja sirkulasi</text><rect class=\"isi-biru\" x=\"25\" y=\"60\" width=\"160\" height=\"44\" rx=\"4\"/><rect class=\"kotak\" x=\"163\" y=\"66\" width=\"14\" height=\"10\" rx=\"1\"/><line class=\"garis\" x1=\"160\" y1=\"69\" x2=\"166\" y2=\"69\"/><line class=\"garis\" x1=\"160\" y1=\"73\" x2=\"166\" y2=\"73\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"98.0\" y=\"87.0\" text-anchor=\"middle\">LayarSirkulasi</text><polygon class=\"kotak\" points=\"250,32 262,20 562,20 562,198 550,210 250,210\"/><rect class=\"kotak\" x=\"250\" y=\"32\" width=\"300\" height=\"178\" rx=\"0\"/><line class=\"garis\" x1=\"550\" y1=\"32\" x2=\"562\" y2=\"20\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"400.0\" y=\"50\" text-anchor=\"middle\">Server aplikasi</text><rect class=\"isi-ungu\" x=\"270\" y=\"50\" width=\"260\" height=\"40\" rx=\"4\"/><rect class=\"kotak\" x=\"508\" y=\"56\" width=\"14\" height=\"10\" rx=\"1\"/><line class=\"garis\" x1=\"505\" y1=\"59\" x2=\"511\" y2=\"59\"/><line class=\"garis\" x1=\"505\" y1=\"63\" x2=\"511\" y2=\"63\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"393.0\" y=\"75.0\" text-anchor=\"middle\">LayananSirkulasi</text><rect class=\"isi-hijau\" x=\"270\" y=\"100\" width=\"260\" height=\"40\" rx=\"4\"/><rect class=\"kotak\" x=\"508\" y=\"106\" width=\"14\" height=\"10\" rx=\"1\"/><line class=\"garis\" x1=\"505\" y1=\"109\" x2=\"511\" y2=\"109\"/><line class=\"garis\" x1=\"505\" y1=\"113\" x2=\"511\" y2=\"113\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"393.0\" y=\"125.0\" text-anchor=\"middle\">Peminjaman</text><rect class=\"isi-kuning\" x=\"270\" y=\"150\" width=\"260\" height=\"40\" rx=\"4\"/><rect class=\"kotak\" x=\"508\" y=\"156\" width=\"14\" height=\"10\" rx=\"1\"/><line class=\"garis\" x1=\"505\" y1=\"159\" x2=\"511\" y2=\"159\"/><line class=\"garis\" x1=\"505\" y1=\"163\" x2=\"511\" y2=\"163\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"393.0\" y=\"175.0\" text-anchor=\"middle\">RepositoriPeminjaman</text><polygon class=\"kotak\" points=\"600,72 612,60 722,60 722,138 710,150 600,150\"/><rect class=\"kotak\" x=\"600\" y=\"72\" width=\"110\" height=\"78\" rx=\"0\"/><line class=\"garis\" x1=\"710\" y1=\"72\" x2=\"722\" y2=\"60\"/><text class=\"teks tebal teks-kecil\" x=\"655.0\" y=\"90\" text-anchor=\"middle\">Server basis data</text><text class=\"teks teks-kecil\" x=\"655\" y=\"118\" text-anchor=\"middle\">basis data</text><line class=\"garis\" x1=\"200\" y1=\"80\" x2=\"250\" y2=\"80\"/><text class=\"teks-redup teks-kecil\" x=\"225\" y=\"72\" text-anchor=\"middle\">LAN</text><line class=\"garis\" x1=\"550\" y1=\"110\" x2=\"600\" y2=\"110\"/><text class=\"teks-redup teks-kecil\" x=\"575\" y=\"102\" text-anchor=\"middle\">LAN</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"236\" text-anchor=\"middle\">Tiap komponen berada di tepat satu lokasi (potongan kolom Sirkulasi)</text></svg>",
      "caption": "Salah satu deployment perpustakaan"
@@ -858,6 +894,17 @@
       ]
      ],
      "caption": "Kriteria yang sama berlaku untuk lapisan, komponen, dan kelas"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Laci yang rapi",
+     "x": "Laci yang rapi berisi satu jenis barang: laci alat tulis, laci kabel, laci obat. Itu kohesi tinggi. Bila alat-alat di dalamnya tidak saling terikat kabel, satu bisa diambil tanpa menarik yang lain. Itu keterikatan rendah. Modul yang baik seperti laci itu."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 204\"><title>Perbandingan modul dengan kohesi tinggi dan keterikatan rendah dengan kebalikannya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"170\" y=\"24\" text-anchor=\"middle\">Kohesi tinggi, keterikatan rendah</text><text class=\"teks tebal teks-kecil\" x=\"530\" y=\"24\" text-anchor=\"middle\">Kohesi rendah, keterikatan tinggi</text><rect class=\"kotak\" x=\"20\" y=\"40\" width=\"140\" height=\"120\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"90\" y=\"60\" text-anchor=\"middle\">Denda</text><rect class=\"isi-hijau\" x=\"32\" y=\"70\" width=\"116\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"90.0\" y=\"87.0\" text-anchor=\"middle\">hitung denda</text><rect class=\"isi-hijau\" x=\"32\" y=\"98\" width=\"116\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"90.0\" y=\"115.0\" text-anchor=\"middle\">tarif</text><rect class=\"isi-hijau\" x=\"32\" y=\"126\" width=\"116\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"90.0\" y=\"143.0\" text-anchor=\"middle\">ambang</text><rect class=\"kotak\" x=\"180\" y=\"40\" width=\"140\" height=\"120\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"250\" y=\"60\" text-anchor=\"middle\">Katalog</text><rect class=\"isi-hijau\" x=\"192\" y=\"70\" width=\"116\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"250.0\" y=\"87.0\" text-anchor=\"middle\">cari judul</text><rect class=\"isi-hijau\" x=\"192\" y=\"98\" width=\"116\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"250.0\" y=\"115.0\" text-anchor=\"middle\">cari pengarang</text><rect class=\"isi-hijau\" x=\"192\" y=\"126\" width=\"116\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"250.0\" y=\"143.0\" text-anchor=\"middle\">ketersediaan</text><line class=\"garis\" x1=\"160\" y1=\"100\" x2=\"178\" y2=\"100\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"380\" y=\"40\" width=\"140\" height=\"120\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"450\" y=\"60\" text-anchor=\"middle\">Utilitas</text><rect class=\"isi-merah\" x=\"392\" y=\"70\" width=\"116\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"450.0\" y=\"87.0\" text-anchor=\"middle\">hitung denda</text><rect class=\"isi-merah\" x=\"392\" y=\"98\" width=\"116\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"450.0\" y=\"115.0\" text-anchor=\"middle\">kirim surel</text><rect class=\"isi-merah\" x=\"392\" y=\"126\" width=\"116\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"450.0\" y=\"143.0\" text-anchor=\"middle\">cetak struk</text><rect class=\"kotak\" x=\"540\" y=\"40\" width=\"140\" height=\"120\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"610\" y=\"60\" text-anchor=\"middle\">Sirkulasi</text><rect class=\"isi-merah\" x=\"552\" y=\"70\" width=\"116\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"610.0\" y=\"87.0\" text-anchor=\"middle\">pinjam</text><rect class=\"isi-merah\" x=\"552\" y=\"98\" width=\"116\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"610.0\" y=\"115.0\" text-anchor=\"middle\">cari judul</text><rect class=\"isi-merah\" x=\"552\" y=\"126\" width=\"116\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"610.0\" y=\"143.0\" text-anchor=\"middle\">tarif</text><line class=\"garis\" x1=\"520\" y1=\"70\" x2=\"538\" y2=\"70\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"538\" y1=\"100\" x2=\"520\" y2=\"100\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"520\" y1=\"130\" x2=\"538\" y2=\"130\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"538\" y1=\"150\" x2=\"520\" y2=\"150\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"350\" y1=\"16\" x2=\"350\" y2=\"176\"/><text class=\"teks-redup teks-kecil\" x=\"170\" y=\"190\" text-anchor=\"middle\">satu panah, tiap modul satu tujuan</text><text class=\"teks-redup teks-kecil\" x=\"530\" y=\"190\" text-anchor=\"middle\">banyak panah, isi campur aduk</text></svg>",
+     "caption": "Kiri: isi tiap modul melayani satu tujuan dan keduanya hampir tidak saling bergantung. Kanan: isi modul campur aduk, sehingga keduanya saling memanggil terus dan perubahan di satu modul merambat ke modul lain"
     },
     {
      "t": "box",
@@ -1020,6 +1067,11 @@
        "Tiap Keb-NF punya keputusan yang menjawabnya"
       ]
      ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 122\"><title>Rantai keterlacakan dari kebutuhan fungsional sampai lokasi deployment</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"10\" y=\"40\" width=\"86\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"53.0\" y=\"65.0\" text-anchor=\"middle\">Keb-F</text><line class=\"garis\" x1=\"96\" y1=\"60\" x2=\"106\" y2=\"60\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"108\" y=\"40\" width=\"86\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"151.0\" y=\"65.0\" text-anchor=\"middle\">Use case</text><line class=\"garis\" x1=\"194\" y1=\"60\" x2=\"204\" y2=\"60\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"206\" y=\"40\" width=\"86\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"249.0\" y=\"65.0\" text-anchor=\"middle\">Skenario</text><line class=\"garis\" x1=\"292\" y1=\"60\" x2=\"302\" y2=\"60\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"304\" y=\"40\" width=\"86\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"347.0\" y=\"65.0\" text-anchor=\"middle\">Sekuens</text><line class=\"garis\" x1=\"390\" y1=\"60\" x2=\"400\" y2=\"60\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"402\" y=\"40\" width=\"86\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"445.0\" y=\"65.0\" text-anchor=\"middle\">Kelas</text><line class=\"garis\" x1=\"488\" y1=\"60\" x2=\"498\" y2=\"60\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"500\" y=\"40\" width=\"86\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"543.0\" y=\"65.0\" text-anchor=\"middle\">Komponen</text><line class=\"garis\" x1=\"586\" y1=\"60\" x2=\"596\" y2=\"60\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"598\" y=\"40\" width=\"86\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"641.0\" y=\"65.0\" text-anchor=\"middle\">Lokasi</text><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"108\" text-anchor=\"middle\">satu ketidakcocokan di tengah rantai merusak semua artefak di hilirnya</text></svg>",
+     "caption": "Diagram sekuens berada di tengah: ia dicocokkan ke skenario di hulu dan ke diagram kelas serta komponen di hilir. Kebutuhan nonfungsional masuk ke rantai lewat ADR dan deployment"
     },
     {
      "t": "box",

@@ -20,6 +20,12 @@
      "x": "Di bab sebelumnya sistem masih kotak hitam: skenario hanya berkata \"sistem menampilkan\", \"sistem memeriksa\", \"sistem mencatat\". Perancangan membuka kotak itu dengan satu pertanyaan: siapa di dalam sistem yang mengerjakan tiap langkah? Jawabannya adalah sekumpulan objek yang berkolaborasi. Pendekatan ini disebut perancangan berbasis tanggung jawab (responsibility-driven design), dan objeknya ditemukan dengan menelusuri cerita skenario."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Dapur di balik restoran",
+     "x": "Tamu hanya melihat \"pesanan datang\". Di baliknya, pelayan mencatat pesanan, koki memasak, dan kasir menghitung tagihan; tiap langkah punya penanggung jawab. Merancang objek berarti membuka kotak hitam \"sistem\" dan memutuskan siapa di dalam yang mengerjakan tiap langkah skenario."
+    },
+    {
      "t": "banding",
      "kiri": {
       "judul": "Model berbasis skenario",
@@ -117,6 +123,12 @@
      ]
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Cetakan kue",
+     "x": "Kelas seperti cetakan kue: menentukan bentuk dan bagian-bagiannya. Objek adalah kue yang dicetak: Budi dan Jeki adalah dua kue dari cetakan Anggota, masing-masing dengan isinya sendiri (nama, jumlah pinjaman). Satu cetakan, banyak kue."
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Aspek",
@@ -209,6 +221,11 @@
      "x": "Buku memegang judul, pengarang, dan ISBN. Satu buku punya banyak salinan fisik, dan tiap salinan adalah satu Eksemplar dengan kode dan status sendiri. Yang dipinjam anggota adalah eksemplar, bukan buku. Menggabungkan keduanya memaksa satu objek memegang dua tanggung jawab yang berbeda umurnya: keterangan bibliografis yang tetap dan status fisik yang berubah tiap peminjaman."
     },
     {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 236\"><title>Satu Buku memiliki banyak Eksemplar, masing-masing dengan statusnya sendiri</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"250\" y=\"20\" width=\"200\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"350.0\" y=\"43.0\" text-anchor=\"middle\">Buku</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"350.0\" y=\"61.0\" text-anchor=\"middle\">judul, pengarang, ISBN</text><rect class=\"kotak\" x=\"60\" y=\"140\" width=\"170\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"145.0\" y=\"163.0\" text-anchor=\"middle\">Eksemplar EKS-0001</text><text class=\"teks-redup teks-kecil\" x=\"145.0\" y=\"181.0\" text-anchor=\"middle\">dipinjam Budi</text><line class=\"garis\" x1=\"350\" y1=\"72\" x2=\"145\" y2=\"138\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"270\" y=\"140\" width=\"170\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"355.0\" y=\"163.0\" text-anchor=\"middle\">Eksemplar EKS-0002</text><text class=\"teks-redup teks-kecil\" x=\"355.0\" y=\"181.0\" text-anchor=\"middle\">tersedia</text><line class=\"garis\" x1=\"350\" y1=\"72\" x2=\"355\" y2=\"138\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"480\" y=\"140\" width=\"170\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"565.0\" y=\"163.0\" text-anchor=\"middle\">Eksemplar EKS-0003</text><text class=\"teks-redup teks-kecil\" x=\"565.0\" y=\"181.0\" text-anchor=\"middle\">hilang</text><line class=\"garis\" x1=\"350\" y1=\"72\" x2=\"565\" y2=\"138\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"224\" text-anchor=\"middle\">satu judul, banyak salinan fisik; yang dipinjam adalah salinannya</text></svg>",
+     "caption": "Status dipinjam, tersedia, atau hilang melekat pada salinan fisik, bukan pada judul. Karena itu Buku dan Eksemplar dipisah menjadi dua kelas"
+    },
+    {
      "t": "h",
      "x": "Kontrak objek"
     },
@@ -222,6 +239,12 @@
       "**Syarat pakai** (pre-conditions): keadaan yang harus benar agar objek menjamin layanannya. Di luar syarat ini objek tidak wajib memenuhi permintaan.",
       "**Pasca-akibat** (post-conditions): kondisi yang dijamin berlaku setelah layanan selesai."
      ]
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Kontrak sewa kamar",
+     "x": "Kontrak sewa menyebut syarat dari penyewa (bayar deposit dan sewa bulan pertama) dan jaminan dari pemilik (kunci diserahkan, kamar siap dihuni). Bila syarat tidak dipenuhi, pemilik tidak wajib memberi jaminannya. Kontrak objek bekerja sama: syarat pakai di satu sisi, pasca-akibat di sisi lain."
     },
     {
      "t": "tabel",
@@ -277,6 +300,12 @@
     {
      "t": "p",
      "x": "Menulis tanggung jawab langsung ke kotak kelas terlalu dini: kamu terpaku pada bentuk sebelum berpikir. Alat khas perancangan berbasis tanggung jawab adalah kartu CRC (Class, Responsibilities, Collaborators): satu kartu per kandidat kelas, dengan tiga bagian."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Kartu tokoh drama",
+     "x": "Sebelum latihan, tiap pemain drama diberi kartu: nama tokohnya, apa yang ia tahu dan lakukan dalam cerita, dan dengan siapa ia berdialog. Kartu CRC adalah kartu tokoh untuk objek: nama kelas, tanggung jawab, dan kolaborator. Kartunya bisa dipindah dan ditukar sebelum naskah dikunci."
     },
     {
      "t": "diagram",
@@ -497,6 +526,12 @@
     },
     {
      "t": "box",
+     "jenis": "analogi",
+     "judul": "Tim dan pemain, rumah dan kamar",
+     "x": "Bila sebuah tim futsal bubar, para pemainnya tetap ada dan bisa pindah tim: itu agregasi. Bila rumah dirobohkan, kamar-kamarnya ikut hilang karena tidak bermakna tanpa rumah: itu komposisi. Pertanyaan kuncinya sama: apakah bagian masih bermakna tanpa keseluruhannya?"
+    },
+    {
+     "t": "box",
      "jenis": "jebakan",
      "judul": "Agregasi vs komposisi, dan generalisasi",
      "x": "Tanyakan: apakah bagian masih bermakna tanpa keseluruhan? Bila tidak, komposisi; bila ya, agregasi atau asosiasi biasa. Pada generalisasi, nilai tambahnya adalah late binding: tiap bentuk khusus menjawab operasi yang sama dengan caranya sendiri."
@@ -547,6 +582,12 @@
       "**Didelegasikan**: keputusan diserahkan ke pemilik informasinya.",
       "**Tersebar**: kendali terpecah tipis tanpa pusat, alur sulit diikuti. Hindari."
      ]
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Manajer yang memutuskan segalanya",
+     "x": "Manajer yang memutuskan semua hal sendiri cepat kewalahan, dan anak buahnya hanya menunggu perintah. Manajer yang menyerahkan keputusan kepada orang yang paling tahu informasinya membuat kerja lebih lancar. Gaya kendali terpusat dan didelegasikan berbeda dengan cara yang sama."
     },
     {
      "t": "diagram",

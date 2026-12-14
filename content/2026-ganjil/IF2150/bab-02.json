@@ -20,6 +20,12 @@
      "x": "Kebutuhan sering meleset karena tiap orang menafsirkan permintaan yang sama secara masuk akal menurut dirinya sendiri. Latihan pertamanya sederhana: di samping tiap baris kebutuhan, tulis siapa yang menyampaikannya. Kalau kolom itu kosong, kebutuhan itu mungkin karangan tim."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Nasi goreng pedas sedang",
+     "x": "Pesan \"nasi goreng pedas sedang\" ke tiga penjual dan kamu akan mendapat tiga tingkat pedas berbeda. Tiap penjual menafsirkan kata sedang menurut kebiasaannya, dan semuanya masuk akal. Kebutuhan perangkat lunak meleset dengan cara yang sama bila tafsiran tiap orang tidak dicocokkan."
+    },
+    {
      "t": "istilah",
      "judul": "Istilah elisitasi",
      "items": [
@@ -250,9 +256,20 @@
      "caption": "Dasar pemilihan teknik"
     },
     {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 240\"><title>Jenis pengetahuan narasumber menentukan teknik elisitasi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"110\" y=\"24\" text-anchor=\"middle\">jenis pengetahuan</text><text class=\"teks-redup teks-kecil\" x=\"520\" y=\"24\" text-anchor=\"middle\">teknik yang cocok</text><rect class=\"kotak\" x=\"20\" y=\"36\" width=\"180\" height=\"38\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"110.0\" y=\"60.0\" text-anchor=\"middle\">Eksplisit</text><line class=\"garis\" x1=\"200\" y1=\"55\" x2=\"418\" y2=\"55\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"420\" y=\"36\" width=\"200\" height=\"38\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"520.0\" y=\"60.0\" text-anchor=\"middle\">Wawancara, kuesioner</text><rect class=\"isi-kuning\" x=\"20\" y=\"86\" width=\"180\" height=\"38\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"110.0\" y=\"110.0\" text-anchor=\"middle\">Tacit</text><line class=\"garis\" x1=\"200\" y1=\"105\" x2=\"418\" y2=\"105\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"420\" y=\"86\" width=\"200\" height=\"38\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"520.0\" y=\"110.0\" text-anchor=\"middle\">Observasi, prototipe</text><rect class=\"kotak\" x=\"20\" y=\"136\" width=\"180\" height=\"38\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"110.0\" y=\"160.0\" text-anchor=\"middle\">Terlupakan</text><line class=\"garis\" x1=\"200\" y1=\"155\" x2=\"418\" y2=\"155\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"420\" y=\"136\" width=\"200\" height=\"38\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"520.0\" y=\"160.0\" text-anchor=\"middle\">Artefak, log, tiket</text><rect class=\"kotak\" x=\"20\" y=\"186\" width=\"180\" height=\"38\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"110.0\" y=\"210.0\" text-anchor=\"middle\">Belum ada</text><line class=\"garis\" x1=\"200\" y1=\"205\" x2=\"418\" y2=\"205\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"420\" y=\"186\" width=\"200\" height=\"38\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"520.0\" y=\"210.0\" text-anchor=\"middle\">Prototipe, percobaan</text></svg>",
+     "caption": "Teknik dipilih dari jenis pengetahuan yang dicari. Pengetahuan tacit disorot karena paling sering keliru didekati dengan wawancara saja"
+    },
+    {
      "t": "box",
      "jenis": "intuisi",
      "x": "Uji cepat pengetahuan tacit: minta narasumber menuliskan caranya. Kalau tulisannya keliru dibanding yang ia kerjakan, pengetahuan itu tacit, dan wawancara saja tidak akan menangkapnya."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Bertanya arah ke tukang ojek",
+     "x": "Tukang ojek langganan tahu jalan tikus ke kampus, tetapi sering sulit menjelaskannya: \"belok di warung yang dulu cat hijau\". Lebih cepat ikut membonceng sekali dan melihat sendiri. Pengetahuan tacit narasumber didapat dengan observasi atau prototipe, bukan hanya dengan bertanya."
     },
     {
      "t": "box",
@@ -312,6 +329,11 @@
      ]
     },
     {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 150\"><title>Pembagian waktu wawancara 30 menit</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"40\" width=\"106\" height=\"48\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"73.0\" y=\"61.0\" text-anchor=\"middle\">Pembuka</text><text class=\"teks-redup teks-kecil\" x=\"73.0\" y=\"79.0\" text-anchor=\"middle\">5 menit</text><rect class=\"isi-kuning\" x=\"130\" y=\"40\" width=\"216\" height=\"48\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"238.0\" y=\"61.0\" text-anchor=\"middle\">Alur kerja</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"238.0\" y=\"79.0\" text-anchor=\"middle\">10 menit</text><rect class=\"kotak\" x=\"350\" y=\"40\" width=\"216\" height=\"48\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"458.0\" y=\"61.0\" text-anchor=\"middle\">Kasus sulit</text><text class=\"teks-redup teks-kecil\" x=\"458.0\" y=\"79.0\" text-anchor=\"middle\">10 menit</text><rect class=\"kotak\" x=\"570\" y=\"40\" width=\"106\" height=\"48\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"623.0\" y=\"61.0\" text-anchor=\"middle\">Baca ulang</text><text class=\"teks-redup teks-kecil\" x=\"623.0\" y=\"79.0\" text-anchor=\"middle\">5 menit</text><text class=\"teks-redup teks-kecil\" x=\"20\" y=\"112\" text-anchor=\"start\">0</text><text class=\"teks-redup teks-kecil\" x=\"676\" y=\"112\" text-anchor=\"end\">30 menit</text><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"136\" text-anchor=\"middle\">alur kerja diperagakan, bukan diceritakan; baca ulang meminta narasumber membenarkan</text></svg>",
+     "caption": "Panjang tiap kotak sebanding dengan menitnya. Separuh waktu habis untuk melihat alur kerja nyata dan kasus sulit, tempat kebutuhan yang tidak diucapkan biasanya muncul"
+    },
+    {
      "t": "list",
      "judul": "Sikap dasar dan empat kebiasaan",
      "items": [
@@ -322,6 +344,12 @@
       "Tiga lapis: mengapa penting, lalu apa akibatnya bila gagal.",
       "Jangan menggiring: hindari \"Bapak perlu notifikasi, kan?\""
      ]
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Dokter yang tidak menggiring",
+     "x": "Dokter yang baik bertanya \"coba tunjukkan bagian mana yang sakit\", bukan \"sakitnya di sini, kan?\". Pertanyaan kedua menggiring pasien mengiyakan dugaan dokter. Pewawancara kebutuhan juga meminta narasumber memperagakan, bukan mengonfirmasi tebakan tim."
     },
     {
      "t": "tabel",
@@ -381,6 +409,12 @@
       ]
      ],
      "caption": "Kolom wajib catatan elisitasi; tanpa kolom Sumber validasi tidak punya pijakan"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Buku catatan detektif",
+     "x": "Detektif memisahkan keterangan saksi (siapa berkata apa, kapan) dari dugaannya sendiri, dan menandai keterangan yang saling bertentangan. Bila dicampur, dugaan lama-lama dianggap fakta. Catatan elisitasi memisahkan kebutuhan bersumber, asumsi tim, dan pertentangan dengan cara yang sama."
     },
     {
      "t": "banding",
@@ -482,6 +516,12 @@
      "caption": "Tiga tingkat pernyataan; analis menuliskan ulang, bukan menyalin"
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Tiga tingkat di restoran",
+     "x": "Pemilik restoran ingin antrean kasir berkurang (kebutuhan pemangku kepentingan). Pelanggan ingin memesan dari meja lewat ponsel (kebutuhan pengguna). Aplikasi harus mengirim pesanan beserta nomor meja ke layar dapur (kebutuhan sistem). Tiap tingkat menurunkan tingkat di bawahnya."
+    },
+    {
      "t": "banding",
      "kiri": {
       "judul": "harus",
@@ -535,6 +575,12 @@
     },
     {
      "t": "box",
+     "jenis": "analogi",
+     "judul": "Membeli mobil",
+     "x": "Mobil harus bisa mengerem (fungsional). Dari 100 km/jam ia harus berhenti dalam jarak tertentu (nonfungsional). Anggaranmu paling banyak sekian dan harus siap sebelum Lebaran (batasan). Batas kecepatan di jalan tol ditetapkan pemerintah, bukan oleh mobil (aturan domain); mobil hanya bisa membantu mematuhinya."
+    },
+    {
+     "t": "box",
      "jenis": "jebakan",
      "judul": "\"Sistem harus memiliki fitur laporan\" bukan NF",
      "x": "Fitur laporan adalah layanan, jadi tipenya F. Nonfungsional menyangkut mutu layanan, bukan ada atau tidaknya layanan. Sebaliknya, NF dapat melahirkan F: kebutuhan NF keamanan memunculkan kebutuhan F otentikasi."
@@ -547,6 +593,11 @@
       "Menurunkan: satu NF melahirkan beberapa F.",
       "Menentukan: NF-lah yang menyebabkan pemilihan gaya arsitektur (dibahas di [[bab-06]] dan [[bab-06]])."
      ]
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 232\"><title>Empat tipe kebutuhan dengan contoh dari sistem perpustakaan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"20\" width=\"320\" height=\"88\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"36\" y=\"46\" text-anchor=\"start\">Fungsional (F)</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"36\" y=\"68\" text-anchor=\"start\">layanan dan responsnya</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"36\" y=\"92\" text-anchor=\"start\">contoh: denda dihitung saat pengembalian</text><rect class=\"isi-ungu\" x=\"360\" y=\"20\" width=\"320\" height=\"88\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"376\" y=\"46\" text-anchor=\"start\">Nonfungsional (NF)</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"376\" y=\"68\" text-anchor=\"start\">seberapa baik layanannya</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"376\" y=\"92\" text-anchor=\"start\">contoh: laporan tampil ≤ 3 detik</text><rect class=\"kotak\" x=\"20\" y=\"124\" width=\"320\" height=\"88\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"36\" y=\"150\" text-anchor=\"start\">Batasan</text><text class=\"teks-redup teks-kecil\" x=\"36\" y=\"172\" text-anchor=\"start\">ditetapkan sebelum merancang</text><text class=\"teks teks-kecil\" x=\"36\" y=\"196\" text-anchor=\"start\">contoh: platform, anggaran, tenggat</text><rect class=\"kotak\" x=\"360\" y=\"124\" width=\"320\" height=\"88\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"376\" y=\"150\" text-anchor=\"start\">Aturan domain</text><text class=\"teks-redup teks-kecil\" x=\"376\" y=\"172\" text-anchor=\"start\">berlaku tanpa sistem</text><text class=\"teks teks-kecil\" x=\"376\" y=\"196\" text-anchor=\"start\">contoh: denda Rp1.000 per hari</text></svg>",
+     "caption": "Pertanyaan pembedanya: apakah ini layanan (F), mutu layanan (NF), keputusan yang sudah diambil sebelum merancang (batasan), atau aturan dunia nyata yang hanya ditegakkan sistem (aturan domain)"
     },
     {
      "t": "box",
@@ -677,6 +728,12 @@
      "jenis": "definisi",
      "judul": "EARS (Easy Approach to Requirements Syntax)",
      "x": "Sekumpulan cetakan kalimat, bukan bahasa formal, yang dikembangkan di Rolls-Royce dan dipublikasikan pada RE 2009. Tidak butuh perkakas khusus, cukup disiplin menulis; ia membatasi tempat munculnya pemicu, keadaan, dan respons."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Formulir dan surat bebas",
+     "x": "Surat bebas boleh ditulis sesuka hati, sehingga isinya sering kurang lengkap. Formulir punya kolom yang memaksa: nama, tanggal, alasan. EARS adalah formulir untuk kalimat kebutuhan; kolomnya memaksa penulis menyebut pemicu, keadaan, dan respons sistem."
     },
     {
      "t": "diagram",
@@ -814,6 +871,17 @@
     {
      "t": "p",
      "x": "Dirangkai: Ketika Laporan Harian dibuka pada volume 10.000 transaksi, sistem harus menampilkannya dalam ≤ 3 detik (p95). Cara pengukurannya dicatat di kolom terpisah pada T2. Bila ambangnya belum diketahui, tulis \"ambang: belum ditetapkan, disepakati bersama ⟨nama⟩ sebelum minggu 5\"; angka karangan tidak dapat ditelusuri ke siapa pun, dan ambang kosong tanpa catatan dinilai belum selesai."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 704 164\"><title>Kalimat kebutuhan nonfungsional terukur dipecah menjadi unsur-unsurnya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"130.0\" y=\"36\" text-anchor=\"middle\">pemicu</text><rect class=\"kotak\" x=\"20\" y=\"46\" width=\"214\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"127.0\" y=\"71.0\" text-anchor=\"middle\">Ketika Laporan Harian dibuka</text><text class=\"teks-redup teks-kecil\" x=\"325.0\" y=\"36\" text-anchor=\"middle\">beban</text><rect class=\"kotak\" x=\"240\" y=\"46\" width=\"164\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"322.0\" y=\"71.0\" text-anchor=\"middle\">pada 10.000 transaksi,</text><text class=\"teks-redup teks-kecil\" x=\"490.0\" y=\"36\" text-anchor=\"middle\">respons</text><rect class=\"kotak\" x=\"410\" y=\"46\" width=\"154\" height=\"40\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"487.0\" y=\"71.0\" text-anchor=\"middle\">sistem menampilkannya</text><text class=\"teks-redup teks-kecil\" x=\"630.0\" y=\"36\" text-anchor=\"middle\">ambang</text><rect class=\"isi-kuning\" x=\"570\" y=\"46\" width=\"114\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"627.0\" y=\"71.0\" text-anchor=\"middle\">≤ 3 detik (p95)</text><rect class=\"kotak\" x=\"20\" y=\"112\" width=\"664\" height=\"36\" rx=\"10\"/><text class=\"teks-redup teks-kecil\" x=\"352.0\" y=\"135.0\" text-anchor=\"middle\">cara ukur dicatat di kolom terpisah: lingkungan uji, data sintetis, waktu tanggap total</text></svg>",
+     "caption": "Tanpa ambang, kata cepat tidak dapat diverifikasi. Ambang ditulis bersama persentil dan cara ukurnya, sehingga penguji tahu persis kapan kebutuhan dianggap terpenuhi"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Janji kurir",
+     "x": "\"Pengiriman cepat\" tidak bisa ditagih. \"Sampai paling lama 30 menit setelah pesanan diterima, atau ongkir kembali\" bisa diperiksa dan ditagih. Kebutuhan nonfungsional yang baik berbentuk janji kedua: ada ukuran, ambang, dan cara memeriksanya."
     },
     {
      "t": "box",

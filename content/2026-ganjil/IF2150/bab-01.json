@@ -50,6 +50,17 @@
      "x": "Program, prosedur, dokumentasi, dan data yang berkaitan dengan operasi suatu sistem komputer. Yang kamu serahkan bukan hanya berkas kode, melainkan seluruh artefak yang membuat sistem dapat dijalankan, dipahami, dan diubah. Perangkat lunak adalah produk sekaligus kendaraan pengantar produk lain, yaitu informasi."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Membeli ponsel",
+     "x": "Saat membeli ponsel, yang kamu terima bukan hanya chip di dalamnya. Ada sistem operasi, buku panduan, cara memindahkan data dari ponsel lama, dan pembaruan sesudahnya. Ponsel tanpa panduan dan tanpa data awal tetap bisa menyala, tetapi sulit dipakai. Perangkat lunak juga paket utuh, bukan hanya berkas kode."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 252\"><title>Perangkat lunak terdiri dari program, prosedur, dokumentasi, dan data</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"260\" y=\"104\" width=\"180\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"350.0\" y=\"127.0\" text-anchor=\"middle\">Perangkat lunak</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"350.0\" y=\"145.0\" text-anchor=\"middle\">yang diserahkan</text><rect class=\"kotak\" x=\"40\" y=\"24\" width=\"180\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"130.0\" y=\"47.0\" text-anchor=\"middle\">Program</text><text class=\"teks-redup teks-kecil\" x=\"130.0\" y=\"65.0\" text-anchor=\"middle\">kode yang berjalan</text><line class=\"garis\" x1=\"190\" y1=\"76\" x2=\"290\" y2=\"104\"/><rect class=\"kotak\" x=\"480\" y=\"24\" width=\"180\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"570.0\" y=\"47.0\" text-anchor=\"middle\">Prosedur</text><text class=\"teks-redup teks-kecil\" x=\"570.0\" y=\"65.0\" text-anchor=\"middle\">cara memasang, memakai</text><line class=\"garis\" x1=\"510\" y1=\"76\" x2=\"410\" y2=\"104\"/><rect class=\"kotak\" x=\"40\" y=\"184\" width=\"180\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"130.0\" y=\"207.0\" text-anchor=\"middle\">Dokumentasi</text><text class=\"teks-redup teks-kecil\" x=\"130.0\" y=\"225.0\" text-anchor=\"middle\">SKPL, DPPL, panduan</text><line class=\"garis\" x1=\"190\" y1=\"184\" x2=\"290\" y2=\"156\"/><rect class=\"kotak\" x=\"480\" y=\"184\" width=\"180\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"570.0\" y=\"207.0\" text-anchor=\"middle\">Data</text><text class=\"teks-redup teks-kecil\" x=\"570.0\" y=\"225.0\" text-anchor=\"middle\">konfigurasi, data awal</text><line class=\"garis\" x1=\"510\" y1=\"184\" x2=\"410\" y2=\"156\"/></svg>",
+     "caption": "Definisi IEEE: yang diserahkan kepada pengguna lebih dari berkas kode. Bila salah satu dari empat bagian ini hilang, pengguna tidak dapat memakai atau merawat sistemnya"
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Sifat",
@@ -104,6 +115,12 @@
      "jenis": "definisi",
      "judul": "Rekayasa (ECPD, 1941)",
      "x": "Profesi yang menerapkan pengetahuan matematika dan ilmu alam, yang diperoleh lewat studi, pengalaman, dan praktik, dengan pertimbangan, untuk memanfaatkan bahan dan gaya alam secara ekonomis bagi kemanfaatan manusia."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Jembatan bambu dan jembatan beton",
+     "x": "Warga desa bisa membuat jembatan bambu yang berdiri. Insinyur membuat jembatan yang beban maksimumnya dihitung, bahannya dipilih dengan alasan, dan hasilnya dapat diulang di sungai lain. Bedanya bukan bisa atau tidak bisa membuat, tetapi terukur atau tidak."
     },
     {
      "t": "tabel",
@@ -229,6 +246,12 @@
      "x": "Antara 2024 dan 2026, menulis kode berhenti menjadi langkah paling mahal: agen kode dapat menghasilkan fitur utuh dalam hitungan menit. Yang tidak ikut menjadi murah adalah memutuskan apa yang harus dibangun dan membuktikan bahwa yang dibangun benar."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Sopir yang sangat cepat",
+     "x": "Bayangkan kamu punya sopir yang mengemudi sangat cepat. Kalau alamat tujuanmu salah, kamu hanya tiba di tempat yang salah lebih cepat. Agen kode adalah sopir cepat itu: yang menentukan hasilnya adalah alamat yang benar (spesifikasi) dan memeriksa peta sebelum turun (verifikasi)."
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Bukti",
@@ -293,6 +316,12 @@
      "jenis": "definisi",
      "judul": "Proses",
      "x": "Urutan keputusan yang disepakati, beserta artefak yang menjadi buktinya. Bukan diagram di dinding, dan bukan sekadar nama metodologi di proposal. Uji sederhananya: kalau seorang anggota baru masuk hari ini, dari artefak apa ia tahu apa yang sedang dikerjakan dan mengapa?"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Jadwal piket kos",
+     "x": "Jadwal piket yang ditempel di dinding belum menjadi proses. Ia menjadi proses bila semua penghuni sepakat siapa membersihkan apa dan kapan, dan ada buktinya: kamar mandi memang bersih setiap Senin. Proses perangkat lunak juga keputusan yang disepakati beserta artefak yang membuktikannya."
     },
     {
      "t": "tabel",
@@ -360,6 +389,11 @@
       ]
      ],
      "caption": "Empat sumbu pembeda model proses"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 304\"><title>Enam persoalan yang dikerjakan setiap model proses</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"250\" y=\"128\" width=\"200\" height=\"48\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"350.0\" y=\"149.0\" text-anchor=\"middle\">Proses</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"350.0\" y=\"167.0\" text-anchor=\"middle\">kapan dan seberapa sering</text><rect class=\"kotak\" x=\"254\" y=\"18\" width=\"192\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"350.0\" y=\"41.0\" text-anchor=\"middle\">Memahami masalah</text><rect class=\"kotak\" x=\"471\" y=\"76\" width=\"192\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"567.0\" y=\"99.0\" text-anchor=\"middle\">Memutuskan bentuk</text><rect class=\"kotak\" x=\"471\" y=\"192\" width=\"192\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"567.0\" y=\"215.0\" text-anchor=\"middle\">Mewujudkan</text><rect class=\"kotak\" x=\"254\" y=\"250\" width=\"192\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"350.0\" y=\"273.0\" text-anchor=\"middle\">Membuktikan</text><rect class=\"kotak\" x=\"37\" y=\"192\" width=\"192\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"133.0\" y=\"215.0\" text-anchor=\"middle\">Menyerahkan, mengoperasikan</text><rect class=\"kotak\" x=\"37\" y=\"76\" width=\"192\" height=\"36\" rx=\"10\"/><text class=\"teks teks-kecil tebal\" x=\"133.0\" y=\"99.0\" text-anchor=\"middle\">Mengoordinasikan</text></svg>",
+     "caption": "Keenam persoalan selalu ada; urutan melingkar ini bukan urutan kerja. Model proses berbeda karena kapan dan seberapa sering tiap persoalan dikerjakan, yang dibandingkan lewat empat sumbu"
     },
     {
      "t": "box",
@@ -445,6 +479,12 @@
      ]
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Merencanakan perjalanan",
+     "x": "Waterfall seperti menyusun seluruh rencana perjalanan dua minggu, memesan semua tiket dan hotel, lalu berangkat tanpa mengubah apa pun. Scrum seperti memesan hanya untuk dua hari ke depan, lalu menentukan tujuan berikutnya setelah melihat cuaca dan tenaga. Keduanya sampai ke suatu tempat; bedanya kapan keputusan dibekukan dan kapan ketidakpastian dilunasi."
+    },
+    {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 222\"><title>Waterfall, inkremental, dan iteratif</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"42\" text-anchor=\"end\">Waterfall</text><rect class=\"isi-biru\" x=\"124\" y=\"18\" width=\"154\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"201.0\" y=\"41.0\" text-anchor=\"middle\">kebutuhan</text><rect class=\"isi-biru\" x=\"284\" y=\"18\" width=\"134\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"351.0\" y=\"41.0\" text-anchor=\"middle\">rancangan</text><rect class=\"isi-biru\" x=\"424\" y=\"18\" width=\"134\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"491.0\" y=\"41.0\" text-anchor=\"middle\">kode</text><rect class=\"isi-biru\" x=\"564\" y=\"18\" width=\"114\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"621.0\" y=\"41.0\" text-anchor=\"middle\">uji</text><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"104\" text-anchor=\"end\">Inkremental</text><rect class=\"isi-hijau\" x=\"124\" y=\"80\" width=\"104\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"176.0\" y=\"103.0\" text-anchor=\"middle\">inti</text><rect class=\"isi-hijau\" x=\"234\" y=\"80\" width=\"104\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"286.0\" y=\"103.0\" text-anchor=\"middle\">tambahan 1</text><rect class=\"isi-hijau\" x=\"344\" y=\"80\" width=\"104\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"396.0\" y=\"103.0\" text-anchor=\"middle\">tambahan 2</text><rect class=\"isi-hijau\" x=\"454\" y=\"80\" width=\"104\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"506.0\" y=\"103.0\" text-anchor=\"middle\">tambahan 3</text><text class=\"teks tebal teks-kecil\" x=\"110\" y=\"166\" text-anchor=\"end\">Iteratif</text><rect class=\"isi-ungu\" x=\"124\" y=\"142\" width=\"134\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"191.0\" y=\"165.0\" text-anchor=\"middle\">versi kasar</text><rect class=\"isi-ungu\" x=\"264\" y=\"142\" width=\"134\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"331.0\" y=\"165.0\" text-anchor=\"middle\">lebih baik</text><rect class=\"isi-ungu\" x=\"404\" y=\"142\" width=\"154\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"481.0\" y=\"165.0\" text-anchor=\"middle\">lebih baik lagi</text><text class=\"teks-redup teks-kecil\" x=\"380\" y=\"210\" text-anchor=\"middle\">Inkremental menambah potongan; iteratif menyempurnakan keseluruhan berulang kali</text></svg>",
      "caption": "Tiga cara memotong pekerjaan (gagasan George Fairbanks)"
@@ -484,6 +524,12 @@
      ]
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Dapur acara",
+     "x": "Bayangkan tim dapur untuk acara kampus. Satu orang memutuskan menu mana yang paling penting dimasak dulu (Product Owner). Para juru masak memasak dan memutuskan cara mengerjakannya (Developers). Satu orang memastikan dapur bekerja lancar dan menyingkirkan hambatan (Scrum Master). Tiap periode masak harus menghasilkan hidangan yang sudah bisa dicicipi."
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Unsur",
@@ -508,6 +554,11 @@
       ]
      ],
      "caption": "Kerangka Scrum"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 280\"><title>Kerangka Scrum 2020: lima event di dalam sprint dan tiga artefak dengan komitmennya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-toska\" x=\"16\" y=\"70\" width=\"136\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"84.0\" y=\"93.0\" text-anchor=\"middle\">Product Backlog</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"84.0\" y=\"111.0\" text-anchor=\"middle\">Product Goal</text><rect class=\"garis-putus\" x=\"170\" y=\"24\" width=\"516\" height=\"200\" rx=\"12\"/><text class=\"teks-redup teks-kecil\" x=\"616\" y=\"216\" text-anchor=\"middle\">Sprint ≤ 1 bulan</text><rect class=\"isi-biru\" x=\"186\" y=\"60\" width=\"112\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"242.0\" y=\"85.0\" text-anchor=\"middle\">Sprint Planning</text><line class=\"garis\" x1=\"298\" y1=\"80\" x2=\"308\" y2=\"80\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"310\" y=\"60\" width=\"112\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"366.0\" y=\"85.0\" text-anchor=\"middle\">Daily Scrum</text><line class=\"garis\" x1=\"422\" y1=\"80\" x2=\"432\" y2=\"80\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"434\" y=\"60\" width=\"112\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"490.0\" y=\"85.0\" text-anchor=\"middle\">Sprint Review</text><line class=\"garis\" x1=\"546\" y1=\"80\" x2=\"556\" y2=\"80\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"558\" y=\"60\" width=\"112\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"614.0\" y=\"85.0\" text-anchor=\"middle\">Retrospective</text><path class=\"garis\" d=\"M344,60 C344,36 384,36 384,60\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"396\" y=\"44\" text-anchor=\"start\">tiap hari</text><rect class=\"isi-toska\" x=\"186\" y=\"150\" width=\"112\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"242.0\" y=\"173.0\" text-anchor=\"middle\">Sprint Backlog</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"242.0\" y=\"191.0\" text-anchor=\"middle\">Sprint Goal</text><rect class=\"isi-toska\" x=\"434\" y=\"150\" width=\"112\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"490.0\" y=\"173.0\" text-anchor=\"middle\">Increment</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"490.0\" y=\"191.0\" text-anchor=\"middle\">Definition of Done</text><line class=\"garis\" x1=\"152\" y1=\"96\" x2=\"184\" y2=\"84\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"242\" y1=\"100\" x2=\"242\" y2=\"148\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"298\" y1=\"176\" x2=\"432\" y2=\"176\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"490\" y1=\"150\" x2=\"490\" y2=\"102\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M670,100 L670,250 L84,250 L84,124\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"380\" y=\"266\" text-anchor=\"middle\">sprint berikutnya dimulai tepat setelah yang ini selesai</text></svg>",
+     "caption": "Biru adalah event, toska adalah artefak beserta komitmennya. Sprint adalah wadah keempat event lain. Increment yang memenuhi Definition of Done diperiksa saat Sprint Review"
     },
     {
      "t": "banding",
@@ -626,6 +677,12 @@
        "arti": "Lajur yang menunjukkan siapa bertanggung jawab atas tiap aksi."
       }
      ]
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Lajur kolam renang",
+     "x": "Swimlane meminjam nama dari lajur kolam renang: tiap perenang tetap di lajurnya. Di activity diagram, tiap aktor punya lajur sendiri, dan pekerjaan yang berpindah ke aktor lain terlihat sebagai panah yang menyeberang lajur, seperti tongkat estafet yang diserahkan."
     },
     {
      "t": "diagram",

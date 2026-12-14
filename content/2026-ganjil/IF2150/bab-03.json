@@ -29,6 +29,12 @@
      "x": "Diagram use case menjawab ketiganya dengan satu gambar: aktor menjawab siapa, use case mengelompokkan baris yang satu tujuan, dan batas sistem menandai mana yang tanggung jawab tim."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Daftar toko dan peta mal",
+     "x": "Tabel kebutuhan seperti daftar toko di sebuah mal: lengkap, tetapi tidak menunjukkan siapa pergi ke toko mana dan di mana batas malnya. Diagram use case seperti peta mal: pengunjung (aktor) di luar, toko (use case) di dalam dinding mal (batas sistem), dan garis menunjukkan siapa memakai apa."
+    },
+    {
      "t": "h",
      "x": "Kedudukan model analisis"
     },
@@ -197,6 +203,12 @@
      ]
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Kasir yang juga belanja",
+     "x": "Pegawai minimarket bisa menjadi kasir saat bertugas, lalu menjadi pembeli setelah jam kerja di toko yang sama. Mesin kasir memperlakukannya berbeda menurut perannya, bukan menurut orangnya. Aktor di diagram use case adalah peran seperti itu."
+    },
+    {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 220\"><title>Ali memegang dua peran terhadap sistem, jadi digambar sebagai dua aktor</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"22\" text-anchor=\"middle\">Satu orang, dua aktor</text><circle class=\"garis\" cx=\"70\" cy=\"70\" r=\"9\" fill=\"none\"/><line class=\"garis\" x1=\"70\" y1=\"79\" x2=\"70\" y2=\"104\"/><line class=\"garis\" x1=\"54\" y1=\"88\" x2=\"86\" y2=\"88\"/><line class=\"garis\" x1=\"70\" y1=\"104\" x2=\"56\" y2=\"124\"/><line class=\"garis\" x1=\"70\" y1=\"104\" x2=\"84\" y2=\"124\"/><text class=\"teks tebal teks-kecil\" x=\"70\" y=\"142\" text-anchor=\"middle\">Ali</text><rect class=\"isi-ungu\" x=\"150\" y=\"80\" width=\"110\" height=\"40\" rx=\"10\"/><text class=\"teks tebal\" x=\"205\" y=\"105\" text-anchor=\"middle\">Mahasiswa</text><rect class=\"isi-toska\" x=\"150\" y=\"140\" width=\"110\" height=\"40\" rx=\"10\"/><text class=\"teks tebal\" x=\"205\" y=\"165\" text-anchor=\"middle\">Dosen</text><line class=\"garis-putus\" x1=\"96\" y1=\"100\" x2=\"148\" y2=\"100\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"96\" y1=\"112\" x2=\"148\" y2=\"158\" marker-end=\"url(#pn)\"/><ellipse class=\"isi-biru\" cx=\"430\" cy=\"100\" rx=\"86\" ry=\"28\"/><text class=\"teks\" x=\"430\" y=\"105.0\" text-anchor=\"middle\">Mengajukan Usulan</text><ellipse class=\"isi-biru\" cx=\"430\" cy=\"160\" rx=\"86\" ry=\"28\"/><text class=\"teks\" x=\"430\" y=\"165.0\" text-anchor=\"middle\">Menilai Tugas</text><line class=\"garis\" x1=\"262\" y1=\"100\" x2=\"342\" y2=\"100\"/><line class=\"garis\" x1=\"262\" y1=\"160\" x2=\"342\" y2=\"160\"/><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"100\" text-anchor=\"middle\">tanggung jawab beda</text><text class=\"teks-redup teks-kecil\" x=\"600\" y=\"118\" text-anchor=\"middle\">= aktor beda</text></svg>",
      "caption": "Satu orang dapat menjadi beberapa aktor. Ali digambar sebagai Mahasiswa dan Dosen karena tanggung jawabnya terhadap sistem berbeda, meski orangnya satu"
@@ -281,6 +293,12 @@
        ]
       }
      ]
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Ke mesin ATM",
+     "x": "\"Menarik tunai\" adalah tujuan yang pas: setelah selesai, kamu bisa pergi dengan urusan tuntas. \"Memasukkan PIN\" hanya satu langkah; kamu tidak datang ke ATM untuk itu. \"Mengelola keuangan\" terlalu besar untuk satu kunjungan. Use case yang baik setara dengan \"menarik tunai\"."
     },
     {
      "t": "p",
@@ -440,6 +458,12 @@
        "Contoh: Barang Terjepit memperluas Memasukkan Barang"
       ]
      }
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Naik kereta",
+     "x": "Include seperti pemeriksaan tiket: setiap kali naik kereta, tiket pasti diperiksa, jadi perilakunya wajib dan menjadi bagian dari perjalanan. Extend seperti membeli makanan di gerbong restorasi: hanya terjadi bila kamu lapar, dan perjalanan tetap utuh tanpanya."
     },
     {
      "t": "tabel",
@@ -647,6 +671,10 @@
      ]
     },
     {
+     "t": "p",
+     "x": "Kesalahan kedua juga soal tingkat, tetapi ke arah sebaliknya: satu tujuan dipecah menurut operasi data."
+    },
+    {
      "t": "box",
      "jenis": "jebakan",
      "judul": "Kesalahan 2: CRUD sebagai empat use case",
@@ -667,6 +695,10 @@
      ]
     },
     {
+     "t": "p",
+     "x": "Kesalahan ketiga muncul ketika relasi dipakai untuk menyusun urutan langkah."
+    },
+    {
      "t": "box",
      "jenis": "jebakan",
      "judul": "Kesalahan 3: relasi dipakai untuk memecah langkah",
@@ -676,6 +708,10 @@
        "x": "Mengajukan Usulan yang menyertakan tiga use case Isi Formulir, Cek Kode, dan Simpan Data salah: ketiganya langkah, bukan perilaku yang dipakai bersama. Uji cepat: bila panah relasi lebih banyak daripada asosiasi aktor, diagram sudah menjadi diagram alir."
       }
      ]
+    },
+    {
+     "t": "p",
+     "x": "Kesalahan terakhir bukan soal tingkat, melainkan elemen yang tidak tersambung."
     },
     {
      "t": "box",
@@ -917,6 +953,12 @@
     {
      "t": "p",
      "x": "Diagram use case di bagian lain bab ini menyatakan use case apa yang ada. Skenario menyatakan apa yang terjadi di dalamnya. Sebuah use case memuat sekumpulan **aliran kejadian**, dan sebuah skenario adalah satu instansiasi: satu penelusuran konkret. Karena itu satu use case menghasilkan beberapa skenario."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Rute ke kampus",
+     "x": "Use case seperti rute \"berangkat ke kampus\". Skenario adalah satu perjalanan tertentu: hari ini lancar (normal), besok lewat jalan lain karena macet tetapi tetap sampai (alternatif), lusa batal karena ban bocor (eksepsi). Satu rute, banyak perjalanan."
     },
     {
      "t": "istilah",
@@ -1170,6 +1212,12 @@
      "x": "Use case tetap dipakai sebagai peta; irisan menjadi unit kerja. Irisan adalah potongan vertikal: satu atau beberapa skenario yang dapat diimplementasi dan diuji utuh. Vertikal berarti menembus dari antarmuka sampai penyimpanan, bukan mendatar per lapisan (Jacobson, Spence & Kerr, ACM Queue)."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Memotong kue lapis",
+     "x": "Kue lapis bisa dipotong mendatar per lapisan atau tegak dari atas ke bawah. Potongan mendatar hanya berisi satu lapisan dan tidak bisa dinikmati sebagai kue. Potongan tegak berisi semua lapisan dan bisa langsung dicicipi. Irisan vertikal use case memotong dari layar sampai penyimpanan, sehingga tiap irisan bisa diuji utuh."
+    },
+    {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 256\"><title>Irisan vertikal menembus antarmuka sampai penyimpanan, bukan satu lapisan mendatar</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"180\" y=\"24\" text-anchor=\"middle\">Irisan horizontal (salah)</text><text class=\"teks tebal teks-kecil\" x=\"540\" y=\"24\" text-anchor=\"middle\">Irisan vertikal (benar)</text><rect class=\"isi-merah\" x=\"40\" y=\"44\" width=\"280\" height=\"52\" rx=\"8\"/><text class=\"teks\" x=\"180\" y=\"75\" text-anchor=\"middle\">Antarmuka (satu sprint penuh)</text><rect class=\"kotak\" x=\"400\" y=\"44\" width=\"280\" height=\"52\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks-redup\" x=\"540\" y=\"75\" text-anchor=\"middle\">Antarmuka</text><rect class=\"kotak\" x=\"40\" y=\"108\" width=\"280\" height=\"52\" rx=\"8\"/><text class=\"teks\" x=\"180\" y=\"139\" text-anchor=\"middle\">Logika</text><rect class=\"kotak\" x=\"400\" y=\"108\" width=\"280\" height=\"52\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks-redup\" x=\"540\" y=\"139\" text-anchor=\"middle\">Logika</text><rect class=\"kotak\" x=\"40\" y=\"172\" width=\"280\" height=\"52\" rx=\"8\"/><text class=\"teks\" x=\"180\" y=\"203\" text-anchor=\"middle\">Penyimpanan</text><rect class=\"kotak\" x=\"400\" y=\"172\" width=\"280\" height=\"52\" rx=\"8\"/><text style=\"stroke:none\" class=\"teks-redup\" x=\"540\" y=\"203\" text-anchor=\"middle\">Penyimpanan</text><rect class=\"isi-hijau\" x=\"520\" y=\"44\" width=\"40\" height=\"180\" rx=\"8\"/><text class=\"teks-hijau teks-kecil\" x=\"540\" y=\"240\" text-anchor=\"middle\">SK-05-01</text><text class=\"teks-redup teks-kecil\" x=\"180\" y=\"240\" text-anchor=\"middle\">belum ada yang bisa diuji utuh</text></svg>",
      "caption": "Irisan vertikal menghasilkan sesuatu yang bisa diuji utuh; irisan satu lapisan tidak"
@@ -1247,6 +1295,11 @@
     {
      "t": "p",
      "x": "Contoh: Diberikan anggota yang sedang meminjam 10 buku, ketika ia memindai buku ke-11, maka sistem menolak peminjaman dan menampilkan alasan penolakannya. Kolom terakhir tabel T2 sudah berisi kriteria penerimaan tiap kebutuhan."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 178\"><title>Kriteria penerimaan terdiri dari keadaan awal, aksi, dan hasil yang teramati</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"24\" width=\"212\" height=\"112\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"36\" y=\"50\" text-anchor=\"start\">Diberikan</text><text class=\"teks-redup teks-kecil\" x=\"36\" y=\"70\" text-anchor=\"start\">keadaan awal</text><text class=\"teks teks-kecil\" x=\"36\" y=\"100\" text-anchor=\"start\">anggota sedang meminjam</text><text class=\"teks teks-kecil\" x=\"36\" y=\"120\" text-anchor=\"start\">10 buku</text><line class=\"garis\" x1=\"232\" y1=\"80\" x2=\"246\" y2=\"80\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"248\" y=\"24\" width=\"212\" height=\"112\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"264\" y=\"50\" text-anchor=\"start\">ketika</text><text class=\"teks-redup teks-kecil\" x=\"264\" y=\"70\" text-anchor=\"start\">aksi</text><text class=\"teks teks-kecil\" x=\"264\" y=\"100\" text-anchor=\"start\">ia memindai buku</text><text class=\"teks teks-kecil\" x=\"264\" y=\"120\" text-anchor=\"start\">ke-11</text><line class=\"garis\" x1=\"460\" y1=\"80\" x2=\"474\" y2=\"80\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"476\" y=\"24\" width=\"212\" height=\"112\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"492\" y=\"50\" text-anchor=\"start\">maka</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"492\" y=\"70\" text-anchor=\"start\">hasil teramati</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"492\" y=\"100\" text-anchor=\"start\">peminjaman ditolak dan</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"492\" y=\"120\" text-anchor=\"start\">alasannya tampil</text><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"164\" text-anchor=\"middle\">hasil harus dapat diamati: benar atau salah, bukan kesan</text></svg>",
+     "caption": "Tiga bagian kriteria penerimaan dengan contoh kuota pinjam. Bagian maka yang disorot karena di situlah penguji memutuskan lulus atau gagal"
     },
     {
      "t": "banding",
@@ -1381,6 +1434,12 @@
      "x": "Dalam alur kerja berbantuan agen, urutannya spesifikasi, rencana, tugas, lalu kode. Spesifikasi adalah artefak utama yang dibaca agen, bukan dokumen yang ditulis setelahnya. Perkakas yang mapan pada 2025 sampai 2026 antara lain GitHub Spec Kit, AWS Kiro, dan OpenSpec."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Penulis cerita yang selalu bahagia",
+     "x": "Agen AI seperti penulis skenario yang lancar menulis adegan semuanya berjalan baik. Tugasmu seperti editor yang bertanya \"bagaimana kalau listrik padam di tengah adegan ini?\". Jalur eksepsi lahir dari pertanyaan semacam itu, dan editornya tetap kamu."
+    },
+    {
      "t": "h",
      "x": "Isi spesifikasi menurut Spec Kit"
     },
@@ -1427,6 +1486,12 @@
      "jenis": "definisi",
      "judul": "Keterlacakan (traceability)",
      "x": "Kemampuan menghubungkan sebuah artefak ke artefak asal dan artefak turunannya. Maju: kebutuhan, use case, skenario, kriteria penerimaan, kasus uji, kode. Mundur: kasus uji kembali ke kebutuhan dan pemangku kepentingan. ISO/IEC/IEEE 29148:2018 mensyaratkan keterlacakan dua arah."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Nomor resi paket",
+     "x": "Nomor resi membuat paket bisa dilacak maju (sudah sampai gudang mana) dan mundur (dikirim siapa, dari kota mana). Keterlacakan memberi tiap kebutuhan dan kasus uji \"nomor resi\": dari kebutuhan kamu bisa menemukan kasus ujinya, dan dari kasus uji yang gagal kamu bisa menemukan kebutuhan dan pemiliknya."
     },
     {
      "t": "diagram",

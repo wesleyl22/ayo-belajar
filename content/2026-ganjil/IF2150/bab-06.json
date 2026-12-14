@@ -259,6 +259,12 @@
      "x": "Sekumpulan keputusan rancangan yang mahal untuk diubah. Booch: arsitektur ialah keputusan rancangan yang penting, dengan biaya mengubahnya sebagai ukuran kepentingan itu."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Cat dinding dan tiang rumah",
+     "x": "Warna cat dinding bisa diganti dalam sehari. Letak tiang dan fondasi hampir tidak bisa diubah tanpa membongkar rumah. Arsitektur perangkat lunak adalah tiang dan fondasinya: keputusan yang mahal diubah setelah bangunan berdiri, sehingga harus diambil dengan sadar."
+    },
+    {
      "t": "list",
      "urut": true,
      "judul": "Yang diputuskan (Booch, Rumbaugh, Jacobson, 1999)",
@@ -343,6 +349,12 @@
      "x": "Fitur \"meminjam buku\" dapat diwujudkan dengan bentuk A, B, atau C. Yang memilih di antaranya adalah tuntutan mutu, dan pada sistem besar juga kebutuhan membagi pekerjaan."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Mobil keluarga dan mobil balap",
+     "x": "Mobil keluarga dan mobil balap sama-sama berjalan, berbelok, dan mengerem; fungsinya sama. Bentuknya berbeda jauh karena mutu yang dituntut berbeda: yang satu nyaman dan irit, yang lain secepat mungkin. Atribut mutu dominan, bukan fungsi, yang menentukan bentuk sistem."
+    },
+    {
      "t": "tabel",
      "kepala": [
       "Karakteristik ISO/IEC 25010:2023",
@@ -420,6 +432,12 @@
     {
      "t": "p",
      "x": "\"Sistem harus andal\" dan \"sistem harus cepat\" belum dapat dijadikan pegangan: seberapa cepat, bagi siapa, dalam keadaan apa? Selama masih kabur, tuntutan tidak dapat menjadi dasar keputusan arsitektur dan tidak dapat diuji apakah sudah terpenuhi."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Restoran yang \"cepat\"",
+     "x": "\"Restorannya cepat\" tidak bisa dijadikan janji. \"Pada jam makan siang, dengan 40 meja terisi, satu pesanan keluar paling lama 10 menit setelah dicatat\" bisa diperiksa. Skenario atribut mutu mengubah kata cepat menjadi kalimat kedua."
     },
     {
      "t": "diagram",
@@ -745,6 +763,12 @@
      "x": "Mulailah dengan daftar keputusan rancangan yang sulit atau yang kemungkinan besar berubah. Tiap modul lalu dirancang untuk menyembunyikan satu keputusan semacam itu dari modul lain. Kaitannya dengan arsitektur: keputusan yang mahal untuk diubah justru yang paling perlu disembunyikan."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Stopkontak di dinding",
+     "x": "Televisi tidak perlu tahu apakah listrik datang dari PLN, genset, atau panel surya; ia cukup dicolokkan ke stopkontak. Bila sumber listrik diganti, televisinya tidak berubah. Penyembunyian informasi bekerja sama: keputusan yang mungkin berubah disembunyikan di balik antarmuka yang tetap."
+    },
+    {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 238\"><title>Fan-in dan fan-out modul M</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"200\" y=\"14\" width=\"80\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"240.0\" y=\"36.0\" text-anchor=\"middle\">A1</text><line class=\"garis\" x1=\"240\" y1=\"48\" x2=\"350\" y2=\"100\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"310\" y=\"14\" width=\"80\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"350.0\" y=\"36.0\" text-anchor=\"middle\">A2</text><line class=\"garis\" x1=\"350\" y1=\"48\" x2=\"350\" y2=\"100\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"420\" y=\"14\" width=\"80\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"460.0\" y=\"36.0\" text-anchor=\"middle\">A3</text><line class=\"garis\" x1=\"460\" y1=\"48\" x2=\"350\" y2=\"100\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"310\" y=\"100\" width=\"80\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"350.0\" y=\"125.0\" text-anchor=\"middle\">M</text><rect class=\"kotak\" x=\"255\" y=\"192\" width=\"80\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"295.0\" y=\"214.0\" text-anchor=\"middle\">B1</text><line class=\"garis\" x1=\"350\" y1=\"140\" x2=\"295\" y2=\"192\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"365\" y=\"192\" width=\"80\" height=\"34\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"405.0\" y=\"214.0\" text-anchor=\"middle\">B2</text><line class=\"garis\" x1=\"350\" y1=\"140\" x2=\"405\" y2=\"192\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"560\" y=\"70\" text-anchor=\"start\">fan-in M = 3</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"90\" text-anchor=\"start\">modul yang bergantung pada M</text><text class=\"teks tebal teks-kecil\" x=\"560\" y=\"168\" text-anchor=\"start\">fan-out M = 2</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"188\" text-anchor=\"start\">modul tempat M bergantung</text></svg>",
      "caption": "Fan-in dan fan-out sebagai ukuran kebergantungan"
@@ -885,6 +909,11 @@
      ]
     },
     {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 134\"><title>Taktik keandalan dikelompokkan menjadi mendeteksi, memulihkan, dan mencegah</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"40\" width=\"200\" height=\"56\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"120.0\" y=\"65.0\" text-anchor=\"middle\">Mendeteksi</text><text class=\"teks-redup teks-kecil\" x=\"120.0\" y=\"83.0\" text-anchor=\"middle\">heartbeat, timeout</text><text class=\"teks-redup teks-kecil\" x=\"120\" y=\"118\" text-anchor=\"middle\">ukuran: waktu sampai terdeteksi</text><line class=\"garis\" x1=\"220\" y1=\"68\" x2=\"246\" y2=\"68\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"248\" y=\"40\" width=\"200\" height=\"56\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"348.0\" y=\"65.0\" text-anchor=\"middle\">Memulihkan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"348.0\" y=\"83.0\" text-anchor=\"middle\">redundansi, retry, rollback</text><text class=\"teks-redup teks-kecil\" x=\"348\" y=\"118\" text-anchor=\"middle\">ukuran: MTTR</text><line class=\"garis\" x1=\"448\" y1=\"68\" x2=\"474\" y2=\"68\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"476\" y=\"40\" width=\"200\" height=\"56\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"576.0\" y=\"65.0\" text-anchor=\"middle\">Mencegah</text><text class=\"teks-redup teks-kecil\" x=\"576.0\" y=\"83.0\" text-anchor=\"middle\">transaksi, model prediktif</text><text class=\"teks-redup teks-kecil\" x=\"576\" y=\"118\" text-anchor=\"middle\">ukuran: MTBF, waktu aktif</text><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"22\" text-anchor=\"middle\">tiga kelompok taktik keandalan</text></svg>",
+     "caption": "Tiap kelompok punya ukuran yang diambil saat sistem berjalan. Cacat harus terdeteksi dulu sebelum sistem bisa memulihkan diri"
+    },
+    {
      "t": "box",
      "jenis": "intuisi",
      "judul": "Perancangan defensif",
@@ -919,6 +948,12 @@
        "Fungsi yang kurang penting dikorbankan saat beban tinggi"
       ]
      ]
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Sekring di rumah",
+     "x": "Sekring atau MCB memutus aliran listrik saat terjadi korsleting, sehingga satu alat yang rusak tidak membakar seluruh rumah. Circuit breaker pada perangkat lunak memutus panggilan ke layanan yang terus gagal, supaya kegagalannya tidak merambat ke seluruh sistem."
     }
    ]
   },
@@ -944,6 +979,12 @@
        "Persentase waktu aktif"
       ]
      }
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Kunci tambahan di pintu",
+     "x": "Menambah kunci kedua membuat rumah lebih aman, tetapi masuk rumah jadi lebih lama dan kunci lebih mudah hilang. Tiap taktik perangkat lunak juga punya harga: menaikkan satu atribut mutu hampir selalu menurunkan atribut lain."
     },
     {
      "t": "tabel",
@@ -1046,6 +1087,11 @@
       ]
      ],
      "caption": "Enam gaya yang paling sering dijumpai"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 220\"><title>Sketsa tiga gaya arsitektur: berlapis, publish–subscribe, klien–server</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"20\" width=\"212\" height=\"184\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"126\" y=\"44\" text-anchor=\"middle\">Berlapis</text><rect class=\"kotak\" x=\"36\" y=\"56\" width=\"180\" height=\"24\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"126.0\" y=\"73.0\" text-anchor=\"middle\">penyajian</text><rect class=\"kotak\" x=\"36\" y=\"86\" width=\"180\" height=\"24\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"126.0\" y=\"103.0\" text-anchor=\"middle\">aplikasi</text><rect class=\"isi-kuning\" x=\"36\" y=\"116\" width=\"180\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"126.0\" y=\"133.0\" text-anchor=\"middle\">domain</text><rect class=\"kotak\" x=\"36\" y=\"146\" width=\"180\" height=\"24\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"126.0\" y=\"163.0\" text-anchor=\"middle\">data</text><line class=\"garis\" x1=\"126\" y1=\"80\" x2=\"126\" y2=\"86\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"126\" y1=\"110\" x2=\"126\" y2=\"116\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"126\" y1=\"140\" x2=\"126\" y2=\"146\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"126\" y=\"192\" text-anchor=\"middle\">panggil hanya ke bawah</text><rect class=\"kotak\" x=\"244\" y=\"20\" width=\"212\" height=\"184\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"350\" y=\"44\" text-anchor=\"middle\">Publish–subscribe</text><rect class=\"kotak\" x=\"268\" y=\"64\" width=\"76\" height=\"32\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"306.0\" y=\"85.0\" text-anchor=\"middle\">penerbit</text><rect class=\"isi-kuning\" x=\"350\" y=\"64\" width=\"92\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"396.0\" y=\"85.0\" text-anchor=\"middle\">perantara</text><line class=\"garis\" x1=\"344\" y1=\"80\" x2=\"350\" y2=\"80\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"270\" y=\"140\" width=\"52\" height=\"28\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"296.0\" y=\"159.0\" text-anchor=\"middle\">k1</text><line class=\"garis\" x1=\"396\" y1=\"96\" x2=\"296\" y2=\"138\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"330\" y=\"140\" width=\"52\" height=\"28\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"356.0\" y=\"159.0\" text-anchor=\"middle\">k2</text><line class=\"garis\" x1=\"396\" y1=\"96\" x2=\"356\" y2=\"138\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"390\" y=\"140\" width=\"52\" height=\"28\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"416.0\" y=\"159.0\" text-anchor=\"middle\">k3</text><line class=\"garis\" x1=\"396\" y1=\"96\" x2=\"416\" y2=\"138\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"192\" text-anchor=\"middle\">konsumen bisa ditambah</text><rect class=\"kotak\" x=\"468\" y=\"20\" width=\"212\" height=\"184\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"574\" y=\"44\" text-anchor=\"middle\">Klien–server</text><rect class=\"isi-kuning\" x=\"536\" y=\"60\" width=\"112\" height=\"32\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"592.0\" y=\"81.0\" text-anchor=\"middle\">server</text><rect class=\"kotak\" x=\"480\" y=\"140\" width=\"60\" height=\"28\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"510.0\" y=\"159.0\" text-anchor=\"middle\">klien 1</text><line class=\"garis\" x1=\"510\" y1=\"140\" x2=\"592\" y2=\"94\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"546\" y=\"140\" width=\"60\" height=\"28\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"576.0\" y=\"159.0\" text-anchor=\"middle\">klien 2</text><line class=\"garis\" x1=\"576\" y1=\"140\" x2=\"592\" y2=\"94\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"612\" y=\"140\" width=\"60\" height=\"28\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"642.0\" y=\"159.0\" text-anchor=\"middle\">klien 3</text><line class=\"garis\" x1=\"642\" y1=\"140\" x2=\"592\" y2=\"94\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"574\" y=\"192\" text-anchor=\"middle\">banyak klien, satu server</text></svg>",
+     "caption": "Berlapis menaikkan kemampuan pemeliharaan dengan harga kinerja. Publish–subscribe membuat konsumen baru tidak mengubah penerbit, dengan harga latensi dan kemudahan pengujian. Klien–server memudahkan akses dari banyak tempat, tetapi server menjadi titik kegagalan"
     },
     {
      "t": "box",
@@ -1230,6 +1276,12 @@
       ]
      ],
      "caption": "Architecture Decision Record (Nygard, 2011; MADR)"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Notulen keputusan rapat",
+     "x": "Notulen yang baik tidak hanya menulis \"diputuskan memakai vendor A\". Ia mencatat masalahnya, pilihan yang ditimbang, alasan memilih A, dan risiko yang diterima. Setahun kemudian, pengurus baru bisa mengerti mengapa A dipilih. ADR adalah notulen untuk keputusan arsitektur."
     },
     {
      "t": "box",

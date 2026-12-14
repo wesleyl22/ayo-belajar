@@ -41,6 +41,17 @@
     },
     {
      "t": "box",
+     "jenis": "analogi",
+     "judul": "Kontrak renovasi rumah",
+     "x": "Kontrak renovasi menyebut apa yang diinginkan pemilik: tiga kamar, dapur terbuka, kamar mandi dengan jendela. Kontrak itu tidak menyebut merek semen atau urutan kerja tukang. Bila kontrak mulai mengatur merek semen, ia sudah masuk wilayah rancangan. SKPL bekerja sama: menyatakan apa, bukan bagaimana."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 248\"><title>Empat jenis pembaca SKPL dan keperluan masing-masing</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"270\" y=\"100\" width=\"160\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"350.0\" y=\"123.0\" text-anchor=\"middle\">SKPL</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"350.0\" y=\"141.0\" text-anchor=\"middle\">apa, bukan bagaimana</text><rect class=\"kotak\" x=\"30\" y=\"24\" width=\"200\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"130.0\" y=\"47.0\" text-anchor=\"middle\">Pemangku kepentingan</text><text class=\"teks-redup teks-kecil\" x=\"130.0\" y=\"65.0\" text-anchor=\"middle\">menyetujui isinya</text><line class=\"garis\" x1=\"230\" y1=\"50\" x2=\"270\" y2=\"126\"/><rect class=\"kotak\" x=\"470\" y=\"24\" width=\"200\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"570.0\" y=\"47.0\" text-anchor=\"middle\">Tim pengembang</text><text class=\"teks-redup teks-kecil\" x=\"570.0\" y=\"65.0\" text-anchor=\"middle\">merancang dan membangun</text><line class=\"garis\" x1=\"470\" y1=\"50\" x2=\"430\" y2=\"126\"/><rect class=\"kotak\" x=\"30\" y=\"176\" width=\"200\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"130.0\" y=\"199.0\" text-anchor=\"middle\">Penguji</text><text class=\"teks-redup teks-kecil\" x=\"130.0\" y=\"217.0\" text-anchor=\"middle\">menurunkan kasus uji</text><line class=\"garis\" x1=\"230\" y1=\"202\" x2=\"270\" y2=\"126\"/><rect class=\"kotak\" x=\"470\" y=\"176\" width=\"200\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"570.0\" y=\"199.0\" text-anchor=\"middle\">Pemelihara</text><text class=\"teks-redup teks-kecil\" x=\"570.0\" y=\"217.0\" text-anchor=\"middle\">memahami maksud kelak</text><line class=\"garis\" x1=\"470\" y1=\"202\" x2=\"430\" y2=\"126\"/></svg>",
+     "caption": "Bentuk SKPL mengikuti pembacanya. Pemelihara di masa depan tidak ikut rapat, sehingga dokumen harus menangkap maksud, bukan hanya daftar fitur"
+    },
+    {
+     "t": "box",
      "jenis": "jebakan",
      "judul": "Uji cepat kalimat salah tempat",
      "x": "Kalau sebuah kalimat menyebut teknologi atau struktur internal, ia mungkin salah tempat. Bentuk kebutuhan juga tidak boleh membocorkan model siklus hidup yang dipakai."
@@ -141,6 +152,11 @@
       ]
      ],
      "caption": "Empat gaya ekspresi; boleh dipakai sendiri-sendiri atau bergabung"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 704 128\"><title>Empat gaya menyatakan kebutuhan, dari bahasa bebas sampai model</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"12\" y=\"40\" width=\"160\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"92.0\" y=\"63.0\" text-anchor=\"middle\">Bahasa alami</text><text class=\"teks-redup teks-kecil\" x=\"92.0\" y=\"81.0\" text-anchor=\"middle\">\"Sistem harus …\"</text><text class=\"teks-redup teks-kecil\" x=\"92\" y=\"112\" text-anchor=\"middle\">mudah ambigu</text><line class=\"garis\" x1=\"172\" y1=\"66\" x2=\"182\" y2=\"66\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"184\" y=\"40\" width=\"160\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"264.0\" y=\"63.0\" text-anchor=\"middle\">Alami terstruktur</text><text class=\"teks-redup teks-kecil\" x=\"264.0\" y=\"81.0\" text-anchor=\"middle\">EARS, user story</text><text class=\"teks-redup teks-kecil\" x=\"264\" y=\"112\" text-anchor=\"middle\">kalimat berdisiplin</text><line class=\"garis\" x1=\"344\" y1=\"66\" x2=\"354\" y2=\"66\" marker-end=\"url(#pn)\"/><rect class=\"isi-kuning\" x=\"356\" y=\"40\" width=\"160\" height=\"52\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"436.0\" y=\"63.0\" text-anchor=\"middle\">Kriteria penerimaan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"436.0\" y=\"81.0\" text-anchor=\"middle\">Diberikan/Ketika/Maka</text><text class=\"teks-redup teks-kecil\" x=\"436\" y=\"112\" text-anchor=\"middle\">dapat diuji</text><line class=\"garis\" x1=\"516\" y1=\"66\" x2=\"526\" y2=\"66\" marker-end=\"url(#pn)\"/><rect class=\"kotak\" x=\"528\" y=\"40\" width=\"160\" height=\"52\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"608.0\" y=\"63.0\" text-anchor=\"middle\">Berbasis model</text><text class=\"teks-redup teks-kecil\" x=\"608.0\" y=\"81.0\" text-anchor=\"middle\">UML, SysML</text><text class=\"teks-redup teks-kecil\" x=\"608\" y=\"112\" text-anchor=\"middle\">relasi dan alur</text><text class=\"teks-redup teks-kecil\" x=\"352\" y=\"24\" text-anchor=\"middle\">boleh dipakai sendiri-sendiri atau digabung</text></svg>",
+     "caption": "Gaya di kiri paling mudah ditulis tetapi paling mudah ditafsirkan berbeda. Kriteria penerimaan menghasilkan kalimat yang bernilai benar atau salah"
     }
    ]
   },
@@ -172,6 +188,11 @@
        "Bahan pendukung dan riwayat perubahan"
       ]
      }
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 704 290\"><title>Contoh satu kebutuhan dengan atribut penelusuran dan keputusan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"20\" width=\"664\" height=\"246\" rx=\"10\"/><rect class=\"isi-ungu\" x=\"20\" y=\"20\" width=\"664\" height=\"36\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"36\" y=\"43\" text-anchor=\"start\">Satu baris SKPL dengan atributnya</text><text class=\"teks-redup teks-kecil\" x=\"36\" y=\"76\" text-anchor=\"start\">Tag</text><text class=\"teks teks-kecil\" x=\"186\" y=\"76\" text-anchor=\"start\">KF-07</text><line class=\"garis\" x1=\"20\" y1=\"86\" x2=\"684\" y2=\"86\"/><text class=\"teks-redup teks-kecil\" x=\"36\" y=\"106\" text-anchor=\"start\">Deskripsi</text><text class=\"teks teks-kecil\" x=\"186\" y=\"106\" text-anchor=\"start\">Ketika pinjaman aktif sudah mencapai batas, sistem harus menolak peminjaman</text><line class=\"garis\" x1=\"20\" y1=\"116\" x2=\"684\" y2=\"116\"/><text class=\"teks-redup teks-kecil\" x=\"36\" y=\"136\" text-anchor=\"start\">Sumber</text><text class=\"teks teks-kecil\" x=\"186\" y=\"136\" text-anchor=\"start\">aturan perpustakaan (analisis dokumen)</text><line class=\"garis\" x1=\"20\" y1=\"146\" x2=\"684\" y2=\"146\"/><text class=\"teks-redup teks-kecil\" x=\"36\" y=\"166\" text-anchor=\"start\">Use case</text><text class=\"teks teks-kecil\" x=\"186\" y=\"166\" text-anchor=\"start\">UC-02 Meminjam buku</text><line class=\"garis\" x1=\"20\" y1=\"176\" x2=\"684\" y2=\"176\"/><text class=\"teks-redup teks-kecil\" x=\"36\" y=\"196\" text-anchor=\"start\">Tipe</text><text class=\"teks teks-kecil\" x=\"186\" y=\"196\" text-anchor=\"start\">fungsional</text><line class=\"garis\" x1=\"20\" y1=\"206\" x2=\"684\" y2=\"206\"/><text class=\"teks-redup teks-kecil\" x=\"36\" y=\"226\" text-anchor=\"start\">Prioritas</text><text class=\"teks teks-kecil\" x=\"186\" y=\"226\" text-anchor=\"start\">Must (MoSCoW)</text><line class=\"garis\" x1=\"20\" y1=\"236\" x2=\"684\" y2=\"236\"/><text class=\"teks-redup teks-kecil\" x=\"36\" y=\"256\" text-anchor=\"start\">Kriteria penerimaan</text><text class=\"teks teks-kecil\" x=\"186\" y=\"256\" text-anchor=\"start\">anggota meminjam 10 buku memindai buku ke-11: ditolak</text></svg>",
+     "caption": "Contoh disusun dari kasus perpustakaan. Atribut lain seperti rasional, kebergantungan, dan stabilitas ditambahkan bila relevan"
     },
     {
      "t": "box",
@@ -245,6 +266,12 @@
     {
      "t": "p",
      "x": "Setelah disepakati pada Software Specification Review, SRS menjadi acuan yang dikendalikan: setiap perubahan dicatat beserta dampaknya, dan pengelolaan versi serta perubahan menjadi bagian dari manajemen kebutuhan. Tanpa baseline, kebutuhan hanya sasaran yang bergerak."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Naskah yang sudah ditandatangani",
+     "x": "Setelah perjanjian ditandatangani, isinya masih boleh berubah, tetapi tidak dengan mencoret diam-diam. Perubahan dibuat sebagai adendum bertanggal yang disetujui kedua pihak. SKPL yang sudah menjadi baseline diperlakukan sama: setiap perubahan dicatat beserta dampaknya."
     },
     {
      "t": "diagram",
