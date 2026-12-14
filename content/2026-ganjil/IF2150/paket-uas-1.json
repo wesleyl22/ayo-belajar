@@ -3,11 +3,11 @@
  "judul": "Simulasi UAS 1: studi kasus",
  "ujian": "uas",
  "durasi": "180 menit",
- "sumberPola": "UAS 2025/2026 (bagian I: SCM, Git, pengujian SPLE; bagian II: studi kasus use case, kelas, sekuens, test case)",
+ "sumberPola": "UAS 2025/2026 (bagian I teori terapan; bagian II studi kasus use case, kelas, sekuens, test case), disesuaikan ke materi 2026",
  "pengantar": [
   {
    "t": "p",
-   "x": "Soal-soal ini baru, dengan pola yang sama dengan UAS lalu: bagian I teori terapan (SCM, istilah Git, pengujian SPLE), bagian II satu studi kasus yang diminta use case, kelas, sekuens, dan test case. Kerjakan bagian II dengan kertas dan tutup pembahasan dulu."
+   "x": "Soal-soal ini baru, dengan pola yang sama dengan UAS lalu tetapi memakai materi slide 2026: bagian I teori terapan (manajemen konfigurasi, Git, kualitas), bagian II satu studi kasus yang diminta use case, kelas, sekuens, dan test case. Kerjakan bagian II dengan kertas dan tutup pembahasan dulu."
   }
  ],
  "soal": [
@@ -60,42 +60,47 @@
    "tipe": "uraian",
    "poin": 20,
    "polaDari": "UAS 2025/2026 Bagian I No. 1",
-   "soal": "Sebutkan empat aktivitas manajemen konfigurasi perangkat lunak (SCM) dan jelaskan bagaimana sebuah kelompok tugas besar dapat menerapkan masing-masing di repositori timnya.",
-   "jawaban": "Manajemen perubahan (issue dan merge request yang ditinjau), manajemen versi (branch, commit beralasan, tag), pembangunan sistem (build otomatis lewat pipeline), manajemen rilis (tag, artefak, catatan rilis).",
+   "soal": "Sebutkan lima kegiatan manajemen konfigurasi perangkat lunak dan jelaskan bagaimana sebuah kelompok tugas besar menerapkan masing-masing di repositori timnya.",
+   "jawaban": "Identifikasi (isi repositori, .gitignore, penomoran versi), kendali (issue, MR ditinjau, main dilindungi, syarat pipeline), pencatatan status (riwayat pipeline, papan issue, catatan rilis), audit (fungsional: KF yang diklaim punya test lulus pada tag; fisik: yang terpasang dibangun dari tag dengan versi ketergantungan yang tercatat), rilis (tag, artefak build, catatan rilis).",
    "pembahasan": [
     {
      "t": "tabel",
      "kepala": [
-      "Aktivitas",
-      "Arti",
+      "Kegiatan",
+      "Pertanyaan yang dijawab",
       "Penerapan di tim"
      ],
      "baris": [
       [
-       "Manajemen perubahan",
-       "Mencatat, menilai, dan menyetujui permintaan perubahan",
-       "Tiap perubahan berawal dari issue; merge request ditinjau satu anggota lain; main dilindungi"
+       "Identifikasi",
+       "Apa saja butir yang dikelola dan versinya?",
+       "Isi repositori, .gitignore, penomoran versi"
       ],
       [
-       "Manajemen versi",
-       "Menyimpan dan melacak versi artefak",
-       "Git, pola branch per issue, pesan commit yang merujuk issue"
+       "Kendali",
+       "Bagaimana perubahan disetujui?",
+       "Issue, MR yang ditinjau, main dilindungi, merge disyaratkan pipeline berhasil"
       ],
       [
-       "Pembangunan sistem",
-       "Menyusun sistem yang dapat dijalankan dari versi tertentu",
-       "Pipeline CI yang membangun dan menjalankan uji pada tiap merge request"
+       "Pencatatan status",
+       "Bagaimana keadaan tiap perubahan terlihat?",
+       "Riwayat pipeline, papan issue, catatan rilis"
       ],
       [
-       "Manajemen rilis",
-       "Menyiapkan dan menyerahkan versi yang dirilis",
-       "Tag versi, artefak build, catatan rilis"
+       "Audit",
+       "Apakah klaim tentang versi didukung bukti?",
+       "Fungsional: tiap KF yang diklaim punya test yang lulus pada tag. Fisik: yang terpasang dibangun dari tag dengan versi ketergantungan sesuai berkas"
+      ],
+      [
+       "Rilis dan pengiriman",
+       "Apa yang diserahkan?",
+       "Tag, artefak build, catatan rilis"
       ]
      ]
     },
     {
      "t": "p",
-     "x": "Jawaban yang baik menyebut keempatnya dengan nama yang benar dan mengaitkan tiap aktivitas dengan praktik nyata tim, bukan hanya definisi umum."
+     "x": "Jawaban yang baik menyebut kegiatan dengan nama yang benar dan mengaitkan tiap kegiatan dengan bukti nyata di repositori tim, bukan hanya definisi umum."
     }
    ]
   },
@@ -105,34 +110,43 @@
    "level": 3,
    "tipe": "uraian",
    "poin": 15,
-   "polaDari": "UAS 2025/2026 Bagian I No. 3",
-   "soal": "Dalam rekayasa lini produk perangkat lunak (SPLE), jelaskan perbedaan pengujian pada domain engineering dan pada application engineering.",
-   "jawaban": "Domain: menguji komponen reusable tanpa aplikasi berjalan dan menghasilkan artefak uji yang dapat dipakai ulang. Aplikasi: menguji aplikasi yang sudah berjalan dengan menurunkan uji dari platform sesuai variant yang dipilih, dan menambah uji konfigurasi.",
+   "polaDari": "UAS 2005/06 dan 2006/07 (penjaminan mutu); slot SPLE UAS 2025/26 diganti karena SPLE tidak ada di slide 2026",
+   "soal": "Bedakan jaminan kualitas (SQA) dan kendali kualitas (QC). Berikan dua contoh praktik masing-masing dari tugas besar kelompokmu, lalu jelaskan prinsip kemandirian pada tim berlima.",
+   "jawaban": "SQA memeriksa proses (cara produk dibuat), ditetapkan di depan, hasilnya aturan dan standar; contoh DoD dan aturan merge (pipeline berhasil + satu peninjau). QC memeriksa produk yang sudah ada; contoh tinjauan rancangan dengan daftar periksa dan pipeline yang menjalankan test suite. Kemandirian: pembuat artefak bukan satu-satunya yang menyatakan artefak itu baik; peninjau MR bukan penulisnya, pipeline berjalan tanpa campur tangan penulis, peran dirotasi.",
    "pembahasan": [
     {
      "t": "tabel",
      "kepala": [
-      "Aspek",
-      "Domain engineering",
-      "Application engineering"
+      "",
+      "SQA",
+      "QC"
      ],
      "baris": [
       [
-       "Objek uji",
-       "Komponen reusable dan bagian umum; tidak ada aplikasi berjalan",
-       "Aplikasi yang sudah dikonfigurasi dan berjalan"
+       "Sasaran",
+       "Proses",
+       "Produk"
       ],
       [
-       "Artefak uji",
-       "Dibuat dan disimpan agar dapat dipakai ulang",
-       "Diturunkan dari artefak domain dengan memilih variant"
+       "Waktu",
+       "Ditetapkan di depan",
+       "Pada artefak yang sudah ada"
       ],
       [
-       "Fokus tambahan",
-       "Variabilitas diuji pada tingkat komponen",
-       "Memastikan variant yang terikat sama dengan yang ditetapkan, serta uji konfigurasi"
+       "Contoh",
+       "DoD, standar koding, aturan merge, AI-USAGE.md",
+       "Validasi SKPL, tinjauan rancangan, unit test, pipeline"
+      ],
+      [
+       "Bila gagal",
+       "Cacat sejenis terus muncul",
+       "Cacat tertentu lolos"
       ]
      ]
+    },
+    {
+     "t": "p",
+     "x": "Aturan SQA baru bernilai bila ada bukti di repositori bahwa aturan itu dijalankan."
     }
    ]
   },

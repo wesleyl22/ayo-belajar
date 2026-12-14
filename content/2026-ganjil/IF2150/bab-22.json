@@ -1,564 +1,679 @@
 {
  "id": "bab-22",
  "nomor": 22,
- "judul": "Lini produk perangkat lunak",
+ "judul": "Kualitas perangkat lunak: jaminan, biaya, dan utang teknis",
  "ujian": [
   "uas"
  ],
  "prasyarat": [
   "bab-21"
  ],
- "sumber": "Deck 2025 15a Software Product Line (hlm. 1–89); slide 2026 belum ada, memakai slide 2025 karena topik ini keluar di UAS tahun lalu",
- "satuKalimat": "SPLE membangun platform sekali lewat domain engineering lalu menurunkan banyak produk lewat application engineering dengan mengikat variabilitas.",
- "jembatan": "Pada [[bab-21]] manajemen konfigurasi mengelola versi dan rilis satu produk; bab ini mengelola banyak varian produk dari satu platform. Bab ini memakai slide 2025 karena slide 2026 belum tersedia dan topiknya keluar di UAS tahun lalu.",
+ "sumber": "Slide 14x01 Jaminan Kualitas, Biaya Kualitas, dan Utang Teknis, hlm. 1–50",
+ "satuKalimat": "SQA menetapkan cara kerja supaya QC pasti dijalankan, biaya kualitas terbagi atas pencegahan, penilaian, dan dua jenis kegagalan, dan utang teknis diputuskan berdasarkan bunganya, bukan keburukannya.",
+ "jembatan": "[[bab-18]] sampai [[bab-21]] mengajarkan pemeriksaan produk: test case, pengujian, pipeline, dan manajemen konfigurasi. Bab ini menggolongkan pemeriksaan itu sebagai kendali kualitas dan menambahkan lapisan di atasnya, yaitu jaminan kualitas, lalu membahas biaya dan utang teknis. [[bab-23]] memakai letak pemeriksaan kualitas sebagai salah satu pembeda model proses.",
  "bagian": [
   {
-   "judul": "Mengapa lini produk",
+   "judul": "Kualitas diukur terhadap kebutuhan, dan yang diperiksa ada dua",
    "blok": [
     {
-     "t": "istilah",
-     "judul": "Istilah SPLE",
-     "items": [
-      {
-       "term": "Lini produk perangkat lunak",
-       "en": "software product line (SPL)",
-       "arti": "Keluarga produk yang dibangun dari platform bersama dengan variasi terkendali."
-      },
-      {
-       "term": "Platform",
-       "en": "platform",
-       "arti": "Himpunan subsistem dan antarmuka yang membentuk struktur bersama untuk menurunkan banyak produk."
-      },
-      {
-       "term": "Kustomisasi massal",
-       "en": "mass customization",
-       "arti": "Kemampuan menghasilkan produk yang diindividualkan bagi tiap pelanggan."
-      },
-      {
-       "term": "Variabilitas",
-       "en": "variability",
-       "arti": "Kemampuan atau kecenderungan artefak untuk berubah menurut produk."
-      },
-      {
-       "term": "Titik variasi",
-       "en": "variation point",
-       "arti": "Representasi subjek variabilitas di artefak domain, lengkap dengan konteksnya."
-      }
-     ]
-    },
-    {
      "t": "p",
-     "x": "Dua cara membuat banyak produk: membuatnya satu per satu, atau memakai lini produksi bersama seperti pada Ford Model T. Produksi massal murah dan cepat tetapi sulit disesuaikan; produksi individual mudah disesuaikan tetapi mahal dan lambat. Lini produk perangkat lunak mengambil kelebihan keduanya."
-    },
-    {
-     "t": "box",
-     "jenis": "definisi",
-     "judul": "Rekayasa lini produk perangkat lunak (SPLE)",
-     "x": "Paradigma pengembangan aplikasi (sistem intensif perangkat lunak dan produk perangkat lunak) dengan memakai platform dan kustomisasi massal. Kuncinya adalah penggabungan sistematis keduanya: platform memberi dasar teknologi yang dipakai ulang, kustomisasi massal memberi produk yang sesuai keinginan pelanggan. Variasi perangkat lunak dapat diimplementasikan lebih luwes daripada perangkat keras."
+     "x": "Bab-bab pengujian ([[bab-18]] sampai [[bab-21]]) mengajarkan cara memeriksa hasil kerja. Bab ini mundur selangkah dan bertanya: kualitas itu diukur terhadap apa, siapa yang memastikan pemeriksaan benar-benar dijalankan, berapa biayanya, dan apa yang terjadi bila perbaikan sengaja ditunda."
     },
     {
      "t": "box",
      "jenis": "intuisi",
-     "judul": "Platform",
-     "x": "Platform adalah dasar teknologi tempat teknologi atau proses lain dibangun. Pada mobil, platform awalnya lantai, suspensi, dan rangka samping, lalu bertambah; bagian termahal untuk dirancang itu dipakai untuk banyak tipe mobil sehingga biaya tiap tipe turun. Pada perangkat lunak, platform adalah himpunan subsistem dan antarmuka yang membentuk struktur bersama (Meyer dan Lehnerd, 1997); contoh Android sebagai platform bagi banyak lini ponsel."
-    },
-    {
-     "t": "h",
-     "x": "Menyiapkan produk yang dikustomisasi"
+     "x": "Pengujian memeriksa hasil kerja. Aturan seperti \"merge hanya bila pipeline berhasil\" tidak menemukan cacat apa pun; yang dilakukannya adalah memastikan pengujian itu pasti dijalankan pada setiap perubahan. Dua hal ini berbeda, dan itulah inti bab ini."
     },
     {
      "t": "list",
+     "judul": "Kualitas terhadap apa",
      "items": [
-      "Membuat platform: umum dulu, perbedaan kemudian.",
-      "Menyiapkan fleksibilitas dan variabilitas, termasuk berbagi platform antarlini produk.",
-      "Menata ulang organisasi: unit baru, proses dan alur kerja baku, didukung manajemen."
+      "Terhadap kebutuhan: karakteristik mutu ISO/IEC 25010:2023 yang relevan diturunkan menjadi KNF yang ukurannya dapat diperiksa (lihat [[bab-09]]). Contoh: kebijakan denda disimpan sebagai data, bukan ditanam di kode.",
+      "Terhadap kebutuhan tersirat yang belum tertulis. Contoh: dosen bebas denda. Bila tidak tertulis di SKPL, hanya validasi bersama pemangku kepentingan yang dapat menangkapnya."
      ]
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Fleksibilitas",
-     "x": "Artefak harus cukup adaptif untuk dipakai di berbagai sistem dalam lini produk. Fleksibilitas datang dengan batasan: sebagian fitur atau kebutuhan tidak dapat dipenuhi. Perlu ditetapkan lebih dulu realisasi yang mungkin dan tempat tepat produk boleh berbeda, supaya yang sama sebanyak mungkin. Fleksibilitas ini disebut variabilitas."
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Motivasi",
-      "Catatan"
-     ],
-     "baris": [
-      [
-       "Biaya pengembangan turun",
-       "Butuh investasi awal; biasanya balik modal sekitar tiga sistem"
-      ],
-      [
-       "Mutu naik",
-       "Artefak dipakai dan diuji berulang"
-      ],
-      [
-       "Waktu ke pasar lebih singkat",
-       "Produk baru diturunkan dari platform"
-      ],
-      [
-       "Biaya pemeliharaan turun",
-       "Perbaikan di platform dinikmati semua produk"
-      ],
-      [
-       "Mengelola kerumitan dan evolusi",
-       "Kerumitan dari perangkat keras ke perangkat lunak"
-      ],
-      [
-       "Manfaat bagi pelanggan",
-       "Harga lebih murah, tampilan dan rasa seragam"
-      ]
-     ],
-     "caption": "Alasan memakai SPLE"
     },
     {
      "t": "banding",
      "kiri": {
-      "judul": "Pakai ulang tradisional",
+      "judul": "Sasaran 1: produk",
       "poin": [
-       "Komponen terlalu kaya informasi, kecil peluang cocok",
-       "Kebutuhan pengguna sangat beragam",
-       "Sindrom Not Invented Here",
-       "Arsitektur tidak cocok: komponen lebih dari sekadar fungsi",
-       "Perpustakaan besar akhirnya menganggur"
+       "SKPL, DPPL, kode, test suite",
+       "Tujuannya menemukan cacat yang sudah ada"
       ]
      },
      "kanan": {
-      "judul": "Pakai ulang ala lini produk",
+      "judul": "Sasaran 2: proses",
       "poin": [
-       "Khusus domain",
-       "Berpusat pada arsitektur",
-       "Menyimpan pengetahuan domain dan asumsinya",
-       "Bentuk pakai ulang yang diperlancar"
+       "Cara menulis kebutuhan, meninjau, menggabungkan, menyerahkan",
+       "Tujuannya mencegah cacat sejenis muncul lagi, atau memastikan cacat tertangkap sebelum sampai ke pengguna"
       ]
      }
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Prasyarat SPLE",
-     "x": "Teknologi pendukung yang memadai: berorientasi objek (enkapsulasi, penyembunyian informasi), teknologi komponen, pengikatan lambat (late binding) yang memungkinkan pilihan konfigurasi ditunda sampai jalan, middleware, dan manajemen konfigurasi. Kematangan proses: model proses seperti CMMI, rekayasa kebutuhan, dan teknik pemodelan seperti UML. Karakteristik dan keahlian domain, serta domain yang stabil."
     }
    ]
   },
   {
-   "judul": "Dua proses: domain dan aplikasi",
+   "judul": "Jaminan kualitas (SQA) dan kendali kualitas (QC)",
    "blok": [
+    {
+     "t": "istilah",
+     "judul": "Istilah kualitas",
+     "items": [
+      {
+       "term": "Jaminan kualitas",
+       "en": "software quality assurance, SQA",
+       "arti": "Kegiatan yang memeriksa cara produk dibuat: aturan, standar, dan audit proses yang ditetapkan di depan supaya cara kerja tim menghasilkan produk yang memenuhi kebutuhan."
+      },
+      {
+       "term": "Kendali kualitas",
+       "en": "quality control, QC",
+       "arti": "Kegiatan yang memeriksa artefak yang sudah ada terhadap kebutuhannya: tinjauan, pengujian, pipeline."
+      },
+      {
+       "term": "Kemandirian",
+       "en": "independence",
+       "arti": "Prinsip bahwa pembuat artefak tidak boleh menjadi satu-satunya pihak yang menyatakan artefak itu baik."
+      },
+      {
+       "term": "Definition of Done (DoD)",
+       "arti": "Syarat yang harus dipenuhi sebelum sebuah pekerjaan boleh dianggap selesai; termasuk SQA."
+      }
+     ]
+    },
     {
      "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 250\"><title>Dua proses SPLE: domain engineering membangun platform, application engineering menurunkan produk darinya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-ungu\" x=\"20\" y=\"20\" width=\"330\" height=\"190\" rx=\"12\"/><text class=\"teks tebal\" x=\"185\" y=\"44\" text-anchor=\"middle\">Domain engineering</text><rect class=\"isi-biru\" x=\"370\" y=\"20\" width=\"330\" height=\"190\" rx=\"12\"/><text class=\"teks tebal\" x=\"535\" y=\"44\" text-anchor=\"middle\">Application engineering</text><rect class=\"isi-ungu\" x=\"60\" y=\"58\" width=\"250\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"185.0\" y=\"75.0\" text-anchor=\"middle\">Manajemen produk</text><rect class=\"isi-ungu\" x=\"60\" y=\"88\" width=\"250\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"185.0\" y=\"105.0\" text-anchor=\"middle\">Kebutuhan domain</text><rect class=\"isi-ungu\" x=\"60\" y=\"118\" width=\"250\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"185.0\" y=\"135.0\" text-anchor=\"middle\">Rancangan domain</text><rect class=\"isi-ungu\" x=\"60\" y=\"148\" width=\"250\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"185.0\" y=\"165.0\" text-anchor=\"middle\">Realisasi domain</text><rect class=\"isi-ungu\" x=\"60\" y=\"178\" width=\"250\" height=\"24\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"185.0\" y=\"195.0\" text-anchor=\"middle\">Pengujian domain</text><rect class=\"isi-biru\" x=\"410\" y=\"58\" width=\"250\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"535.0\" y=\"77.0\" text-anchor=\"middle\">Kebutuhan aplikasi</text><rect class=\"isi-biru\" x=\"410\" y=\"94\" width=\"250\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"535.0\" y=\"113.0\" text-anchor=\"middle\">Rancangan aplikasi</text><rect class=\"isi-biru\" x=\"410\" y=\"130\" width=\"250\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"535.0\" y=\"149.0\" text-anchor=\"middle\">Realisasi aplikasi</text><rect class=\"isi-biru\" x=\"410\" y=\"166\" width=\"250\" height=\"28\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"535.0\" y=\"185.0\" text-anchor=\"middle\">Pengujian aplikasi</text><line class=\"garis\" x1=\"350\" y1=\"115\" x2=\"370\" y2=\"115\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"360\" y=\"108\" text-anchor=\"middle\"></text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"232\" text-anchor=\"middle\">artefak domain (platform) mengalir ke application engineering; umpan balik mengalir kembali</text></svg>",
-     "caption": "Domain engineering membangun platform; application engineering menurunkan produk"
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 230\"><title>SQA mengatur cara kerja sehingga QC pasti dijalankan; QC memeriksa artefak</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"20\" width=\"300\" height=\"64\" rx=\"10\"/><text class=\"teks tebal\" x=\"170.0\" y=\"49.0\" text-anchor=\"middle\">Jaminan kualitas (SQA)</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"170.0\" y=\"67.0\" text-anchor=\"middle\">memeriksa cara produk dibuat</text><rect class=\"isi-hijau\" x=\"400\" y=\"20\" width=\"300\" height=\"64\" rx=\"10\"/><text class=\"teks tebal\" x=\"550.0\" y=\"49.0\" text-anchor=\"middle\">Kendali kualitas (QC)</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"550.0\" y=\"67.0\" text-anchor=\"middle\">memeriksa produk yang sudah ada</text><rect class=\"kotak\" x=\"20\" y=\"120\" width=\"300\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"170.0\" y=\"152.0\" text-anchor=\"middle\">Aturan dan standar</text><text class=\"teks-redup teks-kecil\" x=\"170.0\" y=\"170.0\" text-anchor=\"middle\">DoD, standar koding, aturan merge</text><rect class=\"kotak\" x=\"400\" y=\"120\" width=\"300\" height=\"70\" rx=\"10\"/><text class=\"teks tebal teks-kecil\" x=\"550.0\" y=\"152.0\" text-anchor=\"middle\">Pemeriksaan artefak</text><text class=\"teks-redup teks-kecil\" x=\"550.0\" y=\"170.0\" text-anchor=\"middle\">tinjauan, unit test, pipeline</text><line class=\"garis\" x1=\"170\" y1=\"84\" x2=\"170\" y2=\"120\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"550\" y1=\"84\" x2=\"550\" y2=\"120\" marker-end=\"url(#pn)\"/><path class=\"garis\" d=\"M320,155 L400,155\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"145\" text-anchor=\"middle\">memastikan</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"215\" text-anchor=\"middle\">Bila SQA gagal: cacat sejenis terus muncul. Bila QC gagal: cacat tertentu lolos.</text></svg>",
+     "caption": "SQA mengatur cara kerja; QC memeriksa hasil kerja"
     },
     {
      "t": "tabel",
      "kepala": [
-      "Proses",
-      "Definisi",
-      "Hasil"
+      "",
+      "Jaminan kualitas (SQA)",
+      "Kendali kualitas (QC)"
      ],
      "baris": [
       [
-       "Domain engineering",
-       "Proses SPLE yang mendefinisikan dan merealisasikan keumuman dan variabilitas lini produk",
-       "Platform: artefak domain yang dapat dilacak (kebutuhan, rancangan, realisasi, pengujian)"
+       "Sasaran",
+       "Proses: cara produk dibuat",
+       "Produk: artefak yang dihasilkan"
       ],
       [
-       "Application engineering",
-       "Proses SPLE yang membangun aplikasi dengan memakai ulang artefak domain dan memanfaatkan variabilitas",
-       "Artefak aplikasi, termasuk aplikasi yang sudah dikonfigurasi dan diuji"
+       "Pertanyaan",
+       "Apakah cara kerja kita akan menghasilkan produk yang memenuhi kebutuhan?",
+       "Apakah produk ini memenuhi kebutuhan?"
+      ],
+      [
+       "Waktu",
+       "Ditetapkan di depan, dijaga selama bekerja",
+       "Dijalankan pada artefak yang sudah ada"
+      ],
+      [
+       "Hasil",
+       "Aturan, standar, temuan audit proses",
+       "Daftar cacat, laporan uji, temuan tinjauan"
+      ],
+      [
+       "Bila gagal",
+       "Cacat sejenis terus muncul",
+       "Cacat tertentu lolos ke tahap berikut"
       ]
      ],
-     "caption": "Dua proses inti SPLE"
+     "caption": "Pembedaan menurut ISO 9000"
     },
     {
-     "t": "h",
-     "x": "Tujuan domain engineering"
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Dua cara menyusun",
+     "x": "SWEBOK V4.0 menempatkan SQA sebagai payung: proses SQA mencakup jaminan proses dan jaminan produk, dan V&V, pengujian, serta tinjauan teknis ada di dalamnya; SQA memastikan QC direncanakan dan dijalankan. ISO 9000 memisahkan keduanya supaya tujuannya tidak tercampur. Mata kuliah ini memakai pembedaan ISO 9000 untuk menggolongkan kegiatan tim."
     },
     {
-     "t": "list",
-     "items": [
-      "Mendefinisikan keumuman dan variabilitas lini produk.",
-      "Menetapkan cakupan: aplikasi apa saja yang direncanakan.",
-      "Membangun artefak yang dapat dipakai ulang untuk mencapai variabilitas yang diinginkan."
-     ]
-    },
-    {
-     "t": "h",
-     "x": "Tujuan application engineering"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Memakai ulang aset domain setinggi mungkin.",
-      "Memanfaatkan keumuman dan variabilitas lini produk.",
-      "Mendokumentasikan artefak aplikasi dan mengaitkannya dengan artefak domain.",
-      "Mengikat variabilitas sesuai kebutuhan aplikasi dari kebutuhan, arsitektur, komponen, sampai test case.",
-      "Memperkirakan dampak perbedaan antara kebutuhan aplikasi dan kebutuhan domain."
+     "t": "tabel",
+     "kepala": [
+      "Praktik yang sudah dijalankan tim",
+      "Golongan",
+      "Alasan"
+     ],
+     "baris": [
+      [
+       "Validasi SKPL bersama pemangku kepentingan",
+       "QC",
+       "Memeriksa artefak yang sudah ditulis"
+      ],
+      [
+       "Tinjauan rancangan dengan daftar periksa",
+       "QC",
+       "Memeriksa DPPL dan menghasilkan temuan"
+      ],
+      [
+       "Unit test, uji integrasi, uji sistem",
+       "QC",
+       "Memeriksa kode terhadap spesifikasi"
+      ],
+      [
+       "Pipeline yang menjalankan test suite",
+       "QC",
+       "Memeriksa produk pada tiap perubahan"
+      ],
+      [
+       "Definition of Done",
+       "SQA",
+       "Menetapkan syarat sebelum pekerjaan dianggap selesai"
+      ],
+      [
+       "Standar koding tim",
+       "SQA",
+       "Menetapkan cara menulis kode sebelum kode ditulis"
+      ],
+      [
+       "Aturan merge: pipeline berhasil + satu peninjau",
+       "SQA",
+       "Memastikan QC tidak dapat dilewati"
+      ],
+      [
+       "Larangan squash merge; AI-USAGE.md",
+       "SQA",
+       "Menjaga bukti tentang cara kode dibuat"
+      ],
+      [
+       "Audit konfigurasi fungsional dan fisik",
+       "SQA",
+       "Memeriksa bahwa klaim tentang versi didukung bukti"
+      ]
      ]
     },
     {
      "t": "box",
-     "jenis": "definisi",
-     "judul": "Artefak",
-     "x": "Artefak pengembangan adalah gabungan artefak domain dan artefak aplikasi, mencakup kebutuhan, arsitektur, komponen, dan test. Artefak domain (aset domain) adalah artefak yang dapat dipakai ulang, dibuat di subproses domain engineering, dan disimpan di repositori bersama; ia dihubungkan oleh tautan keterlacakan. Artefak aplikasi adalah artefak aplikasi tertentu, banyak yang berupa instans artefak domain; model variabilitas ortogonal dipakai untuk mengikat variabilitas secara konsisten, dan tautan ke artefak domain memungkinkan melihat aplikasi mana yang terdampak bila artefak domain berubah."
+     "jenis": "penting",
+     "judul": "Kemandirian pada tim kecil",
+     "x": "Organisasi besar, terutama di avionik dan perangkat medis, punya kelompok SQA mandiri yang melapor ke manajemen senior. Pada tim berlima prinsipnya tetap dipertahankan: pembuat artefak bukan satu-satunya yang menyatakan artefak itu baik. Wujudnya: peninjau MR bukan penulisnya, pipeline berjalan tanpa campur tangan penulis, dan peran koordinasi dirotasi."
     },
     {
-     "t": "tabel",
-     "kepala": [
-      "Subproses domain",
-      "Masukan",
-      "Keluaran"
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Aturan tanpa bukti",
+     "x": "Aturan SQA baru berarti bila ada bukti di repositori bahwa aturan itu dijalankan. Contoh aturan tanpa bukti: DoD berbunyi \"ditinjau satu anggota lain\" tetapi MR disetujui tanpa komentar dalam hitungan detik; standar koding menetapkan formatter tetapi formatter tidak dijalankan di pipeline; AI-USAGE.md ada tetapi isinya masih templat minggu pertama. Perbaikannya: buat aturan itu terperiksa otomatis, misalnya job formatter yang wajib lulus di pipeline, atau templat issue dengan kolom wajib."
+    },
+    {
+     "t": "contoh",
+     "judul": "Menggolongkan aturan dan memeriksa buktinya",
+     "soal": "Sebuah tim menulis aturan berikut di CONTRIBUTING.md, dan di sebelahnya tercatat apa yang terlihat di repositori. (a) Tiap MR ditinjau satu anggota lain; 14 dari 20 MR terakhir disetujui tanpa komentar, rata-rata 40 detik setelah dibuka. (b) Kode diformat sebelum commit; pipeline hanya berisi uji unit dan uji integrasi. (c) Issue cacat memuat langkah reproduksi; templat issue punya kolom wajib dan 9 dari 9 issue cacat memakainya. Golongkan tiap aturan dan nilai buktinya.",
+     "langkah": [
+      {
+       "judul": "Golongkan",
+       "x": "Ketiganya SQA: semuanya aturan tentang cara bekerja yang ditetapkan di depan, bukan pemeriksaan atas satu artefak tertentu."
+      },
+      {
+       "judul": "Nilai bukti (a)",
+       "x": "Bukti justru menunjukkan aturan tidak sungguh dijalankan: persetujuan 40 detik tanpa komentar bukan tinjauan."
+      },
+      {
+       "judul": "Nilai bukti (b)",
+       "x": "Tidak ada bukti: tidak ada job formatter di pipeline, jadi tidak ada yang memeriksa aturan ini."
+      },
+      {
+       "judul": "Nilai bukti (c)",
+       "x": "Bukti kuat: templat dengan kolom wajib dan seluruh issue cacat memakainya."
+      },
+      {
+       "judul": "Usulan",
+       "x": "Untuk (b), tambahkan job pemeriksa format yang wajib lulus sebelum merge. Dengan begitu aturan SQA dijaga oleh pemeriksaan QC otomatis."
+      }
      ],
-     "baris": [
-      [
-       "Manajemen produk",
-       "Tujuan perusahaan dari manajemen puncak",
-       "Peta jalan produk (product roadmap): fitur umum dan variabel beserta jadwal rilis"
-      ],
-      [
-       "Kebutuhan domain",
-       "Peta jalan produk",
-       "Kebutuhan yang dapat dipakai ulang dan model variabilitas; bukan spesifikasi aplikasi tertentu"
-      ],
-      [
-       "Rancangan domain",
-       "Kebutuhan domain dan model variabilitas",
-       "Arsitektur acuan dan model variabilitas yang diperhalus (termasuk variabilitas internal)"
-      ],
-      [
-       "Realisasi domain",
-       "Arsitektur acuan dan daftar artefak yang dibuat",
-       "Rancangan rinci dan implementasi komponen yang dapat dipakai ulang"
-      ],
-      [
-       "Pengujian domain",
-       "Kebutuhan, arsitektur acuan, rancangan komponen, komponen terimplementasi",
-       "Hasil uji dan artefak uji yang dapat dipakai ulang"
-      ]
-     ],
-     "caption": "Lima subproses domain engineering. Tiap subproses memperhalus variabilitas dari yang sebelumnya dan memberi umpan balik tentang kelayakannya"
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Subproses aplikasi",
-      "Masukan",
-      "Keluaran"
-     ],
-     "baris": [
-      [
-       "Kebutuhan aplikasi",
-       "Kebutuhan domain, peta jalan, kebutuhan khusus pelanggan",
-       "Spesifikasi kebutuhan aplikasi; selisih (delta) dengan kemampuan platform dideteksi"
-      ],
-      [
-       "Rancangan aplikasi",
-       "Arsitektur acuan dan kebutuhan aplikasi",
-       "Arsitektur aplikasi, diturunkan dengan mengikat variabilitas"
-      ],
-      [
-       "Realisasi aplikasi",
-       "Arsitektur aplikasi dan artefak realisasi platform",
-       "Aplikasi yang berjalan beserta rancangan rinci"
-      ],
-      [
-       "Pengujian aplikasi",
-       "Artefak aplikasi, aplikasi, artefak uji dari domain testing",
-       "Laporan uji dan laporan masalah"
-      ]
-     ],
-     "caption": "Empat subproses application engineering"
-    },
-    {
-     "t": "h",
-     "x": "Perbedaan terhadap sistem tunggal"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Manajemen produk: platform bermakna strategis; produk berkerabat karena platform sama; memperkirakan perubahan fitur, aturan hukum, dan standar.",
-      "Kebutuhan domain: memilah kebutuhan yang umum dan yang berbeda, pilihan dicatat di model variabilitas.",
-      "Rancangan domain: mekanisme konfigurasi ditanam di arsitektur acuan; menetapkan bagian yang dikembangkan dan diuji di domain engineering serta bagian khusus aplikasi yang diuji di application engineering.",
-      "Realisasi domain: hasilnya komponen yang longgar terikat dan dapat dikonfigurasi, bukan aplikasi yang berjalan; antarmuka harus mendukung banyak konteks.",
-      "Kebutuhan aplikasi: sebagian besar diturunkan, tidak digali ulang; delta dinilai usaha adaptasinya agar keputusan trade-off dapat memperbanyak pakai ulang.",
-      "Rancangan aplikasi: diturunkan dari arsitektur acuan dengan mengikat variabilitas; boleh menolak perubahan struktur yang usahanya setara membangun dari nol.",
-      "Realisasi aplikasi: banyak komponen diturunkan dari platform, variabilitas diikat misalnya dengan nilai parameter konfigurasi."
-     ]
-    }
-   ]
-  },
-  {
-   "judul": "Pengujian pada domain dan aplikasi",
-   "blok": [
-    {
-     "t": "p",
-     "x": "Pertanyaan UAS tahun lalu meminta perbedaan pengujian pada domain engineering dan application engineering. Intinya: pengujian domain tidak punya aplikasi yang berjalan, pengujian aplikasi punya."
-    },
-    {
-     "t": "banding",
-     "kiri": {
-      "judul": "Pengujian domain",
-      "poin": [
-       "Memvalidasi dan memverifikasi komponen yang dapat dipakai ulang terhadap spesifikasinya (kebutuhan, arsitektur, rancangan)",
-       "Tidak ada aplikasi yang berjalan; aplikasi hanya didefinisikan manajemen produk dan baru tersedia saat pengujian aplikasi",
-       "Hanya komponen tunggal dan gabungan bagian umum yang dapat diuji",
-       "Menghasilkan artefak uji yang dapat dipakai ulang untuk mengurangi usaha pengujian aplikasi"
-      ]
-     },
-     "kanan": {
-      "judul": "Pengujian aplikasi",
-      "poin": [
-       "Memvalidasi dan memverifikasi aplikasi terhadap spesifikasinya",
-       "Aplikasi sudah berjalan dan dikonfigurasi",
-       "Artefak uji sebagian besar diturunkan dari platform dengan memilih variant yang sesuai",
-       "Menambah uji untuk mendeteksi konfigurasi yang cacat dan memastikan hanya variant yang ditetapkan yang terikat",
-       "Menghitung cakupan dengan memperhitungkan bagian umum, bagian variabel yang dipakai ulang, dan bagian khusus aplikasi"
-      ]
-     }
+     "jawaban": "Semua SQA; hanya (c) yang didukung bukti; (b) diperbaiki dengan job formatter wajib di pipeline"
     },
     {
      "t": "box",
      "jenis": "sering-keluar",
-     "judul": "Strategi menguji bagian variabel di domain",
-     "x": "Karena gabungan bagian variabel tidak punya aplikasi, pengujian domain dapat memilih: membuat aplikasi contoh (sample application), menyiapkan artefak uji variabel yang dilengkapi saat pengujian aplikasi, atau campuran keduanya."
-    },
-    {
-     "t": "contoh",
-     "judul": "Menjawab perbedaan pengujian domain dan aplikasi",
-     "soal": "Jelaskan perbedaan pengujian pada domain engineering dan application engineering dalam SPLE.",
-     "langkah": [
-      {
-       "judul": "Objek yang diuji",
-       "x": "Domain: komponen yang dapat dipakai ulang dan gabungan bagian umum, tanpa aplikasi berjalan. Aplikasi: aplikasi yang sudah berjalan."
-      },
-      {
-       "judul": "Artefak uji",
-       "x": "Domain menghasilkan artefak uji yang dapat dipakai ulang. Aplikasi menurunkan test dari platform dengan memilih variant."
-      },
-      {
-       "judul": "Fokus tambahan",
-       "x": "Aplikasi menambah uji untuk konfigurasi yang cacat dan memastikan variant yang terikat tepat sama dengan yang ditetapkan."
-      },
-      {
-       "judul": "Cakupan",
-       "x": "Domain menguji terhadap spesifikasi domain; aplikasi menghitung cakupan atas bagian umum, variabel, dan khusus."
-      }
-     ],
-     "jawaban": "Domain menguji komponen dan menyiapkan artefak uji reusable tanpa aplikasi berjalan; aplikasi menguji aplikasi nyata dengan test turunan platform plus uji konfigurasi."
+     "judul": "Soal lama",
+     "x": "UAS 2005/06 dan 2006/07 menanyakan tujuan dan cara menjamin kualitas perangkat lunak (SQA). Jawab dengan pembedaan SQA dan QC, contoh praktik masing-masing, dan prinsip kemandirian."
     }
    ]
   },
   {
-   "judul": "Variabilitas",
+   "judul": "Biaya kualitas: empat kategori dan pertukarannya",
    "blok": [
     {
      "t": "diagram",
-     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 230\"><title>Tiga langkah variabilitas: subjek, titik variasi, variant</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"30\" y=\"70\" width=\"150\" height=\"54\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"105.0\" y=\"94.0\" text-anchor=\"middle\">Variability subject</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"105.0\" y=\"112.0\" text-anchor=\"middle\">apa yang bervariasi</text><rect class=\"isi-ungu\" x=\"285\" y=\"70\" width=\"150\" height=\"54\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"360.0\" y=\"94.0\" text-anchor=\"middle\">Variation point</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360.0\" y=\"112.0\" text-anchor=\"middle\">titik di artefak</text><rect class=\"isi-hijau\" x=\"540\" y=\"20\" width=\"150\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"615.0\" y=\"45.0\" text-anchor=\"middle\">Variant: LAN berkabel</text><rect class=\"isi-hijau\" x=\"540\" y=\"80\" width=\"150\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"615.0\" y=\"105.0\" text-anchor=\"middle\">Variant: LAN nirkabel</text><rect class=\"isi-merah\" x=\"540\" y=\"140\" width=\"150\" height=\"40\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"615.0\" y=\"165.0\" text-anchor=\"middle\">Bukan variant: Bluetooth</text><line class=\"garis\" x1=\"180\" y1=\"97\" x2=\"285\" y2=\"97\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"435\" y1=\"90\" x2=\"540\" y2=\"40\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"435\" y1=\"100\" x2=\"540\" y2=\"100\" marker-end=\"url(#pn)\"/><line class=\"garis-putus\" x1=\"435\" y1=\"110\" x2=\"540\" y2=\"160\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"232\" y=\"90\" text-anchor=\"middle\">1</text><text class=\"teks tebal\" x=\"488\" y=\"62\" text-anchor=\"middle\">3</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"214\" text-anchor=\"middle\">contoh: jenis jaringan, titik variasi Jaringan sistem, dua variant dipilih</text></svg>",
-     "caption": "Subjek, titik variasi, dan variant"
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 205\"><title>Model PAF: empat kategori biaya kualitas dalam dua kelompok</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"garis-putus\" x=\"20\" y=\"10\" width=\"330\" height=\"150\" rx=\"12\"/><text class=\"teks tebal teks-kecil\" x=\"185\" y=\"32\" text-anchor=\"middle\">Biaya kesesuaian (dikeluarkan di depan)</text><rect class=\"isi-biru\" x=\"40\" y=\"50\" width=\"140\" height=\"90\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"110.0\" y=\"92.0\" text-anchor=\"middle\">Pencegahan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"110.0\" y=\"110.0\" text-anchor=\"middle\">standar, kriteria</text><rect class=\"isi-biru\" x=\"190\" y=\"50\" width=\"140\" height=\"90\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"260.0\" y=\"92.0\" text-anchor=\"middle\">Penilaian</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"260.0\" y=\"110.0\" text-anchor=\"middle\">tinjauan, test</text><rect class=\"garis-putus\" x=\"370\" y=\"10\" width=\"330\" height=\"150\" rx=\"12\"/><text class=\"teks tebal teks-kecil\" x=\"535\" y=\"32\" text-anchor=\"middle\">Biaya ketidaksesuaian (akibat cacat)</text><rect class=\"isi-merah\" x=\"390\" y=\"50\" width=\"140\" height=\"90\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"460.0\" y=\"92.0\" text-anchor=\"middle\">Gagal internal</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"460.0\" y=\"110.0\" text-anchor=\"middle\">sebelum ke pengguna</text><rect class=\"isi-merah\" x=\"540\" y=\"50\" width=\"140\" height=\"90\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"610.0\" y=\"92.0\" text-anchor=\"middle\">Gagal eksternal</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"610.0\" y=\"110.0\" text-anchor=\"middle\">sesudah ke pengguna</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"190\" text-anchor=\"middle\">Menambah biaya kiri biasanya mengecilkan biaya kanan, tetapi biaya kanan jarang tercatat</text></svg>",
+     "caption": "Model PAF (prevention, appraisal, failure)"
     },
     {
      "t": "tabel",
      "kepala": [
-      "Istilah",
-      "Pertanyaan yang dijawab",
-      "Contoh"
+      "Kategori",
+      "Kelompok",
+      "Contoh pada sistem perpustakaan"
      ],
      "baris": [
       [
-       "Variability subject",
-       "Apa yang bervariasi?",
-       "Warna; metode pembayaran; mekanisme identifikasi"
+       "Pencegahan",
+       "Kesesuaian",
+       "Menyusun standar koding; menulis kriteria penerimaan KNF"
       ],
       [
-       "Variability object",
-       "Bagaimana ia bervariasi?",
-       "Merah, hijau, biru; kartu kredit, tunai; keypad, pemindai sidik jari"
+       "Penilaian",
+       "Kesesuaian",
+       "Tinjauan DPPL; menulis dan menjalankan test; waktu peninjau MR"
       ],
       [
-       "Variation point",
-       "Subjek di artefak domain lengkap dengan konteksnya",
-       "Warna mobil (konteks: mobil)"
+       "Kegagalan internal",
+       "Ketidaksesuaian",
+       "Memperbaiki hitung_denda setelah pipeline gagal"
       ],
       [
-       "Variant",
-       "Objek di artefak domain",
-       "Mobil merah, mobil hijau"
+       "Kegagalan eksternal",
+       "Ketidaksesuaian",
+       "Mengembalikan denda yang salah tagih; koreksi data manual"
       ]
-     ],
-     "caption": "Subjek dan objek adalah dunia nyata; titik variasi dan variant adalah representasinya di artefak domain"
+     ]
     },
     {
      "t": "box",
-     "jenis": "intuisi",
-     "judul": "Tidak semua objek menjadi variant",
-     "x": "Pabrik mobil boleh hanya membuat mobil merah dan hijau, sehingga hanya dua variant itu yang didefinisikan; kuning tidak dianggap variant, misalnya karena alasan pasar. Titik variasi tetap berlaku untuk semua jenis artefak: kebutuhan, arsitektur, rancangan, kode, dan test."
+     "jenis": "jebakan",
+     "judul": "Kategori mengikuti pemicunya",
+     "x": "Kegiatan yang sama bisa masuk kategori berbeda tergantung pemicunya. Test regresi untuk cacat #31 adalah kegagalan internal, karena dipicu cacat. Test KF-12 yang ditulis sebelum kode perpanjangan digabung adalah penilaian. Tinjauan DPPL adalah penilaian, sedangkan memperbaiki temuannya adalah kegagalan internal."
     },
     {
-     "t": "langkah",
-     "judul": "Tiga langkah mendefinisikan variabilitas",
+     "t": "banding",
+     "kiri": {
+      "judul": "Terlihat di depan",
+      "poin": [
+       "Pencegahan dan penilaian",
+       "Berupa jam kerja, menit runner CI, waktu tinjauan",
+       "Yang pertama dipangkas ketika tenggat dekat"
+      ]
+     },
+     "kanan": {
+      "judul": "Tersebar di belakang",
+      "poin": [
+       "Kegagalan internal dan eksternal",
+       "\"Membereskan bug\" semalam sebelum demo jarang tercatat",
+       "Mulai mencatat lewat label issue cacat, tinjauan, dan uji"
+      ]
+     }
+    },
+    {
+     "t": "contoh",
+     "judul": "Menggolongkan jam kerja satu sprint",
+     "soal": "Catatan jam satu sprint: (1) menyusun daftar periksa tinjauan MR, 1 jam; (2) menulis test notifikasi jatuh tempo sebelum digabung, 3 jam; (3) memperbaiki jumlah di laporan bulanan setelah kepala perpustakaan menemukannya, 2,5 jam; (4) membaca dan mengomentari 6 MR, 2 jam; (5) mengulang pipeline yang gagal karena flaky test, 1,5 jam; (6) menulis ulang diagram sekuens yang memanggil komponen di luar diagram komponen, 3 jam; (7) mengajari anggota baru memakai fake repositori, 1 jam; (8) mengoreksi kuota 12 anggota di server uji coba perpustakaan, 2,5 jam. Baris 3 dan 8 terjadi setelah versi uji coba diserahkan. Golongkan dan jumlahkan.",
+     "langkah": [
+      {
+       "judul": "Pencegahan",
+       "x": "Baris 1 (daftar periksa disusun sebelum dipakai) dan 7 (pelatihan): 1 + 1 = 2 jam."
+      },
+      {
+       "judul": "Penilaian",
+       "x": "Baris 2 (test sebelum digabung) dan 4 (tinjauan MR): 3 + 2 = 5 jam."
+      },
+      {
+       "judul": "Kegagalan internal",
+       "x": "Baris 5 (flaky test adalah cacat pada test suite, ditangani sebelum ke pengguna) dan 6 (memperbaiki cacat rancangan): 1,5 + 3 = 4,5 jam."
+      },
+      {
+       "judul": "Kegagalan eksternal",
+       "x": "Baris 3 dan 8, karena cacatnya sudah sampai ke pengguna (versi uji coba sudah diserahkan): 2,5 + 2,5 = 5 jam."
+      },
+      {
+       "judul": "Usulan",
+       "x": "Kategori ketidaksesuaian terbesar adalah kegagalan eksternal (5 jam). Penilaian yang paling mungkin mengecilkannya: test untuk laporan bulanan dan aturan kuota sebelum diserahkan."
+      }
+     ],
+     "jawaban": "Pencegahan 2 jam, penilaian 5 jam, kegagalan internal 4,5 jam, kegagalan eksternal 5 jam (total 16 jam)"
+    }
+   ]
+  },
+  {
+   "judul": "Klaim \"cacat makin mahal makin lambat ditemukan\" perlu diperiksa",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Untuk membenarkan pencegahan dan penilaian dini, sering dikutip tabel yang menyatakan biaya perbaikan satu cacat melonjak dari ratusan dolar (ditemukan saat kebutuhan) menjadi belasan ribu dolar (ditemukan saat pemeliharaan). Tabel ini juga muncul di bahan kuliah 2025 dan biasanya dirujuk ke \"IBM Systems Sciences Institute\"."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Sumber",
+      "Yang sebenarnya dikatakan"
+     ],
+     "baris": [
+      [
+       "Boehm (1981)",
+       "Data proyek besar era 1970-an"
+      ],
+      [
+       "Boehm dan Basili (2001)",
+       "Setelah penyerahan perbaikan \"kerap 100 kali\" lebih mahal, tetapi untuk sistem kecil yang tidak kritis rasionya lebih dekat ke 5:1"
+      ],
+      [
+       "Bossavit (2015)",
+       "Data asal angka dolar di tabel itu tidak pernah terbit"
+      ],
+      [
+       "Menzies dkk. (2017)",
+       "171 proyek (2006–2014): usaha perbaikan pada tahap yang lebih lambat tidak naik secara konsisten atau substansial. Batasnya: semua proyek memakai satu metode proses (TSP); salah satu penjelasan yang mungkin adalah praktik seperti CI dan test regresi"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Yang tetap berlaku",
+     "x": "Cacat pada keputusan besar yang menyentuh banyak artefak tetap mahal diperbaiki belakangan, dan cacat yang lolos ke pengguna menambah biaya kegagalan eksternal. Yang tidak boleh dilakukan adalah mengutip satu kelipatan biaya sebagai hukum."
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "judul": "Tiga pertanyaan untuk setiap angka",
+     "items": [
+      "Dari data apa angka itu berasal, dan dapatkah data itu diperiksa?",
+      "Proyek seperti apa yang menghasilkannya, dan seberapa mirip dengan proyek kita?",
+      "Adakah studi lain yang menguji klaim yang sama dengan hasil berbeda?"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Utang teknis: pokok, bunga, dan jenisnya",
+   "blok": [
+    {
+     "t": "istilah",
+     "judul": "Istilah utang teknis",
      "items": [
       {
-       "judul": "Identifikasi subjek",
-       "x": "Insinyur otomasi rumah mengusulkan berbagai cara komunikasi (LAN berkabel, LAN nirkabel, Bluetooth, jalur listrik); subjeknya jenis jaringan."
+       "term": "Utang teknis",
+       "en": "technical debt",
+       "arti": "Konstruksi rancangan atau implementasi yang menguntungkan dalam jangka pendek, tetapi membuat perubahan di masa depan lebih mahal atau tidak mungkin (Avgeriou dkk., 2016). Batasnya: sifat internal yang memengaruhi kemampuan pemeliharaan dan keluwesan."
       },
       {
-       "judul": "Definisikan titik variasi",
-       "x": "Titik variasi Jaringan sistem otomasi rumah: sistem harus mendukung beberapa jaringan tanpa menyebut yang mana. Ia sudah memengaruhi artefak, misalnya perlu lapisan arsitektur yang menyeragamkan pandangan atas jaringan."
+       "term": "Pokok",
+       "en": "principal",
+       "arti": "Biaya untuk melunasi sekarang, yaitu memperbaiki konstruksinya."
       },
       {
-       "judul": "Definisikan variant",
-       "x": "Dipilih LAN berkabel dan LAN nirkabel. Perangkat lunak harus mendukung keduanya, dan tetap siap menambah jenis jaringan lain."
+       "term": "Bunga",
+       "en": "interest",
+       "arti": "Biaya tambahan setiap kali bagian itu disentuh. Bagian yang tidak pernah disentuh hampir tidak berbunga."
       }
      ]
     },
     {
-     "t": "banding",
-     "kiri": {
-      "judul": "Variabilitas dalam waktu",
-      "poin": [
-       "Versi artefak berbeda yang berlaku pada waktu berbeda",
-       "Contoh: titik variasi identifikasi kunci pintu hanya satu variant, kartu magnetik; kelak digantikan pemindai sidik jari"
+     "t": "tabel",
+     "kepala": [
+      "Bukan utang teknis",
+      "Seharusnya diperlakukan sebagai"
+     ],
+     "baris": [
+      [
+       "Fitur yang belum dibuat",
+       "Kebutuhan yang belum direalisasikan; masuk product backlog"
+      ],
+      [
+       "Cacat yang menimbulkan kegagalan",
+       "Alur cacat: issue, test regresi, perbaikan"
+      ],
+      [
+       "Kode yang tidak disukai tetapi tidak membuat perubahan apa pun lebih mahal",
+       "Selera, bukan utang"
       ]
-     },
-     "kanan": {
-      "judul": "Variabilitas dalam ruang",
-      "poin": [
-       "Satu artefak berbentuk beda pada waktu yang sama",
-       "Contoh: titik variasi akses sistem memiliki empat variant: peramban web, ponsel (SMS), telepon (suara komputer), klien SSH"
-      ]
-     }
+     ]
     },
     {
-     "t": "banding",
-     "kiri": {
-      "judul": "Variabilitas eksternal",
-      "poin": [
-       "Terlihat oleh pelanggan",
-       "Penyebab: kebutuhan pemangku kepentingan, hukum dan standar",
-       "Contoh: pilihan keypad, kartu magnetik, atau pemindai sidik jari"
-      ]
-     },
-     "kanan": {
-      "judul": "Variabilitas internal",
-      "poin": [
-       "Tersembunyi dari pelanggan",
-       "Penyebab: penyempurnaan teknis, alasan teknis",
-       "Contoh: protokol jaringan dengan dua mode, satu untuk bandwidth tinggi dan satu untuk koreksi galat, dipilih pemasang menurut kualitas medium"
-      ]
-     }
+     "t": "contoh",
+     "judul": "Pokok dan bunga: pemeriksaan kuota di dua tempat",
+     "soal": "Pemeriksaan kuota peminjaman (KF-07) ditulis dua kali: di layanan sirkulasi dan di layar katalog. Hitung pokok dan nilai bunganya.",
+     "langkah": [
+      {
+       "judul": "Pokok",
+       "x": "Sekitar 2 jam: pindahkan pemeriksaan ke lapisan domain, buat layar katalog memanggilnya, tambah test integrasi lewat jalur katalog."
+      },
+      {
+       "judul": "Bunga",
+       "x": "Tinggi: tiap perubahan aturan kuota dikerjakan dua kali; satu tempat pernah terlewat dan menimbulkan issue #40; kuota dosen dan mahasiswa akan segera dibedakan, jadi bagian ini pasti disentuh lagi."
+      }
+     ],
+     "jawaban": "Pokok kecil, bunga tinggi: lunasi sekarang"
     },
     {
-     "t": "h",
-     "x": "Penyebab variabilitas dan pemodelannya"
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 235\"><title>Kuadran utang teknis Fowler: sengaja atau tidak, ceroboh atau bijak</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"150\" y=\"20\" width=\"540\" height=\"200\" rx=\"8\"/><line class=\"garis\" x1=\"420\" y1=\"20\" x2=\"420\" y2=\"220\"/><line class=\"garis\" x1=\"150\" y1=\"120\" x2=\"690\" y2=\"120\"/><text class=\"teks tebal teks-kecil\" x=\"285\" y=\"14\" text-anchor=\"middle\">Ceroboh</text><text class=\"teks tebal teks-kecil\" x=\"555\" y=\"14\" text-anchor=\"middle\">Bijak</text><text class=\"teks tebal teks-kecil\" x=\"75\" y=\"75\" text-anchor=\"middle\">Sengaja</text><text class=\"teks tebal teks-kecil\" x=\"75\" y=\"175\" text-anchor=\"middle\">Tidak sengaja</text><text class=\"teks teks-kecil\" x=\"285\" y=\"65\" text-anchor=\"middle\">Tak sempat merancang,</text><text class=\"teks teks-kecil\" x=\"285\" y=\"85\" text-anchor=\"middle\">langsung koding</text><text class=\"teks teks-kecil\" x=\"555\" y=\"65\" text-anchor=\"middle\">Rilis dulu, akibatnya ditanggung</text><text class=\"teks teks-kecil\" x=\"555\" y=\"85\" text-anchor=\"middle\">dan diperbaiki sprint berikut</text><text class=\"teks teks-kecil\" x=\"285\" y=\"165\" text-anchor=\"middle\">Tidak tahu prinsip</text><text class=\"teks teks-kecil\" x=\"285\" y=\"185\" text-anchor=\"middle\">rancangan yang baik</text><text class=\"teks teks-kecil\" x=\"555\" y=\"165\" text-anchor=\"middle\">Baru sekarang paham</text><text class=\"teks teks-kecil\" x=\"555\" y=\"185\" text-anchor=\"middle\">rancangan yang seharusnya</text></svg>",
+     "caption": "Kuadran utang teknis (Fowler, 2009)"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "Utang yang muncul tanpa keputusan",
+     "x": "Utang tidak selalu dibuat dengan sengaja. Rancangan minggu 7 dapat tampak keliru di minggu 13 karena tim kini lebih memahami domain. Lingkungan juga dapat berubah walaupun kode tetap, misalnya pustaka berhenti dipelihara atau versi Python di pipeline mencapai akhir masa dukungan. Utang seperti ini tetap dicatat dan diputuskan dengan cara yang sama."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Jenis (menurut artefak)",
+      "Contoh pada sistem perpustakaan"
+     ],
+     "baris": [
+      [
+       "Kebutuhan",
+       "KF-09b memakai asumsi \"mulai hari ke-31\" sambil menunggu konfirmasi"
+      ],
+      [
+       "Arsitektur",
+       "LayananSirkulasi membaca atribut internal Anggota, padahal DPPL menetapkan antarmuka"
+      ],
+      [
+       "Rancangan",
+       "Pengingat jatuh tempo membaca jam sistem langsung, tanpa tanggal sebagai parameter"
+      ],
+      [
+       "Kode",
+       "Pemeriksaan kuota KF-07 ditulis di dua tempat"
+      ],
+      [
+       "Pengujian",
+       "Perpanjangan (KF-12) hanya diuji end-to-end di peramban"
+      ],
+      [
+       "Dokumentasi",
+       "DPPL belum diperbarui setelah komponen notifikasi dipecah dua"
+      ],
+      [
+       "Build dan ketergantungan",
+       "Versi pustaka tidak ditetapkan di berkas ketergantungan"
+      ]
+     ],
+     "caption": "Penggolongan Li, Avgeriou, dan Liang (2015)"
+    }
+   ]
+  },
+  {
+   "judul": "Mencatat dan memutuskan utang",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Isian butir utang",
+      "Contoh: pemeriksaan kuota ganda"
+     ],
+     "baris": [
+      [
+       "Lokasi",
+       "sirkulasi/layanan.py pinjam; antarmuka/katalog.py pinjam_dari_katalog"
+      ],
+      [
+       "Jenis",
+       "Kode (duplikasi aturan bisnis)"
+      ],
+      [
+       "Asal",
+       "Tidak sengaja; dua anggota, sprint yang sama"
+      ],
+      [
+       "Bunga",
+       "Tiap perubahan aturan kuota dikerjakan dua kali; sudah menimbulkan #40"
+      ],
+      [
+       "Pokok",
+       "Sekitar 2 jam, termasuk test integrasi"
+      ],
+      [
+       "Pemicu pelunasan",
+       "Sebelum kuota dosen dan mahasiswa dibedakan"
+      ]
+     ],
+     "caption": "Dicatat sebagai issue berlabel utang-teknis, di papan yang sama dengan fitur"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Keputusan",
+      "Kapan masuk akal"
+     ],
+     "baris": [
+      [
+       "Lunasi sekarang",
+       "Bunga tinggi (bagian itu segera disentuh) dan pokok kecil"
+      ],
+      [
+       "Jadwalkan",
+       "Bunga sedang, atau pokok cukup besar untuk masuk Sprint Planning; tetapkan pemicunya"
+      ],
+      [
+       "Biarkan",
+       "Bunga rendah: jarang atau tidak akan disentuh lagi, atau sistem akan diganti"
+      ]
+     ]
     },
     {
      "t": "list",
+     "judul": "Pelunasan sebagai pekerjaan biasa",
      "items": [
-      "Penyebab: keinginan pelanggan dan batasan teknis, fungsi dan mutu, kebutuhan pelanggan berbeda, dan perangkat keras.",
-      "Variabilitas harus dapat dilacak di semua artefak; kerumitan dan keterkaitan bertambah ke arah piramida.",
-      "Pemodelan memakai model fitur ditambah pemetaan (feature model + mappings); pemetaan ini bagian dari kebutuhan, arsitektur, dan test."
+      "Sisihkan porsi tetap dari kapasitas tiap sprint untuk melunasi utang; besarnya diputuskan tim.",
+      "Tidak menunggu sprint khusus perbaikan.",
+      "Butir utang dibahas pada Sprint Planning dan ditimbang bersama fitur."
      ]
     },
     {
      "t": "box",
      "jenis": "catatan",
-     "judul": "Contoh domain otomasi rumah",
-     "x": "Tujuan: kenyamanan, keamanan, keselamatan jiwa, dan biaya rendah. Blok bangun: sensor dan aktuator, perangkat kendali pintar, gerbang rumah (server pusat dengan basis data pengguna dan alur kerja), dan jaringan. Variasi: antarmuka pengguna lokal dan jarak jauh, algoritma kendali sensor, tingkat keselamatan kegagalan, dan bantuan bagi lansia atau penyandang disabilitas."
+     "judul": "Utang dan asisten koding AI",
+     "x": "Laporan DORA 2025 menemukan throughput naik bersama instabilitas. He dkk. (2026) menemukan kecepatan naik besar tetapi sementara, sedangkan peringatan analisis statis dan kompleksitas kode naik dan menetap, dan menurut penulisnya itulah faktor utama perlambatan berikutnya. Batasnya: studi pada proyek sumber terbuka, dan alatnya berubah lebih cepat dari studinya, jadi arah risikonya dapat dipakai tetapi besarannya belum. Kendali SQA-nya: peninjau benar-benar membaca kode, analisis statis di pipeline, dan AI-USAGE.md."
     },
     {
      "t": "contoh",
-     "judul": "Mengenali subjek, titik variasi, variant, internal atau eksternal",
-     "soal": "Sistem otomasi rumah: (a) pelanggan memilih kunci pintu keypad atau sidik jari. (b) pemasang memilih mode protokol berdasarkan hasil pengukuran kualitas jalur. (c) mula-mula hanya kartu magnetik, kelak diganti sidik jari. Tentukan subjek, titik variasi, variant, serta jenis variabilitasnya.",
+     "judul": "Memilah utang di dua modul",
+     "soal": "Modul notifikasi/pengingat.py diubah 5 kali sejak minggu 11 dan pustakawan sudah 2 kali minta kalimatnya diubah. Isinya: fungsi kirim_pengingat memanggil date.today() langsung, lalu menyusun pesan dengan menyambung string dan menuliskan \"Denda Rp1.000/hari\" langsung di kalimat, padahal denda disimpan sebagai data (KNF-04) dan dosen bebas denda (KF-09a). Modul laporan/bulanan.py belum pernah diubah sejak minggu 11, hanya dijalankan sebulan sekali, isinya 80 baris kueri salinan laporan harian dengan variabel x1 sampai x9. Temukan butir utang, satu hal yang bukan utang, dan putuskan.",
      "langkah": [
       {
-       "judul": "(a)",
-       "x": "Subjek: mekanisme identifikasi. Titik variasi: identifikasi kunci pintu. Variant: keypad, sidik jari. Eksternal: terlihat pelanggan."
+       "judul": "Butir 1: tanggal dari jam sistem",
+       "x": "Jenis rancangan: date.today() dipanggil langsung sehingga sulit diuji. Bunga tinggi karena modul sering diubah. Keputusan: lunasi sekarang dengan menjadikan tanggal parameter."
       },
       {
-       "judul": "(b)",
-       "x": "Subjek: mode protokol. Variant: mode bandwidth tinggi dan mode koreksi galat. Internal: dipilih pemasang karena alasan teknis."
+       "judul": "Butir 2: tarif denda di kalimat",
+       "x": "Tarif tertanam di teks pesan, padahal denda adalah data dan dosen bebas denda. Ini sebenarnya sudah menimbulkan kegagalan bagi dosen (pesan menyebut denda), jadi bagian itu diperlakukan sebagai cacat; sisanya, teks pesan yang tertanam di kode, adalah utang rancangan berbunga tinggi karena pustakawan terus meminta perubahan kalimat. Keputusan: lunasi sekarang."
       },
       {
-       "judul": "(c)",
-       "x": "Variabilitas dalam waktu: satu variant diganti variant lain pada waktu berbeda."
+       "judul": "Butir 3: laporan bulanan hasil salinan",
+       "x": "Jenis kode: duplikasi kueri dan nama variabel tidak bermakna. Bunga rendah karena modul tidak pernah disentuh. Keputusan: biarkan, atau jadwalkan dengan pemicu \"sebelum laporan bulanan diubah\"."
+      },
+      {
+       "judul": "Bukan utang",
+       "x": "Nama variabel x1–x9 yang sekadar tidak disukai, selama tidak ada yang perlu mengubah modul itu, lebih dekat ke selera daripada utang; yang membuatnya berbunga hanyalah perubahan di masa depan."
       }
      ],
-     "jawaban": "(a) eksternal; (b) internal; (c) dalam waktu."
+     "jawaban": "Utamakan berdasarkan bunga, bukan seberapa buruk kodenya: pengingat dilunasi sekarang, laporan bulanan dibiarkan atau dijadwalkan dengan pemicu"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Kesalahan yang berulang",
+     "x": "Menyamakan SQA dengan pengujian; aturan tertulis tanpa bukti di repositori; mengutip kelipatan biaya perbaikan sebagai hukum; menyebut semua kode yang tidak disukai, cacat, atau fitur yang belum dibuat sebagai utang; mencatat utang tanpa pemicu pelunasan; memutuskan berdasarkan keburukan kode, bukan besarnya bunga."
     }
    ]
   }
  ],
  "ringkasan": [
-  "SPLE menggabungkan platform dan kustomisasi massal; biaya awal balik modal sekitar tiga sistem.",
-  "Domain engineering: manajemen produk, kebutuhan, rancangan, realisasi, pengujian domain; keluarannya platform.",
-  "Application engineering: kebutuhan, rancangan, realisasi, pengujian aplikasi; keluarannya produk dengan variabilitas terikat.",
-  "Pengujian domain tanpa aplikasi berjalan dan menghasilkan artefak uji reusable; pengujian aplikasi menurunkan test dan menguji konfigurasi.",
-  "Variabilitas: subjek, titik variasi, variant; dalam waktu atau ruang; eksternal atau internal.",
-  "Variabilitas harus dapat dilacak di semua artefak lewat model variabilitas."
+  "Kualitas diukur terhadap kebutuhan (KNF dari ISO/IEC 25010) dan kebutuhan tersirat; yang diperiksa ada dua: produk dan proses.",
+  "SQA memeriksa cara produk dibuat dan ditetapkan di depan; QC memeriksa artefak yang sudah ada.",
+  "Aturan SQA baru berarti bila ada bukti di repositori; pembuat artefak bukan satu-satunya penilai (kemandirian).",
+  "Biaya kualitas (PAF): pencegahan dan penilaian (kesesuaian), kegagalan internal dan eksternal (ketidaksesuaian); kategori mengikuti pemicunya.",
+  "Kelipatan biaya perbaikan cacat bukan hukum: periksa sumber data, kemiripan proyek, dan studi lain.",
+  "Utang teknis: konstruksi yang menguntungkan sekarang tetapi membuat perubahan lebih mahal; pokok vs bunga; sengaja/tidak, ceroboh/bijak.",
+  "Butir utang dicatat dengan lokasi, jenis, asal, bunga, pokok, pemicu; diputuskan lunasi, jadwalkan, atau biarkan menurut bunganya."
  ],
  "flashcard": [
   {
    "jenis": "konsep",
-   "depan": "Definisi SPLE",
-   "belakang": "Paradigma mengembangkan aplikasi dengan platform dan kustomisasi massal."
+   "depan": "SQA vs QC",
+   "belakang": "SQA: memeriksa proses (cara produk dibuat), ditetapkan di depan, hasilnya aturan dan standar. QC: memeriksa produk yang sudah ada, hasilnya daftar cacat dan laporan uji."
   },
   {
    "jenis": "konsep",
-   "depan": "Dua proses SPLE",
-   "belakang": "Domain engineering (membangun platform) dan application engineering (menurunkan produk)."
+   "depan": "Bila SQA gagal / bila QC gagal",
+   "belakang": "SQA gagal: cacat sejenis terus muncul. QC gagal: cacat tertentu lolos ke tahap berikut."
   },
   {
    "jenis": "konsep",
-   "depan": "Lima subproses domain engineering",
-   "belakang": "Manajemen produk, kebutuhan domain, rancangan domain, realisasi domain, pengujian domain."
+   "depan": "Contoh praktik SQA",
+   "belakang": "Definition of Done, standar koding, aturan merge (pipeline berhasil + peninjau), larangan squash merge, AI-USAGE.md, audit konfigurasi."
   },
   {
    "jenis": "konsep",
-   "depan": "Empat subproses application engineering",
-   "belakang": "Kebutuhan, rancangan, realisasi, pengujian aplikasi."
+   "depan": "Contoh praktik QC",
+   "belakang": "Validasi SKPL, tinjauan rancangan dengan daftar periksa, unit/integrasi/sistem test, pipeline yang menjalankan test suite."
   },
   {
    "jenis": "konsep",
-   "depan": "Pengujian domain vs aplikasi",
-   "belakang": "Domain: tanpa aplikasi berjalan, hasilkan artefak uji reusable. Aplikasi: aplikasi berjalan, test turunan platform ditambah uji konfigurasi."
+   "depan": "Prinsip kemandirian pada tim kecil",
+   "belakang": "Pembuat artefak bukan satu-satunya yang menyatakan artefak itu baik: peninjau MR bukan penulis, pipeline tanpa campur tangan penulis, rotasi peran."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat kategori biaya kualitas (PAF)",
+   "belakang": "Pencegahan dan penilaian (biaya kesesuaian); kegagalan internal dan kegagalan eksternal (biaya ketidaksesuaian)."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Test regresi untuk cacat #31 masuk kategori apa",
+   "belakang": "Kegagalan internal, karena dipicu cacat. Kategori mengikuti pemicunya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga pertanyaan untuk setiap angka",
+   "belakang": "Dari data apa dan dapat diperiksa? Proyek seperti apa dan mirip dengan proyek kita? Ada studi lain yang hasilnya berbeda?"
   },
   {
    "jenis": "istilah",
-   "depan": "Variability subject",
-   "belakang": "Hal di dunia nyata yang bervariasi, misalnya warna."
-  },
-  {
-   "jenis": "istilah",
-   "depan": "Variation point",
-   "belakang": "Representasi subjek variabilitas di artefak domain, dengan konteks."
-  },
-  {
-   "jenis": "istilah",
-   "depan": "Variant",
-   "belakang": "Representasi objek variabilitas di artefak domain."
+   "depan": "Utang teknis",
+   "belakang": "Konstruksi rancangan atau implementasi yang menguntungkan jangka pendek tetapi membuat perubahan di masa depan lebih mahal atau tidak mungkin."
   },
   {
    "jenis": "konsep",
-   "depan": "Tiga langkah variabilitas",
-   "belakang": "Identifikasi subjek, definisikan titik variasi, definisikan variant."
+   "depan": "Pokok dan bunga utang teknis",
+   "belakang": "Pokok: biaya melunasi sekarang. Bunga: biaya tambahan tiap kali bagian itu disentuh."
   },
   {
    "jenis": "konsep",
-   "depan": "Variabilitas eksternal vs internal",
-   "belakang": "Eksternal terlihat pelanggan; internal tersembunyi, bersebab teknis."
+   "depan": "Bukan utang teknis",
+   "belakang": "Fitur yang belum dibuat (backlog), cacat yang menimbulkan kegagalan (alur cacat), kode yang tidak disukai tetapi tidak membuat perubahan lebih mahal (selera)."
   },
   {
    "jenis": "konsep",
-   "depan": "Variabilitas dalam waktu vs ruang",
-   "belakang": "Waktu: versi berbeda pada waktu berbeda. Ruang: bentuk berbeda pada waktu yang sama."
+   "depan": "Kuadran Fowler",
+   "belakang": "Sengaja-ceroboh, sengaja-bijak, tidak sengaja-ceroboh, tidak sengaja-bijak."
   },
   {
    "jenis": "konsep",
-   "depan": "Keluaran manajemen produk",
-   "belakang": "Peta jalan produk: fitur umum dan variabel beserta jadwal rilis."
+   "depan": "Tujuh jenis utang menurut artefak",
+   "belakang": "Kebutuhan, arsitektur, rancangan, kode, pengujian, dokumentasi, build dan ketergantungan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Isian butir utang",
+   "belakang": "Lokasi, jenis, asal, bunga, pokok, pemicu pelunasan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tiga keputusan atas utang",
+   "belakang": "Lunasi sekarang (bunga tinggi, pokok kecil), jadwalkan dengan pemicu (bunga sedang atau pokok besar), biarkan (bunga rendah)."
   }
  ],
  "soal": [
@@ -566,15 +681,15 @@
    "id": "b22-1",
    "level": 1,
    "tipe": "pg",
-   "soal": "Pada SPLE, proses yang menghasilkan platform berisi artefak yang dapat dipakai ulang adalah",
+   "soal": "Tim menambahkan job pemeriksa format ke pipeline dan mewajibkannya lulus sebelum merge. Kegiatan ini paling tepat digolongkan sebagai",
    "pilihan": [
-    "domain engineering",
-    "application engineering",
-    "system testing",
-    "release management"
+    "SQA dan QC sekaligus",
+    "QC saja",
+    "SQA saja",
+    "bukan keduanya"
    ],
-   "jawaban": "domain engineering",
-   "pembahasan": "Application engineering justru memakai platform itu untuk menurunkan produk."
+   "jawaban": "SQA dan QC sekaligus",
+   "pembahasan": "Aturan wajib lulus sebelum merge adalah SQA (mengatur cara kerja supaya pemeriksaan tidak dapat dilewati); job yang memeriksa format tiap perubahan adalah QC (memeriksa artefak)."
   },
   {
    "id": "b22-2",
@@ -588,46 +703,28 @@
     {
      "t": "list",
      "items": [
-      "A. Pengujian domain menguji aplikasi lengkap yang berjalan.",
-      "B. Pengujian aplikasi memakai ulang artefak uji dari pengujian domain.",
-      "C. Pemilihan mode protokol oleh pemasang adalah variabilitas internal.",
-      "D. Titik variasi sama artinya dengan variant."
+      "A. Memperbaiki temuan tinjauan DPPL termasuk biaya penilaian.",
+      "B. Mengembalikan denda yang salah ditagih ke anggota termasuk kegagalan eksternal.",
+      "C. Fitur yang belum dibuat termasuk utang teknis.",
+      "D. Bagian kode buruk yang tidak akan pernah disentuh lagi hampir tidak berbunga."
      ]
     }
    ],
-   "jawaban": "A salah, B benar, C benar, D salah",
-   "pembahasan": "A: tidak ada aplikasi berjalan di pengujian domain. D: titik variasi mewakili subjek, variant mewakili objek."
+   "jawaban": "A salah, B benar, C salah, D benar",
+   "pembahasan": "A: tinjauannya penilaian, memperbaiki temuannya kegagalan internal. C: fitur yang belum dibuat masuk product backlog."
   },
   {
    "id": "b22-3",
-   "level": 2,
-   "tipe": "isian",
-   "soal": "Keluaran subproses manajemen produk yang memuat fitur umum dan variabel beserta jadwal rilis disebut peta jalan produk atau product ...",
-   "cek": [
-    {
-     "label": "Istilah",
-     "teks": [
-      "roadmap",
-      "product roadmap"
-     ]
-    }
-   ],
-   "jawaban": "roadmap",
-   "pembahasan": "Peta jalan produk menjadi masukan domain requirements engineering."
-  },
-  {
-   "id": "b22-4",
    "level": 3,
-   "tipe": "hitungan",
-   "soal": "Titik variasi akses sistem memiliki variant peramban web, SMS, telepon suara, dan klien SSH. Berapa jumlah variant yang harus disiapkan perangkat lunaknya?",
-   "cek": [
+   "tipe": "uraian",
+   "soal": "Sebuah proposal menulis: \"Cacat rancangan 100 kali lebih mahal diperbaiki setelah rilis, jadi kami menghabiskan sepertiga waktu proyek untuk tinjauan rancangan.\" Apa yang akan Anda tanyakan, dan apa yang tetap dapat diterima dari klaim itu?",
+   "jawaban": "Tanyakan sumber data angka 100 kali dan apakah dapat diperiksa, kemiripan proyek asal dengan proyek ini, dan studi lain dengan hasil berbeda. Yang tetap diterima: cacat pada keputusan besar yang menyentuh banyak artefak dan cacat yang lolos ke pengguna memang menambah biaya.",
+   "pembahasan": [
     {
-     "label": "Jumlah variant",
-     "nilai": 4
+     "t": "p",
+     "x": "Boehm dan Basili sendiri menyebut rasio sekitar 5:1 untuk sistem kecil yang tidak kritis, data asal tabel dolar yang beredar tidak pernah terbit, dan Menzies dkk. (2017) tidak menemukan kenaikan yang konsisten. Porsi tinjauan sebaiknya dibenarkan dengan risiko pada proyek ini, bukan dengan kelipatan umum."
     }
-   ],
-   "jawaban": "4",
-   "pembahasan": "Variant adalah objek variabilitas yang dipilih; di sini empat dan semuanya harus didukung."
+   ]
   }
  ]
 }

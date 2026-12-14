@@ -1,0 +1,689 @@
+{
+ "id": "bab-24",
+ "nomor": 24,
+ "judul": "Etika profesi dalam rekayasa perangkat lunak",
+ "ujian": [
+  "uas"
+ ],
+ "prasyarat": [
+  "bab-22"
+ ],
+ "sumber": "Slide 15x01 Etika Profesi dalam Rekayasa Perangkat Lunak, hlm. 1–42",
+ "satuKalimat": "Karena keluaran sistem dipercaya sementara pihak terdampak tidak dapat memeriksanya, perekayasa wajib menganalisis isu etis dalam empat langkah: siapa terdampak, butir kode etik mana yang berlaku, kewajiban mana yang bertentangan, dan tindakan apa yang proporsional.",
+ "jembatan": "[[bab-22]] membahas aturan yang menjamin kualitas dan buktinya, dan [[bab-23]] mengajarkan menulis alasan yang dapat diperiksa. Bab ini memakai cara berpikir yang sama untuk keputusan etis: tiap klaim ditunjuk butirnya, kewajiban yang bertentangan ditimbang, dan tindakan diusulkan bertahap. [[bab-25]] menutup semester dengan meninjau ulang keputusan tim.",
+ "bagian": [
+  {
+   "judul": "Mengapa perekayasa punya kewajiban khusus",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Keluaran sistem kerap lebih dipercaya daripada keterangan manusia, padahal pihak yang menanggung akibatnya jarang dapat memeriksa sistem itu. Di situlah kewajiban profesi perekayasa perangkat lunak berasal."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Layar petugas perpustakaan",
+     "x": "Layar menyatakan seorang anggota masih meminjam tiga buku sehingga kuotanya penuh (KF-07). Petugas jarang meragukan layar itu. Anggota yang merasa sudah mengembalikan buku harus membuktikan bahwa sistem keliru, padahal ia tidak punya akses ke data yang diperlukan. Kesalahan petugas dapat dibantah di tempat; kegagalan sistem diterima sebagai fakta. Perekayasa termasuk segelintir orang yang punya akses dan keahlian untuk memeriksanya."
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Analisis kebutuhan",
+      "poin": [
+       "Dari siapa kebutuhan berasal?",
+       "Enam golongan pemangku kepentingan ([[bab-03]])"
+      ]
+     },
+     "kanan": {
+      "judul": "Analisis etis",
+      "poin": [
+       "Siapa menanggung akibat bila sistem keliru?",
+       "Siapa paling sulit membela diri?",
+       "Di perpustakaan: anggota, bukan klien yang membayar"
+      ]
+     }
+    },
+    {
+     "t": "istilah",
+     "judul": "Istilah",
+     "items": [
+      {
+       "term": "Kode etik profesi",
+       "arti": "Rumusan kewajiban profesional; dipakai untuk menimbang, bukan menghasilkan keputusan otomatis."
+      },
+      {
+       "term": "Pihak terdampak",
+       "arti": "Siapa pun yang menanggung akibat bila sistem keliru, termasuk yang bukan klien dan yang paling sulit membela diri."
+      },
+      {
+       "term": "Eskalasi",
+       "arti": "Menaikkan kekhawatiran ke pihak yang lebih tinggi secara bertahap bila jalur sebelumnya gagal atau tidak mungkin."
+      },
+      {
+       "term": "Pengendali data",
+       "arti": "Pihak yang menentukan tujuan dan cara pemrosesan data pribadi (di sini: perpustakaan)."
+      },
+      {
+       "term": "Prosesor data",
+       "arti": "Pihak yang memproses data pribadi atas nama pengendali (di sini: tim pengembang)."
+      }
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Kode etik bukan algoritma",
+     "x": "Kode etik tidak menghasilkan keputusan secara otomatis. Butir-butirnya dapat bertentangan, dan perekayasa menimbangnya berdasarkan semangat kode etik itu. Satu pegangan yang tetap: kesehatan, keselamatan, dan kesejahteraan publik didahulukan. Menyebut satu butir yang cocok belum menyelesaikan analisis."
+    }
+   ]
+  },
+  {
+   "judul": "Dua kode etik dan butir yang sering dipakai",
+   "blok": [
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Kode Etik ACM (2018)",
+      "poin": [
+       "Untuk semua profesional komputasi, termasuk mahasiswa",
+       "Empat bagian: prinsip umum (1.x), tanggung jawab profesional (2.x), kepemimpinan (3.x), kepatuhan (4.x)",
+       "Contoh: ACM 1.2 hindari kerugian"
+      ]
+     },
+     "kanan": {
+      "judul": "Kode Etik RPL (v5.2, 1999)",
+      "poin": [
+       "Disusun gugus tugas gabungan IEEE-CS dan ACM",
+       "Cakupan lebih sempit tetapi lebih rinci untuk pekerjaan perangkat lunak",
+       "Delapan prinsip dengan butir bernomor: SE 1.03, SE 6.07, dan seterusnya"
+      ]
+     }
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Prinsip Kode Etik RPL",
+      "Kewajiban terhadap"
+     ],
+     "baris": [
+      [
+       "1. Publik",
+       "Kepentingan publik"
+      ],
+      [
+       "2. Klien dan pemberi kerja",
+       "Klien dan pemberi kerja, selama sejalan dengan kepentingan publik"
+      ],
+      [
+       "3. Produk",
+       "Mutu produk dan perubahannya"
+      ],
+      [
+       "4. Pertimbangan",
+       "Integritas dan kemandirian penilaian profesional"
+      ],
+      [
+       "5. Manajemen",
+       "Cara pekerjaan dikelola (bagi manajer dan pemimpin)"
+      ],
+      [
+       "6. Profesi",
+       "Integritas dan reputasi profesi"
+      ],
+      [
+       "7. Kolega",
+       "Rekan kerja"
+      ],
+      [
+       "8. Diri sendiri",
+       "Belajar sepanjang hayat"
+      ]
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Butir",
+      "Isi (dengan kata sendiri)",
+      "Contoh pada proyek"
+     ],
+     "baris": [
+      [
+       "SE 1.01",
+       "Tanggung jawab penuh atas pekerjaan sendiri",
+       "Kode dari asisten AI yang Anda gabungkan"
+      ],
+      [
+       "SE 1.03",
+       "Setujui hanya bila yakin aman, sesuai spesifikasi, lulus uji, dan menjaga privasi",
+       "MR hitung_denda yang ujinya gagal"
+      ],
+      [
+       "SE 1.04",
+       "Ungkapkan bahaya kepada pihak atau otoritas yang tepat",
+       "Laporan yang memuat data pribadi berlebihan"
+      ],
+      [
+       "SE 2.05",
+       "Jaga kerahasiaan klien, dalam batas kepentingan publik dan hukum",
+       "Salinan data anggota tidak dibawa keluar tim"
+      ],
+      [
+       "SE 2.06",
+       "Laporkan segera, dengan bukti, proyek yang bermasalah",
+       "KF-12 tidak selesai pada Sprint ini"
+      ],
+      [
+       "SE 3.09",
+       "Perkiraan realistis beserta ketidakpastiannya",
+       "Sprint Planning"
+      ],
+      [
+       "SE 3.10",
+       "Pengujian dan peninjauan yang memadai",
+       "Tahap uji tidak dimatikan demi tenggat"
+      ],
+      [
+       "SE 3.11",
+       "Dokumentasikan masalah penting dan penyelesaiannya",
+       "Issue untuk cacat yang belum diperbaiki"
+      ],
+      [
+       "SE 4.02",
+       "Sahkan hanya dokumen yang Anda kuasai dan setujui",
+       "Persetujuan DPPL yang belum dibaca"
+      ],
+      [
+       "SE 6.07",
+       "Nyatakan karakteristik perangkat lunak dengan akurat",
+       "Klaim \"terpenuhi\" di laporan"
+      ],
+      [
+       "SE 6.08",
+       "Temukan, perbaiki, dan laporkan kekeliruan sendiri",
+       "Cacat di kode sendiri"
+      ],
+      [
+       "SE 6.12",
+       "Sampaikan kekhawatiran kepada pihak yang terlibat",
+       "Bicara dengan rekan lebih dulu"
+      ],
+      [
+       "SE 6.13",
+       "Laporkan ke otoritas bila SE 6.12 mustahil, kontraproduktif, atau berbahaya",
+       "Langkah terakhir eskalasi"
+      ],
+      [
+       "SE 7.03",
+       "Akui pekerjaan orang lain",
+       "Log kontribusi, AI-USAGE.md"
+      ],
+      [
+       "SE 7.04",
+       "Tinjau secara objektif, terus terang, dan terdokumentasi",
+       "Komentar pada MR"
+      ],
+      [
+       "ACM 1.2",
+       "Hindari kerugian; kurangi kerugian yang telanjur terjadi",
+       "Denda yang telanjur salah ditagih"
+      ],
+      [
+       "ACM 1.3",
+       "Jujur dan dapat dipercaya",
+       "Menyampaikan keterbatasan sistem"
+      ],
+      [
+       "ACM 1.6",
+       "Hormati privasi",
+       "Riwayat peminjaman"
+      ],
+      [
+       "ACM 2.4",
+       "Terima dan berikan tinjauan profesional yang layak",
+       "Peninjauan MR"
+      ],
+      [
+       "ACM 2.5",
+       "Evaluasi menyeluruh, termasuk analisis risiko",
+       "Evaluasi rancangan, laporan uji"
+      ],
+      [
+       "ACM 2.9",
+       "Sistem yang keamanannya andal dan mudah dipakai",
+       "Hak akses petugas dan anggota"
+      ]
+     ],
+     "caption": "Butir yang paling sering dipakai; nomor mengikuti teks asli"
+    },
+    {
+     "t": "banding",
+     "kiri": {
+      "judul": "Tidak dapat diperiksa",
+      "poin": [
+       "\"Tidak etis\"",
+       "\"Melanggar kode etik\"",
+       "Daftar panjang butir yang hanya samar-samar berkaitan"
+      ]
+     },
+     "kanan": {
+      "judul": "Dapat diperiksa",
+      "poin": [
+       "Nama kode, nomor butir, dan isinya dengan kata sendiri",
+       "Contoh: \"Melanggar SE 3.10, kewajiban pengujian yang memadai, karena tahap uji integrasi dimatikan\"",
+       "Dua atau tiga butir yang benar-benar berlaku"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "judul": "Kasus Horizon: ketika keluaran sistem dianggap fakta",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Tahun",
+      "Peristiwa"
+     ],
+     "baris": [
+      [
+       "1999–2000",
+       "Sistem akuntansi Horizon (buatan Fujitsu) dipasang di kantor pos cabang di Inggris"
+      ],
+      [
+       "2000–2015",
+       "Ratusan subpostmaster (pengelola kantor pos cabang) dituntut berdasarkan data Horizon. Menurut kontrak, kekurangan kas cabang harus ditutup dengan uang sendiri"
+      ],
+      [
+       "2015",
+       "Post Office menyangkal di depan publik bahwa ada akses jarak jauh ke data cabang"
+      ],
+      [
+       "2019",
+       "Putusan \"Horizon Issues\" dalam Bates v Post Office"
+      ],
+      [
+       "2025",
+       "Penyelidikan publik menerbitkan Volume 1 laporan akhir"
+      ]
+     ]
+    },
+    {
+     "t": "list",
+     "judul": "Temuan pengadilan (2019)",
+     "items": [
+      "Cacat Horizon dapat menimbulkan selisih semu pada pembukuan cabang, dan selisih itu benar-benar terjadi.",
+      "Versi awal jauh dari andal; versi daring pun tidak cukup andal untuk membenarkan keyakinan Post Office pada ketepatannya.",
+      "Fujitsu dapat mengubah atau menghapus data cabang dari jarak jauh tanpa sepengetahuan subpostmaster. Hak aksesnya luas dan pencatatannya tidak memadai: selama bertahun-tahun yang dicatat hanya waktu masuk dan keluar."
+     ]
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Langkah",
+      "Isi untuk kasus Horizon"
+     ],
+     "baris": [
+      [
+       "Terdampak",
+       "Subpostmaster: menanggung selisih dan tidak dapat melihat datanya; juga keluarga, staf, dan proses peradilan"
+      ],
+      [
+       "Butir",
+       "SE 1.03 dan 3.10 (pengujian dan keamanan), SE 6.07 dan ACM 1.3 (kejujuran tentang keandalan), SE 3.11 dan 6.08 (dokumentasi cacat), ACM 2.9 (keamanan akses), ACM 3.7"
+      ],
+      [
+       "Pertentangan",
+       "Kerahasiaan klien (SE 2.05) berhadapan dengan pengungkapan bahaya (SE 1.04); SE 2.05 sendiri dibatasi kepentingan publik dan hukum"
+      ],
+      [
+       "Tindakan",
+       "Catat dan laporkan cacat (SE 3.11, 2.06) → sampaikan keterbatasan sistem dengan akurat (SE 6.07) → lapor ke otoritas bila jalur internal gagal (SE 1.04, 6.13)"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "intuisi",
+     "judul": "Horizon dan bab-bab sebelumnya",
+     "x": "Tanpa jejak perubahan (manajemen konfigurasi, [[bab-21]]), pertanyaan \"siapa mengubah apa, kapan\" tidak terjawab. Tanpa bukti pengujian, klaim \"sistem andal\" tidak dapat diperiksa. Kegagalannya terlihat sebagai selisih kas, sedangkan cacatnya ada di kode yang tidak dapat diperiksa subpostmaster. Pertanyaan \"perlukah perubahan jarak jauh dicatat?\" terdengar seperti keputusan rancangan biasa, padahal akibatnya sangat besar."
+    }
+   ]
+  },
+  {
+   "judul": "Dari isu ke tindakan: empat langkah",
+   "blok": [
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 120\"><title>Empat langkah dari isu etis ke tindakan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"10\" y=\"20\" width=\"160\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"90.0\" y=\"47.0\" text-anchor=\"middle\">1. Terdampak</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"90.0\" y=\"65.0\" text-anchor=\"middle\">siapa menanggung akibat?</text><line class=\"garis\" x1=\"170\" y1=\"50\" x2=\"190\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"190\" y=\"20\" width=\"160\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"270.0\" y=\"47.0\" text-anchor=\"middle\">2. Butir</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"270.0\" y=\"65.0\" text-anchor=\"middle\">kewajiban mana berlaku?</text><line class=\"garis\" x1=\"350\" y1=\"50\" x2=\"370\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-merah\" x=\"370\" y=\"20\" width=\"160\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"450.0\" y=\"47.0\" text-anchor=\"middle\">3. Pertentangan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"450.0\" y=\"65.0\" text-anchor=\"middle\">kewajiban mana bertabrakan?</text><line class=\"garis\" x1=\"530\" y1=\"50\" x2=\"550\" y2=\"50\" marker-end=\"url(#pn)\"/><rect class=\"isi-biru\" x=\"550\" y=\"20\" width=\"160\" height=\"60\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"630.0\" y=\"47.0\" text-anchor=\"middle\">4. Tindakan</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"630.0\" y=\"65.0\" text-anchor=\"middle\">apa, ke siapa, bukti apa?</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"108\" text-anchor=\"middle\">Analisis yang lemah sering melompati langkah 3</text></svg>",
+     "caption": "Empat langkah analisis etis"
+    },
+    {
+     "t": "list",
+     "urut": true,
+     "items": [
+      "Terdampak: siapa menanggung akibat, dan seberapa mampu ia membela diri?",
+      "Butir: kewajiban mana yang berlaku?",
+      "Pertentangan: kewajiban mana yang saling bertabrakan?",
+      "Tindakan: apa, kepada siapa, dengan bukti apa? Bila gagal, lalu apa?"
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "x": "Analisis yang lemah sering melompati langkah 3, sehingga tindakan yang diusulkan justru melanggar kewajiban lain."
+    },
+    {
+     "t": "contoh",
+     "judul": "Pemeriksa arsitektur yang dilonggarkan",
+     "soal": "Dua hari sebelum Sprint Review, MR perpanjangan peminjaman (KF-12) tidak lolos pemeriksa arsitektur karena pengendali layar memanggil repositori langsung, melewati LayananSirkulasi. Seorang rekan mengubah pipeline sehingga pemeriksa hanya memberi peringatan, lalu menggabungkan MR-nya. Ia berkata: \"Nanti setelah review saya kembalikan. Jangan bilang ke yang lain dulu.\" Analisis pada tiga tingkat.",
+     "langkah": [
+      {
+       "judul": "Tingkat mengenali (belum cukup)",
+       "x": "\"Tidak etis karena melanggar aturan tim.\" Belum ada butir dan pihak terdampak."
+      },
+      {
+       "judul": "Tingkat merujuk (belum cukup)",
+       "x": "SE 3.10: pemeriksaan dimatikan; SE 6.07: Increment tampak lolos padahal tidak. Belum ada kewajiban yang bertentangan."
+      },
+      {
+       "judul": "Tingkat menimbang: terdampak",
+       "x": "Tim, Product Owner, dan anggota perpustakaan yang kelak memakai fitur itu."
+      },
+      {
+       "judul": "Tingkat menimbang: pertentangan",
+       "x": "Kewajiban kepada rekan (SE 7.07) berhadapan dengan pengujian yang memadai (SE 3.10) dan kejujuran tentang produk (SE 6.07)."
+      },
+      {
+       "judul": "Tingkat menimbang: tindakan",
+       "x": "Bicara dengan rekan lebih dulu (SE 6.12); catat pelanggaran itu sebagai utang arsitektur ([[bab-22]]); keadaan produk tetap dilaporkan apa adanya pada Sprint Review."
+      }
+     ],
+     "jawaban": "Hanya tingkat menimbang yang memuat keempat langkah"
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Kewajiban A",
+      "Kewajiban B",
+      "Cara menimbang"
+     ],
+     "baris": [
+      [
+       "Kerahasiaan klien (SE 2.05)",
+       "Pengungkapan bahaya (SE 1.04)",
+       "Bahaya serius didahulukan; ungkapkan seperlunya kepada pihak yang tepat"
+      ],
+      [
+       "Klien dan pemberi kerja (Prinsip 2)",
+       "Kepentingan publik (Prinsip 1)",
+       "Prinsip 2 berlaku selama sejalan dengan kepentingan publik"
+      ],
+      [
+       "Rekan (Prinsip 7)",
+       "Mutu dan kejujuran (Prinsip 3, SE 6.07)",
+       "Bicara dengan rekan dulu; keadaan produk tetap dilaporkan"
+      ],
+      [
+       "Jadwal (SE 3.09)",
+       "Pengujian (SE 3.10)",
+       "Kurangi lingkup dan beri tahu (SE 2.06); jangan kurangi pemeriksaan"
+      ],
+      [
+       "Permintaan klien",
+       "Privasi pihak ketiga (ACM 1.6)",
+       "Klien tidak dapat meminta Anda melanggar hak pihak di luar kontrak"
+      ]
+     ],
+     "caption": "Pasangan kewajiban yang sering bertentangan"
+    },
+    {
+     "t": "contoh",
+     "judul": "Dilema: Sprint Review di depan pimpinan",
+     "soal": "Perpanjangan peminjaman (KF-12) masih gagal untuk anggota yang punya denda. Product Owner berkata: \"Jangan tampilkan KF-12 saat demo di depan pimpinan, tapi tulis 'selesai' di laporan kemajuan. Anggaran tahap berikutnya bergantung pada itu.\" Terapkan empat langkah.",
+     "langkah": [
+      {
+       "judul": "Terdampak",
+       "x": "Pimpinan yang memutuskan anggaran berdasarkan laporan keliru; anggota perpustakaan yang punya denda; tim sendiri bila cacat ketahuan kemudian."
+      },
+      {
+       "judul": "Butir",
+       "x": "SE 6.07 (nyatakan karakteristik perangkat lunak dengan akurat) dan ACM 1.3 (jujur); SE 2.06 (laporkan proyek bermasalah dengan bukti)."
+      },
+      {
+       "judul": "Pertentangan",
+       "x": "Kewajiban kepada pemberi kerja (Prinsip 2) berhadapan dengan kejujuran tentang produk (SE 6.07). Prinsip 2 hanya berlaku selama sejalan dengan kejujuran dan kepentingan publik."
+      },
+      {
+       "judul": "Tindakan",
+       "x": "Tolak menulis \"selesai\"; usulkan menulis status apa adanya beserta rencana penyelesaian dan perkiraan realistis (SE 3.09). Bicarakan dengan Product Owner dulu; bila tetap dipaksa, bawa ke asisten atau dosen (tangga eskalasi)."
+      }
+     ],
+     "jawaban": "Laporan ditulis jujur dengan rencana perbaikan; eskalasi bertahap bila dipaksa"
+    }
+   ]
+  },
+  {
+   "judul": "AI, data pribadi, dan tangga eskalasi",
+   "blok": [
+    {
+     "t": "tabel",
+     "kepala": [
+      "Mata rantai",
+      "Kewajiban"
+     ],
+     "baris": [
+      [
+       "Asisten koding AI",
+       "Syarat layanan mengalihkan tanggung jawab atas keluaran ke pengguna"
+      ],
+      [
+       "Penulis MR",
+       "SE 1.01 (tanggung jawab penuh), SE 4.02 (sahkan hanya yang dikuasai)"
+      ],
+      [
+       "Peninjau MR",
+       "ACM 2.4, SE 7.04 (tinjauan yang layak dan terdokumentasi)"
+      ],
+      [
+       "Pengguna sistem",
+       "Menanggung akibatnya"
+      ]
+     ],
+     "caption": "Tanggung jawab atas kode dari asisten AI ada pada penggabung dan peninjau MR, bukan pada alatnya"
+    },
+    {
+     "t": "box",
+     "jenis": "catatan",
+     "judul": "AI-USAGE.md dan beban yang dipindahkan",
+     "x": "AI-USAGE.md berfungsi sebagai pengakuan asal pekerjaan (SE 7.03, ACM 1.3) dan penanda bagian yang perlu diperiksa (SE 3.11). Studi tentang \"AI slop\" (Baltes dkk., 2026) menemukan pembuat keluaran AI bermutu rendah menghemat waktu, sedangkan peninjau dan pemelihara menanggung biaya memeriksanya. Di tim: bila MR besar dari asisten tidak diperiksa penulisnya, pekerjaan memeriksa pindah ke peninjau (SE 7.04, SE 1.01). Aturannya masih disusun: EU AI Act Pasal 50 berlaku sejak 2 Agustus 2026, sedangkan Perpres Etika Kecerdasan Artifisial belum ditetapkan hingga September 2026."
+    },
+    {
+     "t": "tabel",
+     "kepala": [
+      "Prinsip UU PDP (UU 27/2022 Pasal 16 ayat 2)",
+      "Pertanyaan rancangan pada sistem perpustakaan"
+     ],
+     "baris": [
+      [
+       "Terbatas dan spesifik",
+       "Data apa yang benar-benar diperlukan untuk sirkulasi? Perlukah alamat rumah disimpan?"
+      ],
+      [
+       "Sesuai tujuan",
+       "Riwayat peminjaman dikumpulkan untuk sirkulasi dan denda. Bolehkah dipakai untuk tujuan lain?"
+      ],
+      [
+       "Keamanan",
+       "Siapa yang dapat membaca riwayat peminjaman? Apakah akses itu dicatat?"
+      ],
+      [
+       "Masa simpan",
+       "Berapa lama riwayat peminjaman yang sudah selesai disimpan?"
+      ]
+     ]
+    },
+    {
+     "t": "box",
+     "jenis": "penting",
+     "judul": "Keputusan privasi ada di SKPL",
+     "x": "Perpustakaan berperan sebagai pengendali data, dan tim pengembang dapat berperan sebagai prosesor. ACM 1.6 meminta privasi dihormati dan SE 1.03 menyebut privasi sebagai syarat persetujuan. Pelajaran Horizon: akses yang tidak dicatat membuat \"siapa melihat apa\" tidak terjawab. Bila SKPL tidak menyebut siapa boleh membaca riwayat peminjaman, keputusan itu diambil penulis kode tanpa disadari."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 296\"><title>Tangga eskalasi bagi perekayasa junior</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"20\" y=\"214\" width=\"160\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"100.0\" y=\"233.0\" text-anchor=\"middle\">1. Catat fakta</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"100.0\" y=\"251.0\" text-anchor=\"middle\">SE 3.11</text><rect class=\"isi-kuning\" x=\"152\" y=\"166\" width=\"160\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"232.0\" y=\"185.0\" text-anchor=\"middle\">2. Bicara ke yang terlibat</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"232.0\" y=\"203.0\" text-anchor=\"middle\">SE 6.12, 7.05</text><rect class=\"isi-biru\" x=\"284\" y=\"118\" width=\"160\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"364.0\" y=\"137.0\" text-anchor=\"middle\">3. Atasan / pemilik produk</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"364.0\" y=\"155.0\" text-anchor=\"middle\">SE 2.06</text><rect class=\"isi-biru\" x=\"416\" y=\"70\" width=\"160\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"496.0\" y=\"89.0\" text-anchor=\"middle\">4. Saluran resmi</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"496.0\" y=\"107.0\" text-anchor=\"middle\">SE 6.13</text><rect class=\"isi-merah\" x=\"548\" y=\"22\" width=\"160\" height=\"44\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"628.0\" y=\"41.0\" text-anchor=\"middle\">5. Otoritas luar</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"628.0\" y=\"59.0\" text-anchor=\"middle\">SE 6.13, 1.04</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"284\" text-anchor=\"middle\">Naik satu anak tangga hanya bila tangga di bawahnya gagal atau tidak mungkin</text></svg>",
+     "caption": "Di mata kuliah ini, langkah 3 dan 4 berarti asisten dan dosen"
+    },
+    {
+     "t": "box",
+     "jenis": "jebakan",
+     "judul": "Kesalahan yang berulang",
+     "x": "Menyebut isu tanpa butir; menyebut butir tanpa kaitan dengan kasus; berhenti pada satu butir; melompat langsung ke pihak luar; menganggap klien selalu benar; memindahkan tanggung jawab ke alat; memperlakukan privasi sebagai urusan hukum saja."
+    }
+   ]
+  }
+ ],
+ "ringkasan": [
+  "Keluaran sistem kerap dipercaya melebihi manusia, dan pihak terdampak jarang dapat memeriksanya; itulah dasar kewajiban profesi.",
+  "Kode etik bukan algoritma: butirnya dapat bertentangan; kesehatan, keselamatan, dan kesejahteraan publik didahulukan.",
+  "Kode Etik ACM 2018 (semua profesional komputasi) dan Kode Etik RPL v5.2 (delapan prinsip, butir SE x.yy).",
+  "Merujuk yang dapat diperiksa: nama kode, nomor butir, isi dengan kata sendiri, dua atau tiga butir yang benar-benar berlaku.",
+  "Kasus Horizon: cacat menimbulkan selisih semu, akses jarak jauh tanpa pencatatan, subpostmaster dituntut.",
+  "Empat langkah: terdampak, butir, pertentangan, tindakan; langkah pertentangan paling sering dilewatkan.",
+  "Tanggung jawab kode dari AI ada pada penggabung dan peninjau; privasi diputuskan di SKPL; eskalasi naik bertahap dari catat fakta sampai otoritas luar."
+ ],
+ "flashcard": [
+  {
+   "jenis": "konsep",
+   "depan": "Mengapa perekayasa punya kewajiban khusus",
+   "belakang": "Keluaran sistem lebih dipercaya daripada manusia, sedangkan pihak terdampak tidak dapat memeriksanya; perekayasa punya akses dan keahlian untuk memeriksa."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Pegangan saat butir kode etik bertentangan",
+   "belakang": "Kesehatan, keselamatan, dan kesejahteraan publik didahulukan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Kode Etik ACM vs Kode Etik RPL",
+   "belakang": "ACM 2018: semua profesional komputasi, empat bagian (1.x–4.x). RPL v5.2 (IEEE-CS/ACM): khusus perangkat lunak, delapan prinsip dengan butir SE."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Delapan prinsip Kode Etik RPL",
+   "belakang": "Publik, klien dan pemberi kerja, produk, pertimbangan, manajemen, profesi, kolega, diri sendiri."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "SE 3.10",
+   "belakang": "Pengujian dan peninjauan yang memadai."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "SE 6.07",
+   "belakang": "Nyatakan karakteristik perangkat lunak dengan akurat."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "SE 1.04",
+   "belakang": "Ungkapkan bahaya kepada pihak atau otoritas yang tepat."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "SE 2.05",
+   "belakang": "Jaga kerahasiaan klien, dalam batas kepentingan publik dan hukum."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "SE 6.12 dan SE 6.13",
+   "belakang": "6.12: sampaikan kekhawatiran ke pihak yang terlibat. 6.13: laporkan ke otoritas bila 6.12 mustahil, kontraproduktif, atau berbahaya."
+  },
+  {
+   "jenis": "istilah",
+   "depan": "ACM 1.6",
+   "belakang": "Hormati privasi."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Temuan pengadilan Horizon 2019",
+   "belakang": "Cacat dapat menimbulkan selisih semu; sistem tidak cukup andal; Fujitsu dapat mengubah data cabang dari jarak jauh tanpa sepengetahuan subpostmaster, dengan pencatatan tidak memadai."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat langkah analisis etis",
+   "belakang": "Terdampak, butir, pertentangan, tindakan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Jadwal (SE 3.09) vs pengujian (SE 3.10)",
+   "belakang": "Kurangi lingkup dan beri tahu (SE 2.06); jangan kurangi pemeriksaan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Siapa bertanggung jawab atas kode dari asisten AI",
+   "belakang": "Penggabung MR (SE 1.01, 4.02) dan peninjau MR (ACM 2.4, SE 7.04), bukan alatnya."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Empat prinsip data pribadi (UU PDP Pasal 16 ayat 2) pada rancangan",
+   "belakang": "Terbatas dan spesifik, sesuai tujuan, keamanan, masa simpan."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Tangga eskalasi",
+   "belakang": "Catat fakta → bicara dengan pihak terlibat → atasan/pemilik produk → saluran resmi organisasi → otoritas luar."
+  }
+ ],
+ "soal": [
+  {
+   "id": "b24-1",
+   "level": 1,
+   "tipe": "pg",
+   "soal": "Rujukan kode etik yang dapat diperiksa adalah",
+   "pilihan": [
+    "Melanggar SE 3.10, kewajiban pengujian yang memadai, karena tahap uji integrasi dimatikan",
+    "Tindakan itu tidak etis",
+    "Melanggar kode etik ACM",
+    "Melanggar SE 1.01, 1.03, 2.05, 3.09, 3.10, 6.07, 7.04, dan ACM 1.2"
+   ],
+   "jawaban": "Melanggar SE 3.10, kewajiban pengujian yang memadai, karena tahap uji integrasi dimatikan",
+   "pembahasan": "Rujukan yang dapat diperiksa menyebut nomor butir, isinya, dan kaitannya dengan kasus. Daftar panjang butir yang samar tidak dapat diperiksa."
+  },
+  {
+   "id": "b24-2",
+   "level": 2,
+   "tipe": "benar-salah",
+   "soal": [
+    {
+     "t": "p",
+     "x": "Tentukan benar atau salah:"
+    },
+    {
+     "t": "list",
+     "items": [
+      "A. Bila klien meminta, kerahasiaan klien selalu didahulukan di atas pengungkapan bahaya.",
+      "B. Tanggung jawab atas kode dari asisten AI berpindah ke penyedia alat.",
+      "C. Bila SKPL tidak menyebut siapa boleh membaca riwayat peminjaman, keputusan itu jatuh ke penulis kode.",
+      "D. Lapor ke otoritas luar organisasi sebaiknya menjadi langkah pertama."
+     ]
+    }
+   ],
+   "jawaban": "A salah, B salah, C benar, D salah",
+   "pembahasan": "A: SE 2.05 dibatasi kepentingan publik dan hukum. B: penggabung dan peninjau tetap bertanggung jawab. D: eskalasi bertahap; langsung ke otoritas luar hanya bila jalur internal mustahil atau berbahaya (SE 6.13)."
+  },
+  {
+   "id": "b24-3",
+   "level": 3,
+   "tipe": "uraian",
+   "soal": "Pustakawan meminta tim menghapus langsung denda tiga mahasiswa di basis data hari ini, karena cacat perhitungan denda (tambahan Rp5.000 terhitung tiap hari, bukan sekali setelah 30 hari) membuat mereka tidak mendapat surat bebas pustaka seminggu sebelum batas wisuda. Perbaikan dan pengujian butuh dua hari. Analisis dengan empat langkah.",
+   "jawaban": "Terdampak: tiga mahasiswa (wisuda tertunda, paling lemah posisinya) dan anggota lain yang mungkin tertagih salah. Butir: ACM 1.2 (kurangi kerugian yang telanjur terjadi), SE 3.10 (pengujian memadai), SE 3.11 (dokumentasikan masalah). Pertentangan: mengurangi kerugian segera vs mengubah data tanpa jejak dan tanpa pengujian. Tindakan: lakukan koreksi data yang tercatat (siapa, kapan, alasan) dengan persetujuan pustakawan, catat cacatnya sebagai issue dan perbaiki dengan test regresi dalam dua hari, lalu periksa anggota lain yang terdampak.",
+   "pembahasan": [
+    {
+     "t": "p",
+     "x": "Pelajaran Horizon: perubahan data tanpa jejak membuat \"siapa mengubah apa\" tidak terjawab. Koreksi mendesak boleh, asalkan tercatat dan cacatnya tetap diperbaiki."
+    }
+   ]
+  }
+ ]
+}

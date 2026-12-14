@@ -10,9 +10,9 @@
   "bab-18",
   "bab-20"
  ],
- "sumber": "Slide 13x02 Otomasi Pengujian dan Manajemen Konfigurasi, hlm. 1–48; tambahan dari deck 2025 13a (empat aktivitas SCM, perubahan, build, rilis)",
+ "sumber": "Slide 13x02 Otomasi Pengujian dan Manajemen Konfigurasi, hlm. 1–48",
  "satuKalimat": "Test dijalankan ulang otomatis oleh pipeline CI pada tiap merge, sedangkan manajemen konfigurasi menjaga butir, baseline, perubahan, dan rilis dapat ditelusuri dan diaudit.",
- "jembatan": "Test dari [[bab-18]] sampai [[bab-20]] baru berguna bila berjalan lagi pada tiap perubahan. Bab ini mengotomasikannya lewat pipeline CI, menangani flaky test, menelusuri cacat sampai rilis, lalu menaruhnya dalam kerangka manajemen konfigurasi. Kendali versi dari [[bab-17]] menjadi bahan dasar manajemen perubahan dan versi di sini. Berikutnya, [[bab-22]] mengelola banyak varian produk dari satu platform.",
+ "jembatan": "Test dari [[bab-18]] sampai [[bab-20]] baru berguna bila berjalan lagi pada tiap perubahan. Bab ini mengotomasikannya lewat pipeline CI, menangani flaky test, menelusuri cacat sampai rilis, lalu menaruhnya dalam kerangka manajemen konfigurasi. Kendali versi dari [[bab-17]] menjadi bahan dasar manajemen perubahan dan versi di sini. Berikutnya, [[bab-22]] menggolongkan semua pemeriksaan ini sebagai kendali kualitas dan menambahkan jaminan kualitas di atasnya.",
  "bagian": [
   {
    "judul": "Pengujian regresi",
@@ -40,11 +40,6 @@
        "term": "Baseline",
        "en": "baseline",
        "arti": "Tonggak yang ditandai butir konfigurasi yang sudah ditinjau dan disetujui; perubahan sesudahnya lewat prosedur formal."
-      },
-      {
-       "term": "Komite kendali perubahan",
-       "en": "change control board (CCB)",
-       "arti": "Pihak yang menimbang dampak dan memutuskan apakah suatu perubahan dikerjakan."
       }
      ]
     },
@@ -242,12 +237,6 @@
       "Jalankan job secara paralel.",
       "Pindahkan test yang lambat ke pipeline pada main atau terjadwal. Pertukarannya: cacat baru terlihat setelah merge, jadi siap membatalkan."
      ]
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Langkah CI dan daily build pada kuliah sebelumnya",
-     "x": "Tujuh langkah CI: (1) ambil mainline ke ruang kerja pribadi; (2) build dan jalankan test; (3) ubah komponen; (4) build ulang dan jalankan test di ruang kerja pribadi, bila gagal lanjut menyunting; (5) setelah lulus, masukkan ke build system tanpa menetapkannya sebagai baseline baru; (6) build di build server dan jalankan test; (7) bila lulus, commit sebagai baseline baru pada mainline. Pada sistem besar atau bila platform eksekusi berbeda, dapat dipakai daily build pada waktu tetap, lalu tim penguji menjalankan test sistem terdefinisi. Keuntungan build sering: masalah interaksi komponen ditemukan awal, unit test didorong teliti, dan pengembang enggan merusak build."
     }
    ]
   },
@@ -511,7 +500,7 @@
        "Kebijakan denda awal sebagai data (KNF-04)"
       ]
      ],
-     "caption": "Butir konfigurasi (SCI). Pada kuliah sebelumnya: program (sumber dan eksekutabel), dokumentasi (teknis dan pengguna), dan data"
+     "caption": "Butir konfigurasi (SCI)"
     },
     {
      "t": "tabel",
@@ -538,12 +527,6 @@
       ]
      ],
      "caption": "Tiga baseline formal (SEBoK)"
-    },
-    {
-     "t": "box",
-     "jenis": "definisi",
-     "judul": "Baseline pada kuliah sebelumnya",
-     "x": "Baseline adalah tonggak pengembangan yang ditandai penyerahan satu atau lebih butir konfigurasi. Hasil kerja baru menjadi baseline setelah ditinjau dan disetujui. Setelah baseline ditetapkan, tiap permintaan perubahan harus dievaluasi dan diverifikasi dengan prosedur formal sebelum diproses."
     },
     {
      "t": "box",
@@ -583,85 +566,6 @@
      "x": "Tag yang sama, versi pasti, dan lingkungan tercatat menghasilkan produk yang sama. Karena itu versi pasti tiap ketergantungan dicatat dalam berkas, misalnya requirements-dev.txt, dan versi lingkungan pipeline juga ditetapkan. Memasang dari laptop anggota membuat audit fisik tidak dapat dijawab."
     },
     {
-     "t": "h",
-     "x": "Empat aktivitas dan lima tugas SCM pada kuliah sebelumnya"
-    },
-    {
-     "t": "p",
-     "x": "Ada dua pembagian yang dipakai di kuliah sebelumnya. Pertama, empat aktivitas SCM: manajemen perubahan, manajemen versi, pembangunan sistem, dan manajemen rilis. Kedua, lima tugas: identifikasi, kendali versi, kendali perubahan, audit konfigurasi, dan pelaporan. Soal UAS tahun lalu meminta empat aktivitas SCM beserta cara kelompok menerapkannya."
-    },
-    {
-     "t": "tabel",
-     "kepala": [
-      "Aktivitas",
-      "Artinya",
-      "Wujud di repositori tim"
-     ],
-     "baris": [
-      [
-       "Manajemen perubahan (change management)",
-       "Mencatat permintaan perubahan dari pelanggan dan pengembang, menaksir biaya dan dampak, memutuskan apakah dan kapan dikerjakan",
-       "Issue dan merge request yang ditinjau; komite kendali perubahan atau tim produk yang memutuskan"
-      ],
-      [
-       "Manajemen versi (version management)",
-       "Melacak banyak versi komponen dan memastikan perubahan pengembang berbeda tidak saling mengganggu",
-       "Git: branch pendek, merge request, riwayat commit"
-      ],
-      [
-       "Pembangunan sistem (system building)",
-       "Merakit komponen, data, dan pustaka, lalu mengompilasi dan menautkannya menjadi sistem yang dapat dijalankan",
-       "Pipeline CI dan build dari tag dengan versi ketergantungan tertentu"
-      ],
-      [
-       "Manajemen rilis (release management)",
-       "Menyiapkan perangkat lunak untuk rilis eksternal dan mencatat versi yang dirilis",
-       "Tag, artefak build, dan catatan rilis"
-      ]
-     ],
-     "caption": "Empat aktivitas SCM menurut Sommerville, dipetakan ke repositori tim"
-    },
-    {
-     "t": "h",
-     "x": "Proses manajemen perubahan"
-    },
-    {
-     "t": "list",
-     "items": [
-      "Dimulai saat pelanggan menyerahkan formulir permintaan perubahan (CRF): laporan bug dengan gejalanya, atau permintaan fungsi tambahan.",
-      "Permintaan diperiksa sahih atau tidak; tidak semua perlu tindakan. Lalu modul yang terdampak dinilai dan biayanya ditaksir.",
-      "Komite kendali perubahan (CCB) atau kelompok pengembangan produk menimbang akibat tidak mengubah, manfaat, jumlah pengguna terdampak, biaya, dan siklus rilis produk.",
-      "Pada metode agile, pelanggan terlibat langsung memutuskan; perubahan perbaikan perangkat lunak seperti refactoring diserahkan kepada pemrogram.",
-      "Riwayat perubahan tiap komponen disebut derivation history."
-     ]
-    },
-    {
-     "t": "box",
-     "jenis": "catatan",
-     "judul": "Pembangunan sistem dan rilis pada kuliah sebelumnya",
-     "x": "Pembangunan melibatkan tiga platform: sistem pengembangan, build server, dan lingkungan target; alat build berbicara dengan manajemen versi karena komponen diambil dari repositori. Fitur alat build: pembuatan skrip build, integrasi manajemen versi, kompilasi ulang seminimal mungkin (dengan tanda tangan berupa timestamp atau checksum sumber), pembuatan sistem eksekutabel, otomasi test, laporan, dan dokumentasi catatan rilis. Rilis mayor membawa fungsi baru, rilis minor memperbaiki bug. Isi rilis: berkas konfigurasi, berkas data, program instalasi, dokumentasi, dan kemasan. Pelanggan tidak selalu memasang tiap rilis, jadi rilis baru tidak boleh mengandalkan rilis sebelumnya. Rilis harus terdokumentasi supaya dapat dibuat ulang persis, termasuk versi sistem operasi, pustaka, dan kompilator."
-    },
-    {
-     "t": "contoh",
-     "judul": "Menjawab empat aktivitas SCM dan penerapan oleh kelompok",
-     "soal": "Sebutkan empat aktivitas SCM dan jelaskan bagaimana kelompokmu menerapkannya pada proyek.",
-     "langkah": [
-      {
-       "judul": "Sebut keempatnya",
-       "x": "Manajemen perubahan, manajemen versi, pembangunan sistem, manajemen rilis."
-      },
-      {
-       "judul": "Kaitkan tiap aktivitas dengan bukti",
-       "x": "Perubahan: issue dan MR yang ditinjau. Versi: Git dengan branch pendek. Pembangunan: pipeline CI. Rilis: tag dan catatan rilis."
-      },
-      {
-       "judul": "Tunjuk artefak nyata",
-       "x": "Sebut nomor issue, nama branch, nama job pipeline, dan tag dari repositori kelompok, bukan jawaban umum."
-      }
-     ],
-     "jawaban": "Empat aktivitas beserta bukti nyata di repositori kelompok untuk masing-masing."
-    },
-    {
      "t": "contoh",
      "judul": "Menelusuri cacat perpanjangan",
      "soal": "Laporan pustakawan: peminjaman P-7 jatuh tempo 20 November, diperpanjang pada 18 November, jatuh tempo barunya 2 Desember. KP-04-01: jatuh tempo baru adalah jatuh tempo lama ditambah 14 hari. Versi terpasang v0.3.0. Tulis issue, tentukan tingkat test regresi, susun commit, MR, tag, dan baris catatan rilis, dan tentukan baseline yang terdampak.",
@@ -698,7 +602,7 @@
     {
      "t": "box",
      "jenis": "sering-keluar",
-     "x": "Manajemen konfigurasi keluar di UAS 2005/06, 2006/07, dan 2025/26 (empat aktivitas SCM dan penerapannya pada proyek kelompok)."
+     "x": "Manajemen konfigurasi keluar di UAS 2005/06, 2006/07, dan 2025/26 (aktivitas SCM beserta penerapannya pada proyek kelompok). Untuk tahun ini, jawab dengan kerangka slide 2026: lima kegiatan (identifikasi, kendali, pencatatan status, audit, rilis), butir konfigurasi, tiga baseline, dan audit fungsional dan fisik, masing-masing dengan wujudnya di repositori tim."
     }
    ]
   },
@@ -747,7 +651,7 @@
   "CI: build dan test otomatis tiap commit, pipeline bertahap, merge hanya bila pipeline berhasil, build rusak diperbaiki dalam menit atau dibatalkan dengan revert.",
   "Flaky test dinilai dari penyebab (asinkron, konkurensi, urutan); tangani dengan issue, karantina bernomor, dan perbaikan penyebab.",
   "Penelusuran cacat: kegagalan, issue, commit test, commit perbaikan, MR, tag; tiap mata rantai wajib ada.",
-  "SCM: lima kegiatan 2026 dan empat aktivitas Sommerville (perubahan, versi, pembangunan, rilis); butir, tiga baseline, audit fungsional dan fisik.",
+  "SCM: lima kegiatan (identifikasi, kendali, pencatatan status, audit, rilis), butir konfigurasi, tiga baseline, audit fungsional dan fisik.",
   "Build dapat diulang: tag, versi pasti, lingkungan tercatat; pemasangan dari laptop anggota membuat audit fisik tak terjawab."
  ],
  "flashcard": [
@@ -793,16 +697,6 @@
   },
   {
    "jenis": "konsep",
-   "depan": "Empat aktivitas SCM (Sommerville)",
-   "belakang": "Manajemen perubahan, manajemen versi, pembangunan sistem, manajemen rilis."
-  },
-  {
-   "jenis": "konsep",
-   "depan": "Lima tugas SCM (kuliah sebelumnya)",
-   "belakang": "Identifikasi, kendali versi, kendali perubahan, audit konfigurasi, pelaporan."
-  },
-  {
-   "jenis": "konsep",
    "depan": "Tiga baseline formal",
    "belakang": "Fungsional (SKPL), alokasi (DPPL), produk (versi ber-tag)."
   },
@@ -810,6 +704,11 @@
    "jenis": "konsep",
    "depan": "Audit fungsional dan fisik",
    "belakang": "Fungsional: versi memenuhi kebutuhan yang diklaim. Fisik: yang terpasang sama dengan yang tercatat."
+  },
+  {
+   "jenis": "konsep",
+   "depan": "Lima kegiatan manajemen konfigurasi dan wujudnya di repositori",
+   "belakang": "Identifikasi (isi repositori, .gitignore, penomoran versi); kendali (issue, MR ditinjau, main dilindungi, syarat pipeline); pencatatan status (riwayat pipeline, papan issue, catatan rilis); audit (fungsional dan fisik); rilis dan pengiriman (tag, artefak build, catatan rilis)."
   }
  ],
  "soal": [
@@ -817,15 +716,15 @@
    "id": "b21-1",
    "level": 1,
    "tipe": "pg",
-   "soal": "Empat aktivitas SCM menurut Sommerville adalah",
+   "soal": "Pada slide 2026, kegiatan manajemen konfigurasi yang wujudnya \"issue, MR yang ditinjau, main dilindungi, syarat pipeline berhasil\" adalah",
    "pilihan": [
-    "manajemen perubahan, manajemen versi, pembangunan sistem, manajemen rilis",
-    "identifikasi, kendali, pencatatan status, audit",
-    "unit, integrasi, sistem, penerimaan",
-    "commit, push, pull, merge"
+    "kendali",
+    "identifikasi",
+    "pencatatan status",
+    "audit"
    ],
-   "jawaban": "manajemen perubahan, manajemen versi, pembangunan sistem, manajemen rilis",
-   "pembahasan": "Pilihan kedua adalah sebagian dari lima kegiatan 2026, ketiga tingkat pengujian, keempat istilah Git."
+   "jawaban": "kendali",
+   "pembahasan": "Identifikasi = isi repositori, .gitignore, penomoran versi; pencatatan status = riwayat pipeline, papan issue, catatan rilis; audit = fungsional dan fisik."
   },
   {
    "id": "b21-2",
