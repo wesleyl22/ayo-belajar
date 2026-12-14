@@ -81,6 +81,109 @@
    "caption": "Nomor bab = nomor minggu slide 2026 (minggu 8 UTS)"
   },
   {
+   "t": "h",
+   "x": "Alur cerita satu semester"
+  },
+  {
+   "t": "p",
+   "x": "Membuat perangkat lunak seperti estafet: setiap tahap menghasilkan satu artefak (dokumen atau diagram), dan tahap berikutnya memakai artefak itu sebagai bahan. Materi sebelum UTS membuat bahan-bahannya; materi UAS memakai bahan itu untuk membangun, menguji, dan menjaga kualitas. Contoh yang dipakai sepanjang slide: sistem perpustakaan dengan fitur perpanjangan peminjaman (KF-12)."
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "Bab 1 · Kenapa rekayasa, dan bagaimana tim bekerja",
+     "x": "Menulis kode adalah bagian termurah; yang mahal adalah salah memutuskan apa yang dibangun. Tim memilih model proses (misalnya Scrum) yang dibedakan lewat empat sumbu: kadens, unit komitmen, cara melunasi ketidakpastian, dan bukti kemajuan."
+    },
+    {
+     "judul": "Bab 2 · Menggali dan menulis kebutuhan",
+     "x": "Dari wawancara dengan pustakawan muncul \"anggota boleh memperpanjang pinjaman\", lalu dirumuskan menjadi KF-12 (paling banyak dua kali, jatuh tempo baru = lama + 14 hari) dan KNF yang punya ukuran."
+    },
+    {
+     "judul": "Bab 3 · Use case, skenario, keterlacakan",
+     "x": "Use case: Anggota → Perpanjang pinjaman. Skenario: jalur normal, alternatif, dan eksepsi (sudah dua kali, ada denda), tiap jalur diberi kriteria penerimaan dan dicatat di matriks keterlacakan."
+    },
+    {
+     "judul": "Bab 4 · Kelas dan tanggung jawab",
+     "x": "Siapa memegang data dan keputusan: Anggota, Peminjaman, LayananSirkulasi."
+    },
+    {
+     "judul": "Bab 5 · SKPL",
+     "x": "Semua kebutuhan disatukan menjadi SKPL; setelah disetujui menjadi baseline."
+    },
+    {
+     "judul": "Bab 6–7 · Bentuk sistem",
+     "x": "Arsitektur (keputusan mahal diubah, dicatat di ADR); diagram sekuens untuk skenario perpanjangan (layar → LayananSirkulasi → RepositoriPeminjaman); objek dikelompokkan menjadi komponen dan ditempatkan di server. Sampai sini: SKPL dan sebagian besar DPPL. Lalu UTS."
+    },
+    {
+     "judul": "Bab 9–10 · Melengkapi dan menilai rancangan",
+     "x": "Mesin keadaan Peminjaman (dipinjam, diperpanjang, terlambat, dikembalikan), kelas menjadi tabel basis data, lalu DPPL dievaluasi terhadap SKPL."
+    },
+    {
+     "judul": "Bab 11 · Membangun",
+     "x": "DPPL menjadi kode dengan standar koding; perubahan lewat branch, merge request yang ditinjau, dan commit yang merujuk issue."
+    },
+    {
+     "judul": "Bab 12–13 · Membuktikan",
+     "x": "Test diturunkan dari artefak sebelum UTS (lihat tabel di bawah), dijalankan otomatis oleh CI, dan versi dijaga lewat manajemen konfigurasi."
+    },
+    {
+     "judul": "Bab 14–15 · Menjaga dan menutup",
+     "x": "Pengujian adalah QC, aturan cara kerja adalah SQA, jalan pintas yang ditunda adalah utang teknis; pilihan model proses dari bab 1 kini harus dipertahankan; bila sistem keliru, siapa dirugikan dan apa kewajiban perekayasa. Sintesis: SKPL menjawab apa, rancangan menjawab bagaimana, kode dan Git menjawab apa yang berubah, test dan CI menjawab apa yang sudah diperiksa."
+    }
+   ]
+  },
+  {
+   "t": "tabel",
+   "kepala": [
+    "Materi UAS",
+    "Diturunkan dari (sebelum UTS)"
+   ],
+   "baris": [
+    [
+     "Test case (bab 12)",
+     "Kebutuhan di SKPL (bab 2, 5) → partisi dan nilai batas"
+    ],
+    [
+     "Uji unit (bab 12)",
+     "Kelas dan tanggung jawabnya (bab 4)"
+    ],
+    [
+     "Uji integrasi (bab 13)",
+     "Diagram sekuens dan antarmuka komponen (bab 7)"
+    ],
+    [
+     "Uji sistem (bab 13)",
+     "Skenario, kriteria penerimaan (bab 3), dan KNF (bab 2)"
+    ],
+    [
+     "Manajemen konfigurasi (bab 13)",
+     "Baseline SKPL (bab 5) dan DPPL"
+    ],
+    [
+     "Model data (bab 9)",
+     "Kelas entitas (bab 4)"
+    ],
+    [
+     "Pemilihan model proses (bab 14)",
+     "Empat sumbu (bab 1)"
+    ]
+   ],
+   "caption": "Hubungan materi UAS dengan materi sebelum UTS"
+  },
+  {
+   "t": "box",
+   "jenis": "intuisi",
+   "judul": "Satu kalimat untuk diingat",
+   "x": "Kebutuhan (2) → use case dan skenario (3) → kelas (4) → SKPL (5) → arsitektur, sekuens, komponen (6–7) → keadaan, data, evaluasi (9–10) → kode dan Git (11) → test yang diturunkan dari artefak tadi (12–13) → kualitas, proses, dan etika yang menjaga semuanya (14–15)."
+  },
+  {
+   "t": "box",
+   "jenis": "penting",
+   "judul": "Cukup tahu dari materi sebelum UTS",
+   "x": "Bab 1: empat sumbu model proses. Bab 2: kebutuhan F dan NF, NF harus punya ukuran. Bab 3: use case, skenario tiga jalur, kriteria penerimaan. Bab 4: kelas dan tanggung jawab. Bab 5: SKPL sebagai baseline. Bab 7: diagram sekuens dan komponen. Studi kasus UAS hampir selalu meminta use case, kelas, dan sekuens, jadi bab 3, 4, dan 7 tetap perlu bisa digambar garis besarnya."
+  },
+  {
    "t": "box",
    "jenis": "sering-keluar",
    "judul": "Pola UAS tahun lalu",
