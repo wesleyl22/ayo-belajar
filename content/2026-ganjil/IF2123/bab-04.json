@@ -22,6 +22,12 @@
      "x": "Jika A matriks persegi non-singular, A dapat difaktorkan menjadi $A = LU$ dengan L matriks **segitiga bawah** (lower) dan U matriks **segitiga atas** (upper). Di slide (dan banyak literatur), diagonal utama L semuanya 1. Di buku Howard Anton, yang diagonalnya 1 adalah U. Ada dua metode: **LU-Gauss** (berdasarkan eliminasi Gauss) dan **reduksi Crout** (berdasarkan kesamaan dua matriks)."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Mencatat resep eliminasi",
+     "x": "Eliminasi Gauss biasa dikerjakan ulang untuk setiap ruas kanan b. Dekomposisi LU seperti mencatat resepnya: L menyimpan pengali yang dipakai saat eliminasi, U menyimpan hasil akhirnya. Untuk b yang baru, resep itu tinggal dijalankan ulang dengan dua penyulihan murah, tanpa eliminasi dari awal."
+    },
+    {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 196\"><title>Dekomposisi LU: A menjadi segitiga bawah kali segitiga atas</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-biru\" x=\"20\" y=\"30\" width=\"120\" height=\"120\" rx=\"6\"/><text class=\"teks tebal\" x=\"80\" y=\"96\" text-anchor=\"middle\">A</text><text class=\"teks-redup teks-kecil\" x=\"80\" y=\"176\" text-anchor=\"middle\">persegi, n × n</text><text class=\"teks tebal\" x=\"164\" y=\"96\" text-anchor=\"middle\">=</text><rect class=\"kotak\" x=\"190\" y=\"30\" width=\"120\" height=\"120\" rx=\"6\"/><polygon class=\"isi-hijau\" points=\"196,36 196,144 304,144\"/><text class=\"teks-redup teks-kecil\" x=\"250\" y=\"176\" text-anchor=\"middle\">segitiga bawah, diagonal 1</text><text class=\"teks tebal\" x=\"226\" y=\"126\" text-anchor=\"middle\">L</text><rect class=\"kotak\" x=\"340\" y=\"30\" width=\"120\" height=\"120\" rx=\"6\"/><polygon class=\"isi-kuning\" points=\"346,36 454,36 454,144\"/><text class=\"teks-redup teks-kecil\" x=\"400\" y=\"176\" text-anchor=\"middle\">segitiga atas</text><text class=\"teks tebal\" x=\"434\" y=\"70\" text-anchor=\"middle\">U</text><text class=\"teks teks-kecil\" x=\"500\" y=\"70\" text-anchor=\"start\">Ly = b: maju</text><text class=\"teks teks-kecil\" x=\"500\" y=\"96\" text-anchor=\"start\">Ux = y: mundur</text><text class=\"teks-kuning teks-kecil\" x=\"500\" y=\"132\" text-anchor=\"start\">det A = (−1)ᵖ u₁₁u₂₂…uₙₙ</text></svg>",
      "caption": "Bentuk L dan U, dan dua pemakaian utamanya"
@@ -95,6 +101,17 @@
     {
      "t": "p",
      "x": "Karena $A\\mathbf{x} = LU\\mathbf{x} = \\mathbf{b}$, misalkan $U\\mathbf{x} = \\mathbf{y}$. Maka $L\\mathbf{y} = \\mathbf{b}$. L segitiga bawah, jadi $y_1$ langsung terbaca, lalu $y_2$, dan seterusnya (**penyulihan maju**, forward substitution). Setelah y diketahui, $U\\mathbf{x} = \\mathbf{y}$ diselesaikan dari baris terakhir ke atas (**penyulihan mundur**, backward substitution)."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 740 210\"><title>Penyulihan maju pada L dari atas ke bawah, penyulihan mundur pada U dari bawah ke atas</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"170\" y=\"24\" text-anchor=\"middle\">Ly = b (penyulihan maju)</text><text class=\"teks tebal teks-kecil\" x=\"530\" y=\"24\" text-anchor=\"middle\">Ux = y (penyulihan mundur)</text><rect class=\"isi-biru\" x=\"90\" y=\"40\" width=\"46\" height=\"36\" rx=\"4\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"113\" y=\"63\" text-anchor=\"middle\">l</text><rect class=\"isi-kuning\" x=\"450\" y=\"40\" width=\"46\" height=\"36\" rx=\"4\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"473\" y=\"63\" text-anchor=\"middle\">u</text><rect class=\"kotak\" x=\"144\" y=\"40\" width=\"46\" height=\"36\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"167\" y=\"63\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"504\" y=\"40\" width=\"46\" height=\"36\" rx=\"4\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"527\" y=\"63\" text-anchor=\"middle\">u</text><rect class=\"kotak\" x=\"198\" y=\"40\" width=\"46\" height=\"36\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"221\" y=\"63\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"558\" y=\"40\" width=\"46\" height=\"36\" rx=\"4\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"581\" y=\"63\" text-anchor=\"middle\">u</text><rect class=\"isi-biru\" x=\"90\" y=\"84\" width=\"46\" height=\"36\" rx=\"4\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"113\" y=\"107\" text-anchor=\"middle\">l</text><rect class=\"kotak\" x=\"450\" y=\"84\" width=\"46\" height=\"36\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"473\" y=\"107\" text-anchor=\"middle\">0</text><rect class=\"isi-biru\" x=\"144\" y=\"84\" width=\"46\" height=\"36\" rx=\"4\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"167\" y=\"107\" text-anchor=\"middle\">l</text><rect class=\"isi-kuning\" x=\"504\" y=\"84\" width=\"46\" height=\"36\" rx=\"4\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"527\" y=\"107\" text-anchor=\"middle\">u</text><rect class=\"kotak\" x=\"198\" y=\"84\" width=\"46\" height=\"36\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"221\" y=\"107\" text-anchor=\"middle\">0</text><rect class=\"isi-kuning\" x=\"558\" y=\"84\" width=\"46\" height=\"36\" rx=\"4\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"581\" y=\"107\" text-anchor=\"middle\">u</text><rect class=\"isi-biru\" x=\"90\" y=\"128\" width=\"46\" height=\"36\" rx=\"4\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"113\" y=\"151\" text-anchor=\"middle\">l</text><rect class=\"kotak\" x=\"450\" y=\"128\" width=\"46\" height=\"36\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"473\" y=\"151\" text-anchor=\"middle\">0</text><rect class=\"isi-biru\" x=\"144\" y=\"128\" width=\"46\" height=\"36\" rx=\"4\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"167\" y=\"151\" text-anchor=\"middle\">l</text><rect class=\"kotak\" x=\"504\" y=\"128\" width=\"46\" height=\"36\" rx=\"4\"/><text class=\"teks-redup teks-kecil\" x=\"527\" y=\"151\" text-anchor=\"middle\">0</text><rect class=\"isi-biru\" x=\"198\" y=\"128\" width=\"46\" height=\"36\" rx=\"4\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"221\" y=\"151\" text-anchor=\"middle\">l</text><rect class=\"isi-kuning\" x=\"558\" y=\"128\" width=\"46\" height=\"36\" rx=\"4\"/><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"581\" y=\"151\" text-anchor=\"middle\">u</text><path class=\"garis\" d=\"M270,62 L300,62 L300,150 L280,150\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"310\" y=\"66\" text-anchor=\"start\">y₁ dulu,</text><text class=\"teks-redup teks-kecil\" x=\"310\" y=\"110\" text-anchor=\"start\">lalu y₂,</text><text class=\"teks-redup teks-kecil\" x=\"310\" y=\"154\" text-anchor=\"start\">lalu y₃</text><path class=\"garis\" d=\"M630,150 L660,150 L660,62 L640,62\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"670\" y=\"154\" text-anchor=\"start\">x₃ dulu,</text><text class=\"teks-redup teks-kecil\" x=\"670\" y=\"110\" text-anchor=\"start\">lalu x₂,</text><text class=\"teks-redup teks-kecil\" x=\"670\" y=\"66\" text-anchor=\"start\">lalu x₁</text><text class=\"teks-redup teks-kecil\" x=\"380\" y=\"196\" text-anchor=\"middle\">tiap baris hanya punya satu nilai baru, jadi langsung terhitung</text></svg>",
+     "caption": "Matriks segitiga membuat setiap baris hanya menambah satu nilai yang belum diketahui. L dikerjakan dari baris pertama, U dari baris terakhir"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Turun tangga lalu naik tangga",
+     "x": "Penyelesaian Ax = b dengan LU seperti dua kali menapaki tangga. Pada L kamu turun dari anak tangga teratas: y₁ langsung diketahui, lalu y₂, lalu y₃. Pada U kamu naik dari anak tangga terbawah: x₃ dulu, lalu x₂, lalu x₁. Setiap anak tangga hanya membutuhkan satu langkah baru."
     },
     {
      "t": "contoh",
@@ -228,6 +245,12 @@
      "x": "Memfaktorkan matriks $m \\times n$ (kolom bebas linier) menjadi $A = QR$, dengan Q berukuran $m \\times n$ yang kolom-kolomnya **ortonormal** dan R matriks **segitiga atas** $n \\times n$. Untuk A non-singular, Q dan R unik bila diagonal R dipilih positif. Salah satu cara menghitungnya adalah proses **Gram-Schmidt**."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Merapikan kaki tripod",
+     "x": "Gram-Schmidt seperti membuat kaki tripod saling tegak lurus. Kaki pertama dibiarkan, hanya dipendekkan menjadi panjang 1. Kaki kedua dibuang bagian bayangannya pada kaki pertama sehingga tegak lurus, lalu dipendekkan. Kaki ketiga dibuang bayangannya pada dua kaki sebelumnya. Hasilnya kolom-kolom Q; angka yang dibuang dan panjang awalnya dicatat di R."
+    },
+    {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 260\"><title>Gram-Schmidt: kurangi a₂ dengan proyeksinya pada e₁, sisanya tegak lurus e₁</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-putus\" x1=\"60\" y1=\"220\" x2=\"660\" y2=\"220\"/><line class=\"garis-kuning\" x1=\"160\" y1=\"220\" x2=\"400\" y2=\"220\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"300\" y=\"244\" text-anchor=\"middle\">e₁ (arah a₁)</text><line class=\"garis\" x1=\"160\" y1=\"220\" x2=\"520\" y2=\"60\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"470\" y=\"52\" text-anchor=\"middle\">a₂</text><line class=\"garis-putus\" x1=\"520\" y1=\"60\" x2=\"520\" y2=\"220\"/><line class=\"garis\" x1=\"160\" y1=\"220\" x2=\"520\" y2=\"220\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"240\" text-anchor=\"middle\">(a₂·e₁)e₁</text><line class=\"garis-kuning\" x1=\"160\" y1=\"220\" x2=\"160\" y2=\"60\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"140\" y=\"52\" text-anchor=\"start\">u₂ = a₂ − (a₂·e₁)e₁</text><rect class=\"kotak\" x=\"512\" y=\"212\" width=\"8\" height=\"8\" rx=\"0\"/></svg>",
      "caption": "Setiap kolom baru dikurangi proyeksinya pada arah-arah sebelumnya"
@@ -301,6 +324,12 @@
       ]
      ],
      "kapan": "Diselesaikan dengan penyulihan mundur karena R segitiga atas"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Membatalkan putaran",
+     "x": "Q dengan kolom ortonormal hanya memutar atau mencerminkan, tanpa meregangkan. Membatalkan putaran cukup dengan memutar balik, dan untuk Q itu berarti mengalikan dengan Qᵀ. Karena itu QRx = b langsung menjadi Rx = Qᵀb, lalu diselesaikan dengan penyulihan mundur."
     },
     {
      "t": "contoh",

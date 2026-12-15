@@ -20,6 +20,12 @@
      "x": "Mendekomposisi matriks A berarti menulisnya sebagai hasil kali beberapa matriks, $A = P_1P_2\\cdots P_k$, yang masing-masing punya bentuk khusus dan mudah dihitung. Ada tiga yang dipelajari: **LU** (segitiga bawah kali segitiga atas), **QR** (ortogonal kali segitiga atas), dan **SVD** (ortogonal kali diagonal kali ortogonal)."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Memfaktorkan bilangan",
+     "x": "Seperti 60 = 2 · 2 · 3 · 5 memperlihatkan isi bilangan 60, dekomposisi matriks menulis A sebagai hasil kali matriks berbentuk khusus. SVD memecah kerja A menjadi tiga gerakan sederhana: putar, regangkan, putar lagi. Setiap matriks, persegi atau bukan, selalu punya SVD."
+    },
+    {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 210\"><title>SVD memfaktorkan matriks m × n sembarang menjadi dua matriks ortogonal dan satu matriks diagonal</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"40\" width=\"150\" height=\"90\" rx=\"6\"/><text class=\"teks tebal\" x=\"95.0\" y=\"90.0\" text-anchor=\"middle\">A</text><text class=\"teks-redup teks-kecil\" x=\"95.0\" y=\"148\" text-anchor=\"middle\">m × n</text><text class=\"teks tebal\" x=\"196\" y=\"90\" text-anchor=\"middle\">=</text><rect class=\"isi-biru\" x=\"220\" y=\"40\" width=\"90\" height=\"90\" rx=\"6\"/><text class=\"teks tebal\" x=\"265.0\" y=\"90.0\" text-anchor=\"middle\">U</text><text class=\"teks-redup teks-kecil\" x=\"265.0\" y=\"148\" text-anchor=\"middle\">m × m, ortogonal</text><rect class=\"isi-kuning\" x=\"340\" y=\"40\" width=\"150\" height=\"90\" rx=\"6\"/><text class=\"teks tebal\" x=\"415.0\" y=\"90.0\" text-anchor=\"middle\">Σ</text><text class=\"teks-redup teks-kecil\" x=\"415.0\" y=\"148\" text-anchor=\"middle\">m × n, σ di diagonal</text><rect class=\"isi-biru\" x=\"520\" y=\"22\" width=\"126\" height=\"126\" rx=\"6\"/><text class=\"teks tebal\" x=\"583.0\" y=\"90.0\" text-anchor=\"middle\">Vᵀ</text><text class=\"teks-redup teks-kecil\" x=\"583.0\" y=\"166\" text-anchor=\"middle\">n × n, ortogonal</text><text class=\"teks-redup teks-kecil\" x=\"360\" y=\"196\" text-anchor=\"middle\">kolom U: vektor singular kiri · σ₁ ≥ σ₂ ≥ … ≥ 0 · kolom V: vektor singular kanan</text></svg>",
      "caption": "Ukuran setiap faktor SVD"
@@ -103,6 +109,17 @@
      "jenis": "definisi",
      "judul": "Teorema SVD",
      "x": "Jika A matriks $m \\times n$ dengan rank k, maka $A = U\\Sigma V^T$ dengan: (1) $V = [\\mathbf{v}_1, \\ldots, \\mathbf{v}_n]$ mendiagonalisasi $A^TA$ secara ortogonal, kolomnya diurut sesuai $\\lambda_1 \\ge \\lambda_2 \\ge \\cdots$; (2) $\\mathbf{u}_i = \\dfrac{A\\mathbf{v}_i}{\\sigma_i}$ untuk $i = 1, \\ldots, k$, dan $\\{\\mathbf{u}_1, \\ldots, \\mathbf{u}_k\\}$ basis ortonormal ruang kolom A; (3) bila $k < m$, $\\{\\mathbf{u}_1, \\ldots, \\mathbf{u}_k\\}$ diperluas menjadi basis ortonormal $\\mathbb{R}^m$; (4) Σ berukuran $m \\times n$ dengan $\\sigma_1, \\ldots, \\sigma_k$ di diagonal utama dan nol di tempat lain."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 240\"><title>Arti geometris SVD: lingkaran satuan diputar, diregangkan, lalu diputar lagi menjadi elips</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><circle class=\"garis\" cx=\"95\" cy=\"110\" r=\"50\" fill=\"none\"/><line class=\"garis-kuning\" x1=\"95\" y1=\"110\" x2=\"138.3\" y2=\"85.0\" marker-end=\"url(#pn)\"/><line class=\"garis-biru\" x1=\"95\" y1=\"110\" x2=\"70.0\" y2=\"66.7\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"140\" y=\"72\" text-anchor=\"middle\">v₁</text><text class=\"teks-biru teks-kecil\" x=\"62\" y=\"62\" text-anchor=\"middle\">v₂</text><circle class=\"garis\" cx=\"265\" cy=\"110\" r=\"50\" fill=\"none\"/><line class=\"garis-kuning\" x1=\"265\" y1=\"110\" x2=\"315.0\" y2=\"110.0\" marker-end=\"url(#pn)\"/><line class=\"garis-biru\" x1=\"265\" y1=\"110\" x2=\"265.0\" y2=\"60.0\" marker-end=\"url(#pn)\"/><ellipse class=\"garis\" cx=\"435\" cy=\"110\" rx=\"70\" ry=\"28\" fill=\"none\"/><line class=\"garis-kuning\" x1=\"435\" y1=\"110\" x2=\"505.0\" y2=\"110.0\" marker-end=\"url(#pn)\"/><line class=\"garis-biru\" x1=\"435\" y1=\"110\" x2=\"435.0\" y2=\"82.0\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"470\" y=\"132\" text-anchor=\"middle\">σ₁</text><text class=\"teks-biru teks-kecil\" x=\"446\" y=\"74\" text-anchor=\"start\">σ₂</text><ellipse class=\"garis\" cx=\"605\" cy=\"110\" rx=\"70\" ry=\"28\" fill=\"none\" transform=\"rotate(-35 605 110)\"/><line class=\"garis-kuning\" x1=\"605\" y1=\"110\" x2=\"662.3\" y2=\"69.8\" marker-end=\"url(#pn)\"/><line class=\"garis-biru\" x1=\"605\" y1=\"110\" x2=\"588.9\" y2=\"87.1\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"668\" y=\"62\" text-anchor=\"middle\">σ₁u₁</text><text class=\"teks-biru teks-kecil\" x=\"570\" y=\"76\" text-anchor=\"end\">σ₂u₂</text><line class=\"garis\" x1=\"152\" y1=\"110\" x2=\"202\" y2=\"110\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"177\" y=\"100\" text-anchor=\"middle\">Vᵀ</text><line class=\"garis\" x1=\"322\" y1=\"110\" x2=\"372\" y2=\"110\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"347\" y=\"100\" text-anchor=\"middle\">Σ</text><line class=\"garis\" x1=\"492\" y1=\"110\" x2=\"542\" y2=\"110\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"517\" y=\"100\" text-anchor=\"middle\">U</text><text class=\"teks-redup teks-kecil\" x=\"95\" y=\"196\" text-anchor=\"middle\">x (lingkaran satuan)</text><text class=\"teks-redup teks-kecil\" x=\"265\" y=\"196\" text-anchor=\"middle\">setelah Vᵀ: diputar</text><text class=\"teks-redup teks-kecil\" x=\"435\" y=\"196\" text-anchor=\"middle\">setelah Σ: diregangkan</text><text class=\"teks-redup teks-kecil\" x=\"605\" y=\"196\" text-anchor=\"middle\">setelah U: diputar lagi</text><text class=\"teks teks-kecil\" x=\"350\" y=\"226\" text-anchor=\"middle\">A = UΣVᵀ: putar, regangkan sepanjang sumbu, putar; lingkaran menjadi elips</text></svg>",
+     "caption": "Vektor singular kanan v₁, v₂ adalah arah di ruang asal yang dipetakan ke sumbu panjang dan pendek elips. Nilai singular σ₁ ≥ σ₂ adalah panjang setengah sumbu elips, dan vektor singular kiri u₁, u₂ adalah arah sumbu itu"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Mengempiskan bola menjadi telur",
+     "x": "Bayangkan A diterapkan pada semua vektor sepanjang 1, yaitu sebuah lingkaran. Hasilnya selalu elips. Nilai singular adalah setengah panjang sumbu-sumbu elips itu: σ₁ sumbu terpanjang, σ₂ berikutnya. Nilai singular nol berarti satu arah dipipihkan habis, dan banyak nilai singular tidak nol sama dengan rank A."
     }
    ]
   },
@@ -252,6 +269,12 @@
      "t": "box",
      "jenis": "intuisi",
      "x": "Nilai singular yang kecil menyumbang detail halus. Membuangnya membuat citra sedikit kabur tetapi hemat memori. Makin besar r, makin bagus kualitasnya dan makin banyak memori yang dipakai. Untuk citra RGB, setiap kanal warna dimampatkan sendiri-sendiri."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Melukis dari sapuan besar ke detail",
+     "x": "Pelukis memulai dengan beberapa sapuan kuas lebar yang membentuk gambar utama, lalu menambah detail halus. Suku σ₁u₁v₁ᵀ adalah sapuan terbesar, dan suku dengan σ kecil adalah detail. Aproksimasi rank r menyimpan r sapuan pertama saja: gambarnya masih dikenali, memorinya jauh lebih kecil."
     },
     {
      "t": "p",
