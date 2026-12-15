@@ -22,6 +22,12 @@
      "x": "Bilangan kompleks berbentuk $z = a + bi$, dengan a **bagian riil** (Re(z) = a), b **bagian imajiner** (Im(z) = b), dan $i^2 = -1$. **Konyugasi** (sekawan) dari z ditulis $z^*$ atau $\\bar z$, yaitu $z^* = a - bi$. Contoh: z = 3 + 2i, z* = 3 − 2i."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Dari jalan lurus ke peta kota",
+     "x": "Bilangan riil seperti alamat di satu jalan lurus: cukup satu angka. Bilangan kompleks seperti alamat di peta kota: perlu dua angka, berapa ke timur (bagian riil) dan berapa ke utara (bagian imajiner). Karena itu bilangan kompleks digambar sebagai titik atau panah di bidang, bukan di garis."
+    },
+    {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 340\"><title>Bilangan kompleks sebagai vektor di bidang Argand; mengalikan dengan i memutarnya 90°</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-putus\" x1=\"30\" y1=\"180\" x2=\"380\" y2=\"180\"/><line class=\"garis-putus\" x1=\"200\" y1=\"330\" x2=\"200\" y2=\"20\"/><text class=\"teks-redup teks-kecil\" x=\"372\" y=\"172\" text-anchor=\"middle\">Re</text><text class=\"teks-redup teks-kecil\" x=\"208\" y=\"30\" text-anchor=\"start\">Im</text><line class=\"garis-kuning\" x1=\"200\" y1=\"180\" x2=\"320\" y2=\"100\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"326\" y=\"94\" text-anchor=\"start\">z = 3 + 2i</text><line class=\"garis-putus\" x1=\"320\" y1=\"100\" x2=\"320\" y2=\"180\"/><text class=\"teks-redup teks-kecil\" x=\"326\" y=\"150\" text-anchor=\"start\">b = 2</text><text class=\"teks-redup teks-kecil\" x=\"250\" y=\"198\" text-anchor=\"middle\">a = 3</text><path class=\"garis\" d=\"M 240 180 A 40 40 0 0 0 233 158\" fill=\"none\"/><text class=\"teks teks-kecil\" x=\"252\" y=\"168\" text-anchor=\"middle\">θ</text><line class=\"garis\" x1=\"200\" y1=\"180\" x2=\"120\" y2=\"60\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"114\" y=\"54\" text-anchor=\"end\">iz = −2 + 3i</text><path class=\"garis-putus\" d=\"M 300 80 A 110 110 0 0 0 150 80\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"212\" y=\"70\" text-anchor=\"start\">×i: putar 90°</text><text class=\"teks teks-kecil\" x=\"560\" y=\"60\" text-anchor=\"middle\">|z| = √(a² + b²)</text><text class=\"teks teks-kecil\" x=\"560\" y=\"90\" text-anchor=\"middle\">z = |z|(cos θ + i sin θ)</text><text class=\"teks teks-kecil\" x=\"560\" y=\"120\" text-anchor=\"middle\">= |z| e^(iθ)</text><text class=\"teks-kuning teks-kecil\" x=\"560\" y=\"170\" text-anchor=\"middle\">z e^(iφ): putar sejauh φ</text><text class=\"teks-kuning teks-kecil\" x=\"560\" y=\"200\" text-anchor=\"middle\">berlawanan jarum jam</text></svg>",
      "caption": "Diagram Argand: sumbu mendatar riil, sumbu tegak imajiner"
@@ -79,6 +85,11 @@
       ]
      ],
      "kapan": "Perkalian, perpangkatan, dan rotasi jauh lebih mudah dalam bentuk ini"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 300\"><title>Sekawan z* adalah pencerminan z terhadap sumbu riil</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-putus\" x1=\"30\" y1=\"150\" x2=\"370\" y2=\"150\"/><line class=\"garis-putus\" x1=\"200\" y1=\"280\" x2=\"200\" y2=\"20\"/><text class=\"teks-redup teks-kecil\" x=\"362\" y=\"142\" text-anchor=\"middle\">Re</text><text class=\"teks-redup teks-kecil\" x=\"208\" y=\"30\" text-anchor=\"start\">Im</text><line class=\"garis-kuning\" x1=\"200\" y1=\"150\" x2=\"320\" y2=\"70\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"328\" y=\"66\" text-anchor=\"start\">z = 3 + 2i</text><line class=\"garis\" x1=\"200\" y1=\"150\" x2=\"320\" y2=\"230\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"328\" y=\"238\" text-anchor=\"start\">z* = 3 − 2i</text><line class=\"garis-putus\" x1=\"320\" y1=\"74\" x2=\"320\" y2=\"226\"/><text class=\"teks teks-kecil\" x=\"520\" y=\"120\" text-anchor=\"middle\">cermin terhadap sumbu riil:</text><text class=\"teks-redup teks-kecil\" x=\"520\" y=\"140\" text-anchor=\"middle\">bagian riil tetap,</text><text class=\"teks-redup teks-kecil\" x=\"520\" y=\"158\" text-anchor=\"middle\">tanda imajiner dibalik</text><text class=\"teks teks-kecil tebal\" x=\"520\" y=\"196\" text-anchor=\"middle\">z · z* = a² + b² = |z|²</text></svg>",
+     "caption": "Sekawan membalik tanda bagian imajiner, jadi titiknya dicerminkan terhadap sumbu riil. Hasil kali z dengan sekawannya selalu riil dan sama dengan kuadrat panjangnya"
     }
    ]
   },
@@ -120,6 +131,12 @@
      "t": "box",
      "jenis": "jebakan",
      "x": "Pada perkalian, suku $b_1b_2i^2$ menjadi $-b_1b_2$ dan pindah ke bagian riil. Pada pembagian, kalikan pembilang **dan** penyebut dengan sekawan penyebut, sehingga penyebutnya riil: $z_2z_2^* = a_2^2 + b_2^2 = |z_2|^2$."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Merasionalkan penyebut",
+     "x": "Pembagian kompleks memakai trik yang sama dengan merasionalkan penyebut di SMA. Dulu 1/(1 + √2) dikali (1 − √2)/(1 − √2) supaya akar hilang dari penyebut. Sekarang (a + bi) dikali sekawannya (a − bi), supaya i hilang dari penyebut dan penyebutnya menjadi bilangan riil a² + b²."
     },
     {
      "t": "rumus",
@@ -187,6 +204,12 @@
     {
      "t": "p",
      "x": "Kalikan z = a + bi dengan i: $iz = ai + bi^2 = -b + ai$. Vektor (a, b) menjadi (−b, a), yaitu diputar 90° berlawanan arah jarum jam. Jadi i dapat ditafsirkan sebagai **rotor** (pemutar). Mengalikan dengan −i memutar 90° searah jarum jam, dan mengalikan dua kali dengan i ($i^2 = -1$) memutar 180°."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Belok kiri dan memutar setir",
+     "x": "Mengalikan dengan i seperti perintah belok kiri 90°: arah berubah, jarak tidak. Mengalikan dua kali dengan i berarti belok kiri dua kali, yaitu berbalik arah, dan itu sebabnya i² = −1. Mengalikan dengan e^(iθ) seperti memutar setir sejauh θ, berapa pun sudutnya."
     },
     {
      "t": "rumus",
@@ -274,6 +297,11 @@
      "x": "Dalam bentuk eksponen, perkalian cukup mengalikan modulus dan **menjumlahkan** sudut: $r_1e^{i\\theta_1}\\cdot r_2e^{i\\theta_2} = r_1r_2e^{i(\\theta_1 + \\theta_2)}$. Akibatnya perpangkatan juga mudah: $z^n = r^ne^{in\\theta}$."
     },
     {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 260\"><title>Perkalian bilangan kompleks: panjang dikali, sudut dijumlah</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-putus\" x1=\"20\" y1=\"230\" x2=\"300\" y2=\"230\"/><line class=\"garis-putus\" x1=\"160\" y1=\"430\" x2=\"160\" y2=\"30\"/><text class=\"teks-redup teks-kecil\" x=\"292\" y=\"222\" text-anchor=\"middle\">Re</text><text class=\"teks-redup teks-kecil\" x=\"168\" y=\"40\" text-anchor=\"start\">Im</text><line class=\"garis\" x1=\"160\" y1=\"230\" x2=\"229.2820323027551\" y2=\"190.0\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"235.2820323027551\" y=\"194.0\" text-anchor=\"start\">z₁: panjang 2, sudut 30°</text><line class=\"garis\" x1=\"160\" y1=\"230\" x2=\"230.71067811865476\" y2=\"159.28932188134524\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"236.71067811865476\" y=\"157.28932188134524\" text-anchor=\"start\">z₂: panjang 2,5, sudut 45°</text><line class=\"garis-kuning\" x1=\"160\" y1=\"230\" x2=\"201.41104721640332\" y2=\"75.45186779374907\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"207.41104721640332\" y=\"75.45186779374907\" text-anchor=\"start\">z₁z₂: panjang 5, sudut 75°</text><text class=\"teks teks-kecil\" x=\"560\" y=\"40\" text-anchor=\"middle\">panjang dikalikan: 2 × 2,5 = 5</text><text class=\"teks teks-kecil\" x=\"560\" y=\"64\" text-anchor=\"middle\">sudut dijumlahkan: 30° + 45° = 75°</text></svg>",
+     "caption": "Gambar tidak berskala panjang. Dalam bentuk eksponen, r₁e^(iθ₁) · r₂e^(iθ₂) = r₁r₂e^(i(θ₁+θ₂)); itulah mengapa perkalian kompleks adalah perbesaran sekaligus putaran"
+    },
+    {
      "t": "contoh",
      "judul": "Akar-akar z³ = −1",
      "soal": "Berapa banyak akar riil persamaan $z^3 = -1$?",
@@ -283,6 +311,11 @@
       "$e^{i\\pi} = -1$ riil; dua lainnya $\\tfrac12 \\pm \\tfrac{\\sqrt3}{2}i$ kompleks sekawan."
      ],
      "jawaban": "Satu akar riil (−1) dan dua akar kompleks"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 310\"><title>Tiga akar z³ = −1 tersebar merata di lingkaran satuan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-putus\" x1=\"50\" y1=\"160\" x2=\"350\" y2=\"160\"/><line class=\"garis-putus\" x1=\"200\" y1=\"300\" x2=\"200\" y2=\"20\"/><text class=\"teks-redup teks-kecil\" x=\"342\" y=\"152\" text-anchor=\"middle\">Re</text><text class=\"teks-redup teks-kecil\" x=\"208\" y=\"30\" text-anchor=\"start\">Im</text><circle class=\"garis-putus\" cx=\"200\" cy=\"160\" r=\"110\" fill=\"none\"/><circle class=\"isi-kuning\" cx=\"255.0\" cy=\"64.7\" r=\"7\"/><text class=\"teks teks-kecil\" x=\"267.0\" y=\"58.737205583711756\" text-anchor=\"start\">e^(iπ/3)</text><circle class=\"isi-kuning\" cx=\"90.0\" cy=\"160.0\" r=\"7\"/><text class=\"teks teks-kecil\" x=\"78.0\" y=\"150.0\" text-anchor=\"end\">−1</text><circle class=\"isi-kuning\" cx=\"255.0\" cy=\"255.3\" r=\"7\"/><text class=\"teks teks-kecil\" x=\"267.0\" y=\"271.2627944162882\" text-anchor=\"start\">e^(i5π/3)</text><text class=\"teks teks-kecil\" x=\"500\" y=\"120\" text-anchor=\"middle\">tiga akar sama panjang (1)</text><text class=\"teks teks-kecil\" x=\"500\" y=\"142\" text-anchor=\"middle\">berjarak 360°/3 = 120°</text><text class=\"teks-kuning teks-kecil tebal\" x=\"500\" y=\"176\" text-anchor=\"middle\">hanya −1 yang riil</text></svg>",
+     "caption": "Akar ke-n selalu membentuk segi-n beraturan di lingkaran berjari-jari |w|^(1/n). Akar riil hanyalah titik yang jatuh tepat di sumbu riil"
     },
     {
      "t": "box",
@@ -297,6 +330,12 @@
     {
      "t": "p",
      "x": "Ruang vektor yang komponennya bilangan kompleks disebut **ruang vektor kompleks**, dan yang berorde n ditulis $\\mathbb{C}^n$. Setiap vektor $\\mathbf{v} \\in \\mathbb{C}^n$ dapat dipecah menjadi $\\mathbf{v} = \\operatorname{Re}(\\mathbf{v}) + i\\operatorname{Im}(\\mathbf{v})$, dan sekawannya $\\bar{\\mathbf{v}} = \\operatorname{Re}(\\mathbf{v}) - i\\operatorname{Im}(\\mathbf{v})$. Contoh: v = (1 + i, −2i, 3) punya Re(v) = (1, 0, 3), Im(v) = (1, −2, 0), dan $\\bar{\\mathbf{v}}$ = (1 − i, 2i, 3)."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Mengukur panjang harus positif",
+     "x": "Panjang tali tidak mungkin negatif. Tanpa sekawan, vektor (i) dikali titik dengan dirinya sendiri memberi i · i = −1, seolah panjangnya akar dari −1. Dengan sekawan, i · ī = i(−i) = 1, sehingga panjangnya 1. Sekawan di hasil kali titik kompleks ada supaya panjang selalu riil dan positif."
     },
     {
      "t": "rumus",

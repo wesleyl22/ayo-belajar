@@ -18,6 +18,12 @@
      "x": "Mengalikan matriks $A$ dengan sebuah vektor biasanya mengubah panjang **dan** arah vektor itu. Tetapi untuk hampir setiap matriks persegi ada beberapa arah istimewa: vektor pada arah itu hanya menjadi lebih panjang, lebih pendek, atau berbalik, tanpa berbelok. Arah itulah yang dicari di bab ini."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Menarik selembar karet",
+     "x": "Gambar beberapa garis di selembar karet, lalu tarik karetnya. Hampir semua garis berbelok sekaligus memanjang. Hanya garis yang searah tarikan tetap pada arahnya dan sekadar memanjang. Garis istimewa itu adalah vektor eigen, dan berapa kali ia memanjang adalah nilai eigennya."
+    },
+    {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 310\"><title>Vektor eigen hanya diregangkan oleh A; vektor lain dibelokkan</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-putus\" x1=\"20\" y1=\"200\" x2=\"330\" y2=\"200\"/><line class=\"garis-putus\" x1=\"120\" y1=\"290\" x2=\"120\" y2=\"20\"/><line class=\"garis-kuning\" x1=\"120\" y1=\"200\" x2=\"160\" y2=\"160\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"176\" y=\"152\" text-anchor=\"start\">x = (1, 1)</text><line class=\"garis\" x1=\"120\" y1=\"200\" x2=\"320\" y2=\"0\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"272\" y=\"34\" text-anchor=\"end\">Ax = (5, 5) = 5x</text><line class=\"garis-kuning\" x1=\"120\" y1=\"200\" x2=\"150\" y2=\"260\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"158\" y=\"272\" text-anchor=\"start\">y = (1, −2)</text><text class=\"teks-redup teks-kecil\" x=\"40\" y=\"300\" text-anchor=\"start\">A = [[4, 1], [2, 3]]</text><line class=\"garis-putus\" x1=\"380\" y1=\"200\" x2=\"690\" y2=\"200\"/><line class=\"garis-putus\" x1=\"480\" y1=\"290\" x2=\"480\" y2=\"20\"/><line class=\"garis\" x1=\"480\" y1=\"200\" x2=\"520\" y2=\"160\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"528\" y=\"152\" text-anchor=\"start\">z = (1, 0)</text><line class=\"garis\" x1=\"480\" y1=\"200\" x2=\"640\" y2=\"120\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"560\" y=\"108\" text-anchor=\"start\">Az = (4, 2)</text><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"250\" text-anchor=\"start\">arah berubah:</text><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"270\" text-anchor=\"start\">z bukan vektor eigen</text></svg>",
      "caption": "Untuk A = [[4, 1], [2, 3]], vektor (1, 1) menjadi 5 kali lipat dan (1, −2) menjadi 2 kali lipat; vektor (1, 0) berbelok"
@@ -121,6 +127,17 @@
      "catatan": "Beberapa buku menulis det(A − λI) = 0. Akar-akarnya sama, karena kedua determinan hanya berbeda tanda $(-1)^n$."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Mencari kunci yang pas",
+     "x": "Mencari nilai eigen seperti mencoba angka λ satu per satu sampai matriks λI − A \"macet\": matriks itu memipihkan bidang sehingga ada vektor tak nol yang hilang menjadi nol. Matriks yang macet ditandai determinan nol. Persamaan det(λI − A) = 0 mendaftar semua angka λ yang membuatnya macet."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 286\"><title>Determinan nol berarti bidang dipipihkan ke satu garis, sehingga ada vektor tak nol yang menjadi nol</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal teks-kecil\" x=\"160\" y=\"24\" text-anchor=\"middle\">matriks biasa (det ≠ 0)</text><text class=\"teks tebal teks-kecil\" x=\"520\" y=\"24\" text-anchor=\"middle\">λI − A saat λ = 5 (det = 0)</text><line class=\"garis-putus\" x1=\"40\" y1=\"170\" x2=\"290\" y2=\"170\"/><line class=\"garis-putus\" x1=\"110\" y1=\"250\" x2=\"110\" y2=\"40\"/><path class=\"kotak\" d=\"M110,170 L150,170 L150,130 L110,130 Z\"/><path class=\"isi-biru\" d=\"M110,170 L190,130 L230,50 L150,90 Z\"/><text class=\"teks-redup teks-kecil\" x=\"160\" y=\"270\" text-anchor=\"middle\">persegi satuan → jajaran genjang, luas ≠ 0</text><line class=\"garis-putus\" x1=\"380\" y1=\"150\" x2=\"660\" y2=\"150\"/><line class=\"garis-putus\" x1=\"500\" y1=\"250\" x2=\"500\" y2=\"40\"/><path class=\"kotak\" d=\"M500,150 L540,150 L540,110 L500,110 Z\"/><line class=\"garis-merah\" x1=\"540\" y1=\"230\" x2=\"460\" y2=\"70\" stroke-width=\"3\"/><text class=\"teks-merah teks-kecil\" x=\"560\" y=\"250\" text-anchor=\"middle\">semua jatuh ke satu garis: luas 0</text><text class=\"teks-redup teks-kecil\" x=\"520\" y=\"270\" text-anchor=\"middle\">ada x ≠ 0 yang dipetakan ke 0: itulah vektor eigen</text></svg>",
+     "caption": "Kiri: matriks dengan determinan tidak nol hanya mengubah bentuk persegi. Kanan: untuk A = [[4, 1], [2, 3]] dan λ = 5, λI − A = [[1, −1], [−2, 2]] memipihkan semuanya ke satu garis. Vektor (1, 1) dipetakan ke 0, dan itulah vektor eigen untuk λ = 5"
+    },
+    {
      "t": "contoh",
      "judul": "Nilai eigen dan basis ruang eigen matriks 2 × 2",
      "soal": "Tentukan nilai eigen, ruang eigen, dan basis ruang eigen dari $A = \\begin{pmatrix}4 & 1\\\\ 2 & 3\\end{pmatrix}$.",
@@ -162,6 +179,17 @@
     {
      "t": "p",
      "x": "Persamaan karakteristik bisa tidak punya akar riil. Contohnya $A = \\begin{pmatrix}0 & -1\\\\ 1 & 0\\end{pmatrix}$ (rotasi 90°): $\\det(\\lambda I - A) = \\lambda^2 + 1 = 0$ tidak punya solusi riil. Tidak ada arah di bidang yang tidak berbelok ketika diputar 90°, jadi tidak ada vektor eigen riil. Nilai eigennya adalah $\\pm i$, dan akan dibahas lagi di [[bab-05]]."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Kincir angin",
+     "x": "Pada kincir angin yang berputar, tidak ada bilah yang tetap menunjuk arah yang sama; semuanya berpindah. Matriks rotasi 90° berbuat sama pada setiap vektor, sehingga tidak ada vektor eigen riil. Nilai eigennya baru muncul bila kita mengizinkan bilangan kompleks."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 304\"><title>Rotasi 90° mengubah arah setiap vektor, jadi tidak punya vektor eigen riil</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-putus\" x1=\"140\" y1=\"150\" x2=\"560\" y2=\"150\"/><line class=\"garis-putus\" x1=\"350\" y1=\"270\" x2=\"350\" y2=\"30\"/><line class=\"garis\" x1=\"350\" y1=\"150\" x2=\"440\" y2=\"150\" marker-end=\"url(#pn)\"/><line class=\"garis-kuning\" x1=\"350\" y1=\"150\" x2=\"350\" y2=\"60\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"350\" y1=\"150\" x2=\"419\" y2=\"92\" marker-end=\"url(#pn)\"/><line class=\"garis-kuning\" x1=\"350\" y1=\"150\" x2=\"292\" y2=\"81\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"350\" y1=\"150\" x2=\"319\" y2=\"65\" marker-end=\"url(#pn)\"/><line class=\"garis-kuning\" x1=\"350\" y1=\"150\" x2=\"265\" y2=\"181\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"350\" y1=\"150\" x2=\"265\" y2=\"181\" marker-end=\"url(#pn)\"/><line class=\"garis-kuning\" x1=\"350\" y1=\"150\" x2=\"381\" y2=\"235\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"60\" text-anchor=\"start\">abu-abu: x</text><text class=\"teks-kuning teks-kecil\" x=\"560\" y=\"80\" text-anchor=\"start\">kuning: Ax (diputar 90°)</text><text class=\"teks teks-kecil\" x=\"350\" y=\"290\" text-anchor=\"middle\">tidak ada arah yang tetap: tidak ada nilai eigen riil</text></svg>",
+     "caption": "Setiap vektor x berbelok 90° menjadi Ax. Karena tidak ada arah yang tetap, persamaan λ² + 1 = 0 tidak punya akar riil; nilai eigennya ±i (lihat bab bilangan kompleks)"
     },
     {
      "t": "box",

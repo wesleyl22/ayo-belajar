@@ -32,6 +32,12 @@
      "t": "box",
      "jenis": "jebakan",
      "x": "Perkalian quaternion **tidak komutatif**: ij = k tetapi ji = −k. Akibatnya $q_1q_2 \\neq q_2q_1$ pada umumnya, dan urutan di rumus rotasi $qpq^{-1}$ tidak boleh ditukar."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Memutar buku",
+     "x": "Letakkan buku di meja. Putar 90° ke depan lalu 90° ke kanan, catat posisinya. Ulangi dari awal dengan urutan dibalik: 90° ke kanan dulu lalu 90° ke depan. Posisi akhirnya berbeda. Putaran di ruang tiga dimensi memang bergantung urutan, jadi wajar bila alat untuk menyatakannya, quaternion, juga tidak komutatif."
     }
    ]
   },
@@ -43,6 +49,12 @@
      "jenis": "definisi",
      "judul": "Quaternion",
      "x": "Quaternion adalah gabungan skalar dan vektor: $q = a + \\mathbf{v} = a + bi + cj + dk = (a, \\mathbf{v})$, dengan a bagian skalar dan $\\mathbf{v} = bi + cj + dk$ bagian vektor. Penjumlahan dan pengurangan dilakukan per komponen."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Instruksi memutar",
+     "x": "Quaternion satuan bisa dibaca sebagai satu instruksi putar. Bagian vektornya menunjuk poros, seperti tusuk sate yang ditancapkan pada benda. Bagian skalarnya (cos θ/2) bersama panjang bagian vektor (sin θ/2) menyatakan seberapa jauh benda diputar mengelilingi tusuk sate itu."
     },
     {
      "t": "rumus",
@@ -60,6 +72,11 @@
      ],
      "kapan": "Cara paling cepat dan paling aman tandanya",
      "catatan": "Cara lain: kalikan suku demi suku seperti polinom, lalu ganti $i^2, ij, ji, \\ldots$ dengan aturan Hamilton. Hasilnya sama."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 194\"><title>Hasil kali quaternion dipecah menjadi bagian skalar dan bagian vektor</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><text class=\"teks tebal\" x=\"20\" y=\"34\" text-anchor=\"start\">q₁q₂ =</text><text class=\"teks-redup teks-kecil\" x=\"110\" y=\"20\" text-anchor=\"start\">bagian skalar</text><rect class=\"kotak\" x=\"110\" y=\"30\" width=\"90\" height=\"34\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"155.0\" y=\"52.0\" text-anchor=\"middle\">a₁a₂</text><text class=\"teks\" x=\"214\" y=\"52\" text-anchor=\"middle\">−</text><rect class=\"kotak\" x=\"228\" y=\"30\" width=\"100\" height=\"34\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"278.0\" y=\"52.0\" text-anchor=\"middle\">v₁ · v₂</text><text class=\"teks-redup teks-kecil\" x=\"110\" y=\"96\" text-anchor=\"start\">bagian vektor</text><rect class=\"kotak\" x=\"110\" y=\"106\" width=\"90\" height=\"34\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"155.0\" y=\"128.0\" text-anchor=\"middle\">a₁v₂</text><text class=\"teks\" x=\"214\" y=\"128\" text-anchor=\"middle\">+</text><rect class=\"kotak\" x=\"228\" y=\"106\" width=\"90\" height=\"34\" rx=\"10\"/><text class=\"teks teks-kecil\" x=\"273.0\" y=\"128.0\" text-anchor=\"middle\">a₂v₁</text><text class=\"teks\" x=\"332\" y=\"128\" text-anchor=\"middle\">+</text><rect class=\"isi-kuning\" x=\"346\" y=\"106\" width=\"110\" height=\"34\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks teks-kecil tebal\" x=\"401.0\" y=\"128.0\" text-anchor=\"middle\">v₁ × v₂</text><text class=\"teks-redup teks-kecil\" x=\"480\" y=\"118\" text-anchor=\"start\">satu-satunya suku yang berubah tanda</text><text class=\"teks-redup teks-kecil\" x=\"480\" y=\"136\" text-anchor=\"start\">bila urutan ditukar (v₂ × v₁ = −v₁ × v₂)</text><text class=\"teks teks-kecil\" x=\"20\" y=\"178\" text-anchor=\"start\">Suku lain tidak peduli urutan, jadi q₁q₂ − q₂q₁ = 2(v₁ × v₂)</text></svg>",
+     "caption": "Rumus ini cukup dihafal sebagai: skalar kali skalar dikurangi titik; skalar kali vektor silang; ditambah hasil kali silang. Hasil kali silang yang membuat perkalian quaternion tidak komutatif"
     },
     {
      "t": "contoh",
@@ -185,6 +202,17 @@
      ],
      "kapan": "Setiap soal rotasi titik atau vektor di R³",
      "catatan": "q selalu quaternion satuan, jadi q⁻¹ cukup sekawannya. Hasil p′ selalu quaternion murni; kalau bagian skalarnya tidak nol, ada salah hitung."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Memutar bola dunia",
+     "x": "Globe di meja berputar mengelilingi porosnya. Untuk menyatakan putarannya cukup dua hal: arah poros dan sudut putar. Rotasi quaternion memakai persis dua bahan itu: û sebagai arah poros (harus panjang 1) dan θ sebagai sudut. Vektor p diapit q dan q⁻¹ seperti isi roti lapis, dan urutan roti tidak boleh ditukar."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 296\"><title>Rotasi mengelilingi sumbu û sejauh θ memindahkan p ke p′</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-kuning\" x1=\"300\" y1=\"270\" x2=\"300\" y2=\"30\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil\" x=\"310\" y=\"40\" text-anchor=\"start\">û (sumbu putar, panjang 1)</text><ellipse class=\"garis-putus\" cx=\"300\" cy=\"180\" rx=\"170\" ry=\"44\" fill=\"none\"/><line class=\"garis\" x1=\"300\" y1=\"180\" x2=\"160\" y2=\"205\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil tebal\" x=\"150\" y=\"222\" text-anchor=\"end\">p</text><line class=\"garis\" x1=\"300\" y1=\"180\" x2=\"440\" y2=\"205\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil tebal\" x=\"452\" y=\"222\" text-anchor=\"start\">p′ = qpq⁻¹</text><path class=\"garis\" d=\"M170,212 Q300,250 430,212\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil\" x=\"300\" y=\"278\" text-anchor=\"middle\">diputar sejauh θ</text><text class=\"teks teks-kecil tebal\" x=\"520\" y=\"80\" text-anchor=\"middle\">q = cos(θ/2) + sin(θ/2) û</text><text class=\"teks-redup teks-kecil\" x=\"520\" y=\"104\" text-anchor=\"middle\">q⁻¹ = cos(θ/2) − sin(θ/2) û</text></svg>",
+     "caption": "Hanya dua bahan yang dibutuhkan: arah sumbu (dinormalkan) dan sudut. Arah putar mengikuti kaidah tangan kanan: ibu jari searah û, jari-jari menunjukkan arah putaran positif"
     },
     {
      "t": "box",
