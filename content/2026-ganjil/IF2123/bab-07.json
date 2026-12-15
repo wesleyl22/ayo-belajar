@@ -19,6 +19,17 @@
     },
     {
      "t": "box",
+     "jenis": "analogi",
+     "judul": "Titik, tongkat, kertas, kotak",
+     "x": "Aljabar biasa hanya punya angka (skalar) dan panah (vektor). Aljabar geometri menambahkan selembar kertas berorientasi (bivektor): punya luas dan arah putar, tetapi bentuk tepinya tidak penting. Lalu kotak berorientasi (trivektor) untuk volume. Outer product adalah cara membuat kertas dari dua tongkat dan kotak dari kertas ditambah tongkat."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 704 220\"><title>Empat jenis objek aljabar geometri di R³ menurut derajatnya</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><circle class=\"isi-kuning\" cx=\"94\" cy=\"70\" r=\"8\"/><text class=\"teks tebal teks-kecil\" x=\"94\" y=\"136\" text-anchor=\"middle\">Skalar</text><text class=\"teks-redup teks-kecil\" x=\"94\" y=\"156\" text-anchor=\"middle\">derajat 0</text><text class=\"teks teks-kecil\" x=\"94\" y=\"174\" text-anchor=\"middle\">besaran saja</text><line class=\"garis-kuning\" x1=\"216\" y1=\"96\" x2=\"316\" y2=\"44\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"266\" y=\"136\" text-anchor=\"middle\">Vektor</text><text class=\"teks-redup teks-kecil\" x=\"266\" y=\"156\" text-anchor=\"middle\">derajat 1</text><text class=\"teks teks-kecil\" x=\"266\" y=\"174\" text-anchor=\"middle\">garis berarah</text><path class=\"isi-kuning\" d=\"M384,100 L464,100 L492,44 L412,44 Z\"/><path class=\"garis\" d=\"M424,80 A16,16 0 1 1 448,62\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks tebal teks-kecil\" x=\"438\" y=\"136\" text-anchor=\"middle\">Bivektor</text><text class=\"teks-redup teks-kecil\" x=\"438\" y=\"156\" text-anchor=\"middle\">derajat 2</text><text class=\"teks teks-kecil\" x=\"438\" y=\"174\" text-anchor=\"middle\">bidang berorientasi</text><path class=\"isi-kuning\" d=\"M560,104 L630,104 L630,54 L560,54 Z\"/><path class=\"garis\" d=\"M560,54 L584,34 L654,34 L630,54 M654,34 L654,84 L630,104\" fill=\"none\"/><text class=\"teks tebal teks-kecil\" x=\"610\" y=\"136\" text-anchor=\"middle\">Trivektor</text><text class=\"teks-redup teks-kecil\" x=\"610\" y=\"156\" text-anchor=\"middle\">derajat 3</text><text class=\"teks teks-kecil\" x=\"610\" y=\"174\" text-anchor=\"middle\">ruang berorientasi</text><text class=\"teks-redup teks-kecil\" x=\"352\" y=\"206\" text-anchor=\"middle\">outer product menaikkan derajat: vektor ∧ vektor = bivektor, bivektor ∧ vektor = trivektor</text></svg>",
+     "caption": "Tiap derajat punya bentuk: titik untuk skalar, panah untuk vektor, jajaran genjang dengan arah putar untuk bivektor, balok untuk trivektor. Di R³ derajat tertinggi adalah 3"
+    },
+    {
+     "t": "box",
      "jenis": "definisi",
      "judul": "Outer product dan bivektor",
      "x": "Outer product (wedge product) dua vektor ditulis $a \\wedge b$. Hasilnya **bivektor**: jajaran genjang dengan luas $|a \\wedge b| = |a||b|\\sin\\theta$ dan arah putar dari a ke b. Besarnya sama dengan $|a \\times b|$, tetapi bivektor adalah bidang, bukan vektor yang tegak lurus bidang."
@@ -27,6 +38,12 @@
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 270\"><title>Outer product dua vektor adalah luas jajaran genjang yang berorientasi</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><polygon class=\"isi-kuning\" points=\"40,200 220,200 290,90 110,90\"/><line class=\"garis\" x1=\"40\" y1=\"200\" x2=\"220\" y2=\"200\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"40\" y1=\"200\" x2=\"110\" y2=\"90\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"210\" y=\"222\" text-anchor=\"middle\">a</text><text class=\"teks tebal\" x=\"96\" y=\"84\" text-anchor=\"middle\">b</text><path class=\"garis\" d=\"M 195 164 A 30 22 0 1 0 195 138\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"165\" y=\"252\" text-anchor=\"middle\">a ∧ b: berlawanan jarum jam (+)</text><text class=\"teks tebal\" x=\"165\" y=\"155\" text-anchor=\"middle\">a ∧ b</text><polygon class=\"isi-kuning\" points=\"400,200 580,200 650,90 470,90\"/><line class=\"garis\" x1=\"400\" y1=\"200\" x2=\"580\" y2=\"200\" marker-end=\"url(#pn)\"/><line class=\"garis\" x1=\"400\" y1=\"200\" x2=\"470\" y2=\"90\" marker-end=\"url(#pn)\"/><text class=\"teks tebal\" x=\"570\" y=\"222\" text-anchor=\"middle\">a</text><text class=\"teks tebal\" x=\"456\" y=\"84\" text-anchor=\"middle\">b</text><path class=\"garis\" d=\"M 555 138 A 30 22 0 1 1 555 164\" fill=\"none\" marker-end=\"url(#pn)\"/><text class=\"teks-redup teks-kecil\" x=\"525\" y=\"252\" text-anchor=\"middle\">b ∧ a = −a ∧ b: searah jarum jam (−)</text><text class=\"teks tebal\" x=\"525\" y=\"155\" text-anchor=\"middle\">b ∧ a</text></svg>",
      "caption": "Menukar urutan membalik arah putar dan tanda luasnya"
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Membuka dan menutup tutup botol",
+     "x": "Memutar dari a ke b seperti memutar tutup botol ke kiri; memutar dari b ke a seperti memutarnya ke kanan. Luas bidang yang disapu sama, tetapi arahnya berlawanan. Karena itu a ∧ b = −b ∧ a, dan a ∧ a = 0 karena memutar dari a ke a sendiri tidak menyapu luas apa pun."
     },
     {
      "t": "istilah",
@@ -113,6 +130,11 @@
      "catatan": "Tanda positif berarti dari a ke b berlawanan arah jarum jam."
     },
     {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 290\"><title>Outer product a ∧ b di R² sebagai jajaran genjang bertanda</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-putus\" x1=\"60\" y1=\"170\" x2=\"440\" y2=\"170\"/><line class=\"garis-putus\" x1=\"220\" y1=\"280\" x2=\"220\" y2=\"40\"/><path class=\"isi-kuning\" d=\"M220,170 L280,80 L400,110 L340,200 Z\"/><line class=\"garis\" x1=\"220\" y1=\"170\" x2=\"280\" y2=\"80\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil tebal\" x=\"272\" y=\"74\" text-anchor=\"end\">a = (2, 3)</text><line class=\"garis\" x1=\"220\" y1=\"170\" x2=\"340\" y2=\"200\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil tebal\" x=\"346\" y=\"216\" text-anchor=\"start\">b = (4, −1)</text><text class=\"teks teks-kecil\" x=\"540\" y=\"100\" text-anchor=\"middle\">a ∧ b = 2·(−1) − 3·4</text><text class=\"teks teks-kecil tebal\" x=\"540\" y=\"122\" text-anchor=\"middle\">= −14 e₁₂</text><text class=\"teks teks-kecil\" x=\"540\" y=\"158\" text-anchor=\"middle\">luas jajaran genjang 14</text><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"180\" text-anchor=\"middle\">tanda − : dari a ke b</text><text class=\"teks-redup teks-kecil\" x=\"540\" y=\"198\" text-anchor=\"middle\">berputar searah jarum jam</text></svg>",
+     "caption": "Besar koefisien e₁₂ adalah luas jajaran genjang; tandanya menyatakan arah putar dari a ke b. Positif berarti berlawanan jarum jam, negatif searah jarum jam"
+    },
+    {
      "t": "contoh",
      "judul": "Luas bertanda di R²",
      "soal": "Hitung $a \\wedge b$ untuk $a = 2e_1 + 3e_2$ dan $b = 4e_1 - e_2$, lalu $b \\wedge a$.",
@@ -150,6 +172,12 @@
      "t": "box",
      "jenis": "intuisi",
      "x": "Koefisien $e_{12}$ adalah luas bertanda bayangan jajaran genjang pada bidang $e_1 \\wedge e_2$ (proyeksi a dan b ke bidang xy), demikian juga untuk dua bidang lainnya. Luas jajaran genjang aslinya: $|a \\wedge b| = \\sqrt{(\\text{koef } e_{12})^2 + (\\text{koef } e_{23})^2 + (\\text{koef } e_{31})^2}$."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Bayangan selembar kertas",
+     "x": "Pegang selembar kertas miring di sudut ruangan. Lampu dari atas membuat bayangannya di lantai, dan lampu dari depan serta samping membuat bayangan di dua dinding. Tiga luas bayangan itu adalah tiga koefisien bivektor: e₁₂ di lantai, e₂₃ dan e₃₁ di dinding. Luas kertas asli adalah akar dari jumlah kuadrat ketiganya."
     },
     {
      "t": "contoh",
@@ -267,6 +295,11 @@
     {
      "t": "p",
      "x": "Garis pertama melalui titik R dengan arah a, garis kedua melalui S dengan arah b; keduanya berpotongan di P. Setiap titik pada garis pertama membentuk jajaran genjang yang sama luasnya dengan a, jadi $p \\wedge a = r \\wedge a$. Begitu juga $p \\wedge b = s \\wedge b$. Dari dua persamaan itu p dapat dicari."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 290\"><title>Dua garis melalui R dan S dengan arah a dan b berpotongan di P(1, 3)</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><line class=\"garis-putus\" x1=\"80\" y1=\"250\" x2=\"400\" y2=\"250\"/><line class=\"garis-putus\" x1=\"120\" y1=\"280\" x2=\"120\" y2=\"30\"/><line class=\"garis\" x1=\"80\" y1=\"210\" x2=\"240\" y2=\"50\"/><line class=\"garis\" x1=\"100.0\" y1=\"70.0\" x2=\"320\" y2=\"290\"/><circle class=\"kotak\" cx=\"120\" cy=\"170\" r=\"6\"/><text class=\"teks teks-kecil tebal\" x=\"108\" y=\"174\" text-anchor=\"end\">R(0, 2)</text><circle class=\"kotak\" cx=\"280\" cy=\"250\" r=\"6\"/><text class=\"teks teks-kecil tebal\" x=\"290\" y=\"240\" text-anchor=\"start\">S(4, 0)</text><circle class=\"isi-kuning\" cx=\"160\" cy=\"130\" r=\"6\"/><text class=\"teks teks-kecil tebal\" x=\"172\" y=\"124\" text-anchor=\"start\">P(1, 3)</text><line class=\"garis-kuning\" x1=\"120\" y1=\"170\" x2=\"156\" y2=\"134\" marker-end=\"url(#pn)\"/><line class=\"garis-kuning\" x1=\"280\" y1=\"250\" x2=\"317\" y2=\"287\" marker-end=\"url(#pn)\"/><text class=\"teks-kuning teks-kecil tebal\" x=\"150\" y=\"178\" text-anchor=\"middle\">a</text><text class=\"teks-kuning teks-kecil tebal\" x=\"330\" y=\"258\" text-anchor=\"middle\">b</text><text class=\"teks teks-kecil\" x=\"560\" y=\"100\" text-anchor=\"middle\">p = [(s ∧ b) a − (r ∧ a) b] / (a ∧ b)</text><text class=\"teks-redup teks-kecil\" x=\"560\" y=\"130\" text-anchor=\"middle\">= [−4(1, 1) + 2(1, −1)] / (−2)</text><text class=\"teks teks-kecil tebal\" x=\"560\" y=\"156\" text-anchor=\"middle\">= (1, 3)</text></svg>",
+     "caption": "Data dari contoh di bagian ini. Rumus titik potong hanya memakai outer product, tanpa menyelesaikan SPL; penyebut a ∧ b = 0 berarti kedua garis sejajar"
     },
     {
      "t": "rumus",

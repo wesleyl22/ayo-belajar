@@ -21,6 +21,12 @@
      "x": "Perkalian vektor yang sudah dikenal: hasil kali titik a · b (skalar), hasil kali silang a × b (vektor, hanya di R³), dan outer product a ∧ b (bivektor). Perkalian geometri ditemukan William Kingdon Clifford (1845–1879) dan bekerja pada **multivektor**, objek yang memuat skalar, vektor, luas, dan volume sekaligus."
     },
     {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Satu foto, dua informasi",
+     "x": "Dot product hanya memberi tahu seberapa searah dua vektor, seperti panjang bayangan tongkat di tanah. Outer product hanya memberi tahu luas yang mereka bentuk. Perkalian geometri menyimpan keduanya sekaligus, seperti satu foto yang memperlihatkan bayangan dan luas bersamaan, sehingga tidak ada informasi yang hilang dan perkaliannya dapat dibalik."
+    },
+    {
      "t": "diagram",
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 196\"><title>Perkalian geometri dua vektor menggabungkan hasil kali titik dan outer product</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"isi-kuning\" x=\"20\" y=\"40\" width=\"200\" height=\"70\" rx=\"10\"/><text class=\"teks tebal\" x=\"120.0\" y=\"72.0\" text-anchor=\"middle\">ab</text><text class=\"teks-redup teks-kecil\" x=\"120.0\" y=\"90.0\" text-anchor=\"middle\">perkalian geometri</text><text class=\"teks tebal\" x=\"250\" y=\"82\" text-anchor=\"middle\">=</text><rect class=\"isi-biru\" x=\"280\" y=\"40\" width=\"180\" height=\"70\" rx=\"10\"/><text class=\"teks tebal\" x=\"370.0\" y=\"72.0\" text-anchor=\"middle\">a · b</text><text class=\"teks-redup teks-kecil\" x=\"370.0\" y=\"90.0\" text-anchor=\"middle\">skalar (grade 0)</text><text class=\"teks tebal\" x=\"490\" y=\"82\" text-anchor=\"middle\">+</text><rect class=\"isi-ungu\" x=\"520\" y=\"40\" width=\"180\" height=\"70\" rx=\"10\"/><text class=\"teks tebal\" x=\"610.0\" y=\"72.0\" text-anchor=\"middle\">a ∧ b</text><text class=\"teks-redup teks-kecil\" x=\"610.0\" y=\"90.0\" text-anchor=\"middle\">bivektor (grade 2)</text><text class=\"teks-redup teks-kecil\" x=\"240\" y=\"150\" text-anchor=\"middle\">a · b = ½(ab + ba)</text><text class=\"teks-redup teks-kecil\" x=\"500\" y=\"150\" text-anchor=\"middle\">a ∧ b = ½(ab − ba)</text><text class=\"teks-redup teks-kecil\" x=\"370\" y=\"176\" text-anchor=\"middle\">ba = a · b − a ∧ b</text></svg>",
      "caption": "Hasil perkalian geometri dua vektor adalah skalar ditambah bivektor"
@@ -87,6 +93,11 @@
       "|ab| = √(5² + 5²) = 5√2, sama dengan |a||b| = √10 · √5 = √50."
      ],
      "jawaban": "ab = 5 + 5e₁₂, ba = 5 − 5e₁₂, a² = 10, |ab| = 5√2"
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 240\"><title>Perkalian geometri ab memuat bayangan (dot product) dan luas (outer product) sekaligus</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><path class=\"isi-kuning\" d=\"M90,220 L240,170 L290,70 L140,120 Z\"/><line class=\"garis\" x1=\"90\" y1=\"220\" x2=\"240\" y2=\"170\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil tebal\" x=\"248\" y=\"184\" text-anchor=\"start\">a = 3e₁ + e₂</text><line class=\"garis\" x1=\"90\" y1=\"220\" x2=\"140\" y2=\"120\" marker-end=\"url(#pn)\"/><text class=\"teks teks-kecil tebal\" x=\"132\" y=\"114\" text-anchor=\"end\">b = e₁ + 2e₂</text><line class=\"garis-putus\" x1=\"140\" y1=\"120\" x2=\"165.0\" y2=\"195.0\"/><line class=\"garis-biru\" x1=\"90\" y1=\"220\" x2=\"165.0\" y2=\"195.0\"/><text class=\"teks-biru teks-kecil\" x=\"169.0\" y=\"217.0\" text-anchor=\"start\">bayangan → a · b = 5</text><text class=\"teks-kuning teks-kecil tebal\" x=\"200\" y=\"120\" text-anchor=\"start\">luas → a ∧ b = 5e₁₂</text><text class=\"teks tebal\" x=\"520\" y=\"70\" text-anchor=\"middle\">ab = a · b + a ∧ b</text><text class=\"teks teks-kecil\" x=\"520\" y=\"96\" text-anchor=\"middle\">= 5 + 5e₁₂</text><text class=\"teks teks-kecil\" x=\"520\" y=\"140\" text-anchor=\"middle\">a sejajar b: a ∧ b = 0,</text><text class=\"teks-redup teks-kecil\" x=\"520\" y=\"158\" text-anchor=\"middle\">ab tinggal skalar</text><text class=\"teks teks-kecil\" x=\"520\" y=\"192\" text-anchor=\"middle\">a tegak lurus b: a · b = 0,</text><text class=\"teks-redup teks-kecil\" x=\"520\" y=\"210\" text-anchor=\"middle\">ab tinggal bivektor</text></svg>",
+     "caption": "Data dari contoh di bagian ini. Bagian skalar mengukur seberapa searah kedua vektor, bagian bivektor mengukur luas yang dibentuknya. Dua kasus ekstrem di kanan sering ditanyakan sebagai soal konsep"
     },
     {
      "t": "tabel",
@@ -170,6 +181,12 @@
     {
      "t": "p",
      "x": "Skalar ditambah bivektor, $Z = p + qe_{12}$, berperilaku persis seperti bilangan kompleks $p + qi$ karena $e_{12}^2 = -1$. Sebuah vektor bisa diubah menjadi \"bilangan kompleks\" dengan mengalikan e₁ di depannya: $e_1a = a_1 + a_2e_{12}$, sedangkan $ae_1 = a_1 - a_2e_{12}$ adalah sekawannya."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Bivektor yang menyamar menjadi i",
+     "x": "Di R², e₁₂ dikuadratkan memberi −1, persis seperti i. Mengalikan vektor dengan e₁₂ memutarnya 90°, sama seperti mengalikan bilangan kompleks dengan i. Jadi bilangan kompleks tidak perlu dianggap misterius: i adalah bidang satuan yang berperan sebagai pemutar."
     },
     {
      "t": "rumus",
@@ -348,6 +365,12 @@
      "t": "box",
      "jenis": "jebakan",
      "x": "Urutan penting: dari B = ab, a = Bb⁻¹ (b⁻¹ di **kanan**). Untuk mencari b, gunakan a⁻¹ di kiri: b = a⁻¹B. Menulis b⁻¹B memberi vektor yang salah karena perkalian geometri tidak komutatif."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Melepas pakaian dengan urutan terbalik",
+     "x": "Memakai kaus lalu jaket dibatalkan dengan melepas jaket dulu baru kaus. Karena perkalian geometri tidak komutatif, membatalkan b pada B = ab harus dari sisi tempat b menempel, yaitu kanan: a = Bb⁻¹. Balikan vektor b⁻¹ = b/|b|² arahnya sama dengan b, hanya panjangnya dibalik."
     }
    ]
   },
@@ -370,6 +393,17 @@
      ],
      "kapan": "Perpotongan dua bidang (hasilnya vektor arah garis potong)",
      "catatan": "Contoh dual: A = e₃ memberi A* = e₁₂₃e₃ = e₁₂; A = 2e₁ + e₃ memberi 2e₂₃ + e₁₂."
+    },
+    {
+     "t": "box",
+     "jenis": "analogi",
+     "judul": "Kertas dan paku tegak lurus",
+     "x": "Selembar kertas (bidang) bisa diwakili paku yang ditusukkan tegak lurus padanya (normal). Dual A* mengubah bidang A menjadi normalnya. Meet lalu mencari arah yang terletak di kedua bidang, seperti lipatan tempat dua lembar kertas saling memotong."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 292\"><title>Dua bidang di R³ berpotongan sepanjang satu garis; meet menghitung arah garis itu</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><path class=\"isi-biru\" d=\"M120,200 L420,200 L560,120 L260,120 Z\" opacity=\"0.8\"/><path class=\"isi-kuning\" d=\"M170,250 L430,90 L470,30 L210,190 Z\" opacity=\"0.7\"/><line class=\"garis-merah\" x1=\"230\" y1=\"175\" x2=\"420\" y2=\"150\" stroke-width=\"3\"/><text class=\"teks-biru teks-kecil\" x=\"430\" y=\"216\" text-anchor=\"start\">bidang B = e₁₂ (z = 0)</text><text class=\"teks-kuning teks-kecil\" x=\"480\" y=\"40\" text-anchor=\"start\">bidang A = a ∧ b</text><text class=\"teks-merah teks-kecil tebal\" x=\"560\" y=\"160\" text-anchor=\"start\">perpotongan: garis</text><text class=\"teks-merah teks-kecil\" x=\"560\" y=\"180\" text-anchor=\"start\">sejajar (1, 1, 0)</text><text class=\"teks-redup teks-kecil\" x=\"350\" y=\"278\" text-anchor=\"middle\">meet: A ∩ B = A* · B, dengan A* = e₁₂₃A (dual A, yaitu normal bidang A)</text></svg>",
+     "caption": "Contoh di bagian ini: A dibentuk a = e₁ + e₂ dan b = e₂ + e₃. Garis potongnya tegak lurus normal kedua bidang. Hasil meet adalah vektor arah garis, tandanya bergantung urutan"
     },
     {
      "t": "tabel",
@@ -459,6 +493,11 @@
     {
      "t": "p",
      "x": "Hubungan dengan quaternion: tiga bivektor satuan $B_1 = e_{23}$, $B_2 = e_{31}$, $B_3 = e_{12}$ masing-masing berkuadrat −1 seperti i, j, k. Tabel perkaliannya adalah cerminan tabel quaternion terhadap diagonal utama dengan tanda berlawanan: $B_1B_2 = -B_3$, $B_2B_3 = -B_1$, $B_3B_1 = -B_2$ (sedangkan ij = k, jk = i, ki = j). Akibatnya $B_1B_2B_3 = 1$, bukan −1."
+    },
+    {
+     "t": "diagram",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 240\"><title>Aljabar geometri mencakup aljabar vektor, bilangan kompleks, dan quaternion</title><defs><marker id=\"pn\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path class=\"panah\" d=\"M0,0 L10,5 L0,10 z\"/></marker></defs><rect class=\"kotak\" x=\"20\" y=\"20\" width=\"680\" height=\"200\" rx=\"14\"/><text class=\"teks tebal\" x=\"40\" y=\"46\" text-anchor=\"start\">Aljabar geometri</text><rect class=\"isi-biru\" x=\"40\" y=\"70\" width=\"200\" height=\"120\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"140\" y=\"104\" text-anchor=\"middle\">Aljabar vektor</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"140\" y=\"134\" text-anchor=\"middle\">a · b, a ∧ b,</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"140\" y=\"156\" text-anchor=\"middle\">a × b = −I(a ∧ b) di R³</text><rect class=\"isi-biru\" x=\"260\" y=\"70\" width=\"200\" height=\"120\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"360\" y=\"104\" text-anchor=\"middle\">Bilangan kompleks</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"360\" y=\"134\" text-anchor=\"middle\">skalar + bivektor di R²,</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"360\" y=\"156\" text-anchor=\"middle\">e₁₂ berperan seperti i</text><rect class=\"isi-kuning\" x=\"480\" y=\"70\" width=\"200\" height=\"120\" rx=\"10\"/><text style=\"stroke:none\" class=\"teks tebal teks-kecil\" x=\"580\" y=\"104\" text-anchor=\"middle\">Quaternion</text><text style=\"stroke:none\" class=\"teks teks-kecil\" x=\"580\" y=\"134\" text-anchor=\"middle\">skalar + bivektor di R³,</text><text style=\"stroke:none\" class=\"teks-redup teks-kecil\" x=\"580\" y=\"156\" text-anchor=\"middle\">e₂₃, e₃₁, e₁₂ seperti i, j, k</text></svg>",
+     "caption": "Satu perkalian geometri cukup untuk menurunkan ketiganya. Tanda hasil kali bivektor basis berbalik dibanding tabel quaternion, jadi padanannya bukan sama persis"
     },
     {
      "t": "box",
