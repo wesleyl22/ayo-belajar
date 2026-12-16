@@ -505,6 +505,71 @@
      "x": "Pilihan ganda UAS sering menguji tabel ini. Hafalkan polanya: hasil kali dua bivektor basis berbeda yang berurutan siklis (23 → 31 → 12) adalah **minus** bivektor ketiga."
     }
    ]
+  },
+  {
+   "judul": "Latihan terbimbing: pembahasan langkah demi langkah",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kerjakan dulu soal di bawah tanpa melihat langkahnya, lalu cocokkan satu per satu. Tiap langkah menyebut apa yang dikerjakan dan alasannya, supaya cara berpikirnya bisa dipakai untuk soal lain."
+    },
+    {
+     "t": "contoh",
+     "judul": "Meet bidang a ∧ b dengan bidang e₂₃",
+     "soal": "a = e₁ + 2e₂, b = e₂ + e₃. Tentukan arah garis potong bidang A = a ∧ b dengan bidang B = e₂₃.",
+     "langkah": [
+      {
+       "judul": "Bentuk A",
+       "x": "e₁₂: 1·1 − 2·0 = 1; e₂₃: 2·1 − 0·1 = 2; e₃₁: 0·0 − 1·1 = −1. A = e₁₂ + 2e₂₃ − e₃₁."
+      },
+      {
+       "judul": "Dual A* = e₁₂₃A",
+       "x": "e₁₂₃e₁₂ = −e₃, e₁₂₃e₂₃ = −e₁, e₁₂₃e₃₁ = −e₂. A* = −e₃ − 2e₁ + e₂. Ini vektor normal bidang A (cek: a × b = (2, −1, 1), sama dengan arah sebaliknya)."
+      },
+      {
+       "judul": "Inner product vektor basis dengan e₂₃",
+       "x": "Pakai $v\\cdot B = \\tfrac12(vB - Bv)$: e₁ · e₂₃ = 0 (e₁ tidak di bidang e₂₃); e₂ · e₂₃ = ½(e₃ − (−e₃)) = e₃; e₃ · e₂₃ = ½(−e₂ − e₂) = −e₂."
+      },
+      {
+       "judul": "Hitung A* · B",
+       "x": "(−2)(0) + (1)(e₃) + (−1)(−e₂) = e₂ + e₃."
+      },
+      {
+       "judul": "Cek",
+       "x": "Bidang e₂₃ adalah x = 0 dengan normal (1, 0, 0); (0, 1, 1) · (1, 0, 0) = 0. Normal A (2, −1, 1); (0, 1, 1) · (2, −1, 1) = 0. Tegak lurus keduanya, jadi benar arah garis potong."
+      }
+     ],
+     "jawaban": "Garis potong searah e₂ + e₃, yaitu (0, 1, 1)"
+    },
+    {
+     "t": "contoh",
+     "judul": "Mencari b dari B = ab",
+     "soal": "Diketahui a = e₁ + e₂ dan B = ab = 3 + e₁₂. Tentukan b.",
+     "langkah": [
+      {
+       "judul": "Pilih sisi balikan",
+       "x": "b menempel di kanan a, jadi a dibatalkan dari kiri: $b = a^{-1}B$."
+      },
+      {
+       "judul": "Balikan a",
+       "x": "$a^{-1} = \\frac{a}{|a|^2} = \\tfrac12(e_1 + e_2)$."
+      },
+      {
+       "judul": "Kalikan",
+       "x": "$b = \\tfrac12(e_1 + e_2)(3 + e_{12}) = \\tfrac12(3e_1 + 3e_2 + e_1e_{12} + e_2e_{12})$."
+      },
+      {
+       "judul": "Sederhanakan basis",
+       "x": "$e_1e_{12} = e_1e_1e_2 = e_2$; $e_2e_{12} = e_2e_1e_2 = -e_1e_2e_2 = -e_1$. Jadi $b = \\tfrac12(3e_1 + 3e_2 + e_2 - e_1) = \\tfrac12(2e_1 + 4e_2)$."
+      },
+      {
+       "judul": "Cek",
+       "x": "b = e₁ + 2e₂: a · b = 1 + 2 = 3 dan a ∧ b = (1·2 − 1·1)e₁₂ = e₁₂. ab = 3 + e₁₂. Cocok."
+      }
+     ],
+     "jawaban": "b = e₁ + 2e₂"
+    }
+   ]
   }
  ],
  "ringkasan": [

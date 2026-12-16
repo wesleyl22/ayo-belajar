@@ -383,6 +383,51 @@
      "x": "Untuk matriks dengan elemen **riil**, nilai eigen kompleks selalu muncul berpasangan sekawan, dan vektor eigennya juga sekawan. Itulah sebabnya cukup menghitung satu dari pasangan itu."
     }
    ]
+  },
+  {
+   "judul": "Latihan terbimbing: pembahasan langkah demi langkah",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kerjakan dulu soal di bawah tanpa melihat langkahnya, lalu cocokkan satu per satu. Tiap langkah menyebut apa yang dikerjakan dan alasannya, supaya cara berpikirnya bisa dipakai untuk soal lain."
+    },
+    {
+     "t": "contoh",
+     "judul": "Polar, pangkat, pembagian, dan akar",
+     "soal": "(a) Hitung $(1 + i)^8$. (b) Hitung $\\frac{3 + 4i}{1 - 2i}$. (c) Tentukan semua akar $z^4 = -16$.",
+     "langkah": [
+      {
+       "judul": "(a) Ubah ke bentuk eksponen",
+       "x": "|1 + i| = √2, sudutnya 45° (a > 0, kuadran 1). $1 + i = \\sqrt2\\,e^{i\\pi/4}$."
+      },
+      {
+       "judul": "(a) Pangkatkan",
+       "x": "$(\\sqrt2)^8e^{i8\\pi/4} = 16e^{i2\\pi} = 16$. Kenapa bentuk eksponen: panjang dipangkatkan, sudut dikali, tanpa menguraikan 8 kali perkalian."
+      },
+      {
+       "judul": "(b) Kali sekawan penyebut",
+       "x": "$\\frac{(3 + 4i)(1 + 2i)}{(1 - 2i)(1 + 2i)} = \\frac{3 + 6i + 4i + 8i^2}{1 + 4} = \\frac{-5 + 10i}{5}$."
+      },
+      {
+       "judul": "(b) Sederhanakan",
+       "x": "$-1 + 2i$. Ingat i² = −1 memindahkan 8i² ke bagian riil."
+      },
+      {
+       "judul": "(c) Tulis −16 dalam bentuk eksponen",
+       "x": "$-16 = 16e^{i(\\pi + 2\\pi k)}$ karena −16 ada di sumbu riil negatif (sudut 180°)."
+      },
+      {
+       "judul": "(c) Ambil akar keempat",
+       "x": "$z_k = 16^{1/4}e^{i(\\pi + 2\\pi k)/4} = 2e^{i(45° + 90°k)}$, k = 0, 1, 2, 3: sudut 45°, 135°, 225°, 315°."
+      },
+      {
+       "judul": "(c) Ubah ke a + bi",
+       "x": "$2(\\cos45° + i\\sin45°) = \\sqrt2 + \\sqrt2 i$, lalu tanda mengikuti kuadran: $-\\sqrt2 + \\sqrt2 i$, $-\\sqrt2 - \\sqrt2 i$, $\\sqrt2 - \\sqrt2 i$."
+      }
+     ],
+     "jawaban": "(a) 16; (b) −1 + 2i; (c) ±√2 ± √2 i (empat kombinasi tanda)"
+    }
+   ]
   }
  ],
  "ringkasan": [

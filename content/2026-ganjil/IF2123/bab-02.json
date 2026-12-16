@@ -278,6 +278,51 @@
      "x": "**Eigenface** adalah metode pengenalan wajah (dikembangkan Sirovich dan Kirby, dipakai Turk dan Pentland). Setiap citra wajah diubah menjadi vektor, lalu dihitung vektor-vektor eigen dari matriks kovarians wajah-wajah latih. Vektor eigen dengan nilai eigen terbesar (eigenface) menjadi bentuk dasar; setiap wajah didekati sebagai rata-rata wajah ditambah kombinasi linier beberapa eigenface, sehingga dimensinya jauh berkurang sebelum dibandingkan. Idenya sama dengan eigenhead: wajah dalam satu kelompok adalah kombinasi beberapa lusin bentuk primer."
     }
    ]
+  },
+  {
+   "judul": "Latihan terbimbing: pembahasan langkah demi langkah",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kerjakan dulu soal di bawah tanpa melihat langkahnya, lalu cocokkan satu per satu. Tiap langkah menyebut apa yang dikerjakan dan alasannya, supaya cara berpikirnya bisa dipakai untuk soal lain."
+    },
+    {
+     "t": "contoh",
+     "judul": "Diagonalisasi lalu menghitung A⁴",
+     "soal": "Diagonalisasi $A = \\begin{pmatrix}1 & 2\\\\ 2 & 1\\end{pmatrix}$, lalu hitung $A^4$.",
+     "langkah": [
+      {
+       "judul": "Nilai eigen",
+       "x": "$\\det(\\lambda I - A) = (\\lambda - 1)^2 - 4 = (\\lambda - 3)(\\lambda + 1)$, jadi λ = 3 dan λ = −1. Dua nilai eigen berbeda pada matriks 2 × 2 menjamin A dapat didiagonalisasi."
+      },
+      {
+       "judul": "Vektor eigen",
+       "x": "λ = 3: $\\begin{pmatrix}2 & -2\\\\ -2 & 2\\end{pmatrix}\\mathbf{x} = 0 \\Rightarrow x_1 = x_2$, vektor (1, 1). λ = −1: $\\begin{pmatrix}-2 & -2\\\\ -2 & -2\\end{pmatrix}\\mathbf{x} = 0 \\Rightarrow x_1 = -x_2$, vektor (1, −1)."
+      },
+      {
+       "judul": "Susun P dan D",
+       "x": "Kolom P = vektor eigen, diagonal D = nilai eigen dengan urutan yang sama: $P = \\begin{pmatrix}1 & 1\\\\ 1 & -1\\end{pmatrix}$, $D = \\begin{pmatrix}3 & 0\\\\ 0 & -1\\end{pmatrix}$."
+      },
+      {
+       "judul": "Balikan P",
+       "x": "$\\det P = -2$, jadi $P^{-1} = \\tfrac{1}{-2}\\begin{pmatrix}-1 & -1\\\\ -1 & 1\\end{pmatrix} = \\tfrac12\\begin{pmatrix}1 & 1\\\\ 1 & -1\\end{pmatrix}$."
+      },
+      {
+       "judul": "Pangkatkan D saja",
+       "x": "$D^4 = \\operatorname{diag}(3^4, (-1)^4) = \\operatorname{diag}(81, 1)$. Inilah alasan diagonalisasi: memangkatkan angka, bukan matriks."
+      },
+      {
+       "judul": "Kembalikan",
+       "x": "$A^4 = PD^4P^{-1} = \\begin{pmatrix}81 & 1\\\\ 81 & -1\\end{pmatrix}\\cdot\\tfrac12\\begin{pmatrix}1 & 1\\\\ 1 & -1\\end{pmatrix} = \\begin{pmatrix}41 & 40\\\\ 40 & 41\\end{pmatrix}$."
+      },
+      {
+       "judul": "Cek",
+       "x": "Trace $A^4$ = 82 = 3⁴ + (−1)⁴. Det = 41² − 40² = 81 = (3 · (−1))⁴. Cocok."
+      }
+     ],
+     "jawaban": "P = [[1, 1], [1, −1]], D = diag(3, −1), A⁴ = [[41, 40], [40, 41]]"
+    }
+   ]
   }
  ],
  "ringkasan": [

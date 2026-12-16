@@ -266,6 +266,79 @@
      "caption": "Memeriksa hasil rotasi; pyquaternion memakai q = cos(θ/2) + sin(θ/2)û"
     }
    ]
+  },
+  {
+   "judul": "Latihan terbimbing: pembahasan langkah demi langkah",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kerjakan dulu soal di bawah tanpa melihat langkahnya, lalu cocokkan satu per satu. Tiap langkah menyebut apa yang dikerjakan dan alasannya, supaya cara berpikirnya bisa dipakai untuk soal lain."
+    },
+    {
+     "t": "contoh",
+     "judul": "Rotasi searah jarum jam mengelilingi sumbu x",
+     "soal": "Putar p = (0, 1, 1) sejauh 60° **searah** jarum jam mengelilingi sumbu x positif.",
+     "langkah": [
+      {
+       "judul": "Tentukan û dan tanda θ",
+       "x": "û = i (sudah panjang 1). Searah jarum jam berarti θ = −60°, jadi θ/2 = −30°."
+      },
+      {
+       "judul": "Bentuk q dan q⁻¹",
+       "x": "$q = \\cos(-30°) + \\sin(-30°)\\,i = \\tfrac{\\sqrt3}{2} - \\tfrac12 i$, $q^{-1} = \\tfrac{\\sqrt3}{2} + \\tfrac12 i$."
+      },
+      {
+       "judul": "Tulis p",
+       "x": "p = 0 + 0i + 1j + 1k = j + k."
+      },
+      {
+       "judul": "Hitung qp",
+       "x": "$(\\tfrac{\\sqrt3}{2} - \\tfrac12 i)(j + k) = \\tfrac{\\sqrt3}{2}j + \\tfrac{\\sqrt3}{2}k - \\tfrac12 ij - \\tfrac12 ik = \\tfrac{\\sqrt3}{2}j + \\tfrac{\\sqrt3}{2}k - \\tfrac12 k + \\tfrac12 j$ (karena ij = k, ik = −j). Jadi $qp = \\tfrac{\\sqrt3 + 1}{2}j + \\tfrac{\\sqrt3 - 1}{2}k$."
+      },
+      {
+       "judul": "Hitung (qp)q⁻¹",
+       "x": "Tulis a = (√3 + 1)/2, b = (√3 − 1)/2. $(aj + bk)(\\tfrac{\\sqrt3}{2} + \\tfrac12 i) = \\tfrac{\\sqrt3}{2}a\\,j + \\tfrac12 a\\,ji + \\tfrac{\\sqrt3}{2}b\\,k + \\tfrac12 b\\,ki$, dengan ji = −k dan ki = j."
+      },
+      {
+       "judul": "Kumpulkan",
+       "x": "Komponen j: $\\tfrac{\\sqrt3}{2}a + \\tfrac12 b = \\tfrac{3 + \\sqrt3}{4} + \\tfrac{\\sqrt3 - 1}{4} = \\tfrac{1 + \\sqrt3}{2}$. Komponen k: $-\\tfrac12 a + \\tfrac{\\sqrt3}{2}b = -\\tfrac{\\sqrt3 + 1}{4} + \\tfrac{3 - \\sqrt3}{4} = \\tfrac{1 - \\sqrt3}{2}$. Bagian skalar 0, cocok."
+      },
+      {
+       "judul": "Cek",
+       "x": "Panjang tetap: $\\tfrac{(1 + \\sqrt3)^2 + (1 - \\sqrt3)^2}{4} = \\tfrac{8}{4} = 2 = |p|^2$. Komponen x tetap 0 karena sumbunya x."
+      }
+     ],
+     "jawaban": "p′ = (0, (1 + √3)/2, (1 − √3)/2)"
+    },
+    {
+     "t": "contoh",
+     "judul": "Perkalian quaternion dan efek urutan",
+     "soal": "$q_1 = 1 + i + j$, $q_2 = 2 - k$. Hitung $q_1q_2$ dan $q_2q_1$.",
+     "langkah": [
+      {
+       "judul": "Pisahkan skalar dan vektor",
+       "x": "a₁ = 1, v₁ = (1, 1, 0); a₂ = 2, v₂ = (0, 0, −1)."
+      },
+      {
+       "judul": "Bagian skalar",
+       "x": "$a_1a_2 - \\mathbf{v}_1\\cdot\\mathbf{v}_2 = 2 - 0 = 2$."
+      },
+      {
+       "judul": "Hasil kali silang",
+       "x": "$\\mathbf{v}_1\\times\\mathbf{v}_2 = (1\\cdot(-1) - 0\\cdot0,\\ 0\\cdot0 - 1\\cdot(-1),\\ 1\\cdot0 - 1\\cdot0) = (-1, 1, 0)$."
+      },
+      {
+       "judul": "Bagian vektor q₁q₂",
+       "x": "$a_1\\mathbf{v}_2 + a_2\\mathbf{v}_1 + \\mathbf{v}_1\\times\\mathbf{v}_2 = (0, 0, -1) + (2, 2, 0) + (-1, 1, 0) = (1, 3, -1)$."
+      },
+      {
+       "judul": "q₂q₁",
+       "x": "Skalar sama (2). Vektor: hasil kali silang berbalik tanda, jadi $(0, 0, -1) + (2, 2, 0) - (-1, 1, 0) = (3, 1, -1)$."
+      }
+     ],
+     "jawaban": "q₁q₂ = 2 + i + 3j − k; q₂q₁ = 2 + 3i + j − k"
+    }
+   ]
   }
  ],
  "ringkasan": [

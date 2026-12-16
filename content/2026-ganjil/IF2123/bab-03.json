@@ -281,6 +281,79 @@
      "x": "Aplikasi SVD lain: pengolahan citra, machine learning (misalnya reduksi dimensi), computer vision, dan watermarking."
     }
    ]
+  },
+  {
+   "judul": "Latihan terbimbing: pembahasan langkah demi langkah",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kerjakan dulu soal di bawah tanpa melihat langkahnya, lalu cocokkan satu per satu. Tiap langkah menyebut apa yang dikerjakan dan alasannya, supaya cara berpikirnya bisa dipakai untuk soal lain."
+    },
+    {
+     "t": "contoh",
+     "judul": "SVD matriks 2 × 2 dengan cara 1",
+     "soal": "Tentukan SVD dari $A = \\begin{pmatrix}3 & 0\\\\ 4 & 5\\end{pmatrix}$.",
+     "langkah": [
+      {
+       "judul": "Hitung AᵀA",
+       "x": "$A^TA = \\begin{pmatrix}3 & 4\\\\ 0 & 5\\end{pmatrix}\\begin{pmatrix}3 & 0\\\\ 4 & 5\\end{pmatrix} = \\begin{pmatrix}25 & 20\\\\ 20 & 25\\end{pmatrix}$. Kenapa AᵀA: matriks ini simetris, jadi nilai eigennya riil dan tidak negatif."
+      },
+      {
+       "judul": "Nilai eigen AᵀA",
+       "x": "$(\\lambda - 25)^2 - 400 = 0 \\Rightarrow \\lambda - 25 = \\pm 20$, jadi λ₁ = 45, λ₂ = 5 (urut dari terbesar)."
+      },
+      {
+       "judul": "Nilai singular",
+       "x": "$\\sigma_1 = \\sqrt{45} = 3\\sqrt5$, $\\sigma_2 = \\sqrt5$. Σ = diag(3√5, √5), ukurannya sama dengan A."
+      },
+      {
+       "judul": "Vektor singular kanan (V)",
+       "x": "λ = 45: $x_1 = x_2$, dinormalkan $\\mathbf{v}_1 = \\tfrac{1}{\\sqrt2}(1, 1)$. λ = 5: $x_1 = -x_2$, $\\mathbf{v}_2 = \\tfrac{1}{\\sqrt2}(-1, 1)$. Harus dinormalkan karena V ortonormal."
+      },
+      {
+       "judul": "Vektor singular kiri (U)",
+       "x": "$\\mathbf{u}_1 = \\frac{A\\mathbf{v}_1}{\\sigma_1} = \\frac{\\tfrac{1}{\\sqrt2}(3, 9)}{3\\sqrt5} = \\tfrac{1}{\\sqrt{10}}(1, 3)$. $\\mathbf{u}_2 = \\frac{A\\mathbf{v}_2}{\\sigma_2} = \\frac{\\tfrac{1}{\\sqrt2}(-3, 1)}{\\sqrt5} = \\tfrac{1}{\\sqrt{10}}(-3, 1)$. Kenapa pakai rumus ini: tanda u otomatis cocok dengan v."
+      },
+      {
+       "judul": "Cek ortogonal",
+       "x": "u₁ · u₂ = (−3 + 3)/10 = 0 dan panjang masing-masing 1. Cocok."
+      },
+      {
+       "judul": "Tulis hasil",
+       "x": "$A = U\\Sigma V^T$ dengan $U = \\tfrac{1}{\\sqrt{10}}\\begin{pmatrix}1 & -3\\\\ 3 & 1\\end{pmatrix}$, $\\Sigma = \\begin{pmatrix}3\\sqrt5 & 0\\\\ 0 & \\sqrt5\\end{pmatrix}$, $V^T = \\tfrac{1}{\\sqrt2}\\begin{pmatrix}1 & 1\\\\ -1 & 1\\end{pmatrix}$."
+      }
+     ],
+     "jawaban": "σ₁ = 3√5, σ₂ = √5; U = (1/√10)[[1, −3], [3, 1]]; Vᵀ = (1/√2)[[1, 1], [−1, 1]]"
+    },
+    {
+     "t": "contoh",
+     "judul": "SVD tereduksi matriks 3 × 2",
+     "soal": "Tentukan SVD tereduksi dari $A = \\begin{pmatrix}1 & 1\\\\ 0 & 1\\\\ 1 & 0\\end{pmatrix}$.",
+     "langkah": [
+      {
+       "judul": "AᵀA lebih kecil",
+       "x": "A berukuran 3 × 2, jadi AᵀA berukuran 2 × 2 (lebih mudah daripada AAᵀ yang 3 × 3): $A^TA = \\begin{pmatrix}2 & 1\\\\ 1 & 2\\end{pmatrix}$."
+      },
+      {
+       "judul": "Nilai eigen dan singular",
+       "x": "$(\\lambda - 2)^2 - 1 = 0 \\Rightarrow$ λ = 3 dan 1. σ₁ = √3, σ₂ = 1. Dua-duanya tidak nol, jadi rank A = 2."
+      },
+      {
+       "judul": "V",
+       "x": "λ = 3: $\\mathbf{v}_1 = \\tfrac{1}{\\sqrt2}(1, 1)$; λ = 1: $\\mathbf{v}_2 = \\tfrac{1}{\\sqrt2}(1, -1)$."
+      },
+      {
+       "judul": "U₁ (hanya 2 kolom)",
+       "x": "$\\mathbf{u}_1 = \\frac{A\\mathbf{v}_1}{\\sqrt3} = \\frac{\\tfrac{1}{\\sqrt2}(2, 1, 1)}{\\sqrt3} = \\tfrac{1}{\\sqrt6}(2, 1, 1)$; $\\mathbf{u}_2 = A\\mathbf{v}_2 = \\tfrac{1}{\\sqrt2}(0, -1, 1)$. Pada SVD tereduksi kolom ketiga U tidak perlu dicari."
+      },
+      {
+       "judul": "Ukuran",
+       "x": "U₁ 3 × 2, Σ₁ 2 × 2, V₁ 2 × 2. Bentuk ekspansi: $A = \\sqrt3\\,\\mathbf{u}_1\\mathbf{v}_1^T + 1\\cdot\\mathbf{u}_2\\mathbf{v}_2^T$."
+      }
+     ],
+     "jawaban": "σ₁ = √3, σ₂ = 1; U₁ kolom (2, 1, 1)/√6 dan (0, −1, 1)/√2; V = (1/√2)[[1, 1], [1, −1]]"
+    }
+   ]
   }
  ],
  "ringkasan": [
