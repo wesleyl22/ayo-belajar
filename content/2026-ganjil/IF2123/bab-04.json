@@ -343,6 +343,75 @@
      "jawaban": "x₁ = 2, x₂ = −1"
     }
    ]
+  },
+  {
+   "judul": "Latihan terbimbing: pembahasan langkah demi langkah",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kerjakan dulu soal di bawah tanpa melihat langkahnya, lalu cocokkan satu per satu. Tiap langkah menyebut apa yang dikerjakan dan alasannya, supaya cara berpikirnya bisa dipakai untuk soal lain."
+    },
+    {
+     "t": "contoh",
+     "judul": "LU lalu menyelesaikan SPL",
+     "soal": "Faktorkan $A = \\begin{pmatrix}2 & 4 & -2\\\\ 4 & 9 & -3\\\\ -2 & -3 & 7\\end{pmatrix}$ menjadi LU, lalu selesaikan $A\\mathbf{x} = (2, 8, 10)$.",
+     "langkah": [
+      {
+       "judul": "Nolkan kolom 1",
+       "x": "Pivot 2. Baris 2 − 2 · baris 1 (pengali 2), baris 3 − (−1) · baris 1 (pengali −1). Hasil: baris 2 = (0, 1, 1), baris 3 = (0, 1, 5). Pengali dicatat di kolom 1 L."
+      },
+      {
+       "judul": "Nolkan kolom 2",
+       "x": "Pivot 1. Baris 3 − 1 · baris 2: (0, 0, 4). Pengali 1 dicatat di L."
+      },
+      {
+       "judul": "Tulis L dan U",
+       "x": "$L = \\begin{pmatrix}1 & 0 & 0\\\\ 2 & 1 & 0\\\\ -1 & 1 & 1\\end{pmatrix}$, $U = \\begin{pmatrix}2 & 4 & -2\\\\ 0 & 1 & 1\\\\ 0 & 0 & 4\\end{pmatrix}$. Cek satu elemen: baris 3 L kali kolom 3 U = 2 + 1 + 4 = 7. Cocok."
+      },
+      {
+       "judul": "Ly = b (maju)",
+       "x": "y₁ = 2; 2y₁ + y₂ = 8 → y₂ = 4; −y₁ + y₂ + y₃ = 10 → y₃ = 8."
+      },
+      {
+       "judul": "Ux = y (mundur)",
+       "x": "4x₃ = 8 → x₃ = 2; x₂ + x₃ = 4 → x₂ = 2; 2x₁ + 4x₂ − 2x₃ = 2 → x₁ = −1."
+      },
+      {
+       "judul": "Bonus determinan",
+       "x": "det A = 2 · 1 · 4 = 8 (tanpa pertukaran baris)."
+      }
+     ],
+     "jawaban": "x = (−1, 2, 2); det A = 8"
+    },
+    {
+     "t": "contoh",
+     "judul": "QR dengan Gram-Schmidt",
+     "soal": "Dekomposisi $A = \\begin{pmatrix}1 & 1\\\\ 1 & 0\\\\ 0 & 1\\end{pmatrix}$ menjadi QR.",
+     "langkah": [
+      {
+       "judul": "Kolom pertama",
+       "x": "$\\mathbf{a}_1 = (1, 1, 0)$, panjang √2, jadi $\\mathbf{e}_1 = \\tfrac{1}{\\sqrt2}(1, 1, 0)$."
+      },
+      {
+       "judul": "Buang bayangan kolom kedua",
+       "x": "$\\mathbf{a}_2\\cdot\\mathbf{e}_1 = \\tfrac{1}{\\sqrt2}$. $\\mathbf{u}_2 = \\mathbf{a}_2 - (\\mathbf{a}_2\\cdot\\mathbf{e}_1)\\mathbf{e}_1 = (1, 0, 1) - \\tfrac12(1, 1, 0) = (\\tfrac12, -\\tfrac12, 1)$. Kenapa: bagian yang searah e₁ dibuang supaya sisanya tegak lurus."
+      },
+      {
+       "judul": "Normalkan",
+       "x": "$|\\mathbf{u}_2| = \\sqrt{\\tfrac14 + \\tfrac14 + 1} = \\sqrt{\\tfrac32}$, jadi $\\mathbf{e}_2 = \\tfrac{1}{\\sqrt6}(1, -1, 2)$."
+      },
+      {
+       "judul": "Isi R",
+       "x": "$R = \\begin{pmatrix}\\mathbf{a}_1\\cdot\\mathbf{e}_1 & \\mathbf{a}_2\\cdot\\mathbf{e}_1\\\\ 0 & \\mathbf{a}_2\\cdot\\mathbf{e}_2\\end{pmatrix} = \\begin{pmatrix}\\sqrt2 & \\tfrac{\\sqrt2}{2}\\\\ 0 & \\tfrac{\\sqrt6}{2}\\end{pmatrix}$."
+      },
+      {
+       "judul": "Ukuran",
+       "x": "Q 3 × 2 (kolom e₁, e₂), R 2 × 2 segitiga atas. Cek: e₁ · e₂ = (1 − 1 + 0)/√12 = 0."
+      }
+     ],
+     "jawaban": "Q = [e₁ e₂] dengan e₁ = (1, 1, 0)/√2, e₂ = (1, −1, 2)/√6; R = [[√2, √2/2], [0, √6/2]]"
+    }
+   ]
   }
  ],
  "ringkasan": [

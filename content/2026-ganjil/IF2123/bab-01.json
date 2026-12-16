@@ -258,6 +258,51 @@
      "x": "Nilai dan vektor eigen dipakai di grafika komputer, fisika (getaran mekanis, aliran panas, mekanika kuantum), dinamika populasi di biologi, sistem pendukung keputusan, dan ekonomi. Dua contoh konkretnya (AHP dan eigenface) dibahas di [[bab-02]]."
     }
    ]
+  },
+  {
+   "judul": "Latihan terbimbing: pembahasan langkah demi langkah",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kerjakan dulu soal di bawah tanpa melihat langkahnya, lalu cocokkan satu per satu. Tiap langkah menyebut apa yang dikerjakan dan alasannya, supaya cara berpikirnya bisa dipakai untuk soal lain."
+    },
+    {
+     "t": "contoh",
+     "judul": "Nilai eigen kembar pada matriks 3 × 3",
+     "soal": "Tentukan nilai eigen dan basis setiap ruang eigen dari $A = \\begin{pmatrix}3 & 0 & 0\\\\ 0 & 2 & 1\\\\ 0 & 1 & 2\\end{pmatrix}$.",
+     "langkah": [
+      {
+       "judul": "Bentuk λI − A",
+       "x": "$\\lambda I - A = \\begin{pmatrix}\\lambda - 3 & 0 & 0\\\\ 0 & \\lambda - 2 & -1\\\\ 0 & -1 & \\lambda - 2\\end{pmatrix}$. Diagonal dikurangi, elemen lain hanya berganti tanda."
+      },
+      {
+       "judul": "Hitung determinan",
+       "x": "Ekspansi kofaktor sepanjang baris 1 karena dua elemennya nol: $\\det = (\\lambda - 3)\\big[(\\lambda - 2)^2 - 1\\big]$. Kenapa baris 1: makin banyak nol, makin sedikit determinan kecil yang dihitung."
+      },
+      {
+       "judul": "Faktorkan",
+       "x": "$(\\lambda - 2)^2 - 1 = (\\lambda - 2 - 1)(\\lambda - 2 + 1) = (\\lambda - 3)(\\lambda - 1)$. Jadi $\\det = (\\lambda - 3)^2(\\lambda - 1) = 0$: λ = 3 (kembar dua) dan λ = 1."
+      },
+      {
+       "judul": "Cek cepat",
+       "x": "Jumlah nilai eigen 3 + 3 + 1 = 7 = trace A (3 + 2 + 2). Hasil kali 9 = det A (3 · (4 − 1)). Cocok, jadi lanjut."
+      },
+      {
+       "judul": "Ruang eigen λ = 3",
+       "x": "$3I - A = \\begin{pmatrix}0 & 0 & 0\\\\ 0 & 1 & -1\\\\ 0 & -1 & 1\\end{pmatrix}$. Hanya satu persamaan: $x_2 - x_3 = 0$. x₁ dan x₃ bebas: misal x₁ = s, x₃ = t, maka x₂ = t. $\\mathbf{x} = s(1, 0, 0) + t(0, 1, 1)$."
+      },
+      {
+       "judul": "Ruang eigen λ = 1",
+       "x": "$I - A = \\begin{pmatrix}-2 & 0 & 0\\\\ 0 & -1 & -1\\\\ 0 & -1 & -1\\end{pmatrix}$: $x_1 = 0$ dan $x_2 + x_3 = 0$. Misal x₃ = t: $\\mathbf{x} = t(0, -1, 1)$."
+      },
+      {
+       "judul": "Tulis basis",
+       "x": "Vektor di depan tiap parameter adalah basis. Banyak parameter bebas (2 untuk λ = 3) menentukan banyak vektor basis."
+      }
+     ],
+     "jawaban": "λ = 3: basis {(1, 0, 0), (0, 1, 1)}; λ = 1: basis {(0, −1, 1)}"
+    }
+   ]
   }
  ],
  "ringkasan": [

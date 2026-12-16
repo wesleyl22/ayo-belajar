@@ -335,6 +335,47 @@
      "jawaban": "P(1, 3)"
     }
    ]
+  },
+  {
+   "judul": "Latihan terbimbing: pembahasan langkah demi langkah",
+   "blok": [
+    {
+     "t": "p",
+     "x": "Kerjakan dulu soal di bawah tanpa melihat langkahnya, lalu cocokkan satu per satu. Tiap langkah menyebut apa yang dikerjakan dan alasannya, supaya cara berpikirnya bisa dipakai untuk soal lain."
+    },
+    {
+     "t": "contoh",
+     "judul": "Luas segitiga di R³ dengan bivektor",
+     "soal": "Hitung luas segitiga dengan titik sudut A(1, 0, 0), B(0, 2, 0), C(0, 0, 3).",
+     "langkah": [
+      {
+       "judul": "Ambil dua sisi dari titik yang sama",
+       "x": "$\\mathbf{u} = B - A = (-1, 2, 0)$, $\\mathbf{w} = C - A = (-1, 0, 3)$."
+      },
+      {
+       "judul": "Koefisien e₁₂",
+       "x": "$u_1w_2 - u_2w_1 = (-1)(0) - (2)(-1) = 2$."
+      },
+      {
+       "judul": "Koefisien e₂₃",
+       "x": "$u_2w_3 - u_3w_2 = 2\\cdot3 - 0\\cdot0 = 6$."
+      },
+      {
+       "judul": "Koefisien e₃₁",
+       "x": "$u_3w_1 - u_1w_3 = 0\\cdot(-1) - (-1)\\cdot3 = 3$. Perhatikan urutannya: indeks 3 dulu, lalu 1."
+      },
+      {
+       "judul": "Luas jajaran genjang",
+       "x": "$|\\mathbf{u}\\wedge\\mathbf{w}| = \\sqrt{2^2 + 6^2 + 3^2} = \\sqrt{49} = 7$."
+      },
+      {
+       "judul": "Luas segitiga",
+       "x": "Setengahnya: 7/2. Cek: u × w = (6, 3, 2) punya komponen sama dengan koefisien (e₂₃, e₃₁, e₁₂)."
+      }
+     ],
+     "jawaban": "u ∧ w = 2e₁₂ + 6e₂₃ + 3e₃₁; luas = 7/2"
+    }
+   ]
   }
  ],
  "ringkasan": [
