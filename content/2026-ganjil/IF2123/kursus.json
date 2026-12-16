@@ -175,6 +175,19 @@
    "catatan": "Basis ruang eigen = vektor-vektor di depan parameter bebas. det(A) = λ₁λ₂⋯λₙ, tr(A) = λ₁ + ⋯ + λₙ."
   },
   {
+   "t": "list",
+   "judul": "Teori yang perlu diingat",
+   "items": [
+    "Definisi: Ax = λx dengan x **tidak nol**; λ boleh 0, tetapi x tidak boleh vektor nol.",
+    "Ruang eigen E(λ) = semua solusi (λI − A)x = 0, termasuk vektor nol; basisnya boleh kelipatan apa pun yang tidak nol.",
+    "A punya balikan ⇔ 0 bukan nilai eigen ⇔ det A ≠ 0 ⇔ Ax = 0 hanya solusi trivial ⇔ kolom-kolom A bebas linier.",
+    "det A = hasil kali nilai eigen, tr A = jumlah nilai eigen (dihitung dengan kembarnya).",
+    "Nilai eigen matriks segitiga atau diagonal = elemen diagonalnya.",
+    "Nilai eigen A ≠ nilai eigen bentuk eselonnya (OBE mengubah polinom karakteristik).",
+    "Matriks riil bisa punya nilai eigen kompleks (misalnya rotasi 90°: λ = ±i), dan nilai eigen kompleksnya selalu berpasangan sekawan."
+   ]
+  },
+  {
    "t": "h",
    "x": "2. Diagonalisasi"
   },
@@ -194,6 +207,17 @@
    ],
    "kapan": "Soal diagonalisasi dan perpangkatan matriks",
    "catatan": "Kolom P = vektor eigen bebas linier; diagonal D = nilai eigen dengan urutan yang sama. Perlu n vektor eigen bebas linier."
+  },
+  {
+   "t": "list",
+   "judul": "Teori yang perlu diingat",
+   "items": [
+    "A dapat didiagonalisasi ⇔ punya n vektor eigen bebas linier. n nilai eigen berbeda ⇒ pasti dapat didiagonalisasi (kebalikannya tidak berlaku).",
+    "D = P⁻¹AP, bukan PAP⁻¹; urutan kolom P harus sama dengan urutan nilai eigen di D. P tidak unik.",
+    "Matriks mirip (B = P⁻¹AP) berbagi determinan, rank, nullity, trace, polinom karakteristik, dan nilai eigen, tetapi vektor eigennya bisa berbeda.",
+    "Matriks simetris: nilai eigen riil, vektor eigen dari nilai eigen berbeda saling ortogonal, dapat didiagonalisasi ortogonal A = PDPᵀ (P⁻¹ = Pᵀ).",
+    "AHP: bobot = vektor eigen λmaks yang dinormalkan (jumlah 1); CI = (λmaks − n)/(n − 1); CR = CI/RI, konsisten bila CR < 10%; konsisten sempurna ⇔ λmaks = n."
+   ]
   },
   {
    "t": "h",
@@ -245,6 +269,18 @@
    ]
   },
   {
+   "t": "list",
+   "judul": "Teori yang perlu diingat",
+   "items": [
+    "Matriks ortonormal: kolom saling tegak lurus dan panjang 1, QᵀQ = I; untuk Q persegi, Q⁻¹ = Qᵀ dan det Q = ±1.",
+    "AᵀA (n × n) dan AAᵀ (m × m) simetris, nilai eigennya ≥ 0, dan nilai eigen tidak nolnya sama.",
+    "Nilai singular = akar nilai eigen AᵀA, diurut menurun; banyak σ tidak nol = rank A.",
+    "SVD ada untuk **setiap** matriks m × n (berbeda dengan diagonalisasi). |det A| = σ₁⋯σₙ untuk A persegi.",
+    "Pada cara 1 (uᵢ = Avᵢ/σᵢ) tanda u mengikuti v; pada cara 2 (U dari AAᵀ) tanda bisa tidak cocok dan harus dicek.",
+    "Aproksimasi rank r: simpan r suku σᵢuᵢvᵢᵀ, butuh r(m + n + 1) angka; nilai singular kecil = detail halus."
+   ]
+  },
+  {
    "t": "h",
    "x": "4. Dekomposisi LU dan QR"
   },
@@ -266,6 +302,39 @@
      "A m × n: Q m × n, R n × n",
      "Q kolom ortonormal (Gram-Schmidt), R segitiga atas berisi aⱼ · eᵢ; Rx = Qᵀb; tidak unik"
     ]
+   ]
+  },
+  {
+   "t": "rumus",
+   "nama": "QR untuk least squares",
+   "tex": "\\min_x\\|A\\mathbf{x} - \\mathbf{b}\\|^2:\\quad R\\mathbf{x} = Q^T\\mathbf{b}",
+   "simbol": [
+    [
+     "A",
+     "m × n dengan m > n, kolom bebas linier"
+    ],
+    [
+     "Q",
+     "m × n, kolom ortonormal"
+    ],
+    [
+     "R",
+     "n × n segitiga atas"
+    ]
+   ],
+   "kapan": "SPL dengan persamaan lebih banyak dari variabel (soal QR 4 × 3 di UAS 2025)",
+   "catatan": "Langkah: Gram-Schmidt untuk Q, isi R dengan aⱼ · eᵢ, hitung Qᵀb, lalu penyulihan mundur. Hasilnya solusi kuadrat terkecil, belum tentu memenuhi Ax = b persis."
+  },
+  {
+   "t": "list",
+   "judul": "Teori yang perlu diingat",
+   "items": [
+    "LU hanya untuk matriks persegi, dan tidak semua matriks persegi bisa (bisa gagal bila pivot nol tanpa baris pengganti).",
+    "Diagonal L bernilai 1; L menyimpan pengali OBE. Pertukaran baris dilakukan juga pada b dan pada pengali di L, dan setiap pertukaran mengalikan determinan dengan −1.",
+    "Crout: samakan LU = A elemen demi elemen, urut baris U lalu kolom L.",
+    "Keuntungan LU: faktorisasi sekali, lalu tiap b baru cukup dua penyulihan.",
+    "QR: kolom A harus bebas linier; R = QᵀA segitiga atas; Q tidak unik karena tanda tiap kolom bisa dibalik.",
+    "A m × n (m > n): Q m × n bukan persegi, sehingga QᵀQ = I tetapi QQᵀ ≠ I."
    ]
   },
   {
@@ -307,6 +376,17 @@
    "catatan": "Mengalikan dengan i memutar 90°; dengan e^(iφ) memutar φ. Hasil kali titik kompleks: u · v = u₁v̄₁ + ⋯ + uₙv̄ₙ."
   },
   {
+   "t": "list",
+   "judul": "Teori yang perlu diingat",
+   "items": [
+    "z = a + bi, z* = a − bi; zz* = |z|² riil; sekawan = cermin terhadap sumbu riil.",
+    "Sudut di kuadran 2 dan 3: θ = 180° + tan⁻¹(b/a); di kuadran 4 bisa ditulis negatif atau 360° − |θ|.",
+    "Kalikan dengan i = putar 90° berlawanan jarum jam; dengan e^(iφ) = putar φ.",
+    "z₁*z₂ = (a₁a₂ + b₁b₂) + (a₁b₂ − b₁a₂)i: bagian riil = dot product, bagian imajiner = luas bertanda.",
+    "Hasil kali titik di ℂⁿ memakai sekawan (u · v = Σuᵢv̄ᵢ) supaya |u|² = u · u riil dan ≥ 0; u · v = conj(v · u)."
+   ]
+  },
+  {
    "t": "h",
    "x": "6. Quaternion dan rotasi 3D"
   },
@@ -341,6 +421,36 @@
   },
   {
    "t": "rumus",
+   "nama": "Sekawan, norma, balikan",
+   "tex": "q^* = a - bi - cj - dk,\\quad |q| = \\sqrt{a^2 + b^2 + c^2 + d^2},\\quad qq^* = q^*q = |q|^2,\\quad q^{-1} = \\frac{q^*}{|q|^2}",
+   "simbol": [
+    [
+     "q*",
+     "sekawan: tanda bagian vektor dibalik"
+    ],
+    [
+     "|q|",
+     "norma = panjang q sebagai vektor 4 dimensi"
+    ]
+   ],
+   "kapan": "Soal norma dan invers quaternion, serta membentuk q⁻¹ untuk rotasi",
+   "catatan": "Bagi dengan |q|², bukan |q|. Untuk q satuan (|q| = 1), q⁻¹ = q*. Norma multiplikatif: |q₁q₂| = |q₁||q₂|, berguna untuk mengecek hasil perkalian."
+  },
+  {
+   "t": "rumus",
+   "nama": "Hasil kali dua quaternion murni",
+   "tex": "uv = -\\mathbf{u}\\cdot\\mathbf{v} + \\mathbf{u}\\times\\mathbf{v}",
+   "simbol": [
+    [
+     "u, v",
+     "quaternion murni (bagian skalar 0)"
+    ]
+   ],
+   "kapan": "Pilihan ganda sifat quaternion",
+   "catatan": "Umumnya hasilnya tidak murni (ada skalar −u · v); murni hanya bila u ⊥ v. Kuadrat quaternion murni satuan = −1, dan i² = j² = k² = −1 (bukan 1)."
+  },
+  {
+   "t": "rumus",
    "nama": "Rotasi",
    "tex": "p' = q\\,p\\,q^{-1},\\quad q = \\cos\\tfrac{\\theta}{2} + \\sin\\tfrac{\\theta}{2}\\,\\hat{\\mathbf u},\\quad q^{-1} = \\cos\\tfrac{\\theta}{2} - \\sin\\tfrac{\\theta}{2}\\,\\hat{\\mathbf u}",
    "simbol": [
@@ -358,6 +468,19 @@
     ]
    ],
    "kapan": "Setiap soal rotasi titik atau vektor di R³"
+  },
+  {
+   "t": "rumus",
+   "nama": "Jalan pintas rotasi 180°",
+   "tex": "\\theta = 180^\\circ:\\ q = \\hat{\\mathbf u}\\ (\\text{murni}),\\qquad \\mathbf{v}' = 2(\\mathbf{v}\\cdot\\hat{\\mathbf u})\\hat{\\mathbf u} - \\mathbf{v}",
+   "simbol": [
+    [
+     "û",
+     "sumbu yang dinormalkan"
+    ]
+   ],
+   "kapan": "Memeriksa hasil rotasi 180°; di ujian tetap tulis langkah qvq⁻¹",
+   "catatan": "Contoh UAS 2025: v = (1, 2, −1), u = (1, 1, 0). û = (1, 1, 0)/√2, v · û = 3/√2, jadi v′ = 3(1, 1, 0) − (1, 2, −1) = (2, 1, 1)."
   },
   {
    "t": "langkah",
@@ -403,6 +526,17 @@
    "x": "Memakai θ di dalam cos dan sin (harus θ/2), lupa menormalkan sumbu, menukar urutan qpq⁻¹, dan salah tanda ji = −k."
   },
   {
+   "t": "list",
+   "judul": "Teori yang perlu diingat",
+   "items": [
+    "Quaternion = skalar + vektor (a, v). Quaternion murni: a = 0. Quaternion satuan: |q| = 1.",
+    "Hamilton (1843) menemukan quaternion; aturan i² = j² = k² = ijk = −1.",
+    "Perkalian tidak komutatif karena suku v₁ × v₂; q₁q₂ − q₂q₁ = 2(v₁ × v₂). Penjumlahan tetap komutatif.",
+    "Rotasi 3D: p′ = qpq⁻¹ dengan q satuan; hasilnya selalu quaternion murni dan panjang p tidak berubah.",
+    "q dan −q menghasilkan rotasi yang sama; menggabungkan dua rotasi: q = q₂q₁ (rotasi q₁ dulu, lalu q₂)."
+   ]
+  },
+  {
    "t": "h",
    "x": "7. Outer product dan bivektor"
   },
@@ -435,6 +569,31 @@
    ],
    "kapan": "Soal volume paralelepipedum dan pilihan ganda banyak bivektor atau trivektor",
    "catatan": "Vektor yang muncul dua kali membuat hasil outer product nol."
+  },
+  {
+   "t": "rumus",
+   "nama": "Luas, bayangan, dan volume",
+   "tex": "\\text{luas jajaran genjang} = |a\\wedge b| = \\sqrt{c_{12}^2 + c_{23}^2 + c_{31}^2},\\quad \\text{bayangan pada } e_{12} = |c_{12}|,\\quad \\text{volume} = |a\\wedge b\\wedge c|",
+   "simbol": [
+    [
+     "c₁₂, c₂₃, c₃₁",
+     "koefisien a ∧ b"
+    ]
+   ],
+   "kapan": "Soal luas jajaran genjang, luas bayangan pada bidang basis, dan volume parallelepiped",
+   "catatan": "Luas segitiga = setengah luas jajaran genjang. Volume 0 berarti ketiga vektor koplanar. Proyeksi a ∧ b pada bidang e₂ ∧ e₃ = c₂₃ e₂₃ (dengan tandanya)."
+  },
+  {
+   "t": "list",
+   "judul": "Teori yang perlu diingat",
+   "items": [
+    "Grassmann memperkenalkan outer product. a ∧ b adalah bivektor: bidang berorientasi, bukan vektor.",
+    "|a ∧ b| = |a||b| sin θ = luas jajaran genjang = |a × b|.",
+    "Sifat: a ∧ b = −b ∧ a, a ∧ a = 0, distributif; vektor yang muncul dua kali membuat hasil 0 (e₁ ∧ e₂ ∧ e₁ = 0).",
+    "Di R³, koefisien (e₂₃, e₃₁, e₁₂) dari a ∧ b sama dengan komponen (x, y, z) dari a × b.",
+    "Banyak k-vektor basis di Rⁿ: C(n, k). R³: 3 vektor, 3 bivektor, 1 trivektor. R⁴: 6 bivektor. R⁵: 10 trivektor.",
+    "Luas segitiga ABC = ½|(b − a) ∧ (c − a)|; volume a ∧ b ∧ c = det[a; b; c] e₁₂₃ (0 berarti koplanar)."
+   ]
   },
   {
    "t": "h",
@@ -544,6 +703,119 @@
     ]
    ],
    "kapan": "Pilihan ganda hubungan aljabar geometri dengan aljabar vektor dan bilangan kompleks"
+  },
+  {
+   "t": "rumus",
+   "nama": "Vektor dengan bivektor",
+   "tex": "a\\cdot B = \\tfrac12(aB - Ba) = -B\\cdot a,\\quad a\\wedge B = \\tfrac12(aB + Ba) = B\\wedge a,\\quad a\\cdot(b\\wedge c) = (a\\cdot b)c - (a\\cdot c)b",
+   "simbol": [
+    [
+     "a",
+     "vektor"
+    ],
+    [
+     "B",
+     "bivektor, misalnya b ∧ c"
+    ]
+   ],
+   "kapan": "Pilihan ganda rumus inner dan outer product vektor–bivektor",
+   "catatan": "Inner product vektor–bivektor antikomutatif, outer product-nya komutatif; tanda di sini kebalikan dari vektor–vektor (a · b = b · a, a ∧ b = −b ∧ a)."
+  },
+  {
+   "t": "rumus",
+   "nama": "Efek e₁₂a dan ae₁₂ di R³",
+   "tex": "ae_{12} = -a_2e_1 + a_1e_2 + a_3e_{123},\\qquad e_{12}a = a_2e_1 - a_1e_2 + a_3e_{123}",
+   "simbol": [
+    [
+     "a",
+     "a₁e₁ + a₂e₂ + a₃e₃"
+    ]
+   ],
+   "kapan": "Pilihan ganda tentang arti geometris perkalian dengan bivektor",
+   "catatan": "Keduanya memutar proyeksi a pada bidang e₁e₂ sejauh 90°: ae₁₂ berlawanan jarum jam, e₁₂a searah jarum jam. Bagian a₃e₁₂₃ adalah volume dengan alas e₁ ∧ e₂ dan tinggi a₃."
+  },
+  {
+   "t": "rumus",
+   "nama": "Rotor di R³",
+   "tex": "R = \\cos\\tfrac{\\theta}{2} - B\\sin\\tfrac{\\theta}{2},\\qquad \\tilde R = \\cos\\tfrac{\\theta}{2} + B\\sin\\tfrac{\\theta}{2},\\qquad \\mathbf{v}' = R\\,\\mathbf{v}\\,\\tilde R",
+   "simbol": [
+    [
+     "B",
+     "bivektor satuan bidang putar, misalnya e₁₂"
+    ],
+    [
+     "R̃",
+     "reverse: urutan vektor basis dibalik, sehingga tanda bivektor berubah"
+    ],
+    [
+     "θ",
+     "besar sudut putar"
+    ]
+   ],
+   "kapan": "Soal rotor: reverse, hasil rotasi, besar dan arah rotasi",
+   "catatan": "Dengan B = e₁₂, rotasi terjadi di bidang e₁e₂ sejauh θ dari arah e₁ ke e₂ (berlawanan jarum jam dilihat dari e₃). Panjang vektor tidak berubah. Sama seperti quaternion, sudut di dalam rotor adalah θ/2."
+  },
+  {
+   "t": "contoh",
+   "judul": "Rotor memutar e₁ (pola soal UAS 2025)",
+   "soal": "$R = \\cos\\tfrac{\\theta}{2} - e_{12}\\sin\\tfrac{\\theta}{2}$ dan $\\mathbf{v} = e_1$. Tentukan $\\tilde R$, $\\mathbf{v}'$, dan jelaskan rotasinya.",
+   "langkah": [
+    {
+     "judul": "Reverse",
+     "x": "$\\widetilde{e_{12}} = e_{21} = -e_{12}$, jadi $\\tilde R = \\cos\\tfrac{\\theta}{2} + e_{12}\\sin\\tfrac{\\theta}{2}$. Tulis c = cos(θ/2), s = sin(θ/2)."
+    },
+    {
+     "judul": "Hitung Rv",
+     "x": "$(c - s e_{12})e_1 = ce_1 - s\\,e_{12}e_1 = ce_1 + se_2$ (karena $e_{12}e_1 = e_1e_2e_1 = -e_2$)."
+    },
+    {
+     "judul": "Hitung (Rv)R̃",
+     "x": "$(ce_1 + se_2)(c + se_{12}) = c^2e_1 + cs\\,e_1e_{12} + cs\\,e_2 + s^2e_2e_{12} = c^2e_1 + cs\\,e_2 + cs\\,e_2 - s^2e_1$ (karena $e_1e_{12} = e_2$, $e_2e_{12} = -e_1$)."
+    },
+    {
+     "judul": "Pakai identitas sudut ganda",
+     "x": "$c^2 - s^2 = \\cos\\theta$ dan $2cs = \\sin\\theta$, jadi $\\mathbf{v}' = \\cos\\theta\\,e_1 + \\sin\\theta\\,e_2$."
+    },
+    {
+     "judul": "Jelaskan",
+     "x": "Besar rotasi θ, bidang rotasi e₁ ∧ e₂, arah dari e₁ ke e₂ (berlawanan jarum jam dilihat dari sumbu e₃ positif), panjang vektor tetap |v′| = 1."
+    }
+   ],
+   "jawaban": "R̃ = cos(θ/2) + e₁₂ sin(θ/2); v′ = cos θ e₁ + sin θ e₂; rotasi θ di bidang e₁e₂, berlawanan jarum jam, panjang tetap 1"
+  },
+  {
+   "t": "tabel",
+   "kepala": [
+    "Tokoh",
+    "Sumbangan"
+   ],
+   "baris": [
+    [
+     "William Rowan Hamilton",
+     "quaternion (1843)"
+    ],
+    [
+     "Hermann Grassmann",
+     "outer product (aljabar eksterior)"
+    ],
+    [
+     "William Kingdon Clifford",
+     "perkalian geometri: menggabungkan dot dan outer product"
+    ]
+   ],
+   "caption": "Pernah ditanyakan di pilihan ganda UAS 2025"
+  },
+  {
+   "t": "list",
+   "judul": "Teori yang perlu diingat",
+   "items": [
+    "Clifford memperkenalkan perkalian geometri ab = a · b + a ∧ b, yang menggabungkan dot dan outer product; |ab| = |a||b|.",
+    "Grade: skalar 0, vektor 1, bivektor 2, trivektor 3. Multivektor = jumlah beberapa grade.",
+    "Pseudoskalar I = e₁₂ (R²) atau e₁₂₃ (R³); I² = −1. Di R³, I komutatif dengan semua elemen; di R², aI = −Ia.",
+    "Di R², skalar + bivektor (a + be₁₂) berperilaku seperti bilangan kompleks; di R³, skalar + bivektor berperilaku seperti quaternion dengan tanda hasil kali berbalik.",
+    "Vektor × trivektor → bivektor; bivektor × trivektor → vektor; keduanya komutatif.",
+    "Dual A* = IA mengubah bidang menjadi normalnya; meet A ∩ B = A* · B memberi arah garis potong, tandanya bergantung urutan."
+   ]
   },
   {
    "t": "h",
@@ -659,6 +931,58 @@
     ],
     [
      "Hasil rotasi qpq⁻¹ selalu quaternion murni",
+     "benar"
+    ],
+    [
+     "Nilai eigen AᵀA adalah nilai singular A",
+     "salah: nilai singular adalah akarnya"
+    ],
+    [
+     "AᵀA selalu simetris",
+     "benar"
+    ],
+    [
+     "Setiap matriks n × n dapat didiagonalisasi secara ortogonal",
+     "salah: hanya matriks simetris"
+    ],
+    [
+     "det(A) = σ₁σ₂⋯σₙ",
+     "salah: |det A| = σ₁σ₂⋯σₙ, karena det U dan det V bisa −1"
+    ],
+    [
+     "Setiap matriks persegi dapat difaktorkan LU",
+     "salah"
+    ],
+    [
+     "Bila A = LU dengan diagonal L bernilai 1, maka det A = det U",
+     "benar"
+    ],
+    [
+     "Polinom karakteristik λ² + 1 berarti A punya balikan",
+     "benar: 0 bukan akar, det A = 1"
+    ],
+    [
+     "Bila 0 nilai eigen A, kolom-kolom A bebas linier",
+     "salah: justru bergantung linier"
+    ],
+    [
+     "i² = j² = k² = 1",
+     "salah: −1"
+    ],
+    [
+     "Bila q⁻¹ = q*, maka |q|² = 1",
+     "benar"
+    ],
+    [
+     "Hasil kali dua quaternion murni selalu murni",
+     "salah: ada skalar −u · v"
+    ],
+    [
+     "B · a = ½(aB − Ba)",
+     "salah: itu a · B; B · a = ½(Ba − aB)"
+    ],
+    [
+     "a ∧ B = ½(aB + Ba)",
      "benar"
     ]
    ]
