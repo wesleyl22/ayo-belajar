@@ -145,5 +145,529 @@
    ]
   }
  ],
- "rencana": true
+ "rencana": true,
+ "cheatsheet": [
+  {
+   "t": "box",
+   "jenis": "penting",
+   "judul": "Cara memakai halaman ini",
+   "x": "Buka halaman ini di samping soal latihan. Urutannya mengikuti bab 1 sampai 8. Tipe uraian UAS yang paling sering keluar: rotasi quaternion (bagian 6), perkalian geometri dan balikan serta meet (bagian 8), lalu SVD atau eigen (bagian 1 dan 3). Ujian tanpa kalkulator: biarkan √2, √3 dalam bentuk akar."
+  },
+  {
+   "t": "h",
+   "x": "1. Nilai eigen dan vektor eigen"
+  },
+  {
+   "t": "rumus",
+   "nama": "Nilai dan vektor eigen",
+   "tex": "\\det(\\lambda I - A) = 0,\\qquad (\\lambda I - A)\\mathbf{x} = \\mathbf{0}",
+   "simbol": [
+    [
+     "λ",
+     "nilai eigen"
+    ],
+    [
+     "x",
+     "vektor eigen, tidak nol"
+    ]
+   ],
+   "kapan": "Langkah pertama soal eigen, diagonalisasi, dan SVD",
+   "catatan": "Basis ruang eigen = vektor-vektor di depan parameter bebas. det(A) = λ₁λ₂⋯λₙ, tr(A) = λ₁ + ⋯ + λₙ."
+  },
+  {
+   "t": "h",
+   "x": "2. Diagonalisasi"
+  },
+  {
+   "t": "rumus",
+   "nama": "Diagonalisasi",
+   "tex": "A = PDP^{-1},\\quad D = P^{-1}AP,\\quad A^k = PD^kP^{-1}",
+   "simbol": [
+    [
+     "P",
+     "matriks vektor eigen"
+    ],
+    [
+     "D",
+     "matriks diagonal nilai eigen"
+    ]
+   ],
+   "kapan": "Soal diagonalisasi dan perpangkatan matriks",
+   "catatan": "Kolom P = vektor eigen bebas linier; diagonal D = nilai eigen dengan urutan yang sama. Perlu n vektor eigen bebas linier."
+  },
+  {
+   "t": "h",
+   "x": "3. Singular value decomposition (SVD)"
+  },
+  {
+   "t": "rumus",
+   "nama": "SVD",
+   "tex": "A = U\\Sigma V^T,\\qquad \\sigma_i = \\sqrt{\\lambda_i(A^TA)},\\qquad \\mathbf{u}_i = \\frac{A\\mathbf{v}_i}{\\sigma_i}",
+   "simbol": [
+    [
+     "U",
+     "m × m, vektor eigen AAᵀ yang dinormalkan"
+    ],
+    [
+     "Σ",
+     "m × n, σ₁ ≥ σ₂ ≥ … di diagonal"
+    ],
+    [
+     "V",
+     "n × n, vektor eigen AᵀA yang dinormalkan"
+    ]
+   ],
+   "kapan": "Soal faktorisasi SVD, nilai singular, atau bentuk tereduksi"
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "AᵀA",
+     "x": "Hitung AᵀA (n × n), nilai eigen, dan vektor eigennya. Urutkan dari λ terbesar."
+    },
+    {
+     "judul": "V",
+     "x": "Normalkan vektor eigen, susun sebagai kolom V."
+    },
+    {
+     "judul": "Σ",
+     "x": "σᵢ = √λᵢ di diagonal, ukuran sama dengan A."
+    },
+    {
+     "judul": "U",
+     "x": "uᵢ = Avᵢ/σᵢ untuk σᵢ ≠ 0; lengkapi dengan vektor satuan ortogonal bila kurang."
+    },
+    {
+     "judul": "Tereduksi",
+     "x": "Ambil k = rank A: U₁ (m × k), Σ₁ (k × k), V₁ (n × k); A = σ₁u₁v₁ᵀ + ⋯ + σₖuₖvₖᵀ."
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "x": "4. Dekomposisi LU dan QR"
+  },
+  {
+   "t": "tabel",
+   "kepala": [
+    "Dekomposisi",
+    "Ukuran",
+    "Ingat"
+   ],
+   "baris": [
+    [
+     "LU",
+     "A n × n: L dan U n × n",
+     "L segitiga bawah diagonal 1; det A = (−1)ᵖ u₁₁u₂₂⋯uₙₙ; Ly = b maju, Ux = y mundur"
+    ],
+    [
+     "QR",
+     "A m × n: Q m × n, R n × n",
+     "Q kolom ortonormal (Gram-Schmidt), R segitiga atas berisi aⱼ · eᵢ; Rx = Qᵀb; tidak unik"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "x": "5. Bilangan kompleks"
+  },
+  {
+   "t": "rumus",
+   "nama": "Bentuk polar dan eksponen",
+   "tex": "z = a + bi = |z|(\\cos\\theta + i\\sin\\theta) = |z|e^{i\\theta},\\quad |z| = \\sqrt{a^2 + b^2}",
+   "simbol": [
+    [
+     "|z|",
+     "modulus"
+    ],
+    [
+     "θ",
+     "argumen"
+    ]
+   ],
+   "kapan": "Mengubah bentuk, menentukan sudut di kuadran tertentu",
+   "catatan": "θ = tan⁻¹(b/a) bila a > 0; 180° + tan⁻¹(b/a) bila a < 0 (kuadran 2 dan 3)."
+  },
+  {
+   "t": "rumus",
+   "nama": "Perkalian, pembagian, akar",
+   "tex": "z_1z_2 = r_1r_2e^{i(\\theta_1 + \\theta_2)},\\quad \\frac{z_1}{z_2} = \\frac{z_1z_2^*}{|z_2|^2},\\quad z_k = r^{1/n}e^{i(\\theta + 2\\pi k)/n},\\ k = 0, \\ldots, n - 1",
+   "simbol": [
+    [
+     "z*",
+     "sekawan"
+    ],
+    [
+     "k",
+     "indeks akar"
+    ]
+   ],
+   "kapan": "Perkalian, pembagian, perpangkatan, dan akar bilangan kompleks",
+   "catatan": "Mengalikan dengan i memutar 90°; dengan e^(iφ) memutar φ. Hasil kali titik kompleks: u · v = u₁v̄₁ + ⋯ + uₙv̄ₙ."
+  },
+  {
+   "t": "h",
+   "x": "6. Quaternion dan rotasi 3D"
+  },
+  {
+   "t": "rumus",
+   "nama": "Aturan satuan",
+   "tex": "i^2 = j^2 = k^2 = ijk = -1,\\quad ij = k,\\ jk = i,\\ ki = j,\\quad ji = -k,\\ kj = -i,\\ ik = -j",
+   "simbol": [
+    [
+     "i, j, k",
+     "satuan imajiner quaternion"
+    ]
+   ],
+   "kapan": "Mengalikan suku-suku quaternion satu per satu",
+   "catatan": "Urutan siklis i → j → k memberi plus; urutan terbalik memberi minus."
+  },
+  {
+   "t": "rumus",
+   "nama": "Perkalian quaternion",
+   "tex": "q_1q_2 = (a_1a_2 - \\mathbf{v}_1\\cdot\\mathbf{v}_2) + (a_1\\mathbf{v}_2 + a_2\\mathbf{v}_1 + \\mathbf{v}_1\\times\\mathbf{v}_2)",
+   "simbol": [
+    [
+     "a",
+     "bagian skalar"
+    ],
+    [
+     "v",
+     "bagian vektor (b, c, d)"
+    ]
+   ],
+   "kapan": "Menghitung qp dan (qp)q⁻¹, atau soal q₁q₂ dan q₂q₁"
+  },
+  {
+   "t": "rumus",
+   "nama": "Rotasi",
+   "tex": "p' = q\\,p\\,q^{-1},\\quad q = \\cos\\tfrac{\\theta}{2} + \\sin\\tfrac{\\theta}{2}\\,\\hat{\\mathbf u},\\quad q^{-1} = \\cos\\tfrac{\\theta}{2} - \\sin\\tfrac{\\theta}{2}\\,\\hat{\\mathbf u}",
+   "simbol": [
+    [
+     "p",
+     "titik ditulis 0 + xi + yj + zk"
+    ],
+    [
+     "û",
+     "sumbu yang sudah dinormalkan"
+    ],
+    [
+     "θ",
+     "berlawanan jarum jam dilihat dari ujung û; searah jarum jam berarti θ negatif"
+    ]
+   ],
+   "kapan": "Setiap soal rotasi titik atau vektor di R³"
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "Normalkan sumbu",
+     "x": "û = u/|u|. Sumbu di bidang YZ yang membentuk α dengan sumbu Y: û = (0, cos α, sin α)."
+    },
+    {
+     "judul": "Bentuk q dan q⁻¹",
+     "x": "Pakai θ/2, bukan θ. q⁻¹ cukup sekawan q karena |q| = 1."
+    },
+    {
+     "judul": "Hitung qp",
+     "x": "Kalikan suku demi suku dengan aturan satuan."
+    },
+    {
+     "judul": "Hitung (qp)q⁻¹",
+     "x": "Kumpulkan suku sejenis. Bagian skalar harus 0."
+    },
+    {
+     "judul": "Cek",
+     "x": "|p′| = |p|; vektor pada sumbu tidak berubah; untuk p ⊥ û dan θ = 90°, p′ = û × p."
+    }
+   ]
+  },
+  {
+   "t": "contoh",
+   "judul": "Rotasi 90° mengelilingi sumbu miring 45° di bidang YZ",
+   "soal": "Putar p = (1, 0, 0) sejauh 90° berlawanan arah jarum jam mengelilingi sumbu di bidang YZ yang membentuk 45° dengan sumbu Y positif.",
+   "langkah": [
+    "$\\hat{\\mathbf u} = \\tfrac{1}{\\sqrt2}(0, 1, 1)$, θ/2 = 45°: $q = \\tfrac{\\sqrt2}{2} + \\tfrac12(j + k)$, $q^{-1} = \\tfrac{\\sqrt2}{2} - \\tfrac12(j + k)$.",
+    "$qp = \\tfrac{\\sqrt2}{2}i + \\tfrac12(ji + ki) = \\tfrac{\\sqrt2}{2}i + \\tfrac12j - \\tfrac12k$.",
+    "$(qp)q^{-1}$: kalikan suku demi suku; bagian skalar dan komponen i saling menghapus, tersisa $\\tfrac{\\sqrt2}{2}j - \\tfrac{\\sqrt2}{2}k$.",
+    "Cek: p ⊥ û dan θ = 90°, jadi $p' = \\hat{\\mathbf u}\\times p = \\tfrac{1}{\\sqrt2}(0, 1, -1)$. Cocok."
+   ],
+   "jawaban": "p′ = (0, √2/2, −√2/2)"
+  },
+  {
+   "t": "box",
+   "jenis": "jebakan",
+   "judul": "Kesalahan yang sering",
+   "x": "Memakai θ di dalam cos dan sin (harus θ/2), lupa menormalkan sumbu, menukar urutan qpq⁻¹, dan salah tanda ji = −k."
+  },
+  {
+   "t": "h",
+   "x": "7. Outer product dan bivektor"
+  },
+  {
+   "t": "rumus",
+   "nama": "Outer product",
+   "tex": "\\mathbb{R}^2:\\ a\\wedge b = (a_1b_2 - a_2b_1)e_{12};\\quad \\mathbb{R}^3:\\ (a_1b_2 - a_2b_1)e_{12} + (a_2b_3 - a_3b_2)e_{23} + (a_3b_1 - a_1b_3)e_{31}",
+   "simbol": [
+    [
+     "e₁₂, e₂₃, e₃₁",
+     "bivektor basis"
+    ]
+   ],
+   "kapan": "Bagian bivektor dari ab, luas jajaran genjang, langkah pertama meet",
+   "catatan": "Koefisien e₃₁ adalah a₃b₁ − a₁b₃. Bila ditulis e₁₃, tandanya dibalik."
+  },
+  {
+   "t": "rumus",
+   "nama": "Volume dan banyak k-vektor",
+   "tex": "a\\wedge b\\wedge c = \\det\\!\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}e_{123},\\qquad \\text{banyak } k\\text{-vektor basis di } \\mathbb{R}^n = \\binom{n}{k}",
+   "simbol": [
+    [
+     "e₁₂₃",
+     "trivektor satuan"
+    ],
+    [
+     "C(n, k)",
+     "kombinasi"
+    ]
+   ],
+   "kapan": "Soal volume paralelepipedum dan pilihan ganda banyak bivektor atau trivektor",
+   "catatan": "Vektor yang muncul dua kali membuat hasil outer product nol."
+  },
+  {
+   "t": "h",
+   "x": "8. Perkalian geometri, balikan, dan meet"
+  },
+  {
+   "t": "rumus",
+   "nama": "Perkalian geometri dua vektor",
+   "tex": "ab = a\\cdot b + a\\wedge b,\\qquad ba = a\\cdot b - a\\wedge b,\\qquad a^2 = |a|^2",
+   "simbol": [
+    [
+     "a · b",
+     "bagian skalar"
+    ],
+    [
+     "a ∧ b",
+     "bagian bivektor"
+    ]
+   ],
+   "kapan": "Setiap perkalian dua vektor",
+   "catatan": "a sejajar b: ab tinggal skalar. a tegak lurus b: ab tinggal bivektor."
+  },
+  {
+   "t": "rumus",
+   "nama": "Aturan basis",
+   "tex": "e_ie_i = 1,\\quad e_ie_j = -e_je_i\\ (i \\ne j),\\quad e_{12}^2 = e_{23}^2 = e_{31}^2 = e_{123}^2 = -1",
+   "simbol": [
+    [
+     "e₁₂",
+     "e₁e₂"
+    ],
+    [
+     "e₁₂₃",
+     "pseudoskalar I di R³"
+    ]
+   ],
+   "kapan": "Menyederhanakan hasil kali basis",
+   "catatan": "Tukar dua basis berbeda yang bersebelahan memberi minus; pasangan yang sama dihapus."
+  },
+  {
+   "t": "tabel",
+   "kepala": [
+    "Perkalian",
+    "Hasil"
+   ],
+   "baris": [
+    [
+     "e₁₂e₂₃, e₂₃e₃₁, e₃₁e₁₂",
+     "−e₃₁, −e₁₂, −e₂₃"
+    ],
+    [
+     "a e₁₂ (R³)",
+     "a₁e₂ − a₂e₁ + a₃e₁₂₃"
+    ],
+    [
+     "e₁₂ a (R³)",
+     "−a₁e₂ + a₂e₁ + a₃e₁₂₃"
+    ],
+    [
+     "a e₁₂₃ = e₁₂₃ a",
+     "a₁e₂₃ + a₂e₃₁ + a₃e₁₂"
+    ],
+    [
+     "e₁₂e₁₂₃, e₂₃e₁₂₃, e₃₁e₁₂₃",
+     "−e₃, −e₁, −e₂"
+    ],
+    [
+     "R²: aI dan Ia (I = e₁₂)",
+     "aI = −a₂e₁ + a₁e₂ (putar 90° berlawanan jarum jam); Ia = a₂e₁ − a₁e₂ (searah)"
+    ]
+   ],
+   "caption": "Tabel perkalian yang paling sering dipakai"
+  },
+  {
+   "t": "rumus",
+   "nama": "Balikan vektor",
+   "tex": "b^{-1} = \\frac{b}{|b|^2},\\qquad B = ab \\;\\Rightarrow\\; a = Bb^{-1},\\quad b = a^{-1}B",
+   "simbol": [
+    [
+     "|b|²",
+     "b · b"
+    ]
+   ],
+   "kapan": "Soal \"diketahui B = ab dan b, tentukan a\"",
+   "catatan": "Balikan menempel di sisi vektor yang dibatalkan: b ada di kanan, jadi b⁻¹ di kanan."
+  },
+  {
+   "t": "contoh",
+   "judul": "Memulihkan a dari B = ab",
+   "soal": "Diketahui b = e₁ + 2e₂ dan B = ab = 1 + 7e₁₂. Tentukan a.",
+   "langkah": [
+    "$b^{-1} = \\tfrac15(e_1 + 2e_2)$.",
+    "$a = Bb^{-1} = \\tfrac15(1 + 7e_{12})(e_1 + 2e_2) = \\tfrac15(e_1 + 2e_2 + 7e_{12}e_1 + 14e_{12}e_2)$.",
+    "$e_{12}e_1 = -e_2$ dan $e_{12}e_2 = e_1$, jadi $a = \\tfrac15(e_1 + 2e_2 - 7e_2 + 14e_1) = \\tfrac15(15e_1 - 5e_2)$.",
+    "Cek: a · b = 3 − 2 = 1 dan a ∧ b = (3 · 2 − (−1) · 1)e₁₂ = 7e₁₂. Cocok."
+   ],
+   "jawaban": "a = 3e₁ − e₂"
+  },
+  {
+   "t": "rumus",
+   "nama": "Hasil kali silang dan rotasi di R²",
+   "tex": "a\\times b = -I(a\\wedge b),\\qquad v' = v\\,e^{I\\theta} = v(\\cos\\theta + I\\sin\\theta)",
+   "simbol": [
+    [
+     "I",
+     "e₁₂₃ di R³, e₁₂ di R²"
+    ]
+   ],
+   "kapan": "Pilihan ganda hubungan aljabar geometri dengan aljabar vektor dan bilangan kompleks"
+  },
+  {
+   "t": "h",
+   "x": "Operasi meet"
+  },
+  {
+   "t": "rumus",
+   "nama": "Meet",
+   "tex": "A\\cap B = A^*\\cdot B,\\qquad A^* = IA = e_{123}A,\\qquad v\\cdot B = \\tfrac12(vB - Bv)",
+   "simbol": [
+    [
+     "A, B",
+     "bivektor bidang"
+    ],
+    [
+     "A*",
+     "dual A, yaitu vektor normal bidang A"
+    ]
+   ],
+   "kapan": "Perpotongan dua bidang di R³"
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "Bentuk A",
+     "x": "A = a ∧ b dengan rumus R³ (koefisien e₁₂, e₂₃, e₃₁)."
+    },
+    {
+     "judul": "Dual",
+     "x": "A* = e₁₂₃A: e₁₂ → −e₃, e₂₃ → −e₁, e₃₁ → −e₂."
+    },
+    {
+     "judul": "Inner product dengan B",
+     "x": "Untuk B = e₁₂: e₁ · e₁₂ = e₂, e₂ · e₁₂ = −e₁, e₃ · e₁₂ = 0. Untuk bivektor basis lain, polanya sama: hanya komponen vektor yang ada di bidang B yang tersisa, diputar 90°."
+    },
+    {
+     "judul": "Cek",
+     "x": "Hasil harus tegak lurus normal kedua bidang (cek dengan dot product = 0)."
+    }
+   ]
+  },
+  {
+   "t": "contoh",
+   "judul": "Perpotongan bidang a ∧ b dengan bidang e₁₂",
+   "soal": "a = e₁ + e₂, b = e₂ + e₃. Tentukan A ∩ B dengan A = a ∧ b dan B = e₁₂.",
+   "langkah": [
+    "A = (1·1 − 1·0)e₁₂ + (1·1 − 0·1)e₂₃ + (0·0 − 1·1)e₃₁ = e₁₂ + e₂₃ − e₃₁.",
+    "A* = e₁₂₃A = −e₃ − e₁ + e₂.",
+    "A* · e₁₂ = (−1)(e₁ · e₁₂) + (1)(e₂ · e₁₂) + (−1)(e₃ · e₁₂) = −e₂ − e₁ + 0.",
+    "Cek: normal A = a × b = (1, −1, 1); (−1, −1, 0) · (1, −1, 1) = 0, dan (−1, −1, 0) ⊥ normal e₁₂ = (0, 0, 1)."
+   ],
+   "jawaban": "Garis potong searah −e₁ − e₂, yaitu (1, 1, 0) setelah tanda dibalik"
+  },
+  {
+   "t": "h",
+   "x": "Pernyataan benar–salah yang sering keluar"
+  },
+  {
+   "t": "tabel",
+   "kepala": [
+    "Pernyataan",
+    "Benar/salah"
+   ],
+   "baris": [
+    [
+     "Nilai eigen A sama dengan nilai eigen bentuk eselon baris A",
+     "salah"
+    ],
+    [
+     "A punya balikan jika dan hanya jika 0 bukan nilai eigen A",
+     "benar"
+    ],
+    [
+     "Nilai eigen kembar berarti A pasti tidak dapat didiagonalisasi",
+     "salah: tergantung banyak vektor eigen bebasnya"
+    ],
+    [
+     "Matriks simetris selalu dapat didiagonalisasi secara ortogonal",
+     "benar"
+    ],
+    [
+     "Nilai singular selalu ≥ 0, dan σᵢ² = nilai eigen AᵀA",
+     "benar"
+    ],
+    [
+     "QR suatu matriks unik",
+     "salah: tanda kolom Q bisa dibalik"
+    ],
+    [
+     "Untuk A 4 × 1, Q berukuran 4 × 1 dan R berukuran 1 × 1",
+     "benar"
+    ],
+    [
+     "Perkalian quaternion komutatif",
+     "salah"
+    ],
+    [
+     "a ∧ b = −b ∧ a dan a ∧ a = 0",
+     "benar"
+    ],
+    [
+     "e₁ ∧ e₂ ∧ e₁ adalah trivektor",
+     "salah: hasilnya 0"
+    ],
+    [
+     "Banyak trivektor basis di R⁵ = C(5, 3) = 10",
+     "benar"
+    ],
+    [
+     "e₂₃e₃₁ = e₁₂ (seperti ij = k)",
+     "salah: −e₁₂"
+    ],
+    [
+     "Hasil rotasi qpq⁻¹ selalu quaternion murni",
+     "benar"
+    ]
+   ]
+  },
+  {
+   "t": "box",
+   "jenis": "catatan",
+   "judul": "Strategi tanpa kalkulator",
+   "x": "Biarkan akar dan pecahan apa adanya, sederhanakan di akhir. Untuk tiap hasil, lakukan satu cek murah: panjang tidak berubah setelah rotasi, hasil meet tegak lurus kedua normal, Bb⁻¹ kembali ke a, trace dan determinan cocok dengan nilai eigen."
+  }
+ ]
 }
