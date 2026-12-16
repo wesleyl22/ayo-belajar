@@ -151,11 +151,164 @@
    "t": "box",
    "jenis": "penting",
    "judul": "Cara memakai halaman ini",
-   "x": "Buka halaman ini di samping soal latihan. Tiap bagian berisi rumus dan langkah untuk satu tipe soal UAS, diurutkan dari yang paling sering keluar: rotasi quaternion, perkalian geometri dan balikan, meet, lalu SVD dan eigen. Ujian tanpa kalkulator: biarkan √2, √3 dalam bentuk akar. Penjelasan lengkap ada di bab yang disebut."
+   "x": "Buka halaman ini di samping soal latihan. Urutannya mengikuti bab 1 sampai 8. Tipe uraian UAS yang paling sering keluar: rotasi quaternion (bagian 6), perkalian geometri dan balikan serta meet (bagian 8), lalu SVD atau eigen (bagian 1 dan 3). Ujian tanpa kalkulator: biarkan √2, √3 dalam bentuk akar."
   },
   {
    "t": "h",
-   "x": "1. Rotasi titik dengan quaternion"
+   "x": "1. Nilai eigen dan vektor eigen"
+  },
+  {
+   "t": "rumus",
+   "nama": "Nilai dan vektor eigen",
+   "tex": "\\det(\\lambda I - A) = 0,\\qquad (\\lambda I - A)\\mathbf{x} = \\mathbf{0}",
+   "simbol": [
+    [
+     "λ",
+     "nilai eigen"
+    ],
+    [
+     "x",
+     "vektor eigen, tidak nol"
+    ]
+   ],
+   "kapan": "Langkah pertama soal eigen, diagonalisasi, dan SVD",
+   "catatan": "Basis ruang eigen = vektor-vektor di depan parameter bebas. det(A) = λ₁λ₂⋯λₙ, tr(A) = λ₁ + ⋯ + λₙ."
+  },
+  {
+   "t": "h",
+   "x": "2. Diagonalisasi"
+  },
+  {
+   "t": "rumus",
+   "nama": "Diagonalisasi",
+   "tex": "A = PDP^{-1},\\quad D = P^{-1}AP,\\quad A^k = PD^kP^{-1}",
+   "simbol": [
+    [
+     "P",
+     "matriks vektor eigen"
+    ],
+    [
+     "D",
+     "matriks diagonal nilai eigen"
+    ]
+   ],
+   "kapan": "Soal diagonalisasi dan perpangkatan matriks",
+   "catatan": "Kolom P = vektor eigen bebas linier; diagonal D = nilai eigen dengan urutan yang sama. Perlu n vektor eigen bebas linier."
+  },
+  {
+   "t": "h",
+   "x": "3. Singular value decomposition (SVD)"
+  },
+  {
+   "t": "rumus",
+   "nama": "SVD",
+   "tex": "A = U\\Sigma V^T,\\qquad \\sigma_i = \\sqrt{\\lambda_i(A^TA)},\\qquad \\mathbf{u}_i = \\frac{A\\mathbf{v}_i}{\\sigma_i}",
+   "simbol": [
+    [
+     "U",
+     "m × m, vektor eigen AAᵀ yang dinormalkan"
+    ],
+    [
+     "Σ",
+     "m × n, σ₁ ≥ σ₂ ≥ … di diagonal"
+    ],
+    [
+     "V",
+     "n × n, vektor eigen AᵀA yang dinormalkan"
+    ]
+   ],
+   "kapan": "Soal faktorisasi SVD, nilai singular, atau bentuk tereduksi"
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "AᵀA",
+     "x": "Hitung AᵀA (n × n), nilai eigen, dan vektor eigennya. Urutkan dari λ terbesar."
+    },
+    {
+     "judul": "V",
+     "x": "Normalkan vektor eigen, susun sebagai kolom V."
+    },
+    {
+     "judul": "Σ",
+     "x": "σᵢ = √λᵢ di diagonal, ukuran sama dengan A."
+    },
+    {
+     "judul": "U",
+     "x": "uᵢ = Avᵢ/σᵢ untuk σᵢ ≠ 0; lengkapi dengan vektor satuan ortogonal bila kurang."
+    },
+    {
+     "judul": "Tereduksi",
+     "x": "Ambil k = rank A: U₁ (m × k), Σ₁ (k × k), V₁ (n × k); A = σ₁u₁v₁ᵀ + ⋯ + σₖuₖvₖᵀ."
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "x": "4. Dekomposisi LU dan QR"
+  },
+  {
+   "t": "tabel",
+   "kepala": [
+    "Dekomposisi",
+    "Ukuran",
+    "Ingat"
+   ],
+   "baris": [
+    [
+     "LU",
+     "A n × n: L dan U n × n",
+     "L segitiga bawah diagonal 1; det A = (−1)ᵖ u₁₁u₂₂⋯uₙₙ; Ly = b maju, Ux = y mundur"
+    ],
+    [
+     "QR",
+     "A m × n: Q m × n, R n × n",
+     "Q kolom ortonormal (Gram-Schmidt), R segitiga atas berisi aⱼ · eᵢ; Rx = Qᵀb; tidak unik"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "x": "5. Bilangan kompleks"
+  },
+  {
+   "t": "rumus",
+   "nama": "Bentuk polar dan eksponen",
+   "tex": "z = a + bi = |z|(\\cos\\theta + i\\sin\\theta) = |z|e^{i\\theta},\\quad |z| = \\sqrt{a^2 + b^2}",
+   "simbol": [
+    [
+     "|z|",
+     "modulus"
+    ],
+    [
+     "θ",
+     "argumen"
+    ]
+   ],
+   "kapan": "Mengubah bentuk, menentukan sudut di kuadran tertentu",
+   "catatan": "θ = tan⁻¹(b/a) bila a > 0; 180° + tan⁻¹(b/a) bila a < 0 (kuadran 2 dan 3)."
+  },
+  {
+   "t": "rumus",
+   "nama": "Perkalian, pembagian, akar",
+   "tex": "z_1z_2 = r_1r_2e^{i(\\theta_1 + \\theta_2)},\\quad \\frac{z_1}{z_2} = \\frac{z_1z_2^*}{|z_2|^2},\\quad z_k = r^{1/n}e^{i(\\theta + 2\\pi k)/n},\\ k = 0, \\ldots, n - 1",
+   "simbol": [
+    [
+     "z*",
+     "sekawan"
+    ],
+    [
+     "k",
+     "indeks akar"
+    ]
+   ],
+   "kapan": "Perkalian, pembagian, perpangkatan, dan akar bilangan kompleks",
+   "catatan": "Mengalikan dengan i memutar 90°; dengan e^(iφ) memutar φ. Hasil kali titik kompleks: u · v = u₁v̄₁ + ⋯ + uₙv̄ₙ."
+  },
+  {
+   "t": "h",
+   "x": "6. Quaternion dan rotasi 3D"
   },
   {
    "t": "rumus",
@@ -251,7 +404,41 @@
   },
   {
    "t": "h",
-   "x": "2. Perkalian geometri dan balikan vektor"
+   "x": "7. Outer product dan bivektor"
+  },
+  {
+   "t": "rumus",
+   "nama": "Outer product",
+   "tex": "\\mathbb{R}^2:\\ a\\wedge b = (a_1b_2 - a_2b_1)e_{12};\\quad \\mathbb{R}^3:\\ (a_1b_2 - a_2b_1)e_{12} + (a_2b_3 - a_3b_2)e_{23} + (a_3b_1 - a_1b_3)e_{31}",
+   "simbol": [
+    [
+     "e₁₂, e₂₃, e₃₁",
+     "bivektor basis"
+    ]
+   ],
+   "kapan": "Bagian bivektor dari ab, luas jajaran genjang, langkah pertama meet",
+   "catatan": "Koefisien e₃₁ adalah a₃b₁ − a₁b₃. Bila ditulis e₁₃, tandanya dibalik."
+  },
+  {
+   "t": "rumus",
+   "nama": "Volume dan banyak k-vektor",
+   "tex": "a\\wedge b\\wedge c = \\det\\!\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}e_{123},\\qquad \\text{banyak } k\\text{-vektor basis di } \\mathbb{R}^n = \\binom{n}{k}",
+   "simbol": [
+    [
+     "e₁₂₃",
+     "trivektor satuan"
+    ],
+    [
+     "C(n, k)",
+     "kombinasi"
+    ]
+   ],
+   "kapan": "Soal volume paralelepipedum dan pilihan ganda banyak bivektor atau trivektor",
+   "catatan": "Vektor yang muncul dua kali membuat hasil outer product nol."
+  },
+  {
+   "t": "h",
+   "x": "8. Perkalian geometri, balikan, dan meet"
   },
   {
    "t": "rumus",
@@ -269,19 +456,6 @@
    ],
    "kapan": "Setiap perkalian dua vektor",
    "catatan": "a sejajar b: ab tinggal skalar. a tegak lurus b: ab tinggal bivektor."
-  },
-  {
-   "t": "rumus",
-   "nama": "Outer product",
-   "tex": "\\mathbb{R}^2:\\ a\\wedge b = (a_1b_2 - a_2b_1)e_{12};\\quad \\mathbb{R}^3:\\ (a_1b_2 - a_2b_1)e_{12} + (a_2b_3 - a_3b_2)e_{23} + (a_3b_1 - a_1b_3)e_{31}",
-   "simbol": [
-    [
-     "e₁₂, e₂₃, e₃₁",
-     "bivektor basis"
-    ]
-   ],
-   "kapan": "Bagian bivektor dari ab, luas jajaran genjang, langkah pertama meet",
-   "catatan": "Koefisien e₃₁ adalah a₃b₁ − a₁b₃. Bila ditulis e₁₃, tandanya dibalik."
   },
   {
    "t": "rumus",
@@ -361,24 +535,19 @@
   },
   {
    "t": "rumus",
-   "nama": "Hubungan lain",
-   "tex": "a\\times b = -I(a\\wedge b),\\quad a\\wedge b\\wedge c = \\det\\!\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}e_{123},\\quad \\text{banyak } k\\text{-vektor di } \\mathbb{R}^n = \\binom{n}{k}",
+   "nama": "Hasil kali silang dan rotasi di R²",
+   "tex": "a\\times b = -I(a\\wedge b),\\qquad v' = v\\,e^{I\\theta} = v(\\cos\\theta + I\\sin\\theta)",
    "simbol": [
     [
      "I",
      "e₁₂₃ di R³, e₁₂ di R²"
-    ],
-    [
-     "C(n, k)",
-     "kombinasi"
     ]
    ],
-   "kapan": "Soal pilihan ganda konsep: cross product, volume, banyak k-vektor",
-   "catatan": "Rotasi di R²: v′ = v e^(Iθ) = v(cos θ + I sin θ)."
+   "kapan": "Pilihan ganda hubungan aljabar geometri dengan aljabar vektor dan bilangan kompleks"
   },
   {
    "t": "h",
-   "x": "3. Operasi meet: perpotongan dua bidang"
+   "x": "Operasi meet"
   },
   {
    "t": "rumus",
@@ -431,153 +600,7 @@
   },
   {
    "t": "h",
-   "x": "4. SVD dan eigen"
-  },
-  {
-   "t": "rumus",
-   "nama": "Nilai dan vektor eigen",
-   "tex": "\\det(\\lambda I - A) = 0,\\qquad (\\lambda I - A)\\mathbf{x} = \\mathbf{0}",
-   "simbol": [
-    [
-     "λ",
-     "nilai eigen"
-    ],
-    [
-     "x",
-     "vektor eigen, tidak nol"
-    ]
-   ],
-   "kapan": "Langkah pertama soal eigen, diagonalisasi, dan SVD",
-   "catatan": "Basis ruang eigen = vektor-vektor di depan parameter bebas. det(A) = λ₁λ₂⋯λₙ, tr(A) = λ₁ + ⋯ + λₙ."
-  },
-  {
-   "t": "rumus",
-   "nama": "Diagonalisasi",
-   "tex": "A = PDP^{-1},\\quad D = P^{-1}AP,\\quad A^k = PD^kP^{-1}",
-   "simbol": [
-    [
-     "P",
-     "matriks vektor eigen"
-    ],
-    [
-     "D",
-     "matriks diagonal nilai eigen"
-    ]
-   ],
-   "kapan": "Soal diagonalisasi dan perpangkatan matriks",
-   "catatan": "Kolom P = vektor eigen bebas linier; diagonal D = nilai eigen dengan urutan yang sama. Perlu n vektor eigen bebas linier."
-  },
-  {
-   "t": "rumus",
-   "nama": "SVD",
-   "tex": "A = U\\Sigma V^T,\\qquad \\sigma_i = \\sqrt{\\lambda_i(A^TA)},\\qquad \\mathbf{u}_i = \\frac{A\\mathbf{v}_i}{\\sigma_i}",
-   "simbol": [
-    [
-     "U",
-     "m × m, vektor eigen AAᵀ yang dinormalkan"
-    ],
-    [
-     "Σ",
-     "m × n, σ₁ ≥ σ₂ ≥ … di diagonal"
-    ],
-    [
-     "V",
-     "n × n, vektor eigen AᵀA yang dinormalkan"
-    ]
-   ],
-   "kapan": "Soal faktorisasi SVD, nilai singular, atau bentuk tereduksi"
-  },
-  {
-   "t": "langkah",
-   "items": [
-    {
-     "judul": "AᵀA",
-     "x": "Hitung AᵀA (n × n), nilai eigen, dan vektor eigennya. Urutkan dari λ terbesar."
-    },
-    {
-     "judul": "V",
-     "x": "Normalkan vektor eigen, susun sebagai kolom V."
-    },
-    {
-     "judul": "Σ",
-     "x": "σᵢ = √λᵢ di diagonal, ukuran sama dengan A."
-    },
-    {
-     "judul": "U",
-     "x": "uᵢ = Avᵢ/σᵢ untuk σᵢ ≠ 0; lengkapi dengan vektor satuan ortogonal bila kurang."
-    },
-    {
-     "judul": "Tereduksi",
-     "x": "Ambil k = rank A: U₁ (m × k), Σ₁ (k × k), V₁ (n × k); A = σ₁u₁v₁ᵀ + ⋯ + σₖuₖvₖᵀ."
-    }
-   ]
-  },
-  {
-   "t": "tabel",
-   "kepala": [
-    "Dekomposisi",
-    "Ukuran",
-    "Ingat"
-   ],
-   "baris": [
-    [
-     "LU",
-     "A n × n: L dan U n × n",
-     "L segitiga bawah diagonal 1; det A = (−1)ᵖ u₁₁u₂₂⋯uₙₙ; Ly = b maju, Ux = y mundur"
-    ],
-    [
-     "QR",
-     "A m × n: Q m × n, R n × n",
-     "Q kolom ortonormal (Gram-Schmidt), R segitiga atas berisi aⱼ · eᵢ; Rx = Qᵀb; tidak unik"
-    ],
-    [
-     "SVD",
-     "U m × m, Σ m × n, V n × n",
-     "selalu ada untuk matriks apa pun; banyak σ ≠ 0 = rank A"
-    ]
-   ]
-  },
-  {
-   "t": "h",
-   "x": "5. Bilangan kompleks"
-  },
-  {
-   "t": "rumus",
-   "nama": "Bentuk polar dan eksponen",
-   "tex": "z = a + bi = |z|(\\cos\\theta + i\\sin\\theta) = |z|e^{i\\theta},\\quad |z| = \\sqrt{a^2 + b^2}",
-   "simbol": [
-    [
-     "|z|",
-     "modulus"
-    ],
-    [
-     "θ",
-     "argumen"
-    ]
-   ],
-   "kapan": "Mengubah bentuk, menentukan sudut di kuadran tertentu",
-   "catatan": "θ = tan⁻¹(b/a) bila a > 0; 180° + tan⁻¹(b/a) bila a < 0 (kuadran 2 dan 3)."
-  },
-  {
-   "t": "rumus",
-   "nama": "Perkalian, pembagian, akar",
-   "tex": "z_1z_2 = r_1r_2e^{i(\\theta_1 + \\theta_2)},\\quad \\frac{z_1}{z_2} = \\frac{z_1z_2^*}{|z_2|^2},\\quad z_k = r^{1/n}e^{i(\\theta + 2\\pi k)/n},\\ k = 0, \\ldots, n - 1",
-   "simbol": [
-    [
-     "z*",
-     "sekawan"
-    ],
-    [
-     "k",
-     "indeks akar"
-    ]
-   ],
-   "kapan": "Perkalian, pembagian, perpangkatan, dan akar bilangan kompleks",
-   "catatan": "Mengalikan dengan i memutar 90°; dengan e^(iφ) memutar φ. Hasil kali titik kompleks: u · v = u₁v̄₁ + ⋯ + uₙv̄ₙ."
-  },
-  {
-   "t": "h",
-   "x": "6. Pernyataan benar–salah yang sering keluar"
+   "x": "Pernyataan benar–salah yang sering keluar"
   },
   {
    "t": "tabel",
