@@ -175,6 +175,19 @@
    "catatan": "Basis ruang eigen = vektor-vektor di depan parameter bebas. det(A) = λ₁λ₂⋯λₙ, tr(A) = λ₁ + ⋯ + λₙ."
   },
   {
+   "t": "list",
+   "judul": "Teori yang perlu diingat",
+   "items": [
+    "Definisi: Ax = λx dengan x **tidak nol**; λ boleh 0, tetapi x tidak boleh vektor nol.",
+    "Ruang eigen E(λ) = semua solusi (λI − A)x = 0, termasuk vektor nol; basisnya boleh kelipatan apa pun yang tidak nol.",
+    "A punya balikan ⇔ 0 bukan nilai eigen ⇔ det A ≠ 0 ⇔ Ax = 0 hanya solusi trivial ⇔ kolom-kolom A bebas linier.",
+    "det A = hasil kali nilai eigen, tr A = jumlah nilai eigen (dihitung dengan kembarnya).",
+    "Nilai eigen matriks segitiga atau diagonal = elemen diagonalnya.",
+    "Nilai eigen A ≠ nilai eigen bentuk eselonnya (OBE mengubah polinom karakteristik).",
+    "Matriks riil bisa punya nilai eigen kompleks (misalnya rotasi 90°: λ = ±i), dan nilai eigen kompleksnya selalu berpasangan sekawan."
+   ]
+  },
+  {
    "t": "h",
    "x": "2. Diagonalisasi"
   },
@@ -194,6 +207,17 @@
    ],
    "kapan": "Soal diagonalisasi dan perpangkatan matriks",
    "catatan": "Kolom P = vektor eigen bebas linier; diagonal D = nilai eigen dengan urutan yang sama. Perlu n vektor eigen bebas linier."
+  },
+  {
+   "t": "list",
+   "judul": "Teori yang perlu diingat",
+   "items": [
+    "A dapat didiagonalisasi ⇔ punya n vektor eigen bebas linier. n nilai eigen berbeda ⇒ pasti dapat didiagonalisasi (kebalikannya tidak berlaku).",
+    "D = P⁻¹AP, bukan PAP⁻¹; urutan kolom P harus sama dengan urutan nilai eigen di D. P tidak unik.",
+    "Matriks mirip (B = P⁻¹AP) berbagi determinan, rank, nullity, trace, polinom karakteristik, dan nilai eigen, tetapi vektor eigennya bisa berbeda.",
+    "Matriks simetris: nilai eigen riil, vektor eigen dari nilai eigen berbeda saling ortogonal, dapat didiagonalisasi ortogonal A = PDPᵀ (P⁻¹ = Pᵀ).",
+    "AHP: bobot = vektor eigen λmaks yang dinormalkan (jumlah 1); CI = (λmaks − n)/(n − 1); CR = CI/RI, konsisten bila CR < 10%; konsisten sempurna ⇔ λmaks = n."
+   ]
   },
   {
    "t": "h",
@@ -245,6 +269,18 @@
    ]
   },
   {
+   "t": "list",
+   "judul": "Teori yang perlu diingat",
+   "items": [
+    "Matriks ortonormal: kolom saling tegak lurus dan panjang 1, QᵀQ = I; untuk Q persegi, Q⁻¹ = Qᵀ dan det Q = ±1.",
+    "AᵀA (n × n) dan AAᵀ (m × m) simetris, nilai eigennya ≥ 0, dan nilai eigen tidak nolnya sama.",
+    "Nilai singular = akar nilai eigen AᵀA, diurut menurun; banyak σ tidak nol = rank A.",
+    "SVD ada untuk **setiap** matriks m × n (berbeda dengan diagonalisasi). |det A| = σ₁⋯σₙ untuk A persegi.",
+    "Pada cara 1 (uᵢ = Avᵢ/σᵢ) tanda u mengikuti v; pada cara 2 (U dari AAᵀ) tanda bisa tidak cocok dan harus dicek.",
+    "Aproksimasi rank r: simpan r suku σᵢuᵢvᵢᵀ, butuh r(m + n + 1) angka; nilai singular kecil = detail halus."
+   ]
+  },
+  {
    "t": "h",
    "x": "4. Dekomposisi LU dan QR"
   },
@@ -290,6 +326,18 @@
    "catatan": "Langkah: Gram-Schmidt untuk Q, isi R dengan aⱼ · eᵢ, hitung Qᵀb, lalu penyulihan mundur. Hasilnya solusi kuadrat terkecil, belum tentu memenuhi Ax = b persis."
   },
   {
+   "t": "list",
+   "judul": "Teori yang perlu diingat",
+   "items": [
+    "LU hanya untuk matriks persegi, dan tidak semua matriks persegi bisa (bisa gagal bila pivot nol tanpa baris pengganti).",
+    "Diagonal L bernilai 1; L menyimpan pengali OBE. Pertukaran baris dilakukan juga pada b dan pada pengali di L, dan setiap pertukaran mengalikan determinan dengan −1.",
+    "Crout: samakan LU = A elemen demi elemen, urut baris U lalu kolom L.",
+    "Keuntungan LU: faktorisasi sekali, lalu tiap b baru cukup dua penyulihan.",
+    "QR: kolom A harus bebas linier; R = QᵀA segitiga atas; Q tidak unik karena tanda tiap kolom bisa dibalik.",
+    "A m × n (m > n): Q m × n bukan persegi, sehingga QᵀQ = I tetapi QQᵀ ≠ I."
+   ]
+  },
+  {
    "t": "h",
    "x": "5. Bilangan kompleks"
   },
@@ -326,6 +374,17 @@
    ],
    "kapan": "Perkalian, pembagian, perpangkatan, dan akar bilangan kompleks",
    "catatan": "Mengalikan dengan i memutar 90°; dengan e^(iφ) memutar φ. Hasil kali titik kompleks: u · v = u₁v̄₁ + ⋯ + uₙv̄ₙ."
+  },
+  {
+   "t": "list",
+   "judul": "Teori yang perlu diingat",
+   "items": [
+    "z = a + bi, z* = a − bi; zz* = |z|² riil; sekawan = cermin terhadap sumbu riil.",
+    "Sudut di kuadran 2 dan 3: θ = 180° + tan⁻¹(b/a); di kuadran 4 bisa ditulis negatif atau 360° − |θ|.",
+    "Kalikan dengan i = putar 90° berlawanan jarum jam; dengan e^(iφ) = putar φ.",
+    "z₁*z₂ = (a₁a₂ + b₁b₂) + (a₁b₂ − b₁a₂)i: bagian riil = dot product, bagian imajiner = luas bertanda.",
+    "Hasil kali titik di ℂⁿ memakai sekawan (u · v = Σuᵢv̄ᵢ) supaya |u|² = u · u riil dan ≥ 0; u · v = conj(v · u)."
+   ]
   },
   {
    "t": "h",
@@ -467,6 +526,17 @@
    "x": "Memakai θ di dalam cos dan sin (harus θ/2), lupa menormalkan sumbu, menukar urutan qpq⁻¹, dan salah tanda ji = −k."
   },
   {
+   "t": "list",
+   "judul": "Teori yang perlu diingat",
+   "items": [
+    "Quaternion = skalar + vektor (a, v). Quaternion murni: a = 0. Quaternion satuan: |q| = 1.",
+    "Hamilton (1843) menemukan quaternion; aturan i² = j² = k² = ijk = −1.",
+    "Perkalian tidak komutatif karena suku v₁ × v₂; q₁q₂ − q₂q₁ = 2(v₁ × v₂). Penjumlahan tetap komutatif.",
+    "Rotasi 3D: p′ = qpq⁻¹ dengan q satuan; hasilnya selalu quaternion murni dan panjang p tidak berubah.",
+    "q dan −q menghasilkan rotasi yang sama; menggabungkan dua rotasi: q = q₂q₁ (rotasi q₁ dulu, lalu q₂)."
+   ]
+  },
+  {
    "t": "h",
    "x": "7. Outer product dan bivektor"
   },
@@ -512,6 +582,18 @@
    ],
    "kapan": "Soal luas jajaran genjang, luas bayangan pada bidang basis, dan volume parallelepiped",
    "catatan": "Luas segitiga = setengah luas jajaran genjang. Volume 0 berarti ketiga vektor koplanar. Proyeksi a ∧ b pada bidang e₂ ∧ e₃ = c₂₃ e₂₃ (dengan tandanya)."
+  },
+  {
+   "t": "list",
+   "judul": "Teori yang perlu diingat",
+   "items": [
+    "Grassmann memperkenalkan outer product. a ∧ b adalah bivektor: bidang berorientasi, bukan vektor.",
+    "|a ∧ b| = |a||b| sin θ = luas jajaran genjang = |a × b|.",
+    "Sifat: a ∧ b = −b ∧ a, a ∧ a = 0, distributif; vektor yang muncul dua kali membuat hasil 0 (e₁ ∧ e₂ ∧ e₁ = 0).",
+    "Di R³, koefisien (e₂₃, e₃₁, e₁₂) dari a ∧ b sama dengan komponen (x, y, z) dari a × b.",
+    "Banyak k-vektor basis di Rⁿ: C(n, k). R³: 3 vektor, 3 bivektor, 1 trivektor. R⁴: 6 bivektor. R⁵: 10 trivektor.",
+    "Luas segitiga ABC = ½|(b − a) ∧ (c − a)|; volume a ∧ b ∧ c = det[a; b; c] e₁₂₃ (0 berarti koplanar)."
+   ]
   },
   {
    "t": "h",
@@ -722,6 +804,18 @@
     ]
    ],
    "caption": "Pernah ditanyakan di pilihan ganda UAS 2025"
+  },
+  {
+   "t": "list",
+   "judul": "Teori yang perlu diingat",
+   "items": [
+    "Clifford memperkenalkan perkalian geometri ab = a · b + a ∧ b, yang menggabungkan dot dan outer product; |ab| = |a||b|.",
+    "Grade: skalar 0, vektor 1, bivektor 2, trivektor 3. Multivektor = jumlah beberapa grade.",
+    "Pseudoskalar I = e₁₂ (R²) atau e₁₂₃ (R³); I² = −1. Di R³, I komutatif dengan semua elemen; di R², aI = −Ia.",
+    "Di R², skalar + bivektor (a + be₁₂) berperilaku seperti bilangan kompleks; di R³, skalar + bivektor berperilaku seperti quaternion dengan tanda hasil kali berbalik.",
+    "Vektor × trivektor → bivektor; bivektor × trivektor → vektor; keduanya komutatif.",
+    "Dual A* = IA mengubah bidang menjadi normalnya; meet A ∩ B = A* · B memberi arah garis potong, tandanya bergantung urutan."
+   ]
   },
   {
    "t": "h",
