@@ -376,6 +376,100 @@
    "catatan": "Mengalikan dengan i memutar 90°; dengan e^(iφ) memutar φ. Hasil kali titik kompleks: u · v = u₁v̄₁ + ⋯ + uₙv̄ₙ."
   },
   {
+   "t": "rumus",
+   "nama": "Pangkat (De Moivre)",
+   "tex": "z^n = r^n\\left(\\cos n\\theta + i\\sin n\\theta\\right)",
+   "simbol": [
+    [
+     "r",
+     "|z|, panjang"
+    ],
+    [
+     "θ",
+     "sudut z"
+    ],
+    [
+     "n",
+     "pangkat"
+    ]
+   ],
+   "kapan": "Soal z⁶, (1 + i)⁸, dan pangkat besar lain tanpa kalkulator",
+   "catatan": "Panjang dipangkatkan, sudut dikali n. Contoh: 1 + √3 i = 2(cos 60° + i sin 60°), jadi pangkat 6 = 64(cos 360° + i sin 360°) = 64."
+  },
+  {
+   "t": "rumus",
+   "nama": "Akar ke-n",
+   "tex": "w_k = \\sqrt[n]{r}\\left(\\cos\\frac{\\theta + 360^\\circ k}{n} + i\\sin\\frac{\\theta + 360^\\circ k}{n}\\right),\\quad k = 0, 1, \\ldots, n - 1",
+   "simbol": [
+    [
+     "r, θ",
+     "panjang dan sudut ruas kanan"
+    ],
+    [
+     "n",
+     "banyak akar"
+    ],
+    [
+     "k",
+     "nomor akar"
+    ]
+   ],
+   "kapan": "Soal \"tentukan semua z yang memenuhi zⁿ = c\"",
+   "catatan": "Panjang diakarkan, sudut dibagi n lalu ditambah 360°k/n. Ada tepat n akar, di lingkaran berjari-jari ⁿ√r, berjarak 360°/n."
+  },
+  {
+   "t": "langkah",
+   "items": [
+    {
+     "judul": "Polar ruas kanan",
+     "x": "Ubah c ke r dan θ. Bilangan di sumbu: 16 → (16, 0°), −16 → (16, 180°), 8i → (8, 90°), −8i → (8, 270°)."
+    },
+    {
+     "judul": "Panjang",
+     "x": "Semua akar punya panjang ⁿ√r."
+    },
+    {
+     "judul": "Sudut",
+     "x": "Sudut pertama θ/n, lalu tambah 360°/n sampai ada n sudut."
+    },
+    {
+     "judul": "Ubah ke a + bi",
+     "x": "Pakai tabel sudut istimewa. Cek satu akar dengan memangkatkannya kembali."
+    }
+   ]
+  },
+  {
+   "t": "tabel",
+   "caption": "Contoh: semua akar z⁴ = −16 (r = 16, θ = 180°, jadi panjang 2 dan sudut 45° + 90°k)",
+   "kepala": [
+    "k",
+    "Sudut",
+    "Akar"
+   ],
+   "baris": [
+    [
+     "0",
+     "45°",
+     "√2 + √2 i"
+    ],
+    [
+     "1",
+     "135°",
+     "−√2 + √2 i"
+    ],
+    [
+     "2",
+     "225°",
+     "−√2 − √2 i"
+    ],
+    [
+     "3",
+     "315°",
+     "√2 − √2 i"
+    ]
+   ]
+  },
+  {
    "t": "list",
    "judul": "Teori yang perlu diingat",
    "items": [
